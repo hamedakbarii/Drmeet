@@ -3,6 +3,9 @@ import localfont from "next/font/local";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { ThemeProvider } from "@mui/material/styles";
 
+import { ToastProvider } from "@/components/providers/toastProvider";
+import { CacheProvider } from "@/components/providers/cacheProvider";
+
 import { theme } from "@/config/theme";
 
 import "./globals.css";
@@ -22,12 +25,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <AppRouterCacheProvider options={{ enableCssLayer: true }}>
-      <ThemeProvider theme={theme}>
-        <html lang="en">
-          <body className={Vazirmatn_RegularFont.className}>{children}</body>
-        </html>
-      </ThemeProvider>
-    </AppRouterCacheProvider>
+    <html lang="en" dir="rtl">
+      <body className={Vazirmatn_RegularFont.className}>
+        <AppRouterCacheProvider options={{ enableCssLayer: true }}>
+          <CacheProvider>
+            <ThemeProvider theme={theme}>
+              <ToastProvider />
+              {children}
+            </ThemeProvider>
+          </CacheProvider>
+        </AppRouterCacheProvider>
+      </body>
+    </html>
   );
 }

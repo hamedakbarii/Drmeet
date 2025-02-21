@@ -1,3 +1,4 @@
+import { ChangeEvent, FC } from "react";
 import {
   TextField,
   BaseTextFieldProps,
@@ -5,17 +6,8 @@ import {
   OutlinedInputProps,
   InputProps,
 } from "@mui/material";
-import { ChangeEvent, FC } from "react";
-import { FieldValues, RegisterOptions, UseFormRegister } from "react-hook-form";
 
-interface IReactFormHookProps {
-  validation?: Pick<
-    RegisterOptions<FieldValues>,
-    "maxLength" | "minLength" | "validate" | "required"
-  >;
-  register?: UseFormRegister<FieldValues>;
-  name?: string;
-}
+import { IReactFormHookProps } from "@/constants/types";
 
 export interface ITextFieldUiKitProps
   extends BaseTextFieldProps,
@@ -47,8 +39,6 @@ export const TextFieldUI: FC<ITextFieldUiKitProps> = ({
 
   return (
     <TextField
-      {...props}
-      {...registerProps}
       size="small"
       className="w-full"
       slotProps={{ input: InputProps }}
@@ -63,6 +53,8 @@ export const TextFieldUI: FC<ITextFieldUiKitProps> = ({
           label
         )
       }
+      {...props}
+      {...registerProps}
     />
   );
 };

@@ -1,13 +1,9 @@
-"use client";
-
-import { theme } from "@/config/theme";
-
 interface HomeLayoutProps {
   children: React.ReactNode;
 }
 
 const HomeLayout = ({ children }: HomeLayoutProps) => {
-  return <div dir={theme.direction}>{children}</div>;
+  return <main>{children}</main>;
 };
 
 export default HomeLayout;
