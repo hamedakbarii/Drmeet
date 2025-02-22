@@ -1,8 +1,15 @@
+import { Metadata } from "next";
 import Link from "next/link";
 
 interface DoctorsLayoutProps {
   children: React.ReactNode;
 }
+
+// TODO: Add proper description
+export const metadata: Metadata = {
+  title: "دکتر میت - پزشکان",
+  description: "currently developing",
+};
 
 const DoctorsLayout = ({ children }: DoctorsLayoutProps) => {
   return (

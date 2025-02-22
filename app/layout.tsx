@@ -14,8 +14,9 @@ const vazir = localfont({
   src: "../public/fonts/Vazirmatn-Regular.ttf",
 });
 
+// TODO: Add proper description
 export const metadata: Metadata = {
-  title: "DrMeet",
+  title: "دکتر میت",
   description: "currently developing",
 };
 
