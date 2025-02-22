@@ -96,7 +96,7 @@ const AutocompleteCustom = (props: ICustomAutoCompleteProps) => {
       popupIcon={popupIcon}
       size="small"
       value={value}
-      filterOptions={filterOptions || filter}
+      // filterOptions={filterOptions || filter}
       onChange={(_, newValue: ICustomAutoCompleteOptions | null) => {
         if (!onChange) return;
 

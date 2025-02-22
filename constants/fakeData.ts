@@ -1,3 +1,33 @@
+interface IGetIranProvinceResponse {
+  id: number;
+  name: string;
+  cities: ICitiesList[];
+}
+
+interface ICitiesList {
+  id: number;
+  name: string;
+}
+
+interface ExpertiseResponse {
+  id: number;
+  title: string;
+  customCodeId: number;
+  customCode: string;
+  specializedModules: any;
+}
+
+interface IResGetDepartments {
+  id: number;
+  title: string;
+  callServiceHost?: string;
+}
+
+interface IAcademicDegree {
+  id: number;
+  title: string;
+}
+
 const doctors = [
   {
     id: 1,
@@ -206,4 +236,142 @@ const doctors = [
   },
 ];
 
-export { doctors };
+const provinces: IGetIranProvinceResponse[] = [
+  {
+    id: 1,
+    name: "مازندران",
+    cities: [
+      {
+        id: 1,
+        name: "قائمشهر",
+      },
+      {
+        id: 2,
+        name: "ساری",
+      },
+    ],
+  },
+  {
+    id: 2,
+    name: "تهران",
+    cities: [
+      {
+        id: 1,
+        name: "جردن",
+      },
+      {
+        id: 2,
+        name: "تجریش",
+      },
+    ],
+  },
+];
+
+const expertises: ExpertiseResponse[] = [
+  {
+    id: 1,
+    title: "متخصص قلب و عروق",
+    customCode: "توانایی پیوند قلب",
+    customCodeId: 1,
+    specializedModules: null,
+  },
+  {
+    id: 2,
+    title: "متخصص کودک",
+    customCode: "توانایی درمان کودکان",
+    customCodeId: 2,
+    specializedModules: null,
+  },
+];
+
+const academicDegrees: IAcademicDegree[] = [
+  {
+    id: 1,
+    title: "لیسانس",
+  },
+  {
+    id: 2,
+    title: "فوق لیسانس",
+  },
+  {
+    id: 3,
+    title: "دکترا",
+  },
+  {
+    id: 4,
+    title: "فوق دکترا",
+  },
+];
+
+const departments: IResGetDepartments[] = [
+  {
+    id: 1,
+    title: "دولتی",
+  },
+  {
+    id: 2,
+    title: "خصوصی",
+  },
+];
+
+const weekDays = [
+  {
+    label: "شنبه",
+    value: "1",
+  },
+  {
+    label: "یکشنبه",
+    value: "2",
+  },
+  {
+    label: "دوشنبه",
+    value: "3",
+  },
+  {
+    label: "سه شنبه",
+    value: "4",
+  },
+  {
+    label: "چهارشنبه",
+    value: "5",
+  },
+  {
+    label: "پنجشنبه",
+    value: "6",
+  },
+  {
+    label: "جمعه",
+    value: "7",
+  },
+];
+
+enum Gender {
+  Male = 1,
+  Female = 2,
+}
+
+const contactType = [
+  {
+    label: "تلفنی",
+    value: "call",
+  },
+  {
+    label: "متنی",
+    value: "chat",
+  },
+  {
+    label: "تصویری",
+    value: "video",
+  },
+];
+
+export {
+  doctors,
+  provinces,
+  expertises,
+  academicDegrees,
+  departments,
+  Gender,
+  weekDays,
+  contactType,
+};

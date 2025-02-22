@@ -10,7 +10,7 @@ import { theme } from "@/config/theme";
 
 import "./globals.css";
 
-const Vazirmatn_RegularFont = localfont({
+const vazir = localfont({
   src: "../public/fonts/Vazirmatn-Regular.ttf",
 });
 
@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="rtl">
-      <body className={Vazirmatn_RegularFont.className}>
+      <body className={vazir.className}>
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <CacheProvider>
             <ThemeProvider theme={theme}>

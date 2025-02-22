@@ -7,6 +7,9 @@ import rtlPlugin from "stylis-plugin-rtl";
 
 const theme = createTheme({
   direction: "rtl",
+  typography: {
+    fontFamily: "var(--font-vazir)",
+  },
 });
 
 const rtlCache = createCache({
