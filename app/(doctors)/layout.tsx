@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const DoctorsLayout = ({ children }: DoctorsLayoutProps) => {
   return (
-    <main className="p-2 pb-0">
+    <main className="space-y-1 p-2 pb-0">
       <nav className="flex flex-1 items-center justify-end gap-1 px-5">
         <Link
           href="/login"

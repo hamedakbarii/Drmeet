@@ -365,6 +365,24 @@ const contactType = [
   },
 ];
 
+const doctorsFilters = [
+  {
+    id: 1,
+    label: "mostGrade",
+    title: "بیشترین امتیاز",
+  },
+  {
+    id: 2,
+    label: "closestAppointment",
+    title: "نزدیکترین نوبت",
+  },
+  {
+    id: 3,
+    label: "leastTariff",
+    title: "کمترین تعرفه",
+  },
+];
+
 export {
   doctors,
   provinces,
@@ -374,4 +392,5 @@ export {
   Gender,
   weekDays,
   contactType,
+  doctorsFilters,
 };

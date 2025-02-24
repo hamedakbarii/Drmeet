@@ -3,7 +3,7 @@ import Image from "next/image";
 import Grid from "@mui/material/Grid2";
 import { Box } from "@mui/material";
 
-import { ButtonUiKit } from "@/components/ui/buttonUI";
+import { ButtonUI } from "@/components/ui/buttonUI";
 import { SearchInput } from "./searchInput";
 import { SearchResultModal } from "./searchResultModal";
 
@@ -20,22 +20,22 @@ export const Header = ({ doctorName }: HeaderProps) => {
         <Grid className="flex flex-col items-center justify-center gap-2">
           <Image alt="logo" src="/images/drmeet.png" width={200} height={200} />
           <Link href="/doctors" className="inline-block w-full">
-            <ButtonUiKit
+            <ButtonUI
               fullWidth
               className="!shadow-none relative group !bg-[#00DAF5] !text-white border !border-[#00DAF5] hover:!bg-[#09c7e1] !py-2 !text-[15px] !font-semibold !rounded-xl"
             >
               <ICONS.ChevronRight className="size-5 absolute right-4 !opacity-0 group-hover:!opacity-100 !transition-opacity duration-200" />
               نمایش کل پزشکان
-            </ButtonUiKit>
+            </ButtonUI>
           </Link>
           <Link href="/" className="inline-block w-full">
-            <ButtonUiKit
+            <ButtonUI
               fullWidth
               className="!shadow-none relative group !bg-gray-50 hover:!bg-gray-50/70 hover:!text-[#09c7e1] hover:!border-[#09c7e1] !text-[#00DAF5] !border !border-[#00DAF5] !font-semibold !text-[15px] !py-2 !rounded-xl"
             >
               <ICONS.ChevronRight className="size-5 absolute right-4 !opacity-0 group-hover:!opacity-100 !transition-opacity duration-200" />
               نظردهی به پزشک
-            </ButtonUiKit>
+            </ButtonUI>
           </Link>
         </Grid>
       </Grid>

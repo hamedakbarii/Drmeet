@@ -5,7 +5,7 @@ interface IBtnUiKitProps extends ButtonProps {
   children: React.ReactNode | string;
   loading?: boolean;
 }
-export const ButtonUiKit: FC<IBtnUiKitProps> = ({
+export const ButtonUI: FC<IBtnUiKitProps> = ({
   children,
   loading,
   variant,

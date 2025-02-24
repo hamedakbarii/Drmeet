@@ -14,7 +14,7 @@ import qs from "query-string";
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { cn } from "@/lib/cn";
 
-import { ButtonUiKit } from "@/components/ui/buttonUI";
+import { ButtonUI } from "@/components/ui/buttonUI";
 import AutocompleteCustom from "@/components/ui/autoCompleteUI";
 import { TextFieldUI } from "@/components/ui/textFieldUI";
 
@@ -161,7 +161,7 @@ const dispatchFunction = (state: typeof initialState, action: actionType) => {
       return { ...state, minimumTariff: payload as boolean };
 
     default:
-      throw new Error("Invalid Type");
+      return state;
   }
 };
 
@@ -251,7 +251,7 @@ export const FilterSection = () => {
   return (
     <section className="w-full h-[900px] space-y-0.5 border border-gray-300 rounded-lg shadow-xs max-w-lg overflow-hidden">
       <div className="flex items-center justify-between">
-        <ButtonUiKit
+        <ButtonUI
           onClick={() => setShowContactType(false)}
           className={cn(
             "!flex-1/2 text-gray-50 !bg-green-600/60 hover:!bg-green-600 !rounded-none !text-[15px]",
@@ -259,8 +259,8 @@ export const FilterSection = () => {
           )}
         >
           نوبت دهی
-        </ButtonUiKit>
-        <ButtonUiKit
+        </ButtonUI>
+        <ButtonUI
           onClick={() => setShowContactType(true)}
           className={cn(
             "!flex-1/2 text-gray-50 !bg-primary/60 hover:!bg-primary !rounded-none !text-[15px]",
@@ -268,19 +268,19 @@ export const FilterSection = () => {
           )}
         >
           مشاوره آنلاین
-        </ButtonUiKit>
+        </ButtonUI>
       </div>
       {showContactType && (
         <div className="flex items-center justify-center gap-5 mt-1.5 mb-0.5">
           {contactType.map((c) => (
             // TODO: Add Functionality to contactType select
-            <ButtonUiKit
+            <ButtonUI
               key={c.label}
               onClick={() => {}}
               className="!bg-gray-200 !text-slate-700 "
             >
               {c.label}
-            </ButtonUiKit>
+            </ButtonUI>
           ))}
         </div>
       )}
@@ -472,7 +472,7 @@ export const FilterSection = () => {
 
         <div className="w-3/4 flex flex-wrap items-center justify-start gap-2">
           {weekDays.map((g) => (
-            <ButtonUiKit
+            <ButtonUI
               key={g.value}
               onClick={() => handleWorkDayClick(g.value)}
               className={cn(
@@ -481,7 +481,7 @@ export const FilterSection = () => {
               )}
             >
               {g.label}
-            </ButtonUiKit>
+            </ButtonUI>
           ))}
         </div>
       </div>
@@ -530,13 +530,13 @@ export const FilterSection = () => {
       </div>
 
       {/* <div className="w-full flex items-center justify-center">
-          <ButtonUiKit
+          <ButtonUI
             type="button"
             endIcon={<ICONS.Search className="size-5" />}
             className="!bg-primary w-full max-w-[150px] !text-base "
           >
             جستجو
-          </ButtonUiKit>
+          </ButtonUI>
         </div> */}
     </section>
   );
