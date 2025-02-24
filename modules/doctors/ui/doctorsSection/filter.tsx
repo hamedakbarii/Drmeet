@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 
 import { doctorsFilters } from "@/constants/fakeData";
 
-const queryKey = "sortBy";
+export const queryKey = "sortBy";
 
 export const Filter = () => {
   const router = useRouter();

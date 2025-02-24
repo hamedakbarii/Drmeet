@@ -272,7 +272,7 @@ export const FilterSection = () => {
       </div>
       {showContactType && (
         <div className="flex items-center justify-center gap-5 mt-1.5 mb-0.5">
-          {contactType.map((c) => (
+          {contactType.slice(1).map((c) => (
             // TODO: Add Functionality to contactType select
             <ButtonUI
               key={c.label}

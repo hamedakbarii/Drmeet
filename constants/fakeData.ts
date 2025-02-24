@@ -1,3 +1,5 @@
+import { ICONS } from "./icons";
+
 interface IGetIranProvinceResponse {
   id: number;
   name: string;
@@ -69,6 +71,13 @@ const doctors = [
     queueStartPointNumber: 10,
     municipalityDoctorCode: 10,
     defaultRoomId: 10,
+    workExperience: 5,
+    popularityRatePercent: 80,
+    rate: 2,
+    leastWaitingHours: 1,
+    address: "قائمشهر، خیابان ساری، ساختمان آمین 29",
+    freeDate: new Date("2/20/2025"),
+    visitTariff: 100_000,
   },
   {
     id: 2,
@@ -110,6 +119,13 @@ const doctors = [
     queueStartPointNumber: 10,
     municipalityDoctorCode: 10,
     defaultRoomId: 10,
+    workExperience: 12,
+    popularityRatePercent: 90,
+    rate: 1,
+    leastWaitingHours: 1,
+    address: "قائمشهر، خیابان ساری، ساختمان آمین 26",
+    freeDate: new Date("2/15/2025"),
+    visitTariff: 120_000,
   },
   {
     id: 3,
@@ -151,6 +167,13 @@ const doctors = [
     queueStartPointNumber: 10,
     municipalityDoctorCode: 10,
     defaultRoomId: 10,
+    workExperience: 25,
+    popularityRatePercent: 99,
+    rate: 4,
+    leastWaitingHours: 1,
+    address: "ساری خیابان فرهنگ",
+    freeDate: new Date(),
+    visitTariff: 150_000,
   },
   {
     id: 4,
@@ -192,6 +215,13 @@ const doctors = [
     queueStartPointNumber: 10,
     municipalityDoctorCode: 10,
     defaultRoomId: 10,
+    workExperience: 10,
+    popularityRatePercent: 75.6,
+    rate: 3,
+    leastWaitingHours: 1,
+    address: "ساری، قارن",
+    freeDate: new Date(),
+    visitTariff: 80_000,
   },
   {
     id: 5,
@@ -233,6 +263,13 @@ const doctors = [
     queueStartPointNumber: 10,
     municipalityDoctorCode: 10,
     defaultRoomId: 10,
+    workExperience: 15,
+    popularityRatePercent: 80,
+    rate: 5,
+    leastWaitingHours: 1,
+    address: "بابل، کنار میدان شیر و خورشید",
+    freeDate: new Date(),
+    visitTariff: 140_000,
   },
 ];
 
@@ -352,23 +389,31 @@ enum Gender {
 
 const contactType = [
   {
+    label: "حضوری",
+    value: "inPerson",
+    icons: ICONS.Hospital,
+  },
+  {
     label: "تلفنی",
     value: "call",
+    icons: ICONS.Call,
   },
   {
     label: "متنی",
     value: "chat",
+    icons: ICONS.Chat,
   },
   {
     label: "تصویری",
     value: "video",
+    icons: ICONS.Video,
   },
 ];
 
 const doctorsFilters = [
   {
     id: 1,
-    label: "mostGrade",
+    label: "mostRate",
     title: "بیشترین امتیاز",
   },
   {

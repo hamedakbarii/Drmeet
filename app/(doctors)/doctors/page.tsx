@@ -5,16 +5,26 @@ import { DoctorsSection } from "@/modules/doctors/ui/doctorsSection/doctorsSecti
 import { FilterSection } from "@/modules/doctors/ui/filterSection/filterSection";
 import { ErrorBoundary } from "react-error-boundary";
 
-const DoctorsPage = () => {
+interface DoctorPageProps {
+  searchParams: Promise<{
+    sortBy: string | undefined;
+  }>;
+}
+
+const DoctorsPage = async ({ searchParams }: DoctorPageProps) => {
+  const { sortBy } = await searchParams;
+
+  console.log(sortBy)
+
   return (
-    // TODO: Add proper Fallback
+    // TODO: Add proper fallbacks
     <Suspense fallback={<p>Loading....</p>}>
       <ErrorBoundary fallback={<p>Error...</p>}>
         <Grid className="flex items-start justify-start gap-3">
           {/* Filter Section */}
-          <FilterSection />
+          {/* <FilterSection /> */}
           {/* Doctor Data */}
-          <DoctorsSection />
+          <DoctorsSection sortBy={sortBy} />
         </Grid>
       </ErrorBoundary>
     </Suspense>
