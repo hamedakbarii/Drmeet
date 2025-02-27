@@ -4,19 +4,21 @@ import Grid from "@mui/material/Grid2";
 import { Box } from "@mui/material";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
+
 import { SearchInput } from "./searchInput";
 import { SearchResultModal } from "./searchResultModal";
 
 import { ICONS } from "@/constants/icons";
+import { SearchParamsTypes } from "@/constants/types";
 
 interface HeaderProps {
-  doctorName?: string;
+  params: SearchParamsTypes;
 }
 
-export const Header = ({ doctorName }: HeaderProps) => {
+export const Header = ({ params }: HeaderProps) => {
   return (
-    <section className="w-full flex flex-1 !flex-col md:!flex-row justify-between !gap-5 !px-2">
-      <Grid className="w-full md:w-1/2 flex flex-1 items-center justify-center">
+    <section className="w-full flex flex-1 !flex-col lg:!flex-row justify-between !gap-5 !px-2">
+      <Grid className="w-full lg:w-1/2 flex flex-1 items-center justify-center">
         <Grid className="flex flex-col items-center justify-center gap-2">
           <Image alt="logo" src="/images/drmeet.png" width={200} height={200} />
           <Link href="/doctors" className="inline-block w-full">
@@ -39,8 +41,8 @@ export const Header = ({ doctorName }: HeaderProps) => {
           </Link>
         </Grid>
       </Grid>
-      <Grid className="w-full md:w-1/2 md:pl-16">
-        <Box className="bg-[#009BE0] pt-10 md:pt-48 px-10 md:px-24 pb-10 md:pb-14 rounded-[3rem] md:!rounded-b-[3rem] md:!rounded-t-[0rem] text-center h-96 md:h-[40rem]">
+      <Grid className="w-full lg:w-1/2 lg:pl-16">
+        <Box className="bg-[#009BE0] pt-10 lg:pt-48 px-10 lg:px-24 pb-10 lg:pb-14 rounded-[3rem] lg:!rounded-b-[3rem] lg:!rounded-t-[0rem] text-center h-96 lg:h-[40rem]">
           <p className="flex justify-center items-center gap-3 flex-col text-white rounded-lg text-[1rem] lg:text-[1.5rem] mb-10">
             <span> در هر زمان و هر مکان با پزشک خود در ارتباط باشید</span>
             <span className="!font-bold">
@@ -52,8 +54,7 @@ export const Header = ({ doctorName }: HeaderProps) => {
             </span>
           </p>
           <SearchInput />
-
-          <SearchResultModal doctorName={doctorName} />
+          <SearchResultModal params={params} />
         </Box>
       </Grid>
     </section>

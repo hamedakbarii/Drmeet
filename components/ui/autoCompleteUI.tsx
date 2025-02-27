@@ -1,10 +1,11 @@
+"use client";
+
 import { ReactNode, useState } from "react";
 import {
   Autocomplete,
   AutocompleteClasses,
   BaseTextFieldProps,
   FilterOptionsState,
-  InputAdornment,
 } from "@mui/material";
 import { IReactFormHookProps } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
@@ -80,6 +81,13 @@ const AutocompleteCustom = (props: ICustomAutoCompleteProps) => {
     return options.filter((x) =>
       x.label?.toLowerCase().includes(state.inputValue?.toLowerCase())
     );
+  };
+
+  const handleClear = () => {
+    setInputValue("");
+    if (!onChange) return;
+
+    onChange(null);
   };
 
   return (

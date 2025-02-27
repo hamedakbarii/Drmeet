@@ -20,56 +20,21 @@ import { TextFieldUI } from "@/components/ui/textFieldUI";
 
 import { ICONS } from "@/constants/icons";
 import {
+  academicDegreeOptions,
   academicDegrees,
+  allCitiesOptions,
   contactType,
+  departmentOptions,
   departments,
+  expertiseOptions,
   expertises,
   Gender,
+  genders,
+  provinceOptions,
   provinces,
   weekDays,
+  yesNo,
 } from "@/constants/fakeData";
-
-const provinceOptions = provinces.map((p) => ({
-  label: p.name,
-  value: p.id.toString(),
-}));
-
-const expertiseOptions = expertises.map((e) => ({
-  label: e.title,
-  value: e.id.toString(),
-}));
-
-const departmentOptions = departments.map((d) => ({
-  label: d.title,
-  value: d.id.toString(),
-}));
-
-const academicDegreeOptions = academicDegrees.map((a) => ({
-  label: a.title,
-  value: a.id.toString(),
-}));
-
-const genders = [
-  {
-    label: "آقا",
-    value: Gender.Male.toString(),
-  },
-  {
-    label: "خانم",
-    value: Gender.Female.toString(),
-  },
-];
-
-const yesNo = [
-  {
-    label: "بله",
-    value: true,
-  },
-  {
-    label: "خیر",
-    value: false,
-  },
-];
 
 const initialState = {
   doctorName: "",
@@ -176,7 +141,7 @@ export const FilterSection = () => {
 
   const citiesOptions = useMemo(() => {
     const selectedProvince = provinces.find((p) => p.id === +state.province);
-    if (!selectedProvince) return [];
+    if (!selectedProvince) return allCitiesOptions;
 
     return selectedProvince.cities.map((c) => ({
       label: c.name,
@@ -322,7 +287,7 @@ export const FilterSection = () => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">شهر</span>
         <AutocompleteCustom
-          disabled={!!!state.province}
+          disabled={!!!state.province && !!!allSeachParams["city"]}
           className="w-3/4"
           selectOption={citiesOptions}
           placeholder="شهر مورد نظر خود را انتخاب کنید"

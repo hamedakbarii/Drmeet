@@ -1,6 +1,6 @@
 "use client";
 
-import { useOptimistic, useState, useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import toast from "react-hot-toast";
 
 import { ICONS } from "@/constants/icons";

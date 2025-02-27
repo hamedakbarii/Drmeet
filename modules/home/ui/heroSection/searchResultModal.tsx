@@ -1,21 +1,27 @@
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-
 import Link from "next/link";
+import qs from "query-string";
 import { Skeleton } from "@mui/material";
+
 import { GetDoctorResponse } from "@/modules/doctors/service/interface/IDoctor";
 
 import { doctors as fakeDoctors } from "@/constants/fakeData";
+import { SearchParamsTypes } from "@/constants/types";
 
 interface SearchResultModalProps {
-  doctorName?: string;
+  params: SearchParamsTypes;
 }
 
-export const SearchResultModal = ({ doctorName }: SearchResultModalProps) => {
+export const SearchResultModal = ({ params }: SearchResultModalProps) => {
+  const key = Object.keys(params).filter((p) => !!p)[0];
+
+  if (!key) return null;
+
   return (
-    <Suspense key={doctorName} fallback={<SearchResultLoading />}>
+    <Suspense key={key} fallback={<SearchResultLoading />}>
       <ErrorBoundary fallback={<p>مشکلی پیش آمده بعداٌ دوباره امتحان کنید</p>}>
-        <SearchResultModalSuspense doctorName={doctorName} />
+        <SearchResultModalSuspense params={params} />
       </ErrorBoundary>
     </Suspense>
   );
@@ -46,15 +52,26 @@ const SearchResultLoading = () => {
 };
 
 const SearchResultModalSuspense = async ({
-  doctorName,
+  params,
 }: SearchResultModalProps) => {
-  if (!doctorName) return null;
-
   const { doctors: data } = await new Promise<{ doctors: GetDoctorResponse[] }>(
     (resolve) => {
       setTimeout(() => {
         resolve({ doctors: fakeDoctors });
       }, 3000);
+    }
+  );
+
+  const url = qs.stringifyUrl(
+    {
+      url: "/doctors",
+      query: {
+        ...params,
+      },
+    },
+    {
+      skipNull: true,
+      skipEmptyString: true,
     }
   );
 
@@ -78,7 +95,7 @@ const SearchResultModalSuspense = async ({
       ))}
 
       <Link
-        href={`/doctors?doctorName=${doctorName}`}
+        href={url}
         className="text-primary border-2 border-primary px-2 py-1 rounded-lg bg-transparent hover:bg-white/80 hover:text-primary/80 transition-colors ease-in-out duration-300"
       >
         نمایش همه

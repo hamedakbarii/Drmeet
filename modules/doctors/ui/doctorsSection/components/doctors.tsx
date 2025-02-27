@@ -141,12 +141,12 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
             <div className="flex items-center justify-between pl-2.5">
               <div className="flex items-center justify-center gap-2">
                 <Link href={`/reserveTime/${d.id}`}>
-                  <ButtonUI className="!bg-green-600 hover:!bg-green-500 !text-base !px-5 !py-2">
+                  <ButtonUI className="!bg-green-700 hover:!bg-green-600 !text-base !px-5 !py-2">
                     نوبت حضوری
                   </ButtonUI>
                 </Link>
                 <Link href={`/onlineConsultation/${d.id}`}>
-                  <ButtonUI className="!bg-primary hover:!bg-primary/80 !text-base !px-5 !py-2">
+                  <ButtonUI className="!bg-primary-dark hover:!bg-primary !text-base !px-5 !py-2">
                     مشاوره آنلاین
                   </ButtonUI>
                 </Link>

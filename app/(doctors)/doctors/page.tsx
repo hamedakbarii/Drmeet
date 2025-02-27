@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import Grid from "@mui/material/Grid2";
 
-import { DoctorsSection } from "@/modules/doctors/ui/doctorsSection/doctorsSection";
+import { DoctorsSection } from "@/modules/doctors/ui/doctorsSection";
 import { FilterSection } from "@/modules/doctors/ui/filterSection/filterSection";
 
 interface DoctorPageProps {

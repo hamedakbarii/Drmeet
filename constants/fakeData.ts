@@ -428,6 +428,78 @@ const doctorsFilters = [
   },
 ];
 
+const filterOptions = [
+  {
+    label: "نام پزشک",
+    value: "doctorName",
+  },
+  {
+    label: "استان",
+    value: "province",
+  },
+  {
+    label: "شهر",
+    value: "city",
+  },
+  {
+    label: "تخصص",
+    value: "expertise",
+  },
+  {
+    label: "خدمت",
+    value: "serviceName",
+  },
+];
+
+const provinceOptions = provinces.map((p) => ({
+  label: p.name,
+  value: p.id.toString(),
+}));
+
+const allCitiesOptions = provinces
+  .flatMap((p) => p.cities)
+  .map((c) => ({
+    label: c.name,
+    value: c.id.toString(),
+  }));
+
+const expertiseOptions = expertises.map((e) => ({
+  label: e.title,
+  value: e.id.toString(),
+}));
+
+const departmentOptions = departments.map((d) => ({
+  label: d.title,
+  value: d.id.toString(),
+}));
+
+const academicDegreeOptions = academicDegrees.map((a) => ({
+  label: a.title,
+  value: a.id.toString(),
+}));
+
+const genders = [
+  {
+    label: "آقا",
+    value: Gender.Male.toString(),
+  },
+  {
+    label: "خانم",
+    value: Gender.Female.toString(),
+  },
+];
+
+const yesNo = [
+  {
+    label: "بله",
+    value: true,
+  },
+  {
+    label: "خیر",
+    value: false,
+  },
+];
+
 export {
   doctors,
   provinces,
@@ -438,4 +510,12 @@ export {
   weekDays,
   contactType,
   doctorsFilters,
+  filterOptions,
+  provinceOptions,
+  allCitiesOptions,
+  expertiseOptions,
+  departmentOptions,
+  academicDegreeOptions,
+  genders,
+  yesNo,
 };

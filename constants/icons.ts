@@ -8,8 +8,9 @@ import {
   Star,
   ThumbsUp,
   Video,
+  ChevronRight,
+  X,
 } from "lucide-react";
-import { ChevronRight } from "lucide-react";
 
 export const ICONS = {
   Loader: Loader2,
@@ -22,4 +23,5 @@ export const ICONS = {
   Chat: MessageCircle,
   Call: Phone,
   Video,
+  Close: X,
 };

@@ -1,5 +1,5 @@
-import { Doctors } from "./doctors";
-import { Filter } from "./filter";
+import { Doctors } from "./components/doctors";
+import { Filter } from "./components/filter";
 
 interface DoctorsSectionProps {
   sortBy?: string;
