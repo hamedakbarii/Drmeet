@@ -1,9 +1,9 @@
 import { Suspense } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 import Grid from "@mui/material/Grid2";
 
 import { DoctorsSection } from "@/modules/doctors/ui/doctorsSection/doctorsSection";
 import { FilterSection } from "@/modules/doctors/ui/filterSection/filterSection";
-import { ErrorBoundary } from "react-error-boundary";
 
 interface DoctorPageProps {
   searchParams: Promise<{
@@ -14,15 +14,13 @@ interface DoctorPageProps {
 const DoctorsPage = async ({ searchParams }: DoctorPageProps) => {
   const { sortBy } = await searchParams;
 
-  console.log(sortBy)
-
   return (
     // TODO: Add proper fallbacks
     <Suspense fallback={<p>Loading....</p>}>
       <ErrorBoundary fallback={<p>Error...</p>}>
-        <Grid className="flex items-start justify-start gap-3">
+        <Grid className="flex items-start justify-start gap-3 relative z-10 px-4">
           {/* Filter Section */}
-          {/* <FilterSection /> */}
+          <FilterSection />
           {/* Doctor Data */}
           <DoctorsSection sortBy={sortBy} />
         </Grid>

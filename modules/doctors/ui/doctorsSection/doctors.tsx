@@ -55,7 +55,7 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
     <div className="space-y-4">
       {/* Doctor Card */}
       {filterDoctors().map((d) => (
-        <div key={d.id} className="border border-gray-200 rounded-xl py-5">
+        <div key={d.id} className="border border-gray-200 rounded-xl pt-4 pb-2">
           {/* DoctorInfo */}
           <div className="flex items-start justify-between px-4.5">
             {/* DoctorImage and Infos */}
@@ -91,76 +91,70 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
                     کاربران
                   </p>
                 </h4>
-                <h5 className="text-sm text-slate-700 font-semibold">
-                  حداقل زمان انتظار
-                  <span className="text-amber-600 mx-1">
-                    {d.leastWaitingHours.toLocaleString("fa")}
-                  </span>
-                  ساعت
-                </h5>
+                <p className="text-gray-500">
+                  نزدیکترین نوبت حضوری:
+                  <span> {d.freeDate.toLocaleDateString("fa")}</span>
+                  {isToday(d.freeDate) ? (
+                    <span className="text-green-500 mr-1">( نوبت امروز )</span>
+                  ) : null}
+                </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-2">
-              <ButtonUI className="!bg-gray-100 !text-gray-400 hover:!bg-gray-100 hover:!text-gray-700 !transition-colors !ease-in-out duration-300 !min-w-fit !p-1 !shadow-none !rounded-lg">
-                <ICONS.Location className="size-5" />
-              </ButtonUI>
-              <p className="bg-gray-100 text-gray-500 p-0.5 px-3 shadow-none rounded-lg">
-                نزدیک ترین مرکز به شما
-              </p>
+            <div className="flex flex-col justify-between items-end min-h-28">
+              <div className="flex items-center justify-center gap-2">
+                <ButtonUI className="!bg-gray-100 !text-gray-400 hover:!bg-gray-100 hover:!text-gray-700 !transition-colors !ease-in-out duration-300 !min-w-fit !p-1 !shadow-none !rounded-lg">
+                  <ICONS.Location className="size-5" />
+                </ButtonUI>
+                <p className="bg-gray-100 text-gray-500 p-0.5 px-3 shadow-none rounded-lg">
+                  نزدیک ترین مرکز به شما
+                </p>
+              </div>
+
+              {/* ContactType */}
+              <div className="flex items-center justify-end space-x-6 px-1">
+                {contactType.map((c) => (
+                  <div
+                    key={c.value}
+                    className="inline-flex items-start gap-2 text-gray-500"
+                  >
+                    <c.icons className="size-5" />
+                    {c.label}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-          {/* ContactType */}
-          <div className="flex flex-1 items-center justify-end space-x-6 px-5">
-            {contactType.map((c) => (
-              <div
-                key={c.value}
-                className="inline-flex items-start gap-2 text-gray-500"
-              >
-                <c.icons className="size-5" />
-                {c.label}
-              </div>
-            ))}
-          </div>
 
-          <Seperator className="my-4" />
+          <Seperator className="my-2.5" />
 
           <div className="flex items-center justify-between pl-2 pr-5">
             <span className="space-x-2">
               <span className="p-1 bg-gray-100 text-gray-400 rounded-lg">
                 <ICONS.Location className="size-5 inline" />
               </span>
-              <p className="inline text-gray-500">آدرس: {d.address}</p>
+              <p className="inline text-gray-500">
+                آدرس:
+                <span className="text-gray-700"> {d.address}</span>
+              </p>
             </span>
-            <p className="text-gray-600 font-semibold p-0.5 px-3 shadow-none rounded-lg">
-              دسترسی سریع به آدرس
-            </p>
-          </div>
-
-          <Seperator className="my-4" />
-
-          <div className="flex items-center justify-between pl-4.5 pr-6">
-            <p className="text-gray-500">
-              نزدیکترین نوبت حضوری:
-              <span> {d.freeDate.toLocaleDateString("fa")}</span>
-              {isToday(d.freeDate) ? (
-                <span className="text-green-500 mr-1">( نوبت امروز )</span>
-              ) : null}
-            </p>
-
-            <div className="flex items-center justify-center gap-2">
-              <Link href={`/onlineConsultation/${d.id}`}>
-                <ButtonUI className="!bg-green-600 hover:!bg-green-500 !text-base !px-5 !py-2">
-                  مشاوره آنلاین
-                </ButtonUI>
-              </Link>
-              <Link href={`/reserveTime/${d.id}`}>
-                <ButtonUI className="!bg-primary hover:!bg-primary/80 !text-base !px-5 !py-2">
-                  نوبت حضوری
-                </ButtonUI>
-              </Link>
+            <div className="flex items-center justify-between pl-2.5">
+              <div className="flex items-center justify-center gap-2">
+                <Link href={`/reserveTime/${d.id}`}>
+                  <ButtonUI className="!bg-green-600 hover:!bg-green-500 !text-base !px-5 !py-2">
+                    نوبت حضوری
+                  </ButtonUI>
+                </Link>
+                <Link href={`/onlineConsultation/${d.id}`}>
+                  <ButtonUI className="!bg-primary hover:!bg-primary/80 !text-base !px-5 !py-2">
+                    مشاوره آنلاین
+                  </ButtonUI>
+                </Link>
+              </div>
             </div>
           </div>
+
+          {/* <Seperator className="my-2.5" /> */}
         </div>
       ))}
     </div>

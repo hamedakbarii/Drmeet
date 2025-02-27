@@ -206,6 +206,7 @@ export const FilterSection = () => {
         }
       );
 
+      localStorage.setItem("persistentScroll", window.scrollY.toString());
       router.push(url);
     }, 700);
 
@@ -249,12 +250,12 @@ export const FilterSection = () => {
   }, []);
 
   return (
-    <section className="w-full h-[900px] space-y-0.5 border border-gray-300 rounded-lg shadow-xs max-w-lg overflow-hidden">
+    <section className="w-full h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md overflow-hidden">
       <div className="flex items-center justify-between">
         <ButtonUI
           onClick={() => setShowContactType(false)}
           className={cn(
-            "!flex-1/2 text-gray-50 !bg-green-600/60 hover:!bg-green-600 !rounded-none !text-[15px]",
+            "!flex-1/2 text-gray-50 !bg-green-600/60 hover:!bg-green-600 !rounded-none !text-[15px] !shadow-none",
             !showContactType && "!bg-green-600"
           )}
         >
@@ -263,7 +264,7 @@ export const FilterSection = () => {
         <ButtonUI
           onClick={() => setShowContactType(true)}
           className={cn(
-            "!flex-1/2 text-gray-50 !bg-primary/60 hover:!bg-primary !rounded-none !text-[15px]",
+            "!flex-1/2 text-gray-50 !bg-primary/60 hover:!bg-primary !rounded-none !text-[15px] !shadow-none",
             showContactType && "!bg-primary"
           )}
         >
@@ -271,13 +272,13 @@ export const FilterSection = () => {
         </ButtonUI>
       </div>
       {showContactType && (
-        <div className="flex items-center justify-center gap-5 mt-1.5 mb-0.5">
+        <div className="flex items-center justify-center gap-5 my-2">
           {contactType.slice(1).map((c) => (
             // TODO: Add Functionality to contactType select
             <ButtonUI
               key={c.label}
               onClick={() => {}}
-              className="!bg-gray-200 !text-slate-700 "
+              className="!bg-gray-50 !text-slate-700 "
             >
               {c.label}
             </ButtonUI>
@@ -285,7 +286,7 @@ export const FilterSection = () => {
         </div>
       )}
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">نام پزشک</span>
         <TextFieldUI
           InputProps={{
@@ -295,7 +296,7 @@ export const FilterSection = () => {
               </InputAdornment>
             ),
           }}
-          className="!bg-gray-100 w-3/4 border border-gray-300 pr-2 rounded-lg"
+          className="w-3/4 border border-gray-300 pr-2 rounded-lg"
           placeholder="جستجو بر اساس نام پزشک"
           value={state.doctorName ?? ""}
           onChange={(v) => handleSearchQuery(ActionKind.DoctorName, v)}
@@ -303,10 +304,10 @@ export const FilterSection = () => {
         />
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">استان</span>
         <AutocompleteCustom
-          className="!bg-gray-100 w-3/4"
+          className="w-3/4"
           selectOption={provinceOptions}
           value={
             provinceOptions.find((p) => p.value === state.province) ?? null
@@ -318,11 +319,11 @@ export const FilterSection = () => {
         />
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">شهر</span>
         <AutocompleteCustom
           disabled={!!!state.province}
-          className="!bg-gray-100 w-3/4 disabled:!bg-black"
+          className="w-3/4"
           selectOption={citiesOptions}
           placeholder="شهر مورد نظر خود را انتخاب کنید"
           value={citiesOptions.find((c) => c.value === state.city) ?? null}
@@ -333,10 +334,10 @@ export const FilterSection = () => {
         />
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">تخصص</span>
         <AutocompleteCustom
-          className="!bg-gray-100 w-3/4"
+          className="w-3/4"
           selectOption={expertiseOptions}
           placeholder="تخصص مورد نظر خود را انتخاب کنید"
           value={
@@ -349,20 +350,20 @@ export const FilterSection = () => {
         />
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">خدمت</span>
         <TextFieldUI
-          className="!bg-gray-100 w-3/4 border border-gray-300 pr-2 rounded-lg"
+          className="w-3/4 border border-gray-300 pr-2 rounded-lg"
           value={state.serviceName ?? ""}
           onChange={(v) => handleSearchQuery(ActionKind.ServiceName, v)}
           size="small"
         />
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">درجه علمی</span>
         <AutocompleteCustom
-          className="!bg-gray-100 w-3/4"
+          className="w-3/4"
           selectOption={academicDegreeOptions}
           value={
             academicDegreeOptions.find(
@@ -379,10 +380,10 @@ export const FilterSection = () => {
         />
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">نوع مرکز</span>
         <AutocompleteCustom
-          className="!bg-gray-100 w-3/4"
+          className="w-3/4"
           selectOption={departmentOptions}
           placeholder="نوع مرکز مورد نظر خود را انتخاب کنید"
           value={
@@ -395,7 +396,7 @@ export const FilterSection = () => {
         />
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">جنسیت</span>
 
         <div className="w-3/4">
@@ -417,7 +418,7 @@ export const FilterSection = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">پذیرش بیمه</span>
 
         <div className="w-3/4">
@@ -442,7 +443,7 @@ export const FilterSection = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">پذیرش اطفال</span>
 
         <div className="w-3/4">
@@ -467,7 +468,7 @@ export const FilterSection = () => {
         </div>
       </div>
 
-      <div className="flex items-start justify-between p-2 text-slate-600">
+      <div className="flex items-start justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">روزهای کاری</span>
 
         <div className="w-3/4 flex flex-wrap items-center justify-start gap-2">
@@ -476,7 +477,7 @@ export const FilterSection = () => {
               key={g.value}
               onClick={() => handleWorkDayClick(g.value)}
               className={cn(
-                "!bg-gray-200 !text-slate-600 hover:!bg-primary hover:!text-gray-50  !text-sm",
+                "!bg-white !text-slate-600 hover:!bg-primary hover:!text-gray-50  !text-sm",
                 state.workDays?.includes(g.value) && "!bg-primary !text-gray-50"
               )}
             >
@@ -486,7 +487,7 @@ export const FilterSection = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">میزان محبوبیت</span>
         <div className="w-3/4 pr-2">
           <Slider
@@ -499,7 +500,7 @@ export const FilterSection = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">میزان محبوبیت</span>
 
         <div className="w-3/4 pr-2">
@@ -513,7 +514,7 @@ export const FilterSection = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between p-2 text-slate-600">
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">کمترین تعرفه</span>
 
         <div className="w-[77.5%]">
@@ -529,15 +530,15 @@ export const FilterSection = () => {
         </div>
       </div>
 
-      {/* <div className="w-full flex items-center justify-center">
-          <ButtonUI
-            type="button"
-            endIcon={<ICONS.Search className="size-5" />}
-            className="!bg-primary w-full max-w-[150px] !text-base "
-          >
-            جستجو
-          </ButtonUI>
-        </div> */}
+      <div className="w-full flex items-center justify-center">
+        <ButtonUI
+          type="button"
+          endIcon={<ICONS.Search className="size-5" />}
+          className="!bg-primary w-full max-w-xs !text-base "
+        >
+          جستجو
+        </ButtonUI>
+      </div>
     </section>
   );
 };

@@ -36,15 +36,15 @@ export const Filter = () => {
   };
 
   return (
-    <div className="w-full flex items-center bg-gray-100 rounded-xl p-4 gap-5 mb-2">
-      <h6 className="font-thin text-gray-500 hover:cursor-default">
+    <div className="w-full flex items-center bg-gray-100 rounded-xl px-4 py-1 gap-5 text-sm">
+      <h6 className="font-thin text-gray-400 hover:cursor-default">
         ترتیب نمایش
       </h6>
       {doctorsFilters.map((f) => (
         <ButtonUI
           className={cn(
-            "!bg-transparent !shadow-none !text-gray-500 !text-base",
-            sortBy === f.label && "!bg-primary !text-gray-50"
+            "!bg-transparent !shadow-none !text-gray-500 !text-sm",
+            sortBy === f.label && "!bg-white"
           )}
           key={f.id}
           onClick={() => handleSortClick(f.label)}
