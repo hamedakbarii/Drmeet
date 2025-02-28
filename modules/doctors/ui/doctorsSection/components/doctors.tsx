@@ -57,9 +57,9 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
       {filterDoctors().map((d) => (
         <div key={d.id} className="border border-gray-200 rounded-xl pt-4 pb-2">
           {/* DoctorInfo */}
-          <div className="flex items-start justify-between px-4.5">
+          <div className="flex flex-col md:flex-row items-start justify-between px-4.5">
             {/* DoctorImage and Infos */}
-            <div className="flex items-start justify-start gap-3">
+            <div className="w-full md:w-fit flex flex-col md:flex-row items-center md:items-start justify-start gap-3">
               <div className="!space-y-1">
                 <div className="relative">
                   <Image
@@ -101,7 +101,7 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between items-end min-h-28">
+            <div className="w-full md:w-fit flex flex-col md:justify-between items-center md:items-end min-h-28 gap-5 md:gap-0 pt-5 md:pt-0">
               <div className="flex items-center justify-center gap-2">
                 <ButtonUI className="!bg-gray-100 !text-gray-400 hover:!bg-gray-100 hover:!text-gray-700 !transition-colors !ease-in-out duration-300 !min-w-fit !p-1 !shadow-none !rounded-lg">
                   <ICONS.Location className="size-5" />
@@ -128,9 +128,9 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
 
           <Seperator className="my-2.5" />
 
-          <div className="flex items-center justify-between pl-2 pr-5">
+          <div className="flex flex-col md:flex-row items-center justify-between pl-2 pr-5 gap-2 md:gap-0">
             <span className="space-x-2">
-              <span className="p-1 bg-gray-100 text-gray-400 rounded-lg">
+              <span className="p-1 bg-gray-100 text-gray-400 rounded-md">
                 <ICONS.Location className="size-5 inline" />
               </span>
               <p className="inline text-gray-500">
@@ -138,23 +138,25 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
                 <span className="text-gray-700"> {d.address}</span>
               </p>
             </span>
-            <div className="flex items-center justify-between pl-2.5">
-              <div className="flex items-center justify-center gap-2">
-                <Link href={`/reserveTime/${d.id}`}>
-                  <ButtonUI className="!bg-green-700 hover:!bg-green-600 !text-base !px-5 !py-2">
-                    نوبت حضوری
-                  </ButtonUI>
-                </Link>
-                <Link href={`/onlineConsultation/${d.id}`}>
-                  <ButtonUI className="!bg-primary-dark hover:!bg-primary !text-base !px-5 !py-2">
-                    مشاوره آنلاین
-                  </ButtonUI>
-                </Link>
-              </div>
+            <div className="w-full max-w-full md:max-w-[260px] flex flex-col md:flex-row items-center justify-center gap-2">
+              <Link
+                href={`/reserveTime/${d.id}`}
+                className="block w-full md:inline"
+              >
+                <ButtonUI className="w-full md:w-auto !bg-green-700 hover:!bg-green-600 !text-base !px-5 !py-2">
+                  نوبت حضوری
+                </ButtonUI>
+              </Link>
+              <Link
+                href={`/onlineConsultation/${d.id}`}
+                className="block w-full lg:inline"
+              >
+                <ButtonUI className="w-full md:w-auto !bg-primary-dark hover:!bg-primary !text-base !px-5 !py-2">
+                  مشاوره آنلاین
+                </ButtonUI>
+              </Link>
             </div>
           </div>
-
-          {/* <Seperator className="my-2.5" /> */}
         </div>
       ))}
     </div>

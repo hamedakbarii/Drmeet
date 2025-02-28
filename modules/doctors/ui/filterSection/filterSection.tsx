@@ -211,7 +211,7 @@ export const FilterSection = () => {
   }, []);
 
   return (
-    <section className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden">
+    <section className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden pb-2 lg:pb-0">
       <div className="flex items-center justify-between">
         <ButtonUI
           onClick={() => setShowContactType(false)}
