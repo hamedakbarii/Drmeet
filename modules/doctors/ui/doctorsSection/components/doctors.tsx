@@ -112,7 +112,7 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
               </div>
 
               {/* ContactType */}
-              <div className="flex items-center justify-end space-x-6 px-1">
+              <div className="flex items-center justify-center flex-wrap gap-5">
                 {contactType.map((c) => (
                   <div
                     key={c.value}

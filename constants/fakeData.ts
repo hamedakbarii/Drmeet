@@ -411,21 +411,21 @@ const contactType = [
 ];
 
 const doctorsFilters = [
-  {
-    id: 1,
-    label: "mostRate",
-    title: "بیشترین امتیاز",
-  },
+  // {
+  //   id: 1,
+  //   label: "mostRate",
+  //   title: "بیشترین امتیاز",
+  // },
   {
     id: 2,
     label: "closestAppointment",
     title: "نزدیکترین نوبت",
   },
-  {
-    id: 3,
-    label: "leastTariff",
-    title: "کمترین تعرفه",
-  },
+  // {
+  //   id: 3,
+  //   label: "leastTariff",
+  //   title: "کمترین تعرفه",
+  // },
 ];
 
 const filterOptions = [

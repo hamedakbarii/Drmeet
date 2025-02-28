@@ -10,6 +10,7 @@ import {
   Video,
   ChevronRight,
   X,
+  SlidersHorizontal,
 } from "lucide-react";
 
 export const ICONS = {
@@ -24,4 +25,5 @@ export const ICONS = {
   Call: Phone,
   Video,
   Close: X,
+  Filter: SlidersHorizontal,
 };

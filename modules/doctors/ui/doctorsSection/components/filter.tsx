@@ -5,6 +5,8 @@ import qs from "query-string";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
 
+import { DoctorFilterMobile } from "@/modules/doctors/ui/filterSection/doctorFilterModal";
+
 import { cn } from "@/lib/cn";
 
 import { doctorsFilters } from "@/constants/fakeData";
@@ -36,22 +38,25 @@ export const Filter = () => {
   };
 
   return (
-    <div className="w-full flex items-center bg-gray-100 rounded-xl px-4 py-1 gap-5 text-sm">
-      <h6 className="font-thin text-gray-400 hover:cursor-default">
-        ترتیب نمایش
-      </h6>
-      {doctorsFilters.map((f) => (
-        <ButtonUI
-          className={cn(
-            "!bg-transparent !shadow-none !text-gray-500 !text-sm",
-            sortBy === f.label && "!bg-white"
-          )}
-          key={f.id}
-          onClick={() => handleSortClick(f.label)}
-        >
-          {f.title}
-        </ButtonUI>
-      ))}
+    <div className="w-full flex justify-between items-center bg-gray-100 rounded-xl px-4 py-1 gap-5 text-sm">
+      <span>
+        {/* <span className="font-thin text-gray-400 hover:cursor-default">
+          ترتیب نمایش
+        </span> */}
+        {doctorsFilters.map((f) => (
+          <ButtonUI
+            className={cn(
+              "!bg-transparent !shadow-none !text-gray-500 !text-sm",
+              sortBy === f.label && "!bg-white"
+            )}
+            key={f.id}
+            onClick={() => handleSortClick(f.label)}
+          >
+            {f.title}
+          </ButtonUI>
+        ))}
+      </span>
+      <DoctorFilterMobile />
     </div>
   );
 };

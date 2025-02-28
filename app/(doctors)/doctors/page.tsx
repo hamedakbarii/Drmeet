@@ -20,7 +20,9 @@ const DoctorsPage = async ({ searchParams }: DoctorPageProps) => {
       <ErrorBoundary fallback={<p>Error...</p>}>
         <Grid className="flex items-start justify-start gap-3 relative z-10 px-4">
           {/* Filter Section */}
-          <FilterSection />
+          <div className="hidden lg:block w-full max-w-md">
+            <FilterSection />
+          </div>
           {/* Doctor Data */}
           <DoctorsSection sortBy={sortBy} />
         </Grid>

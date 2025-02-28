@@ -21,14 +21,10 @@ import { TextFieldUI } from "@/components/ui/textFieldUI";
 import { ICONS } from "@/constants/icons";
 import {
   academicDegreeOptions,
-  academicDegrees,
   allCitiesOptions,
   contactType,
   departmentOptions,
-  departments,
   expertiseOptions,
-  expertises,
-  Gender,
   genders,
   provinceOptions,
   provinces,
@@ -215,7 +211,7 @@ export const FilterSection = () => {
   }, []);
 
   return (
-    <section className="w-full h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md overflow-hidden">
+    <section className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden">
       <div className="flex items-center justify-between">
         <ButtonUI
           onClick={() => setShowContactType(false)}
@@ -466,7 +462,7 @@ export const FilterSection = () => {
       </div>
 
       <div className="flex items-center justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">میزان محبوبیت</span>
+        <span className="font-semibold text-sm">بیشترین امتیاز</span>
 
         <div className="w-3/4 pr-2">
           <Slider

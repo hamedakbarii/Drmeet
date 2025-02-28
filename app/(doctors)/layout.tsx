@@ -22,6 +22,7 @@ const DoctorsLayout = ({ children }: DoctorsLayoutProps) => {
             alt="logoImg"
             width={60}
             height={60}
+            className="w-auto h-auto"
           />
         </Link>
         <div className="space-x-2">
