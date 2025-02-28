@@ -55,7 +55,7 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
     <div className="space-y-4">
       {/* Doctor Card */}
       {filterDoctors().map((d) => (
-        <div key={d.id} className="border border-gray-200 rounded-xl pt-4 pb-2">
+        <div key={d.id} className="border border-gray-200 rounded-xl py-3">
           {/* DoctorInfo */}
           <div className="flex flex-col md:flex-row items-start justify-between px-4.5">
             {/* DoctorImage and Infos */}
@@ -76,7 +76,7 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
                 </div>
               </div>
 
-              <div className="flex flex-col items-start justify-center gap-1">
+              <div className="flex flex-col items-center md:items-start justify-center gap-1">
                 <h1 className="font-semibold text-slate-700 text-xl">
                   {d.firstName} {d.lastName}
                 </h1>
@@ -91,11 +91,11 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
                     کاربران
                   </p>
                 </h4>
-                <p className="text-gray-500">
+                <p className="text-gray-500 text-center">
                   نزدیکترین نوبت حضوری:
                   <span> {d.freeDate.toLocaleDateString("fa")}</span>
                   {isToday(d.freeDate) ? (
-                    <span className="text-green-500 mr-1">( نوبت امروز )</span>
+                    <span className="inline-block text-green-500 mr-1">( نوبت امروز )</span>
                   ) : null}
                 </p>
               </div>

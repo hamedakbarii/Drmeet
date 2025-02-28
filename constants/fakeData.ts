@@ -421,11 +421,11 @@ const doctorsFilters = [
     label: "closestAppointment",
     title: "نزدیکترین نوبت",
   },
-  // {
-  //   id: 3,
-  //   label: "leastTariff",
-  //   title: "کمترین تعرفه",
-  // },
+  {
+    id: 3,
+    label: "leastTariff",
+    title: "کمترین تعرفه",
+  },
 ];
 
 const filterOptions = [
