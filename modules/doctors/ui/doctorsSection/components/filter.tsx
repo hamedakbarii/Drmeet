@@ -38,7 +38,7 @@ export const Filter = () => {
   };
 
   return (
-    <div className="w-full flex justify-between items-center bg-gray-100 rounded-xl px-4 py-1 gap-5 text-sm">
+    <div className="w-full sticky top-20 z-10 flex justify-between items-center bg-gray-100 rounded-xl px-4 py-1 gap-5 text-sm">
       <span>
         {/* <span className="font-thin text-gray-400 hover:cursor-default">
           ترتیب نمایش

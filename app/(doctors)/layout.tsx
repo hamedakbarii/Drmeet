@@ -23,6 +23,7 @@ const DoctorsLayout = ({ children }: DoctorsLayoutProps) => {
             width={60}
             height={60}
             className="w-auto h-auto"
+            priority
           />
         </Link>
         <div className="space-x-2">

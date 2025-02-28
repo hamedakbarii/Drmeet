@@ -77,9 +77,12 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
               </div>
 
               <div className="flex flex-col items-center md:items-start justify-center gap-1">
-                <h1 className="font-semibold text-slate-700 text-xl">
+                <Link
+                  href={`/doctors/${d.id}`}
+                  className="font-semibold text-slate-500 hover:text-slate-700 transition-colors text-xl"
+                >
                   {d.firstName} {d.lastName}
-                </h1>
+                </Link>
                 <h2 className="text-gray-400">
                   {d.expertise} ({d.workExperience.toLocaleString("fa")} سال
                   تجربه)
@@ -95,7 +98,9 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
                   نزدیکترین نوبت حضوری:
                   <span> {d.freeDate.toLocaleDateString("fa")}</span>
                   {isToday(d.freeDate) ? (
-                    <span className="inline-block text-green-500 mr-1">( نوبت امروز )</span>
+                    <span className="inline-block text-green-500 mr-1">
+                      ( نوبت امروز )
+                    </span>
                   ) : null}
                 </p>
               </div>
