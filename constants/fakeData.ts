@@ -500,6 +500,20 @@ const yesNo = [
   },
 ];
 
+// TODO: Add more routes
+const routes = [
+  {
+    id: 1,
+    label: "درباره ما",
+    icon: ICONS.Info,
+  },
+  {
+    id: 2,
+    label: "تماس با ما",
+    icon: ICONS.Call,
+  },
+];
+
 export {
   doctors,
   provinces,
@@ -518,4 +532,5 @@ export {
   academicDegreeOptions,
   genders,
   yesNo,
+  routes,
 };

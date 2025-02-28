@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
-import { Seperator } from "@/components/ui/seperator";
 
 import { Stars } from "./stars";
 
 import { ICONS } from "@/constants/icons";
 import { contactType, doctors } from "@/constants/fakeData";
+import { Divider } from "@mui/material";
 
 interface DoctorsProps {
   sortBy?: string;
@@ -131,7 +131,7 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
             </div>
           </div>
 
-          <Seperator className="my-2.5" />
+          <Divider className="!w-full !my-2.5" />
 
           <div className="flex flex-col md:flex-row items-center justify-between pl-2 pr-5 gap-2 md:gap-0">
             <span className="space-x-2">

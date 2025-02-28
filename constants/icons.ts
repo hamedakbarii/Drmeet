@@ -11,6 +11,8 @@ import {
   ChevronRight,
   X,
   SlidersHorizontal,
+  Menu,
+  Info,
 } from "lucide-react";
 
 export const ICONS = {
@@ -26,4 +28,6 @@ export const ICONS = {
   Video,
   Close: X,
   Filter: SlidersHorizontal,
+  Menu,
+  Info,
 };
