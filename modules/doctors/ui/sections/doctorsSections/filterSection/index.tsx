@@ -266,6 +266,41 @@ export const FilterSection = () => {
       </div>
 
       <div className="flex items-center justify-between px-2 text-slate-600">
+        <span className="font-semibold text-sm">تخصص</span>
+        <AutocompleteCustom
+          className="w-3/4"
+          selectOption={expertiseOptions}
+          placeholder="تخصص مورد نظر خود را انتخاب کنید"
+          value={
+            expertiseOptions.find((e) => e.value === state.expertise) ?? null
+          }
+          onChange={(option) =>
+            handleSearchQuery(ActionKind.Expertise, option ? option.value : "")
+          }
+          size="small"
+        />
+      </div>
+
+      <div className="flex items-start justify-between px-2 text-slate-600">
+        <span className="font-semibold text-sm">روزهای کاری</span>
+
+        <div className="w-3/4 flex flex-wrap items-center justify-start gap-2">
+          {weekDays.map((g) => (
+            <ButtonUI
+              key={g.value}
+              onClick={() => handleWorkDayClick(g.value)}
+              className={cn(
+                "!bg-white !text-slate-600 hover:!bg-primary hover:!text-gray-50  !text-sm",
+                state.workDays?.includes(g.value) && "!bg-primary !text-gray-50"
+              )}
+            >
+              {g.label}
+            </ButtonUI>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">استان</span>
         <AutocompleteCustom
           className="w-3/4"
@@ -290,22 +325,6 @@ export const FilterSection = () => {
           value={citiesOptions.find((c) => c.value === state.city) ?? null}
           onChange={(option) =>
             handleSearchQuery(ActionKind.City, option ? option.value : "")
-          }
-          size="small"
-        />
-      </div>
-
-      <div className="flex items-center justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">تخصص</span>
-        <AutocompleteCustom
-          className="w-3/4"
-          selectOption={expertiseOptions}
-          placeholder="تخصص مورد نظر خود را انتخاب کنید"
-          value={
-            expertiseOptions.find((e) => e.value === state.expertise) ?? null
-          }
-          onChange={(option) =>
-            handleSearchQuery(ActionKind.Expertise, option ? option.value : "")
           }
           size="small"
         />
@@ -425,25 +444,6 @@ export const FilterSection = () => {
                 />
               }
             />
-          ))}
-        </div>
-      </div>
-
-      <div className="flex items-start justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">روزهای کاری</span>
-
-        <div className="w-3/4 flex flex-wrap items-center justify-start gap-2">
-          {weekDays.map((g) => (
-            <ButtonUI
-              key={g.value}
-              onClick={() => handleWorkDayClick(g.value)}
-              className={cn(
-                "!bg-white !text-slate-600 hover:!bg-primary hover:!text-gray-50  !text-sm",
-                state.workDays?.includes(g.value) && "!bg-primary !text-gray-50"
-              )}
-            >
-              {g.label}
-            </ButtonUI>
           ))}
         </div>
       </div>
