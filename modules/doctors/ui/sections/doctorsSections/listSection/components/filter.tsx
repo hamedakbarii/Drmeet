@@ -5,7 +5,7 @@ import qs from "query-string";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
 
-import { DoctorFilterMobile } from "@/modules/doctors/ui/filterSection/doctorFilterModal";
+import { DoctorFilterMobile } from "../../filterSection/doctorFilterModal";
 
 import { cn } from "@/lib/cn";
 

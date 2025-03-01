@@ -1,4 +1,3 @@
-import { Metadata } from "next";
 import localfont from "next/font/local";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { ThemeProvider } from "@mui/material/styles";
@@ -13,12 +12,6 @@ import "./globals.css";
 const vazir = localfont({
   src: "../public/fonts/Vazirmatn-Regular.ttf",
 });
-
-// TODO: Add proper description
-export const metadata: Metadata = {
-  title: "دکتر میت",
-  description: "currently developing",
-};
 
 export default function RootLayout({
   children,

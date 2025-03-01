@@ -78,6 +78,11 @@ const doctors = [
     address: "قائمشهر، خیابان ساری، ساختمان آمین 29",
     freeDate: new Date("2/20/2025"),
     visitTariff: 100_000,
+    educationHistory: "دکتری پزشکی",
+    knowledgeHistory: "عضو هیئت علمی دانشگاه پیام نور با سابقه 21 سال سابقه",
+    workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
+    location: "تهران",
+    averageWaitingTime: 10,
   },
   {
     id: 2,
@@ -126,6 +131,11 @@ const doctors = [
     address: "قائمشهر، خیابان ساری، ساختمان آمین 26",
     freeDate: new Date("2/15/2025"),
     visitTariff: 120_000,
+    educationHistory: "دکتری روانشناسی",
+    knowledgeHistory: "عضو هیئت علمی دانشگاه پیام نور با سابقه 21 سال سابقه",
+    workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
+    location: "تهران",
+    averageWaitingTime: 15,
   },
   {
     id: 3,
@@ -174,6 +184,11 @@ const doctors = [
     address: "ساری خیابان فرهنگ",
     freeDate: new Date(),
     visitTariff: 150_000,
+    educationHistory: "دکتری جراحی",
+    knowledgeHistory: "عضو هیئت علمی دانشگاه پیام نور با سابقه 21 سال سابقه",
+    workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
+    location: "تهران",
+    averageWaitingTime: 0,
   },
   {
     id: 4,
@@ -222,6 +237,11 @@ const doctors = [
     address: "ساری، قارن",
     freeDate: new Date(),
     visitTariff: 80_000,
+    educationHistory: "دکتری روانشناسی سلامت",
+    knowledgeHistory: "عضو هیئت علمی دانشگاه پیام نور با سابقه 21 سال سابقه",
+    workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
+    location: "تهران",
+    averageWaitingTime: 10,
   },
   {
     id: 5,
@@ -270,6 +290,11 @@ const doctors = [
     address: "بابل، کنار میدان شیر و خورشید",
     freeDate: new Date(),
     visitTariff: 140_000,
+    educationHistory: "دکتری پزشکی",
+    knowledgeHistory: "عضو هیئت علمی دانشگاه پیام نور با سابقه 21 سال سابقه",
+    workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
+    location: "تهران",
+    averageWaitingTime: 20,
   },
 ];
 
@@ -514,6 +539,17 @@ const routes = [
   },
 ];
 
+const doctorSlides = [
+  {
+    src: "/images/mountain.jpg",
+    alt: "mountain",
+  },
+  {
+    src: "/images/profile-banner.png",
+    alt: "banner",
+  },
+];
+
 export {
   doctors,
   provinces,
@@ -533,4 +569,5 @@ export {
   genders,
   yesNo,
   routes,
+  doctorSlides,
 };

@@ -13,6 +13,10 @@ import {
   SlidersHorizontal,
   Menu,
   Info,
+  User2,
+  IdCard,
+  GraduationCap,
+  BookOpen,
 } from "lucide-react";
 
 export const ICONS = {
@@ -30,4 +34,8 @@ export const ICONS = {
   Filter: SlidersHorizontal,
   Menu,
   Info,
+  User: User2,
+  IdCard,
+  Graduation: GraduationCap,
+  Knowledge: BookOpen,
 };

@@ -1,16 +1,28 @@
-import { Metadata } from "next";
-
-import { Navbar } from "@/modules/doctors/ui/doctorsSection/components/navbar";
+import { Navbar } from "@/modules/doctors/ui/sections/navbarSection/navbar";
+import { Metadata, ResolvingMetadata } from "next";
 
 interface DoctorsLayoutProps {
   children: React.ReactNode;
 }
 
 // TODO: Add proper description
-export const metadata: Metadata = {
-  title: "دکتر میت - پزشکان",
-  description: "لیست پزشکان",
-};
+export async function generateMetadata(
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  // optionally access and extend (rather than replace) parent metadata
+  const previousImages = (await parent).openGraph?.images || [];
+
+  return {
+    title: "دکتر میت - پزشکان",
+    description: "لیست پزشکان",
+    openGraph: {
+      images: previousImages,
+    },
+    twitter: {
+      images: previousImages,
+    },
+  };
+}
 
 const DoctorsLayout = ({ children }: DoctorsLayoutProps) => {
   return (

@@ -5,7 +5,7 @@ import { Box, Divider, Drawer, List, useMediaQuery } from "@mui/material";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
 
-import { FilterSection } from "./filterSection";
+import { FilterSection } from ".";
 
 import { ICONS } from "@/constants/icons";
 
