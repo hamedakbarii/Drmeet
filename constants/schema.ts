@@ -13,11 +13,11 @@ const LoginSchema = z
   .object({
     nationalCode: z
       .string()
-      .min(1, "کد ملی خود را ورد کنید")
+      .min(1, "کد ملی خود را وارد کنید")
       .max(10, "کد ملی باید ده رقمی باشد")
       .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
 
-    password: z.string().min(1, "رمز عبور را وارد کنید"),
+    password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
     captchaCode: z.string(),
     captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
   })
@@ -30,4 +30,54 @@ const LoginSchema = z
       message: "مقدار وارد شده با عدد تصویر برابر نیست",
     });
   });
-export { RespondCommentSchema, LoginSchema };
+
+const ForgotPasswordSchema = z
+  .object({
+    authentication: z.object({
+      nationalCode: z
+        .string()
+        .min(1, "کد ملی خود را وارد کنید")
+        .max(10, "کد ملی باید ده رقمی باشد")
+        .refine(
+          (value) => validateNationalCode(value),
+          "کد ملی متعبر نمی‌باشد"
+        ),
+      captchaCode: z.string(),
+      captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
+    }),
+    resetPassword: z.object({
+      confirmCode: z
+        .string({
+          message: "کد تائید الزامیست",
+        })
+        .min(1, "کد تائید را وارد کنید")
+        .max(4, "کد تائید باید 4 رقمی باشد"),
+      password: z.string().min(6, "رمز عبور باید حداقل 6 رقمی باشد"),
+      confirmPassword: z.string().min(6, "رمز عبور باید حداقل 6 رقمی باشد"),
+    }),
+    step: z.number(),
+  })
+  .superRefine(
+    (
+      {
+        authentication: { captcha, captchaCode },
+        resetPassword: { password, confirmPassword },
+      },
+      ctx
+    ) => {
+      if (captcha !== captchaCode)
+        return ctx.addIssue({
+          code: "custom",
+          path: ["authentication", "captcha"],
+          message: "مقدار وارد شده با عدد تصویر برابر نیست",
+        });
+      if (password !== confirmPassword)
+        return ctx.addIssue({
+          code: "custom",
+          path: ["resetPassword", "confirmPassword"],
+          message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+        });
+    }
+  );
+
+export { RespondCommentSchema, LoginSchema, ForgotPasswordSchema };

@@ -27,7 +27,7 @@ export const LoginSection = () => {
             </ButtonUI>
             <div className="hidden lg:block w-0.5 h-4 bg-gray-500" />
             <ButtonUI className="!shadow-none !bg-transparent hover:!bg-gray-50 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
-              <Link href="/forgotPassword">ورود به حساب کاربری</Link>
+              <Link href="/register">ورود به حساب کاربری</Link>
             </ButtonUI>
           </div>
         </div>

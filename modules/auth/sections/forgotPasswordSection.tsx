@@ -13,6 +13,7 @@ export const ForgotPasswordSection = () => {
         <div className="space-y-2 w-full max-w-sm lg:max-w-xs mx-auto">
           <div className="relative w-[100px] h-[120px] mx-auto">
             <Image
+              priority
               src="/images/logo.png"
               alt="logo"
               fill
@@ -31,8 +32,9 @@ export const ForgotPasswordSection = () => {
           </div>
         </div>
         {/* Image section */}
-        <div className="hidden lg:block relative w-[500px] h-[450px]">
+        <div className="hidden lg:block relative w-[500px] h-[350px]">
           <Image
+            priority
             src={"/images/forgetPassword.png"}
             alt="login"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
