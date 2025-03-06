@@ -1,38 +1,48 @@
-"use client";
-
 import Image from "next/image";
-import Carousel from "react-material-ui-carousel";
 import { Paper } from "@mui/material";
 
+import { CarouselProvider } from "@/components/providers/carouselProvider";
+
 import { doctorSlides } from "@/constants/fakeData";
+
+import "react-multi-carousel/lib/styles.css";
+import "../../styles/slider.css";
+
+const responsive = {
+  superLargeDesktop: {
+    breakpoint: { max: 4000, min: 3000 },
+    items: 1,
+  },
+  desktop: {
+    breakpoint: { max: 3000, min: 1024 },
+    items: 1,
+  },
+  tablet: {
+    breakpoint: { max: 1024, min: 464 },
+    items: 1,
+  },
+  mobile: {
+    breakpoint: { max: 464, min: 0 },
+    items: 1,
+  },
+};
 
 // TODO:Check the Crousel functionality in initial page load
 export function DoctorSliderSection() {
   return (
     <section>
-      <Carousel
-        animation="slide"
-        duration={500}
-        autoPlay={false}
-        navButtonsProps={{
-          className: "!bg-primary  hover:!opacity-100 !text-gray-50",
-          style: {
-            transform: "rotateY(180deg)",
-          },
-        }}
-        indicatorContainerProps={{
-          className: "!absolute !bottom-2 z-10 !space-x-1",
-        }}
-        activeIndicatorIconButtonProps={{
-          className: "!text-primary",
-        }}
-        indicatorIconButtonProps={{
-          className: "hover:!text-primary/60",
-        }}
-        className="rounded-xl overflow-hidden"
+      <CarouselProvider
+        responsive={responsive}
+        draggable
+        rtl
+        ssr
+        keyBoardControl
+        swipeable
+        className="rounded-xl"
+        showDots
       >
         {doctorSlides.map((ds, index) => (
-          <Paper key={index} className="relative w-full h-[400px]">
+          <Paper key={index} className="relative w-full h-80 sm:h-[400px]">
             <Image
               src={ds.src}
               fill
@@ -41,7 +51,7 @@ export function DoctorSliderSection() {
             />
           </Paper>
         ))}
-      </Carousel>
+      </CarouselProvider>
     </section>
   );
 }

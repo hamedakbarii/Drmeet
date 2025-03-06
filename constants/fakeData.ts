@@ -83,6 +83,33 @@ const doctors = [
     workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
     location: "تهران",
     averageWaitingTime: 10,
+    services: ["ویزیت", "تست ورزش", "دندان پزشکی", "نوار قلب"],
+    survey: [
+      {
+        id: 1,
+        title: "برخورد مناسب",
+        score: 80,
+      },
+      {
+        id: 2,
+        title: "کیفیت درمان",
+        score: 60,
+      },
+      {
+        id: 3,
+        title: "صرفه اقتصادی",
+        score: 45,
+      },
+      {
+        id: 4,
+        title: "بهبودی بیمار",
+        score: 50,
+      },
+    ],
+    coordination: {
+      lat: 36.46295615824255,
+      lng: 52.86036923198934,
+    },
   },
   {
     id: 2,
@@ -136,6 +163,33 @@ const doctors = [
     workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
     location: "تهران",
     averageWaitingTime: 15,
+    services: ["ویزیت", "تست ورزش", "دندان پزشکی", "نوار قلب"],
+    survey: [
+      {
+        id: 1,
+        title: "برخورد مناسب",
+        score: 80,
+      },
+      {
+        id: 2,
+        title: "کیفیت درمان",
+        score: 60,
+      },
+      {
+        id: 3,
+        title: "صرفه اقتصادی",
+        score: 45,
+      },
+      {
+        id: 4,
+        title: "بهبودی بیمار",
+        score: 50,
+      },
+    ],
+    coordination: {
+      lat: 36.47664,
+      lng: 52.854925,
+    },
   },
   {
     id: 3,
@@ -189,6 +243,33 @@ const doctors = [
     workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
     location: "تهران",
     averageWaitingTime: 0,
+    services: ["ویزیت", "تست ورزش", "دندان پزشکی", "نوار قلب"],
+    survey: [
+      {
+        id: 1,
+        title: "برخورد مناسب",
+        score: 80,
+      },
+      {
+        id: 2,
+        title: "کیفیت درمان",
+        score: 60,
+      },
+      {
+        id: 3,
+        title: "صرفه اقتصادی",
+        score: 45,
+      },
+      {
+        id: 4,
+        title: "بهبودی بیمار",
+        score: 50,
+      },
+    ],
+    coordination: {
+      lat: 36.47664,
+      lng: 52.854925,
+    },
   },
   {
     id: 4,
@@ -242,6 +323,33 @@ const doctors = [
     workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
     location: "تهران",
     averageWaitingTime: 10,
+    services: ["ویزیت", "تست ورزش", "دندان پزشکی", "نوار قلب"],
+    survey: [
+      {
+        id: 1,
+        title: "برخورد مناسب",
+        score: 80,
+      },
+      {
+        id: 2,
+        title: "کیفیت درمان",
+        score: 60,
+      },
+      {
+        id: 3,
+        title: "صرفه اقتصادی",
+        score: 45,
+      },
+      {
+        id: 4,
+        title: "بهبودی بیمار",
+        score: 50,
+      },
+    ],
+    coordination: {
+      lat: 36.47664,
+      lng: 52.854925,
+    },
   },
   {
     id: 5,
@@ -295,6 +403,33 @@ const doctors = [
     workPlaces: ["شهید مدرس", "رازی", "ولی عصر"],
     location: "تهران",
     averageWaitingTime: 20,
+    services: ["ویزیت", "تست ورزش", "دندان پزشکی", "نوار قلب"],
+    survey: [
+      {
+        id: 1,
+        title: "برخورد مناسب",
+        score: 80,
+      },
+      {
+        id: 2,
+        title: "کیفیت درمان",
+        score: 60,
+      },
+      {
+        id: 3,
+        title: "صرفه اقتصادی",
+        score: 45,
+      },
+      {
+        id: 4,
+        title: "بهبودی بیمار",
+        score: 50,
+      },
+    ],
+    coordination: {
+      lat: 36.47664,
+      lng: 52.854925,
+    },
   },
 ];
 
@@ -550,6 +685,90 @@ const doctorSlides = [
   },
 ];
 
+const doctorComments = [
+  {
+    id: 1,
+    doctorId: 1,
+    user: {
+      id: 1,
+      firstName: "علی",
+      lastName: "علوی",
+      picture: "/images/doctorAvatar/men.png",
+    },
+    comment:
+      "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد",
+    createDate: new Date(),
+    isPositive: true,
+    likes: 5,
+    isLiked: false,
+    responses: [],
+  },
+  {
+    id: 2,
+    doctorId: 1,
+    user: {
+      id: 1,
+      firstName: "علی",
+      lastName: "علوی",
+      picture: "/images/doctorAvatar/men.png",
+    },
+    comment: "این پیغام آزمایشیست",
+    createDate: new Date("3/1/2025"),
+    isPositive: false,
+    likes: 10,
+    isLiked: true,
+    responses: [],
+  },
+  {
+    id: 3,
+    doctorId: 1,
+    user: {
+      id: 1,
+      firstName: "علی",
+      lastName: "علوی",
+      picture: "/images/doctorAvatar/men.png",
+    },
+    comment: "تست",
+    createDate: new Date("2/20/2025"),
+    isPositive: true,
+    likes: 35,
+    isLiked: false,
+    responses: [],
+  },
+  {
+    id: 4,
+    doctorId: 2,
+    user: {
+      id: 1,
+      firstName: "علی",
+      lastName: "علوی",
+      picture: "/images/doctorAvatar/men.png",
+    },
+    comment: "تست",
+    createDate: new Date("2/20/2025"),
+    isPositive: true,
+    likes: 35,
+    isLiked: true,
+    responses: [],
+  },
+  {
+    id: 4,
+    doctorId: 3,
+    user: {
+      id: 1,
+      firstName: "علی",
+      lastName: "علوی",
+      picture: "/images/doctorAvatar/men.png",
+    },
+    comment: "تست",
+    createDate: new Date("2/20/2025"),
+    isPositive: true,
+    likes: 35,
+    isLiked: false,
+    responses: [],
+  },
+];
+
 export {
   doctors,
   provinces,
@@ -570,4 +789,5 @@ export {
   yesNo,
   routes,
   doctorSlides,
+  doctorComments,
 };

@@ -49,3 +49,8 @@ export interface GetDoctorResponse {
 interface ISpecializedModules {
   [key: string]: string;
 }
+
+export type FakeApiCallResponse = {
+  message: string | null;
+  errors: string | null;
+};

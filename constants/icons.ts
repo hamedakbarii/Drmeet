@@ -17,6 +17,16 @@ import {
   IdCard,
   GraduationCap,
   BookOpen,
+  ThumbsDown,
+  Heart,
+  Forward,
+  Share2,
+  Copy,
+  CopyCheck,
+  Send,
+  Eye,
+  EyeOff,
+  RefreshCw,
 } from "lucide-react";
 
 export const ICONS = {
@@ -25,6 +35,7 @@ export const ICONS = {
   Search,
   Star,
   ThumbsUp,
+  ThumbsDown,
   Location: MapPin,
   Hospital,
   Chat: MessageCircle,
@@ -38,4 +49,13 @@ export const ICONS = {
   IdCard,
   Graduation: GraduationCap,
   Knowledge: BookOpen,
+  Heart,
+  Share: Share2,
+  Forward,
+  Copy,
+  CopyCheck,
+  Send,
+  Eye,
+  EyeOff,
+  Refresh: RefreshCw,
 };

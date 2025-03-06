@@ -8,12 +8,13 @@ interface HomeLayoutProps {
 export const metadata: Metadata = {
   title: "دکتر میت",
   description: "currently developing",
-  openGraph: {
-    images: ["/images/logo.png"],
-  },
-  twitter: {
-    images: ["/images/logo.png"],
-  },
+  applicationName:"drMeet"
+  // openGraph: {
+  //   images: ["/images/logo.png"],
+  // },
+  // twitter: {
+  //   images: ["/images/logo.png"],
+  // },
 };
 
 const HomeLayout = ({ children }: HomeLayoutProps) => {

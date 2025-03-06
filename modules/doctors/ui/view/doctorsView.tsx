@@ -8,7 +8,7 @@ interface DoctorsViewProps {
 
 export const DoctorsView = ({ sortBy }: DoctorsViewProps) => {
   return (
-    <main className="flex items-start justify-start gap-3 z-10 px-4">
+    <div className="flex items-start justify-start gap-3 z-10 px-4">
       {/* Filter Section */}
       <section className="hidden lg:block sticky right-0 top-20 w-full max-w-md">
         <FilterSection />
@@ -18,6 +18,6 @@ export const DoctorsView = ({ sortBy }: DoctorsViewProps) => {
         <Filter />
         <Doctors sortBy={sortBy} />
       </section>
-    </main>
+    </div>
   );
 };

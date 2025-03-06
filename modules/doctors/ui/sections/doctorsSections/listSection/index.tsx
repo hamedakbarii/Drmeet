@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
 
-import { Stars } from "./components/stars";
+import { Stars } from "../../../../../../components/ui/stars";
 
 import { ICONS } from "@/constants/icons";
 import { contactType, doctors } from "@/constants/fakeData";

@@ -1,6 +1,7 @@
-import { Metadata, ResolvingMetadata } from "next";
+import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
 import { DoctorView } from "@/modules/doctors/ui/view/doctorView";
+
 import { doctors } from "@/constants/fakeData";
 
 interface DoctorPageProps {
@@ -12,7 +13,7 @@ interface DoctorPageProps {
 export async function generateMetadata(
   { params }: DoctorPageProps,
   parent: ResolvingMetadata
-): Promise<Metadata> {
+): Promise<Metadata | ResolvedMetadata> {
   // read route params
   const { doctorId } = await params;
 
@@ -24,9 +25,12 @@ export async function generateMetadata(
 
   // optionally access and extend (rather than replace) parent metadata
   const previousImages = (await parent).openGraph?.images || [];
+  const appName = (await parent).applicationName;
 
   return {
     title: `دکتر ${doctor.firstName} ${doctor.lastName}`,
+    description: `صفحه دکتر ${doctor.firstName} ${doctor.lastName}`,
+    applicationName: appName,
     openGraph: {
       images: [doctor.picture ?? "", ...previousImages],
     },

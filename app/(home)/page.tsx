@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import Grid from "@mui/material/Grid2";
 
-import { Header } from "@/modules/home/ui/heroSection/header";
+import { HomeView } from "@/modules/home/ui/view/homeView";
 
 import { SearchParamsTypes } from "@/constants/types";
 
@@ -13,15 +12,11 @@ interface HomeProps {
 const Home = async ({ searchParams }: HomeProps) => {
   const params = await searchParams;
 
-  // const { data } = await DoctorServices.get({ doctorName });
-
   return (
     // TODO: Add proper fallbacks
     <Suspense fallback={<p>Loading....</p>}>
       <ErrorBoundary fallback={<p>Error...</p>}>
-        <Grid container columns={2}>
-          <Header params={params} />
-        </Grid>
+        <HomeView searchParams={params} />
       </ErrorBoundary>
     </Suspense>
   );

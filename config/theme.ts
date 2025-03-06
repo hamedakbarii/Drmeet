@@ -10,6 +10,9 @@ const theme = createTheme({
   typography: {
     fontFamily: "var(--font-vazir)",
   },
+  palette: {
+    mode: "light",
+  },
 });
 
 const rtlCache = createCache({
