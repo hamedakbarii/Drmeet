@@ -34,6 +34,7 @@ export const LoginSection = () => {
         {/* Image section */}
         <div className="hidden lg:block relative w-[500px] h-[450px]">
           <Image
+            priority
             src={"/images/login.png"}
             alt="login"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"

@@ -22,6 +22,7 @@
     "leaflet": "^1.9.4",
     "leaflet-defaulticon-compatibility": "^0.1.2",
     "lucide-react": "^0.475.0",
+    "mui-one-time-password-input": "^3.0.2",
     "next": "15.1.6",
     "query-string": "^9.1.1",
     "react": "^19.0.0",

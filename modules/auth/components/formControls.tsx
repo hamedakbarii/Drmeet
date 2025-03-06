@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import * as z from "zod";
 import { MouseEvent } from "react";
@@ -6,8 +6,9 @@ import { useFormContext } from "react-hook-form";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
 
-import { AuthenticationStep } from "./authenticationStep";
+import { SmsVerification } from "./smsVerification";
 import { ResetPasswordStep } from "./resetPasswordStep";
+import { AuthenticationStep } from "./authenticationStep";
 
 import { ForgotPasswordSchema } from "@/constants/schema";
 
@@ -15,12 +16,14 @@ type StepNamesType = keyof Omit<z.infer<typeof ForgotPasswordSchema>, "step">;
 
 export const steps: { [key in StepNamesType]: React.ReactNode } = {
   authentication: <AuthenticationStep />,
+  smsVerification: <SmsVerification />,
   resetPassword: <ResetPasswordStep />,
 };
 
 export const STEPS_TO_STEP_NAMES: { [key: number]: StepNamesType } = {
   1: "authentication",
-  2: "resetPassword",
+  2: "smsVerification",
+  3: "resetPassword",
 };
 export const FormControls = () => {
   const { setValue, trigger, getFieldState, getValues } =

@@ -45,13 +45,15 @@ const ForgotPasswordSchema = z
       captchaCode: z.string(),
       captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
     }),
-    resetPassword: z.object({
+    smsVerification: z.object({
       confirmCode: z
         .string({
           message: "کد تائید الزامیست",
         })
         .min(1, "کد تائید را وارد کنید")
         .max(4, "کد تائید باید 4 رقمی باشد"),
+    }),
+    resetPassword: z.object({
       password: z.string().min(6, "رمز عبور باید حداقل 6 رقمی باشد"),
       confirmPassword: z.string().min(6, "رمز عبور باید حداقل 6 رقمی باشد"),
     }),
