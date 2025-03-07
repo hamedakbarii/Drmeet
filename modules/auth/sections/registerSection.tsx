@@ -22,9 +22,11 @@ export const RegisterSection = () => {
           </div>
           <RegisterForm />
           <div className="flex flex-row items-center justify-between">
-            <ButtonUI className="!shadow-none !bg-transparent hover:!bg-gray-50 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
-              <Link href="/login">ورود</Link>
-            </ButtonUI>
+            <Link href="/login">
+              <ButtonUI className="!shadow-none !bg-transparent hover:!bg-gray-50 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
+                ورود
+              </ButtonUI>
+            </Link>
           </div>
         </div>
         {/* Image section */}

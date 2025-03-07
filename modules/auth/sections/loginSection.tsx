@@ -7,7 +7,7 @@ import { LoginForm } from "../components/loginForm";
 
 export const LoginSection = () => {
   return (
-    <div className="bg-white  w-full max-w-sm md:max-w-xl lg:max-w-4xl xl:max-w-4xl 2xl:max-w-6xl rounded-xl p-3 shadow-xl">
+    <div className="bg-white w-full max-w-sm md:max-w-xl lg:max-w-4xl xl:max-w-4xl 2xl:max-w-6xl rounded-xl p-3 shadow-xl">
       <div className="flex items-center justify-between">
         {/* Form section */}
         <div className="space-y-2 w-full max-w-sm lg:max-w-xs mx-auto">
@@ -22,13 +22,17 @@ export const LoginSection = () => {
           </div>
           <LoginForm />
           <div className="flex flex-row items-center justify-between">
-            <ButtonUI className="!shadow-none !bg-transparent hover:!bg-gray-50 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
-              <Link href="/forgotPassword">بازیابی رمز عبور</Link>
-            </ButtonUI>
+            <Link href="/forgotPassword">
+              <ButtonUI className="!shadow-none !bg-transparent hover:!bg-gray-50 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
+                بازیابی رمز عبور
+              </ButtonUI>
+            </Link>
             <div className="hidden lg:block w-0.5 h-4 bg-gray-500" />
-            <ButtonUI className="!shadow-none !bg-transparent hover:!bg-gray-50 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
-              <Link href="/register">ورود به حساب کاربری</Link>
-            </ButtonUI>
+            <Link href="/register">
+              <ButtonUI className="!shadow-none !bg-transparent hover:!bg-gray-50 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
+                ورود به حساب کاربری
+              </ButtonUI>
+            </Link>
           </div>
         </div>
         {/* Image section */}

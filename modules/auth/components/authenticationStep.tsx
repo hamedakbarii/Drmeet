@@ -27,6 +27,7 @@ export const AuthenticationStep = () => {
   const handleRefresh = () => {
     resetField("authentication.captcha");
     setValue("authentication.captchaCode", randomNumberGenerator());
+    setCheck(null);
   };
 
   console.log(errors);

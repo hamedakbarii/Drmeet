@@ -18,11 +18,14 @@ export const ForgotPasswordForm = () => {
         captcha: "",
         captchaCode: randomNumberGenerator(),
       },
-      resetPassword: {
+      smsVerification: {
         confirmCode: "",
+      },
+      resetPassword: {
         password: "",
         confirmPassword: "",
       },
+
       step: 1,
     },
     mode: "onChange",
