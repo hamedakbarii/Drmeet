@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import * as z from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,6 +34,8 @@ export const LoginForm = () => {
     },
     resolver: zodResolver(LoginSchema),
   });
+  const [isPending, startTransition] = useTransition();
+  const controller = new AbortController();
 
   const [check, setCheck] = useState<boolean | null>(null);
 
@@ -49,6 +51,10 @@ export const LoginForm = () => {
     }
   };
 
+  useEffect(() => {
+    return () => controller.abort();
+  }, []);
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
       <Grid>
@@ -59,6 +65,7 @@ export const LoginForm = () => {
           render={({ field }) => (
             <TextFieldUI
               {...field}
+              disabled={isPending}
               id="nationalCode"
               type="number"
               placeholder="کد ملی خود را وارد کنید"
@@ -82,6 +89,7 @@ export const LoginForm = () => {
             <div className="relative">
               <PasswordField
                 {...field}
+                disabled={isPending}
                 id="password"
                 autoComplete="current-password"
                 placeholder="رمز عبور خود را وارد کنید"
@@ -104,6 +112,7 @@ export const LoginForm = () => {
           control={control}
           render={({ field }) => (
             <Captcha
+              disabled={isPending}
               captcha={field.value}
               setCaptcha={field.onChange}
               check={check}
@@ -124,6 +133,7 @@ export const LoginForm = () => {
 
       <Grid className="my-10">
         <ButtonUI
+          disabled={isPending}
           type="submit"
           fullWidth
           className="!bg-primary-dark hover:!bg-primary !text-base !py-2 !rounded-lg"
