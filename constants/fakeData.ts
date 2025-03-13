@@ -1,34 +1,11 @@
 import { ICONS } from "./icons";
-
-interface IGetIranProvinceResponse {
-  id: number;
-  name: string;
-  cities: ICitiesList[];
-}
-
-interface ICitiesList {
-  id: number;
-  name: string;
-}
-
-interface ExpertiseResponse {
-  id: number;
-  title: string;
-  customCodeId: number;
-  customCode: string;
-  specializedModules: any;
-}
-
-interface IResGetDepartments {
-  id: number;
-  title: string;
-  callServiceHost?: string;
-}
-
-interface IAcademicDegree {
-  id: number;
-  title: string;
-}
+import {
+  ExpertiseResponse,
+  Gender,
+  IAcademicDegree,
+  IGetIranProvinceResponse,
+  IResGetDepartments,
+} from "./types";
 
 const doctors = [
   {
@@ -542,10 +519,20 @@ const weekDays = [
   },
 ];
 
-enum Gender {
-  Male = 1,
-  Female = 2,
-}
+const months = [
+  "فروردین",
+  "اردیبهشت",
+  "خرداد",
+  "تیر",
+  "مرداد",
+  "شهریور",
+  "مهر",
+  "آبان",
+  "آذر",
+  "دی",
+  "بهمن",
+  "اسفند",
+];
 
 const contactType = [
   {
@@ -769,6 +756,25 @@ const doctorComments = [
   },
 ];
 
+const insuranceOptions = [
+  {
+    label: "آزاد",
+    value: "1",
+  },
+  {
+    label: "ملت",
+    value: "2",
+  },
+  {
+    label: "شهرداری",
+    value: "3",
+  },
+  {
+    label: "پاسارگاد",
+    value: "4",
+  },
+];
+
 export {
   doctors,
   provinces,
@@ -777,6 +783,7 @@ export {
   departments,
   Gender,
   weekDays,
+  months,
   contactType,
   doctorsFilters,
   filterOptions,
@@ -790,4 +797,5 @@ export {
   routes,
   doctorSlides,
   doctorComments,
+  insuranceOptions,
 };

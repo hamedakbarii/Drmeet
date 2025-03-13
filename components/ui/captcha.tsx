@@ -10,6 +10,7 @@ import { ButtonUI } from "./buttonUI";
 import { ICONS } from "@/constants/icons";
 
 interface CaptchaProps {
+  disabled?: boolean;
   captcha: string;
   randomString: string;
   check: boolean | null;
@@ -19,6 +20,7 @@ interface CaptchaProps {
 }
 
 export const Captcha = ({
+  disabled,
   captcha,
   randomString,
   check,
@@ -49,8 +51,9 @@ export const Captcha = ({
       <div>
         <FormLabel htmlFor="captchaCode">کد امنیتی</FormLabel>
         <input
+          disabled={disabled}
           id="captchaCode"
-          type="text"
+          type="number"
           placeholder="کد امنیتی را وارد کنید"
           value={captcha}
           onChange={handleChange}

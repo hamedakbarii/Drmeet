@@ -1,6 +1,6 @@
 "use client";
 
-import { HeroSection } from "../sections/heroSection";
+import { HeroSection } from "../sections/heroSection/heroSection";
 
 import { SearchParamsTypes } from "@/constants/types";
 

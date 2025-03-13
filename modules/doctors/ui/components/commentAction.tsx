@@ -108,13 +108,13 @@ export const CommentAction = ({
             type="button"
             disabled={isPending}
             onClick={handleLike}
-            className="cursor-pointer text-rose-500 disabled:text-rose-500/50 disabled:cursor-not-allowed"
+            className="cursor-pointer disabled:cursor-not-allowed"
           >
             <ICONS.Heart
               className={cn(
                 "size-5.5",
-                isUserLiked &&
-                  (isPending ? "fill-rose-500/50" : "fill-rose-500")
+                isUserLiked && "fill-rose-500 text-rose-500",
+                isPending && "fill-rose-500/50 text-rose-500/25"
               )}
             />
           </button>

@@ -27,6 +27,18 @@ import {
   Eye,
   EyeOff,
   RefreshCw,
+  House,
+  AlarmClockCheck,
+  ArrowRightToLine,
+  ArrowLeftToLine,
+  LogOut,
+  Bell,
+  BellRing,
+  Wallet,
+  ChartNoAxesColumn,
+  Droplet,
+  History,
+  HeartPulse
 } from "lucide-react";
 
 export const ICONS = {
@@ -58,4 +70,16 @@ export const ICONS = {
   Eye,
   EyeOff,
   Refresh: RefreshCw,
+  House,
+  ClockCheck: AlarmClockCheck,
+  Collapse: ArrowRightToLine,
+  Open: ArrowLeftToLine,
+  LogOut,
+  Notification: Bell,
+  HasNotification: BellRing,
+  Wallet,
+  BarChart: ChartNoAxesColumn,
+  Drop: Droplet,
+  History,
+  HeartPulse
 };

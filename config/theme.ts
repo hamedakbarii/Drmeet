@@ -4,6 +4,7 @@ import { createTheme } from "@mui/material/styles";
 import createCache from "@emotion/cache";
 import { prefixer } from "stylis";
 import rtlPlugin from "stylis-plugin-rtl";
+import type {} from "@mui/x-charts/themeAugmentation";
 
 const theme = createTheme({
   direction: "rtl",

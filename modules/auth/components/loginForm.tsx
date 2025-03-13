@@ -1,21 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import * as z from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import { FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
+import toast from "react-hot-toast";
 
 import { randomNumberGenerator } from "@/lib/randomNumberGenerator";
+import { wait } from "@/lib/wait";
 
 import { TextFieldUI } from "@/components/ui/textFieldUI";
 import { ButtonUI } from "@/components/ui/buttonUI";
 import { Captcha } from "@/components/ui/captcha";
+import { PasswordField } from "@/components/ui/passwordField";
 
 import { LoginSchema } from "@/constants/schema";
-import { PasswordField } from "@/components/ui/passwordField";
+import { ICONS } from "@/constants/icons";
 
 export const LoginForm = () => {
   const {
@@ -34,6 +38,9 @@ export const LoginForm = () => {
     },
     resolver: zodResolver(LoginSchema),
   });
+  const [isPending, startTransition] = useTransition();
+  const router = useRouter();
+  const controller = new AbortController();
 
   const [check, setCheck] = useState<boolean | null>(null);
 
@@ -43,11 +50,21 @@ export const LoginForm = () => {
   };
   const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
     try {
-      console.log(values);
+      startTransition(async () => {
+        console.log(values);
+        await wait(2000);
+
+        toast.success("عملیات با موفقیت انجام شد");
+        router.replace("/dashboard");
+      });
     } catch (error) {
       console.log("ERROR_IN_LOGIN_FORM", error);
     }
   };
+
+  useEffect(() => {
+    return () => controller.abort();
+  }, []);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
@@ -59,6 +76,8 @@ export const LoginForm = () => {
           render={({ field }) => (
             <TextFieldUI
               {...field}
+              autoFocus
+              disabled={isPending}
               id="nationalCode"
               type="number"
               placeholder="کد ملی خود را وارد کنید"
@@ -82,6 +101,7 @@ export const LoginForm = () => {
             <div className="relative">
               <PasswordField
                 {...field}
+                disabled={isPending}
                 id="password"
                 autoComplete="current-password"
                 placeholder="رمز عبور خود را وارد کنید"
@@ -104,6 +124,7 @@ export const LoginForm = () => {
           control={control}
           render={({ field }) => (
             <Captcha
+              disabled={isPending}
               captcha={field.value}
               setCaptcha={field.onChange}
               check={check}
@@ -124,11 +145,16 @@ export const LoginForm = () => {
 
       <Grid className="my-10">
         <ButtonUI
+          disabled={isPending}
           type="submit"
           fullWidth
-          className="!bg-primary-dark hover:!bg-primary !text-base !py-2 !rounded-lg"
+          className="!bg-primary-dark  hover:!bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !text-base !py-2 !rounded-lg"
         >
-          ورود
+          {isPending ? (
+            <ICONS.Loader className="size-5 animate-spin" />
+          ) : (
+            "ورود"
+          )}
         </ButtonUI>
       </Grid>
     </form>

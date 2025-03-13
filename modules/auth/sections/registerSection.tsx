@@ -7,37 +7,39 @@ import { RegisterForm } from "../components/registerForm";
 
 export const RegisterSection = () => {
   return (
-    <div className="bg-white min-h-44 w-full max-w-sm md:max-w-xl lg:max-w-4xl xl:max-w-4xl 2xl:max-w-6xl rounded-xl p-3 shadow-xl">
-      <div className="flex items-center justify-between">
-        {/* Form section */}
-        <div className="space-y-2 w-full max-w-sm lg:max-w-xs mx-auto">
-          <div className="relative w-[100px] h-[120px] mx-auto">
-            <Image
-              priority
-              src="/images/logo.png"
-              alt="logo"
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
-            />
-          </div>
-          <RegisterForm />
-          <div className="flex flex-row items-center justify-between">
-            <ButtonUI className="!shadow-none !bg-transparent hover:!bg-gray-50 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
-              <Link href="/login">ورود</Link>
-            </ButtonUI>
-          </div>
-        </div>
-        {/* Image section */}
-        <div className="hidden lg:block relative w-[380px] h-[300px]">
+    <div className="flex items-center justify-between h-full">
+      {/* Form section */}
+      <div className="flex flex-col gap-5 lg:gap-10 h-full w-full max-w-sm lg:max-w-lg mx-auto">
+        <div className="relative w-[100px] h-[120px] mx-auto">
           <Image
+            loading="eager"
             priority
-            src={"/images/online-medical.png"}
-            alt="login"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+            src="/images/logo.png"
+            alt="logo"
             fill
-            className="object-fill"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />
         </div>
+        <RegisterForm />
+        <div className="flex justify-center lg:justify-start w-full mt-auto">
+          <Link href="/login" className="w-full lg:w-fit">
+            <ButtonUI className="!w-full lg:!w-fit !shadow-none !bg-transparent hover:!bg-gray-100 !text-primary-dark hover:!text-primary !text-sm !px-5 !py-2">
+              ورود
+            </ButtonUI>
+          </Link>
+        </div>
+      </div>
+      {/* Image section */}
+      <div className="hidden lg:block relative w-[500px] h-[450px]">
+        <Image
+          loading="eager"
+          priority
+          src={"/images/online-medical.png"}
+          alt="login"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+          fill
+          className="object-fill"
+        />
       </div>
     </div>
   );

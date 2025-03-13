@@ -13,6 +13,8 @@ export const BlogItem = ({ doctor }: BlogItemProps) => {
     <div className="bg-gray-50 shadow-sm w-full sm:max-w-[280] rounded-xl overflow-hidden space-y-3 pb-2">
       <div className="relative sm:w-[280px] h-44">
         <Image
+          loading="eager"
+          priority
           src={"/images/noPhoto.png"}
           alt="noPhoto"
           fill

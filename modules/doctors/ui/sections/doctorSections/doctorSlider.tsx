@@ -44,6 +44,8 @@ export function DoctorSliderSection() {
         {doctorSlides.map((ds, index) => (
           <Paper key={index} className="relative w-full h-80 sm:h-[400px]">
             <Image
+              loading="eager"
+              priority
               src={ds.src}
               fill
               alt={ds.alt}

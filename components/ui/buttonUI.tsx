@@ -1,3 +1,5 @@
+"use client"
+
 import { Button, ButtonProps, CircularProgress } from "@mui/material";
 import { FC } from "react";
 

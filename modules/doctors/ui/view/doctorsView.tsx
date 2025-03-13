@@ -1,4 +1,4 @@
-import { Filter } from "@/modules/doctors/ui/sections/doctorsSections/listSection/components/filter";
+import { Filter } from "@/modules/doctors/ui/components/filter";
 import { Doctors } from "@/modules/doctors/ui/sections/doctorsSections/listSection";
 import { FilterSection } from "@/modules/doctors/ui/sections/doctorsSections/filterSection";
 

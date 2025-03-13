@@ -1,6 +1,7 @@
 import * as z from "zod";
 
 import { validateNationalCode } from "@/lib/validateNationalCode";
+import { Gender } from "./types";
 
 const RespondCommentSchema = z.object({
   message: z
@@ -31,9 +32,83 @@ const LoginSchema = z
     });
   });
 
-const ForgotPasswordSchema = z
+const ForgotPasswordSchema = z.object({
+  smsVerificationCode: z.string(),
+  step: z.number(),
+});
+
+const ForgotPasswordAuthenticationSchema = z
   .object({
-    authentication: z.object({
+    nationalCode: z
+      .string()
+      .min(1, "کد ملی خود را وارد کنید")
+      .max(10, "کد ملی باید ده رقمی باشد")
+      .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+    captchaCode: z.string(),
+    captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
+  })
+  .superRefine(({ captcha, captchaCode }, ctx) => {
+    if (captcha === captchaCode) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["captcha"],
+      message: "عدد وارد شده با تصویر مطابقت ندارد",
+    });
+  });
+
+const ForgotPasswordSmsVerificationSchema = z
+  .object({
+    smsVerificationCode: z.string(),
+    confirmCode: z
+      .string({
+        message: "کد تائید الزامیست",
+      })
+      .min(1, "کد تائید را وارد کنید")
+      .max(4, "کد تائید باید 4 رقمی باشد"),
+  })
+  .superRefine(({ confirmCode, smsVerificationCode }, ctx) => {
+    if (confirmCode === smsVerificationCode) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["confirmCode"],
+      message: "کد تائید نادرست است",
+    });
+  });
+
+const ForgotPasswordResetPasswordSchema = z
+  .object({
+    password: z
+      .string()
+      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+    confirmPassword: z
+      .string()
+      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+  })
+  .superRefine(({ password, confirmPassword }, ctx) => {
+    if (password === confirmPassword) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["confirmPassword"],
+      message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+    });
+  });
+
+const RegisterSchema = z
+  .object({
+    baseInfo: z.object({
+      firstName: z
+        .string()
+        .min(1, "نام الزامیست")
+        .max(200, "نام باید کمتر از 200 کلمه باشد"),
+      lastName: z
+        .string()
+        .min(1, "نام الزامیست")
+        .max(200, "نام باید کمتر از 200 کلمه باشد"),
       nationalCode: z
         .string()
         .min(1, "کد ملی خود را وارد کنید")
@@ -42,44 +117,74 @@ const ForgotPasswordSchema = z
           (value) => validateNationalCode(value),
           "کد ملی متعبر نمی‌باشد"
         ),
-      captchaCode: z.string(),
-      captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
+      mobile: z
+        .string({ message: "تلفن همراه الزامیست" })
+        .min(11, "تلفن همراه باید 11 رقمی باشد")
+        .max(11, "تلفن همراه باید 11 رقمی باشد"),
     }),
-    smsVerification: z.object({
-      confirmCode: z
-        .string({
-          message: "کد تائید الزامیست",
-        })
-        .min(1, "کد تائید را وارد کنید")
-        .max(4, "کد تائید باید 4 رقمی باشد"),
-    }),
-    resetPassword: z.object({
-      password: z.string().min(6, "رمز عبور باید حداقل 6 رقمی باشد"),
-      confirmPassword: z.string().min(6, "رمز عبور باید حداقل 6 رقمی باشد"),
+    smsVerification: z
+      .object({
+        smsVerificationCode: z.string(),
+        confirmCode: z.string().min(1, "کد تائید را وارد کنید"),
+      })
+      .superRefine(({ confirmCode, smsVerificationCode }, ctx) => {
+        if (confirmCode === smsVerificationCode) return;
+
+        return ctx.addIssue({
+          code: "custom",
+          path: ["confirmCode"],
+          message: "کد تائید نادرست است",
+        });
+      }),
+    userInfo: z.object({
+      userName: z
+        .string()
+        .min(1, "نام کاربری الزامیست")
+        .max(200, "نام کاربری باید کمتر از 200 کلمه باشد"),
+      password: z
+        .string()
+        .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+        .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+      confirmPassword: z
+        .string()
+        .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+        .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+      gender: z.enum([Gender.Male.toString(), Gender.Female.toString()], {
+        message: "جنیست را انتخاب کنید",
+      }),
+      insurance: z.string({ message: "بیمه الزامیست" }).min(1, "بیمه الزامیست"),
     }),
     step: z.number(),
   })
   .superRefine(
     (
       {
-        authentication: { captcha, captchaCode },
-        resetPassword: { password, confirmPassword },
+        smsVerification: { confirmCode, smsVerificationCode },
+        userInfo: { password, confirmPassword },
       },
       ctx
     ) => {
-      if (captcha !== captchaCode)
+      if (confirmCode !== smsVerificationCode)
         return ctx.addIssue({
           code: "custom",
-          path: ["authentication", "captcha"],
-          message: "مقدار وارد شده با عدد تصویر برابر نیست",
+          path: ["smsVerification", "confirmCode"],
+          message: "کد تائید درست نیست",
         });
       if (password !== confirmPassword)
         return ctx.addIssue({
           code: "custom",
-          path: ["resetPassword", "confirmPassword"],
+          path: ["userInfo", "confirmPassword"],
           message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
         });
     }
   );
 
-export { RespondCommentSchema, LoginSchema, ForgotPasswordSchema };
+export {
+  RespondCommentSchema,
+  LoginSchema,
+  ForgotPasswordSchema,
+  ForgotPasswordAuthenticationSchema,
+  ForgotPasswordSmsVerificationSchema,
+  ForgotPasswordResetPasswordSchema,
+  RegisterSchema,
+};
