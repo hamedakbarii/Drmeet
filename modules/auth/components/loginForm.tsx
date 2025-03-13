@@ -66,6 +66,10 @@ export const LoginForm = () => {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    return () => controller.abort();
+  }, []);
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
       <Grid>
@@ -102,6 +106,7 @@ export const LoginForm = () => {
               <PasswordField
                 {...field}
                 disabled={isPending}
+                disabled={isPending}
                 id="password"
                 autoComplete="current-password"
                 placeholder="رمز عبور خود را وارد کنید"
@@ -125,6 +130,7 @@ export const LoginForm = () => {
           render={({ field }) => (
             <Captcha
               disabled={isPending}
+              disabled={isPending}
               captcha={field.value}
               setCaptcha={field.onChange}
               check={check}
@@ -145,6 +151,7 @@ export const LoginForm = () => {
 
       <Grid className="my-10">
         <ButtonUI
+          disabled={isPending}
           disabled={isPending}
           type="submit"
           fullWidth
