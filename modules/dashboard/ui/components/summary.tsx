@@ -1,10 +1,11 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+
 import { valueFormatter } from "@/lib/formatCurrency";
 
 import { BarChartUI } from "@/components/ui/barChartUI";
 
-import { useCardContext } from "../sections/profileSection/context";
 import { HealthReportCard } from "./healthCard";
 import { VisitCard } from "./visitCard";
 import { WalletCard } from "./walletCard";
@@ -13,50 +14,71 @@ import { healthReportCards } from "@/constants/summary";
 import { months } from "@/constants/fakeData";
 
 export const Summary = () => {
-  const {
-    state: { activeCard },
-    handlers: { setActiveCard },
-  } = useCardContext();
+  const searchParams = useSearchParams();
+
+  const activeCard = searchParams.get("tab") ?? "";
 
   return (
-    <div className="flex flex-col lg:flex-row items-center justify-center lg:items-start lg:justify-start w-full h-full">
+    <div className="flex flex-col xl:flex-row items-center justify-center xl:items-start xl:justify-start w-full h-full gap-2 md:gap-0">
       {/* Card Section */}
-      <div className="flex flex-row flex-wrap gap-5 max-w-xl">
-        <WalletCard
-          isActive={activeCard === "walletHistory"}
-          handleClick={() => setActiveCard("walletHistory")}
-        />
-        <VisitCard
-          isActive={activeCard === "visitHistory"}
-          handleClick={() => setActiveCard("visitHistory")}
-        />
+      <div className="w-full flex flex-col items-center justify-center sm:items-start sm:justify-start sm:flex-row sm:flex-wrap gap-5 max-w-xl">
+        <WalletCard />
+
+        <VisitCard />
+
         {healthReportCards.map((c) => (
           <HealthReportCard
             key={c.id}
             title={c.title}
             current={c.current}
             diffrenece={c.difference}
-            isActive={activeCard === c.name}
-            handleClick={() => setActiveCard(c.name)}
             icon={c.icon}
           />
         ))}
       </div>
-      {/* Chart Display */}
 
+      {/* Chart Display */}
       <div className="w-full h-[350px]">
-        <BarChartUI
-          dataset={months.map((month, index) => ({
-            month,
-            price: Math.random() * 10_000 + Math.random() * index,
-          }))}
-          xAxis={[{ scaleType: "band", dataKey: "month" }]}
-          series={[{ dataKey: "price", label: activeCard, valueFormatter }]}
-          // width={500}
-          // height={400}
-          borderRadius={15}
-          resolveSizeBeforeRender
-        />
+        {!!activeCard ? (
+          <BarChartUI
+            dataset={months.map((month, index) => ({
+              month,
+              price: Math.random() * 1_000_000 + Math.random() * index,
+            }))}
+            xAxis={[{ scaleType: "band", dataKey: "month" }]}
+            yAxis={[
+              {
+                min: 0,
+                max: 1_000_000,
+                tickMinStep: 2_000,
+                valueFormatter: (v: number) => v.toLocaleString("fa-IR"),
+              },
+            ]}
+            series={[{ dataKey: "price", label: activeCard, valueFormatter }]}
+            borderRadius={15}
+            resolveSizeBeforeRender
+          />
+        ) : (
+          <BarChartUI
+            dataset={months.map((month) => ({
+              month,
+            }))}
+            xAxis={[{ scaleType: "band", dataKey: "month" }]}
+            series={[]}
+            yAxis={[
+              {
+                min: 0,
+                max: 1_000_000,
+                tickMinStep: 2_000,
+                valueFormatter: (v: number) => v.toLocaleString("fa-IR"),
+              },
+            ]}
+            slotProps={{
+              loadingOverlay: { message: "درحال دریافت اطلاعات..." },
+              noDataOverlay: { message: "کارد مورد نظر را انتخاب کنید" },
+            }}
+          />
+        )}
       </div>
     </div>
   );

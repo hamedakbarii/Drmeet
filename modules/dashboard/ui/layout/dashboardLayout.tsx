@@ -11,7 +11,6 @@ export const DashboardLayout = ({ children }: ProfileLayoutProps) => {
       <NavSidebar />
       <main className="w-full h-full px-5 py-2 space-y-1">
         <DashboardHeader />
-        {/* <DashboardContent /> */}
         {children}
       </main>
     </div>

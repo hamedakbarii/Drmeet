@@ -2,16 +2,14 @@
 
 import { useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { FormLabel } from "@mui/material";
 
-import { TextFieldUI } from "./textFieldUI";
+import { ITextFieldUiKitProps, TextFieldUI } from "./textFieldUI";
 
-interface SearchFieldProps {
-  label: string;
+interface SearchFieldProps extends ITextFieldUiKitProps {
   queryOn: string;
 }
 
-export const SearchField = ({ label, queryOn }: SearchFieldProps) => {
+export const SearchField = ({ queryOn, ...props }: SearchFieldProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -35,14 +33,12 @@ export const SearchField = ({ label, queryOn }: SearchFieldProps) => {
     setTimer(tId);
   };
   return (
-    <>
-      <FormLabel htmlFor="search">{label}</FormLabel>
-      <TextFieldUI
-        id="search"
-        fullWidth
-        defaultValue={searchParams.get(queryOn)?.toString()}
-        onChange={handleSearch}
-      />
-    </>
+    <TextFieldUI
+      {...props}
+      id="search"
+      fullWidth
+      defaultValue={searchParams.get(queryOn)?.toString()}
+      onChange={handleSearch}
+    />
   );
 };

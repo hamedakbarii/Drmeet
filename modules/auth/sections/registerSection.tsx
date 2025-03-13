@@ -5,6 +5,7 @@ import { ButtonUI } from "@/components/ui/buttonUI";
 
 import { RegisterForm } from "../components/registerForm";
 
+
 export const RegisterSection = () => {
   return (
     <div className="flex items-center justify-between h-full">

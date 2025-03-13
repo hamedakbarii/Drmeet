@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 import {
   ClickAwayListener,
   Grow,
@@ -16,7 +17,6 @@ import { SearchField } from "@/components/ui/searchField";
 import { NavSidebarMobile } from "../sections/navSidebarSection/navSidebarMobile";
 
 import { ICONS } from "@/constants/icons";
-import { ErrorBoundary } from "react-error-boundary";
 
 export const DashboardHeader = () => {
   const [open, setOpen] = useState(false);
@@ -69,7 +69,10 @@ export const DashboardHeader = () => {
         {/* TODO: Add proper fallbacks */}
         <Suspense fallback={<p>Loading....</p>}>
           <ErrorBoundary fallback={<p>Error...</p>}>
-            <SearchField label="جستجو" queryOn="name" />
+            <SearchField
+              placeholder="نام پزشک مورد نظر را وارد کنید"
+              queryOn="name"
+            />
           </ErrorBoundary>
         </Suspense>
       </div>
@@ -101,6 +104,7 @@ export const DashboardHeader = () => {
           placement="bottom-end"
           transition
           disablePortal
+          className="!z-10"
         >
           {({ TransitionProps, placement }) => (
             <Grow

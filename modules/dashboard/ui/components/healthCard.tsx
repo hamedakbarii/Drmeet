@@ -1,30 +1,44 @@
 "use client";
 
 import { ForwardRefExoticComponent, RefAttributes } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LucideProps } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 import { formatCurrency } from "@/lib/formatCurrency";
 
+import { DashboardQueryKey } from "@/constants/queryKeys";
+
 interface HealthReportCardProps {
   title: string;
   current: number;
   diffrenece: number;
-  isActive: boolean;
   icon: ForwardRefExoticComponent<
     Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
   >;
-  handleClick: () => void;
 }
 
 export const HealthReportCard = ({
   title,
   current,
   diffrenece,
-  isActive,
   icon: Icon,
-  handleClick,
 }: HealthReportCardProps) => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const isActive = searchParams.get(DashboardQueryKey.summaryCards) === title;
+
+  const handleClick = () => {
+    const params = new URLSearchParams(searchParams);
+
+    if (isActive) params.delete(DashboardQueryKey.summaryCards);
+    else params.set(DashboardQueryKey.summaryCards, title);
+
+    router.replace(`${pathname}?${params.toString()}`);
+  };
+
   return (
     <div
       className={cn(

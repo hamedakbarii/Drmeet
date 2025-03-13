@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
 import { cn } from "@/lib/cn";
 import { formatCurrency } from "@/lib/formatCurrency";
 
@@ -7,13 +9,27 @@ import { ButtonUI } from "@/components/ui/buttonUI";
 import { TooltipUI } from "@/components/ui/TooltipUI";
 
 import { ICONS } from "@/constants/icons";
+import { DashboardQueryKey } from "@/constants/queryKeys";
 
-interface ChartCardInfoProps {
-  isActive: boolean;
-  handleClick: () => void;
-}
+const queryValue = "کیف پول";
 
-export const WalletCard = ({ isActive, handleClick }: ChartCardInfoProps) => {
+export const WalletCard = () => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const isActive =
+    searchParams.get(DashboardQueryKey.summaryCards) === queryValue;
+
+  const handleClick = () => {
+    const params = new URLSearchParams(searchParams);
+
+    if (isActive) params.delete(DashboardQueryKey.summaryCards);
+    else params.set(DashboardQueryKey.summaryCards, queryValue);
+
+    router.replace(`${pathname}?${params.toString()}`);
+  };
+
   return (
     <div
       className={cn(
