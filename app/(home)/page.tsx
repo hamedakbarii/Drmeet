@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
-import { HomeView } from "@/modules/home/ui/view/homeView";
+import { HomeLayout } from "@/modules/home/ui/layout/homeLayout";
 
 import { SearchParamsTypes } from "@/constants/types";
 
@@ -16,7 +16,7 @@ const Home = async ({ searchParams }: HomeProps) => {
     // TODO: Add proper fallbacks
     <Suspense fallback={<p>Loading....</p>}>
       <ErrorBoundary fallback={<p>Error...</p>}>
-        <HomeView searchParams={params} />
+        <HomeLayout searchParams={params} />
       </ErrorBoundary>
     </Suspense>
   );

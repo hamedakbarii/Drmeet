@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Skeleton } from "@mui/material";
 
 import { valueFormatter } from "@/lib/formatCurrency";
 
@@ -15,8 +17,15 @@ import { months } from "@/constants/fakeData";
 
 export const Summary = () => {
   const searchParams = useSearchParams();
+  const [isMounted, setIsMounted] = useState(false);
 
   const activeCard = searchParams.get("tab") ?? "";
+
+  useEffect(() => {
+    if (isMounted) return;
+
+    setIsMounted(true);
+  }, []);
 
   return (
     <div className="flex flex-col xl:flex-row items-center justify-center xl:items-start xl:justify-start w-full h-full gap-2 md:gap-0">
@@ -39,7 +48,9 @@ export const Summary = () => {
 
       {/* Chart Display */}
       <div className="w-full h-[350px]">
-        {!!activeCard ? (
+        {!isMounted ? (
+          <BarSkeleton />
+        ) : !!activeCard ? (
           <BarChartUI
             dataset={months.map((month, index) => ({
               month,
@@ -83,3 +94,7 @@ export const Summary = () => {
     </div>
   );
 };
+
+const BarSkeleton = () => (
+  <Skeleton variant="rectangular" className="!w-full !h-[350px]" />
+);

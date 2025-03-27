@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/cn";
+import { ButtonUI } from "./buttonUI";
 
 interface SidebarProps {
   className?: string;
@@ -45,8 +46,13 @@ export const Sidebar = ({ className, children }: SidebarProps) => {
     isCollapsed,
   };
   return (
-    <aside className={cn("h-screen", className)}>
-      <nav className="h-full flex flex-col bg-white border-l border-l-gray-300 shadow-sm">
+    <aside className="h-screen hidden lg:block">
+      <nav
+        className={cn(
+          "!h-full !flex !flex-col bg-white border-l border-l-gray-300 shadow-sm",
+          className
+        )}
+      >
         <div className="relative p-4 pb-2 flex justify-between items-center">
           <Image
             priority
@@ -57,13 +63,13 @@ export const Sidebar = ({ className, children }: SidebarProps) => {
             alt="logo"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />
-          <button
+          <ButtonUI
             type="button"
             onClick={() => setIsCollapsed((prev) => !prev)}
-            className="cursor-pointer pr-1.5 rounded-lg bg-gray-50 text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors duration-300"
+            className="!shadow-none !min-w-fit !pr-1.5 !rounded-lg !bg-gray-50 !text-gray-500 hover:!text-gray-700 hover:!bg-gray-100 !transition-colors !duration-300 "
           >
             {isCollapsed ? <ChevronLast /> : <ChevronFirst />}
-          </button>
+          </ButtonUI>
         </div>
 
         <SidebarContext.Provider value={values}>
@@ -106,7 +112,7 @@ export const SidebarItem = ({
   return (
     <li
       className={`
-        relative flex items-center py-2 px-3 my-1
+        relative flex items-center p-3 my-1
         font-semibold rounded-md cursor-pointer
         transition-colors group
         ${
@@ -119,7 +125,9 @@ export const SidebarItem = ({
       <Icon size={20} />
       <span
         className={`
-          overflow-hidden transition-all ${isCollapsed ? "w-0" : "w-52 mr-3"}
+          overflow-hidden transition-all ${
+            isCollapsed ? "w-0 h-0" : "w-52 h-fit mr-3"
+          }
         `}
       >
         {text}
@@ -135,11 +143,11 @@ export const SidebarItem = ({
       {isCollapsed && (
         <p
           className={`
-              absolute right-full rounded-md px-2 py-1 mr-6
+              absolute right-full rounded-md px-2 py-1 mr-6 z-10
               bg-blue-100 text-blue-500 text-sm
               invisible opacity-20 -translate-x-3 transition-all
               group-hover:visible group-hover:opacity-100 group-hover:translate-x-0
-              
+              whitespace-nowrap
           `}
         >
           {text}
