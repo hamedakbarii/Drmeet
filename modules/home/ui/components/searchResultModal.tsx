@@ -1,13 +1,11 @@
 import { Suspense } from "react";
-import { ErrorBoundary } from "react-error-boundary";
 import Link from "next/link";
+import { ErrorBoundary } from "react-error-boundary";
 import qs from "query-string";
 import { Skeleton } from "@mui/material";
 
-import { GetDoctorResponse } from "@/modules/doctors/service/interface/IDoctor";
-
-import { doctors as fakeDoctors } from "@/constants/fakeData";
 import { SearchParamsTypes } from "@/constants/types";
+import { wait } from "@/lib/wait";
 
 interface SearchResultModalProps {
   params: SearchParamsTypes;
@@ -51,16 +49,8 @@ const SearchResultLoading = () => {
   );
 };
 
-const SearchResultModalSuspense = async ({
-  params,
-}: SearchResultModalProps) => {
-  const { doctors: data } = await new Promise<{ doctors: GetDoctorResponse[] }>(
-    (resolve) => {
-      setTimeout(() => {
-        resolve({ doctors: fakeDoctors });
-      }, 3000);
-    }
-  );
+const SearchResultModalSuspense = ({ params }: SearchResultModalProps) => {
+  (async () => await wait(2000))();
 
   const url = qs.stringifyUrl(
     {
@@ -77,7 +67,7 @@ const SearchResultModalSuspense = async ({
 
   return (
     <div className="min-h-14 bg-gray-100 rounded-xl w-full space-y-4 p-4">
-      {Array.from({ length: data.length }).map((_, index) => (
+      {Array.from({ length: 5 }).map((_, index) => (
         <div
           key={index}
           className="flex items-center justify-between px-2 gap-5"
