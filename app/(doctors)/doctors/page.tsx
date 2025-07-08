@@ -1,6 +1,4 @@
-import { Suspense } from "react";
 import { Metadata } from "next";
-import { ErrorBoundary } from "react-error-boundary";
 
 import { DoctorsView } from "@/modules/doctors/ui/view/doctorsView";
 
@@ -26,14 +24,7 @@ export const metadata: Metadata = {
 const DoctorsPage = async ({ searchParams }: DoctorPageProps) => {
   const { sortBy } = await searchParams;
 
-  return (
-    // TODO: Add proper fallbacks
-    <Suspense fallback={<p>Loading....</p>}>
-      <ErrorBoundary fallback={<p>Error...</p>}>
-        <DoctorsView sortBy={sortBy} />
-      </ErrorBoundary>
-    </Suspense>
-  );
+  return <DoctorsView sortBy={sortBy} />;
 };
 
 export default DoctorsPage;

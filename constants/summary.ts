@@ -1,4 +1,3 @@
-import { ActiveCard } from "@/modules/dashboard/ui/sections/profileSection/context/interface";
 import { ICONS } from "./icons";
 
 const diff = [
@@ -11,7 +10,6 @@ const diff = [
 const healthReportCards = [
   {
     id: 1,
-    name: "glucoseHistory" as ActiveCard,
     title: "تاریخچه قند خون",
     current: 90,
     difference: diff,
@@ -19,7 +17,6 @@ const healthReportCards = [
   },
   {
     id: 2,
-    name: "bloodPressure" as ActiveCard,
     title: "تاریخچه فشار خون",
     current: 10,
     difference: -diff,

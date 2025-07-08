@@ -5,22 +5,27 @@ import { Box } from "@mui/material";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
 
-import { SearchInput } from "./searchInput";
-import { SearchResultModal } from "./searchResultModal";
-
 import { ICONS } from "@/constants/icons";
 import { SearchParamsTypes } from "@/constants/types";
+import { SearchResultModal } from "./searchResultModal";
+import { Static_Services } from "@/services/static";
+import SearchInput from "./searchInput";
 
 interface HeaderProps {
-  params: SearchParamsTypes;
+  params?: SearchParamsTypes;
 }
 
-export const Header = ({ params }: HeaderProps) => {
+export const Header = async ({ params }: HeaderProps) => {
+  const { getIranProvinces, getExpertises } = new Static_Services();
+  const provincesPromise = getIranProvinces();
+  const expertisesPromise = getExpertises();
+
   return (
     <section className="w-full flex flex-1 !flex-col lg:!flex-row justify-between !gap-5 !px-2">
       <Grid className="w-full lg:w-1/2 flex flex-1 items-center justify-center">
         <Grid className="flex flex-col items-center justify-center gap-2">
           <Image
+            loading="eager"
             priority
             alt="logo"
             src="/images/drmeet.png"
@@ -63,7 +68,10 @@ export const Header = ({ params }: HeaderProps) => {
               خود مشورت کنید
             </span>
           </p>
-          <SearchInput />
+          <SearchInput
+            provincesPromise={provincesPromise}
+            expertisesPromise={expertisesPromise}
+          />
           <SearchResultModal params={params} />
         </Box>
       </Grid>

@@ -44,6 +44,7 @@ export const UserInfoStep = () => {
                 disabled={isSubmitting}
                 autoFocus
                 id="userName"
+                autoComplete="userName"
                 placeholder="نام کاربری خود را وارد کنید"
               />
             )}

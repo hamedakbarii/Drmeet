@@ -1,10 +1,8 @@
 import { FieldValues, RegisterOptions, UseFormRegister } from "react-hook-form";
 
 export type SearchParamsTypes = {
-  doctorName: string;
-  province: string;
-  city: string;
-  serviceName: string;
+  q?: string;
+  cityId?: string;
 };
 export interface IReactFormHookProps {
   validation?: Pick<
@@ -13,17 +11,6 @@ export interface IReactFormHookProps {
   >;
   register?: UseFormRegister<FieldValues>;
   name?: string;
-}
-
-export interface IGetIranProvinceResponse {
-  id: number;
-  name: string;
-  cities: ICitiesList[];
-}
-
-export interface ICitiesList {
-  id: number;
-  name: string;
 }
 
 export interface ExpertiseResponse {
@@ -58,3 +45,10 @@ export interface PersianMonths {
   startDate: string;
   endDate: string;
 }
+
+export type IPagination = {
+  totalCount: number;
+  totalPages: number;
+  pageNumber: number;
+  pageSize: number;
+};

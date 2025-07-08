@@ -8,8 +8,13 @@ const ProfileNavigationLinks = [
   },
   {
     href: "/dashboard/reserved-times",
-    label: "رزروهای‌من",
+    label: "رزروهای‌ من",
     icon: ICONS.ClockCheck,
+  },
+  {
+    href: "/dashboard/consultations",
+    label: "مشاوره‌های‌ من",
+    icon: ICONS.Consultation,
   },
   {
     href: "/dashboard/edit-profile",

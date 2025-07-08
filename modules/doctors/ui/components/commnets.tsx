@@ -9,11 +9,11 @@ import { doctorComments } from "@/constants/fakeData";
 import { ICONS } from "@/constants/icons";
 
 interface CommnetsProps {
-  doctorId: number;
+  doctorId: string;
 }
 
 export const Commnets = ({ doctorId }: CommnetsProps) => {
-  const commnets = doctorComments.filter((c) => c.doctorId === doctorId);
+  const commnets = doctorComments.filter((c) => c.doctorId === +doctorId);
 
   return (
     <div className="space-y-10">

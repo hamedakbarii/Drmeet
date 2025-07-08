@@ -14,9 +14,12 @@ import {
 import { ButtonUI } from "@/components/ui/buttonUI";
 import { SearchField } from "@/components/ui/searchField";
 
-import { NavSidebarMobile } from "../sections/navSidebarSection/navSidebarMobile";
+import { NavbarMobile } from "../sections/navSidebarSection/navbarmobile";
 
 import { ICONS } from "@/constants/icons";
+import { NotificationCard } from "./notificationCard";
+import { fakeNotifications } from "@/constants/fakeData";
+import Link from "next/link";
 
 export const DashboardHeader = () => {
   const [open, setOpen] = useState(false);
@@ -48,6 +51,8 @@ export const DashboardHeader = () => {
 
   const prevOpen = useRef(open);
   useEffect(() => {
+    if (!anchorRef.current) return;
+
     if (prevOpen.current === true && open === false) {
       anchorRef.current!.focus();
     }
@@ -57,7 +62,7 @@ export const DashboardHeader = () => {
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-5 py-2">
-      <div className="space-y-1 hidden md:block">
+      <div className="space-y-1 hidden lg:block">
         <h1 className="text-2xl font-bold">پنل بیمار</h1>
         <span className="text-gray-400 text-xs lg:text-sm">
           خوش آمدی
@@ -65,7 +70,7 @@ export const DashboardHeader = () => {
           <span className="font-semibold text-slate-700"> drMeet</span>
         </span>
       </div>
-      <div className="hidden md:block w-full max-w-xs">
+      <div className="hidden lg:block w-full max-w-xs">
         {/* TODO: Add proper fallbacks */}
         <Suspense fallback={<p>Loading....</p>}>
           <ErrorBoundary fallback={<p>Error...</p>}>
@@ -77,8 +82,8 @@ export const DashboardHeader = () => {
         </Suspense>
       </div>
 
-      <div className="md:hidden">
-        <NavSidebarMobile />
+      <div className="lg:hidden">
+        <NavbarMobile />
       </div>
 
       <div>
@@ -121,10 +126,27 @@ export const DashboardHeader = () => {
                     id="composition-menu"
                     aria-labelledby="composition-button"
                     onKeyDown={handleListKeyDown}
+                    className="!flex !flex-col !items-center !justify-center border border-gray-200 rounded-md"
                   >
-                    <MenuItem onClick={handleClose}>Profile</MenuItem>
-                    <MenuItem onClick={handleClose}>My account</MenuItem>
-                    <MenuItem onClick={handleClose}>Logout</MenuItem>
+                    <MenuItem className="!text-2xl !border-b !border-b-gray-200 w-full !flex !items-center !justify-center hover:!bg-transparent !cursor-default">
+                      اعلان ها
+                    </MenuItem>
+                    {fakeNotifications.map((n) => (
+                      <MenuItem
+                        key={n.id}
+                        className="!border-b !border-b-gray-300 hover:!bg-gray-50"
+                      >
+                        <NotificationCard notification={n} />
+                      </MenuItem>
+                    ))}
+                    <Link
+                      href="/dashboard/notifications"
+                      className="text-blue-600 hover:text-blue-500"
+                    >
+                      <ButtonUI variant="outlined" className="!mt-4">
+                        نمایش همه
+                      </ButtonUI>
+                    </Link>
                   </MenuList>
                 </ClickAwayListener>
               </Paper>

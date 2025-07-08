@@ -1,6 +1,8 @@
 import * as z from "zod";
 
 import { validateNationalCode } from "@/lib/validateNationalCode";
+import { phoneNumberValidator } from "@/lib/phoneNumberValidator";
+
 import { Gender } from "./types";
 
 const RespondCommentSchema = z.object({
@@ -179,6 +181,56 @@ const RegisterSchema = z
     }
   );
 
+const EditProfileSchema = z
+  .object({
+    profileImage: z.array(z.any()).nullable(),
+    firstName: z
+      .string()
+      .min(1, "نام الزامیست")
+      .max(200, "نام باید کمتر از 200 کلمه باشد"),
+    lastName: z
+      .string()
+      .min(1, "نام الزامیست")
+      .max(200, "نام باید کمتر از 200 کلمه باشد"),
+    nationalCode: z
+      .string()
+      .min(1, "کد ملی خود را وارد کنید")
+      .max(10, "کد ملی باید ده رقمی باشد")
+      .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+    mobile: z
+      .string({ message: "تلفن همراه الزامیست" })
+      .min(11, "تلفن همراه باید 11 رقمی باشد")
+      .max(11, "تلفن همراه باید 11 رقمی باشد")
+      .refine(
+        (v) => phoneNumberValidator(v),
+        "شماره تلفن همراه وارد شده معتبر نیست"
+      ),
+    userName: z
+      .string()
+      .min(1, "نام کاربری الزامیست")
+      .max(200, "نام کاربری باید کمتر از 200 کلمه باشد"),
+    password: z
+      .string()
+      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+    confirmPassword: z
+      .string()
+      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+    gender: z.enum([Gender.Male.toString(), Gender.Female.toString()], {
+      message: "جنیست را انتخاب کنید",
+    }),
+    insurance: z.string({ message: "بیمه الزامیست" }).min(1, "بیمه الزامیست"),
+  })
+  .superRefine(({ password, confirmPassword }, ctx) => {
+    if (password !== confirmPassword)
+      return ctx.addIssue({
+        code: "custom",
+        path: ["confirmPassword"],
+        message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+      });
+  });
+
 export {
   RespondCommentSchema,
   LoginSchema,
@@ -187,4 +239,5 @@ export {
   ForgotPasswordSmsVerificationSchema,
   ForgotPasswordResetPasswordSchema,
   RegisterSchema,
+  EditProfileSchema,
 };

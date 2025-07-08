@@ -3,6 +3,7 @@ import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 import { DoctorView } from "@/modules/doctors/ui/view/doctorView";
 
 import { doctors } from "@/constants/fakeData";
+import { Doctor_Services } from "@/services/doctors";
 
 interface DoctorPageProps {
   params: Promise<{
@@ -17,30 +18,48 @@ export async function generateMetadata(
   // read route params
   const { doctorId } = await params;
 
-  // TODO: Fetch DoctorById
-  const doctor: (typeof doctors)[number] = await new Promise((resolve) => {
-    const doctor = doctors.find((d) => d.id === +doctorId)!;
-    resolve(doctor);
-  });
+  const { getDoctorById } = new Doctor_Services();
 
-  // optionally access and extend (rather than replace) parent metadata
+  const { data } = await getDoctorById(doctorId);
+
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
 
+  if (!data)
+    return {
+      title: `دکتر`,
+      description: `صفحه دکتر`,
+      applicationName: appName,
+      openGraph: {
+        images: previousImages,
+      },
+    };
+
   return {
-    title: `دکتر ${doctor.firstName} ${doctor.lastName}`,
-    description: `صفحه دکتر ${doctor.firstName} ${doctor.lastName}`,
+    title: `دکتر ${data.firstName} ${data.lastName}`,
+    description: `صفحه دکتر ${data.firstName} ${data.lastName}`,
     applicationName: appName,
     openGraph: {
-      images: [doctor.picture ?? "", ...previousImages],
+      images: [data.picture ?? "", ...previousImages],
     },
   };
 }
 
 const DoctorPage = async ({ params }: DoctorPageProps) => {
+  const { getDoctorById } = new Doctor_Services();
+
   const { doctorId } = await params;
 
-  return <DoctorView doctorId={doctorId} />;
+  const { data } = await getDoctorById(doctorId);
+
+  if (!data)
+    return (
+      <div className="h-full w-full">
+        <p className="text-xl">اطلاعات پزشک مورد نظر یافت نشد</p>
+      </div>
+    );
+
+  return <DoctorView doctor={data} />;
 };
 
 export default DoctorPage;

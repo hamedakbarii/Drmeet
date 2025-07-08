@@ -75,6 +75,7 @@ export const BaseInfoStep = () => {
                 {...field}
                 autoFocus
                 id="firstName"
+                autoComplete="firstName"
                 placeholder="نام خود را وارد کنید"
               />
             )}
@@ -96,6 +97,7 @@ export const BaseInfoStep = () => {
               <TextFieldUI
                 {...field}
                 id="lastName"
+                autoComplete="lastName"
                 placeholder="نام خانوادگی خود را وارد کنید"
               />
             )}
@@ -117,6 +119,7 @@ export const BaseInfoStep = () => {
               <TextFieldUI
                 {...field}
                 id="nationalCode"
+                autoComplete="nationalCode"
                 type="number"
                 placeholder="کد ملی خود را وارد کنید"
               />
@@ -139,6 +142,7 @@ export const BaseInfoStep = () => {
               <TextFieldUI
                 {...field}
                 id="mobile"
+                autoComplete="mobile"
                 type="number"
                 placeholder="تلفن همراه خود را وارد کنید"
               />

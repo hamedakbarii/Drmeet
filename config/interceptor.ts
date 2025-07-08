@@ -1,6 +1,8 @@
 import axios from "axios";
 import { toast } from "react-hot-toast";
 
+let isLoading = false;
+
 export interface IResBase<T> {
   data: T | null;
   errors: string[] | null;
@@ -14,12 +16,31 @@ const customAxios = axios.create({
   // config.headers = defaultHeaders()
 });
 
+customAxios.interceptors.request.use(
+  (opt) => {
+    isLoading = true;
+    // TODO: Get stored token of User using Auth.js
+    // const token = getItem("token");
+
+    // if (token) opt.headers.Authorization = "Bearer " + token;
+
+    return opt;
+  },
+  (error) => {
+    isLoading = false;
+
+    return Promise.reject(error);
+  }
+);
+
 customAxios.interceptors.response.use(
   (response) => {
+    isLoading = false;
     return response;
   },
   (error) => {
     try {
+      isLoading = false;
       const { status, data, request, statusText } = error?.response;
       console.log("API ERROR: ", error);
 
@@ -52,14 +73,5 @@ customAxios.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
-customAxios.interceptors.request.use((opt) => {
-  // TODO: Get stored token of User using Auth.js
-  // const token = getItem("token");
-
-  // if (token) opt.headers.Authorization = "Bearer " + token;
-
-  return opt;
-});
 
 export { customAxios };

@@ -38,7 +38,11 @@ import {
   ChartNoAxesColumn,
   Droplet,
   History,
-  HeartPulse
+  HeartPulse,
+  MessagesSquare,
+  TriangleAlert,
+  SaveAll,
+  ServerCrash
 } from "lucide-react";
 
 export const ICONS = {
@@ -81,5 +85,9 @@ export const ICONS = {
   BarChart: ChartNoAxesColumn,
   Drop: Droplet,
   History,
-  HeartPulse
+  HeartPulse,
+  Consultation: MessagesSquare,
+  Alert: TriangleAlert,
+  Save: SaveAll,
+  ServerCrash
 };

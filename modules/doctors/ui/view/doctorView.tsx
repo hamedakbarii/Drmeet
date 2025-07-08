@@ -2,14 +2,13 @@ import { DoctorInfoSection } from "../sections/doctorSections/doctorInfoSection"
 import { DoctorResumeSection } from "../sections/doctorSections/doctorResumeSection";
 import { DoctorSliderSection } from "../sections/doctorSections/doctorSlider";
 
-import { doctors } from "@/constants/fakeData";
+import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
 
 interface DoctorViewProps {
-  doctorId: string;
+  doctor: IGetDoctorByIdResponse;
 }
 
-export const DoctorView = ({ doctorId }: DoctorViewProps) => {
-  const doctor = doctors.find((d) => d.id === +doctorId)!;
+export const DoctorView = ({ doctor }: DoctorViewProps) => {
   return (
     <div className="px-5 md:px-10 space-y-7 pb-5">
       <DoctorSliderSection />

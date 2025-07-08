@@ -4,9 +4,9 @@ import {
   DataGrid,
   DataGridProps,
   GridCallbackDetails,
-  GridLocaleText,
   GridPaginationModel,
 } from "@mui/x-data-grid";
+import { faIR } from "@mui/x-data-grid/locales";
 
 interface DataGridUIProps extends DataGridProps {
   pageNumber: number;
@@ -17,31 +17,6 @@ interface DataGridUIProps extends DataGridProps {
   ) => void;
 }
 
-const localizedTextsMap: Partial<GridLocaleText> = {
-  columnMenuUnsort: "پیش فرض",
-  columnMenuSortAsc: "صعودی",
-  columnMenuSortDesc: "نزولی",
-  columnMenuFilter: "فیلتر",
-  columnMenuHideColumn: "پنهان کردن ستون",
-  columnMenuShowColumns: "تنظیمات ستون",
-  columnsManagementSearchTitle: "جستجو",
-  columnsManagementNoColumns: "ستونی وجود ندارد",
-  columnsManagementShowHideAllText: "همه",
-  columnsManagementReset: "ریست",
-  columnsManagementDeleteIconLabel: "حذف",
-  checkboxSelectionHeaderName: "چک باکس",
-  columnMenuManageColumns: "مدیریت ستون‌ها",
-  filterOperatorContains: "شامل",
-  filterOperatorDoesNotContain: "شامل نیست",
-  filterOperatorEquals: "برابر",
-  filterOperatorDoesNotEqual: "برابر نیست",
-  filterOperatorStartsWith: "شروع میشه با",
-  filterOperatorEndsWith: "ختم میشه به",
-  filterOperatorIsEmpty: "خالیست",
-  filterOperatorIsNotEmpty: "خالی نیست",
-  actionsCellMore: "منو",
-};
-
 export const DataGridUI = ({
   pageNumber,
   pageSize,
@@ -50,8 +25,10 @@ export const DataGridUI = ({
 }: DataGridUIProps) => {
   return (
     <DataGrid
-      {...props}
       disableColumnResize
+      disableRowSelectionOnClick
+      disableAutosize
+      disableVirtualization
       initialState={{
         columns: {
           columnVisibilityModel: Object.assign(
@@ -60,22 +37,22 @@ export const DataGridUI = ({
           ),
         },
         pagination: {
+          rowCount: pageSize,
           paginationModel: {
             page: pageNumber,
             pageSize,
           },
         },
       }}
-      pageSizeOptions={[pageSize]}
-      checkboxSelection
-      disableRowSelectionOnClick
-      localeText={{ ...localizedTextsMap, ...props.localeText }}
+      pageSizeOptions={[5, 25, 50]}
+      localeText={faIR.components.MuiDataGrid.defaultProps.localeText}
       slotProps={{
         columnsManagement: {
           toggleAllMode: "filteredOnly",
         },
       }}
       onPaginationModelChange={onPaginate}
+      {...props}
     />
   );
 };

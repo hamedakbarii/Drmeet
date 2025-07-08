@@ -3,10 +3,10 @@ import Grid from "@mui/material/Grid2";
 import { DoctorInfo } from "../../components/doctorInfo";
 import { VisitInfo } from "../../components/visitInfo";
 
-import { doctors } from "@/constants/fakeData";
+import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
 
 interface DoctorInfoSectionProps {
-  doctor: (typeof doctors)[number];
+  doctor: IGetDoctorByIdResponse;
 }
 
 export const DoctorInfoSection = ({ doctor }: DoctorInfoSectionProps) => {

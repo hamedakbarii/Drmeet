@@ -40,6 +40,7 @@ export const LoginForm = () => {
   });
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  // TODO: Make API Call to login and pass the controller.signal
   const controller = new AbortController();
 
   const [check, setCheck] = useState<boolean | null>(null);
@@ -106,7 +107,6 @@ export const LoginForm = () => {
               <PasswordField
                 {...field}
                 disabled={isPending}
-                disabled={isPending}
                 id="password"
                 autoComplete="current-password"
                 placeholder="رمز عبور خود را وارد کنید"
@@ -130,7 +130,6 @@ export const LoginForm = () => {
           render={({ field }) => (
             <Captcha
               disabled={isPending}
-              disabled={isPending}
               captcha={field.value}
               setCaptcha={field.onChange}
               check={check}
@@ -151,7 +150,6 @@ export const LoginForm = () => {
 
       <Grid className="my-10">
         <ButtonUI
-          disabled={isPending}
           disabled={isPending}
           type="submit"
           fullWidth

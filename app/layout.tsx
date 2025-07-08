@@ -4,6 +4,7 @@ import { ThemeProvider } from "@mui/material/styles";
 
 import { ToastProvider } from "@/components/providers/toastProvider";
 import { CacheProvider } from "@/components/providers/cacheProvider";
+import { AppStoreProvider } from "@/providers/storeProvider";
 
 import { theme } from "@/config/theme";
 
@@ -23,10 +24,12 @@ export default function RootLayout({
       <body className={vazir.className}>
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <CacheProvider>
-            <ThemeProvider theme={theme}>
-              <ToastProvider />
-              {children}
-            </ThemeProvider>
+            <AppStoreProvider>
+              <ThemeProvider theme={theme}>
+                <ToastProvider />
+                {children}
+              </ThemeProvider>
+            </AppStoreProvider>
           </CacheProvider>
         </AppRouterCacheProvider>
       </body>

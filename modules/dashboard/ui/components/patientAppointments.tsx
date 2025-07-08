@@ -1,11 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { GridColDef } from "@mui/x-data-grid";
-import { Box } from "@mui/material";
+import { Box, Skeleton } from "@mui/material";
+
+import { DataGridUI } from "@/components/ui/dataGridUI";
 
 import { doctors } from "@/constants/fakeData";
-import { DataGridUI } from "@/components/ui/dataGridUI";
-import { useState } from "react";
 
 const calculateAge = (bDate: string) => {
   const birthDate = new Date(bDate);
@@ -23,6 +24,8 @@ const calculateAge = (bDate: string) => {
 
   return age;
 };
+
+const height = "450px";
 
 const rows = [
   ...doctors.map((d) => ({
@@ -65,21 +68,52 @@ const columns: GridColDef<(typeof rows)[number]>[] = [
 
 export const PatientAppointments = () => {
   const [pageNumber, setPageNumber] = useState<number>(0);
-  const [pageSize, setPageSize] = useState<number>(2);
-  return (
-    <div
-className="w-auto h-auto"
+  const [pageSize, setPageSize] = useState<number>(5);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    if (isMounted) return;
+
+    setIsMounted(true);
+  }, []);
+
+  return !isMounted ? (
+    <GridSkeleton />
+  ) : (
+    <Box
+      sx={{
+        position: "relative",
+        flex: 1,
+        overflow: "hidden",
+        height,
+      }}
     >
-      <DataGridUI
-        rows={rows}
-        columns={columns}
-        pageNumber={pageNumber}
-        pageSize={pageSize}
-        onPaginate={({ page, pageSize }) => {
-          setPageNumber(page + 1);
-          setPageSize(pageSize);
+      <Box
+        sx={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
         }}
-      />
-    </div>
+      >
+        <Box sx={{ flex: 1, width: "100%", height }}>
+          <DataGridUI
+            rows={rows}
+            columns={columns}
+            pageNumber={pageNumber}
+            pageSize={pageSize}
+            onPaginate={({ page, pageSize }) => {
+              setPageNumber(page + 1);
+              setPageSize(pageSize);
+            }}
+          />
+        </Box>
+      </Box>
+    </Box>
   );
 };
+
+const GridSkeleton = () => (
+  <Skeleton variant="rectangular" className="!w-full !h-[450px]" />
+);

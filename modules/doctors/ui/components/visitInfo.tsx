@@ -3,17 +3,17 @@ import { ButtonUI } from "@/components/ui/buttonUI";
 
 import { toJalaliDate } from "@/lib/toJalaliDate";
 
-import { doctors } from "@/constants/fakeData";
 import { ICONS } from "@/constants/icons";
 import { MapProvider } from "@/components/providers/mapProvider";
+import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
 
 interface VisitInfoProps {
-  doctor: (typeof doctors)[number];
+  doctor: IGetDoctorByIdResponse;
 }
 
 export const VisitInfo = ({ doctor }: VisitInfoProps) => {
   const { dayName, year, monthName, hour, minute, day } = toJalaliDate(
-    doctor.freeDate
+    new Date(doctor.birthDate)
   );
 
   // TODO: Bind cards with real values
@@ -25,7 +25,7 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
           "fa-IR"
         )} ${monthName} ${year} - ${hour}:${minute}`}</h1>
         <p className="text-lg text-gray-700">
-          {`میانگین زمان انتظار تا ویزیت : ${doctor.averageWaitingTime.toLocaleString(
+          {`میانگین زمان انتظار تا ویزیت : ${doctor.gender.toLocaleString(
             "fa-IR"
           )} دقیقه`}
         </p>
@@ -51,7 +51,7 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
         <div className="text-lg text-gray-500 flex items-center justify-between">
           <h3>مبلغ مشاوره متنی</h3>
           <p className="font-semibold text-slate-700">
-            {`${doctor.visitTariff.toLocaleString("fa")} ريال`}
+            {`${(+doctor.gender).toLocaleString("fa")} ريال`}
           </p>
         </div>
 
@@ -66,7 +66,7 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
         <div className="text-lg text-gray-500 flex items-center justify-between">
           <h3>مبلغ مشاوره تلفنی</h3>
           <p className="font-semibold text-slate-700">
-            {`${doctor.visitTariff.toLocaleString("fa")} ريال`}
+            {`${(+doctor.mobile).toLocaleString("fa")} ريال`}
           </p>
         </div>
 
@@ -81,12 +81,17 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
         <span className="inline-block w-fit rounded-full bg-gray-100/80 p-2">
           <ICONS.Location className="size-7" />
         </span>
-        <h4 className="text-slate-700 text-ellipsis">{doctor.address}</h4>
+        <h4 className="text-slate-700 text-ellipsis">{doctor.bio}</h4>
       </div>
 
       {/* TODO: Add Map */}
-      <div className="flex h-[300px]">
-        <MapProvider coordination={doctor.coordination} />
+      <div className="flex h-[300px] z-0">
+        <MapProvider
+          coordination={{
+            lat: doctor.gender,
+            lng: doctor.gender,
+          }}
+        />
       </div>
 
       {/* TODO: Check if user is loggedIn */}

@@ -72,7 +72,7 @@ export const Doctors = ({ sortBy }: DoctorsProps) => {
                   <span className="absolute bottom-0 right-1/5 translate-x-1/5 inline-block size-5 rounded-full bg-green-400" />
                 </div>
                 <div className="flex items-center justify-center">
-                  <Stars doctorId={d.id} defaultRate={d.rate} />
+                  <Stars doctorId={d.id.toString()} defaultRate={d.rate} />
                 </div>
               </div>
 

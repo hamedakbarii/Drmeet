@@ -3,9 +3,10 @@ import { CarouselProvider } from "@/components/providers/carouselProvider";
 import { BlogItem } from "../../components/blogItem";
 
 import { doctors } from "@/constants/fakeData";
+import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
 
 interface DoctorResumeSectionProps {
-  doctor: (typeof doctors)[number];
+  doctor: IGetDoctorByIdResponse;
 }
 
 const responsive = {

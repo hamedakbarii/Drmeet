@@ -1,11 +1,11 @@
 import Grid from "@mui/material/Grid2";
 
-import { Header } from "@/modules/home/ui/sections/heroSection/header";
+import { Header } from "./header";
 
 import { SearchParamsTypes } from "@/constants/types";
 
 interface HeroSectionProps {
-  searchParams: SearchParamsTypes;
+  searchParams?: SearchParamsTypes;
 }
 
 export const HeroSection = ({ searchParams }: HeroSectionProps) => {

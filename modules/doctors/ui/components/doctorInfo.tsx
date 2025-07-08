@@ -4,14 +4,13 @@ import { CarouselProvider } from "@/components/providers/carouselProvider";
 import { Stars } from "@/components/ui/stars";
 
 import { BlogItem } from "./blogItem";
-import { Bar } from "./bar";
 import { Commnets } from "./commnets";
 
 import { ICONS } from "@/constants/icons";
-import { doctors } from "@/constants/fakeData";
+import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
 
 interface DoctorInfoProps {
-  doctor: (typeof doctors)[number];
+  doctor: IGetDoctorByIdResponse;
 }
 
 const responsive = {
@@ -38,37 +37,37 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     {
       id: 1,
       label: "شماره نظام پزشکی",
-      value: doctor.medicalSystemCode,
+      value: doctor.bio,
       icon: ICONS.IdCard,
     },
     {
       id: 2,
       label: "سوابق تحصیلی",
-      value: doctor.educationHistory,
+      value: doctor.expertiseId,
       icon: ICONS.Graduation,
     },
     {
       id: 3,
       label: "سوابق تحصیلی",
-      value: doctor.knowledgeHistory,
+      value: doctor.email,
       icon: ICONS.Knowledge,
     },
     {
       id: 4,
       label: "بیمارستان ها",
-      value: doctor.workPlaces.join("، "),
+      value: doctor.centerIds.join("، "),
       icon: ICONS.Hospital,
     },
     {
       id: 5,
       label: "نظرات ثبت شده",
-      value: doctor.comment.length.toLocaleString("fa"),
+      value: doctor.centerIds.length.toLocaleString("fa"),
       icon: ICONS.Chat,
     },
     {
       id: 6,
       label: "منطقه",
-      value: doctor.location,
+      value: doctor.bio,
       icon: ICONS.Location,
     },
   ];
@@ -87,20 +86,20 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               />
             </div>
             <div className="flex items-center justify-center">
-              <Stars doctorId={doctor.id} defaultRate={doctor.rate} />
+              <Stars doctorId={doctor.id} defaultRate={doctor.gender} />
             </div>
           </div>
           <div className="space-y-2">
             <p className="text-gray-50 text-sm bg-[#0095de] rounded-full px-3 py-1.5">
-              {doctor.expertise}
+              {doctor.bio}
             </p>
             <p className="font-semibold">
               {`${doctor.firstName} ${doctor.lastName}`}
             </p>
-            <p className="text-gray-500">{doctor.expertise}</p>
+            <p className="text-gray-500">{doctor.bio}</p>
             <span className="flex items-center justify-start gap-1">
               <ICONS.User className="size-5" />
-              <p className="text-lg">{doctor.rate.toLocaleString("fa")}</p>
+              <p className="text-lg">{doctor.gender.toLocaleString("fa")}</p>
             </span>
           </div>
         </div>
@@ -121,8 +120,8 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
         <h2 className="text-lg text-slate-700 font-semibold text-center">
           خدمات قابل ارائه
         </h2>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {doctor.services.map((s) => (
+        <div className="flex flex-wrap items-center justify-start gap-3">
+          {doctor.centerIds.map((s) => (
             <span
               key={s}
               className="bg-sky-600 text-gray-50 text-base rounded-lg min-w-[100px] text-center px-4 py-2"
@@ -177,7 +176,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       <div className="border border-gray-200 rounded-xl p-5 space-y-4">
         <h2 className="font-semibold text-slate-700">نظرات در مورد</h2>
 
-        {doctor.survey.map((s) => (
+        {/* {doctor.survey.map((s) => (
           <div key={s.id}>
             <div className="flex items-center justify-between text-base px-2 space-y-1">
               <p>{s.title}</p>
@@ -185,7 +184,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
             </div>
             <Bar value={s.score} />
           </div>
-        ))}
+        ))} */}
       </div>
 
       <Commnets doctorId={doctor.id} />

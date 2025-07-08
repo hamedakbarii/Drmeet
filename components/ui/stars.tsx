@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { ICONS } from "@/constants/icons";
 
 interface StarsProps {
-  doctorId: number;
+  doctorId: string;
   defaultRate: number;
 }
 

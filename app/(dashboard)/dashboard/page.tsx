@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { ProfileSection } from "@/modules/dashboard/ui/sections/profileSection";
+import { DashboardView } from "@/modules/dashboard/ui/view/dashboardView";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const ProfilePage = () => {
-  return <ProfileSection />;
+  return <DashboardView />;
 };
 
 export default ProfilePage;

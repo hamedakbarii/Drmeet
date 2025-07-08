@@ -5,7 +5,7 @@ import { NavbarMobile } from "./navbarMobile";
 
 export const Navbar = () => {
   return (
-    <nav className="w-[100%] max-w-[1920px] fixed top-0 bg-white z-30 border-b-2 border-b-gray-200 flex flex-1 items-center justify-between gap-1 p-6 sm:py-0">
+    <nav className="w-[100%] max-w-[1920px] fixed top-0 bg-white z-10 border-b-2 border-b-gray-200 flex flex-1 items-center justify-between gap-1 p-6 sm:py-0">
       <NavbarMobile />
       <Link href="/" className="hidden sm:inline-block">
         <Image
