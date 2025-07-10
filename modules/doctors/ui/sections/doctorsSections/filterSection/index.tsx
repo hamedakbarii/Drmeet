@@ -21,16 +21,14 @@ import { TextFieldUI } from "@/components/ui/textFieldUI";
 import { ICONS } from "@/constants/icons";
 import {
   academicDegreeOptions,
-  allCitiesOptions,
   contactType,
   departmentOptions,
   expertiseOptions,
   genders,
-  provinceOptions,
-  provinces,
   weekDays,
   yesNo,
 } from "@/constants/fakeData";
+import { useAppStore } from "@/providers/storeProvider";
 
 const initialState = {
   doctorName: "",
@@ -126,7 +124,9 @@ const dispatchFunction = (state: typeof initialState, action: actionType) => {
   }
 };
 
+// TODO: Remove the state
 export const FilterSection = () => {
+  const data = useAppStore((s) => s.data);
   const pathname = usePathname();
   const router = useRouter();
   const allSeachParams = useGetAllSearchParams();
@@ -135,9 +135,22 @@ export const FilterSection = () => {
   const [timerId, setTimerId] = useState<NodeJS.Timeout | null>(null);
   const [showContactType, setShowContactType] = useState<boolean>(false);
 
+  const provinceOptions = useMemo(() => {
+    if (!data.provinces) return [];
+
+    return data.provinces.map((p) => ({
+      label: p.name,
+      value: p.id.toString(),
+    }));
+  }, [data.provinces]);
   const citiesOptions = useMemo(() => {
-    const selectedProvince = provinces.find((p) => p.id === +state.province);
-    if (!selectedProvince) return allCitiesOptions;
+    if (!data.provinces) return [];
+
+    const selectedProvince = data.provinces.find(
+      (p) => p.id === state.province
+    );
+
+    if (!selectedProvince) return [];
 
     return selectedProvince.cities.map((c) => ({
       label: c.name,

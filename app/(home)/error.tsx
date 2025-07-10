@@ -1,6 +1,7 @@
 "use client";
 
 import { ButtonUI } from "@/components/ui/buttonUI";
+import { ICONS } from "@/constants/icons";
 import { useEffect } from "react";
 
 export default function Error({
@@ -17,7 +18,10 @@ export default function Error({
 
   return (
     <div className="fixed w-full h-full flex flex-col items-center justify-center gap-2">
-      <p className="text-rose-600">مشکلی پیش آمده بعداٌ تلاش کنید</p>
+      <div className="flex items-center gap-3">
+        <p className="text-2xl text-rose-600">مشکلی پیش آمده بعداٌ تلاش کنید</p>
+        <ICONS.ServerCrash className="size-10 text-rose-600" />
+      </div>
 
       <ButtonUI color="primary" onClick={reset}>
         برگشت

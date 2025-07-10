@@ -1,21 +1,21 @@
+"use server";
+
 import { customAxios, IResBase } from "@/config/interceptor";
 import { IGetIranProvinceResponse } from "./models/IGetIranProvincesResponse";
 import { IGetExpertisesResponse } from "./models/IGetExpertisesResponse";
 
-export class Static_Services {
-  public getIranProvinces = async () => {
-    const res = await customAxios.get<IResBase<IGetIranProvinceResponse[]>>(
-      "Iran/province"
-    );
+export const getIranProvinces = async () => {
+  const res = await customAxios.get<IResBase<IGetIranProvinceResponse[]>>(
+    "Iran/province"
+  );
 
-    return res.data;
-  };
+  return res.data;
+};
 
-  public getExpertises = async () => {
-    const res = await customAxios.get<IResBase<IGetExpertisesResponse[]>>(
-      "Expertises/SelectList"
-    );
+export const getExpertises = async () => {
+  const res = await customAxios.get<IResBase<IGetExpertisesResponse[]>>(
+    "Expertises/SelectList"
+  );
 
-    return res.data;
-  };
-}
+  return res.data;
+};

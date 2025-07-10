@@ -66,6 +66,8 @@ const SearchInput = ({
   const router = useRouter();
   const pathname = usePathname();
 
+  const [isMounted, setIsMounted] = useState(false);
+
   const searchedKey = Object.keys(searchParams);
   const searchedValue = Object.values(searchParams);
   const provinceOptions = useMemo(() => {
@@ -190,6 +192,12 @@ const SearchInput = ({
 
     router.push(url);
   }, [debouncedValue, router, pathname]);
+
+  useEffect(() => {
+    if (!isMounted) setIsMounted(true);
+  }, []);
+
+  if (!isMounted) return null;
 
   return (
     <div className="relative rounded-r-full overflow-hidden">

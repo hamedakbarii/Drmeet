@@ -231,6 +231,33 @@ const EditProfileSchema = z
       });
   });
 
+  // TODO: fixe the Validation Schema
+const ReserveAppointmentSchema = z.object({
+  fullName: z.string().nonempty("نام و نام خانوادگی خود را وارد کنید"),
+  reserveDate: z
+    .object({
+      year: z.number(),
+      month: z.number(),
+      day: z.number(),
+    })
+    .required()
+    .nullable(),
+  expertise: z
+    .object({
+      label: z.string(),
+      value: z.string(),
+    })
+    .nullable(),
+  doctor: z
+    .object({
+      label: z.string().nonempty("پزشک مورد نظر را انتخاب کنید"),
+      value: z.string().nonempty("پزشک مورد نظر را انتخاب کنید"),
+    })
+    .required()
+    .nullable(),
+  message: z.string().nullable(),
+});
+
 export {
   RespondCommentSchema,
   LoginSchema,
@@ -240,4 +267,5 @@ export {
   ForgotPasswordResetPasswordSchema,
   RegisterSchema,
   EditProfileSchema,
+  ReserveAppointmentSchema,
 };

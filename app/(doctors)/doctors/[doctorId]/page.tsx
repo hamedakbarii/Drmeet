@@ -1,9 +1,7 @@
 import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
 import { DoctorView } from "@/modules/doctors/ui/view/doctorView";
-
-import { doctors } from "@/constants/fakeData";
-import { Doctor_Services } from "@/services/doctors";
+import { getDoctorById } from "@/services/doctors";
 
 interface DoctorPageProps {
   params: Promise<{
@@ -17,8 +15,6 @@ export async function generateMetadata(
 ): Promise<Metadata | ResolvedMetadata> {
   // read route params
   const { doctorId } = await params;
-
-  const { getDoctorById } = new Doctor_Services();
 
   const { data } = await getDoctorById(doctorId);
 
@@ -46,8 +42,6 @@ export async function generateMetadata(
 }
 
 const DoctorPage = async ({ params }: DoctorPageProps) => {
-  const { getDoctorById } = new Doctor_Services();
-
   const { doctorId } = await params;
 
   const { data } = await getDoctorById(doctorId);

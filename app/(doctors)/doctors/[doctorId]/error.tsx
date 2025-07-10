@@ -15,23 +15,23 @@ export default function Error({
   const router = useRouter();
 
   useEffect(() => {
+    // Log the error to an error reporting service
     console.error(error);
   }, [error]);
 
   return (
-    <div className="fixed w-full h-full flex flex-col gap-10 z-30 items-center justify-center">
+    <div className="fixed w-full h-full flex flex-col items-center justify-center gap-2">
       <div className="flex items-center gap-3">
-        <p className="text-2xl text-rose-600">مشکلی پیش آمده بعداٌ تلاش کنید</p>
+        <p className="text-2xl text-rose-600">دکتر با مشخصات ارسالی یافت نشد</p>
         <ICONS.ServerCrash className="size-10 text-rose-600" />
       </div>
 
       <ButtonUI
         color="primary"
         onClick={() => {
-          reset();
           router.back();
+          reset();
         }}
-        className="!text-lg"
       >
         برگشت
       </ButtonUI>

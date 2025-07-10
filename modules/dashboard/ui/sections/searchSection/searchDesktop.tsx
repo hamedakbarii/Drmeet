@@ -18,6 +18,7 @@ interface SearchDesktopProps {
 export const SearchDesktop = ({ closeFunction }: SearchDesktopProps) => {
   const searchParams = useGetAllSearchParams();
   const [isPending, startTransition] = useTransition();
+
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     e.stopPropagation();
@@ -28,6 +29,7 @@ export const SearchDesktop = ({ closeFunction }: SearchDesktopProps) => {
       if (closeFunction) closeFunction();
     });
   };
+
   return (
     <form onSubmit={handleSearch}>
       <div className="flex flex-col lg:flex-row items-center justify-start gap-2">
@@ -39,7 +41,17 @@ export const SearchDesktop = ({ closeFunction }: SearchDesktopProps) => {
             placeholder="نام پزشک را وارد کنید"
           />
         </div>
-        <DateRangePickerUI label="تاریخ" />
+        <div className="flex flex-col">
+          <label className="mr-1">تاریخ</label>
+          <DateRangePickerUI
+            mode="range"
+            updateUrl
+            queryKeys={{
+              from: "from",
+              upTo: "upTo",
+            }}
+          />
+        </div>
         <ButtonUI
           disabled={isPending}
           type="submit"

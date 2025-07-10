@@ -1,6 +1,6 @@
 import Grid from "@mui/material/Grid2";
 
-import { Header } from "./header";
+import { Header } from "./components/header";
 
 import { SearchParamsTypes } from "@/constants/types";
 

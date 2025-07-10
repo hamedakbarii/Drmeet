@@ -4,10 +4,9 @@ import Link from "next/link";
 import { ErrorBoundary } from "react-error-boundary";
 import { Skeleton } from "@mui/material";
 
-import { Doctor_Services } from "@/services/doctors";
-
 import { SearchParamsTypes } from "@/constants/types";
 import { cn } from "@/lib/cn";
+import { getDoctorsSelectList } from "@/services/doctors";
 
 interface SearchResultModalProps {
   params?: SearchParamsTypes;
@@ -74,8 +73,6 @@ const SearchResultLoading = () => {
 const SearchResultModalSuspense = async ({
   params,
 }: SearchResultModalProps) => {
-  const { getDoctorsSelectList } = new Doctor_Services();
-
   const { data } = await getDoctorsSelectList({
     Q: params?.q,
     CityId: params?.cityId,

@@ -1,155 +1,237 @@
 "use client";
 
 import moment from "jalali-moment";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import DatePicker, {
-  DayRange,
   utils,
+  Day,
+  DayRange,
+  DayValue,
 } from "@hassanmojab/react-modern-calendar-datepicker";
-
-import { ButtonUI } from "./buttonUI";
-
-import { MyReservationQueryKeys } from "@/constants/queryKeys";
-import { ICONS } from "@/constants/icons";
-
 import "@hassanmojab/react-modern-calendar-datepicker/lib/DatePicker.css";
 
-interface DateRangePickerUIProps {
-  label?: string;
+import { ButtonUI } from "./buttonUI";
+import { ICONS } from "@/constants/icons";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { cn } from "@/lib/cn";
+
+// Types
+export type PickerValue = {
+  single: DayValue;
+  multiple: Day[];
+  range: DayRange;
+};
+export type PickerMode = keyof PickerValue;
+
+export interface DateRangePickerUIProps {
+  value?: PickerValue[PickerMode];
+  mode: PickerMode;
+  onChange?: (value: PickerValue[PickerMode]) => void;
+  maximumDate?: Day;
+  updateUrl?: boolean;
+  queryKeys?: {
+    from: string;
+    upTo: string;
+  };
+  fullWidth?: boolean;
 }
 
-const maximumDate = utils("fa").getToday();
+const today = utils("fa").getToday();
 
-export const DateRangePickerUI = memo(({ label }: DateRangePickerUIProps) => {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const from = searchParams.get("from")?.split("-");
-  const upTo = searchParams.get("upTo")?.split("-");
+export const DateRangePickerUI = memo(
+  ({
+    value,
+    onChange,
+    maximumDate = today,
+    updateUrl,
+    queryKeys,
+    mode,
+    fullWidth,
+  }: DateRangePickerUIProps) => {
+    const isComponentUsedInCorrectWay =
+      (!!updateUrl && !!queryKeys) ||
+      (value !== undefined && onChange !== undefined);
 
-  const [dayRange, setDayRange] = useState<DayRange>({
-    from: null,
-    to: null,
-  });
-  const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
-  const isMounted = useRef(false);
-
-  const handleToday = useCallback(() => {
-    const defaultDayRange = {
-      from: utils("fa").getToday(),
-      to: utils("fa").getToday(),
+    const generateDefaultValue = () => {
+      switch (mode) {
+        case "multiple":
+          return [];
+        case "range":
+          return {
+            from: null,
+            to: null,
+          };
+        case "single":
+          return null;
+      }
     };
 
-    setDayRange(defaultDayRange);
-  }, []);
+    const [selectedValue, setSelectedValue] = useState<PickerValue[PickerMode]>(
+      value ?? generateDefaultValue()
+    );
+    const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
+    const isMounted = useRef(false);
 
-  const onClear = useCallback(() => {
-    setDayRange({
-      from: null,
-      to: null,
-    });
-  }, []);
+    const router = useRouter();
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
 
-  useMemo(() => {
-    if (!isMounted.current) return;
-    timer && clearTimeout(timer);
+    const handleToday = useCallback(() => {
+      if (mode === "single") {
+        setSelectedValue(utils("fa").getToday());
+      } else if (mode === "range") {
+        const today = utils("fa").getToday();
+        setSelectedValue({ from: today, to: today });
+      }
+    }, [mode]);
 
-    const tId = setTimeout(() => {
-      const params = new URLSearchParams(searchParams);
+    const onClear = useCallback(() => {
+      if (mode === "single") setSelectedValue(null);
+      else if (mode === "multiple") setSelectedValue([]);
+      else setSelectedValue({ from: null, to: null });
+    }, [mode]);
 
-      if (dayRange.from && dayRange.to) {
-        const { from, to } = dayRange;
-
-        const gerogianFrom = moment
-          .from(`${from.year}/${from.month}/${from.day}`, "fa", "YYYY/MM/DD")
-          .format("YYYY-MM-DD");
-        const gerogianUpto = moment
-          .from(`${to.year}/${to.month}/${to.day}`, "fa", "YYYY/MM/DD")
-          .format("YYYY-MM-DD");
-
-        params.set(MyReservationQueryKeys.from, gerogianFrom);
-        params.set(MyReservationQueryKeys.upTo, gerogianUpto);
-      } else {
-        params.delete(MyReservationQueryKeys.from);
-        params.delete(MyReservationQueryKeys.upTo);
+    useEffect(() => {
+      if (!isMounted.current) {
+        isMounted.current = true;
+        return;
       }
 
-      router.replace(`${pathname}?${params.toString()}`);
-    }, 700);
+      timer && clearTimeout(timer);
 
-    setTimer(tId);
-  }, [dayRange.to]);
+      const tId = setTimeout(() => {
+        if (onChange) onChange(selectedValue);
 
-  useEffect(() => {
-    if (isMounted.current) return;
-    isMounted.current = true;
+        if (
+          updateUrl &&
+          queryKeys &&
+          router &&
+          pathname &&
+          searchParams &&
+          mode === "range"
+        ) {
+          const params = new URLSearchParams(searchParams.toString());
+          const range = selectedValue as DayRange;
 
-    if (!from || !upTo) return;
+          if (range.from && range.to) {
+            const fromStr = moment
+              .from(
+                `${range.from.year}/${range.from.month}/${range.from.day}`,
+                "fa",
+                "YYYY/MM/DD"
+              )
+              .format("YYYY-MM-DD");
 
-    const [fromYear, fromMonth, fromDay] = moment(
-      `${from[0]}/${from[1]}/${from[2]}`,
-      "YYYY/MM/DD"
-    )
-      .locale("fa")
-      .format("YYYY/MM/DD")
-      .split("/");
+            const toStr = moment
+              .from(
+                `${range.to.year}/${range.to.month}/${range.to.day}`,
+                "fa",
+                "YYYY/MM/DD"
+              )
+              .format("YYYY-MM-DD");
 
-    const [toYear, toMonth, toDay] = moment(
-      `${upTo[0]}/${upTo[1]}/${upTo[2]}`,
-      "YYYY/MM/DD"
-    )
-      .locale("fa")
-      .format("YYYY/MM/DD")
-      .split("/");
+            params.set(queryKeys.from, fromStr);
+            params.set(queryKeys.upTo, toStr);
+          } else {
+            params.delete(queryKeys.from);
+            params.delete(queryKeys.upTo);
+          }
 
-    const result = {
-      from: {
-        year: +fromYear,
-        month: +fromMonth,
-        day: +fromDay,
-      },
-      to: {
-        year: +toYear,
-        month: +toMonth,
-        day: +toDay,
-      },
-    };
+          router.replace(`${pathname}?${params.toString()}`);
+        }
+      }, 500);
 
-    setDayRange(result);
-  }, []);
+      setTimer(tId);
+    }, [selectedValue]);
 
-  return (
-    <div className="relative flex flex-col w-full lg:w-fit">
-      {label && <label className="mr-1">{label}</label>}
-      <DatePicker
-        value={dayRange}
-        onChange={setDayRange}
-        inputPlaceholder="تاریخ مورد نظر را انتخاب کنید"
-        maximumDate={maximumDate}
-        colorPrimary="#007dfe"
-        colorPrimaryLight="#e7f3ff"
-        wrapperClassName="relative !z-10"
-        inputClassName="!w-full lg:!w-fit !text-start !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded  !py-2 !border-gray-300 hover:!border-black focus:!border-gray-400"
-        shouldHighlightWeekends
-        locale="fa"
-        renderFooter={() => (
-          <div className="flex items-center justify-center !pb-4 !-mt-5">
-            <ButtonUI
-              onClick={handleToday}
-              className="!bg-primary hover:!bg-primary-dark"
-            >
-              امروز
-            </ButtonUI>
-          </div>
+    const showClear =
+      (mode === "single" && selectedValue !== null) ||
+      (mode === "range" &&
+        (selectedValue as DayRange)?.from &&
+        (selectedValue as DayRange)?.to) ||
+      (mode === "multiple" && (selectedValue as Day[])?.length > 0);
+
+    if (!isComponentUsedInCorrectWay)
+      console.warn("DateRangePickerUI is being in the wrong order!");
+
+    return (
+      <div
+        className={cn(
+          "relative flex flex-col",
+          fullWidth ? "w-full" : "w-full lg:w-fit"
         )}
-      />
-      {dayRange.from && dayRange.to ? (
-        <ICONS.Close
-          onClick={onClear}
-          className="absolute left-1 top-3/5 -translate-y-1/3 z-20 text-rose-600 hover:text-rose-500 cursor-pointer"
-        />
-      ) : null}
-    </div>
-  );
-});
+      >
+        {mode === "single" && (
+          <DatePicker
+            value={selectedValue as DayValue}
+            onChange={(val) => setSelectedValue(val)}
+            locale="fa"
+            maximumDate={maximumDate}
+            inputPlaceholder="تاریخ مورد نظر را انتخاب کنید"
+            colorPrimary="#007dfe"
+            colorPrimaryLight="#e7f3ff"
+            wrapperClassName="relative !z-10"
+            inputClassName="!w-full !text-start !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-300 hover:!border-black focus:!border-gray-400"
+            shouldHighlightWeekends
+            renderFooter={() => (
+              <div className="flex items-center justify-center !pb-4 !-mt-5">
+                <ButtonUI
+                  onClick={handleToday}
+                  className="!bg-primary hover:!bg-primary-dark"
+                >
+                  امروز
+                </ButtonUI>
+              </div>
+            )}
+          />
+        )}
+
+        {mode === "range" && (
+          <DatePicker
+            value={selectedValue as DayRange}
+            onChange={(val) => setSelectedValue(val)}
+            locale="fa"
+            maximumDate={maximumDate}
+            inputPlaceholder="تاریخ مورد نظر را انتخاب کنید"
+            colorPrimary="#007dfe"
+            colorPrimaryLight="#e7f3ff"
+            wrapperClassName="relative !z-10"
+            inputClassName="!w-full !text-start !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-300 hover:!border-black focus:!border-gray-400"
+            shouldHighlightWeekends
+            renderFooter={() => (
+              <div className="flex items-center justify-center !pb-4 !-mt-5">
+                <ButtonUI
+                  onClick={handleToday}
+                  className="!bg-primary hover:!bg-primary-dark"
+                >
+                  امروز
+                </ButtonUI>
+              </div>
+            )}
+          />
+        )}
+
+        {mode === "multiple" && (
+          <DatePicker
+            value={selectedValue as Day[]}
+            onChange={(val) => setSelectedValue(val)}
+            locale="fa"
+            maximumDate={maximumDate}
+            inputPlaceholder="تاریخ مورد نظر را انتخاب کنید"
+            colorPrimary="#007dfe"
+            colorPrimaryLight="#e7f3ff"
+            wrapperClassName="relative !z-10"
+            inputClassName="!w-full !text-start !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-300 hover:!border-black focus:!border-gray-400"
+            shouldHighlightWeekends
+          />
+        )}
+        {showClear && (
+          <ICONS.Close
+            onClick={onClear}
+            className="absolute left-1 top-1/2 -translate-y-1/2 z-20 text-rose-600 hover:text-rose-500 cursor-pointer"
+          />
+        )}
+      </div>
+    );
+  }
+);

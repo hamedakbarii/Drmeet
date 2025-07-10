@@ -42,7 +42,9 @@ import {
   MessagesSquare,
   TriangleAlert,
   SaveAll,
-  ServerCrash
+  ServerCrash,
+  ChevronsRight,
+  ChevronsLeft,
 } from "lucide-react";
 
 export const ICONS = {
@@ -89,5 +91,7 @@ export const ICONS = {
   Consultation: MessagesSquare,
   Alert: TriangleAlert,
   Save: SaveAll,
-  ServerCrash
+  ServerCrash,
+  ChevronsRight,
+  ChevronsLeft,
 };
