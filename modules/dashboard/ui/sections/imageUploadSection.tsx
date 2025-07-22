@@ -4,7 +4,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
 import * as z from "zod";
 
-import { ImageUploadUI } from "@/components/ui/imageUploadUI";
+import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 
 import { EditProfileSchema } from "@/constants/schema";
 

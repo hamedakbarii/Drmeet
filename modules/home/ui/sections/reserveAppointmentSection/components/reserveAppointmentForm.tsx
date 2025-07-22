@@ -9,23 +9,26 @@ import { FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import toast from "react-hot-toast";
 
+import { useAppStore } from "@/common/providers/storeProvider";
 import { wait } from "@/lib/wait";
+import { getDoctorsSelectList } from "@/modules/doctors/services";
 
-import { TextFieldUI } from "@/components/ui/textFieldUI";
-import { ButtonUI } from "@/components/ui/buttonUI";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { DatePickerUI } from "@/common/ui/datePickerUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
-import { ReserveAppointmentSchema } from "@/constants/schema";
+import { ReserveTimeSchema } from "@/constants/schema";
 import { ICONS } from "@/constants/icons";
-import { DateRangePickerUI } from "@/components/ui/dateRangePickerUI";
-import AutocompleteCustom from "@/components/ui/autoCompleteUI";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 export const ReserveAppointmentForm = () => {
+  const { expertises } = useAppStore((s) => s.data);
   const {
     control,
     formState: { errors },
     handleSubmit,
-    watch,
-  } = useForm<z.infer<typeof ReserveAppointmentSchema>>({
+  } = useForm<z.infer<typeof ReserveTimeSchema>>({
     defaultValues: {
       fullName: "",
       reserveDate: null,
@@ -33,14 +36,40 @@ export const ReserveAppointmentForm = () => {
       expertise: null,
       message: "",
     },
-    resolver: zodResolver(ReserveAppointmentSchema),
+    resolver: zodResolver(ReserveTimeSchema),
   });
   const [isPending, startTransition] = useTransition();
-  const [isMounted, setIsMounted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [doctorsOptions, setDoctorsOptions] = useState<
+    ICustomAutoCompleteOptions[] | null
+  >(null);
+
   // TODO: Make API Call to login and pass the controller.signal
   const controller = new AbortController();
 
-  const onSubmit = async (values: z.infer<typeof ReserveAppointmentSchema>) => {
+  const getDoctorsOptions = async () => {
+    try {
+      setIsLoading(true);
+
+      const res = await getDoctorsSelectList({});
+      if (!res || !res.data) return;
+
+      const { data } = res;
+
+      const options = data.list.map((d) => ({
+        label: d.fullName,
+        value: d.id.toString(),
+      }));
+
+      setDoctorsOptions(options);
+    } catch (error) {
+      console.log("ERROR");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const onSubmit = async (values: z.infer<typeof ReserveTimeSchema>) => {
     try {
       startTransition(async () => {
         console.log(values);
@@ -54,16 +83,17 @@ export const ReserveAppointmentForm = () => {
   };
 
   useEffect(() => {
-    if (!isMounted) setIsMounted(true);
+    getDoctorsOptions();
   }, []);
 
   useEffect(() => {
     return () => controller.abort();
   }, []);
 
-  if (!isMounted) return null;
-
-  watch("reserveDate");
+  const expertisOptions = expertises?.map((e) => ({
+    label: e.name,
+    value: e.id.toString(),
+  }));
 
   return (
     <form
@@ -105,7 +135,7 @@ export const ReserveAppointmentForm = () => {
           name="reserveDate"
           render={({ field }) => (
             <div className="relative">
-              <DateRangePickerUI {...field} fullWidth mode="single" />
+              <DatePickerUI {...field} fullWidth mode="single" />
             </div>
           )}
         />
@@ -128,8 +158,9 @@ export const ReserveAppointmentForm = () => {
           render={({ field }) => (
             <AutocompleteCustom
               {...field}
+              disabled={isPending}
               placeholder="تخصص"
-              selectOption={[]}
+              selectOption={expertisOptions || []}
               className="!bg-gray-50"
             />
           )}
@@ -153,8 +184,10 @@ export const ReserveAppointmentForm = () => {
           render={({ field }) => (
             <AutocompleteCustom
               {...field}
+              disabled={isPending}
+              loading={isLoading}
               placeholder="پزشک"
-              selectOption={[]}
+              selectOption={doctorsOptions || []}
               className="!bg-gray-50"
             />
           )}
@@ -178,6 +211,7 @@ export const ReserveAppointmentForm = () => {
           render={({ field }) => (
             <TextFieldUI
               {...field}
+              disabled={isPending}
               fullWidth
               multiline
               placeholder="پیام شما"

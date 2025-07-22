@@ -1,8 +1,7 @@
 import Image from "next/image";
-
 import Link from "next/link";
-import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
 
+import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 interface BlogItemProps {
   doctor: IGetDoctorByIdResponse;
 }
@@ -25,9 +24,9 @@ export const BlogItem = ({ doctor }: BlogItemProps) => {
       <div className="px-4 space-y-1">
         <p className="text-gray-600">لورم ایپسوم</p>
         <span className="flex justify-between items-center">
-          <span className="text-sm text-gray-400">{`نویسنده : ${doctor.firstName} ${doctor.lastName}`}</span>
+          <span className="text-sm text-gray-400">{`نویسنده : ${doctor.fullName}`}</span>
           <span className="text-sm text-gray-400">
-            {new Date(doctor.birthDate).toLocaleDateString("fa-IR")}
+            {new Date().toLocaleDateString("fa-IR")}
           </span>
         </span>
         <p className="text-gray-500 text-ellipsis line-clamp-3">

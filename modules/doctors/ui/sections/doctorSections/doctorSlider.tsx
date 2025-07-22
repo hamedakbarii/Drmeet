@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Paper } from "@mui/material";
 
-import { CarouselProvider } from "@/components/providers/carouselProvider";
+import { CarouselProvider } from "@/common/providers/carouselProvider";
 
 import { doctorSlides } from "@/constants/fakeData";
 
@@ -38,7 +38,7 @@ export function DoctorSliderSection() {
         ssr
         keyBoardControl
         swipeable
-        className="rounded-xl"
+        className="rounded-xl z-0"
         showDots
       >
         {doctorSlides.map((ds, index) => (

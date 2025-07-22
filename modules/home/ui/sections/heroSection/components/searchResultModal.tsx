@@ -1,42 +1,23 @@
-import { Suspense } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ErrorBoundary } from "react-error-boundary";
 import { Skeleton } from "@mui/material";
 
-import { SearchParamsTypes } from "@/constants/types";
+import { getDoctorsSelectList } from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
-import { getDoctorsSelectList } from "@/services/doctors";
+
+import { SearchParamsTypes } from "@/constants/types";
+import { IGetDoctorsSelectListResponse } from "@/modules/doctors/services/models/IGetDoctorsSelectListResponse";
 
 interface SearchResultModalProps {
   params?: SearchParamsTypes;
 }
 
-export const SearchResultModal = ({ params }: SearchResultModalProps) => {
-  const key = Object.keys(params || {}).filter((p) => !!p)[0];
-
-  if (!key) return null;
-
-  return (
-    <Suspense key={key} fallback={<SearchResultLoading />}>
-      <ErrorBoundary
-        fallback={
-          <div className="mr-auto w-full max-w-xl h-[400px] overflow-y-auto bg-white rounded-xl space-y-4 shadow-sm">
-            <p className="text-rose-600">
-              مشکلی پیش آمده بعداٌ دوباره امتحان کنید
-            </p>
-          </div>
-        }
-      >
-        <SearchResultModalSuspense params={params} />
-      </ErrorBoundary>
-    </Suspense>
-  );
-};
-
 const SearchResultLoading = () => {
   return (
-    <div className="mr-auto w-full max-w-xl max-h-[400px] overflow-y-auto bg-white rounded-xl space-y-4 shadow-sm">
+    <div className="mr-auto w-full max-h-[400px] overflow-y-auto bg-white rounded-xl space-y-4 shadow-sm absolute z-10">
       <div className="p-2 space-y-1">
         {Array.from({ length: 7 }).map((_, index) => (
           <div
@@ -70,16 +51,38 @@ const SearchResultLoading = () => {
   );
 };
 
-const SearchResultModalSuspense = async ({
-  params,
-}: SearchResultModalProps) => {
-  const { data } = await getDoctorsSelectList({
-    Q: params?.q,
-    CityId: params?.cityId,
-  });
+export const SearchResultModal = ({ params }: SearchResultModalProps) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [data, setData] = useState<IGetDoctorsSelectListResponse | null>(null);
+
+  const getDoctorsList = async () => {
+    try {
+      setIsLoading(true);
+
+      const res = await getDoctorsSelectList({
+        Q: params?.q,
+        CityId: params?.cityId,
+      });
+      if (!res) return;
+
+      const { data } = res;
+
+      return setData(data);
+    } catch (error) {
+      console.log("ERROR_IN_GET_DOCTOR_LIST", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getDoctorsList();
+  }, [params]);
+
+  if (isLoading) return <SearchResultLoading />;
 
   return (
-    <div className="mr-auto w-full max-w-xl max-h-[400px] overflow-y-auto bg-white rounded-xl space-y-4 shadow-sm">
+    <div className="mr-auto w-full max-h-[400px] overflow-y-auto bg-white rounded-xl space-y-4 shadow-sm absolute z-10">
       <div className="p-2 space-y-1">
         {(data?.list || []).length > 0 ? (
           data?.list.map((item, index) => (

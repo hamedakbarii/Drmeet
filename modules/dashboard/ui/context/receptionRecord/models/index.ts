@@ -1,0 +1,33 @@
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { IGetPatientReceptionRecordByReceptionIdParams } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordByReceptionIdParams";
+import { IGetPatientReceptionRecordByReceptionIdResponse } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordByReceptionIdResponse";
+import { IGetPatientReceptionRecordResponse } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordResponse";
+
+export type ICtxValue = {
+  states: {
+    isLoading: boolean;
+    receptionRecords: IGetPatientReceptionRecordResponse | null;
+    receptionDetails: IGetPatientReceptionRecordByReceptionIdResponse | null;
+    selectedRecord: IGetPatientReceptionRecordResponse["list"][number] | null;
+    pageNumber: number;
+    center: ICustomAutoCompleteOptions | null;
+  };
+  actions: {
+    setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+    setCenter: React.Dispatch<
+      React.SetStateAction<ICustomAutoCompleteOptions | null>
+    >;
+    setSelectedRecord: React.Dispatch<
+      React.SetStateAction<
+        IGetPatientReceptionRecordResponse["list"][number] | null
+      >
+    >;
+    setPageNumber: React.Dispatch<React.SetStateAction<number>>;
+  };
+  handlers: {
+    getReceptionRecords: () => Promise<void>;
+    getReceptionRecordByReceptionId: (
+      params: IGetPatientReceptionRecordByReceptionIdParams
+    ) => Promise<void>;
+  };
+};

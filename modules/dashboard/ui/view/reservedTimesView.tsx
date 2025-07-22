@@ -1,25 +1,14 @@
-import { Suspense } from "react";
-import { ErrorBoundary } from "react-error-boundary";
-
-import { PatientAppointments } from "../components/patientAppointments";
-import { SearchDesktop } from "../sections/searchSection/searchDesktop";
-import { SearchMobile } from "../sections/searchSection/searchMobile";
+import { ReservedTimesProvider } from "../context/reservedTimes";
+import { ReservedTimes } from "../sections/reservedTimes";
+import { Filter } from "../sections/reservedTimes/filter";
 
 export const ReservedTimesView = () => {
   return (
-    <div className="space-y-5 py-2">
-      {/* TODO: Add proper loading */}
-      <Suspense fallback={<p>loading...</p>}>
-        <ErrorBoundary fallback={<p>Error...</p>}>
-          <div className="hidden lg:block">
-            <SearchDesktop />
-          </div>
-          <div className="lg:hidden">
-            <SearchMobile />
-          </div>
-        </ErrorBoundary>
-      </Suspense>
-      <PatientAppointments />
+    <div className="h-[700px] space-y-3 py-2">
+      <ReservedTimesProvider>
+        <Filter />
+        <ReservedTimes />
+      </ReservedTimesProvider>
     </div>
   );
 };

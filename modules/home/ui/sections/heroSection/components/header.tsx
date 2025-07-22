@@ -1,28 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import Grid from "@mui/material/Grid2";
-import { Box } from "@mui/material";
-
-import { getExpertises, getIranProvinces } from "@/services/static";
-
-import { ButtonUI } from "@/components/ui/buttonUI";
+import { Box, Skeleton } from "@mui/material";
 
 import SearchInput from "./searchInput";
-import { SearchResultModal } from "./searchResultModal";
 
 import { ICONS } from "@/constants/icons";
-import { SearchParamsTypes } from "@/constants/types";
+import { Suspense } from "react";
 
-interface HeaderProps {
-  params?: SearchParamsTypes;
-}
-
-export const Header = async ({ params }: HeaderProps) => {
-  const provincesPromise = getIranProvinces();
-  const expertisesPromise = getExpertises();
-
+export const Header = () => {
   return (
-    <section className="w-full flex flex-1 !flex-col lg:!flex-row justify-between !gap-5 !px-2">
+    <div className="w-full flex flex-1 !flex-col lg:!flex-row justify-between !gap-5 !px-2 2xl:!pl-36 h-[950px]">
       <Grid className="w-full lg:w-1/2 flex flex-1 items-center justify-center">
         <Grid className="flex flex-col items-center justify-center gap-2">
           <Image
@@ -38,44 +26,38 @@ export const Header = async ({ params }: HeaderProps) => {
             }}
           />
           <Link href="/doctors" className="inline-block w-full">
-            <ButtonUI
-              fullWidth
-              className="!shadow-none relative group !bg-secondary !text-white border !border-secondary hover:!bg-[#09c7e1] !py-2 !text-[15px] !font-semibold !rounded-xl"
-            >
-              <ICONS.ChevronRight className="size-5 absolute right-4 !opacity-0 group-hover:!opacity-100 !transition-opacity duration-200" />
+            <div className="text-center shadow-none relative group bg-secondary text-white border border-secondary hover:bg-[#09c7e1] py-2 text-[15px] font-semibold rounded-xl">
+              <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               نمایش کل پزشکان
-            </ButtonUI>
+            </div>
           </Link>
           <Link href="/" className="inline-block w-full">
-            <ButtonUI
-              fullWidth
-              className="!shadow-none relative group !bg-gray-50 hover:!bg-gray-50/70 hover:!text-[#09c7e1] hover:!border-[#09c7e1] !text-secondary !border !border-secondary !font-semibold !text-[15px] !py-2 !rounded-xl"
-            >
-              <ICONS.ChevronRight className="size-5 absolute right-4 !opacity-0 group-hover:!opacity-100 !transition-opacity duration-200" />
+            <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-[#09c7e1] hover:border-[#09c7e1] text-secondary border border-secondary font-semibold text-[15px] py-2 rounded-xl">
+              <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               نظردهی به پزشک
-            </ButtonUI>
+            </div>
           </Link>
         </Grid>
       </Grid>
-      <Grid className="w-full lg:w-1/2 lg:pl-16">
-        <Box className="bg-[#009BE0] pt-10 lg:pt-48 px-10 lg:px-24 pb-10 lg:pb-14 rounded-[3rem] lg:!rounded-b-[3rem] lg:!rounded-t-[0rem] text-center h-96 lg:h-[40rem]">
+      <Grid className="w-full lg:w-3/5 lg:pl-16 !h-full">
+        <Box className="bg-[#009BE0] pt-10 lg:pt-48 px-10 lg:px-24 pb-10 lg:pb-14 rounded-[3rem] lg:!rounded-b-[3rem] lg:!rounded-t-[0rem] text-center h-96 lg:h-11/12 flex flex-col justify-evenly">
           <p className="flex justify-center items-center gap-3 flex-col text-white rounded-lg text-[1rem] lg:text-[1.5rem] mb-10">
-            <span> در هر زمان و هر مکان با پزشک خود در ارتباط باشید</span>
-            <span className="!font-bold">
-              هم اکنون با پزشکان آنلاین مشورت کنید
+            <span>در هر زمان و هر مکان، خدمات پزشکی در دسترس شماست</span>
+            <span className="!font-bold text-full max-w-xl">
+              بدون نیاز به مراجعه حضوری، با پزشک موردنظر خود تماس ویدیویی یا
+              صوتی برقرار کنید.
             </span>
             <span>
-              با پزشک خود در مورد یک تماس ویدیویی/صوتی خصوصی به راحتی از خانه
-              خود مشورت کنید
+              مشاوره‌ای ایمن، خصوصی و در دسترس را به‌سادگی از خانه تجربه نمایید.
             </span>
           </p>
-          <SearchInput
-            provincesPromise={provincesPromise}
-            expertisesPromise={expertisesPromise}
-          />
-          <SearchResultModal params={params} />
+          <Suspense
+            fallback={<Skeleton className="!p-2 !rounded-xl !w-full" />}
+          >
+            <SearchInput />
+          </Suspense>
         </Box>
       </Grid>
-    </section>
+    </div>
   );
 };

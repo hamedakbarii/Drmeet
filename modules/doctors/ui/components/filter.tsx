@@ -3,17 +3,22 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import qs from "query-string";
 
-import { ButtonUI } from "@/components/ui/buttonUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { DoctorFilterMobile } from "../sections/doctorsSections/doctorFilterMobile";
 
 import { cn } from "@/lib/cn";
 
 import { doctorsFilters } from "@/constants/fakeData";
+import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IGetDoctorsFiltersResponse";
 
 export const queryKey = "sortBy";
 
-export const Filter = () => {
+interface FilterProps {
+  filters: IGetDoctorsFiltersResponse | null
+}
+
+export const Filter = ({ filters }: FilterProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -38,7 +43,7 @@ export const Filter = () => {
   };
 
   return (
-    <div className="w-full sticky top-20 z-10 flex justify-between items-center bg-gray-100 rounded-xl px-4 py-1 gap-5 text-sm">
+    <div className="w-full sticky top-20 z-[1] flex justify-between items-center bg-gray-100 rounded-xl px-4 py-1 gap-5 text-sm">
       <span>
         {/* <span className="font-thin text-gray-400 hover:cursor-default">
           ترتیب نمایش
@@ -56,7 +61,7 @@ export const Filter = () => {
           </ButtonUI>
         ))}
       </span>
-      <DoctorFilterMobile />
+      <DoctorFilterMobile filters={filters} />
     </div>
   );
 };

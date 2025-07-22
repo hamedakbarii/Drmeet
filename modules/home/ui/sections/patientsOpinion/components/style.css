@@ -1,0 +1,125 @@
+.circle-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+}
+
+.circle-container .item {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: all 200ms ease-in;
+  cursor: pointer;
+}
+
+.circle-container .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Position each item in a hexagonal circle */
+.item1 {
+  position: relative;
+  top: 0%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.item2 {
+  position: relative;
+  top: 25%;
+  left: 90%;
+  transform: translate(-50%, -50%);
+}
+.item3 {
+  position: relative;
+  top: 75%;
+  left: 90%;
+  transform: translate(-50%, -50%);
+}
+.item4 {
+  position: relative;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.item5 {
+  position: relative;
+  top: 75%;
+  left: 10%;
+  transform: translate(-50%, -50%);
+}
+.item6 {
+  position: relative;
+  top: 25%;
+  left: 10%;
+  transform: translate(-50%, -50%);
+}
+
+@property --r {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.center-shape {
+  --r: 0.35;
+  --a: 5deg;
+  width: 240px;
+  height: 240px;
+  background: #ffe4d5;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  --_a: (30deg * var(--r));
+  --_r: (50% * cos(30deg) / cos((30deg * (1 - var(--r)))));
+  transition: --r 0.5s, --a 0.5s;
+  clip-path: shape(
+    from calc(50% + var(--_r) * cos(var(--a) - var(--_a)))
+      calc(50% + var(--_r) * sin(var(--a) - var(--_a))),
+    curve to calc(50% + var(--_r) * cos(var(--a) + var(--_a)))
+      calc(50% + var(--_r) * sin(var(--a) + var(--_a))) with
+      calc(50% + 50% * cos(var(--a))) calc(50% + 50% * sin(var(--a))),
+    line to calc(50% + var(--_r) * cos(60deg + var(--a) - var(--_a)))
+      calc(50% + var(--_r) * sin(60deg + var(--a) - var(--_a))),
+    curve to calc(50% + var(--_r) * cos(60deg + var(--a) + var(--_a)))
+      calc(50% + var(--_r) * sin(60deg + var(--a) + var(--_a))) with
+      calc(50% + 50% * cos(60deg + var(--a)))
+      calc(50% + 50% * sin(60deg + var(--a))),
+    line to calc(50% + var(--_r) * cos(120deg + var(--a) - var(--_a)))
+      calc(50% + var(--_r) * sin(120deg + var(--a) - var(--_a))),
+    curve to calc(50% + var(--_r) * cos(120deg + var(--a) + var(--_a)))
+      calc(50% + var(--_r) * sin(120deg + var(--a) + var(--_a))) with
+      calc(50% + 50% * cos(120deg + var(--a)))
+      calc(50% + 50% * sin(120deg + var(--a))),
+    line to calc(50% + var(--_r) * cos(180deg + var(--a) - var(--_a)))
+      calc(50% + var(--_r) * sin(180deg + var(--a) - var(--_a))),
+    curve to calc(50% + var(--_r) * cos(180deg + var(--a) + var(--_a)))
+      calc(50% + var(--_r) * sin(180deg + var(--a) + var(--_a))) with
+      calc(50% + 50% * cos(180deg + var(--a)))
+      calc(50% + 50% * sin(180deg + var(--a))),
+    line to calc(50% + var(--_r) * cos(240deg + var(--a) - var(--_a)))
+      calc(50% + var(--_r) * sin(240deg + var(--a) - var(--_a))),
+    curve to calc(50% + var(--_r) * cos(240deg + var(--a) + var(--_a)))
+      calc(50% + var(--_r) * sin(240deg + var(--a) + var(--_a))) with
+      calc(50% + 50% * cos(240deg + var(--a)))
+      calc(50% + 50% * sin(240deg + var(--a))),
+    line to calc(50% + var(--_r) * cos(300deg + var(--a) - var(--_a)))
+      calc(50% + var(--_r) * sin(300deg + var(--a) - var(--_a))),
+    curve to calc(50% + var(--_r) * cos(300deg + var(--a) + var(--_a)))
+      calc(50% + var(--_r) * sin(300deg + var(--a) + var(--_a))) with
+      calc(50% + 50% * cos(300deg + var(--a)))
+      calc(50% + 50% * sin(300deg + var(--a)))
+  );
+}
+
+/* .center-shape + .center-shape:hover {
+  --a: 60deg;
+} */

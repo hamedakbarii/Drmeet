@@ -1,32 +1,17 @@
 "use client";
 
-import {
-  use,
-  useCallback,
-  useEffect,
-  useMemo,
-  useReducer,
-  useState,
-} from "react";
-import { useRouter, usePathname } from "next/navigation";
-import qs from "query-string";
+import { useEffect, useMemo, useReducer } from "react";
 import { MenuItem, Select } from "@mui/material";
 
-import AutocompleteCustom from "@/components/ui/autoCompleteUI";
-
+import { getExpertises, getIranProvinces } from "@/common/services";
 import useDebounce from "@/hooks/useDebounce";
-import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
+
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+import { useAppStore } from "@/common/providers/storeProvider";
+
+import { SearchResultModal } from "./searchResultModal";
 
 import { filterOptions } from "@/constants/fakeData";
-import { IResBase } from "@/config/interceptor";
-import { IGetIranProvinceResponse } from "@/services/static/models/IGetIranProvincesResponse";
-import { IGetExpertisesResponse } from "@/services/static/models/IGetExpertisesResponse";
-import { useAppStore } from "@/providers/storeProvider";
-
-interface SearchInputProps {
-  provincesPromise: Promise<IResBase<IGetIranProvinceResponse[]>>;
-  expertisesPromise: Promise<IResBase<IGetExpertisesResponse[]>>;
-}
 
 enum ActionKind {
   CategoryType = "CategoryType",
@@ -55,35 +40,22 @@ const disptachFunction = (state: InitialState, action: ActionType) => {
   }
 };
 
-const SearchInput = ({
-  provincesPromise,
-  expertisesPromise,
-}: SearchInputProps) => {
+const SearchInput = () => {
   const { data, dispatchExpertises, dispatchProvinces } = useAppStore((s) => s);
-  const { data: provinces } = use(provincesPromise);
-  const { data: expertises } = use(expertisesPromise);
-  const searchParams = useGetAllSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
 
-  const [isMounted, setIsMounted] = useState(false);
-
-  const searchedKey = Object.keys(searchParams);
-  const searchedValue = Object.values(searchParams);
   const provinceOptions = useMemo(() => {
-    if (!provinces) return [];
-    if (!data.provinces) dispatchProvinces(provinces);
+    if (!data.provinces) return [];
 
-    const options = provinces.map((p) => ({
+    const options = data.provinces.map((p) => ({
       label: p.name,
       value: p.id.toString(),
     }));
     return options;
-  }, [provinces]);
+  }, [data.provinces]);
   const cityOptions = useMemo(() => {
-    if (!provinces) return [];
+    if (!data.provinces) return [];
 
-    const options = provinces
+    const options = data.provinces
       .flatMap((p) => p.cities)
       .map((c) => ({
         label: c.name,
@@ -91,26 +63,46 @@ const SearchInput = ({
       }));
 
     return options;
-  }, [provinces]);
+  }, [data.provinces]);
   const expertisesOptions = useMemo(() => {
-    if (!expertises) return [];
-    if (!data.expertises) dispatchExpertises(expertises);
+    if (!data.expertises) return [];
 
-    const options = expertises.map((e) => ({
+    const options = data.expertises.map((e) => ({
       label: e.name,
       value: e.id.toString(),
     }));
 
     return options;
-  }, [expertises]);
+  }, [data.expertises]);
 
   const [state, dispatchFunc] = useReducer(disptachFunction, {
-    categoryType: searchedKey[0] ?? "doctorName",
-    inputValue: searchedValue[0] ?? "",
+    categoryType: "doctorName",
+    inputValue: "",
   });
-  const debouncedValue = useDebounce(state);
 
-  const renderSearchInput = useCallback(() => {
+  const getData = async () => {
+    if (!data.provinces) {
+      const provincesResponse = await getIranProvinces();
+      if (!provincesResponse) return;
+
+      const { data } = provincesResponse;
+
+      dispatchProvinces(data);
+    }
+
+    if (!data.expertises) {
+      const expertisesResponse = await getExpertises();
+      if (!expertisesResponse) return;
+
+      const { data } = expertisesResponse;
+
+      dispatchExpertises(data);
+    }
+  };
+
+  const debouncedValue = useDebounce(state.inputValue, 800);
+
+  const renderSearchInput = () => {
     switch (state.categoryType) {
       case "provinceId":
         return (
@@ -176,50 +168,45 @@ const SearchInput = ({
           />
         );
     }
-  }, [state]);
+  };
 
   useEffect(() => {
-    const url = qs.stringifyUrl(
-      {
-        url: pathname,
-        query: {
-          [state.categoryType !== "cityId" ? "q" : state.categoryType]:
-            state.inputValue,
-        },
-      },
-      { skipEmptyString: true, skipNull: true }
-    );
-
-    router.push(url);
-  }, [debouncedValue, router, pathname]);
-
-  useEffect(() => {
-    if (!isMounted) setIsMounted(true);
+    getData();
   }, []);
 
-  if (!isMounted) return null;
+  const params = useMemo(() => {
+    if (!!!state.inputValue) return null;
+
+    return {
+      [state.categoryType !== "cityId" ? "q" : state.categoryType]:
+        debouncedValue,
+    };
+  }, [debouncedValue]);
 
   return (
-    <div className="relative rounded-r-full overflow-hidden">
-      <Select
-        className="!absolute right-0 !h-full !bg-gray-100 !w-full !max-w-[130px] !text-center !text-slate-500"
-        value={state.categoryType}
-        onChange={(e) =>
-          dispatchFunc({
-            type: ActionKind.CategoryType,
-            payload: e.target.value,
-          })
-        }
-        sx={{ ".MuiOutlinedInput-notchedOutline": { borderStyle: "none" } }}
-      >
-        {filterOptions.map((o) => (
-          <MenuItem key={o.value} value={o.value}>
-            {o.label}
-          </MenuItem>
-        ))}
-      </Select>
+    <div className="relative">
+      <div className="relative rounded-r-full overflow-hidden">
+        <Select
+          className="!absolute right-0 !h-full !bg-gray-100 !w-full !max-w-[130px] !text-center !text-slate-500"
+          value={state.categoryType}
+          onChange={(e) =>
+            dispatchFunc({
+              type: ActionKind.CategoryType,
+              payload: e.target.value,
+            })
+          }
+          sx={{ ".MuiOutlinedInput-notchedOutline": { borderStyle: "none" } }}
+        >
+          {filterOptions.map((o) => (
+            <MenuItem key={o.value} value={o.value}>
+              {o.label}
+            </MenuItem>
+          ))}
+        </Select>
 
-      {renderSearchInput()}
+        {renderSearchInput()}
+      </div>
+      {params ? <SearchResultModal params={params} /> : null}
     </div>
   );
 };

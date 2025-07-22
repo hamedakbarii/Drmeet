@@ -1,0 +1,109 @@
+"use client";
+
+import { useEffect } from "react";
+import Link from "next/link";
+
+import { toPersianDigits, ToShamsiDate } from "@/lib/dateTimeHelper";
+
+import { TooltipUI } from "@/common/ui/tooltipUI";
+import MuiTable from "@/common/ui/table/muiTable";
+import { ButtonUI } from "@/common/ui/buttonUI";
+
+import { useReceptionRecordsCtx } from "../../context/receptionRecord";
+
+import { ICONS } from "@/constants/icons";
+import { IColumn } from "@/common/ui/table/muiTable";
+import { IGetPatientReceptionRecordResponse } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordResponse";
+
+export const Table = () => {
+  const {
+    states: { isLoading, receptionRecords, pageNumber },
+    actions: { setPageNumber, setSelectedRecord },
+    handlers: { getReceptionRecords, getReceptionRecordByReceptionId },
+  } = useReceptionRecordsCtx();
+
+  useEffect(() => {
+    getReceptionRecords();
+  }, [pageNumber]);
+
+  const columns: IColumn<IGetPatientReceptionRecordResponse["list"][number]>[] =
+    [
+      {
+        title: "کد پذیرش",
+        key: "receptionCustomId",
+        dataIndex: "receptionCustomId",
+        width: 90,
+        render: (v) => toPersianDigits(v),
+      },
+      {
+        title: "پزشک معالج",
+        key: "doctorName",
+        dataIndex: "doctorName",
+        width: 180,
+      },
+      {
+        title: "نام مرکز",
+        key: "centerName",
+        dataIndex: "centerName",
+        width: 180,
+      },
+      {
+        title: "تاریخ پذیرش",
+        key: "receptionDate",
+        dataIndex: "receptionDate",
+        width: 140,
+        render: (v) => ToShamsiDate(v, "date-time"),
+      },
+      {
+        title: "عملیات",
+        key: "actions",
+        dataIndex: "actions",
+        width: 60,
+        render: (_, row) => (
+          <div className="flex items-center justify-center gap-3">
+            <Link
+              href={`https://api.parsizteb.ir/p/${row.receptionId}`}
+              replace
+              target="_blank"
+              className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
+            >
+              <TooltipUI title="مشاهده نسخه" position="top">
+                <ICONS.Prescribe className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
+              </TooltipUI>
+            </Link>
+            <ButtonUI
+              className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                setSelectedRecord(row);
+                getReceptionRecordByReceptionId({
+                  receptionId: row.receptionId,
+                  centerId: row.centerId,
+                });
+              }}
+            >
+              <TooltipUI title="مشاهده" position="top">
+                <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
+              </TooltipUI>
+            </ButtonUI>
+          </div>
+        ),
+      },
+    ];
+
+  return (
+    <MuiTable
+      rowKey="receptionId"
+      loading={isLoading}
+      columns={columns}
+      data={receptionRecords?.list || []}
+      pageNumber={receptionRecords?.pagination.pageNumber}
+      totalPages={receptionRecords?.pagination.totalPages}
+      totalCount={receptionRecords?.pagination.totalCount}
+      pageSize={receptionRecords?.pagination.pageSize}
+      onPaginationLoad={(pn) => setPageNumber(pn)}
+    />
+  );
+};

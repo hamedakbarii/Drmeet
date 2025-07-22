@@ -14,11 +14,9 @@ const RespondCommentSchema = z.object({
 
 const LoginSchema = z
   .object({
-    nationalCode: z
-      .string()
-      .min(1, "کد ملی خود را وارد کنید")
-      .max(10, "کد ملی باید ده رقمی باشد")
-      .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+    username: z.string().min(1, "نام کاربری خود را وارد کنید"),
+    // .max(10, "نام کاربری باید ده رقمی باشد"),
+    // .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
 
     password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
     captchaCode: z.string(),
@@ -114,35 +112,13 @@ const RegisterSchema = z
       nationalCode: z
         .string()
         .min(1, "کد ملی خود را وارد کنید")
-        .max(10, "کد ملی باید ده رقمی باشد")
-        .refine(
-          (value) => validateNationalCode(value),
-          "کد ملی متعبر نمی‌باشد"
-        ),
+        .max(10, "کد ملی باید ده رقمی باشد"),
       mobile: z
         .string({ message: "تلفن همراه الزامیست" })
         .min(11, "تلفن همراه باید 11 رقمی باشد")
         .max(11, "تلفن همراه باید 11 رقمی باشد"),
     }),
-    smsVerification: z
-      .object({
-        smsVerificationCode: z.string(),
-        confirmCode: z.string().min(1, "کد تائید را وارد کنید"),
-      })
-      .superRefine(({ confirmCode, smsVerificationCode }, ctx) => {
-        if (confirmCode === smsVerificationCode) return;
-
-        return ctx.addIssue({
-          code: "custom",
-          path: ["confirmCode"],
-          message: "کد تائید نادرست است",
-        });
-      }),
     userInfo: z.object({
-      userName: z
-        .string()
-        .min(1, "نام کاربری الزامیست")
-        .max(200, "نام کاربری باید کمتر از 200 کلمه باشد"),
       password: z
         .string()
         .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
@@ -151,35 +127,17 @@ const RegisterSchema = z
         .string()
         .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
         .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
-      gender: z.enum([Gender.Male.toString(), Gender.Female.toString()], {
-        message: "جنیست را انتخاب کنید",
-      }),
-      insurance: z.string({ message: "بیمه الزامیست" }).min(1, "بیمه الزامیست"),
     }),
     step: z.number(),
   })
-  .superRefine(
-    (
-      {
-        smsVerification: { confirmCode, smsVerificationCode },
-        userInfo: { password, confirmPassword },
-      },
-      ctx
-    ) => {
-      if (confirmCode !== smsVerificationCode)
-        return ctx.addIssue({
-          code: "custom",
-          path: ["smsVerification", "confirmCode"],
-          message: "کد تائید درست نیست",
-        });
-      if (password !== confirmPassword)
-        return ctx.addIssue({
-          code: "custom",
-          path: ["userInfo", "confirmPassword"],
-          message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
-        });
-    }
-  );
+  .superRefine(({ userInfo: { password, confirmPassword } }, ctx) => {
+    if (password !== confirmPassword)
+      return ctx.addIssue({
+        code: "custom",
+        path: ["userInfo", "confirmPassword"],
+        message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+      });
+  });
 
 const EditProfileSchema = z
   .object({
@@ -231,8 +189,55 @@ const EditProfileSchema = z
       });
   });
 
-  // TODO: fixe the Validation Schema
 const ReserveAppointmentSchema = z.object({
+  center: z
+    .object(
+      {
+        label: z.string().nonempty("مرکز مورد نظر را انتخاب کنید"),
+        value: z.string().nonempty("مرکز مورد نظر را انتخاب کنید"),
+      },
+      {
+        message: "مرکز مورد نظر را انتخاب کنید",
+      }
+    )
+    .required(),
+  department: z
+    .object(
+      {
+        label: z.string().nonempty("بخش مورد نظر را انتخاب کنید"),
+        value: z.string().nonempty("بخش مورد نظر را انتخاب کنید"),
+      },
+      {
+        message: "مرکز مورد نظر را انتخاب کنید",
+      }
+    )
+    .required(),
+  date: z
+    .object(
+      {
+        label: z.string().nonempty("تاریخ مورد نظر را انتخاب کنید"),
+        value: z.string().nonempty("تاریخ مورد نظر را انتخاب کنید"),
+      },
+      {
+        message: "مرکز مورد نظر را انتخاب کنید",
+      }
+    )
+    .required(),
+  times: z.array(
+    z
+      .object({
+        label: z.string().nonempty("زمان مورد نظر را انتخاب کنید"),
+        value: z.string().nonempty("زمان مورد نظر را انتخاب کنید"),
+      })
+      .required(),
+    {
+      message: "زمان مورد نظر را انتخاب کنید",
+    }
+  ),
+});
+
+// TODO: Remove this and fix the component in landing
+const ReserveTimeSchema = z.object({
   fullName: z.string().nonempty("نام و نام خانوادگی خود را وارد کنید"),
   reserveDate: z
     .object({
@@ -268,4 +273,5 @@ export {
   RegisterSchema,
   EditProfileSchema,
   ReserveAppointmentSchema,
+  ReserveTimeSchema,
 };

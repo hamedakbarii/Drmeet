@@ -1,13 +1,16 @@
 import Image from "next/image";
 
-import { CarouselProvider } from "@/components/providers/carouselProvider";
-import { Stars } from "@/components/ui/stars";
+import { toPersianDigits } from "@/lib/dateTimeHelper";
 
-import { BlogItem } from "./blogItem";
+import { CarouselProvider } from "@/common/providers/carouselProvider";
+import { Stars } from "@/common/ui/stars";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+
 import { Commnets } from "./commnets";
+import { BlogItem } from "./blogItem";
 
 import { ICONS } from "@/constants/icons";
-import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
+import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 
 interface DoctorInfoProps {
   doctor: IGetDoctorByIdResponse;
@@ -37,37 +40,37 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     {
       id: 1,
       label: "شماره نظام پزشکی",
-      value: doctor.bio,
+      value: toPersianDigits(doctor.medicalSystemCode ?? "549651299766"),
       icon: ICONS.IdCard,
     },
     {
       id: 2,
       label: "سوابق تحصیلی",
-      value: doctor.expertiseId,
+      value: doctor.experienceYears || (4).toLocaleString("fa-IR"),
       icon: ICONS.Graduation,
     },
     {
       id: 3,
-      label: "سوابق تحصیلی",
-      value: doctor.email,
+      label: "مدرک تحصیلی",
+      value: doctor.degree || "متخصص بینایی شهید بهشتی",
       icon: ICONS.Knowledge,
     },
     {
       id: 4,
       label: "بیمارستان ها",
-      value: doctor.centerIds.join("، "),
+      value: doctor.centers.map((c) => c.name).join("، "),
       icon: ICONS.Hospital,
     },
     {
       id: 5,
       label: "نظرات ثبت شده",
-      value: doctor.centerIds.length.toLocaleString("fa"),
+      value: doctor.commentsSubmittedCount || (300).toLocaleString("fa-IR"),
       icon: ICONS.Chat,
     },
     {
       id: 6,
       label: "منطقه",
-      value: doctor.bio,
+      value: doctor.address || "تهران، تجریش",
       icon: ICONS.Location,
     },
   ];
@@ -79,7 +82,11 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           <div className="!space-y-2 w-fit">
             <div className="relative">
               <Image
-                src={doctor.picture ?? "/images/doctorAvatar/men.png"}
+                src={
+                  doctor.picture
+                    ? "data:image/png;base64," + doctor.picture
+                    : "/images/doctorAvatar/men.png"
+                }
                 alt="doctor-img"
                 width={100}
                 height={100}
@@ -90,17 +97,19 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
             </div>
           </div>
           <div className="space-y-2">
-            <p className="text-gray-50 text-sm bg-[#0095de] rounded-full px-3 py-1.5">
-              {doctor.bio}
+            <p className="w-fit text-gray-50 text-sm bg-[#0095de] rounded-full px-3 py-1.5">
+              {doctor.bio || "جراح و متخصص قلب"}
             </p>
-            <p className="font-semibold">
-              {`${doctor.firstName} ${doctor.lastName}`}
-            </p>
-            <p className="text-gray-500">{doctor.bio}</p>
-            <span className="flex items-center justify-start gap-1">
-              <ICONS.User className="size-5" />
-              <p className="text-lg">{doctor.gender.toLocaleString("fa")}</p>
-            </span>
+            <p className="font-semibold">{doctor.fullName}</p>
+            <p className="text-gray-500">{doctor.expertiseName}</p>
+            <TooltipUI title="تعداد ویزیت ماه">
+              <span className="flex items-center justify-start gap-1">
+                <ICONS.User className="size-5" />
+                <p className="text-lg">
+                  {(doctor.visitCount || 10).toLocaleString("fa")}
+                </p>
+              </span>
+            </TooltipUI>
           </div>
         </div>
 
@@ -121,7 +130,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           خدمات قابل ارائه
         </h2>
         <div className="flex flex-wrap items-center justify-start gap-3">
-          {doctor.centerIds.map((s) => (
+          {doctor.availableServices?.map((s) => (
             <span
               key={s}
               className="bg-sky-600 text-gray-50 text-base rounded-lg min-w-[100px] text-center px-4 py-2"

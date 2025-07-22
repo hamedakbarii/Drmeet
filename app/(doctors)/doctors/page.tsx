@@ -1,15 +1,29 @@
 import { Metadata } from "next";
+import { Suspense } from "react";
+
+import { getDoctorFilters } from "@/modules/doctors/services";
 
 import { DoctorsView } from "@/modules/doctors/ui/view/doctorsView";
+import { FilterSectionSkeleton } from "@/modules/doctors/ui/sections/doctorsSections/filterSection";
 
 interface DoctorPageProps {
   searchParams: Promise<{
-    sortBy: string | undefined;
+    name?: string;
+    expertiseId?: string;
+    workDays?: string;
+    provinceId?: string;
+    cityId?: string;
+    serviceId?: string;
+    gender?: string;
+    score?: string;
+    page?: string;
+    pageSize?: string;
+    // sortBy?: string;
   }>;
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
+  metadataBase: new URL(process.env.APP_URL!),
   title: "دکتر میت - لیست پزشکان",
   description: "لیست تمام پزشکان",
   applicationName: "drMeet",
@@ -22,9 +36,17 @@ export const metadata: Metadata = {
 };
 
 const DoctorsPage = async ({ searchParams }: DoctorPageProps) => {
-  const { sortBy } = await searchParams;
+  const params = await searchParams;
 
-  return <DoctorsView sortBy={sortBy} />;
+  const filtersPromise = getDoctorFilters();
+
+  if(!filtersPromise) return null
+
+  return (
+    <Suspense key="doctor-filters-loading" fallback={<FilterSectionSkeleton />}>
+      <DoctorsView searchParams={params} filtersPromise={filtersPromise} />
+    </Suspense>
+  );
 };
 
 export default DoctorsPage;

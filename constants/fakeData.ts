@@ -1,3 +1,4 @@
+import { ForwardRefExoticComponent, RefAttributes } from "react";
 import { ICONS } from "./icons";
 import {
   ExpertiseResponse,
@@ -5,6 +6,34 @@ import {
   IAcademicDegree,
   IResGetDepartments,
 } from "./types";
+import { LucideProps } from "lucide-react";
+
+export type INavbarItem = {
+  title: string;
+  icon?: ForwardRefExoticComponent<
+    Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
+  >;
+  path?: string;
+  children?: INavbarItem[];
+};
+export const navbarItems: INavbarItem[] = [
+  {
+    title: "General",
+    icon: ICONS.Settings,
+    children: [
+      {
+        title: "Home",
+        icon: ICONS.House,
+        path: "/",
+      },
+      {
+        title: "About",
+        icon: ICONS.QuestionMark,
+        path: "/about",
+      },
+    ],
+  },
+];
 
 const doctors = [
   {
@@ -1617,6 +1646,51 @@ const categoriesList = [
   },
 ];
 
+const questionAnswerList = [
+  {
+    id: 1,
+    title: "۱. چگونه می‌توانم وقت مشاوره رزرو کنم؟",
+    subTitle:
+      "پس از ثبت‌نام در سامانه، با ورود به پنل کاربری، امکان مشاهده لیست پزشکان و انتخاب زمان مشاوره برای شما فراهم خواهد بود.",
+  },
+  {
+    id: 2,
+    title: "۲. آیا اطلاعات من نزد سامانه محرمانه باقی می‌ماند؟",
+    subTitle:
+      "بله، حفظ محرمانگی اطلاعات کاربران از اولویت‌های اصلی DrMeet است. کلیه ارتباطات به‌صورت رمزنگاری‌شده و امن انجام می‌شود.",
+  },
+  {
+    id: 3,
+    title: "۳. آیا امکان دریافت نسخه دارویی وجود دارد؟",
+    subTitle:
+      "بله، در پایان مشاوره، در صورت تشخیص پزشک، نسخه الکترونیکی صادر می‌شود و می‌توانید آن را در داروخانه ارائه نمایید.",
+  },
+  {
+    id: 4,
+    title: "۴. هزینه مشاوره چگونه محاسبه می‌شود؟",
+    subTitle:
+      "میزان هزینه مشاوره در صفحه اختصاصی هر پزشک درج شده و به‌صورت شفاف و بدون هزینه‌های پنهان قابل مشاهده است.",
+  },
+  {
+    id: 5,
+    title: "۵. در صورت بروز مشکل هنگام تماس چه باید کرد؟",
+    subTitle:
+      "در صورت مواجهه با اختلال فنی در حین مشاوره، تیم پشتیبانی سامانه آماده رفع مشکل است و امکان برگزاری مجدد جلسه بدون هزینه وجود خواهد داشت.",
+  },
+  {
+    id: 6,
+    title: "۶. آیا امکان ارسال مدارک پزشکی برای پزشک وجود دارد؟",
+    subTitle:
+      "بله، کاربران می‌توانند قبل از شروع مشاوره، مدارک و مستندات پزشکی خود را از طریق سامانه بارگذاری نمایند تا پزشک بتواند پیش از آغاز جلسه، اطلاعات بالینی بیمار را بررسی و تحلیل کند. این قابلیت به افزایش دقت در ارائه مشاوره و صرفه‌جویی در زمان کمک شایانی می‌کند.",
+  },
+  {
+    id: 7,
+    title: "۷. آیا این سامانه به نرم‌افزار پارسیزطب متصل است؟",
+    subTitle:
+      "بله، سامانه DrMeet با نرم‌افزار جامع مدیریت درمان پارسیزطب یکپارچه شده است. به‌واسطه این اتصال، بیمار می‌تواند پیش از مراجعه حضوری، اطلاعات پزشک را مشاهده کرده، نوبت خود را به‌صورت آنلاین ثبت کند و در صورت نیاز، مدارک پزشکی و فرم شرح حال را برای پزشک ارسال یا تکمیل نماید. این فرآیند موجب تسهیل روند پذیرش و ارتقاء کیفیت خدمات درمانی خواهد شد.",
+  },
+];
+
 export {
   doctors,
   expertises,
@@ -1639,4 +1713,5 @@ export {
   insuranceOptions,
   fakeNotifications,
   categoriesList,
+  questionAnswerList,
 };

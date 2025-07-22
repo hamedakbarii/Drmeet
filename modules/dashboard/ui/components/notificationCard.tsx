@@ -1,4 +1,4 @@
-import { ButtonUI } from "@/components/ui/buttonUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { fakeNotifications } from "@/constants/fakeData";
 

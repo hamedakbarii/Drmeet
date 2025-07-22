@@ -7,7 +7,7 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { wait } from "@/lib/wait";
 
-import { ButtonUI } from "@/components/ui/buttonUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ImageUploadSection } from "../sections/imageUploadSection";
 import { UserInfoSecton } from "../sections/userInfoSecton";

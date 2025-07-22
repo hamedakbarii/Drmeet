@@ -1,16 +1,11 @@
-import { Navbar } from "@/modules/doctors/ui/sections/navbarSection/navbar";
+import { DoctorLayout } from "@/modules/doctors/ui/layout/doctorLayout";
 
 interface DoctorsLayoutProps {
   children: React.ReactNode;
 }
 
 const DoctorsLayout = ({ children }: DoctorsLayoutProps) => {
-  return (
-    <main className="space-y-1 pb-0 pt-20 w-full max-w-[1920px] mx-auto">
-      <Navbar />
-      {children}
-    </main>
-  );
+  return <DoctorLayout>{children}</DoctorLayout>;
 };
 
 export default DoctorsLayout;

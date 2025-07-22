@@ -1,8 +1,8 @@
-import { CarouselProvider } from "@/components/providers/carouselProvider";
+import { CarouselProvider } from "@/common/providers/carouselProvider";
 
 import { BlogItem } from "../../components/blogItem";
 
-import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
+import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 
 interface DoctorResumeSectionProps {
   doctor: IGetDoctorByIdResponse;

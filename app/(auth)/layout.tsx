@@ -1,4 +1,4 @@
-import { AuthLayout } from "@/modules/auth/layout/authLayout";
+import { AuthLayout } from "@/modules/auth/ui/layout/authLayout";
 
 interface LayoutProps {
   children: React.ReactNode;

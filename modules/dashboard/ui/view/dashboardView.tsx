@@ -1,23 +1,21 @@
-import { Suspense } from "react";
-import { ErrorBoundary } from "react-error-boundary";
-
-import { Summary } from "@/modules/dashboard/ui/components/summary";
-import { PatientAppointments } from "@/modules/dashboard/ui/components/patientAppointments";
 
 export const DashboardView = () => {
   return (
-    <main className="space-y-5">
+    <main className="flex items-center justify-center h-11/12 space-y-5">
+      در حال توسعه....
       {/* Info Cards section */}
-      <section className="w-full">
+      {/* <section className="w-full">
         <Suspense fallback={<p>Loading....</p>}>
           <ErrorBoundary fallback={<p>Error...</p>}>
             <Summary />
           </ErrorBoundary>
         </Suspense>
       </section>
-      <section className="w-full">
-        <PatientAppointments />
-      </section>
+      <section className="w-full h-[450px]">
+        <ReceptionRecordsProvider>
+          <ReceptionRecords />
+        </ReceptionRecordsProvider>
+      </section> */}
     </main>
   );
 };

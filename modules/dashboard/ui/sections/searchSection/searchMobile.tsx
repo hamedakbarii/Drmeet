@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Box, Divider, Drawer, List, useMediaQuery } from "@mui/material";
 
-import { ButtonUI } from "@/components/ui/buttonUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
 import { SearchDesktop } from "./searchDesktop";

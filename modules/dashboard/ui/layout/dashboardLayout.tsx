@@ -1,5 +1,5 @@
 import { DashboardHeader } from "@/modules/dashboard/ui/components/dashboardHeader";
-import { NavbarDesktop } from "@/modules/dashboard/ui/sections/navSidebarSection/navbarDesktop";
+import { SidebarDesktop } from "@/modules/dashboard/ui/sections/navSidebar/navbarDesktop";
 
 interface ProfileLayoutProps {
   children: React.ReactNode;
@@ -7,8 +7,8 @@ interface ProfileLayoutProps {
 
 export const DashboardLayout = ({ children }: ProfileLayoutProps) => {
   return (
-    <div className="w-full h-full flex">
-      <NavbarDesktop />
+    <div className="w-full h-full flex bg-gray-50 gap-2">
+      <SidebarDesktop />
       <div className="w-full h-full px-5 py-2 space-y-1">
         <DashboardHeader />
         {children}

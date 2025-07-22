@@ -2,7 +2,7 @@ import { DoctorInfoSection } from "../sections/doctorSections/doctorInfoSection"
 import { DoctorResumeSection } from "../sections/doctorSections/doctorResumeSection";
 import { DoctorSliderSection } from "../sections/doctorSections/doctorSlider";
 
-import { IGetDoctorByIdResponse } from "@/services/doctors/models/IGetDoctorByIdResponse";
+import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 
 interface DoctorViewProps {
   doctor: IGetDoctorByIdResponse;

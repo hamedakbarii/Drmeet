@@ -1,5 +1,5 @@
-import { IGetExpertisesResponse } from "@/services/static/models/IGetExpertisesResponse";
-import { IGetIranProvinceResponse } from "@/services/static/models/IGetIranProvincesResponse";
+import { IGetExpertisesResponse } from "@/common/services/models/IGetExpertisesResponse";
+import { IGetIranProvinceResponse } from "@/common/services/models/IGetIranProvincesResponse";
 
 export type IStoreData = {
   provinces: IGetIranProvinceResponse[] | null;

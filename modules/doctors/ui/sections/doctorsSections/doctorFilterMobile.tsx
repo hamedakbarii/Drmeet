@@ -3,12 +3,20 @@
 import { useEffect, useState } from "react";
 import { Box, Divider, Drawer, List, useMediaQuery } from "@mui/material";
 
-import { ButtonUI } from "@/components/ui/buttonUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import  FilterSection from "./filterSection";
 
 import { ICONS } from "@/constants/icons";
-import { FilterSection } from "./filterSection";
+import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IGetDoctorsFiltersResponse";
 
-export const DoctorFilterMobile = () => {
+
+interface DoctorFilterMobileProps {
+  filters: IGetDoctorsFiltersResponse | null;
+}
+
+export const DoctorFilterMobile = ({
+  filters,
+}: DoctorFilterMobileProps) => {
   const [open, setOpen] = useState(false);
   const largeScreen = useMediaQuery("(min-width:1024px)");
 
@@ -33,7 +41,7 @@ export const DoctorFilterMobile = () => {
       </List>
       <Divider />
       <List className="!px-3">
-        <FilterSection />
+        <FilterSection filters={filters} />
       </List>
     </Box>
   );

@@ -4,6 +4,7 @@
   --color-primary: #007dfe;
   --color-primary-dark: #0070e4;
   --color-secondary: #00daf5;
+  --color-secondary-dark: #00c0d7;
 }
 
 html,
@@ -26,3 +27,27 @@ body,
 .leaflet-bottom {
   z-index: 0 !important;
 }
+
+.btnDropDown .MuiPaper-root{
+  width: 200px;
+   padding: 0 10px;
+   box-shadow: 1px 1px 5px 1px rgb(229, 231, 235);
+}
+
+.btnDropDown .MuiPaper-root .MuiButtonBase-root{
+ margin-bottom: 10px;
+  border-bottom: 1px solid rgb(249, 251, 255);
+   border-radius: 5px;
+   /* padding: 3px 30px; */
+
+}
+
+/* .muirtl-6hp17o-MuiList-root-MuiMenu-list */
+.btnDropDown .MuiPaper-root .MuiButtonBase-root:last-child{
+ margin-bottom: 0;
+}
+ .btnDropDown.profileSubMenu {
+    left: 200px;
+     background: transparent !important;
+
+} 

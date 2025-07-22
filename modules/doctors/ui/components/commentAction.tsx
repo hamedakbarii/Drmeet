@@ -11,9 +11,7 @@ import toast from "react-hot-toast";
 
 import { cn } from "@/lib/cn";
 
-import { ButtonUI } from "@/components/ui/buttonUI";
-
-import { fakeApiCall } from "@/modules/doctors/service/fakeApiCallAction";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { AddComment } from "./addComment";
 
@@ -84,7 +82,7 @@ export const CommentAction = ({
           inputFieldLabel="پاسخ"
           cancelLabel="لغو"
           handleClose={() => setIsRespondMode(false)}
-          apiCall={fakeApiCall}
+          apiCall={() => {}}
         />
       ) : (
         <>

@@ -1,12 +1,11 @@
 import Image from "next/image";
 
-import { fakeApiCall } from "@/modules/doctors/service/fakeApiCallAction";
-
 import { CommentAction } from "./commentAction";
 import { AddComment } from "./addComment";
 
 import { doctorComments } from "@/constants/fakeData";
 import { ICONS } from "@/constants/icons";
+import { wait } from "@/lib/wait";
 
 interface CommnetsProps {
   doctorId: string;
@@ -14,6 +13,11 @@ interface CommnetsProps {
 
 export const Commnets = ({ doctorId }: CommnetsProps) => {
   const commnets = doctorComments.filter((c) => c.doctorId === +doctorId);
+
+  const handleAddComment = async () => {
+    "use server";
+    await wait(2000);
+  };
 
   return (
     <div className="space-y-10">
@@ -71,7 +75,7 @@ export const Commnets = ({ doctorId }: CommnetsProps) => {
           submitLabel="ارسال نظر"
           multiline
           rows={3}
-          apiCall={fakeApiCall}
+          apiCall={handleAddComment}
         />
       </div>
     </div>

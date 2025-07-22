@@ -1,23 +1,23 @@
 import { CategorySection } from "../sections/categorySection";
 import { HeroSection } from "../sections/heroSection";
-
-import { SearchParamsTypes } from "@/constants/types";
 import { InfoSection } from "../sections/infoSection";
 import { DoctorsListSection } from "../sections/doctorsListSection";
 import { ReserveAppointmentSection } from "../sections/reserveAppointmentSection";
+import { JoinUs } from "../sections/joinUs";
+import { QuestionAnswer } from "../sections/questionAnswer";
+import { PatientsOpinion } from "../sections/patientsOpinion";
 
-interface HomeViewProps {
-  searchParams?: SearchParamsTypes;
-}
-
-export const HomeLayout = ({ searchParams }: HomeViewProps) => {
+export const HomeLayout = () => {
   return (
-    <div className="">
-      <HeroSection searchParams={searchParams} />;
+    <div>
+      <HeroSection />
       <InfoSection />
       <CategorySection />
       <DoctorsListSection />
       <ReserveAppointmentSection />
+      <JoinUs />
+      <QuestionAnswer />
+      <PatientsOpinion />
     </div>
   );
 };

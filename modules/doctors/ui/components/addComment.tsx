@@ -1,18 +1,14 @@
 "use client";
 
 import * as z from "zod";
-import toast from "react-hot-toast";
 import { Controller, useForm } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { FakeApiCallResponse } from "@/modules/doctors/service/interface/IDoctor";
-
-import { ButtonUI } from "@/components/ui/buttonUI";
-import { TextFieldUI } from "@/components/ui/textFieldUI";
-
 import { ICONS } from "@/constants/icons";
 import { RespondCommentSchema } from "@/constants/schema";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 interface AddCommentProps {
   inputFieldLabel: string;
@@ -20,7 +16,7 @@ interface AddCommentProps {
   cancelLabel?: string;
   multiline?: boolean;
   rows?: number;
-  apiCall: (message: string) => Promise<FakeApiCallResponse>;
+  apiCall: (message: string) => void;
   handleClose?: () => void;
 }
 
@@ -47,9 +43,10 @@ export const AddComment = ({
 
   const onSubmit = async (values: z.infer<typeof RespondCommentSchema>) => {
     try {
-      const response = await apiCall(values.message);
-      if (response.errors) return toast.error(response.errors);
-      else toast.success(response.message);
+      // TODO: Make api request
+      // const response = await apiCall(values.message);
+      // if (response.errors) return toast.error(response.errors);
+      // else toast.success(response.message);
 
       reset();
       handleClose && handleClose();

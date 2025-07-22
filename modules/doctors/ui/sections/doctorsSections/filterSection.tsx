@@ -1,67 +1,61 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useReducer, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import qs from "query-string";
 import {
   Checkbox,
   FormControlLabel,
   InputAdornment,
+  Skeleton,
   Slider,
-  Switch,
 } from "@mui/material";
-import { usePathname, useRouter } from "next/navigation";
-import qs from "query-string";
 
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { cn } from "@/lib/cn";
+import sessionStorageUtils from "@/lib/sessionStorageUtils";
 
-import { ButtonUI } from "@/components/ui/buttonUI";
-import AutocompleteCustom from "@/components/ui/autoCompleteUI";
-import { TextFieldUI } from "@/components/ui/textFieldUI";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
-import {
-  academicDegreeOptions,
-  contactType,
-  departmentOptions,
-  expertiseOptions,
-  genders,
-  weekDays,
-  yesNo,
-} from "@/constants/fakeData";
-import { useAppStore } from "@/providers/storeProvider";
+import { contactType, genders } from "@/constants/fakeData";
+import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IGetDoctorsFiltersResponse";
 
 const initialState = {
-  doctorName: "",
-  province: "",
-  city: "",
-  expertise: "",
-  serviceName: "",
-  academicDegree: "",
-  department: "",
+  name: "",
+  provinceId: "",
+  cityId: "",
+  expertiseId: "",
+  serviceId: "",
+  // academicDegree: "",
+  // department: "",
   gender: "",
-  acceptInsurance: null as boolean | null,
-  visitInfants: null as boolean | null,
+  // acceptInsurance: null as boolean | null,
+  // visitInfants: null as boolean | null,
   workDays: null as string[] | null,
-  popularityGrade: "",
-  maximumGrade: "",
-  minimumTariff: null as boolean | null,
+  score: "",
+  // maximumGrade: "",
+  // minimumTariff: null as boolean | null,
 };
 
 enum ActionKind {
-  DoctorName = "doctorName",
-  Province = "province",
-  City = "city",
-  Expertise = "expertise",
-  ServiceName = "serviceName",
-  AcademicDegree = "academicDegree",
-  Department = "department",
+  Name = "name",
+  ProvinceId = "provinceId",
+  CityId = "cityId",
+  ExpertiseId = "expertiseId",
+  ServiceId = "serviceId",
+  // AcademicDegree = "academicDegree",
+  // Department = "department",
   Gender = "gender",
-  AcceptInsurance = "acceptInsurance",
-  VisitInfants = "visitInfants",
+  // AcceptInsurance = "acceptInsurance",
+  // VisitInfants = "visitInfants",
   WorkDays = "workDays",
-  PopularityGrade = "popularityGrade",
-  MaximumGrade = "maximumGrade",
-  MinimumTariff = "minimumTariff",
+  Score = "score",
+  // MaximumGrade = "maximumGrade",
+  // MinimumTariff = "minimumTariff",
+  Reset = "reset",
 }
 
 interface actionType {
@@ -69,85 +63,99 @@ interface actionType {
   payload: string | string[] | boolean;
 }
 
+interface FilterSectionProps {
+  filters: IGetDoctorsFiltersResponse | null;
+}
+
 const dispatchFunction = (state: typeof initialState, action: actionType) => {
   const { type, payload } = action;
 
   switch (type) {
-    case ActionKind.DoctorName:
-      return { ...state, doctorName: payload as string };
+    case ActionKind.Name:
+      return { ...state, name: payload as string };
 
-    case ActionKind.Province: {
+    case ActionKind.ProvinceId: {
       if (!!!payload)
-        return { ...state, province: payload as string, city: "" };
+        return { ...state, provinceId: payload as string, cityId: "" };
 
-      return { ...state, province: payload as string };
+      return { ...state, provinceId: payload as string };
     }
 
-    case ActionKind.City:
-      return { ...state, city: payload as string };
+    case ActionKind.CityId:
+      return { ...state, cityId: payload as string };
 
-    case ActionKind.Expertise:
-      return { ...state, expertise: payload as string };
+    case ActionKind.ExpertiseId:
+      return { ...state, expertiseId: payload as string };
 
-    case ActionKind.ServiceName:
-      return { ...state, serviceName: payload as string };
+    case ActionKind.ServiceId:
+      return { ...state, serviceId: payload as string };
 
-    case ActionKind.AcademicDegree:
-      return { ...state, academicDegree: payload as string };
+    // case ActionKind.AcademicDegree:
+    //   return { ...state, academicDegree: payload as string };
 
-    case ActionKind.Department:
-      return { ...state, department: payload as string };
+    // case ActionKind.Department:
+    //   return { ...state, department: payload as string };
 
     case ActionKind.Gender:
       return { ...state, gender: payload as string };
 
-    case ActionKind.AcceptInsurance:
-      return { ...state, acceptInsurance: payload as boolean };
+    // case ActionKind.AcceptInsurance:
+    //   return { ...state, acceptInsurance: payload as boolean };
 
-    case ActionKind.VisitInfants:
-      return { ...state, visitInfants: payload as boolean };
+    // case ActionKind.VisitInfants:
+    //   return { ...state, visitInfants: payload as boolean };
 
     case ActionKind.WorkDays:
       return { ...state, workDays: payload as string[] };
 
-    case ActionKind.PopularityGrade:
-      return { ...state, popularityGrade: payload as string };
+    case ActionKind.Score:
+      return { ...state, score: payload as string };
 
-    case ActionKind.MaximumGrade:
-      return { ...state, maximumGrade: payload as string };
+    // case ActionKind.MaximumGrade:
+    //   return { ...state, maximumGrade: payload as string };
 
-    case ActionKind.MinimumTariff:
-      return { ...state, minimumTariff: payload as boolean };
+    // case ActionKind.MinimumTariff:
+    //   return { ...state, minimumTariff: payload as boolean };
+
+    case ActionKind.Reset:
+      return { ...initialState };
 
     default:
       return state;
   }
 };
 
-// TODO: Remove the state
-export const FilterSection = () => {
-  const data = useAppStore((s) => s.data);
+const FilterSection = ({ filters }: FilterSectionProps) => {
   const pathname = usePathname();
   const router = useRouter();
-  const allSeachParams = useGetAllSearchParams();
+  const allSearchParams = useGetAllSearchParams();
 
   const [state, dispatch] = useReducer(dispatchFunction, initialState);
-  const [timerId, setTimerId] = useState<NodeJS.Timeout | null>(null);
   const [showContactType, setShowContactType] = useState<boolean>(false);
 
-  const provinceOptions = useMemo(() => {
-    if (!data.provinces) return [];
+  const expertiseOptions = useMemo(() => {
+    if (!filters) return [];
 
-    return data.provinces.map((p) => ({
+    return filters.expertises.map((p) => ({
       label: p.name,
       value: p.id.toString(),
     }));
-  }, [data.provinces]);
-  const citiesOptions = useMemo(() => {
-    if (!data.provinces) return [];
+  }, [filters]);
 
-    const selectedProvince = data.provinces.find(
-      (p) => p.id === state.province
+  const provinceOptions = useMemo(() => {
+    if (!filters) return [];
+
+    return filters.province.map((p) => ({
+      label: p.name,
+      value: p.id.toString(),
+    }));
+  }, [filters]);
+
+  const citiesOptions = useMemo(() => {
+    if (!filters) return [];
+
+    const selectedProvince = filters.province.find(
+      (p) => p.id === state.provinceId
     );
 
     if (!selectedProvince) return [];
@@ -156,47 +164,55 @@ export const FilterSection = () => {
       label: c.name,
       value: c.id.toString(),
     }));
-  }, [state.province]);
+  }, [state.provinceId]);
 
-  const handleSearchQuery = (type: ActionKind, value: any) => {
-    timerId && clearTimeout(timerId);
+  const workDaysOptions = useMemo(() => {
+    if (!filters) return [];
 
-    const tId = setTimeout(() => {
-      const clearProvince = type === ActionKind.Province && !!!value;
-      const isMinimumTariff = type === ActionKind.MinimumTariff;
-      const url = qs.stringifyUrl(
-        {
-          url: pathname,
-          query: {
-            ...state,
-            [type]: [isMinimumTariff && !!!value ? null : value],
-            [clearProvince ? ActionKind.City : ""]: null,
-          },
+    return filters.days.map((d) => ({ label: d.name, value: d.id.toString() }));
+  }, [filters]);
+
+  const servicesOptions = useMemo(() => {
+    if (!filters) return [];
+
+    return filters.services.map((d) => ({
+      label: d.name,
+      value: d.id.toString(),
+    }));
+  }, [filters]);
+
+  const handleSearchQuery = () => {
+    const clearProvince = !!!state.provinceId;
+    // const isMinimumTariff = type === ActionKind.MinimumTariff;
+    const url = qs.stringifyUrl(
+      {
+        url: pathname,
+        query: {
+          ...state,
+          // [type]: [isMinimumTariff && !!!value ? null : value],
+          [clearProvince ? ActionKind.CityId : ""]: null,
         },
-        {
-          skipEmptyString: true,
-          skipNull: true,
-          arrayFormat: "comma",
-        }
-      );
+      },
+      {
+        skipEmptyString: true,
+        skipNull: true,
+        arrayFormat: "comma",
+      }
+    );
 
-      localStorage.setItem("persistentScroll", window.scrollY.toString());
-      router.push(url);
-    }, 700);
-
-    setTimerId(tId);
-
-    dispatch({ type, payload: value });
+    sessionStorageUtils.setItem("persistentScroll", window.scrollY.toString());
+    router.push(url);
+    router.refresh();
   };
 
   const syncStateWithSearchParams = () => {
-    for (const key in allSeachParams) {
-      let correctValue: any = allSeachParams[key];
+    for (const key in allSearchParams) {
+      let correctValue: any = allSearchParams[key];
 
-      if (["true", "false"].includes(allSeachParams[key]))
-        correctValue = allSeachParams[key] === "true";
+      if (["true", "false"].includes(correctValue))
+        correctValue = correctValue === "true";
 
-      if (key === "workDays") correctValue = allSeachParams[key].split(",");
+      if (key === "workDays") correctValue = allSearchParams[key].split(",");
 
       dispatch({ type: key as ActionKind, payload: correctValue });
     }
@@ -204,19 +220,40 @@ export const FilterSection = () => {
 
   const handleWorkDayClick = (workDay: string) => {
     if (!state.workDays)
-      return handleSearchQuery(ActionKind.WorkDays, [workDay]);
+      return dispatch({ type: ActionKind.WorkDays, payload: [workDay] });
 
     if (state.workDays.includes(workDay)) {
       const workDays = [...state.workDays];
       const filteredWorkDays = workDays.filter((w) => w !== workDay);
 
       if (!!filteredWorkDays.length)
-        return handleSearchQuery(ActionKind.WorkDays, filteredWorkDays);
-      else return handleSearchQuery(ActionKind.WorkDays, null);
+        return dispatch({
+          type: ActionKind.WorkDays,
+          payload: filteredWorkDays,
+        });
+
+      return dispatch({ type: ActionKind.WorkDays, payload: "" });
     }
 
     const workDays = [...state.workDays, workDay];
-    return handleSearchQuery(ActionKind.WorkDays, workDays);
+    return dispatch({ type: ActionKind.WorkDays, payload: workDays });
+  };
+
+  const handleReset = () => {
+    const url = qs.stringifyUrl(
+      {
+        url: pathname,
+      },
+      {
+        skipEmptyString: true,
+        skipNull: true,
+        arrayFormat: "comma",
+      }
+    );
+
+    dispatch({ type: ActionKind.Reset, payload: "" });
+    sessionStorageUtils.removeItem("persistentScroll");
+    router.push(url);
   };
 
   useLayoutEffect(() => {
@@ -272,8 +309,8 @@ export const FilterSection = () => {
           }}
           className="w-3/4 border border-gray-300 pr-2 rounded-lg"
           placeholder="جستجو بر اساس نام پزشک"
-          value={state.doctorName ?? ""}
-          onChange={(v) => handleSearchQuery(ActionKind.DoctorName, v)}
+          value={state.name ?? ""}
+          onChange={(v) => dispatch({ type: ActionKind.Name, payload: v })}
           size="small"
         />
       </div>
@@ -285,10 +322,16 @@ export const FilterSection = () => {
           selectOption={expertiseOptions}
           placeholder="تخصص مورد نظر خود را انتخاب کنید"
           value={
-            expertiseOptions.find((e) => e.value === state.expertise) ?? null
+            expertiseOptions.find((e) => e.value === state.expertiseId) ?? null
           }
-          onChange={(option) =>
-            handleSearchQuery(ActionKind.Expertise, option ? option.value : "")
+          onChange={
+            (option) =>
+              dispatch({
+                type: ActionKind.ExpertiseId,
+                payload: option ? option.value : "",
+              })
+
+            // handleSearchQuery(ActionKind.ExpertiseId, option ? option.value : "")
           }
           size="small"
         />
@@ -298,7 +341,7 @@ export const FilterSection = () => {
         <span className="font-semibold text-sm">روزهای کاری</span>
 
         <div className="w-3/4 flex flex-wrap items-center justify-start gap-2">
-          {weekDays.map((g) => (
+          {workDaysOptions.map((g) => (
             <ButtonUI
               key={g.value}
               onClick={() => handleWorkDayClick(g.value)}
@@ -316,13 +359,19 @@ export const FilterSection = () => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">استان</span>
         <AutocompleteCustom
+          placeholder="استان مورد نظر خود را انتخاب کنید"
           className="w-3/4"
           selectOption={provinceOptions}
           value={
-            provinceOptions.find((p) => p.value === state.province) ?? null
+            provinceOptions.find((p) => p.value === state.provinceId) ?? null
           }
-          onChange={(option) =>
-            handleSearchQuery(ActionKind.Province, option ? option.value : "")
+          onChange={
+            (option) =>
+              dispatch({
+                type: ActionKind.ProvinceId,
+                payload: option ? option.value : "",
+              })
+            // handleSearchQuery(ActionKind.ProvinceId, option ? option.value : "")
           }
           size="small"
         />
@@ -331,13 +380,18 @@ export const FilterSection = () => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">شهر</span>
         <AutocompleteCustom
-          disabled={!!!state.province && !!!allSeachParams["city"]}
+          disabled={!!!state.provinceId && !!!allSearchParams["city"]}
           className="w-3/4"
           selectOption={citiesOptions}
           placeholder="شهر مورد نظر خود را انتخاب کنید"
-          value={citiesOptions.find((c) => c.value === state.city) ?? null}
-          onChange={(option) =>
-            handleSearchQuery(ActionKind.City, option ? option.value : "")
+          value={citiesOptions.find((c) => c.value === state.cityId) ?? null}
+          onChange={
+            (option) =>
+              dispatch({
+                type: ActionKind.CityId,
+                payload: option ? option.value : "",
+              })
+            // handleSearchQuery(ActionKind.City, option ? option.value : "")
           }
           size="small"
         />
@@ -345,15 +399,26 @@ export const FilterSection = () => {
 
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">خدمت</span>
-        <TextFieldUI
-          className="w-3/4 border border-gray-300 pr-2 rounded-lg"
-          value={state.serviceName ?? ""}
-          onChange={(v) => handleSearchQuery(ActionKind.ServiceName, v)}
+        <AutocompleteCustom
+          className="w-3/4"
+          selectOption={servicesOptions}
+          placeholder="خدمت مورد نظر خود را انتخاب کنید"
+          value={
+            servicesOptions.find((c) => c.value === state.serviceId) ?? null
+          }
+          onChange={
+            (option) =>
+              dispatch({
+                type: ActionKind.ServiceId,
+                payload: option ? option.value : "",
+              })
+            // handleSearchQuery(ActionKind.City, option ? option.value : "")
+          }
           size="small"
         />
       </div>
 
-      <div className="flex items-center justify-between px-2 text-slate-600">
+      {/* <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">درجه علمی</span>
         <AutocompleteCustom
           className="w-3/4"
@@ -371,9 +436,9 @@ export const FilterSection = () => {
           }
           size="small"
         />
-      </div>
+      </div> */}
 
-      <div className="flex items-center justify-between px-2 text-slate-600">
+      {/* <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">نوع مرکز</span>
         <AutocompleteCustom
           className="w-3/4"
@@ -387,7 +452,7 @@ export const FilterSection = () => {
           }
           size="small"
         />
-      </div>
+      </div> */}
 
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">جنسیت</span>
@@ -401,8 +466,13 @@ export const FilterSection = () => {
                 <Checkbox
                   size="small"
                   checked={state.gender === g.value}
-                  onChange={(_, cheked) =>
-                    handleSearchQuery(ActionKind.Gender, cheked ? g.value : "")
+                  onChange={
+                    (_, cheked) =>
+                      dispatch({
+                        type: ActionKind.Gender,
+                        payload: cheked ? g.value : "",
+                      })
+                    // handleSearchQuery(ActionKind.Gender, cheked ? g.value : "")
                   }
                 />
               }
@@ -411,7 +481,7 @@ export const FilterSection = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between px-2 text-slate-600">
+      {/* <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">پذیرش بیمه</span>
 
         <div className="w-3/4">
@@ -434,9 +504,9 @@ export const FilterSection = () => {
             />
           ))}
         </div>
-      </div>
+      </div> */}
 
-      <div className="flex items-center justify-between px-2 text-slate-600">
+      {/* <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">پذیرش اطفال</span>
 
         <div className="w-3/4">
@@ -459,22 +529,27 @@ export const FilterSection = () => {
             />
           ))}
         </div>
-      </div>
+      </div> */}
 
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">میزان محبوبیت</span>
         <div className="w-3/4 pr-2">
           <Slider
             valueLabelDisplay="auto"
-            value={+state.popularityGrade}
-            onChange={(_, v) =>
-              handleSearchQuery(ActionKind.PopularityGrade, !!v ? v : "")
+            value={+state.score}
+            onChange={
+              (_, v) =>
+                dispatch({
+                  type: ActionKind.Score,
+                  payload: !!v ? v.toString() : "",
+                })
+              // handleSearchQuery(ActionKind.Score, !!v ? v : "")
             }
           />
         </div>
       </div>
 
-      <div className="flex items-center justify-between px-2 text-slate-600">
+      {/* <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">بیشترین امتیاز</span>
 
         <div className="w-3/4 pr-2">
@@ -502,17 +577,99 @@ export const FilterSection = () => {
             }
           />
         </div>
-      </div>
+      </div> */}
 
-      <div className="w-full flex items-center justify-center">
+      <div className="w-full flex items-center justify-center px-4 gap-3">
         <ButtonUI
           type="button"
           endIcon={<ICONS.Search className="size-5" />}
-          className="!bg-primary w-full max-w-xs !text-base "
+          className="!bg-primary-dark hover:!bg-primary-dark/80 w-full max-w-xs !text-base"
+          onClick={handleSearchQuery}
         >
           جستجو
+        </ButtonUI>
+        <ButtonUI
+          type="button"
+          endIcon={<ICONS.Refresh className="size-5" />}
+          className="!bg-secondary-dark hover:!bg-secondary-dark/80 w-full max-w-xs !text-base"
+          onClick={handleReset}
+        >
+          بازنشانی
         </ButtonUI>
       </div>
     </div>
   );
 };
+
+export const FilterSectionSkeleton = () => (
+  <div className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden pb-2 lg:pb-0">
+    <div className="flex items-center justify-between">
+      <Skeleton
+        variant="rectangular"
+        className="!w-1/2 border-l border-l-gray-300 !h-8.5"
+      />
+      <Skeleton variant="rectangular" className="!w-1/2 !h-8.5" />
+    </div>
+    <div className="flex items-center justify-between px-2 text-slate-600">
+      <Skeleton variant="rectangular" className="!w-12 !h-6 rounded-sm" />
+      <Skeleton variant="rectangular" className="!w-80 !h-10 rounded-sm" />
+    </div>
+
+    <div className="flex items-center justify-between px-2 text-slate-600">
+      <Skeleton variant="rectangular" className="!w-12 !h-6 rounded-sm" />
+      <Skeleton variant="rectangular" className="!w-80 !h-10 rounded-sm" />
+    </div>
+
+    <div className="flex items-start justify-between px-2 text-slate-600">
+      <Skeleton variant="rectangular" className="!w-16 !h-6 rounded-sm" />
+
+      <div className="w-3/4 flex flex-wrap items-center justify-start gap-2">
+        {Array.from({ length: 7 }).map((_, index) => (
+          <Skeleton
+            key={index}
+            variant="rectangular"
+            className="!w-16 !h-7.5 rounded-sm"
+          />
+        ))}
+      </div>
+    </div>
+
+    <div className="flex items-center justify-between px-2 text-slate-600">
+      <Skeleton variant="rectangular" className="!w-8 !h-6 rounded-sm" />
+      <Skeleton variant="rectangular" className="!w-80 !h-10 rounded-sm" />
+    </div>
+
+    <div className="flex items-center justify-between px-2 text-slate-600">
+      <Skeleton variant="rectangular" className="!w-8 !h-6 rounded-sm" />
+      <Skeleton variant="rectangular" className="!w-80 !h-10 rounded-sm" />
+    </div>
+
+    <div className="flex items-center justify-between px-2 text-slate-600">
+      <Skeleton variant="rectangular" className="!w-10 !h-6 rounded-sm" />
+      <Skeleton variant="rectangular" className="!w-80 !h-10 rounded-sm" />
+    </div>
+
+    <div className="flex items-center justify-between px-2 text-slate-600">
+      <Skeleton variant="rectangular" className="!w-11 !h-6 rounded-sm" />
+
+      <div className="w-3/4 flex items-center gap-1">
+        <Skeleton variant="rectangular" className="!w-[57px] !h-8 rounded-sm" />
+        <Skeleton variant="rectangular" className="!w-[57px] !h-8 rounded-sm" />
+      </div>
+    </div>
+
+    <div className="flex items-center justify-between px-2 text-slate-600">
+      <Skeleton variant="rectangular" className="!w-[86px] !h-6 rounded-sm" />
+      <div className="w-3/4 pr-2">
+        <Skeleton variant="rectangular" className="!w-full !h-8 rounded-sm" />
+      </div>
+    </div>
+
+    <div className="w-full flex items-center justify-center gap-3">
+      <Skeleton variant="rectangular" className="!w-[200px] !h-8 !rounded-sm" />
+      <Skeleton variant="rectangular" className="!w-[200px] !h-8 !rounded-sm" />
+    </div>
+  </div>
+);
+
+export default FilterSection;

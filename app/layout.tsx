@@ -1,17 +1,16 @@
 import localfont from "next/font/local";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
-import { ThemeProvider } from "@mui/material/styles";
 
-import { ToastProvider } from "@/components/providers/toastProvider";
-import { CacheProvider } from "@/components/providers/cacheProvider";
-import { AppStoreProvider } from "@/providers/storeProvider";
-
-import { theme } from "@/config/theme";
+import { ToastProvider } from "@/common/providers/toastProvider";
+import { CacheProvider } from "@/common/providers/cacheProvider";
+import { AppStoreProvider } from "@/common/providers/storeProvider";
+import { ThemeProvider } from "@/common/providers/themeProvider";
 
 import "./globals.css";
 
 const vazir = localfont({
   src: "../public/fonts/Vazirmatn-Regular.ttf",
+  preload: true,
 });
 
 export default function RootLayout({
@@ -25,7 +24,7 @@ export default function RootLayout({
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <CacheProvider>
             <AppStoreProvider>
-              <ThemeProvider theme={theme}>
+              <ThemeProvider>
                 <ToastProvider />
                 {children}
               </ThemeProvider>

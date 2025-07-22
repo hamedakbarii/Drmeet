@@ -6,8 +6,8 @@ import Grid from "@mui/material/Grid2";
 import { FormLabel, MenuItem, Select } from "@mui/material";
 import { ErrorMessage } from "@hookform/error-message";
 
-import { TextFieldUI } from "@/components/ui/textFieldUI";
-import { PasswordField } from "@/components/ui/passwordField";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { PasswordField } from "@/common/ui/passwordField";
 
 import { EditProfileSchema } from "@/constants/schema";
 import { genders, insuranceOptions } from "@/constants/fakeData";

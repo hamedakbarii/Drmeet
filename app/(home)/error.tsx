@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonUI } from "@/components/ui/buttonUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
 import { ICONS } from "@/constants/icons";
 import { useEffect } from "react";
 

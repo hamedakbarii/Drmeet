@@ -1,20 +1,26 @@
+import { SidebarItemProps } from "@/common/ui/sidebar";
 import { ICONS } from "./icons";
 
-const ProfileNavigationLinks = [
+const ProfileNavigationLinks: SidebarItemProps[] = [
   {
     href: "/dashboard",
     label: "خانه",
     icon: ICONS.House,
   },
   {
+    href: "/dashboard/reception-records",
+    label: "سوابق مراجعه",
+    icon: ICONS.History,
+  },
+  {
     href: "/dashboard/reserved-times",
-    label: "رزروهای‌ من",
+    label: "رزروهای من",
     icon: ICONS.ClockCheck,
   },
   {
-    href: "/dashboard/consultations",
-    label: "مشاوره‌های‌ من",
-    icon: ICONS.Consultation,
+    href: "/dashboard/medical-files",
+    label: "مدارک من",
+    icon: ICONS.Hospital,
   },
   {
     href: "/dashboard/edit-profile",

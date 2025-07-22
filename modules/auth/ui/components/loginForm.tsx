@@ -1,0 +1,194 @@
+"use client";
+
+import { useEffect, useState, useTransition } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import * as z from "zod";
+import { Controller, useForm } from "react-hook-form";
+import toast from "react-hot-toast";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ErrorMessage } from "@hookform/error-message";
+import { FormLabel } from "@mui/material";
+import Grid from "@mui/material/Grid2";
+
+import { Login } from "../../services";
+import { randomNumberGenerator } from "@/lib/randomNumberGenerator";
+
+import { useAppStore } from "@/common/providers/storeProvider";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { Captcha } from "@/common/ui/captcha";
+import { PasswordField } from "@/common/ui/passwordField";
+
+import { LoginSchema } from "@/constants/schema";
+import { ICONS } from "@/constants/icons";
+
+export const LoginForm = () => {
+  const {
+    control,
+    formState: { errors },
+    handleSubmit,
+    getValues,
+    setValue,
+    resetField,
+  } = useForm<z.infer<typeof LoginSchema>>({
+    defaultValues: {
+      username: "",
+      password: "",
+      captcha: "",
+      captchaCode: randomNumberGenerator(),
+    },
+    resolver: zodResolver(LoginSchema),
+  });
+  const [isPending, startTransition] = useTransition();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const dispatchUser = useAppStore((s) => s.dispatchUser);
+  const controller = new AbortController();
+
+  const [check, setCheck] = useState<boolean | null>(null);
+
+  const handleRefresh = () => {
+    setCheck(null);
+    resetField("captcha");
+    setValue("captchaCode", randomNumberGenerator());
+  };
+
+  const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
+    try {
+      startTransition(async () => {
+        const res = await Login(
+          {
+            username: values.username,
+            password: values.password,
+          },
+          {
+            signal: controller.signal,
+          }
+        );
+
+        if (!res) return;
+
+        const { data } = res;
+
+        toast.success("عملیات با موفقیت انجام شد");
+        dispatchUser(data);
+
+        setTimeout(() => {
+          const redirectUrl = searchParams.get("redirectUrl");
+          if (!redirectUrl) return router.replace("/dashboard");
+          return router.replace(redirectUrl);
+        }, 800);
+      });
+    } catch (error) {
+      console.log("ERROR_IN_LOGIN_FORM", error);
+    }
+  };
+
+  useEffect(() => {
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
+      <Grid>
+        <FormLabel htmlFor="username">نام کاربری</FormLabel>
+        <Controller
+          control={control}
+          name="username"
+          render={({ field }) => (
+            <TextFieldUI
+              {...field}
+              autoFocus
+              disabled={isPending}
+              id="username"
+              placeholder="نام کاربری خود را وارد کنید"
+            />
+          )}
+        />
+        <ErrorMessage
+          errors={errors}
+          name="username"
+          render={({ message }) => (
+            <p className="text-rose-500 text-sm">{message}</p>
+          )}
+        />
+      </Grid>
+      <Grid>
+        <FormLabel htmlFor="password">رمز عبور</FormLabel>
+        <Controller
+          control={control}
+          name="password"
+          render={({ field }) => (
+            <div className="relative">
+              <PasswordField
+                {...field}
+                disabled={isPending}
+                id="password"
+                autoComplete="current-password"
+                placeholder="رمز عبور خود را وارد کنید"
+              />
+            </div>
+          )}
+        />
+        <ErrorMessage
+          errors={errors}
+          name="password"
+          render={({ message }) => (
+            <p className="text-rose-500 text-sm">{message}</p>
+          )}
+        />
+      </Grid>
+
+      <Grid>
+        <Controller
+          name="captcha"
+          control={control}
+          render={({ field }) => (
+            <Captcha
+              disabled={isPending}
+              captcha={field.value}
+              setCaptcha={field.onChange}
+              check={check}
+              setCheck={setCheck}
+              refreshCaptcha={handleRefresh}
+              randomString={getValues("captchaCode")}
+            />
+          )}
+        />
+        <ErrorMessage
+          errors={errors}
+          name="captcha"
+          render={({ message }) => (
+            <p className="text-rose-500 text-sm">{message}</p>
+          )}
+        />
+      </Grid>
+
+      <Link
+        href="/forgotPassword"
+        className="text-primary hover:underline inline-block mt-3 text-sm"
+      >
+        رمز ورود را فراموش کرده اید؟
+      </Link>
+
+      <Grid className="my-2">
+        <ButtonUI
+          disabled={isPending}
+          type="submit"
+          fullWidth
+          className="!bg-primary-dark  hover:!bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !text-base !py-2 !rounded-lg !flex !items-center !gap-2"
+        >
+          {isPending ? (
+            <ICONS.Loader className="size-5 animate-spin" />
+          ) : (
+            <>
+              <ICONS.LogOut className="size-5" />
+              ورود
+            </>
+          )}
+        </ButtonUI>
+      </Grid>
+    </form>
+  );
+};

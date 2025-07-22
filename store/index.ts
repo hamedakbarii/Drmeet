@@ -1,24 +1,32 @@
 "use client";
 
 import { createStore } from "zustand/vanilla";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist, createJSONStorage, StateStorage } from "zustand/middleware";
+import { getCookie, setCookie, removeCookie } from "typescript-cookie";
 
 import { IAppStoreState } from "./models/IAppStoreState";
+import { IAppStoreActions } from "./models/IAppStoreActions";
 import { AppStoreKey } from "@/constants/queryKeys";
-import { IGetIranProvinceResponse } from "@/services/static/models/IGetIranProvincesResponse";
-import { IGetExpertisesResponse } from "@/services/static/models/IGetExpertisesResponse";
-
-type IAppStoreActions = {
-  dispatchProvinces: (provinces: IGetIranProvinceResponse[] | null) => void;
-  dispatchExpertises: (expertises: IGetExpertisesResponse[] | null) => void;
-};
 
 export type IAppStore = IAppStoreState & IAppStoreActions;
 
 const defaultInitState: IAppStoreState = {
+  user: null,
   data: {
     provinces: null,
     expertises: null,
+  },
+};
+
+export const cookiesStorage: StateStorage = {
+  getItem: (name: string) => {
+    return getCookie(name) ?? null;
+  },
+  setItem: (name: string, value: string) => {
+    setCookie(name, value);
+  },
+  removeItem: (name: string) => {
+    removeCookie(name);
   },
 };
 
@@ -32,19 +40,28 @@ export const createAppStore = (initState: IAppStoreState = defaultInitState) =>
       (set) => ({
         ...initState,
         dispatchProvinces: (provinces) =>
-          set((props) => ({
-            ...props,
-            data: { ...props.data, provinces },
+          set((state) => ({
+            ...state,
+            data: { ...state.data, provinces },
           })),
         dispatchExpertises: (expertises) =>
-          set((props) => ({
-            ...props,
-            data: { ...props.data, expertises },
+          set((state) => ({
+            ...state,
+            data: { ...state.data, expertises },
           })),
+        dispatchUser: (user) =>
+          set((state) => {
+            const newState = {
+              ...state,
+              user,
+            };
+
+            return newState;
+          }),
       }),
       {
         name: AppStoreKey,
-        storage: createJSONStorage(() => sessionStorage),
+        storage: createJSONStorage(() => cookiesStorage),
       }
     )
   );

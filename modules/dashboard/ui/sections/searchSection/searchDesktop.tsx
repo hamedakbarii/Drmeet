@@ -5,11 +5,12 @@ import { useTransition } from "react";
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { wait } from "@/lib/wait";
 
-import { ButtonUI } from "@/components/ui/buttonUI";
-import { SearchField } from "@/components/ui/searchField";
-import { DateRangePickerUI } from "@/components/ui/dateRangePickerUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { SearchField } from "@/common/ui/searchField";
 
 import { ICONS } from "@/constants/icons";
+import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
+import { DatePickerUI } from "@/common/ui/datePickerUI";
 
 interface SearchDesktopProps {
   closeFunction?: () => void;
@@ -30,6 +31,8 @@ export const SearchDesktop = ({ closeFunction }: SearchDesktopProps) => {
     });
   };
 
+  const today = utils("fa").getToday();
+
   return (
     <form onSubmit={handleSearch}>
       <div className="flex flex-col lg:flex-row items-center justify-start gap-2">
@@ -43,13 +46,14 @@ export const SearchDesktop = ({ closeFunction }: SearchDesktopProps) => {
         </div>
         <div className="flex flex-col">
           <label className="mr-1">تاریخ</label>
-          <DateRangePickerUI
+          <DatePickerUI
             mode="range"
             updateUrl
             queryKeys={{
               from: "from",
               upTo: "upTo",
             }}
+            maximumDate={today}
           />
         </div>
         <ButtonUI

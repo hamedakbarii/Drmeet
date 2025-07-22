@@ -6,7 +6,7 @@ import { Skeleton } from "@mui/material";
 
 import { valueFormatter } from "@/lib/formatCurrency";
 
-import { BarChartUI } from "@/components/ui/barChartUI";
+import { BarChartUI } from "@/common/ui/barChartUI";
 
 import { HealthReportCard } from "./healthCard";
 import { VisitCard } from "./visitCard";

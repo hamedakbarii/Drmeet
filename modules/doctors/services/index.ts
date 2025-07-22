@@ -1,0 +1,119 @@
+import { customAxios, IResBase } from "@/config/interceptor";
+import { IGetDoctorsSelectListParams } from "./models/IGetDoctorsSelectListParams";
+import { IGetDoctorsSelectListResponse } from "./models/IGetDoctorsSelectListResponse";
+import { IGetDoctorsParams } from "./models/IGetDoctorsParams";
+import { IGetDoctorsResponse } from "./models/IGetDoctorsResponse";
+import { IGetDoctorByIdResponse } from "./models/IGetDoctorByIdResponse";
+import { IGetDoctorsFiltersResponse } from "./models/IGetDoctorsFiltersResponse";
+import { IGetAvailableAppointmentsParams } from "./models/IGetAvailableAppointmentsParams";
+import { IGetAvailableAppointmentsResponse } from "./models/IGetAvailableAppointmentsResponse";
+import { IReserveAppointmentBody } from "./models/IReserveAppointmentBody";
+import { AxiosRequestConfig } from "axios";
+
+const getDoctors = async (params: IGetDoctorsParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorsResponse>>("doctor", {
+      params,
+      paramsSerializer: {
+        indexes: null,
+      },
+    });
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_FETCHING_DOCTORS", error);
+  }
+};
+
+const getDoctorFilters = async () => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorsFiltersResponse>>(
+      "doctor/filters"
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTORS_SELECT_LIST", error);
+  }
+};
+
+const getDoctorsSelectList = async (params: IGetDoctorsSelectListParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorsSelectListResponse>>(
+      "doctor/SelectList",
+      { params }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTORS_SELECT_LIST", error);
+  }
+};
+
+const getDoctorById = async (id: string) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorByIdResponse>>(
+      `doctor/${id}/Profile`
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_FETCHING_DOCTOR_BY_ID", error);
+  }
+};
+
+const getDoctorAvailableAppointments = async (
+  params: IGetAvailableAppointmentsParams
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetAvailableAppointmentsResponse[]>
+    >("Appointment/available", { params });
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_FETCHING_DOCTOR_AVAILABLE_APPOINTMENTS", error);
+  }
+};
+
+const reserveAppointment = async (
+  body: IReserveAppointmentBody,
+  config?: AxiosRequestConfig<IReserveAppointmentBody> | undefined
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>("Appointment", body, {
+      ...config,
+      headers: {
+        requiresAuth: true,
+      },
+    });
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_RESERVE_APPOINTMENT", error);
+  }
+};
+
+const getPatienAppointment = async () => {
+  try {
+    const res = await customAxios.get<IResBase<any>>("patient/appointment", {
+      headers: {
+        requiresAuth: true,
+      },
+    });
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_PATIENT_APPOINTMENT", error);
+  }
+};
+
+export {
+  getDoctors,
+  getDoctorFilters,
+  getDoctorsSelectList,
+  getDoctorById,
+  getDoctorAvailableAppointments,
+  reserveAppointment,
+  getPatienAppointment,
+};
