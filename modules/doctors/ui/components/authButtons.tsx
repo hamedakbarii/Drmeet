@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 
-import { useAppStore } from "@/common/providers/storeProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { UserButton } from "@/common/ui/userButton";
 
 export const AuthButtons = () => {
-  const user = useAppStore((s) => s.user);
+  const user = useAppLocalStorageStore((s) => s.user);
 
   return user ? (
     <UserButton />

@@ -9,10 +9,10 @@ import { FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import toast from "react-hot-toast";
 
-import { useAppStore } from "@/common/providers/storeProvider";
 import { wait } from "@/lib/wait";
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { DatePickerUI } from "@/common/ui/datePickerUI";
@@ -23,7 +23,7 @@ import { ICONS } from "@/constants/icons";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 export const ReserveAppointmentForm = () => {
-  const { expertises } = useAppStore((s) => s.data);
+  const { expertises } = useAppLocalStorageStore((s) => s.data);
   const {
     control,
     formState: { errors },

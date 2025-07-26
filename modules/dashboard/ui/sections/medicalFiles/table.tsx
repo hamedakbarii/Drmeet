@@ -1,78 +1,91 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-import { ToShamsiDate, twoDigitTime } from "@/lib/dateTimeHelper";
+import { ToShamsiDate } from "@/lib/dateTimeHelper";
 
 import MuiTable from "@/common/ui/table/muiTable";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+import { FileIcon } from "@/common/ui/fileIcon";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
+import { ICONS } from "@/constants/icons";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientMedicalFilesResponse } from "@/modules/dashboard/services/models/IGetPatientMedicalFilesResponse";
-import { BadgeUI } from "@/common/ui/badgeUI";
+import { FileExtention } from "@/constants/fileExtention";
 
 export const Table = () => {
   const {
     states: { isLoading, medicalFiles, pageNumber },
-    actions: { setPageNumber },
+    actions: { setPageNumber, setSelectedRecord },
     handlers: { getMedicalFiles },
   } = useMedicalFilesCtx();
+  const initialRender = useRef(true);
 
   useEffect(() => {
+    if (initialRender.current) return;
     getMedicalFiles();
+
+    initialRender.current = false;
   }, [pageNumber]);
 
   const columns: IColumn<IGetPatientMedicalFilesResponse["list"][number]>[] = [
     {
-      title: "پزشک معالج",
-      key: "doctorFullName",
-      dataIndex: "doctorFullName",
-      width: 180,
+      title: "فایل",
+      key: "fileExtension",
+      dataIndex: "fileExtension",
+      width: 120,
+      render: (v: FileExtention) => (
+        <div className="flex items-center justify-center">
+          <FileIcon fileExtention={v} />
+        </div>
+      ),
     },
     {
-      title: "نام مرکز",
-      key: "centerName",
-      dataIndex: "centerName",
-      width: 180,
-    },
-    {
-      title: "تاریخ",
-      key: "date",
-      dataIndex: "date",
+      title: "تاریخ ثبت",
+      key: "createDate",
+      dataIndex: "createDate",
       width: 140,
-      render: (v) => ToShamsiDate(v, "date"),
+      render: (v) => ToShamsiDate(v, "date-time"),
     },
     {
-      title: "زمان",
-      key: "time",
-      dataIndex: "time",
+      title: "عملیات",
+      key: "actions",
+      dataIndex: "actions",
       width: 140,
-      render: (v) => twoDigitTime(v),
-    },
-    {
-      title: "وضعیت",
-      key: "isVisited",
-      dataIndex: "isVisited",
-      width: 60,
-      render: (v: boolean) => (
-        <BadgeUI label={v ? "ویزیت شده" : "ویزیت نشده"} />
+      render: (_, row) => (
+        <div className="flex items-center justify-center gap-3">
+          <ButtonUI
+            className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+
+              setSelectedRecord(row);
+            }}
+          >
+            <TooltipUI title="مشاهده" position="top">
+              <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
+            </TooltipUI>
+          </ButtonUI>
+        </div>
       ),
     },
   ];
 
-  // return (
-  //   <MuiTable
-  //     rowKey="center"
-  //     loading={isLoading}
-  //     columns={columns}
-  //     data={medicalFiles?.list || []}
-  //     pageNumber={medicalFiles?.pagination.pageNumber}
-  //     totalPages={medicalFiles?.pagination.totalPages}
-  //     totalCount={medicalFiles?.pagination.totalCount}
-  //     pageSize={medicalFiles?.pagination.pageSize}
-  //     onPaginationLoad={(pn) => setPageNumber(pn)}
-  //   />
-  // );
-  return null;
+  return (
+    <MuiTable
+      rowKey="id"
+      loading={isLoading}
+      columns={columns}
+      data={medicalFiles?.list || []}
+      pageNumber={medicalFiles?.pagination.pageNumber}
+      totalPages={medicalFiles?.pagination.totalPages}
+      totalCount={medicalFiles?.pagination.totalCount}
+      pageSize={medicalFiles?.pagination.pageSize}
+      onPaginationLoad={(pn) => setPageNumber(pn)}
+    />
+  );
 };

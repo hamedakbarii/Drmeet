@@ -3,7 +3,8 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 
 import { ToastProvider } from "@/common/providers/toastProvider";
 import { CacheProvider } from "@/common/providers/cacheProvider";
-import { AppStoreProvider } from "@/common/providers/storeProvider";
+import { AppCookieStoreProvider } from "@/common/providers/cookieStoreProvider";
+import { AppLocalStorageStoreProvider } from "@/common/providers/localStorageStoreProvider";
 import { ThemeProvider } from "@/common/providers/themeProvider";
 
 import "./globals.css";
@@ -23,12 +24,14 @@ export default function RootLayout({
       <body className={vazir.className}>
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <CacheProvider>
-            <AppStoreProvider>
-              <ThemeProvider>
-                <ToastProvider />
-                {children}
-              </ThemeProvider>
-            </AppStoreProvider>
+            <AppCookieStoreProvider>
+              <AppLocalStorageStoreProvider>
+                <ThemeProvider>
+                  <ToastProvider />
+                  {children}
+                </ThemeProvider>
+              </AppLocalStorageStoreProvider>
+            </AppCookieStoreProvider>
           </CacheProvider>
         </AppRouterCacheProvider>
       </body>

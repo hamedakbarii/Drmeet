@@ -186,9 +186,14 @@ const columns: { [K in ITabKeys]: IColumn<TabColumnsTypes[K]>[] } = {
 export const ReceptionRecordDetail = () => {
   const {
     states: { selectedRecord, receptionDetails },
-    actions: { setSelectedRecord },
+    actions: { setSelectedRecord, setReceptionDetails },
   } = useReceptionRecordsCtx();
   const [currentTab, setCurrentTab] = useState<ITabKeys>(TabTypes.VitalSign);
+
+  const handleClose = () => {
+    setSelectedRecord(null);
+    setReceptionDetails(null);
+  };
 
   if (!selectedRecord) return null;
 
@@ -251,7 +256,7 @@ export const ReceptionRecordDetail = () => {
       title={`خدمات انجام شده در تاریخ «${ToShamsiDate(
         selectedRecord.receptionDate
       )}»`}
-      onClose={() => setSelectedRecord(null)}
+      onClose={handleClose}
       maxWidth="lg"
     >
       <div className="space-y-3">

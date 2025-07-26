@@ -112,7 +112,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
   const TableRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    data && setSearchedData(data);
+    setSearchedData(data);
   }, [data]);
 
   const calcRightValue = (key: string) => {
@@ -145,7 +145,8 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
 
   const handleSearch = (value: string, dataIndex?: string | keyof T) => {
     try {
-      if (!dataIndex) return;
+      if (!dataIndex || !value) return;
+
       setSearchedData(
         data.filter((x) => x[dataIndex as keyof T]?.toString()?.includes(value))
       );
@@ -163,7 +164,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
 
     const { isAsc } = order;
 
-    data.sort((a: any, b: any) => {
+    const sorted = [...searchedData].sort((a: any, b: any) => {
       if (containPersianChar(a[orderBy]))
         return isAsc
           ? a[orderBy].localeCompare(b[orderBy], "fa")
@@ -179,6 +180,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
       return isAsc ? a[orderBy] - b[orderBy] : b[orderBy] - a[orderBy];
     });
 
+    setSearchedData(sorted);
     setOrder(newOrder);
   };
 

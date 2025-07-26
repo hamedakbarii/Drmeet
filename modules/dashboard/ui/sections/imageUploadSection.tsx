@@ -21,7 +21,8 @@ export const ImageUploadSection = () => {
         name="profileImage"
         render={({ field }) => (
           <ImageUploadUI
-            value={field.value ?? []}
+            // TODO: Pass User profile Picture
+            value={[]}
             onChange={field.onChange}
             className="p-6 text-center w-full max-w-xs lg:max-w-sm cursor-pointer min-h-[200px] flex items-center justify-center border-2 border-dashed animate- border-gray-400 text-gray-400 hover:text-blue-500 hover:border-blue-500 transition-colors duration-200 rounded-md"
           />

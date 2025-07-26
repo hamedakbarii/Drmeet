@@ -21,6 +21,7 @@ const ReceptionRecordsProvider = ({
   children: React.ReactNode;
 }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [isSecondaryLoading, setIsSecondaryLoading] = useState(false);
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [receptionRecords, setReceptionRecords] =
     useState<IGetPatientReceptionRecordResponse | null>(null);
@@ -56,7 +57,7 @@ const ReceptionRecordsProvider = ({
     params: IGetPatientReceptionRecordByReceptionIdParams
   ) => {
     try {
-      setIsLoading(true);
+      setIsSecondaryLoading(true);
 
       const res = await getPatientReceptionRecordByReceptionId(params);
 
@@ -68,13 +69,14 @@ const ReceptionRecordsProvider = ({
     } catch (error) {
       console.log(error);
     } finally {
-      setIsLoading(false);
+      setIsSecondaryLoading(false);
     }
   };
 
   const value: ICtxValue = {
     states: {
       isLoading,
+      isSecondaryLoading,
       receptionRecords,
       receptionDetails,
       selectedRecord,
@@ -83,6 +85,8 @@ const ReceptionRecordsProvider = ({
     },
     actions: {
       setIsLoading,
+      setIsSecondaryLoading,
+      setReceptionDetails,
       setCenter,
       setPageNumber,
       setSelectedRecord,

@@ -1,20 +1,20 @@
 "use client";
 
-import { useAppStore } from "@/common/providers/storeProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
 
 export const DashboardHeader = () => {
-  const user = useAppStore((s) => s.user);
-
-  const userFullName = `${user?.patientInfo.firstName} ${user?.patientInfo.lastName}`;
+  const user = useAppLocalStorageStore((s) => s.user);
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
       <div className="space-y-1 hidden lg:block">
         {/* <h1 className="text-2xl font-bold">پنل بیمار</h1> */}
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-700">{userFullName}</span>
+          <span className="font-semibold text-slate-700">
+            {user?.personalInfo.fullName}
+          </span>
           <span className="text-gray-400 text-xs lg:text-sm">خوش آمدی</span>
         </div>
       </div>

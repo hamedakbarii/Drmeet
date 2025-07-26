@@ -1,8 +1,8 @@
-"use server"
+"use server";
 
 import { cookies } from "next/headers";
 import { AppStoreKey } from "@/constants/queryKeys";
-import { IAppStoreState } from "@/store/models/IAppStoreState";
+import { IAppCookieStoreState } from "@/store/cookieStore/models/IAppCookieStoreState";
 
 export const getLoggedInUserServer = async () => {
   const cookieStore = await cookies();
@@ -12,10 +12,10 @@ export const getLoggedInUserServer = async () => {
   if (!tokenStore) return null;
 
   try {
-    const store: { state: IAppStoreState; version: number } = JSON.parse(
+    const store: { state: IAppCookieStoreState; version: number } = JSON.parse(
       tokenStore.value
     );
-    return store.state.user?.token ?? null;
+    return store.state.token ?? null;
   } catch (e) {
     console.error("Failed to parse cookie store:", e);
     return null;

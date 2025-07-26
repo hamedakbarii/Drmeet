@@ -6,6 +6,7 @@ import { getCenters } from "@/common/services";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useReceptionRecordsCtx } from "../../context/receptionRecord";
 
@@ -13,6 +14,7 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";
 
 export const Filter = () => {
+    const { data, dispatchCenters } = useAppLocalStorageStore((s) => s);
   const {
     states: { center, isLoading },
     actions: { setCenter, setIsLoading },
@@ -27,16 +29,26 @@ export const Filter = () => {
     try {
       setIsLoading(true);
 
-      const res = await getCenters({});
-      if (!res || !res.data) return;
+      if (!data.centers) {
+        const res = await getCenters({});
+        if (!res || !res.data) return;
 
-      const { data } = res;
-      const options = data.list.map((item) => ({
-        label: item.name,
-        value: item.id,
-      }));
+        const { data } = res;
+        const options = data.list.map((item) => ({
+          label: item.name,
+          value: item.id,
+        }));
 
-      setCenterOptions(options);
+        dispatchCenters(data.list);
+        return setCenterOptions(options);
+      } else {
+        const options = data.centers.map((c) => ({
+          label: c.name,
+          value: c.id,
+        }));
+
+        return setCenterOptions(options);
+      }
     } finally {
       setIsLoading(false);
     }

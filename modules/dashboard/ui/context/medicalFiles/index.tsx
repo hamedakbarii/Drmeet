@@ -15,6 +15,8 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [medicalFiles, setMedicalFiles] =
     useState<IGetPatientMedicalFilesResponse | null>(null);
+  const [selectedRecord, setSelectedRecord] =
+    useState<IGetPatientMedicalFilesResponse["list"][number] | null>(null);
 
   const [center, setCenter] = useState<ICustomAutoCompleteOptions | null>(null);
 
@@ -51,6 +53,7 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
     states: {
       isLoading,
       medicalFiles,
+      selectedRecord,
       pageNumber,
       center,
     },
@@ -58,6 +61,7 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
       setIsLoading,
       setCenter,
       setPageNumber,
+      setSelectedRecord,
     },
     handlers: { getMedicalFiles },
   };

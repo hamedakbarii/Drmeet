@@ -7,13 +7,19 @@ export type ICtxValue = {
     medicalFiles: IGetPatientMedicalFilesResponse | null;
     pageNumber: number;
     center: ICustomAutoCompleteOptions | null;
+    selectedRecord: IGetPatientMedicalFilesResponse["list"][number] | null;
   };
   actions: {
     setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
     setCenter: React.Dispatch<
-    React.SetStateAction<ICustomAutoCompleteOptions | null>
+      React.SetStateAction<ICustomAutoCompleteOptions | null>
     >;
     setPageNumber: React.Dispatch<React.SetStateAction<number>>;
+    setSelectedRecord: React.Dispatch<
+      React.SetStateAction<
+        IGetPatientMedicalFilesResponse["list"][number] | null
+      >
+    >;
   };
   handlers: {
     getMedicalFiles: () => Promise<void>;

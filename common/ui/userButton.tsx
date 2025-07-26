@@ -7,23 +7,21 @@ import { LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 
-import { useAppStore } from "../providers/storeProvider";
-import { cookiesStorage } from "@/store";
+import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
+import { useAppCookieStore } from "../providers/cookieStoreProvider";
 
-import { AppStoreKey } from "@/constants/queryKeys";
 import { ICONS } from "@/constants/icons";
 
 export const UserButton = () => {
-  const { user, dispatchUser } = useAppStore((s) => s);
+  const { user, dispatchUser } = useAppLocalStorageStore((s) => s);
+  const { dispatchToken } = useAppCookieStore((s) => s);
 
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   const handleLogout = async () => {
+    dispatchToken(null);
     dispatchUser(null);
-
-    // TODO: handle the cookieStorage update
-    cookiesStorage.removeItem(AppStoreKey);
   };
 
   useEffect(() => {
@@ -53,15 +51,15 @@ export const UserButton = () => {
             setOpen(!open);
           }}
         >
-          {user.patientInfo.picture ? (
+          {user.personalInfo.picture ? (
             <Avatar
               className="!size-9"
-              src={"data:image/png;base64," + user.patientInfo.picture}
+              src={"data:image/png;base64," + user.personalInfo.picture}
               alt="UserPicture"
             />
           ) : (
             <Avatar className="!size-9 !bg-sky-200">
-              {user.patientInfo.firstName[0].toUpperCase()}
+              {user.personalInfo.fullName[0].toUpperCase()}
             </Avatar>
           )}
           <div

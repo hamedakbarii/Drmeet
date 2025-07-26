@@ -36,18 +36,6 @@ customAxios.interceptors.request.use(
       opt.headers.Authorization = "Bearer " + token.token;
     }
 
-    // const cookie = await cookies();
-
-    // const store = cookie.get("appStore");
-
-    // if (!store) return opt;
-
-    // const parsedStore: IAppStoreState | undefined = JSON.parse(store.value);
-    // if (!parsedStore) return opt;
-
-    // if (parsedStore.user)
-    //   opt.headers.Authorization = "Bearer " + parsedStore.user.token.token;
-
     return opt;
   },
   (error) => {

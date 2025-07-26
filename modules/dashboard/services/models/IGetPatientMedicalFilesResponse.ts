@@ -1,3 +1,4 @@
+import { FileExtention } from "@/constants/fileExtention";
 import { IPagination } from "@/constants/types";
 
 export interface IGetPatientMedicalFilesResponse {
@@ -5,4 +6,10 @@ export interface IGetPatientMedicalFilesResponse {
   pagination: IPagination;
 }
 
-type IList = {};
+type IList = {
+  id: number;
+  file: string;
+  fileExtension: FileExtention;
+  centerId: string;
+  createDate: Date;
+};

@@ -7,15 +7,20 @@ import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 
+import { Register } from "@/modules/auth/services";
+import { getPatientDetail } from "@/modules/dashboard/services";
+
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+
 import { BaseInfoStep } from "./baseInfoStep";
 import { UserInfoStep } from "./userInfoStep";
 
 import { RegisterSchema } from "@/constants/schema";
-import { Register } from "@/modules/auth/services";
-import { useAppStore } from "@/common/providers/storeProvider";
 
 export const RegisterForm = () => {
-  const dispatchUser = useAppStore((s) => s.dispatchUser);
+  const { dispatchToken } = useAppCookieStore((s) => s);
+  const { dispatchUser } = useAppLocalStorageStore((s) => s);
   const form = useForm<z.infer<typeof RegisterSchema>>({
     defaultValues: {
       baseInfo: {
@@ -65,21 +70,23 @@ export const RegisterForm = () => {
 
       const { data, message } = res;
 
-      const userInfo = {
-        token: data.token,
-        patientInfo: {
-          patientId: 1,
-          firstName: values.baseInfo.firstName,
-          lastName: values.baseInfo.lastName,
-        },
-      };
+      toast.success(message || "عملیات با موفقیت انجام شد");
+
+      dispatchToken(data.token);
+
+      const userInfoRes = await getPatientDetail();
+
+      if (!userInfoRes || !userInfoRes.data) return;
+
+      const userInfo = userInfoRes.data;
 
       dispatchUser(userInfo);
 
-      toast.success(message || "عملیات با موفقیت انجام شد");
-      router.replace("/dashboard");
+      setTimeout(() => {
+        router.replace("/dashboard");
+      }, 100);
     } catch (error) {
-      console.log("ERROR_IN_FORGOT_PASSWORD_AUTHENTICATION_STEP", error);
+      console.log("ERROR_IN_REGISTER_FORM", error);
     }
   };
 

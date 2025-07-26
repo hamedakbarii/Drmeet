@@ -14,11 +14,16 @@ import { UserInfoSecton } from "../sections/userInfoSecton";
 
 import { ICONS } from "@/constants/icons";
 import { EditProfileSchema } from "@/constants/schema";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 export const EditProfileView = () => {
+  const user = useAppLocalStorageStore((s) => s.user);
   // TODO: Receive User data and fill the defaultValues
   const form = useForm<z.infer<typeof EditProfileSchema>>({
     defaultValues: {
+      // profileImage: user?.personalInfo.picture
+      //   ? [user?.personalInfo.picture]
+      //   : [],
       profileImage: [],
       firstName: "",
       lastName: "",

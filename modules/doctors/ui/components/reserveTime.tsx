@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { useAppStore } from "@/common/providers/storeProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { UnAuthorized } from "@/common/ui/unAuthorized";
 
@@ -19,7 +19,7 @@ interface ReserveTimeProps {
 }
 
 export const ReserveTime = ({ doctor }: ReserveTimeProps) => {
-  const user = useAppStore((s) => s.user);
+  const user = useAppLocalStorageStore((s) => s.user);
 
   const [reserveTime, setReserveTime] = useState(false);
   const [showLogInModal, setShowLogInModal] = useState(false);

@@ -7,7 +7,7 @@ import { getExpertises, getIranProvinces } from "@/common/services";
 import useDebounce from "@/hooks/useDebounce";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
-import { useAppStore } from "@/common/providers/storeProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { SearchResultModal } from "./searchResultModal";
 
@@ -41,7 +41,8 @@ const disptachFunction = (state: InitialState, action: ActionType) => {
 };
 
 const SearchInput = () => {
-  const { data, dispatchExpertises, dispatchProvinces } = useAppStore((s) => s);
+  const { data, dispatchExpertises, dispatchProvinces } =
+    useAppLocalStorageStore((s) => s);
 
   const provinceOptions = useMemo(() => {
     if (!data.provinces) return [];

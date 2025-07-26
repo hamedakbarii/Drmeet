@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, ButtonProps, CircularProgress } from "@mui/material";
+import { ICONS } from "@/constants/icons";
+import { Button, ButtonProps } from "@mui/material";
 import { FC } from "react";
 
 interface IBtnUiKitProps extends ButtonProps {
@@ -27,10 +28,7 @@ export const ButtonUI: FC<IBtnUiKitProps> = ({
       {...props}
       classes={{ startIcon: "!mx-0 !ml-1" }}
     >
-      {children}
-      {loading && (
-        <CircularProgress sx={{ color: "#fff" }} size={20} className="mr-3" />
-      )}
+      {loading ? <ICONS.Loader className="size-5 animate-spin" /> : children}
     </Button>
   );
 };

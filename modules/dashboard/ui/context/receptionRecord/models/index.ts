@@ -6,6 +6,7 @@ import { IGetPatientReceptionRecordResponse } from "@/modules/dashboard/services
 export type ICtxValue = {
   states: {
     isLoading: boolean;
+    isSecondaryLoading: boolean;
     receptionRecords: IGetPatientReceptionRecordResponse | null;
     receptionDetails: IGetPatientReceptionRecordByReceptionIdResponse | null;
     selectedRecord: IGetPatientReceptionRecordResponse["list"][number] | null;
@@ -14,6 +15,7 @@ export type ICtxValue = {
   };
   actions: {
     setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+    setIsSecondaryLoading: React.Dispatch<React.SetStateAction<boolean>>;
     setCenter: React.Dispatch<
       React.SetStateAction<ICustomAutoCompleteOptions | null>
     >;
@@ -23,6 +25,9 @@ export type ICtxValue = {
       >
     >;
     setPageNumber: React.Dispatch<React.SetStateAction<number>>;
+    setReceptionDetails: React.Dispatch<
+      React.SetStateAction<IGetPatientReceptionRecordByReceptionIdResponse | null>
+    >;
   };
   handlers: {
     getReceptionRecords: () => Promise<void>;

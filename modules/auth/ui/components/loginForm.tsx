@@ -11,19 +11,23 @@ import { ErrorMessage } from "@hookform/error-message";
 import { FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 
+import { getPatientDetail } from "@/modules/dashboard/services";
 import { Login } from "../../services";
 import { randomNumberGenerator } from "@/lib/randomNumberGenerator";
 
-import { useAppStore } from "@/common/providers/storeProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { Captcha } from "@/common/ui/captcha";
 import { PasswordField } from "@/common/ui/passwordField";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { LoginSchema } from "@/constants/schema";
 import { ICONS } from "@/constants/icons";
 
 export const LoginForm = () => {
+  const { dispatchToken } = useAppCookieStore((s) => s);
+  const { dispatchUser } = useAppLocalStorageStore((s) => s);
   const {
     control,
     formState: { errors },
@@ -43,7 +47,6 @@ export const LoginForm = () => {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const dispatchUser = useAppStore((s) => s.dispatchUser);
   const controller = new AbortController();
 
   const [check, setCheck] = useState<boolean | null>(null);
@@ -67,18 +70,24 @@ export const LoginForm = () => {
           }
         );
 
-        if (!res) return;
+        if (!res || !res.data) return;
 
         const { data } = res;
 
         toast.success("عملیات با موفقیت انجام شد");
-        dispatchUser(data);
+        dispatchToken(data.token);
 
-        setTimeout(() => {
-          const redirectUrl = searchParams.get("redirectUrl");
-          if (!redirectUrl) return router.replace("/dashboard");
-          return router.replace(redirectUrl);
-        }, 800);
+        const userInfoRes = await getPatientDetail();
+
+        if (!userInfoRes || !userInfoRes.data) return;
+
+        const userInfo = userInfoRes.data;
+
+        dispatchUser(userInfo);
+
+        const redirectUrl = searchParams.get("redirectUrl");
+        if (!redirectUrl) return router.replace("/dashboard");
+        return router.replace(redirectUrl);
       });
     } catch (error) {
       console.log("ERROR_IN_LOGIN_FORM", error);

@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 import { AppStoreKey } from "@/constants/queryKeys";
-import { IAppStoreState } from "@/store/models/IAppStoreState";
+import { IAppCookieStoreState } from "@/store/cookieStore/models/IAppCookieStoreState";
 
 export async function GET() {
   const cookie = await cookies();
@@ -12,7 +12,7 @@ export async function GET() {
   if (!tokenStore)
     return new NextResponse("App Store not found", { status: 404 });
 
-  const store: { state: IAppStoreState; version: number } | undefined =
+  const store: { state: IAppCookieStoreState; version: number } | undefined =
     JSON.parse(tokenStore.value);
 
   if (!store)
@@ -21,10 +21,10 @@ export async function GET() {
     });
 
   const {
-    state: { user },
+    state: { token },
   } = store;
 
-  if (!user) return new NextResponse("UnAuthorized", { status: 401 });
+  if (!token) return new NextResponse("UnAuthorized", { status: 401 });
 
-  return NextResponse.json(user.token);
+  return NextResponse.json(token);
 }
