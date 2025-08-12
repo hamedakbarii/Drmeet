@@ -5,7 +5,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { formatCurrency } from "@/lib/formatCurrency";
 
-import { WalletChargeModal } from "./walletChargeModal";
 
 import { DashboardQueryKeys } from "@/constants/queryKeys";
 import { SummaryCardColors } from "@/constants/enums/summaryCard";
@@ -42,7 +41,6 @@ export const WalletCard = () => {
       onClick={handleClick}
     >
       <div className="w-full flex items-start gap-3">
-        <WalletChargeModal isActive={isActive} />
 
         <div className="space-y-1">
           <p>کیف پول من</p>
