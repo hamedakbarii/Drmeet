@@ -1,24 +1,24 @@
 import { Metadata } from "next";
 
-import { LoginSection } from "@/modules/auth/ui/sections/loginSection";
+import { PatientLoginSection } from "@/modules/auth/ui/sections/patientLoginSection";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
-  title: "دکتر میت - ورود",
+  title: "دکترمیت - ورود",
   description: "ورود",
   applicationName: "drMeet",
   openGraph: {
-    title: "دکتر میت - ورود",
+    title: "دکترمیت - ورود",
     images: ["/images/logo.png"],
   },
   twitter: {
-    title: "دکتر میت - ورود",
+    title: "دکترمیت - ورود",
     images: ["/images/logo.png"],
   },
 };
 
 const LoginPage = () => {
-  return <LoginSection />;
+  return <PatientLoginSection />;
 };
 
 export default LoginPage;

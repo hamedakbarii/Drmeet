@@ -6,13 +6,15 @@ import { usePathname } from "next/navigation";
 import { Box, Divider, Drawer, List, useMediaQuery } from "@mui/material";
 
 import { cn } from "@/lib/cn";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
-import { ProfileNavigationLinks } from "@/constants/links";
+import { ProfileNavigationLinks } from "@/constants/routes";
 
 export const NavbarMobile = () => {
+  const userType = useAppCookieStore((s) => s.userType);
   const largeScreen = useMediaQuery("(min-width:1024px)");
   const pathname = usePathname();
 
@@ -27,7 +29,8 @@ export const NavbarMobile = () => {
   }, [largeScreen]);
 
   const routes = useMemo(() => {
-    return ProfileNavigationLinks.map((link) => ({
+    if (!userType) return [];
+    return ProfileNavigationLinks[userType].map((link) => ({
       ...link,
       isActive: pathname === link.href,
     }));

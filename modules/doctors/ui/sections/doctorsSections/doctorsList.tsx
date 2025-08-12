@@ -1,14 +1,15 @@
 "use client";
-import React, { Suspense, useEffect, useState } from "react";
-import { Skeleton } from "@mui/material";
+
+import { useEffect, useState } from "react";
 
 import { getDoctors } from "@/modules/doctors/services";
 
-import DoctorItem, { DoctorItemSkeleton } from "./doctorItem";
-import { Doctors } from "./listSection";
-import { Pagination } from "./pagination";
+import { IPagiationUISkeleton, IPaginationUI } from "@/common/ui/IPaginationUI";
 
-import { IGender } from "@/constants/gender";
+import { DoctorItemSkeleton } from "./doctorItem";
+import { Doctors } from "./listSection";
+
+import { IGender } from "@/constants/enums/gender";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
 
 interface DoctorsListProps {
@@ -55,7 +56,7 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
         Score: score ? +score : undefined,
         ServiceId: serviceId ? +serviceId : undefined,
         WorkDays: workDays ? workDays.split(",").map((d) => +d) : undefined,
-        Page: page ? +page : 1,
+        PageNumber: page ? +page : 1,
         PageSize: pageSize ? +pageSize : 10,
       });
       if (!res || !res.data) return;
@@ -80,27 +81,14 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
         {Array.from({ length: 5 }).map((_, index) => (
           <DoctorItemSkeleton key={index} />
         ))}
-        <div className="w-full sticky bottom-0 z-10 bg-white flex !pr-8 items-center justify-center py-[13px] gap-3">
-          <Skeleton variant="rectangular" className="!w-36 !h-6 rounded-sm " />
-          <Skeleton variant="rectangular" className="!w-9 !h-6 rounded-sm" />
-          <Skeleton
-            variant="rectangular"
-            className="!w-20 !h-6 rounded-sm !mr-3"
-          />
-          <Skeleton variant="rectangular" className="!w-40 !h-6 rounded-sm" />
-        </div>
+        <IPagiationUISkeleton />
       </div>
     );
 
   return (
-    <Suspense
-      key="doctor-list-loading"
-      fallback={Array.from({ length: 5 }).map((_, index) => (
-        <DoctorItemSkeleton key={index} />
-      ))}
-    >
-      <Doctors isLoading={isLoading} doctors={doctors} />
-      <Pagination doctors={doctors} />
-    </Suspense>
+    <>
+      <Doctors doctors={doctors} />
+      <IPaginationUI pagination={doctors?.pagination} />
+    </>
   );
 };

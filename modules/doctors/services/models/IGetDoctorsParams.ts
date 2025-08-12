@@ -1,4 +1,4 @@
-import { IGender } from "@/constants/gender";
+import { IGender } from "@/constants/enums/gender";
 
 export interface IGetDoctorsParams {
   Name?: string;
@@ -9,6 +9,6 @@ export interface IGetDoctorsParams {
   Gender?: IGender;
   ExpertiseId?: string;
   Score?: number;
-  Page?: number;
+  PageNumber?: number;
   PageSize?: number;
 }

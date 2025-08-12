@@ -19,7 +19,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import {
   ForgotPasswordAuthenticationSchema,
   ForgotPasswordSchema,
-} from "@/constants/schema";
+} from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 
 const smsVerificationCode = "1234";

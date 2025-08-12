@@ -8,7 +8,7 @@ import { AuthenticationStep } from "./authenticationStep";
 import { SmsVerificationStep } from "./smsVerificationStep";
 import { ResetPasswordStep } from "./resetPasswordStep";
 
-import { ForgotPasswordSchema } from "@/constants/schema";
+import { ForgotPasswordSchema } from "@/constants/schemas";
 
 export const ForgotPasswordForm = () => {
   const form = useForm<z.infer<typeof ForgotPasswordSchema>>({

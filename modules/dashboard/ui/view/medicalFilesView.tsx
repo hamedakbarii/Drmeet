@@ -4,11 +4,11 @@ import { Filter } from "../sections/medicalFiles/filter";
 
 export const MedicalFilesView = () => {
   return (
-    <div className="h-[700px] space-y-3 py-2">
+    <main className="h-[700px] space-y-3 py-2">
       <MedicalFilesProvider>
         <Filter />
         <MedicalFiles />
       </MedicalFilesProvider>
-    </div>
+    </main>
   );
 };

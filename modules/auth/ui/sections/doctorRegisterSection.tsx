@@ -1,0 +1,74 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { DoctorRegisterForm } from "../components/doctorRegisterForm";
+
+export const DoctorRegisterSection = () => {
+  return (
+    <div className="flex items-center justify-between h-full">
+      {/* Image section */}
+      <div className="hidden relative w-[500px] h-[550px] border border-black rounded-sm lg:flex items-center justify-center">
+        در دست اقدام...
+        {/* <Image
+          loading="eager"
+          priority
+          src={"/images/login.png"}
+          alt="login"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+          fill
+          className="object-fill"
+        /> */}
+      </div>
+      {/* Form section */}
+      <div className="space-y-2 w-full max-w-sm mx-auto">
+        <div className="relative w-[70px] h-[80px]">
+          <Image
+            loading="eager"
+            priority
+            src="/images/logo.png"
+            alt="logo"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+          />
+        </div>
+        <div className="space-y-1">
+          <p className="text-2xl font-bold">ثبت نام در دکترمیت</p>
+          <small className="text-base">اطلاعات خود را وارد کنید</small>
+        </div>
+        <div>
+          <DoctorRegisterForm />
+        </div>
+
+        <div className="space-y-3">
+          <p className="text-sm">
+            با تأیید ایمیل خود، شما با&nbsp;
+            <Link
+              href="/terms"
+              className="font-semibold hover:text-primary transition-colors duration-300"
+            >
+              شرایط خدمات ما موافقت می‌کنید و سیاست حفظ حریم خصوصی
+            </Link>
+            &nbsp;ما را خوانده و متوجه شده‌اید.
+          </p>
+
+          <div className="flex justify-between">
+            <div className="flex items-center gap-0.5">
+              <p>قبلاً حساب کاربری دارید.</p>
+              <Link href="/login" className="text-primary hover:underline">
+                وارد شوید
+              </Link>
+            </div>
+            <div className="flex items-center gap-1 text-sm">
+              <Link
+                href="/register"
+                className="text-primary hover:underline"
+              >
+                ثبت نام بیماران
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

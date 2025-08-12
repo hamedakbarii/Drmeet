@@ -1,12 +1,16 @@
 import Image from "next/image";
 import { Paper } from "@mui/material";
 
-import { CarouselProvider } from "@/common/providers/carouselProvider";
+import { getDoctorSliders } from "@/common/services";
 
-import { doctorSlides } from "@/constants/fakeData";
+import { CarouselProvider } from "@/common/providers/carouselProvider";
 
 import "react-multi-carousel/lib/styles.css";
 import "../../styles/slider.css";
+
+interface DoctorSliderSectionProps {
+  doctorId: string;
+}
 
 const responsive = {
   superLargeDesktop: {
@@ -27,8 +31,28 @@ const responsive = {
   },
 };
 
-// TODO:Check the Crousel functionality in initial page load
-export function DoctorSliderSection() {
+export const DoctorSliderSection = async ({
+  doctorId,
+}: DoctorSliderSectionProps) => {
+  const doctorSliders = await getDoctorSliders({
+    DoctorId: doctorId,
+    PageNumber: 1,
+    PageSize: 3,
+  });
+
+  if (!doctorSliders)
+    return (
+      <section className="w-full h-[300px] flex items-center justify-center border border-gray-300 rounded-md">
+        محل قرارگیری بنرهای پزشک
+      </section>
+    );
+
+  const doctorSlidesArray = doctorSliders.list.map((item) => ({
+    id: item.id,
+    src: "data:image/png;base64," + item.picture,
+    alt: item.picture,
+  }));
+
   return (
     <section>
       <CarouselProvider
@@ -41,14 +65,14 @@ export function DoctorSliderSection() {
         className="rounded-xl z-0"
         showDots
       >
-        {doctorSlides.map((ds, index) => (
-          <Paper key={index} className="relative w-full h-80 sm:h-[400px]">
+        {doctorSlidesArray.map((s) => (
+          <Paper key={s.id} className="relative w-full h-80 sm:h-[400px]">
             <Image
               loading="eager"
               priority
-              src={ds.src}
+              src={s.src}
               fill
-              alt={ds.alt}
+              alt={s.alt}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
             />
           </Paper>
@@ -56,4 +80,4 @@ export function DoctorSliderSection() {
       </CarouselProvider>
     </section>
   );
-}
+};

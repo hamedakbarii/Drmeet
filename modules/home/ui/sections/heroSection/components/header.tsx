@@ -37,6 +37,12 @@ export const Header = () => {
               نظردهی به پزشک
             </div>
           </Link>
+          <Link href="/blogs" className="inline-block w-full">
+            <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-[#09c7e1] hover:border-[#09c7e1] text-secondary border border-secondary font-semibold text-[15px] py-2 rounded-xl">
+              <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+              مقالات
+            </div>
+          </Link>
         </Grid>
       </Grid>
       <Grid className="w-full lg:w-3/5 lg:pl-16 !h-full">

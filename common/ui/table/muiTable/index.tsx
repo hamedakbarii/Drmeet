@@ -349,7 +349,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
                 <TableCell colSpan={columns.length} className="!border-0">
                   <ButtonUI
                     color={"success"}
-                    startIcon={<ICONS.CirclePlus />}
+                    startIcon={<ICONS.Add />}
                     onClick={onAddClick}
                   >
                     افزودن جدید

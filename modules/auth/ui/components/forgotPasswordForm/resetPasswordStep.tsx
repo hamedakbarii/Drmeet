@@ -18,7 +18,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import {
   ForgotPasswordResetPasswordSchema,
   ForgotPasswordSchema,
-} from "@/constants/schema";
+} from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 
 export const ResetPasswordStep = () => {

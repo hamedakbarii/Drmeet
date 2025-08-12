@@ -9,7 +9,7 @@ import { ErrorMessage } from "@hookform/error-message";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { PasswordField } from "@/common/ui/passwordField";
 
-import { EditProfileSchema } from "@/constants/schema";
+import { EditProfileSchema } from "@/constants/schemas";
 import { genders, insuranceOptions } from "@/constants/fakeData";
 
 export const UserInfoSecton = () => {

@@ -1,18 +1,25 @@
 import Image from "next/image";
 
+import { wait } from "@/lib/wait";
+
 import { CommentAction } from "./commentAction";
 import { AddComment } from "./addComment";
 
 import { doctorComments } from "@/constants/fakeData";
 import { ICONS } from "@/constants/icons";
-import { wait } from "@/lib/wait";
 
 interface CommnetsProps {
-  doctorId: string;
+  id: string;
+  headerTitle?: string;
+  headerSubtitle?: string;
 }
 
-export const Commnets = ({ doctorId }: CommnetsProps) => {
-  const commnets = doctorComments.filter((c) => c.doctorId === +doctorId);
+export const Commnets = ({
+  id,
+  headerTitle,
+  headerSubtitle,
+}: CommnetsProps) => {
+  const commnets = doctorComments.filter((c) => c.doctorId === +id);
 
   const handleAddComment = async () => {
     "use server";
@@ -20,7 +27,22 @@ export const Commnets = ({ doctorId }: CommnetsProps) => {
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-4">
+      <div className="space-y-1">
+        {headerTitle && (
+          <p className="text-slate-700 font-semibold">{headerTitle}</p>
+        )}
+        {headerTitle && <p className="text-gray-400">{headerSubtitle}</p>}
+
+        <AddComment
+          inputFieldLabel="نظر"
+          submitLabel="ارسال نظر"
+          multiline
+          rows={3}
+          apiCall={handleAddComment}
+        />
+      </div>
+
       <div className="space-y-4">
         {commnets.map((c) => (
           <div
@@ -60,23 +82,6 @@ export const Commnets = ({ doctorId }: CommnetsProps) => {
             <CommentAction commentId={c.id} isLiked={c.isLiked} user={c.user} />
           </div>
         ))}
-      </div>
-
-      <div className="space-y-1">
-        <p className="text-slate-700 font-semibold">
-          لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:
-        </p>
-        <p className="text-gray-400">
-          کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک
-        </p>
-
-        <AddComment
-          inputFieldLabel="نظر"
-          submitLabel="ارسال نظر"
-          multiline
-          rows={3}
-          apiCall={handleAddComment}
-        />
       </div>
     </div>
   );

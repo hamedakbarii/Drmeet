@@ -30,7 +30,10 @@ export const Filter = () => {
       setIsLoading(true);
 
       if (!data.centers) {
-        const res = await getCenters({});
+        const res = await getCenters({
+          PageNumber: 1,
+          PageSize: 50,
+        });
         if (!res || !res.data) return;
 
         const { data } = res;

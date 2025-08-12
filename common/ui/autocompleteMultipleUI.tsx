@@ -164,4 +164,4 @@ const AutocompleteMultipleUiKit = (props: ICustomAutoCompleteMultipleProps) => {
   );
 };
 
-export default AutocompleteMultipleUiKit;
+export { AutocompleteMultipleUiKit };

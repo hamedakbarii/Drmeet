@@ -12,9 +12,7 @@ export const DashboardHeader = () => {
       <div className="space-y-1 hidden lg:block">
         {/* <h1 className="text-2xl font-bold">پنل بیمار</h1> */}
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-700">
-            {user?.personalInfo.fullName}
-          </span>
+          <span className="font-semibold text-slate-700"></span>
           <span className="text-gray-400 text-xs lg:text-sm">خوش آمدی</span>
         </div>
       </div>

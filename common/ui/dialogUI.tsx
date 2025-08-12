@@ -3,8 +3,10 @@ import { Dialog, DialogContent, DialogProps, DialogTitle } from "@mui/material";
 import { ButtonUI } from "./buttonUI";
 
 import { ICONS } from "@/constants/icons";
+import { cn } from "@/lib/cn";
 
 interface DialogUIProps extends DialogProps {
+  contentClassName?: string;
   onClose: () => void;
   children: React.ReactNode;
 }
@@ -12,6 +14,7 @@ interface DialogUIProps extends DialogProps {
 export const DialogUI = ({
   title,
   onClose,
+  contentClassName,
   children,
   ...rest
 }: DialogUIProps) => {
@@ -36,10 +39,7 @@ export const DialogUI = ({
     >
       {title ? (
         <DialogTitle className="!flex !justify-between !items-center border-b border-b-gray-200 !py-2.5">
-          <p className="text-base">
-          {title}
-
-          </p>
+          <p className="text-base">{title}</p>
           <ButtonUI
             onClick={onClose}
             className="!shadow-none !bg-transparent hover:!bg-gray-100 !min-w-fit !rounded-full !min-h-fit !p-1 !text-gray-400"
@@ -48,7 +48,9 @@ export const DialogUI = ({
           </ButtonUI>
         </DialogTitle>
       ) : null}
-      <DialogContent className="!py-2">{children}</DialogContent>
+      <DialogContent className={cn("!py-2", contentClassName)}>
+        {children}
+      </DialogContent>
     </Dialog>
   );
 };

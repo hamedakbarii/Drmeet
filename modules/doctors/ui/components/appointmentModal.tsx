@@ -13,7 +13,7 @@ import { StageSelection } from "./stageSelection";
 import { CenterSelection } from "./centerSelection";
 import { TimeSelection } from "./timeSelection";
 
-import { ReserveAppointmentSchema } from "@/constants/schema";
+import { ReserveAppointmentSchema } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { IGetDoctorByIdResponse } from "../../services/models/IGetDoctorByIdResponse";
 import { ICustomAutoCompleteMultipleOptions } from "@/common/ui/autocompleteMultipleUI";

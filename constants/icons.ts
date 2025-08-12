@@ -66,6 +66,14 @@ import {
   EllipsisVertical,
   Ellipsis,
   FileSpreadsheet,
+  Clock,
+  Timer,
+  CalendarDays,
+  Images,
+  Image,
+  PencilLine,
+  Trash,
+  Newspaper
 } from "lucide-react";
 
 export const ICONS = {
@@ -132,8 +140,16 @@ export const ICONS = {
   ChevronUp,
   Settings,
   BriefcaseMedical,
-  CirclePlus,
+  Add: CirclePlus,
   MoreVertical: EllipsisVertical,
   MoreHorizontal: Ellipsis,
   Prescribe: FileSpreadsheet,
+  Clock,
+  Timer,
+  Shifts: CalendarDays,
+  Image,
+  Images,
+  Edit: PencilLine,
+  Remove: Trash,
+  Blog:Newspaper
 };

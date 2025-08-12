@@ -1,24 +1,24 @@
 import { Metadata } from "next";
 
-import { RegisterSection } from "@/modules/auth/ui/sections/registerSection";
+import { PatientRegisterSection } from "@/modules/auth/ui/sections/patientRegisterSection";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
-  title: "دکتر میت - ثبت نام",
+  title: "دکترمیت - ثبت نام",
   description: "ثبت نام",
   applicationName: "drMeet",
   openGraph: {
-    title: "دکتر میت - ثبت نام",
+    title: "دکترمیت - ثبت نام",
     images: ["/images/logo.png"],
   },
   twitter: {
-    title: "دکتر میت - ثبت نام",
+    title: "دکترمیت - ثبت نام",
     images: ["/images/logo.png"],
   },
 };
 
-const RegisterPage = () => {
-  return <RegisterSection />;
+const PatientRegisterPage = () => {
+  return <PatientRegisterSection />;
 };
 
-export default RegisterPage;
+export default PatientRegisterPage;

@@ -9,7 +9,7 @@ import { Stars } from "@/common/ui/stars";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
-import { IWorkTypeICONS, WorkTypeICONS } from "@/constants/workTypes";
+import { IWorkTypeICONS, WorkTypeICONS } from "@/constants/enums/workTypes";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
 import { ReserveTime } from "./reserveTime";
 

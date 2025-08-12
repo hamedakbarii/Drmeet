@@ -8,6 +8,7 @@ import { AppLocalStorageStoreProvider } from "@/common/providers/localStorageSto
 import { ThemeProvider } from "@/common/providers/themeProvider";
 
 import "./globals.css";
+import { ConfirmProvider } from "@/common/ui/confirmUI";
 
 const vazir = localfont({
   src: "../public/fonts/Vazirmatn-Regular.ttf",
@@ -28,7 +29,7 @@ export default function RootLayout({
               <AppLocalStorageStoreProvider>
                 <ThemeProvider>
                   <ToastProvider />
-                  {children}
+                  <ConfirmProvider>{children}</ConfirmProvider>
                 </ThemeProvider>
               </AppLocalStorageStoreProvider>
             </AppCookieStoreProvider>

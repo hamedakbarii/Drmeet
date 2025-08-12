@@ -3,14 +3,19 @@
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
 
-import { ProfileNavigationLinks } from "@/constants/links";
 import { NewSidebar } from "@/common/ui/newSidebar";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+
+import { ProfileNavigationLinks } from "@/constants/routes";
 
 export const SidebarDesktop = () => {
+  const userType = useAppCookieStore((s) => s.userType);
   const pathname = usePathname();
 
   const routes = useMemo(() => {
-    return ProfileNavigationLinks.map((link) => ({
+    if (!userType) return [];
+
+    return ProfileNavigationLinks[userType].map((link) => ({
       ...link,
       active: pathname === link.href,
       children: link.children?.map((c) => ({
@@ -18,6 +23,8 @@ export const SidebarDesktop = () => {
         active: pathname === c.href,
       })),
     }));
+
+    // return routes;
   }, [pathname]);
 
   return <NewSidebar routes={routes} />;

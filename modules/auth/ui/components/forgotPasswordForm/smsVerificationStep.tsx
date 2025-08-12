@@ -12,7 +12,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import {
   ForgotPasswordSchema,
   ForgotPasswordSmsVerificationSchema,
-} from "@/constants/schema";
+} from "@/constants/schemas";
 import { OtpInput } from "reactjs-otp-input";
 
 export const SmsVerificationStep = () => {

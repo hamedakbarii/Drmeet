@@ -8,7 +8,7 @@ import { formatCurrency } from "@/lib/formatCurrency";
 import { WalletChargeModal } from "./walletChargeModal";
 
 import { DashboardQueryKeys } from "@/constants/queryKeys";
-import { SummaryCardColors } from "@/constants/summaryCard";
+import { SummaryCardColors } from "@/constants/enums/summaryCard";
 import { ICONS } from "@/constants/icons";
 
 const queryValue = "wallet";

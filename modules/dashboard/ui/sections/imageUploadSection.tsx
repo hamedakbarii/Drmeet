@@ -6,7 +6,7 @@ import * as z from "zod";
 
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 
-import { EditProfileSchema } from "@/constants/schema";
+import { EditProfileSchema } from "@/constants/schemas";
 
 export const ImageUploadSection = () => {
   const {
@@ -16,7 +16,7 @@ export const ImageUploadSection = () => {
 
   return (
     <section>
-      <Controller
+      {/* <Controller
         control={control}
         name="profileImage"
         render={({ field }) => (
@@ -27,7 +27,7 @@ export const ImageUploadSection = () => {
             className="p-6 text-center w-full max-w-xs lg:max-w-sm cursor-pointer min-h-[200px] flex items-center justify-center border-2 border-dashed animate- border-gray-400 text-gray-400 hover:text-blue-500 hover:border-blue-500 transition-colors duration-200 rounded-md"
           />
         )}
-      />
+      /> */}
       <ErrorMessage
         errors={errors}
         name="profileImage"

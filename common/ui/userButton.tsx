@@ -51,7 +51,7 @@ export const UserButton = () => {
             setOpen(!open);
           }}
         >
-          {user.personalInfo.picture ? (
+          {user.personalInfo?.picture ? (
             <Avatar
               className="!size-9"
               src={"data:image/png;base64," + user.personalInfo.picture}

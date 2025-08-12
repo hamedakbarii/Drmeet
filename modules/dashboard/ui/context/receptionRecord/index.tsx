@@ -36,14 +36,13 @@ const ReceptionRecordsProvider = ({
     try {
       setIsLoading(true);
 
-      const res = await getPatientReceptionRecord({
+      const data = await getPatientReceptionRecord({
         CenterId: center ? center.value : undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      const { data } = res;
 
       setReceptionRecords(data);
     } catch (error) {

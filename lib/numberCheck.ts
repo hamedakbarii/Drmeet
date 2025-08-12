@@ -1,8 +1,15 @@
-const numberCheck = (value: string, func: Function) => {
-  const isNumber = /^\d{0,}$/.test(value)
+const numberCheck = (
+  value: string,
+  func: (v: string) => void,
+  considerDot = false
+) => {
+  let isNumber = false;
 
-  if (isNumber) return func(value)
-  return null
-}
+  if (considerDot) isNumber = /^\d*\.?\d*$/.test(value);
+  else isNumber = /^\d{0,}$/.test(value);
 
-export { numberCheck }
+  if (isNumber) return func(value);
+  return null;
+};
+
+export { numberCheck };

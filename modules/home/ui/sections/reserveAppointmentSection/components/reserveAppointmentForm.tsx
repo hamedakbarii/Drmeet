@@ -18,7 +18,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { DatePickerUI } from "@/common/ui/datePickerUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
-import { ReserveTimeSchema } from "@/constants/schema";
+import { ReserveTimeSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 

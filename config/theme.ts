@@ -18,12 +18,12 @@ const theme = createTheme(
         main: "#5b61fa",
       },
       success: {
-        main: "#eefce9",
-        contrastText: "#65d13f",
+        main: "#00a63e",
+        contrastText: "#fff",
       },
       error: {
-        main: "#fce6dd",
-        contrastText: "#ed7356",
+        main: "#ec003f",
+        contrastText: "#fff",
       },
     },
   },

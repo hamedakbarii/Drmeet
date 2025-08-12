@@ -1,4 +1,4 @@
-import { IGender } from "@/constants/gender";
+import { IGender } from "@/constants/enums/gender";
 
 export interface IGetDoctorByIdResponse {
   id: string;

@@ -9,10 +9,10 @@ export const ReceptionRecords = () => {
     states: { selectedRecord, receptionDetails },
   } = useReceptionRecordsCtx();
   return (
-    <div className="space-y-1 h-full">
+    <section className="space-y-1 h-full">
       <Table />
 
       {selectedRecord && receptionDetails && <ReceptionRecordDetail />}
-    </div>
+    </section>
   );
 };

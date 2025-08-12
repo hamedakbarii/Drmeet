@@ -1,4 +1,4 @@
-import { FileExtention } from "@/constants/fileExtention";
+import { FileExtention } from "@/constants/enums/fileExtention";
 import { IPagination } from "@/constants/types";
 
 export interface IGetPatientMedicalFilesResponse {

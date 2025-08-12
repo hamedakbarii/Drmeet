@@ -20,7 +20,7 @@ export const ButtonUI: FC<IBtnUiKitProps> = ({
       variant={variant || "contained"}
       size="small"
       disabled={loading}
-      sx={loading ? { background: "#a8a8a8 !important" } : {}}
+      sx={loading ? { background: "#a8a8a8 !important", padding:"10px 0" } : {}}
       className={`!flex !gap-x-0 ${
         variant === "contained" ? "!text-white" : ""
       } `}
@@ -28,7 +28,7 @@ export const ButtonUI: FC<IBtnUiKitProps> = ({
       {...props}
       classes={{ startIcon: "!mx-0 !ml-1" }}
     >
-      {loading ? <ICONS.Loader className="size-5 animate-spin" /> : children}
+      {loading ? <ICONS.Loader className="size-[26px] animate-spin" /> : children}
     </Button>
   );
 };

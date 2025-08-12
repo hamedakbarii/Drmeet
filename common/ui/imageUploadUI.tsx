@@ -1,25 +1,35 @@
 "use client";
 
 import { useCallback, useEffect } from "react";
-import Image from "next/image";
 import { FileRejection, useDropzone } from "react-dropzone";
+import Image from "next/image";
 import toast from "react-hot-toast";
 
+import fileHelper from "@/lib/fileHelper";
+import { cn } from "@/lib/cn";
+
 import { ICONS } from "@/constants/icons";
+import { ICustomFile } from "@/constants/types";
 
 interface ImageUploadUIProps {
-  value: any[];
-  onChange: (image: any[]) => void;
+  value: ICustomFile | string | null;
+  onChange: (image: ICustomFile | null) => void;
   className?: string;
+  disabled?: boolean;
+  imageClassName?: string;
 }
 
 export const ImageUploadUI = ({
   value,
   onChange,
   className,
+  disabled,
+  imageClassName,
 }: ImageUploadUIProps) => {
+  const isValueFile = typeof value !== "string";
+
   const onDrop = useCallback(
-    (acceptedFiles: any[], rejectedFiles: FileRejection[]) => {
+    async (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
       if (rejectedFiles.length) {
         switch (rejectedFiles[0].errors[0].code) {
           case "file-invalid-type":
@@ -32,13 +42,19 @@ export const ImageUploadUI = ({
             );
         }
       }
+      if (acceptedFiles?.length) {
+        const acceptedFile = acceptedFiles[0];
+        const base64 = ((await fileHelper().toBase64(acceptedFile)) as string)
+          .replace("data:image/jpeg;base64,", "")
+          .replace("data:image/png;base64,", "");
 
-      if (acceptedFiles?.length)
-        return onChange([
-          ...acceptedFiles.map((file) =>
-            Object.assign(file, { preview: URL.createObjectURL(file) })
-          ),
-        ]);
+        return onChange(
+          Object.assign(acceptedFile, {
+            preview: URL.createObjectURL(acceptedFile),
+            base64,
+          })
+        );
+      }
     },
     []
   );
@@ -52,44 +68,60 @@ export const ImageUploadUI = ({
   });
 
   useEffect(() => {
-    return () => value.forEach((file) => URL.revokeObjectURL(file.preview));
+    if (!value) return;
+
+    return () => {
+      if (isValueFile) return URL.revokeObjectURL(value.preview || "");
+    };
   }, [value]);
 
-  const removeFile = (name: string) => {
-    onChange(value.filter((file) => file.name !== name));
+  const removeFile = () => {
+    onChange(null);
   };
 
   return (
     <div className="flex justify-center items-center w-full min-h-fit">
-      {value.length > 0 ? (
-        <div>
-          <h3 className="text-lg font-semibold text-neutral-600">پیش نمایش</h3>
-          <ul className="w-full max-w-sm mt-6">
-            {value.map((file, index) => (
-              <li key={index} className="relative">
-                <div className="relative w-36 h-36 rounded-full border-2 border-dashed border-gray-500 shadow-lg overflow-hidden">
-                  <Image
-                    src={file.preview}
-                    alt={file.name}
-                    fill
-                    onLoad={() => {
-                      URL.revokeObjectURL(file.preview);
-                    }}
-                  />
-                </div>
-                <button
-                  type="button"
-                  className="w-7 h-7 cursor-pointer border border-gray-400 text-gray-400 bg-secondary-400 rounded-full flex justify-center items-center absolute -top-2 right-0 z-10 bg-white hover:bg-rose-400 hover:text-white transition-colors"
-                  onClick={() => removeFile(file.name)}
-                >
-                  <ICONS.Close className="w-5 h-5" />
-                </button>
-                <p className="mt-2 text-neutral-500 text-[12px] font-medium text-center">
-                  {file.name}
-                </p>
-              </li>
-            ))}
-          </ul>
+      {value ? (
+        <div className="relative w-full">
+          <div
+            className={cn(
+              "relative w-36 h-36 rounded-full border-2 border-dashed border-gray-500 shadow-lg overflow-hidden",
+              imageClassName
+            )}
+          >
+            {disabled && (
+              <div className="w-full h-full absolute inset-0 bg-gray-200/80 z-10" />
+            )}
+            {isValueFile ? (
+              <Image
+                src={value.preview}
+                alt={value.name}
+                fill
+                onLoad={() => {
+                  URL.revokeObjectURL(value.preview);
+                }}
+                className="object-fill"
+              />
+            ) : (
+              <Image
+                src={"data:image/png;base64," + value}
+                alt={"BlogPicture"}
+                fill
+                className="object-fill"
+              />
+            )}
+          </div>
+          <button
+            disabled={disabled}
+            type="button"
+            className="w-7 h-7 cursor-pointer disabled:bg-gray-300 disabled:text-[#a8afbb] disabled:hover:text-[#a8afbb] border border-gray-400 text-gray-400 bg-secondary-400 rounded-full flex justify-center items-center absolute -top-2 right-0 z-10 bg-white hover:bg-rose-500 hover:text-white transition-colors"
+            onClick={removeFile}
+          >
+            <ICONS.Close className="w-5 h-5" />
+          </button>
+          <p className="mt-2 text-neutral-500 text-[12px] font-medium text-center">
+            {isValueFile ? value.name : ""}
+          </p>
         </div>
       ) : (
         <div
@@ -97,11 +129,14 @@ export const ImageUploadUI = ({
             className,
           })}
         >
-          <input {...getInputProps()} />
+          <input {...getInputProps()} disabled={disabled} />
           {isDragActive ? (
             <p>عکس را اینجا بنداز</p>
           ) : (
-            <p>میتونی عکس را اینجا بندازی یا روی "انتخاب فایل" کلیک کنی</p>
+            <p>
+              میتونی عکس را مورد نظر را اینجا بندازی یا روی "انتخاب فایل" کلیک
+              کنی
+            </p>
           )}
         </div>
       )}

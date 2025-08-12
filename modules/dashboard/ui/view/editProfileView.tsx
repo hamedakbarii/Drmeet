@@ -13,7 +13,7 @@ import { ImageUploadSection } from "../sections/imageUploadSection";
 import { UserInfoSecton } from "../sections/userInfoSecton";
 
 import { ICONS } from "@/constants/icons";
-import { EditProfileSchema } from "@/constants/schema";
+import { EditProfileSchema } from "@/constants/schemas";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 export const EditProfileView = () => {

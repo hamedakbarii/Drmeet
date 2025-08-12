@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { cn } from "@/lib/cn";
-import { FileExtention } from "@/constants/fileExtention";
+import { FileExtention } from "@/constants/enums/fileExtention";
 
 interface FileIconProps {
   fileName?: string;

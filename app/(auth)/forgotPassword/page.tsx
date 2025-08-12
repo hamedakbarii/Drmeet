@@ -4,15 +4,15 @@ import { ForgotPasswordSection } from "@/modules/auth/ui/sections/forgotPassword
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
-  title: "دکتر میت - فراموشی رمز عبور",
+  title: "دکترمیت - فراموشی رمز عبور",
   description: "فراموشی رمز عبور",
   applicationName: "drMeet",
   openGraph: {
-    title: "دکتر میت - فراموشی رمز عبور",
+    title: "دکترمیت - فراموشی رمز عبور",
     images: ["/images/logo.png"],
   },
   twitter: {
-    title: "دکتر میت - فراموشی رمز عبور",
+    title: "دکترمیت - فراموشی رمز عبور",
     images: ["/images/logo.png"],
   },
 };

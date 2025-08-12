@@ -1,5 +1,5 @@
 import { IPagination } from "@/constants/types";
-import { IWorkTypeICONS } from "@/constants/workTypes";
+import { IWorkTypeICONS } from "@/constants/enums/workTypes";
 
 export interface IGetDoctorsResponse {
   list: IList[];

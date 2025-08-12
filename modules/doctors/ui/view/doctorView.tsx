@@ -11,7 +11,7 @@ interface DoctorViewProps {
 export const DoctorView = ({ doctor }: DoctorViewProps) => {
   return (
     <div className="px-5 md:px-10 space-y-7 pb-5">
-      <DoctorSliderSection />
+      <DoctorSliderSection doctorId={doctor.id} />
       <DoctorInfoSection doctor={doctor} />
       <DoctorResumeSection doctor={doctor} />
     </div>

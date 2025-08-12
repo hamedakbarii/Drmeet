@@ -1,0 +1,414 @@
+import moment, { Moment } from "moment";
+import * as z from "zod";
+
+import { validateNationalCode } from "@/lib/validateNationalCode";
+import { phoneNumberValidator } from "@/lib/phoneNumberValidator";
+
+import { Gender } from "../types";
+import { toPersianDigits } from "@/lib/dateTimeHelper";
+import { ShiftStatus } from "../enums/shiftStatus";
+import { ShiftActivityStatus } from "../enums/shiftActivityStatus";
+import { ShiftType } from "../enums/shiftType";
+
+export const BLOG_MAXIMUM_LENGTH = 2000;
+
+const TimeMomentStrict = z
+  .custom<Moment>()
+  .refine((m) => moment.isMoment(m) && m.isValid(), {
+    message: "زمان را انتخاب کنید",
+  });
+
+const RespondCommentSchema = z.object({
+  message: z
+    .string()
+    .min(1, { message: "پاسخ خود را وارد کنید" })
+    .max(100, "پاسخ شما نباید بیشتر از 100 حرف باشد"),
+});
+
+const LoginSchema = z
+  .object({
+    username: z.string().min(1, "نام کاربری خود را وارد کنید"),
+    // .max(10, "نام کاربری باید ده رقمی باشد"),
+    // .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+
+    password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
+    captchaCode: z.string(),
+    captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
+  })
+  .superRefine(({ captcha, captchaCode }, ctx) => {
+    if (captcha === captchaCode) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["captcha"],
+      message: "مقدار وارد شده با عدد تصویر برابر نیست",
+    });
+  });
+
+const ForgotPasswordSchema = z.object({
+  smsVerificationCode: z.string(),
+  step: z.number(),
+});
+
+const ForgotPasswordAuthenticationSchema = z
+  .object({
+    nationalCode: z
+      .string()
+      .min(1, "کد ملی خود را وارد کنید")
+      .max(10, "کد ملی باید ده رقمی باشد")
+      .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+    captchaCode: z.string(),
+    captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
+  })
+  .superRefine(({ captcha, captchaCode }, ctx) => {
+    if (captcha === captchaCode) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["captcha"],
+      message: "عدد وارد شده با تصویر مطابقت ندارد",
+    });
+  });
+
+const ForgotPasswordSmsVerificationSchema = z
+  .object({
+    smsVerificationCode: z.string(),
+    confirmCode: z
+      .string({
+        message: "کد تائید الزامیست",
+      })
+      .min(1, "کد تائید را وارد کنید")
+      .max(4, "کد تائید باید 4 رقمی باشد"),
+  })
+  .superRefine(({ confirmCode, smsVerificationCode }, ctx) => {
+    if (confirmCode === smsVerificationCode) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["confirmCode"],
+      message: "کد تائید نادرست است",
+    });
+  });
+
+const ForgotPasswordResetPasswordSchema = z
+  .object({
+    password: z
+      .string()
+      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+    confirmPassword: z
+      .string()
+      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+  })
+  .superRefine(({ password, confirmPassword }, ctx) => {
+    if (password === confirmPassword) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["confirmPassword"],
+      message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+    });
+  });
+
+const RegisterSchema = z
+  .object({
+    baseInfo: z.object({
+      firstName: z
+        .string()
+        .min(1, "نام الزامیست")
+        .max(200, "نام باید کمتر از 200 کلمه باشد"),
+      lastName: z
+        .string()
+        .min(1, "نام الزامیست")
+        .max(200, "نام باید کمتر از 200 کلمه باشد"),
+      nationalCode: z
+        .string()
+        .min(1, "کد ملی خود را وارد کنید")
+        .max(10, "کد ملی باید ده رقمی باشد"),
+      mobile: z
+        .string({ message: "تلفن همراه الزامیست" })
+        .min(11, "تلفن همراه باید 11 رقمی باشد")
+        .max(11, "تلفن همراه باید 11 رقمی باشد"),
+    }),
+    userInfo: z.object({
+      password: z
+        .string()
+        .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+        .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+      confirmPassword: z
+        .string()
+        .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+        .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+    }),
+    step: z.number(),
+  })
+  .superRefine(({ userInfo: { password, confirmPassword } }, ctx) => {
+    if (password !== confirmPassword)
+      return ctx.addIssue({
+        code: "custom",
+        path: ["userInfo", "confirmPassword"],
+        message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+      });
+  });
+
+const EditProfileSchema = z
+  .object({
+    profileImage: z.array(z.any()).nullable(),
+    firstName: z
+      .string()
+      .min(1, "نام الزامیست")
+      .max(200, "نام باید کمتر از 200 کلمه باشد"),
+    lastName: z
+      .string()
+      .min(1, "نام الزامیست")
+      .max(200, "نام باید کمتر از 200 کلمه باشد"),
+    nationalCode: z
+      .string()
+      .min(1, "کد ملی خود را وارد کنید")
+      .max(10, "کد ملی باید ده رقمی باشد")
+      .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+    mobile: z
+      .string({ message: "تلفن همراه الزامیست" })
+      .min(11, "تلفن همراه باید 11 رقمی باشد")
+      .max(11, "تلفن همراه باید 11 رقمی باشد")
+      .refine(
+        (v) => phoneNumberValidator(v),
+        "شماره تلفن همراه وارد شده معتبر نیست"
+      ),
+    userName: z
+      .string()
+      .min(1, "نام کاربری الزامیست")
+      .max(200, "نام کاربری باید کمتر از 200 کلمه باشد"),
+    password: z
+      .string()
+      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+    confirmPassword: z
+      .string()
+      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
+      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+    gender: z.enum([Gender.Male.toString(), Gender.Female.toString()], {
+      message: "جنیست را انتخاب کنید",
+    }),
+    insurance: z.string({ message: "بیمه الزامیست" }).min(1, "بیمه الزامیست"),
+  })
+  .superRefine(({ password, confirmPassword }, ctx) => {
+    if (password !== confirmPassword)
+      return ctx.addIssue({
+        code: "custom",
+        path: ["confirmPassword"],
+        message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+      });
+  });
+
+const ReserveAppointmentSchema = z.object({
+  center: z
+    .object(
+      {
+        label: z.string().nonempty("مرکز مورد نظر را انتخاب کنید"),
+        value: z.string().nonempty("مرکز مورد نظر را انتخاب کنید"),
+      },
+      {
+        message: "مرکز مورد نظر را انتخاب کنید",
+      }
+    )
+    .required(),
+  department: z
+    .object(
+      {
+        label: z.string().nonempty("بخش مورد نظر را انتخاب کنید"),
+        value: z.string().nonempty("بخش مورد نظر را انتخاب کنید"),
+      },
+      {
+        message: "مرکز مورد نظر را انتخاب کنید",
+      }
+    )
+    .required(),
+  date: z
+    .object(
+      {
+        label: z.string().nonempty("تاریخ مورد نظر را انتخاب کنید"),
+        value: z.string().nonempty("تاریخ مورد نظر را انتخاب کنید"),
+      },
+      {
+        message: "مرکز مورد نظر را انتخاب کنید",
+      }
+    )
+    .required(),
+  times: z.array(
+    z
+      .object({
+        label: z.string().nonempty("زمان مورد نظر را انتخاب کنید"),
+        value: z.string().nonempty("زمان مورد نظر را انتخاب کنید"),
+      })
+      .required(),
+    {
+      message: "زمان مورد نظر را انتخاب کنید",
+    }
+  ),
+});
+
+// TODO: Remove this and fix the component in landing
+const ReserveTimeSchema = z.object({
+  fullName: z.string().nonempty("نام و نام خانوادگی خود را وارد کنید"),
+  reserveDate: z
+    .object({
+      year: z.number(),
+      month: z.number(),
+      day: z.number(),
+    })
+    .required()
+    .nullable(),
+  expertise: z
+    .object({
+      label: z.string(),
+      value: z.string(),
+    })
+    .nullable(),
+  doctor: z
+    .object({
+      label: z.string().nonempty("پزشک مورد نظر را انتخاب کنید"),
+      value: z.string().nonempty("پزشک مورد نظر را انتخاب کنید"),
+    })
+    .required()
+    .nullable(),
+  message: z.string().nullable(),
+});
+
+const AddShiftSchema = z.object({
+  description: z
+    .string()
+    .max(100, `توضیحات نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`)
+    .nullable(),
+  startTime: TimeMomentStrict,
+  endTime: TimeMomentStrict,
+  meetTime: z
+    .number({
+      message: "زمان ویزیت را وارد کنید",
+    })
+    .min(5, `حداقل زمان ویزیت ${(5).toLocaleString("fa-IR")} دقیقه است`)
+    .max(60, `حداکثر زمان ویزیت ${(60).toLocaleString("fa-IR")} دقیقه است`),
+  activityStatus: z.nativeEnum(ShiftActivityStatus, {
+    message: "وضعیت شیفت را تعیین کنید",
+  }),
+  shiftType: z.nativeEnum(ShiftType, {
+    message: "زمان شیفت را تعیین کنید",
+  }),
+});
+
+const AddBlogSchema = z.object({
+  title: z
+    .string({
+      message: "عنوان الزامیسیت",
+    })
+    .min(1, "عنوان الزامیست")
+    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+  text: z
+    .string({
+      message: "متن الزامیست",
+    })
+    .min(1, "متن الزامیست")
+    .max(
+      BLOG_MAXIMUM_LENGTH,
+      `متن نباید بیشتر از ${toPersianDigits(BLOG_MAXIMUM_LENGTH)} کارکتر شود`
+    ),
+  tags: z
+    .array(z.string(), {
+      message: "برچسب الزامیست",
+    })
+    .min(1, "برچسب الزامیست"),
+  imagePath: z
+    .instanceof(File)
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+      })
+    )
+    .nullable(),
+});
+
+const EditBlogSchema = z.object({
+  title: z
+    .string({
+      message: "عنوان الزامیسیت",
+    })
+    .min(1, "عنوان الزامیست")
+    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+  text: z
+    .string({
+      message: "متن الزامیست",
+    })
+    .min(1, "متن الزامیست")
+    .max(
+      BLOG_MAXIMUM_LENGTH,
+      `متن نباید بیشتر از ${toPersianDigits(BLOG_MAXIMUM_LENGTH)} کارکتر شود`
+    ),
+  tags: z
+    .array(z.string(), {
+      message: "برچسب الزامیست",
+    })
+    .min(1, "برچسب الزامیست"),
+  imagePath: z
+    .instanceof(File)
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+      })
+    )
+    .or(z.string())
+    .nullable(),
+});
+
+const AddSliderSchema = z.object({
+  title: z
+    .string({
+      message: "عنوان الزامیسیت",
+    })
+    .min(1, "عنوان الزامیست")
+    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+  imagePath: z.instanceof(File).and(
+    z.object({
+      preview: z.string(),
+      base64: z.string(),
+    })
+  ),
+});
+
+const EditSliderSchema = z.object({
+  title: z
+    .string({
+      message: "عنوان الزامیسیت",
+    })
+    .min(1, "عنوان الزامیست")
+    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+  imagePath: z
+    .instanceof(File)
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+      })
+    )
+    .or(z.string()),
+});
+
+export {
+  RespondCommentSchema,
+  LoginSchema,
+  ForgotPasswordSchema,
+  ForgotPasswordAuthenticationSchema,
+  ForgotPasswordSmsVerificationSchema,
+  ForgotPasswordResetPasswordSchema,
+  RegisterSchema,
+  EditProfileSchema,
+  ReserveAppointmentSchema,
+  ReserveTimeSchema,
+  AddShiftSchema,
+  AddBlogSchema,
+  EditBlogSchema,
+  AddSliderSchema,
+  EditSliderSchema,
+};

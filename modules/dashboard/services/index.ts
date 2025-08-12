@@ -7,7 +7,20 @@ import { IGetPatientReservedTimesParams } from "./models/IGetPatientReservedTime
 import { IGetPatientReservedTimesResponse } from "./models/IGetPatientReservedTimesResponse";
 import { IGetPatientMedicalFilesParams } from "./models/IGetPatientMedicalFilesParams";
 import { IGetPatientMedicalFilesResponse } from "./models/IGetPatientMedicalFilesResponse";
-import { IGetPatientDetailResponse } from "./models/IGetPatientDetailResponse";
+import { IGetDoctorsShiftsResponse } from "./models/IGetDoctorsShiftsResponse";
+import { IGetDoctorsShiftByShiftIdResponse } from "./models/IGetDoctorsShiftByShiftIdResponse";
+import { ICreateDoctorShiftBody } from "./models/ICreateDoctorShiftBody";
+import { IEditDoctorShiftBody } from "./models/IEditDoctorShiftBody";
+import { IGetDoctorShiftsParams } from "./models/IGetDoctorShiftsParams";
+import { AxiosRequestConfig } from "axios";
+import { IGetDoctorBlogsParams } from "../../../common/services/models/IGetDoctorBlogsParams";
+import { IGetDoctorBlogsResponse } from "../../../common/services/models/IGetDoctorBlogsResponse";
+import { IAddBlogBody } from "./models/IAddBlogBody";
+import { IEditBlogBody } from "./models/IEditBlogBody";
+import { IGetDoctorSlidersParams } from "../../../common/services/models/IGetDoctorSlidersParams";
+import { IGetDoctorSlidersResponse } from "../../../common/services/models/IGetDoctorSlidersResponse";
+import { IAddSliderBody } from "./models/IAddSliderBody";
+import { IEditSliderBody } from "./models/IEditSliderBody";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -22,7 +35,10 @@ const getPatientReceptionRecord = async (
       params,
     });
 
-    return res.data;
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_PATIENT_RECEPTION_RECORDS", error);
   }
@@ -66,22 +82,6 @@ const getPatientReservedTimes = async (
   }
 };
 
-const getPatientDetail = async () => {
-  try {
-    const res = await customAxios.get<IResBase<IGetPatientDetailResponse>>(
-      "patient/Detail",
-      {
-        headers: {
-          requiresAuth: true,
-        },
-      }
-    );
-
-    return res.data;
-  } catch (error) {
-    console.log("ERROR_IN_GETTING_PATIENT_DETAIL", error);
-  }
-};
 const getPatientMedicalFiles = async (
   params: IGetPatientMedicalFilesParams
 ) => {
@@ -101,10 +101,252 @@ const getPatientMedicalFiles = async (
   }
 };
 
+const getDoctorsShifts = async (params: IGetDoctorShiftsParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorsShiftsResponse[]>>(
+      "doctorshifts/GetShifts",
+      {
+        params,
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
+  }
+};
+
+const getDoctorsShiftByShiftId = async (id: number) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetDoctorsShiftByShiftIdResponse>
+    >(`doctorshifts/GetShift/${id}`);
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS_BY_SHIFT_ID", error);
+  }
+};
+
+const createDoctorShift = async (
+  body: ICreateDoctorShiftBody,
+  config?: AxiosRequestConfig<any> | undefined
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "doctorshifts/CreateShift",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error);
+  }
+};
+
+const editDoctorShift = async (
+  body: IEditDoctorShiftBody,
+  config?: AxiosRequestConfig<any> | undefined
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "doctorshifts/EditShift",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error);
+  }
+};
+
+const deleteDoctorShift = async (id: string) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `doctorshifts/DeleteShift/${id}`,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error);
+  }
+};
+
+const createBlog = async (body: IAddBlogBody) => {
+  try {
+    const formData = new FormData();
+
+    for (const key in body) {
+      formData.append(key, JSON.stringify(body[key as keyof IAddBlogBody]));
+    }
+
+    const res = await customAxios.post<IResBase<null>>(
+      "blogs/CreateBlog",
+      formData,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
+  }
+};
+
+const editBlog = async (body: IEditBlogBody) => {
+  try {
+    const formData = new FormData();
+
+    for (const key in body) {
+      formData.append(key, JSON.stringify(body[key as keyof IEditBlogBody]));
+    }
+
+    const res = await customAxios.post<IResBase<null>>(
+      "blogs/EditBlog",
+      formData,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
+  }
+};
+
+const deleteBlog = async (id: string) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `blogs/DeleteBlog/${id}`,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
+  }
+};
+
+const createSlider = async (body: IAddSliderBody) => {
+  try {
+    const formData = new FormData();
+
+    for (const key in body)
+      formData.append(key, JSON.stringify(body[key as keyof IAddSliderBody]));
+
+    const res = await customAxios.post<IResBase<null>>(
+      "Sliders/CreateSlider",
+      formData,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_SLIDERS", error);
+  }
+};
+
+const editSlider = async (body: IEditSliderBody) => {
+  try {
+    const formData = new FormData();
+
+    for (const key in body)
+      formData.append(key, JSON.stringify(body[key as keyof IEditSliderBody]));
+
+    const res = await customAxios.post<IResBase<null>>(
+      "Sliders/EditSlider",
+      formData,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_SLIDERS", error);
+  }
+};
+
+const deleteSlider = async (id: string) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `Sliders/DeleteSlider/${id}`,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_SLIDERS", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
   getPatientReservedTimes,
-  getPatientDetail,
   getPatientMedicalFiles,
+  getDoctorsShifts,
+  getDoctorsShiftByShiftId,
+  createDoctorShift,
+  editDoctorShift,
+  deleteDoctorShift,
+  createBlog,
+  editBlog,
+  deleteBlog,
+  createSlider,
+  editSlider,
+  deleteSlider,
 };

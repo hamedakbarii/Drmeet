@@ -6,7 +6,7 @@ import { ErrorMessage } from "@hookform/error-message";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { ICONS } from "@/constants/icons";
-import { RespondCommentSchema } from "@/constants/schema";
+import { RespondCommentSchema } from "@/constants/schemas";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 

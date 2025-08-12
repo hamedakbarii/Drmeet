@@ -2,38 +2,18 @@ import Image from "next/image";
 
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
-import { CarouselProvider } from "@/common/providers/carouselProvider";
 import { Stars } from "@/common/ui/stars";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { Commnets } from "./commnets";
-import { BlogItem } from "./blogItem";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
+import { DoctorBlogsSlider } from "./doctorBlogsSlider";
 
 interface DoctorInfoProps {
   doctor: IGetDoctorByIdResponse;
 }
-
-const responsive = {
-  superLargeDesktop: {
-    breakpoint: { max: 4000, min: 3000 },
-    items: 4,
-  },
-  desktop: {
-    breakpoint: { max: 1920, min: 1280 },
-    items: 3,
-  },
-  tablet: {
-    breakpoint: { max: 1280, min: 640 },
-    items: 2,
-  },
-  mobile: {
-    breakpoint: { max: 640, min: 0 },
-    items: 1,
-  },
-};
 
 export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
   const doctorInfos = [
@@ -146,21 +126,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           مقالات
         </h2>
 
-        <div className="">
-          <CarouselProvider
-            responsive={responsive}
-            draggable
-            rtl
-            ssr
-            keyBoardControl
-            swipeable
-            className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full"
-          >
-            {Array.from({ length: 4 }).map((_, index) => (
-              <BlogItem key={index} doctor={doctor} />
-            ))}
-          </CarouselProvider>
-        </div>
+        <DoctorBlogsSlider doctorId={doctor.id} authorName={doctor.fullName} />
       </div>
 
       <div className="space-y-4">
@@ -196,7 +162,11 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
         ))} */}
       </div>
 
-      <Commnets doctorId={doctor.id} />
+      <Commnets
+        id={doctor.id}
+        headerTitle="لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:"
+        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک"
+      />
     </section>
   );
 };

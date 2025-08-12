@@ -7,7 +7,7 @@ interface HomeLayoutProps {
 // TODO: Add proper description
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
-  title: "دکتر میت",
+  title: "دکترمیت",
   description: "currently developing",
   applicationName: "drMeet",
   openGraph: {

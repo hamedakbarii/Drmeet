@@ -4,17 +4,11 @@ import { ICONS } from "@/constants/icons";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
 
 interface DoctorsProps {
-  isLoading: boolean;
   doctors: IGetDoctorsResponse | null;
 }
 
-export const Doctors = ({ isLoading, doctors }: DoctorsProps) => {
+export const Doctors = ({ doctors }: DoctorsProps) => {
   if (!doctors) return null;
-
-  if (isLoading)
-    return Array.from({ length: 5 }).map((_, index) => (
-      <DoctorItemSkeleton key={index} />
-    ));
 
   if (doctors.list.length === 0)
     return (

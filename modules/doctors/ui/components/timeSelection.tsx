@@ -10,9 +10,9 @@ import { ToShamsiDate } from "@/lib/dateTimeHelper";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import AutocompleteMultipleUiKit from "@/common/ui/autocompleteMultipleUI";
+import { AutocompleteMultipleUiKit } from "@/common/ui/autocompleteMultipleUI";
 
-import { ReserveAppointmentSchema } from "@/constants/schema";
+import { ReserveAppointmentSchema } from "@/constants/schemas";
 import { IGetAvailableAppointmentsResponse } from "../../services/models/IGetAvailableAppointmentsResponse";
 
 interface TimeSelectionProps {

@@ -15,6 +15,7 @@ interface ToolTipProps {
   children: React.ReactNode;
 }
 
+// TODO: Modify the other positions than 'top'
 export const TooltipUI = ({
   title,
   position = "top",
@@ -25,9 +26,14 @@ export const TooltipUI = ({
       data-tip={`${title}`}
       className={cn(
         `
+            flex 
+            items-center 
+            justify-center
             w-fit
+            h-fit
             relative
             before:duration-300
+            before:h-fit
             before:content-[attr(data-tip)] 
             before:absolute 
             before:px-3 
@@ -80,21 +86,21 @@ export const TooltipUI = ({
         position === "bottom" &&
           `
             before:-translate-x-1/2 
-            before:-translate-y-full 
+            before:translate-y-1/2 
             before:left-1/2 
-            before:-bottom-[75px]
-            after:left-1/2 
-            after:-bottom-0
+            before:bottom-1/2
+            before:top-4
+            after:-bottom-2.5
             after:rotate-180
-            after:-translate-x-1/2 
+            after:-translate-y-1/2 
           `,
         position === "left" &&
           `
             before:-translate-x-1/2 
-            before:-translate-y-full 
+            before:-translate-y-1/2
+            before:top-1/2 
             before:right-0
-            before:-bottom-8
-            after:right-10
+            after:-left-[7px]
             after:top-1/2
             after:-translate-y-1/2
             after:-rotate-90
@@ -102,11 +108,12 @@ export const TooltipUI = ({
           `,
         position === "right" &&
           `
-            before:-translate-x-1/2 
-            before:-translate-y-full 
-            before:left-[90.5px]
+            before:translate-x-1/2 
+            before:-translate-y-1/2 
+            before:top-1/2
+            before:left-0
             before:-bottom-8
-            after:right-2
+            after:right-0.5
             after:top-1/2
             after:-translate-y-1/2
             after:rotate-90

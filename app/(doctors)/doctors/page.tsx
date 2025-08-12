@@ -24,7 +24,7 @@ interface DoctorPageProps {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
-  title: "دکتر میت - لیست پزشکان",
+  title: "دکترمیت - لیست پزشکان",
   description: "لیست تمام پزشکان",
   applicationName: "drMeet",
   openGraph: {

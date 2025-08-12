@@ -2,8 +2,8 @@ import React from "react";
 import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
 import { getDoctorById } from "@/modules/doctors/services";
+import { ReserveTimeView } from "@/modules/doctors/ui/view/reserveTimeView";
 
-import { ReserveTimeLayout } from "@/modules/doctors/ui/layout/reserveTimeLayout";
 
 interface ReserveTimePageProps {
   params: Promise<{
@@ -57,7 +57,7 @@ const ReserveTimePage = async ({ params }: ReserveTimePageProps) => {
 
   if(!doctor) return null
 
-  return <ReserveTimeLayout doctor={doctor} />;
+  return <ReserveTimeView doctor={doctor} />;
 };
 
 export default ReserveTimePage;

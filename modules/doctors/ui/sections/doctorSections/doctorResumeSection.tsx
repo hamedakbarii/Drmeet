@@ -38,7 +38,7 @@ export const DoctorResumeSection = ({ doctor }: DoctorResumeSectionProps) => {
       <h2 className="text-lg text-slate-700 font-semibold text-center">
         نمونه کار
       </h2>
-      <CarouselProvider
+      {/* <CarouselProvider
         responsive={responsive}
         draggable
         rtl
@@ -48,9 +48,9 @@ export const DoctorResumeSection = ({ doctor }: DoctorResumeSectionProps) => {
         className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full"
       >
         {Array.from({ length: 10 }).map((_, index) => (
-          <BlogItem key={index} doctor={doctor} />
+          <BlogItem key={index} blog={doctor} />
         ))}
-      </CarouselProvider>
+      </CarouselProvider> */}
     </section>
   );
 };

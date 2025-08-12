@@ -52,3 +52,7 @@ export type IPagination = {
   pageNumber: number;
   pageSize: number;
 };
+
+export interface ICustomFile extends File {
+  preview: string;
+}

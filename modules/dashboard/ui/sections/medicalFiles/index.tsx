@@ -10,10 +10,10 @@ export const MedicalFiles = () => {
   } = useMedicalFilesCtx();
 
   return (
-    <div className="space-y-1 h-full">
+    <section className="space-y-1 h-full">
       <Table />
       
       {selectedRecord && <PreviewContent />}
-    </div>
+    </section>
   );
 };

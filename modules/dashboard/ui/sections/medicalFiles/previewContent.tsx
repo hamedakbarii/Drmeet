@@ -4,7 +4,7 @@ import { DialogUI } from "@/common/ui/dialogUI";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
-import { FileExtention } from "@/constants/fileExtention";
+import { FileExtention } from "@/constants/enums/fileExtention";
 
 export const PreviewContent = () => {
   const {

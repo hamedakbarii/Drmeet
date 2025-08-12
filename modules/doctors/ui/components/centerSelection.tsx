@@ -11,7 +11,7 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { IGetDoctorByIdResponse } from "../../services/models/IGetDoctorByIdResponse";
-import { ReserveAppointmentSchema } from "@/constants/schema";
+import { ReserveAppointmentSchema } from "@/constants/schemas";
 
 interface CenterSelectionProps {
   centers: IGetDoctorByIdResponse["centers"];

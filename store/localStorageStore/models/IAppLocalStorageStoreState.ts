@@ -1,7 +1,7 @@
-import { IGetPatientDetailResponse } from "@/modules/dashboard/services/models/IGetPatientDetailResponse";
+import { IGetUserDetailResponse } from "@/common/services/models/IGetUserDetailResponse";
 import { IStoreData } from "./IStoreData";
 
 export interface IAppLocalStorageStoreState {
-  user: IGetPatientDetailResponse | null;
+  user: IGetUserDetailResponse["user"] | null;
   data: IStoreData;
 }

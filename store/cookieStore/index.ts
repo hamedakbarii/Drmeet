@@ -24,18 +24,23 @@ export const cookiesStorage: StateStorage = {
 
 const defaultInitState: IAppCookieStoreState = {
   token: null,
+  userType: null,
 };
 
 export const initAppStore = (): IAppCookieStoreState => {
   return defaultInitState;
 };
 
-export const createAppCookieStore = (initState: IAppCookieStoreState = defaultInitState) =>
+export const createAppCookieStore = (
+  initState: IAppCookieStoreState = defaultInitState
+) =>
   createStore<IAppCookieStore>()(
     persist(
       (set) => ({
         ...initState,
         dispatchToken: (token) => set((state) => ({ ...state, token })),
+        dispatchUserType: (userType) =>
+          set((state) => ({ ...state, userType })),
       }),
       {
         name: AppStoreKey,

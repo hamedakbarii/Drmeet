@@ -1,5 +1,5 @@
 export interface IGetCenterParams {
   Q?: string;
-  PageNumber?: number;
-  PageSize?: number;
+  PageNumber: number;
+  PageSize: number;
 }

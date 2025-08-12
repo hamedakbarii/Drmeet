@@ -48,7 +48,7 @@ export const NewSidebar = ({
             height={isCollapsed ? 0 : 40}
             alt="logo"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
-          />{" "}
+          />
         </a>
         <button
           className="sidebar-toggler"
