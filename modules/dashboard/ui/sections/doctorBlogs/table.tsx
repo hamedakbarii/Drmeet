@@ -52,6 +52,24 @@ export const Table = () => {
       render: (v: string) => <PopoverCol title={v} maxLengthValue={30} />,
     },
     {
+      title: "برچسب‌ها",
+      key: "tags",
+      dataIndex: "tags",
+      width: 100,
+      render: (v: string) => {
+        const tags = v.split(",");
+
+        return tags.map((t) => (
+          <span
+            key={t}
+            className="inline-block w-fit mx-1 text-xs p-1.5 bg-blue-50 text-gray-600 shadow-sm rounded-sm"
+          >
+            {t}
+          </span>
+        ));
+      },
+    },
+    {
       title: "متن",
       key: "text",
       dataIndex: "text",

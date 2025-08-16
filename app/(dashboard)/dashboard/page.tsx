@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 
-import { getUserRole } from "@/app/_actions/getUserRole";
+import { getUserType } from "@/app/_actions/getUserType";
 
 import { PatientDashboardView } from "@/modules/dashboard/ui/view/patientDashboardView";
 import { DoctorDashboardView } from "@/modules/dashboard/ui/view/doctorDashboardView";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const ProfilePage = async () => {
-  const userType = await getUserRole();
+  const userType = await getUserType();
 
   if (!userType) {
     const referer = (await headers()).get("referer") || "/";

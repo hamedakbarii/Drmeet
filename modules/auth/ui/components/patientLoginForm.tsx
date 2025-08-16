@@ -88,9 +88,7 @@ export const PatientLoginForm = () => {
         toast.success("عملیات با موفقیت انجام شد");
         dispatchToken(tokenObj);
 
-        const userInfoRes = await getUserDetail({
-          token: tokenObj.token,
-        });
+        const userInfoRes = await getUserDetail();
 
         if (!userInfoRes || !userInfoRes.data) return;
 

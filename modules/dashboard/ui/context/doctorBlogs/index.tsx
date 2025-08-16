@@ -32,6 +32,7 @@ const DoctorBlogsProvider = ({ children }: { children: React.ReactNode }) => {
         );
 
       setIsLoading(true);
+      setSelectedDoctorBlog(null);
 
       const data = await getDoctorBlogs({
         DoctorId: user.personalInfo?.id,

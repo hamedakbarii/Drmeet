@@ -1,18 +1,51 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { Avatar } from "@mui/material";
+
+import { cn } from "@/lib/cn";
+
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { DropdownItem } from "@/common/ui/dropdownItem";
 
 import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
 
+import { ICONS } from "@/constants/icons";
+import { UserSettings } from "@/common/ui/userSettings";
+
 export const DashboardHeader = () => {
   const user = useAppLocalStorageStore((s) => s.user);
+  const [open, setOpen] = useState(false);
+  const [openSettings, setOpenSettings] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!menuRef) return;
+
+    const handler = (e: any) => {
+      if (!menuRef.current?.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handler);
+
+    return () => {
+      document.removeEventListener("mousedown", handler);
+    };
+  });
+
+  const fullName =
+    user?.personalInfo.fullName ||
+    `${user?.personalInfo.firstName} ${user?.personalInfo.lastName}` ||
+    "";
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
       <div className="space-y-1 hidden lg:block">
         {/* <h1 className="text-2xl font-bold">پنل بیمار</h1> */}
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-700"></span>
+          <span className="font-semibold text-slate-700">{fullName}</span>
           <span className="text-gray-400 text-xs lg:text-sm">خوش آمدی</span>
         </div>
       </div>
@@ -32,6 +65,55 @@ export const DashboardHeader = () => {
         <NavbarMobile />
       </div>
 
+      <div className="relative" ref={menuRef}>
+        <button
+          type="button"
+          className="relative group cursor-pointer overflow-hidden"
+          onClick={() => {
+            setOpen(!open);
+          }}
+        >
+          {user?.personalInfo?.picture ? (
+            <Avatar
+              className="!size-9"
+              src={"data:image/png;base64," + user.personalInfo.picture}
+              alt="UserPicture"
+            />
+          ) : (
+            <Avatar className="!size-9 !bg-sky-200">
+              {user?.personalInfo.firstName[0].toUpperCase()}
+            </Avatar>
+          )}
+          <div
+            className={cn(
+              "absolute w-20 h-7 bg-white/10 rotate-45 backdrop-blur-xs transition-all duration-700",
+              open
+                ? "translate-x-14 -translate-y-11"
+                : "group-hover:translate-x-14 group-hover:-translate-y-11"
+            )}
+          />
+        </button>
+
+        <div
+          className={cn(
+            "absolute top-10 -left-10 border border-gray-50 shadow-md z-30 bg-white rounded-lg py-1.5 min-w-36 transition-all duration-500 ease-in-out before:content-none before:absolute before:-top-[5px] before:right-5 before:h-5 before:w-5 before:bg-white before:rotate-45",
+            open
+              ? "opacity-100 visible translate-y-0"
+              : "opacity-0 invisible -translate-y-[20px]"
+          )}
+        >
+          <ul className="space-y-2">
+            <DropdownItem
+              icon={ICONS.Settings}
+              label="تنظیمات"
+              onClick={() => {
+                setOpenSettings(true);
+                setOpen(false);
+              }}
+            />
+          </ul>
+        </div>
+      </div>
       {/* <div>
         <ButtonUI
           className="!shadow-none !p-2 !rounded-lg !m-0 !min-w-auto !bg-transparent hover:!bg-gray-100 !text-black/80 hover:!text-black !border !border-gray-400"
@@ -100,6 +182,8 @@ export const DashboardHeader = () => {
           )}
         </Popper>
       </div> */}
+
+      {openSettings && <UserSettings onClose={() => setOpenSettings(false)} />}
     </div>
   );
 };

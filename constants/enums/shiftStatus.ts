@@ -1,5 +1,5 @@
 enum ShiftStatus {
-  None = 0,
+  None,
   Open,
   Booked,
   InProgress = 4,

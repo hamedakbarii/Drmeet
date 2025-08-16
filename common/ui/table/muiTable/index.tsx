@@ -115,6 +115,10 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
     setSearchedData(data);
   }, [data]);
 
+  useEffect(() => {
+    setSelectedRow(null);
+  }, [loading]);
+
   const calcRightValue = (key: string) => {
     const index = columns.findIndex((x) => x.key === key);
 

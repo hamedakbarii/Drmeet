@@ -15,6 +15,7 @@ interface ImageUploadUIProps {
   value: ICustomFile | string | null;
   onChange: (image: ICustomFile | null) => void;
   className?: string;
+  fullWidth?: boolean;
   disabled?: boolean;
   imageClassName?: string;
 }
@@ -23,6 +24,7 @@ export const ImageUploadUI = ({
   value,
   onChange,
   className,
+  fullWidth,
   disabled,
   imageClassName,
 }: ImageUploadUIProps) => {
@@ -82,7 +84,7 @@ export const ImageUploadUI = ({
   return (
     <div className="flex justify-center items-center w-full min-h-fit">
       {value ? (
-        <div className="relative w-full">
+        <div className={cn("relative", fullWidth && "w-full")}>
           <div
             className={cn(
               "relative w-36 h-36 rounded-full border-2 border-dashed border-gray-500 shadow-lg overflow-hidden",
@@ -126,7 +128,10 @@ export const ImageUploadUI = ({
       ) : (
         <div
           {...getRootProps({
-            className,
+            className: cn(
+              "p-6 text-center w-full cursor-pointer min-h-[370px] flex items-center justify-center border-2 border-dashed border-gray-400 text-gray-400 hover:text-blue-500 hover:border-blue-500 transition-colors duration-200 rounded-md",
+              className
+            ),
           })}
         >
           <input {...getInputProps()} disabled={disabled} />

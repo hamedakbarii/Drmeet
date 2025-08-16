@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { isPrivateRoute } from "./lib/isPrivateRoute";
-import { isPublicRoute } from "./lib/isPublicRoute";
+import { isAuthOnlyPublicRoute, isPublicRoute } from "./lib/isPublicRoute";
 
 import { User } from "./constants/enums/user";
 import { AppStoreKey } from "./constants/queryKeys";
@@ -14,6 +14,16 @@ export function middleware(request: NextRequest) {
 
   if (isPublicRoute(pathname)) {
     return NextResponse.next();
+  }
+
+  if (!appStore && isAuthOnlyPublicRoute(pathname)) {
+    return NextResponse.next();
+  }
+
+  if (appStore && isAuthOnlyPublicRoute(pathname)) {
+    if (referer) return NextResponse.redirect(referer);
+
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
   if (!appStore) {
@@ -50,6 +60,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next(?:/static|/image)|favicon\\.ico|api|images|.*\\.(?:svg|jpg|jpeg|png|webp|gif|ico)).*)',
+    "/((?!_next(?:/static|/image)|favicon\\.ico|api|images|.*\\.(?:svg|jpg|jpeg|png|webp|gif|ico)).*)",
   ],
 };

@@ -13,12 +13,8 @@ import { ICreateDoctorShiftBody } from "./models/ICreateDoctorShiftBody";
 import { IEditDoctorShiftBody } from "./models/IEditDoctorShiftBody";
 import { IGetDoctorShiftsParams } from "./models/IGetDoctorShiftsParams";
 import { AxiosRequestConfig } from "axios";
-import { IGetDoctorBlogsParams } from "../../../common/services/models/IGetDoctorBlogsParams";
-import { IGetDoctorBlogsResponse } from "../../../common/services/models/IGetDoctorBlogsResponse";
 import { IAddBlogBody } from "./models/IAddBlogBody";
 import { IEditBlogBody } from "./models/IEditBlogBody";
-import { IGetDoctorSlidersParams } from "../../../common/services/models/IGetDoctorSlidersParams";
-import { IGetDoctorSlidersResponse } from "../../../common/services/models/IGetDoctorSlidersResponse";
 import { IAddSliderBody } from "./models/IAddSliderBody";
 import { IEditSliderBody } from "./models/IEditSliderBody";
 
@@ -138,6 +134,9 @@ const createDoctorShift = async (
       body,
       {
         ...config,
+        paramsSerializer: {
+          indexes: null,
+        },
         headers: {
           requiresAuth: true,
         },
@@ -160,6 +159,9 @@ const editDoctorShift = async (
       body,
       {
         ...config,
+        paramsSerializer: {
+          indexes: null,
+        },
         headers: {
           requiresAuth: true,
         },
@@ -194,7 +196,17 @@ const createBlog = async (body: IAddBlogBody) => {
     const formData = new FormData();
 
     for (const key in body) {
-      formData.append(key, JSON.stringify(body[key as keyof IAddBlogBody]));
+      const value = body[key as keyof IAddBlogBody];
+
+      if (value === undefined) continue;
+
+      if (Array.isArray(value)) {
+        value.forEach((item, index) => {
+          formData.append(`${key}[${index}]`, item);
+        });
+      } else {
+        formData.append(key, value);
+      }
     }
 
     const res = await customAxios.post<IResBase<null>>(
@@ -221,7 +233,17 @@ const editBlog = async (body: IEditBlogBody) => {
     const formData = new FormData();
 
     for (const key in body) {
-      formData.append(key, JSON.stringify(body[key as keyof IEditBlogBody]));
+      const value = body[key as keyof IEditBlogBody];
+
+      if (value === undefined) continue;
+
+      if (Array.isArray(value)) {
+        value.forEach((item, index) => {
+          formData.append(`${key}[${index}]`, item);
+        });
+      } else {
+        formData.append(key, value);
+      }
     }
 
     const res = await customAxios.post<IResBase<null>>(
@@ -266,7 +288,7 @@ const createSlider = async (body: IAddSliderBody) => {
     const formData = new FormData();
 
     for (const key in body)
-      formData.append(key, JSON.stringify(body[key as keyof IAddSliderBody]));
+      formData.append(key, body[key as keyof IAddSliderBody]);
 
     const res = await customAxios.post<IResBase<null>>(
       "Sliders/CreateSlider",
@@ -292,7 +314,7 @@ const editSlider = async (body: IEditSliderBody) => {
     const formData = new FormData();
 
     for (const key in body)
-      formData.append(key, JSON.stringify(body[key as keyof IEditSliderBody]));
+      formData.append(key, body[key as keyof IEditSliderBody]);
 
     const res = await customAxios.post<IResBase<null>>(
       "Sliders/EditSlider",

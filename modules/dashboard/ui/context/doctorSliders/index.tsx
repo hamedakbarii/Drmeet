@@ -31,6 +31,7 @@ const DoctorSlidersProvider = ({ children }: { children: React.ReactNode }) => {
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
       setIsLoading(true);
+      setSelectedDoctorSlider(null);
 
       const data = await getDoctorSliders({
         DoctorId: user.personalInfo.id,

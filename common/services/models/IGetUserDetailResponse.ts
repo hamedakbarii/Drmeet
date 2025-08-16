@@ -1,20 +1,6 @@
 import { User } from "@/constants/enums/user";
 import { Gender } from "@/constants/types";
 
-export interface IGetUserDetailResponse {
-  userType: User;
-  user: {
-    personalInfo: IPersonalInfo[User];
-    centers: ICenter[];
-  };
-}
-
-type IPersonalInfo = {
-  [User.None]: any;
-  [User.Patient]: IPatientPersonalInfo;
-  [User.Doctor]: IDoctorPersonalInfo;
-};
-
 export type IPatientPersonalInfo = {
   id: string;
   fullName: string;
@@ -43,34 +29,70 @@ export type IPatientPersonalInfo = {
   awarenessMethod?: string;
 };
 
-export type IDoctorPersonalInfo = {
+interface IUser {
   id: string;
-  fullName: string;
-  picture?: string;
-  remoteDoctorId: number;
-  nationalCode: string;
-  birthDate?: string;
-  email?: string;
-  webSite?: string;
-  phoneNumber: string;
-  mobile: string;
   userName: string;
-  fatherName?: string;
-  bio?: string;
-  description?: string;
-  provinceId?: string;
-  cityId?: string;
-  region?: string;
-  over15YearsOfExperience?: string;
-  centerId?: string;
-  numberMedicalSystem?: string;
-  showInOnlineReserveTime: false;
-  overFifteenYearsExperience: false;
-  gender?: Gender;
-  expertiseName?: string;
-};
+  password: string;
+  salt: string;
+  userType: number;
+}
+
+export interface IDoctorPersonalInfo {
+  id: string;
+  picture: string | null;
+  remoteDoctorId: number;
+  userId: string;
+  bio: string | null;
+  description: string | null;
+  provinceId: string | null;
+  cityId: string | null;
+  region: string | null;
+  over15YearsOfExperience: string | null;
+  centerId: string | null;
+  numberMedicalSystem: string | null;
+  showInOnlineReserveTime: boolean;
+  overFifteenYearsExperience: boolean;
+  gender: Gender;
+  expertiseId: string | null;
+  expertiseName: string | null;
+  webSite: string | null;
+  phoneNumber: string;
+  firstName: string | null;
+  lastName: string | null;
+  nationalCode: string;
+  mobile: string;
+  fatherName: string | null;
+  birthDate: string | null;
+  email: string | null;
+  centers: ICenter[];
+  user: IUser;
+  status: boolean;
+  inPerson: boolean;
+  isVideoConsultation: boolean;
+  isPhoneConsultation: boolean;
+  socialMediaAccount: ISocialMediaAccount[];
+}
 
 type ICenter = {
   id: string;
   name: string;
 };
+
+type ISocialMediaAccount = {
+  platform: number;
+  usernameOrUrl: string;
+};
+
+type PersonalInfoByUserType<T extends User> = T extends User.Patient
+  ? IPatientPersonalInfo
+  : T extends User.Doctor
+  ? IDoctorPersonalInfo
+  : any;
+
+export interface IGetUserDetailResponse<T extends User = User> {
+  userType: T;
+  user: {
+    personalInfo: PersonalInfoByUserType<T>;
+    centers: ICenter[];
+  };
+}

@@ -202,6 +202,82 @@ const EditProfileSchema = z
       });
   });
 
+const EditDoctorProfileSchema = z.object({
+  firstName: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست")
+    .max(50, `نام باید کمتر از ${(50).toLocaleString("fa-IR")} کارکتر باشد`),
+  lastName: z
+    .string({
+      message: "نام خانوادگی الزامیست",
+    })
+    .min(1, "نام خانوادگی الزامیست")
+    .max(
+      50,
+      `نام خانوادگی باید کمتر از ${(50).toLocaleString("fa-IR")} کارکتر باشد`
+    ),
+  fatherName: z
+    .string()
+    .max(
+      50,
+      `نام خانوادگی باید کمتر از ${(50).toLocaleString("fa-IR")} کارکتر باشد`
+    )
+    .nullable(),
+  bio: z
+    .string()
+    .max(1000, `بیو باید کمتر از ${toPersianDigits(1000)} کارکتر باشد`)
+    .nullable(),
+  expertise: z
+    .string({
+      message: "تخصص را انتخاب کنید",
+    })
+    .min(1, "تخصص را انتخاب کنید"),
+  description: z
+    .string()
+    .max(1000, `بیو باید کمتر از ${toPersianDigits(1000)} کارکتر باشد`)
+    .nullable(),
+  provinceId: z
+    .string()
+    .max(100, `بیو باید کمتر از ${toPersianDigits(100)} کارکتر باشد`)
+    .nullable(),
+  cityId: z
+    .string()
+    .max(100, `بیو باید کمتر از ${toPersianDigits(100)} کارکتر باشد`)
+    .nullable(),
+  region: z
+    .string()
+    .max(100, `بیو باید کمتر از ${toPersianDigits(100)} کارکتر باشد`)
+    .nullable(),
+  over15YearsOfExperience: z.boolean().nullable(),
+  password: z
+    .string()
+    .max(6, `رمز عبور باید حداکثر ${(6).toLocaleString("fa-IR")} باشد`)
+    .nullable(),
+  birthDate: z.string().date("تاریخ تولد نامعتبر است").nullable(),
+  webSite: z.string().url("آدرس وبسایت نامعتبر است").nullable(),
+  numberOfMedicalSystem: z
+    .string()
+    .max(10, `حداکثر طول شماره نظام پزشکی ${(10).toLocaleString("fa-IR")}`)
+    .nullable(),
+  email: z.string().email("آدرس ایمیل نامعتبر است").nullable(),
+  centerId: z.array(z.string()).nullable(),
+  picture: z
+    .instanceof(File)
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+      })
+    )
+    .or(z.string())
+    .nullable(),
+  inPerson: z.boolean().default(false),
+  isVideoConsultation: z.boolean().default(false),
+  isPhoneConsultation: z.boolean().default(false),
+});
+
 const ReserveAppointmentSchema = z.object({
   center: z
     .object(
@@ -291,9 +367,6 @@ const AddShiftSchema = z.object({
     .max(60, `حداکثر زمان ویزیت ${(60).toLocaleString("fa-IR")} دقیقه است`),
   activityStatus: z.nativeEnum(ShiftActivityStatus, {
     message: "وضعیت شیفت را تعیین کنید",
-  }),
-  shiftType: z.nativeEnum(ShiftType, {
-    message: "زمان شیفت را تعیین کنید",
   }),
 });
 
@@ -411,4 +484,5 @@ export {
   EditBlogSchema,
   AddSliderSchema,
   EditSliderSchema,
+  EditDoctorProfileSchema,
 };

@@ -52,10 +52,10 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
 
   const onSubmit = (values: z.infer<typeof AddSliderSchema>) => {
     try {
-      // if (!user || userType !== User.Doctor)
-      //   return console.error(
-      //     "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
-      //   );
+      if (!user || userType !== User.Doctor)
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
+        );
 
       startTransition(async () => {
         const res = await createSlider({
@@ -118,7 +118,7 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
                 <ImageUploadUI
                   {...field}
                   disabled={isPending}
-                  className="p-6 text-center w-full cursor-pointer min-h-[370px] flex items-center justify-center border-2 border-dashed animate- border-gray-400 text-gray-400 hover:text-blue-500 hover:border-blue-500 transition-colors duration-200 rounded-md"
+                  fullWidth
                   imageClassName="w-full max-w-full border border-black min-h-[344px] rounded-none"
                 />
               )}

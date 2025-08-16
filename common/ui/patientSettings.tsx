@@ -1,0 +1,19 @@
+"use client";
+
+import { DialogUI } from "./dialogUI";
+
+interface PatientSettingsProps {
+  onClose: () => void;
+}
+
+export const PatientSettings = ({ onClose }: PatientSettingsProps) => {
+  const handleClose = () => {
+    onClose();
+  };
+
+  return (
+    <DialogUI open onClose={handleClose} title="تنظیمات">
+      Patient Settings
+    </DialogUI>
+  );
+};

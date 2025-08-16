@@ -49,8 +49,8 @@ export const DoctorSliderSection = async ({
 
   const doctorSlidesArray = doctorSliders.list.map((item) => ({
     id: item.id,
-    src: "data:image/png;base64," + item.picture,
-    alt: item.picture,
+    src: "data:image/png;base64," + item.imagePath,
+    alt: item.imagePath,
   }));
 
   return (

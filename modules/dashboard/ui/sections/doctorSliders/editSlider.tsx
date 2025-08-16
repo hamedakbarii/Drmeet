@@ -5,7 +5,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 
-import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { editSlider } from "../../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -14,23 +13,15 @@ import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { AutocompleteMultipleUiKit } from "@/common/ui/autocompleteMultipleUI";
 
 import { useDoctorSlidersCtx } from "../../context/doctorSliders";
 
-import { EditSliderSchema, BLOG_MAXIMUM_LENGTH } from "@/constants/schemas";
+import { EditSliderSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 
 interface AddSliderProps {
   onClose: () => void;
 }
-
-const tags = ["علمی", "پزشکی", "کاربردی", "اقتصادی"];
-
-const tagOptions = tags.map((t, index) => ({
-  label: t,
-  value: index.toString(),
-}));
 
 export const EditSlider = ({ onClose }: AddSliderProps) => {
   const user = useAppLocalStorageStore((s) => s.user);
@@ -47,7 +38,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
   } = useForm<z.infer<typeof EditSliderSchema>>({
     defaultValues: {
       title: selectedDoctorSlider?.title,
-      imagePath: selectedDoctorSlider?.picture,
+      imagePath: selectedDoctorSlider?.imagePath,
     },
     resolver: zodResolver(EditSliderSchema),
   });
@@ -136,7 +127,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
                 <ImageUploadUI
                   {...field}
                   disabled={isPending}
-                  className="p-6 text-center w-full cursor-pointer min-h-[370px] flex items-center justify-center border-2 border-dashed animate- border-gray-400 text-gray-400 hover:text-blue-500 hover:border-blue-500 transition-colors duration-200 rounded-md"
+                  fullWidth
                   imageClassName="w-full max-w-full border border-black min-h-[344px] rounded-none"
                 />
               )}

@@ -1,5 +1,5 @@
 enum WeekDays {
-  Saturday = 0,
+  Saturday,
   Sunday,
   Monday,
   Tuesday,

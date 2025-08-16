@@ -69,7 +69,7 @@ export const AppointmentModal = ({
           }
         );
         if (!res) return;
-        const { message } = res;  
+        const { message } = res;
 
         toast.success(message);
         handleClose();
@@ -108,7 +108,7 @@ export const AppointmentModal = ({
               <ICONS.Loader className="size-5 animate-spin" />
             ) : (
               "ثبت"
-            )}{" "}
+            )}
           </ButtonUI>
         );
     }

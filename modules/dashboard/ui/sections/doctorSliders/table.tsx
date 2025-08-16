@@ -1,49 +1,34 @@
 "use client";
 
-import { useEffect } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import MuiTable from "@/common/ui/table/muiTable";
 import { PopoverCol } from "@/common/ui/popoverCol";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { DialogUI } from "@/common/ui/dialogUI";
 
 import { useDoctorSlidersCtx } from "../../context/doctorSliders";
 
 import { ICONS } from "@/constants/icons";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetDoctorSlidersResponse } from "@/common/services/models/IGetDoctorSlidersResponse";
+import Image from "next/image";
 
 export const Table = () => {
   const {
-    states: { isLoading, pageNumber, doctorSlidersList },
+    states: { isLoading, pageNumber, doctorSlidersList, selectedDoctorSlider },
     actions: { setPageNumber, setSelectedDoctorSlider },
     handlers: { getSliders },
   } = useDoctorSlidersCtx();
+
+  const [openPreview, setOpenPreview] = useState(false);
 
   useEffect(() => {
     getSliders();
   }, [pageNumber]);
 
   const columns: IColumn<IGetDoctorSlidersResponse["list"][number]>[] = [
-    {
-      title: "تصویر",
-      key: "picture",
-      dataIndex: "picture",
-      width: 150,
-      render: (v: string | null) => (
-        <div className="flex justify-center items-center">
-          {v ? (
-            <Image
-              src={"data:image/png;base64," + v}
-              className="overflow-hidden transition-all mx-auto"
-              alt="logo"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
-            />
-          ) : (
-            <ICONS.Image className="size-6 text-gray-500" />
-          )}
-        </div>
-      ),
-    },
     {
       title: "عنوان",
       key: "title",
@@ -52,26 +37,64 @@ export const Table = () => {
       render: (v: string) => <PopoverCol title={v} maxLengthValue={30} />,
     },
     {
-      title: "متن",
-      key: "text",
-      dataIndex: "text",
-      width: 150,
-      render: (v: string) => <PopoverCol title={v} maxLengthValue={30} />,
+      title: "عملیات",
+      key: "imagePath",
+      dataIndex: "imagePath",
+      width: 100,
+      render: (v: string, r) => (
+        <div className="flex justify-center">
+          <TooltipUI title="مشاهده" position="top">
+            <ButtonUI
+              className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                setSelectedDoctorSlider(r);
+                setOpenPreview(true);
+              }}
+            >
+              <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
+            </ButtonUI>
+          </TooltipUI>
+        </div>
+      ),
     },
   ];
 
   return (
-    <MuiTable
-      rowKey="id"
-      columns={columns}
-      loading={isLoading}
-      data={doctorSlidersList?.list || []}
-      pageNumber={doctorSlidersList?.pagination.pageNumber}
-      totalPages={doctorSlidersList?.pagination.totalPages}
-      totalCount={doctorSlidersList?.pagination.totalCount}
-      pageSize={doctorSlidersList?.pagination.pageSize}
-      onPaginationLoad={(pn) => setPageNumber(pn)}
-      onClick={(r) => setSelectedDoctorSlider(r)}
-    />
+    <>
+      <MuiTable
+        rowKey="id"
+        columns={columns}
+        loading={isLoading}
+        data={doctorSlidersList?.list || []}
+        pageNumber={doctorSlidersList?.pagination.pageNumber}
+        totalPages={doctorSlidersList?.pagination.totalPages}
+        totalCount={doctorSlidersList?.pagination.totalCount}
+        pageSize={doctorSlidersList?.pagination.pageSize}
+        onPaginationLoad={(pn) => setPageNumber(pn)}
+        onClick={(r) => setSelectedDoctorSlider(r)}
+      />
+
+      {openPreview && selectedDoctorSlider && (
+        <DialogUI
+          open
+          fullScreen
+          title={`تصویر بنر ${selectedDoctorSlider.title}`}
+          onClose={() => setOpenPreview(false)}
+          maxWidth="md"
+        >
+          <div className="relative w-full min-h-[400px] h-full">
+            <Image
+              src={"data:image/png;base64," + selectedDoctorSlider.imagePath}
+              alt="logo"
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+            />
+          </div>
+        </DialogUI>
+      )}
+    </>
   );
 };

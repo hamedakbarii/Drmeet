@@ -35,12 +35,12 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
             <p className="text-sm">برچسب‌ها :</p>
             <div className="flex items-center gap-1.5">
               {blog?.tags.map((tag) => (
-                <p
+                <span
                   key={tag}
                   className="text-xs p-1.5 bg-blue-50 text-gray-600 shadow-sm rounded-sm"
                 >
                   {tag}
-                </p>
+                </span>
               ))}
             </div>
           </div>

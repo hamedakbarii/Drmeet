@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction } from "react";
-import { ICustomGetDoctorsShiftsResponse } from "..";
+import { ICustomGetDoctorsShiftsResponse, IShift } from "..";
 
 export interface ICtxValue {
   states: IStates;
@@ -10,10 +10,10 @@ export interface ICtxValue {
 interface IStates {
   isLoading: boolean;
   shifts: ICustomGetDoctorsShiftsResponse[] | null;
-  selectedDay: ICustomGetDoctorsShiftsResponse | null;
+  selectedShift: IShift | null;
 }
 interface IActions {
-  setSelectedDay: Dispatch<SetStateAction<ICustomGetDoctorsShiftsResponse | null>>;
+  setSelectedShift: Dispatch<SetStateAction<IShift | null>>;
 }
 interface IHandlers {
   getShifts: () => Promise<void>;

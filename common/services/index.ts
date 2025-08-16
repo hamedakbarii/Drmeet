@@ -3,7 +3,6 @@ import { IGetIranProvinceResponse } from "./models/IGetIranProvincesResponse";
 import { IGetExpertisesResponse } from "./models/IGetExpertisesResponse";
 import { IGetCenterParams } from "./models/IGetCenterParams";
 import { IGetCenterResponse } from "./models/IGetCenterResponse";
-import { IGetUserDetailParams } from "./models/IGetUserDetailParams";
 import { IGetUserDetailResponse } from "./models/IGetUserDetailResponse";
 import { IGetDoctorBlogsParams } from "./models/IGetDoctorBlogsParams";
 import { IGetDoctorBlogsResponse } from "./models/IGetDoctorBlogsResponse";
@@ -46,11 +45,15 @@ const getCenters = async (params: IGetCenterParams) => {
   }
 };
 
-const getUserDetail = async (params: IGetUserDetailParams) => {
+const getUserDetail = async () => {
   try {
     const res = await customAxios.get<IResBase<IGetUserDetailResponse>>(
       "Account/GetDetailsUser",
-      { params }
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
 
     return res.data;

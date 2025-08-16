@@ -1,6 +1,6 @@
-import { publicRoutes } from "@/constants/routes";
+import { authRoutes, publicRoutes } from "@/constants/routes";
 
-export function isPublicRoute(pathname: string) {
+function isPublicRoute(pathname: string) {
   return publicRoutes.some((route) => {
     if (route.endsWith("/*")) {
       const baseRoute = route.replace("/*", "");
@@ -10,3 +10,16 @@ export function isPublicRoute(pathname: string) {
     return pathname === route;
   });
 }
+
+function isAuthOnlyPublicRoute(pathname: string) {
+  return authRoutes.some((route) => {
+    if (route.endsWith("/*")) {
+      const baseRoute = route.replace("/*", "");
+      return pathname.startsWith(baseRoute);
+    }
+
+    return pathname === route;
+  });
+}
+
+export { isPublicRoute, isAuthOnlyPublicRoute };

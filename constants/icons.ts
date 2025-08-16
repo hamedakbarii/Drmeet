@@ -73,7 +73,11 @@ import {
   Image,
   PencilLine,
   Trash,
-  Newspaper
+  Newspaper,
+  Sun,
+  Sunset,
+  Maximize,
+  Minimize,
 } from "lucide-react";
 
 export const ICONS = {
@@ -151,5 +155,9 @@ export const ICONS = {
   Images,
   Edit: PencilLine,
   Remove: Trash,
-  Blog:Newspaper
+  Blog: Newspaper,
+  Sun,
+  Sunset,
+  Fullscreen: Maximize,
+  Windowed: Minimize,
 };

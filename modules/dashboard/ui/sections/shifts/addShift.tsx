@@ -10,6 +10,8 @@ import { timeToQueryString } from "@/lib/timeToQueryString";
 import { numberCheck } from "@/lib/numberCheck";
 import { createDoctorShift } from "@/modules/dashboard/services";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { TimePickerUI } from "@/common/ui/timePickerUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -19,10 +21,10 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { useShiftsCtx } from "../../context/shifts";
 
 import { WeekDaysLabel } from "@/constants/enums/weekDays";
-import { ShiftType } from "@/constants/enums/shiftType";
+import { ShiftType, ShiftTypeLabel } from "@/constants/enums/shiftType";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
-import { ShiftStatus, ShiftStatusLabels } from "@/constants/enums/shiftStatus";
 import { AddShiftSchema } from "@/constants/schemas";
+import { User } from "@/constants/enums/user";
 
 interface AddShiftProps {
   onClose: () => void;
@@ -37,13 +39,6 @@ const defaultValues = {
   shiftType: ShiftType.Afternoon,
 };
 
-const shiftStausOptions = Object.entries(ShiftStatus)
-  .filter(([, value]) => typeof value === "string")
-  .map(([numStr]) => ({
-    label: ShiftStatusLabels[Number(numStr) as ShiftStatus].label,
-    value: numStr,
-  }));
-
 const shiftActivityStatusOptions = [
   {
     label: "فعال",
@@ -55,20 +50,11 @@ const shiftActivityStatusOptions = [
   },
 ];
 
-const shiftTypeOptions = [
-  {
-    label: "صبح",
-    value: ShiftType.Morning.toString(),
-  },
-  {
-    label: "بعد از ظهر",
-    value: ShiftType.Afternoon.toString(),
-  },
-];
-
 export const AddShift = ({ onClose }: AddShiftProps) => {
+  const user = useAppLocalStorageStore((s) => s.user);
+  const userType = useAppCookieStore((s) => s.userType);
   const {
-    states: { selectedDay },
+    states: { selectedShift },
     handlers: { getShifts },
   } = useShiftsCtx();
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -90,7 +76,12 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
 
   const onSubmit = async (values: z.infer<typeof AddShiftSchema>) => {
     try {
-      if (!selectedDay) return;
+      if (!user || userType !== User.Doctor)
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
+        );
+
+      if (!selectedShift) return;
 
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
@@ -102,12 +93,20 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
       startTransition(async () => {
         const res = await createDoctorShift(
           {
-            ...values,
-            description: values.description ? values.description : undefined,
-            doctorId: "ed59de3d-bdc4-44c3-b936-d95b81f76c11",
-            dayOfWeek: selectedDay.dayOfWeek,
-            startTime: timeToQueryString(values.startTime, false),
-            endTime: timeToQueryString(values.endTime, false),
+            shifts: [
+              {
+                ...values,
+                shiftType: selectedShift.shiftType,
+                description: values.description
+                  ? values.description
+                  : undefined,
+                dayOfWeek: selectedShift.dayOfWeek,
+                startTime: timeToQueryString(values.startTime, false),
+                endTime: timeToQueryString(values.endTime, false),
+                // TODO: Bind it with actual serviceId
+                serviceId: "68a010b7c5001234d7447e4c",
+              },
+            ],
           },
           {
             signal: controller.signal,
@@ -133,9 +132,11 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
     };
   }, []);
 
-  if (!selectedDay) return null;
+  if (!selectedShift) return null;
 
-  const title = `افزودن شیفت برای روز ${WeekDaysLabel[selectedDay.dayOfWeek]}`;
+  const title = `افزودن شیفت ${
+    ShiftTypeLabel[selectedShift.shiftType]
+  } برای روز ${WeekDaysLabel[selectedShift.dayOfWeek]}`;
 
   return (
     <DialogUI open title={title} onClose={handleClose}>
@@ -192,59 +193,34 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
                 )}
               />
             </div>
-          </div>
-          <div className="flex flex-row items-center justify-center gap-2">
-            <Controller
-              control={control}
-              name="activityStatus"
-              render={({ field }) => (
-                <AutocompleteCustom
-                  {...field}
-                  disabled={isPending}
-                  requierd
-                  fullWidth
-                  selectOption={shiftActivityStatusOptions}
-                  value={
-                    shiftActivityStatusOptions.find(
-                      (o) => o.value === field.value.toString()
-                    ) || null
-                  }
-                  onChange={(o) => {
-                    if (!o)
-                      return field.onChange(ShiftActivityStatus.NotActive);
+            <div className="w-full !space-y-1">
+              <Controller
+                control={control}
+                name="activityStatus"
+                render={({ field }) => (
+                  <AutocompleteCustom
+                    {...field}
+                    disabled={isPending}
+                    requierd
+                    fullWidth
+                    selectOption={shiftActivityStatusOptions}
+                    value={
+                      shiftActivityStatusOptions.find(
+                        (o) => o.value === field.value.toString()
+                      ) || null
+                    }
+                    onChange={(o) => {
+                      if (!o)
+                        return field.onChange(ShiftActivityStatus.NotActive);
 
-                    return field.onChange(+o.value as ShiftActivityStatus);
-                  }}
-                  label="وضعیت"
-                  required
-                />
-              )}
-            />
-            <Controller
-              control={control}
-              name="shiftType"
-              render={({ field }) => (
-                <AutocompleteCustom
-                  {...field}
-                  disabled={isPending}
-                  requierd
-                  fullWidth
-                  selectOption={shiftTypeOptions}
-                  value={
-                    shiftTypeOptions.find(
-                      (o) => o.value === field.value.toString()
-                    ) || null
-                  }
-                  onChange={(o) => {
-                    if (!o) return field.onChange(ShiftType.Morning);
-
-                    return field.onChange(+o.value as ShiftType);
-                  }}
-                  label="زمان شیفت"
-                  required
-                />
-              )}
-            />
+                      return field.onChange(+o.value as ShiftActivityStatus);
+                    }}
+                    label="وضعیت"
+                    required
+                  />
+                )}
+              />
+            </div>
           </div>
           <div className="flex flex-1">
             <Controller

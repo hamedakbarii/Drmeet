@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Dialog, DialogContent, DialogProps, DialogTitle } from "@mui/material";
 
 import { ButtonUI } from "./buttonUI";
+import { TooltipUI } from "./tooltipUI";
 
 import { ICONS } from "@/constants/icons";
 import { cn } from "@/lib/cn";
@@ -24,6 +26,7 @@ export const DialogUI = ({
     e.preventDefault();
     e.stopPropagation();
   };
+  const [fullScreen, setFullScreen] = useState(false);
 
   if (!!title && !onClose)
     console.warn(
@@ -34,18 +37,36 @@ export const DialogUI = ({
     <Dialog
       {...rest}
       fullWidth
+      fullScreen={fullScreen}
       onClose={onClose}
       onClick={preventDefaultBehavior}
     >
       {title ? (
         <DialogTitle className="!flex !justify-between !items-center border-b border-b-gray-200 !py-2.5">
           <p className="text-base">{title}</p>
-          <ButtonUI
-            onClick={onClose}
-            className="!shadow-none !bg-transparent hover:!bg-gray-100 !min-w-fit !rounded-full !min-h-fit !p-1 !text-gray-400"
-          >
-            <ICONS.Close className="size-5 text-rose-500" />
-          </ButtonUI>
+          <div className="flex gap-2">
+            <TooltipUI
+              title={fullScreen ? "کوچک کردن" : "تمام صفحه"}
+              position="bottom"
+            >
+              <ButtonUI
+                onClick={() => setFullScreen((prev) => !prev)}
+                className="!shadow-none !bg-transparent hover:!bg-gray-100 !min-w-fit !rounded-full !min-h-fit !p-1 !text-gray-400"
+              >
+                {fullScreen ? (
+                  <ICONS.Windowed className="size-5" />
+                ) : (
+                  <ICONS.Fullscreen className="size-5" />
+                )}
+              </ButtonUI>
+            </TooltipUI>
+            <ButtonUI
+              onClick={onClose}
+              className="!shadow-none !bg-transparent hover:!bg-gray-100 !min-w-fit !rounded-full !min-h-fit !p-1 !text-gray-400"
+            >
+              <ICONS.Close className="size-5 text-rose-500" />
+            </ButtonUI>
+          </div>
         </DialogTitle>
       ) : null}
       <DialogContent className={cn("!py-2", contentClassName)}>

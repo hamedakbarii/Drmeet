@@ -1,5 +1,5 @@
 enum User {
-  None = 0,
+  None,
   Doctor,
   Patient,
 }

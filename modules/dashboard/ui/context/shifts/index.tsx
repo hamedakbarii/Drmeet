@@ -8,12 +8,11 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { ICtxValue } from "./interface";
 import { WeekDays } from "@/constants/enums/weekDays";
-import { ShiftStatus } from "@/constants/enums/shiftStatus";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { ShiftType } from "@/constants/enums/shiftType";
 import { User } from "@/constants/enums/user";
 
-export type ICustomGetDoctorsShiftsResponse = {
+export type IShift = {
   shiftId: string;
   doctorId: string;
   description: string | null;
@@ -23,6 +22,10 @@ export type ICustomGetDoctorsShiftsResponse = {
   activityStatus: ShiftActivityStatus;
   shiftType: ShiftType;
   dayOfWeek: WeekDays;
+};
+export type ICustomGetDoctorsShiftsResponse = {
+  dayOfWeek: WeekDays;
+  shifts: IShift[];
 };
 
 const ShiftsCtx = createContext<ICtxValue | null>(null);
@@ -35,23 +38,26 @@ const ShiftsProvider = ({ children }: { children: React.ReactNode }) => {
   const [shifts, setShifts] = useState<
     ICustomGetDoctorsShiftsResponse[] | null
   >(null);
-  const [selectedDay, setSelectedDay] =
-    useState<ICustomGetDoctorsShiftsResponse | null>(null);
+  const [selectedShift, setSelectedShift] = useState<IShift | null>(null);
 
-  // TODO: Put user.id
   const emptyShiftList = Object.entries(WeekDays)
     .filter(([, value]) => typeof value === "string")
-    .map(([numStr], index) => ({
-      shiftId: index.toString(),
-      doctorId: "ed59de3d-bdc4-44c3-b936-d95b81f76c11",
-      description: null,
-      startTime: null,
-      endTime: null,
-      meetTime: null,
-      activityStatus: -1,
-      shiftType: 0,
+    .map(([numStr]) => ({
       dayOfWeek: Number(numStr) as WeekDays,
-    }));
+      shifts: Object.entries(ShiftType)
+        .filter(([, value]) => typeof value === "number")
+        .map(([key, value]) => ({
+          shiftId: value.toString(),
+          doctorId: user?.personalInfo.id,
+          description: null,
+          startTime: null,
+          endTime: null,
+          meetTime: null,
+          activityStatus: -1,
+          shiftType: value as ShiftType,
+          dayOfWeek: Number(numStr) as WeekDays,
+        })),
+    })) as ICustomGetDoctorsShiftsResponse[];
 
   const getShifts = async () => {
     try {
@@ -61,10 +67,10 @@ const ShiftsProvider = ({ children }: { children: React.ReactNode }) => {
         );
 
       setIsLoading(true);
+      setSelectedShift(null);
 
-      // TODO: Put user.id
       const res = await getDoctorsShifts({
-        DoctorId: "ed59de3d-bdc4-44c3-b936-d95b81f76c11",
+        DoctorId: user.personalInfo.id,
       });
       if (!res || !res.data) return;
 
@@ -86,8 +92,8 @@ const ShiftsProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const value: ICtxValue = {
-    states: { isLoading, shifts, selectedDay },
-    actions: { setSelectedDay },
+    states: { isLoading, shifts, selectedShift },
+    actions: { setSelectedShift },
     handlers: { getShifts },
   };
 

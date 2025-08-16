@@ -1,6 +1,13 @@
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 
-import { EditProfileView } from "@/modules/dashboard/ui/view/editProfileView";
+import { getUserType } from "@/app/_actions/getUserType";
+
+import { EditPatientProfileView } from "@/modules/dashboard/ui/view/editPatientProfileView";
+import { EditDoctorProfileView } from "@/modules/dashboard/ui/view/editDoctorProfileView";
+
+import { User } from "@/constants/enums/user";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
@@ -15,8 +22,23 @@ export const metadata: Metadata = {
   },
 };
 
-const EditProfilePage = () => {
-  return <EditProfileView />;
+const EditProfilePage = async () => {
+  const userType = await getUserType();
+
+  if (!userType) {
+    const referer = (await headers()).get("referer") || "/";
+    redirect(referer);
+  }
+
+  switch (userType) {
+    case User.Doctor:
+      return <EditDoctorProfileView />;
+    case User.Patient:
+      return <EditPatientProfileView />;
+
+    default:
+      return <EditPatientProfileView />;
+  }
 };
 
 export default EditProfilePage;

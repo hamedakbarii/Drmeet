@@ -60,14 +60,9 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
   ],
 };
 
-const publicRoutes: string[] = [
-  "/",
-  "/login/*",
-  "/register/*",
-  "/forgotPassword",
-  "/doctors/*",
-  "/blogs/*",
-];
+const authRoutes: string[] = ["/login/*", "/register/*", "/forgotPassword"];
+
+const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*"];
 
 // TODO: Modify Admin Routes
 const privateRoutes: Record<User, string[]> = {
@@ -92,4 +87,4 @@ const privateRoutes: Record<User, string[]> = {
   ],
 };
 
-export { ProfileNavigationLinks, publicRoutes, privateRoutes };
+export { ProfileNavigationLinks, authRoutes, publicRoutes, privateRoutes };
