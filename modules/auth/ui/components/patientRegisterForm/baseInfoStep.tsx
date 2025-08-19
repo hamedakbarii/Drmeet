@@ -48,7 +48,7 @@ export const BaseInfoStep = () => {
   }, []);
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-lg">
+    <div className="flex flex-col gap-3 w-full max-w-lg">
       <Grid className="w-full">
         <FormLabel htmlFor="firstName">نام</FormLabel>
         <Controller

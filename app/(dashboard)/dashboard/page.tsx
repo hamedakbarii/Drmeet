@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
@@ -6,9 +7,9 @@ import { getUserType } from "@/app/_actions/getUserType";
 
 import { PatientDashboardView } from "@/modules/dashboard/ui/view/patientDashboardView";
 import { DoctorDashboardView } from "@/modules/dashboard/ui/view/doctorDashboardView";
+import { CenterDashboardView } from "@/modules/dashboard/ui/view/CenterDashboardView";
 
 import { User } from "@/constants/enums/user";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
@@ -53,6 +54,9 @@ const ProfilePage = async ({ searchParams }: ProfilePageProps) => {
           <PatientDashboardView pageNumber={pageNumber} />
         </Suspense>
       );
+
+    case User.Center:
+      return <CenterDashboardView />;
 
     default:
       return <PatientDashboardView />;

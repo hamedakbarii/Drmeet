@@ -52,18 +52,22 @@ export const DoctorRegisterSection = () => {
           </p>
 
           <div className="flex justify-between">
-            <div className="flex items-center gap-0.5">
+            <div className="flex items-center gap-0.5 text-sm">
               <p>قبلاً حساب کاربری دارید.</p>
-              <Link href="/login" className="text-primary hover:underline">
+              <Link href="/login/doctor" className="text-primary hover:underline">
                 وارد شوید
               </Link>
             </div>
             <div className="flex items-center gap-1 text-sm">
+              <Link href="/register" className="text-primary hover:underline">
+                ثبت نام بیماران
+              </Link>
+              <span className="h-4 w-0.5 bg-gray-300" />
               <Link
-                href="/register"
+                href="/register/center"
                 className="text-primary hover:underline"
               >
-                ثبت نام بیماران
+                ثبت نام مراکز
               </Link>
             </div>
           </div>

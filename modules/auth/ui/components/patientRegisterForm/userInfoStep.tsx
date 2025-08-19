@@ -27,7 +27,7 @@ export const UserInfoStep = () => {
   const step = getValues("step");
 
   return (
-    <div className="flex flex-col gap-5 w-full max-w-lg">
+    <div className="flex flex-col gap-3 w-full max-w-lg">
       <Grid className="w-full">
         <FormLabel htmlFor="password">رمز عبور</FormLabel>
         <Controller

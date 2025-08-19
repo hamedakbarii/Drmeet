@@ -38,16 +38,20 @@ export const PatientLoginSection = () => {
         <div className="my-3">
           <PatientLoginForm />
         </div>
-        <div className="flex justify-between">
-          <div className="flex items-center gap-1 text-sm mt-4">
+        <div className="flex justify-between mt-5">
+          <div className="flex items-center gap-1 text-sm">
             <p>حساب کابری ندارید</p>
             <Link href="/register" className="text-primary hover:underline">
               ثبت نام کردن
             </Link>
           </div>
-          <div className="flex items-center gap-1 text-sm mt-4">
+          <div className="flex items-center gap-2 text-sm">
             <Link href="/login/doctor" className="text-primary hover:underline">
               ورود پزشکان
+            </Link>
+            <span className="h-4 w-0.5 bg-gray-300" />
+            <Link href="/login/center" className="text-primary hover:underline">
+              ورود مراکز
             </Link>
           </div>
         </div>

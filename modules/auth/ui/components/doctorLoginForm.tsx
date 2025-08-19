@@ -24,7 +24,6 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
-import { User } from "@/constants/enums/user";
 
 export const DoctorLoginForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);

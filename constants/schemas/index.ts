@@ -153,6 +153,54 @@ const RegisterSchema = z
       });
   });
 
+const CenterRegisterSchema = z
+  .object({
+    baseInfo: z.object({
+      name: z
+        .string()
+        .min(1, "نام الزامیست")
+        .max(
+          100,
+          `نام باید کمتر از ${(100).toLocaleString("fa-IR")} کلمه باشد`
+        ),
+      centerType: z
+        .string({
+          message: "نوع مرکز را انتخاب کنید",
+        })
+        .min(1, "نوع مرکز را انتخاب کنید"),
+      city: z
+        .string({ message: "شهر را انتخاب کنید" })
+        .min(1, "شهر را انتخاب کنید"),
+      province: z
+        .string({ message: "استان را انتخاب کنید" })
+        .min(1, "استان را انتخاب کنید"),
+    }),
+    userInfo: z.object({
+      password: z
+        .string()
+        .min(6, `رمز عبور باید حداقل ${(6).toLocaleString("fa-IR")} رقمی باشد`)
+        .max(
+          400,
+          `رمز عبور باید کمتر از ${(400).toLocaleString("fa-IR")} حروف باشد`
+        ),
+      confirmPassword: z
+        .string()
+        .min(6, `رمز عبور باید حداقل ${(6).toLocaleString("fa-IR")} رقمی باشد`)
+        .max(
+          400,
+          `رمز عبور باید کمتر از ${(400).toLocaleString("fa-IR")} حروف باشد`
+        ),
+    }),
+    step: z.number(),
+  })
+  .superRefine(({ userInfo: { password, confirmPassword } }, ctx) => {
+    if (password !== confirmPassword)
+      return ctx.addIssue({
+        code: "custom",
+        path: ["userInfo", "confirmPassword"],
+        message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+      });
+  });
 const EditProfileSchema = z
   .object({
     profileImage: z.array(z.any()).nullable(),
@@ -512,4 +560,5 @@ export {
   EditSliderSchema,
   EditDoctorProfileSchema,
   ReceiveTurnSchema,
+  CenterRegisterSchema,
 };

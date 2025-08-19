@@ -13,6 +13,8 @@ import { IGetDoctorTariffsResponse } from "./models/IGetDoctorTariffsResponse";
 import { ICreateDoctorTariffBody } from "./models/ICreateDoctorTariffBody";
 import { IEditDoctorTariffBody } from "./models/IEditDoctorTariffBody";
 import { IGetDoctorTariffsByIdResponse } from "./models/IGetDoctorTariffsByIdResponse";
+import { IGetCenterTypeParams } from "./models/IGetCenterTypeParams";
+import { IGetCenterTypesResponse } from "./models/IGetCenterTypesResponse";
 
 const getIranProvinces = async () => {
   try {
@@ -193,6 +195,22 @@ const deleteDoctorTariff = async (id: string) => {
   }
 };
 
+const getCenterTypes = async (params: IGetCenterTypeParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterTypesResponse>>(
+      "CenterTypes/GetCenterTypes",
+      { params }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_TYPES", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -205,4 +223,5 @@ export {
   createDoctorTariff,
   editDoctorTariff,
   deleteDoctorTariff,
+  getCenterTypes,
 };

@@ -1,5 +1,6 @@
-import { DoctorRegisterSection } from "@/modules/auth/ui/sections/doctorRegisterSection";
 import { Metadata } from "next";
+
+import { DoctorRegisterSection } from "@/modules/auth/ui/sections/doctorRegisterSection";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),

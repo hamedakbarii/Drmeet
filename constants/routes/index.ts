@@ -33,7 +33,7 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
   ],
   [User.Doctor]: [
     {
-      href: "/dashboard",
+      href: "/dashboard/dashboard",
       label: "خانه",
       icon: ICONS.House,
     },
@@ -58,6 +58,13 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       icon: ICONS.User,
     },
   ],
+  [User.Center]: [
+    {
+      href: "/dashboard",
+      label: "خانه",
+      icon: ICONS.House,
+    },
+  ],
 };
 
 const authRoutes: string[] = ["/login/*", "/register/*", "/forgotPassword"];
@@ -76,21 +83,21 @@ const privateRoutes: Record<User, string[]> = {
   // ],
   [User.None]: [],
   [User.Doctor]: [
-    "/dashboard/*",
-    "/shifts/*",
-    "/edit-profile/*",
-    "/sliders/*",
-    "/receive-turn/*",
+    "/dashboard",
+    "/dashboard/shifts/*",
+    "/dashboard/edit-profile/*",
+    "/dashboard/sliders/*",
+    "/dashboard/receive-turn/*",
   ],
-  // [User.CENTER]: ["/dashboard/*", "/edit-profile/*"],
+  [User.Center]: ["/dashboard", "/dashboard/edit-profile/*"],
   [User.Patient]: [
-    "/dashboard/*",
-    "/consultations/*",
-    "/edit-profile/*",
-    "/medical-files/*",
-    "/reception-records/*",
-    "/reserved-times/*",
-    "/receive-turn/*",
+    "/dashboard",
+    "/dashboard/consultations/*",
+    "/dashboard/edit-profile/*",
+    "/dashboard/medical-files/*",
+    "/dashboard/reception-records/*",
+    "/dashboard/reserved-times/*",
+    "/dashboard/receive-turn/*",
   ],
 };
 

@@ -51,9 +51,9 @@ export const PatientRegisterSection = () => {
             &nbsp;ما را خوانده و متوجه شده‌اید.
           </p>
 
-          <div className="flex justify-between">
-            <div className="flex items-center gap-0.5">
-              <p>قبلاً حساب کاربری دارید.</p>
+          <div className="flex justify-between mt-5">
+            <div className="flex items-center gap-1 text-sm">
+              <p>قبلاً حساب کاربری دارید؟</p>
               <Link href="/login" className="text-primary hover:underline">
                 وارد شوید
               </Link>
@@ -64,6 +64,13 @@ export const PatientRegisterSection = () => {
                 className="text-primary hover:underline"
               >
                 ثبت نام پزشکان
+              </Link>
+              <span className="h-4 w-0.5 bg-gray-300" />
+              <Link
+                href="/register/center"
+                className="text-primary hover:underline"
+              >
+                ثبت نام مراکز
               </Link>
             </div>
           </div>
