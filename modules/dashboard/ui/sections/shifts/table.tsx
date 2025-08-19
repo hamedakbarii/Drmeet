@@ -33,12 +33,12 @@ import { IShift, useShiftsCtx } from "../../context/shifts";
 import { ICustomGetDoctorsShiftsResponse } from "../../context/shifts";
 import { ICONS } from "@/constants/icons";
 import { IColumn } from "@/common/ui/table/muiTable";
-import { WeekDays, WeekDaysLabel } from "@/constants/enums/weekDays";
+import { WeekDaysLabel } from "@/constants/enums/weekDays";
 import {
   ShiftActivityStatus,
   ShiftActivityStatusLabels,
 } from "@/constants/enums/shiftActivityStatus";
-import { ShiftType } from "@/constants/enums/shiftType";
+import { ShiftType, ShiftTypeLabel } from "@/constants/enums/shiftType";
 
 export const Table = () => {
   const [actions, setActions] = useState({
@@ -60,8 +60,8 @@ export const Table = () => {
 
       await confirm({
         description: `آیا از حذف شیفت «${
-          WeekDaysLabel[selectedShift.dayOfWeek]
-        }» خود مطمئنید؟`,
+          ShiftTypeLabel[selectedShift.shiftType]
+        }» «${WeekDaysLabel[selectedShift.dayOfWeek]}» خود مطمئنید؟`,
       }).then(async () => {
         setIsSubmitting(true);
 
@@ -124,12 +124,6 @@ export const Table = () => {
           )}
         </div>
       ),
-    },
-    {
-      key: "dayOfWeek",
-      dataIndex: "dayOfWeek",
-      title: "روز",
-      render: (v: WeekDays) => WeekDaysLabel[v],
     },
     {
       key: "startTime",
@@ -262,7 +256,10 @@ export const Table = () => {
 
     return (
       <>
-        <TableRow sx={{ "& > *": { borderBottom: "unset" } }} className="!shadow-none">
+        <TableRow
+          sx={{ "& > *": { borderBottom: "unset" } }}
+          className="!shadow-none"
+        >
           <TableCell className="!border-none">
             <IconButton
               aria-label="expand row"
@@ -280,7 +277,7 @@ export const Table = () => {
               <TooltipUI
                 title={
                   morningShift?.startTime
-                    ? `شیفت: ${toPersianTimes(
+                    ? `صبح: ${toPersianTimes(
                         morningShift.startTime
                       )} - ${toPersianTimes(morningShift.endTime!)}`
                     : "شیفت صبح ندارید"
@@ -298,7 +295,7 @@ export const Table = () => {
               <TooltipUI
                 title={
                   afterNoonShift?.startTime
-                    ? `شیفت: ${toPersianTimes(
+                    ? `عصر: ${toPersianTimes(
                         afterNoonShift.startTime
                       )} - ${toPersianTimes(afterNoonShift.endTime!)}`
                     : "شیفت عصر ندارید"
@@ -393,15 +390,21 @@ export const Table = () => {
         </TableRow>
       </>
     );
-  }
+  };
 
   return (
     <>
-      <TableContainer component={Paper} className="!relative !shadow-none !border !border-gray-300 !h-full">
-        {isLoading && ( 
+      <TableContainer
+        component={Paper}
+        className="!relative !shadow-none !border !border-gray-300 !h-full"
+      >
+        {isLoading && (
           <ICONS.Loader className="size-8 animate-spin absolute top-1/2 -translate-y-1/2 right-1/2 translate-x-1/2" />
         )}
-        <TableMUI aria-label="collapsible table" className="border-none !shadow-none">
+        <TableMUI
+          aria-label="collapsible table"
+          className="border-none !shadow-none"
+        >
           <TableHead>
             <TableRow>
               <TableCell />

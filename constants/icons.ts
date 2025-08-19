@@ -78,6 +78,8 @@ import {
   Sunset,
   Maximize,
   Minimize,
+  Undo,
+  CreditCard,
 } from "lucide-react";
 
 export const ICONS = {
@@ -160,4 +162,6 @@ export const ICONS = {
   Sunset,
   Fullscreen: Maximize,
   Windowed: Minimize,
+  Undo,
+  CreditCard,
 };

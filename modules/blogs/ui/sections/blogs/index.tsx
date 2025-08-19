@@ -2,7 +2,7 @@
 
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 
-import { BlogsList } from "./components/blogsList";
+import { BlogsList } from "./blogsList";
 
 export const BlogsSection = () => {
   return (

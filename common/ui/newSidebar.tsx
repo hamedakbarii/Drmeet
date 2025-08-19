@@ -6,10 +6,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { LucideProps } from "lucide-react";
 
+import { SidebarItemProps } from "./sidebar";
+
 import { cn } from "@/lib/cn";
 
 import { ICONS } from "@/constants/icons";
-import { SidebarItemProps } from "./sidebar";
 
 import "./styles/sidebar.css";
 
@@ -36,7 +37,7 @@ export const NewSidebar = ({
         isCollapsed && "collapsed"
       )}
     >
-      <Script src="/script.js" strategy="lazyOnload" />
+      <Script src="/script.js" strategy="beforeInteractive" />
       {/* Sidebar Header */}
       <header className="sidebar-header">
         <a href="#" className="header-logo">

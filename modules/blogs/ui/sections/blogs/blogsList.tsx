@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { wait } from "@/lib/wait";
-import { getBlogs } from "../../../../services";
+import { getBlogs } from "../../../services";
 
 import { IPaginationUI, IPagiationUISkeleton } from "@/common/ui/IPaginationUI";
 
 import { BlogItem, BlogItemSkeleton } from "./blogItem";
-import { blogsList } from "@/constants/fakeData";
 
 import { IGetBlogsResponse } from "@/modules/blogs/services/models/IGetBlogsResponse";
 
@@ -65,11 +64,11 @@ export const BlogsList = () => {
   return (
     <div className="relative">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
-        {blogsList.list.map((item) => (
+        {blogs.list.map((item) => (
           <BlogItem key={item.id} blog={item} />
         ))}
       </div>
-      <IPaginationUI pagination={blogsList.pagination} />
+      <IPaginationUI pagination={blogs.pagination} />
     </div>
   );
 };

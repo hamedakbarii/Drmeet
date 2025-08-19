@@ -86,13 +86,13 @@ export const TooltipUI = ({
         position === "bottom" &&
           `
             before:-translate-x-1/2 
-            before:translate-y-1/2 
+            before:translate-y-full 
             before:left-1/2 
             before:bottom-1/2
-            before:top-4
-            after:-bottom-2.5
+            before:top-1/3
+            after:-bottom-5.5
             after:rotate-180
-            after:-translate-y-1/2 
+            after:-translate-y-full
           `,
         position === "left" &&
           `

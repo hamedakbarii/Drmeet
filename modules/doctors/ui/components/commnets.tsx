@@ -61,7 +61,7 @@ export const Commnets = ({
                 <div className="text-sm">
                   <p className="text-slate-700">{`${c.user.firstName} ${c.user.lastName}`}</p>
                   <p className="text-gray-400">
-                    {c.createDate.toLocaleDateString("fa-IR")}
+                    {new Date(c.createDate).toLocaleDateString("fa-IR")}
                   </p>
                 </div>
               </div>

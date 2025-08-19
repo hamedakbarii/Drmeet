@@ -7,34 +7,37 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { IGetBlogsResponse } from "@/modules/blogs/services/models/IGetBlogsResponse";
 
 interface BlogItemProps {
-  blog?: IGetBlogsResponse["list"][number];
+  blog: IGetBlogsResponse["list"][number];
 }
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
-    <div className="rounded-lg overflow-hidden shadow-lg w-full max-w-xs sm:max-w-sm mx-auto sm:mx-0">
+    <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full max-w-xs sm:max-w-sm mx-auto sm:mx-0">
       <div className="relative w-full h-58">
         <Image
           fill
-          src={blog?.picture || "/images/mountain.jpg"}
-          alt={blog?.text || ""}
+          src={
+            blog.imagePath
+              ? "data:image/png;base64," + blog.imagePath
+              : "/images/noImage.png"
+          }
+          alt={blog.text || ""}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
         />
       </div>
       <div className="space-y-2 p-3">
-        <p className="text-lg md:text-2xl">{blog?.title || "Test"}</p>
-        <p className="text-base md:text-sm line-clamp-3 text-justify">
-          {blog?.text ||
-            "asdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n asdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nasdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+        <p className="text-lg md:text-2xl">{blog.title || "Test"}</p>
+        <p className="text-base md:text-sm line-clamp-1 text-justify">
+          {blog.text}
         </p>
       </div>
 
       <div className="flex items-end justify-between p-3 pt-0">
-        {(blog?.tags || []).length > 0 && (
+        {blog.tags && (
           <div className="space-y-1">
             <p className="text-sm">برچسب‌ها :</p>
             <div className="flex items-center gap-1.5">
-              {blog?.tags.map((tag) => (
+              {blog.tags.split(",").map((tag) => (
                 <span
                   key={tag}
                   className="text-xs p-1.5 bg-blue-50 text-gray-600 shadow-sm rounded-sm"
@@ -50,18 +53,22 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           <div className="relative size-10 rounded-full overflow-hidden">
             <Image
               fill
-              src={blog?.author.picture || "/images/noProfile.png"}
+              src={
+                blog.author.imagePath
+                  ? "data:image/png;base64," + blog.author.imagePath
+                  : "/images/noProfile.png"
+              }
               alt="AuthorProfile"
             />
           </div>
 
-          {/* <p className="text-gray-600 mr-3">{blog?.author.fullName}</p> */}
+          {/* <p className="text-gray-600 mr-3">{blog.author.fullName}</p> */}
         </div>
       </div>
       <hr className="text-gray-200" />
 
       <div className="flex items-center justify-end p-2">
-        <Link href={`/blogs/${blog?.id}`}>
+        <Link href={`/blogs/${blog.id}`}>
           <ButtonUI color="secondary">ادامه مطلب</ButtonUI>
         </Link>
       </div>

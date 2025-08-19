@@ -17,8 +17,8 @@ import { ReserveAppointmentSchema } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { IGetDoctorByIdResponse } from "../../services/models/IGetDoctorByIdResponse";
 import { ICustomAutoCompleteMultipleOptions } from "@/common/ui/autocompleteMultipleUI";
-import { Stage_Type } from "@/constants/stage";
 import { ICONS } from "@/constants/icons";
+import { ReceiveTurnStage } from "@/constants/enums/receiveTurnSteps";
 
 interface AppointmentModalProps {
   doctor: {
@@ -46,7 +46,9 @@ export const AppointmentModal = ({
   const [isPending, startTransition] = useTransition();
   const controller = new AbortController();
 
-  const [stage, setStage] = useState<Stage_Type>(Stage_Type.Center_Stage);
+  const [stage, setStage] = useState<ReceiveTurnStage>(
+    ReceiveTurnStage.Center_Stage
+  );
 
   const handleClose = () => {
     form.reset();
@@ -81,22 +83,22 @@ export const AppointmentModal = ({
 
   const renderStage = () => {
     switch (stage) {
-      case Stage_Type.Center_Stage:
+      case ReceiveTurnStage.Center_Stage:
         return (
           <CenterSelection
             centers={doctor.centers}
-            goNext={() => setStage(Stage_Type.Date_Time_Stage)}
+            goNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
           />
         );
-      case Stage_Type.Date_Time_Stage:
+      case ReceiveTurnStage.DateTime_Stage:
         return (
           <TimeSelection
             doctorId={doctor.id}
-            goNext={() => setStage(Stage_Type.Confirmation_Stage)}
-            goPrevious={() => setStage(Stage_Type.Center_Stage)}
+            goNext={() => setStage(ReceiveTurnStage.Confirmation_Stage)}
+            goPrevious={() => setStage(ReceiveTurnStage.Center_Stage)}
           />
         );
-      case Stage_Type.Confirmation_Stage:
+      case ReceiveTurnStage.Confirmation_Stage:
         return (
           <ButtonUI
             type="submit"

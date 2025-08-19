@@ -1,10 +1,12 @@
 import Link from "next/link";
+
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { MapProvider } from "@/common/providers/mapProvider";
+
+import { ReserveTime } from "./reserveTime";
 
 import { ICONS } from "@/constants/icons";
-import { MapProvider } from "@/common/providers/mapProvider";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
-import { ReserveTime } from "./reserveTime";
 
 interface VisitInfoProps {
   doctor: IGetDoctorByIdResponse;
@@ -15,8 +17,6 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
   //   new Date(doctor.birthDate)
   // );
 
-  // TODO: Bind cards with real values
-
   return (
     <section className="col-span-1 h-full max-h-fit space-y-5">
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
@@ -25,18 +25,20 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
           "fa-IR"
         )} ${monthName} ${year} - ${hour}:${minute}`}</h1> */}
         <p className="text-lg text-gray-700">
-          {`میانگین زمان انتظار تا ویزیت : ${doctor.gender.toLocaleString(
-            "fa-IR"
-          )} دقیقه`}
+          {`میانگین زمان انتظار تا ویزیت : ${(
+            doctor.gender || 5
+          ).toLocaleString("fa-IR")} دقیقه`}
         </p>
 
-        <ReserveTime
+        <ReserveTime doctorId={doctor.id} />
+
+        {/* <ReserveTime
           doctor={{
             id: doctor.id,
             name: doctor.fullName,
             centers: doctor.centers,
           }}
-        />
+        /> */}
       </div>
 
       <Link href={`/help`} className="inline-block w-full">
@@ -52,7 +54,7 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
         <div className="text-lg text-gray-500 flex items-center justify-between">
           <h3>مبلغ مشاوره متنی</h3>
           <p className="font-semibold text-slate-700">
-            {`${(+doctor.gender).toLocaleString("fa")} ريال`}
+            {`${(+(doctor?.gender || 1)).toLocaleString("fa")} ريال`}
           </p>
         </div>
 
@@ -89,8 +91,8 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
       <div className="flex h-[300px] z-0">
         <MapProvider
           coordination={{
-            lat: doctor.gender,
-            lng: doctor.gender,
+            lat: doctor.gender || 1,
+            lng: doctor.gender || 2,
           }}
         />
       </div>

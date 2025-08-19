@@ -93,20 +93,14 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
       startTransition(async () => {
         const res = await createDoctorShift(
           {
-            shifts: [
-              {
-                ...values,
-                shiftType: selectedShift.shiftType,
-                description: values.description
-                  ? values.description
-                  : undefined,
-                dayOfWeek: selectedShift.dayOfWeek,
-                startTime: timeToQueryString(values.startTime, false),
-                endTime: timeToQueryString(values.endTime, false),
-                // TODO: Bind it with actual serviceId
-                serviceId: "68a010b7c5001234d7447e4c",
-              },
-            ],
+            ...values,
+            shiftType: selectedShift.shiftType,
+            description: values.description ? values.description : undefined,
+            dayOfWeek: selectedShift.dayOfWeek,
+            startTime: timeToQueryString(values.startTime, false),
+            endTime: timeToQueryString(values.endTime, false),
+            // TODO: Bind it with actual serviceId
+            serviceId: "68a18fd6a52d86697d57eef0",
           },
           {
             signal: controller.signal,

@@ -9,7 +9,14 @@ type IList = {
   id: string;
   title: string;
   text: string;
+  imagePath: string | null;
+  author: IAuthor;
   tags: string;
-  picture?: string;
   createDate: string;
+};
+
+type IAuthor = {
+  name: string;
+  countOfBlog: number;
+  imagePath: string;
 };

@@ -189,8 +189,8 @@ export const AddBlog = ({ onClose }: AddBlogProps) => {
                     onChange={(v) => {
                       if (v.length <= BLOG_MAXIMUM_LENGTH)
                         return field.onChange(v);
-                      else
-                        return field.onChange(v.slice(0, BLOG_MAXIMUM_LENGTH));
+                      
+                      return field.onChange(v.slice(0, BLOG_MAXIMUM_LENGTH));
                     }}
                   />
                   <p className="absolute -bottom-2 left-1.5 cursor-default bg-white shadow-sm px-2 py-1 border border-gray-300 rounded-sm text-xs">

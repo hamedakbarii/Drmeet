@@ -13,7 +13,7 @@ import { ICONS } from "@/constants/icons";
 
 export const UserButton = () => {
   const { user, dispatchUser } = useAppLocalStorageStore((s) => s);
-  const { dispatchToken } = useAppCookieStore((s) => s);
+  const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
 
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -21,6 +21,7 @@ export const UserButton = () => {
   const handleLogout = async () => {
     dispatchToken(null);
     dispatchUser(null);
+    dispatchUserType(null);
   };
 
   useEffect(() => {

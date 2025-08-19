@@ -17,6 +17,8 @@ import { IAddBlogBody } from "./models/IAddBlogBody";
 import { IEditBlogBody } from "./models/IEditBlogBody";
 import { IAddSliderBody } from "./models/IAddSliderBody";
 import { IEditSliderBody } from "./models/IEditSliderBody";
+import { IGetDoctorTariffsParams } from "../../../common/services/models/IGetDoctorTariffsParams";
+import { IGetDoctorTariffsResponse } from "../../../common/services/models/IGetDoctorTariffsResponse";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -193,25 +195,9 @@ const deleteDoctorShift = async (id: string) => {
 
 const createBlog = async (body: IAddBlogBody) => {
   try {
-    const formData = new FormData();
-
-    for (const key in body) {
-      const value = body[key as keyof IAddBlogBody];
-
-      if (value === undefined) continue;
-
-      if (Array.isArray(value)) {
-        value.forEach((item, index) => {
-          formData.append(`${key}[${index}]`, item);
-        });
-      } else {
-        formData.append(key, value);
-      }
-    }
-
     const res = await customAxios.post<IResBase<null>>(
       "blogs/CreateBlog",
-      formData,
+      body,
       {
         headers: {
           requiresAuth: true,
@@ -230,33 +216,16 @@ const createBlog = async (body: IAddBlogBody) => {
 
 const editBlog = async (body: IEditBlogBody) => {
   try {
-    const formData = new FormData();
+    const res = await customAxios.post<IResBase<null>>("blogs/EditBlog", body, {
+      headers: {
+        requiresAuth: true,
+      },
+    });
 
-    for (const key in body) {
-      const value = body[key as keyof IEditBlogBody];
+    if (!res || !res.data) return;
 
-      if (value === undefined) continue;
-
-      if (Array.isArray(value)) {
-        value.forEach((item, index) => {
-          formData.append(`${key}[${index}]`, item);
-        });
-      } else {
-        formData.append(key, value);
-      }
-    }
-
-    const res = await customAxios.post<IResBase<null>>(
-      "blogs/EditBlog",
-      formData,
-      {
-        headers: {
-          requiresAuth: true,
-        },
-      }
-    );
-
-    return res.data;
+    const { data } = res;
+    return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
   }

@@ -9,6 +9,11 @@ import { IGetAvailableAppointmentsParams } from "./models/IGetAvailableAppointme
 import { IGetAvailableAppointmentsResponse } from "./models/IGetAvailableAppointmentsResponse";
 import { IReserveAppointmentBody } from "./models/IReserveAppointmentBody";
 import { AxiosRequestConfig } from "axios";
+import { IGetDoctorNearestReserveTimeParams } from "./models/IGetDoctorNearestReserveTimeParams";
+import { IGetDoctorNearestReserveTimeResponse } from "./models/IGetDoctorNearestReserveTimeResponse";
+import { IGetDoctorAvailableReserveTimesParams } from "./models/IGetDoctorAvailableReserveTimesParams";
+import { IGetDoctorAvailableReserveTimesResponse } from "./models/IGetDoctorAvailableReserveTimesResponse";
+import { ICreateReserveTimeBody } from "./models/ICreateReserveTimeBody";
 
 const getDoctors = async (params: IGetDoctorsParams) => {
   try {
@@ -108,6 +113,59 @@ const getPatienAppointment = async () => {
   }
 };
 
+const getDoctorAvailableReserveTimes = async (
+  params: IGetDoctorAvailableReserveTimesParams
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetDoctorAvailableReserveTimesResponse>
+    >("DoctorReserveTimes/GetFreeTimeDoctorReserveTimes", {
+      params,
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_RESERVE_TIMES", error);
+  }
+};
+
+const getDoctorNearestReserveTime = async (
+  params: IGetDoctorNearestReserveTimeParams
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetDoctorNearestReserveTimeResponse>
+    >("DoctorReserveTimes/GetFreeNearestTimeDoctorReserveTimes", {
+      params,
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_NEAREST_FREE_TIME", error);
+  }
+};
+
+const createReserveTime = async (body: ICreateReserveTimeBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorReserveTimes/CreateDoctorReserveTime",
+      body
+    );
+
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_RESERVE_TIME", error);
+  }
+};
+
 export {
   getDoctors,
   getDoctorFilters,
@@ -116,4 +174,7 @@ export {
   getDoctorAvailableAppointments,
   reserveAppointment,
   getPatienAppointment,
+  getDoctorNearestReserveTime,
+  getDoctorAvailableReserveTimes,
+  createReserveTime
 };

@@ -8,6 +8,11 @@ import { IGetDoctorBlogsParams } from "./models/IGetDoctorBlogsParams";
 import { IGetDoctorBlogsResponse } from "./models/IGetDoctorBlogsResponse";
 import { IGetDoctorSlidersParams } from "./models/IGetDoctorSlidersParams";
 import { IGetDoctorSlidersResponse } from "./models/IGetDoctorSlidersResponse";
+import { IGetDoctorTariffsParams } from "./models/IGetDoctorTariffsParams";
+import { IGetDoctorTariffsResponse } from "./models/IGetDoctorTariffsResponse";
+import { ICreateDoctorTariffBody } from "./models/ICreateDoctorTariffBody";
+import { IEditDoctorTariffBody } from "./models/IEditDoctorTariffBody";
+import { IGetDoctorTariffsByIdResponse } from "./models/IGetDoctorTariffsByIdResponse";
 
 const getIranProvinces = async () => {
   try {
@@ -99,6 +104,95 @@ const getDoctorSliders = async (params: IGetDoctorSlidersParams) => {
   }
 };
 
+const getDoctorTariffs = async (params: IGetDoctorTariffsParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorTariffsResponse>>(
+      "DoctorTariffs/GetDoctorTariffs",
+      { params }
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_TARIFFS", error);
+  }
+};
+
+const getDoctorTariffsById = async (id: string) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorTariffsByIdResponse>>(
+      `DoctorTariffs/GetDoctorTariff/${id}`
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_TARIFFS", error);
+  }
+};
+
+const createDoctorTariff = async (body: ICreateDoctorTariffBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorTariffs/CreateDoctorTariff",
+      body,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_TARIFF", error);
+  }
+};
+
+const editDoctorTariff = async (body: IEditDoctorTariffBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorTariffs/EditDoctorTariff",
+      body,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_TARIFF", error);
+  }
+};
+
+const deleteDoctorTariff = async (id: string) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `DoctorTariffs/DeleteDoctorTariff/${id}`,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_TARIFF", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -106,4 +200,9 @@ export {
   getUserDetail,
   getDoctorBlogs,
   getDoctorSliders,
+  getDoctorTariffs,
+  getDoctorTariffsById,
+  createDoctorTariff,
+  editDoctorTariff,
+  deleteDoctorTariff,
 };

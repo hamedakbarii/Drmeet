@@ -11,6 +11,7 @@ import { ShiftActivityStatus } from "../enums/shiftActivityStatus";
 import { ShiftType } from "../enums/shiftType";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
+export const MAX_DESCRIPTION_LENGTH = 200;
 
 const TimeMomentStrict = z
   .custom<Moment>()
@@ -468,6 +469,31 @@ const EditSliderSchema = z.object({
     .or(z.string()),
 });
 
+const ReceiveTurnSchema = z.object({
+  shiftId: z
+    .string({
+      message: "زمان مراجعه را انتخاب کنید",
+    })
+    .min(1, "زمان مراجعه را انتخاب کنید"),
+  timeId: z
+    .string({
+      message: "زمان مراجعه را انتخاب کنید",
+    })
+    .min(1, "زمان مراجعه را انتخاب کنید"),
+  centerId: z
+    .string({
+      message: "مرکز مورد نظر را انتخاب کنید",
+    })
+    .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  description: z
+    .string()
+    .max(
+      200,
+      `توضیحات نباید بیشتر از ${(200).toLocaleString("fa-IR")} کارکتر باشد`
+    )
+    .nullable(),
+});
+
 export {
   RespondCommentSchema,
   LoginSchema,
@@ -485,4 +511,5 @@ export {
   AddSliderSchema,
   EditSliderSchema,
   EditDoctorProfileSchema,
+  ReceiveTurnSchema,
 };

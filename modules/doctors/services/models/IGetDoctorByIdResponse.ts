@@ -2,23 +2,15 @@ import { IGender } from "@/constants/enums/gender";
 
 export interface IGetDoctorByIdResponse {
   id: string;
-  picture?: string;
+  picture: string | null;
   fullName: string;
-  email?: string;
-  webSite: string;
+  email: string | null;
+  webSite: string | null;
   phoneNumber: string;
   mobile: string;
-  bio?: string;
-  gender: IGender;
-  expertiseName: string;
-  experienceYears?: number;
-  commentsSubmittedCount?:number
-  address?:string,
-  medicalSystemCode?:string
-  degree?:string
-  visitCount?:number
-  // TODO: Change the type of availableServices
-  availableServices?:string[]
+  bio: string | null;
+  gender: IGender | null;
+  expertiseName: string | null;
   centers: ICenter[];
 }
 

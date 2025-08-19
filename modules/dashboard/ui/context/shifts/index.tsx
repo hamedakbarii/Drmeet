@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState } from "react";
+import _ from "lodash";
 
 import { getDoctorsShifts } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -76,14 +77,29 @@ const ShiftsProvider = ({ children }: { children: React.ReactNode }) => {
 
       const { data } = res;
 
-      const shifts = emptyShiftList.map((shift) => {
-        const match = data.find((d) => d.dayOfWeek === shift.dayOfWeek);
-        if (match) return match;
+      const normalizedData = emptyShiftList
+        .flatMap((s) => s.shifts)
+        .map((shift) => {
+          const match = data.find((d) => d.dayOfWeek === shift.dayOfWeek);
 
-        return shift;
-      });
+          if (!match) return shift;
 
-      setShifts(shifts);
+          const result = match.shifts.find(
+            (s) => shift.shiftType === s.shiftType
+          );
+          if (!result) return shift;
+
+          return result;
+        });
+
+      const groupedByShift = _.groupBy(normalizedData, (s) => s.dayOfWeek);
+
+      const result = Object.entries(groupedByShift).map(([day, shifts]) => ({
+        dayOfWeek: Number(day) as WeekDays,
+        shifts,
+      }));
+
+      setShifts(result);
     } catch (error) {
       console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
     } finally {

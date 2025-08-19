@@ -5,7 +5,6 @@ enum WeekDays {
   Tuesday,
   Wednesday,
   Thursday,
-  Friday,
 }
 const WeekDaysLabel = {
   [WeekDays.Saturday]: "شنبه",
@@ -14,7 +13,6 @@ const WeekDaysLabel = {
   [WeekDays.Tuesday]: "سه شنبه",
   [WeekDays.Wednesday]: "چهارشنبه",
   [WeekDays.Thursday]: "پنجشنبه",
-  [WeekDays.Friday]: "جمعه",
 } as const;
 
 type IWeekDaysLabel = (typeof WeekDaysLabel)[WeekDays];

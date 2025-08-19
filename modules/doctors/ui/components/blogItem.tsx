@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
 import { ToShamsiDate } from "@/lib/dateTimeHelper";
+
+import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
 interface BlogItemProps {
-  authorName: string;
   blog: IGetDoctorBlogsResponse["list"][number];
 }
 
-export const BlogItem = ({ authorName, blog }: BlogItemProps) => {
+export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <div className="bg-gray-50 shadow-sm w-full sm:max-w-[280] rounded-xl overflow-hidden space-y-3 pb-2">
       <div className="relative sm:w-[280px] h-44">
@@ -16,8 +16,8 @@ export const BlogItem = ({ authorName, blog }: BlogItemProps) => {
           loading="eager"
           priority
           src={
-            blog.picture
-              ? "data:image/png;base64," + blog.picture
+            blog.imagePath
+              ? "data:image/png;base64," + blog.imagePath
               : "/images/noPhoto.png"
           }
           alt={blog.title}
@@ -29,7 +29,7 @@ export const BlogItem = ({ authorName, blog }: BlogItemProps) => {
       <div className="px-4 space-y-1">
         <p className="text-gray-600">{blog.title}</p>
         <span className="flex justify-between items-center">
-          <span className="text-sm text-gray-400">{`نویسنده : ${authorName}`}</span>
+          <span className="text-sm text-gray-400">{`نویسنده : ${blog.author.name}`}</span>
           <span className="text-sm text-gray-400">
             {ToShamsiDate(blog.createDate)}
           </span>

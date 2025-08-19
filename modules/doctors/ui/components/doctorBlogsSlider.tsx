@@ -56,7 +56,7 @@ export const DoctorBlogsSlider = async ({
         className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full"
       >
         {doctorBlogs.list.map((blog) => (
-          <BlogItem key={blog.id} authorName={authorName} blog={blog} />
+          <BlogItem key={blog.id} blog={blog} />
         ))}
       </CarouselProvider>
     </div>

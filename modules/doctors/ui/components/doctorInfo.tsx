@@ -20,19 +20,22 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     {
       id: 1,
       label: "شماره نظام پزشکی",
-      value: toPersianDigits(doctor.medicalSystemCode ?? "549651299766"),
+      value: toPersianDigits("549651299766"),
+      // value: toPersianDigits(doctor.medicalSystemCode ?? "549651299766"),
       icon: ICONS.IdCard,
     },
     {
       id: 2,
       label: "سوابق تحصیلی",
-      value: doctor.experienceYears || (4).toLocaleString("fa-IR"),
+      value: (4).toLocaleString("fa-IR"),
+      // value: doctor.experienceYears || (4).toLocaleString("fa-IR"),
       icon: ICONS.Graduation,
     },
     {
       id: 3,
       label: "مدرک تحصیلی",
-      value: doctor.degree || "متخصص بینایی شهید بهشتی",
+      value: "متخصص بینایی شهید بهشتی",
+      // value: doctor.degree || "متخصص بینایی شهید بهشتی",
       icon: ICONS.Knowledge,
     },
     {
@@ -44,13 +47,15 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     {
       id: 5,
       label: "نظرات ثبت شده",
-      value: doctor.commentsSubmittedCount || (300).toLocaleString("fa-IR"),
+      // value: doctor.commentsSubmittedCount || (300).toLocaleString("fa-IR"),
+      value: (300).toLocaleString("fa-IR"),
       icon: ICONS.Chat,
     },
     {
       id: 6,
       label: "منطقه",
-      value: doctor.address || "تهران، تجریش",
+      value: "تهران، تجریش",
+      // value: doctor.address || "تهران، تجریش",
       icon: ICONS.Location,
     },
   ];
@@ -73,7 +78,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               />
             </div>
             <div className="flex items-center justify-center">
-              <Stars doctorId={doctor.id} defaultRate={doctor.gender} />
+              <Stars doctorId={doctor.id} defaultRate={doctor.gender || 0} />
             </div>
           </div>
           <div className="space-y-2">
@@ -86,7 +91,8 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               <span className="flex items-center justify-start gap-1">
                 <ICONS.User className="size-5" />
                 <p className="text-lg">
-                  {(doctor.visitCount || 10).toLocaleString("fa")}
+                  {(10).toLocaleString("fa")}
+                  {/* {(doctor.visitCount || 10).toLocaleString("fa")} */}
                 </p>
               </span>
             </TooltipUI>
@@ -110,14 +116,14 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           خدمات قابل ارائه
         </h2>
         <div className="flex flex-wrap items-center justify-start gap-3">
-          {doctor.availableServices?.map((s) => (
+          {/* {doctor.availableServices?.map((s) => (
             <span
               key={s}
               className="bg-sky-600 text-gray-50 text-base rounded-lg min-w-[100px] text-center px-4 py-2"
             >
               {s}
             </span>
-          ))}
+          ))} */}
         </div>
       </div>
 

@@ -3,6 +3,11 @@ enum ShiftType {
   Afternoon,
 }
 
+enum ShiftTypeString {
+  Morning = "Morning",
+  Afternoon = "Afternoon",
+}
+
 const ShiftTypeLabel = {
   [ShiftType.Morning]: "صبح",
   [ShiftType.Afternoon]: "عصر",
@@ -10,4 +15,4 @@ const ShiftTypeLabel = {
 
 type IShiftTypeLabel = (typeof ShiftTypeLabel)[ShiftType];
 
-export { ShiftType, ShiftTypeLabel, type IShiftTypeLabel };
+export { ShiftType, ShiftTypeString, ShiftTypeLabel, type IShiftTypeLabel };

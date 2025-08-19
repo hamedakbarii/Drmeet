@@ -48,7 +48,7 @@ export const EditBlog = ({ onClose }: AddBlogProps) => {
     defaultValues: {
       title: selectedDoctorBlog?.title,
       text: selectedDoctorBlog?.text,
-      imagePath: selectedDoctorBlog?.picture,
+      imagePath: selectedDoctorBlog?.imagePath,
       tags: selectedDoctorBlog?.tags.split(","),
     },
     resolver: zodResolver(EditBlogSchema),

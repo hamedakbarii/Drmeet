@@ -8,6 +8,7 @@ import { PatientDashboardView } from "@/modules/dashboard/ui/view/patientDashboa
 import { DoctorDashboardView } from "@/modules/dashboard/ui/view/doctorDashboardView";
 
 import { User } from "@/constants/enums/user";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
@@ -22,7 +23,14 @@ export const metadata: Metadata = {
   },
 };
 
-const ProfilePage = async () => {
+interface ProfilePageProps {
+  searchParams: Promise<{
+    pageNumber?: string;
+  }>;
+}
+
+const ProfilePage = async ({ searchParams }: ProfilePageProps) => {
+  const { pageNumber } = await searchParams;
   const userType = await getUserType();
 
   if (!userType) {
@@ -34,7 +42,17 @@ const ProfilePage = async () => {
     case User.Doctor:
       return <DoctorDashboardView />;
     case User.Patient:
-      return <PatientDashboardView />;
+      return (
+        <Suspense
+          fallback={
+            <div className="h-full w-full flex items-center justify-center">
+              Loading...
+            </div>
+          }
+        >
+          <PatientDashboardView pageNumber={pageNumber} />
+        </Suspense>
+      );
 
     default:
       return <PatientDashboardView />;

@@ -3,9 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { isPrivateRoute } from "./lib/isPrivateRoute";
 import { isAuthOnlyPublicRoute, isPublicRoute } from "./lib/isPublicRoute";
 
-import { User } from "./constants/enums/user";
-import { AppStoreKey } from "./constants/queryKeys";
 import { IAuthResponse } from "./modules/auth/services/models/IAuthResponse";
+import { AppStoreKey } from "./constants/queryKeys";
+import { User } from "./constants/enums/user";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -18,12 +18,6 @@ export function middleware(request: NextRequest) {
 
   if (!appStore && isAuthOnlyPublicRoute(pathname)) {
     return NextResponse.next();
-  }
-
-  if (appStore && isAuthOnlyPublicRoute(pathname)) {
-    if (referer) return NextResponse.redirect(referer);
-
-    return NextResponse.redirect(new URL("/", request.url));
   }
 
   if (!appStore) {
@@ -39,8 +33,18 @@ export function middleware(request: NextRequest) {
     };
     version: number;
   } = JSON.parse(appStore.value);
-
   const userType = store.state.userType;
+  const token = store.state.token;
+
+  if (!token && isAuthOnlyPublicRoute(pathname)) {
+    return NextResponse.next();
+  }
+
+  if (token && isAuthOnlyPublicRoute(pathname)) {
+    if (referer) return NextResponse.redirect(referer);
+
+    return NextResponse.redirect(new URL("/", request.url));
+  }
 
   if (!userType) {
     if (referer) return NextResponse.redirect(referer);
@@ -48,7 +52,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
-  const hasAccess = isPrivateRoute(userType);
+  const hasAccess = isPrivateRoute(userType, pathname);
   if (!hasAccess) {
     if (referer) return NextResponse.redirect(referer);
 
