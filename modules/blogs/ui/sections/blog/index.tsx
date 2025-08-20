@@ -17,7 +17,7 @@ export const BlogSection = ({ blog }: BlogSectionProps) => {
         <strong className="inline-block">دیدگاه شما</strong>
 
         <Commnets
-          id={blog.author.id}
+          id={""}
           headerTitle="نظر خود درباره مقاله را بنویسید"
           headerSubtitle="لطفاً میزان مفید بودن مقاله هم در نظر خود بنویسید"
         />

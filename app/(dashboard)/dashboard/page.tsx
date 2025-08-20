@@ -26,12 +26,13 @@ export const metadata: Metadata = {
 
 interface ProfilePageProps {
   searchParams: Promise<{
+    name?: string;
     pageNumber?: string;
   }>;
 }
 
 const ProfilePage = async ({ searchParams }: ProfilePageProps) => {
-  const { pageNumber } = await searchParams;
+  const { name, pageNumber } = await searchParams;
   const userType = await getUserType();
 
   if (!userType) {
@@ -51,7 +52,7 @@ const ProfilePage = async ({ searchParams }: ProfilePageProps) => {
             </div>
           }
         >
-          <PatientDashboardView pageNumber={pageNumber} />
+          <PatientDashboardView name={name} pageNumber={pageNumber} />
         </Suspense>
       );
 

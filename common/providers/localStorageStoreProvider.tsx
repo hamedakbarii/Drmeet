@@ -1,6 +1,12 @@
 "use client";
 
-import { type ReactNode, createContext, useRef, useContext } from "react";
+import {
+  type ReactNode,
+  createContext,
+  useRef,
+  useContext,
+  useEffect,
+} from "react";
 import { useStore } from "zustand";
 
 import {
@@ -8,6 +14,8 @@ import {
   createAppLocalStorageStore,
   initAppStore,
 } from "@/store/localStorageStore";
+import { getAppSettings } from "../services";
+import { IAppSetting } from "@/store/localStorageStore/models/IAppSetting";
 
 export type AppLocalStorageStoreApi = ReturnType<
   typeof createAppLocalStorageStore
@@ -29,6 +37,30 @@ export const AppLocalStorageStoreProvider = ({
   if (storeRef.current === null) {
     storeRef.current = createAppLocalStorageStore(initAppStore());
   }
+
+  const { appSetting } = storeRef.current.getState();
+
+  const storeAppSettings = async () => {
+    const data = await getAppSettings();
+    if (!data) return;
+
+    const uploadSettingsArray = data.fileUploadSetting.map((item) => [
+      item.type,
+      item,
+    ]);
+    const fileUploadSetting: IAppSetting["fileUploadSetting"] =
+      Object.fromEntries(uploadSettingsArray);
+
+    const appSetting: IAppSetting = { ...data, fileUploadSetting };
+
+    storeRef.current?.setState({
+      appSetting,
+    });
+  };
+
+  useEffect(() => {
+    if (!appSetting) storeAppSettings();
+  }, []);
 
   return (
     <AppLocalStorageStoreContext.Provider value={storeRef.current}>

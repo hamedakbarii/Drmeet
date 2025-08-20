@@ -4,6 +4,7 @@ import { ILoginPatientBody } from "./models/ILoginPatientBody";
 import { IRegisterPatientBody } from "./models/IRegisterPatientBody";
 import { IRegisterPatientResnponse } from "./models/IRegisterPatientResnponse";
 import { ILoginPatientResponse } from "./models/ILoginPatientResponse";
+import { ILoginDoctorBody } from "./models/ILoginDoctorBody";
 import { ILoginDoctorResponse } from "./models/ILoginDoctorResponse";
 import { IRegisterDoctorResnponse } from "./models/IRegisterDoctorResnponse";
 import { IRegisterDoctorBody } from "./models/IRegisterDoctorBody";
@@ -30,7 +31,7 @@ const LoginPatient = async (
 };
 
 const DoctorLogin = async (
-  body: ILoginPatientBody,
+  body: ILoginDoctorBody,
   config?: AxiosRequestConfig<any> | undefined
 ) => {
   try {

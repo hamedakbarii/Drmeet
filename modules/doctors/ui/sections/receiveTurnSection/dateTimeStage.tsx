@@ -1,9 +1,8 @@
 import { z } from "zod";
-import qs from "query-string";
-import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { Radio, Tab, Tabs } from "@mui/material";
+import moment from "jalali-moment";
 
 import {
   getDoctorAvailableReserveTimes,
@@ -13,18 +12,21 @@ import { cn } from "@/lib/cn";
 import { toPersianTimes } from "@/lib/dateTimeHelper";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { CalendarUI } from "@/common/ui/calendarUI";
 
-import { ReceiveTurnStage } from "@/constants/enums/receiveTurnSteps";
 import { ReceiveTurnSchema } from "@/constants/schemas";
-import { WeekDays, WeekDaysLabel } from "@/constants/enums/weekDays";
+import { WeekDaysLabel } from "@/constants/enums/weekDays";
 import { ShiftType } from "@/constants/enums/shiftType";
 import { IGetDoctorAvailableReserveTimesResponse } from "@/modules/doctors/services/models/IGetDoctorAvailableReserveTimesResponse";
 import { IGetDoctorNearestReserveTimeResponse } from "@/modules/doctors/services/models/IGetDoctorNearestReserveTimeResponse";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { ICONS } from "@/constants/icons";
+import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 
 interface DateTimeStageProps {
   doctorId: string;
+  handlePrevious: () => void;
+  handleNext: () => void;
 }
 
 enum DateTimePickKind {
@@ -32,9 +34,13 @@ enum DateTimePickKind {
   Custom,
 }
 
-export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
-  const router = useRouter();
-  const pathname = usePathname();
+const today = utils("fa").getToday();
+
+export const DateTimeStage = ({
+  doctorId,
+  handleNext,
+  handlePrevious,
+}: DateTimeStageProps) => {
   const { setValue, watch } =
     useFormContext<
       Pick<z.infer<typeof ReceiveTurnSchema>, ["shiftId", "timeId"][number]>
@@ -45,7 +51,7 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
     useState<IGetDoctorAvailableReserveTimesResponse | null>(null);
   const [doctorClosestShift, setDoctorClosestShift] =
     useState<IGetDoctorNearestReserveTimeResponse | null>(null);
-  const [selectedDay, setSelectedDay] = useState<WeekDays | null>(null);
+  const [selectedDay, setSelectedDay] = useState<DayValue | null>(today);
   const [currentTab, setCurrentTab] = useState<ShiftType>(ShiftType.Morning);
   const [dateTimePickKind, setDateTimePickKind] = useState<DateTimePickKind>(
     DateTimePickKind.Closest
@@ -53,13 +59,19 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
 
   const getDoctorReserveTimes = async () => {
     try {
-      if (selectedDay === null) return;
+      if (!selectedDay) return;
 
       setIsLoading(true);
 
+      const { year, month, day } = selectedDay;
+      const date: string = moment(
+        `${year}/${month}/${day}`,
+        "jYYYY/jMM/jDD"
+      ).format("YYYY-M-D");
+
       const data = await getDoctorAvailableReserveTimes({
         DoctorId: doctorId,
-        DayOfWeek: selectedDay,
+        Date: date,
       });
       if (!data) return setDoctorShifts(null);
 
@@ -82,6 +94,8 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
       });
       if (!data) return;
 
+      setValue("shiftId", data.shiftId);
+      setValue("timeId", data.timeId);
       setDoctorClosestShift(data);
     } catch (error) {
       console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
@@ -99,41 +113,23 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
     }
   };
 
-  const handleNext = () => {
-    const url = qs.stringifyUrl({
-      url: pathname,
-      query: {
-        stage: ReceiveTurnStage.Confirmation_Stage,
-      },
-    });
-
-    router.push(url);
-  };
-
-  const handlePrevious = () => {
-    const url = qs.stringifyUrl({
-      url: pathname,
-      query: {
-        stage: ReceiveTurnStage.Center_Stage,
-      },
-    });
-
-    router.push(url);
-  };
-
   useEffect(() => {
     getShifts();
   }, [dateTimePickKind, selectedDay]);
 
   const shiftId = watch("shiftId");
   const timeId = watch("timeId");
+
   const isDisabled = !!!shiftId || !!!timeId;
+  const startYear = today.year;
+  const endYear = today.year + 2;
 
   return (
-    <div className="relative h-full pt-10 flex flex-col items-center gap-10 justify-start w-full">
+    <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
       {/* Closest Available Appointment */}
-      <div className="flex items-center gap-2 w-full lg:w-1/2">
+      <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
+          color="secondary"
           checked={dateTimePickKind === DateTimePickKind.Closest}
           onChange={() => {
             setValue("shiftId", "");
@@ -147,7 +143,7 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
 
         <div
           className={cn(
-            "p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
+            "p-4 min-h-[82px] border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
             dateTimePickKind !== DateTimePickKind.Closest &&
               "opacity-50 cursor-default"
           )}
@@ -155,7 +151,7 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
           <p className="text-sm text-gray-500">زودترین زمان نوبت خالی:</p>
           {isLoading && dateTimePickKind === DateTimePickKind.Closest ? (
             <div className="w-full h-full flex items-center justify-center ">
-              <ICONS.Loader className="size-8 animate-spin" />
+              <ICONS.Loader className="size-5 animate-spin" />
             </div>
           ) : doctorClosestShift ? (
             <p className="font-semibold text-gray-700">
@@ -175,8 +171,9 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
         </div>
       </div>
       {/* Custom Appointment Choosal */}
-      <div className="flex items-center gap-2 w-full lg:w-1/2">
+      <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
+          color="secondary"
           checked={dateTimePickKind === DateTimePickKind.Custom}
           onChange={() => {
             setValue("shiftId", "");
@@ -198,32 +195,20 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
 
           <div
             className={cn(
-              "flex flex-col lg:flex-row justify-center items-center lg:justify-start lg:items-start gap-2 py-3",
+              "flex flex-col lg:flex-row justify-center items-center gap-2 py-3",
               dateTimePickKind !== DateTimePickKind.Custom && "cursor-default"
             )}
           >
-            <div className="h-full w-full lg:max-w-[200px]">
-              <div className="h-fit flex flex-wrap gap-2 ">
-                {Object.entries(WeekDays)
-                  .filter(([, value]) => typeof value === "string")
-                  .map(([day]) => (
-                    <button
-                      key={day}
-                      disabled={dateTimePickKind !== DateTimePickKind.Custom}
-                      type="button"
-                      className={cn(
-                        "py-1 px-3 h-fit disabled:bg-blue-100 disabled:text-gray-600 disabled:hover:bg-blue-100 disabled:cursor-default rounded-sm bg-blue-100 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
-                        +day === selectedDay && "bg-primary text-gray-50"
-                      )}
-                      onClick={() => setSelectedDay(+day)}
-                    >
-                      {WeekDaysLabel[+day as WeekDays]}
-                    </button>
-                  ))}
-              </div>
+            <div className="h-full w-1/3">
+              <CalendarUI
+                selectorStartingYear={startYear}
+                selectorEndingYear={endYear}
+                value={selectedDay}
+                onChange={(v) => setSelectedDay(v)}
+              />
             </div>
             <hr className="text-gray-300 w-full lg:hidden" />
-            <div className="lg:border-r lg:border-r-gray-300 min-h-80 w-full relative">
+            <div className="lg:border-r lg:border-r-gray-300 min-h-[400px] w-3/4 relative">
               {isLoading && dateTimePickKind === DateTimePickKind.Custom ? (
                 <div className="w-full h-full flex items-center justify-center ">
                   <ICONS.Loader className="size-8 animate-spin" />
@@ -301,7 +286,8 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
                 </>
               ) : (
                 selectedDay && (
-                  <p className="h-full text-center">{`در روز ${WeekDaysLabel[selectedDay]} پزشک شیفت ندارد`}</p>
+                  // <p className="h-full text-center">{`در روز ${WeekDaysLabel[selectedDay]} پزشک شیفت ندارد`}</p>
+                  <p className="h-full text-center">{`در روز پزشک شیفت ندارد`}</p>
                 )
               )}
             </div>
@@ -309,20 +295,20 @@ export const DateTimeStage = ({ doctorId }: DateTimeStageProps) => {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-2 flex items-center gap-2.5">
+      <div className="w-full flex justify-end items-center gap-2.5">
         <ButtonUI
+          color="secondary"
           type="button"
           className="!py-1"
-          color="primary"
           onClick={handlePrevious}
         >
           برگشت
         </ButtonUI>
         <ButtonUI
+          color="secondary"
           type="button"
           disabled={isDisabled}
           className="!py-1"
-          color="primary"
           onClick={handleNext}
         >
           بعدی

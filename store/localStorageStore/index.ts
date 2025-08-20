@@ -7,12 +7,14 @@ import { AppStoreKey } from "@/constants/queryKeys";
 import { IAppLocalStorageStoreState } from "./models/IAppLocalStorageStoreState";
 import { IAppLocalStorageStoreActions } from "./models/IAppLocalStorageStoreActions";
 
-export type IAppLocalStorageStore = IAppLocalStorageStoreState & IAppLocalStorageStoreActions;
+export type IAppLocalStorageStore = IAppLocalStorageStoreState &
+  IAppLocalStorageStoreActions;
 
 const defaultInitState: IAppLocalStorageStoreState = {
   user: null,
+  appSetting: null,
   data: {
-    centers:null,
+    centers: null,
     expertises: null,
     provinces: null,
   },
@@ -22,7 +24,9 @@ export const initAppStore = (): IAppLocalStorageStoreState => {
   return defaultInitState;
 };
 
-export const createAppLocalStorageStore = (initState: IAppLocalStorageStoreState = defaultInitState) =>
+export const createAppLocalStorageStore = (
+  initState: IAppLocalStorageStoreState = defaultInitState
+) =>
   createStore<IAppLocalStorageStore>()(
     persist(
       (set) => ({

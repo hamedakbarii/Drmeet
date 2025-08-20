@@ -1,4 +1,4 @@
-import moment from "jalali-moment";
+import moment, { Moment } from "jalali-moment";
 import { toPersianDigit } from "./stringHelper";
 
 export const ToShamsiDate = (
@@ -194,4 +194,29 @@ export const toPersianTimes = (time: string) => {
   const [hour, minute] = time.split(":");
 
   return `${toPersianDigits(hour)}:${toPersianDigits(minute)}`;
+};
+
+export const dateToQueryString = (
+  date: Date,
+  time?: Moment | boolean
+): string => {
+  if (typeof time === "boolean") {
+    if (time === true) {
+      const strDate = moment(date).format("YYYY-MM-DD");
+      const strTime = moment().format("HH:mm:ss");
+      return `${strDate}T${strTime}`;
+    }
+    return moment(date).format("YYYY-MM-DDTHH:mm:ss");
+  }
+
+  if (moment.isMoment(time)) {
+    const updated = moment(date)
+      .hour(time.hour())
+      .minute(time.minute())
+      .second(time.second());
+
+    return updated.format("YYYY-MM-DDTHH:mm:ss");
+  }
+
+  return moment(date).format("YYYY-MM-DD");
 };

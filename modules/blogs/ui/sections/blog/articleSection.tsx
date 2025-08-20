@@ -25,12 +25,16 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
           <div className="relative size-10 rounded-full overflow-hidden">
             <Image
               fill
-              src={blog.author.picture || "/images/noProfile.png"}
+              src={
+                blog.author.imagePath
+                  ? "data:image/png;base64," + blog.author.imagePath
+                  : "/images/noProfile.png"
+              }
               alt="AuthorProfile"
             />
           </div>
 
-          <p className="text-gray-600 mr-3">{blog.author.fullName}</p>
+          <p className="text-gray-600 mr-3">{blog.author.name}</p>
 
           <div className="flex items-center mr-auto ml-4 gap-1 text-gray-500">
             <ICONS.Clock className="size-5" />
@@ -43,9 +47,10 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
         </div>
 
         <p className="text-gray-600">
-          {`زمان مورد نیاز برای مطالعه: ${blog.readTime.toLocaleString(
+          {`زمان مورد نیاز برای مطالعه: ${(5).toLocaleString("fa-IR")} دقیقه`}
+          {/* {`زمان مورد نیاز برای مطالعه: ${(blog.readTime || 5).toLocaleString(
             "fa-IR"
-          )} دقیقه`}
+          )} دقیقه`} */}
 
           <ICONS.Timer className="size-4.5 inline-block mr-1" />
         </p>
@@ -54,7 +59,11 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
       <figure className="relative w-full h-[300px] md:h-[400px] xl:h-[500px] rounded-md overflow-hidden">
         <Image
           fill
-          src={blog.picture || "/images/mountain.jpg"}
+          src={
+            blog?.imagePath
+              ? "data:image/png;base64," + blog.imagePath
+              : "/images/mountain.jpg"
+          }
           alt={blog.title}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
         />
@@ -72,7 +81,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
           <div className="flex items-center gap-2">
             <p className="text-base">برچسب‌ها :</p>
             <div className="flex items-center gap-2">
-              {blog.tags.map((tag) => (
+              {blog.tags.split(",").map((tag) => (
                 <p
                   key={tag}
                   className="text-xs p-1.5 bg-blue-50 text-gray-600 shadow-sm rounded-sm"
@@ -86,7 +95,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
 
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1">
-            <span>{blog.comments.length.toLocaleString("fa-IR")}</span>
+            <span>{blog?.comments?.length.toLocaleString("fa-IR")}</span>
             <ICONS.Chat className="size-6 text-gray-600" />
           </div>
           |

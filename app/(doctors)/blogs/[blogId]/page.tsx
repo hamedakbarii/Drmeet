@@ -6,8 +6,6 @@ import { DataNotFoundUI } from "@/common/ui/dataNotFoundUI";
 
 import { BlogView } from "@/modules/blogs/ui/view/blogView";
 
-import { IGetBlogByIdResponse } from "@/modules/blogs/services/models/IGetBlogByIdResponse";
-
 interface BlogPageProps {
   params: Promise<{
     blogId: string;
@@ -44,11 +42,11 @@ export async function generateMetadata(
     applicationName: appName,
     openGraph: {
       title: `مقاله ${data.title}`,
-      images: [data.picture ?? "", ...previousImages],
+      images: [data?.imagePath ? "data:image/png;base64," + data?.imagePath : "", ...previousImages],
     },
     twitter: {
       title: `مقاله ${data.title}`,
-      images: [data.picture ?? "", ...previousImages],
+      images: [data?.imagePath ? "data:image/png;base64," + data?.imagePath : "", ...previousImages],
     },
   };
 }

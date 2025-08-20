@@ -87,7 +87,7 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/shifts/*",
     "/dashboard/edit-profile/*",
     "/dashboard/sliders/*",
-    "/dashboard/receive-turn/*",
+    "/receive-turn/*",
   ],
   [User.Center]: ["/dashboard", "/dashboard/edit-profile/*"],
   [User.Patient]: [
@@ -97,7 +97,7 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/medical-files/*",
     "/dashboard/reception-records/*",
     "/dashboard/reserved-times/*",
-    "/dashboard/receive-turn/*",
+    "/receive-turn/*",
   ],
 };
 

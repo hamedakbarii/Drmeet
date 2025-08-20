@@ -10,7 +10,7 @@ interface BlogItemProps {
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
-    <div className="bg-gray-50 shadow-sm w-full sm:max-w-[280] rounded-xl overflow-hidden space-y-3 pb-2">
+    <div className="bg-gray-50 shadow-sm w-full sm:max-w-[280] rounded-xl overflow-hidden space-y-3 pb-2 h-[340px] relative">
       <div className="relative sm:w-[280px] h-44">
         <Image
           loading="eager"
@@ -34,12 +34,12 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
             {ToShamsiDate(blog.createDate)}
           </span>
         </span>
-        <p className="text-gray-500 text-ellipsis line-clamp-3">{blog.text}</p>
+        <p className="text-gray-500 text-ellipsis line-clamp-2">{blog.text}</p>
       </div>
 
-      <div className="text-left pl-5">
+      <div className="text-left pl-5 absolute bottom-2.5 left-0.5">
         <Link
-          href={`/blog/${blog.id}`}
+          href={`/blogs/${blog.id}`}
           className="text-gray-700 hover:text-gray-600 transition-colors duration-300"
         >
           مشاهده

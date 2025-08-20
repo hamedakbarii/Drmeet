@@ -8,7 +8,7 @@ import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
-import { FormLabel } from "@mui/material";
+import { Checkbox, FormControlLabel, FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 
 import { getUserDetail } from "@/common/services";
@@ -25,6 +25,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums/user";
+import { PatientTypes } from "@/constants/enums/patientTypes";
 
 export const PatientLoginForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
@@ -36,11 +37,13 @@ export const PatientLoginForm = () => {
     getValues,
     setValue,
     resetField,
+    watch,
   } = useForm<z.infer<typeof LoginSchema>>({
     defaultValues: {
       username: "",
       password: "",
       captcha: "",
+      patientType: PatientTypes.DrMeet,
       captchaCode: randomNumberGenerator(),
     },
     resolver: zodResolver(LoginSchema),
@@ -73,6 +76,7 @@ export const PatientLoginForm = () => {
           {
             username: values.username,
             password: values.password,
+            patientType: values.patientType,
           },
           {
             signal: controller.signal,
@@ -113,6 +117,8 @@ export const PatientLoginForm = () => {
       }
     };
   }, []);
+
+  console.log(watch("patientType")) ;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
@@ -190,12 +196,39 @@ export const PatientLoginForm = () => {
         />
       </Grid>
 
-      <Link
-        href="/forgotPassword"
-        className="text-primary hover:underline inline-block mt-3 text-sm"
-      >
-        رمز ورود را فراموش کرده اید؟
-      </Link>
+      <Grid className="flex justify-between items-center">
+        <Controller
+          control={control}
+          name="patientType"
+          render={({ field }) => (
+            <FormControlLabel
+              className="!m-0 !p-0"
+              classes={{
+                label: "!text-sm",
+              }}
+              control={
+                <Checkbox
+                  size="small"
+                  checked={field.value === PatientTypes.ParsizTeb}
+                  onChange={(e, c) =>
+                    field.onChange(
+                      c ? PatientTypes.ParsizTeb : PatientTypes.DrMeet
+                    )
+                  }
+                />
+              }
+              name="patientType"
+              label="ورود با اطلاعات پارسیزطب"
+            />
+          )}
+        />
+        <Link
+          href="/forgotPassword"
+          className="text-primary hover:underline inline-block text-sm"
+        >
+          رمز ورود را فراموش کرده اید؟
+        </Link>
+      </Grid>
 
       <Grid className="my-2">
         <ButtonUI

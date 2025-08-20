@@ -39,11 +39,11 @@ export async function generateMetadata(
     applicationName: appName,
     openGraph: {
       title: `دکتر ${data.fullName}`,
-      images: [data.picture ?? "", ...previousImages],
+      images: [data.picture ? "data:image/png;base64," + data.picture : "", ...previousImages],
     },
     twitter: {
       title: `دکتر ${data.fullName}`,
-      images: [data.picture ?? "", ...previousImages],
+      images: [data.picture ? "data:image/png;base64," + data.picture : "", ...previousImages],
     },
   };
 }

@@ -15,6 +15,7 @@ import { IEditDoctorTariffBody } from "./models/IEditDoctorTariffBody";
 import { IGetDoctorTariffsByIdResponse } from "./models/IGetDoctorTariffsByIdResponse";
 import { IGetCenterTypeParams } from "./models/IGetCenterTypeParams";
 import { IGetCenterTypesResponse } from "./models/IGetCenterTypesResponse";
+import { IGetAppSettingsResponse } from "./models/IGetAppSettingsResponse";
 
 const getIranProvinces = async () => {
   try {
@@ -211,6 +212,20 @@ const getCenterTypes = async (params: IGetCenterTypeParams) => {
   }
 };
 
+const getAppSettings = async() => {
+  try {
+    const res = await customAxios.get<IResBase<IGetAppSettingsResponse>>("SiteSetting")
+
+    if(!res || !res.data) return
+
+    const {data} =res.data
+
+    return data
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_APP_SETTINGS",error)
+  }
+}
+
 export {
   getIranProvinces,
   getExpertises,
@@ -224,4 +239,5 @@ export {
   editDoctorTariff,
   deleteDoctorTariff,
   getCenterTypes,
+  getAppSettings
 };

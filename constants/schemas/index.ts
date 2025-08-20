@@ -9,6 +9,7 @@ import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { ShiftStatus } from "../enums/shiftStatus";
 import { ShiftActivityStatus } from "../enums/shiftActivityStatus";
 import { ShiftType } from "../enums/shiftType";
+import { PatientTypes } from "../enums/patientTypes";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -33,6 +34,7 @@ const LoginSchema = z
     // .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
 
     password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
+    patientType: z.nativeEnum(PatientTypes),
     captchaCode: z.string(),
     captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
   })

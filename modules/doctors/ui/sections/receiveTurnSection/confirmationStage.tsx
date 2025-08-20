@@ -1,13 +1,15 @@
 "use client";
 
 import { z } from "zod";
-import qs from "query-string";
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { FormControlLabel, Radio } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
+import toast from "react-hot-toast";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { createReserveTime } from "@/modules/doctors/services";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -15,10 +17,11 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 
 import { ICONS } from "@/constants/icons";
 import { MAX_DESCRIPTION_LENGTH, ReceiveTurnSchema } from "@/constants/schemas";
-import { ReceiveTurnStage } from "@/constants/enums/receiveTurnSteps";
-import { createReserveTime } from "@/modules/doctors/services";
-import toast from "react-hot-toast";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+
+interface ConfirmationStageProps {
+  handlePrevious: () => void;
+  onComplete: () => void;
+}
 
 enum PaymentMethod {
   CreditCard,
@@ -26,10 +29,12 @@ enum PaymentMethod {
   Cash,
 }
 
-export const ConfirmationStage = () => {
+export const ConfirmationStage = ({
+  onComplete,
+  handlePrevious,
+}: ConfirmationStageProps) => {
   const user = useAppLocalStorageStore((s) => s.user);
   const router = useRouter();
-  const pathname = usePathname();
   const {
     control,
     formState: { errors },
@@ -41,21 +46,9 @@ export const ConfirmationStage = () => {
     PaymentMethod.Cash
   );
 
-  const handlePrevious = () => {
-    const url = qs.stringifyUrl({
-      url: pathname,
-      query: {
-        stage: ReceiveTurnStage.DateTime_Stage,
-      },
-    });
-
-    router.push(url);
-  };
-
   const onSubmit = async (values: z.infer<typeof ReceiveTurnSchema>) => {
     try {
       if (!user) return;
-
 
       const res = await createReserveTime({
         doctorShiftId: values.shiftId,
@@ -69,6 +62,7 @@ export const ConfirmationStage = () => {
       const { message } = res;
 
       toast.success(message);
+      onComplete();
       router.back();
     } catch (error) {
       console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error);
@@ -83,15 +77,14 @@ export const ConfirmationStage = () => {
     paymentMethod !== PaymentMethod.Cash &&
     !(paymentMethod === PaymentMethod.Wallet && walletBalance >= admissionFee);
 
-  console.log(errors);
   return (
-    <div className="relative h-full pt-10 flex flex-col items-center gap-10 justify-start w-full">
-      <div className="space-y-20 w-4/6 py-5 px-3">
+    <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
+      <div className="space-y-20 lg:w-4/6 py-5 px-3">
         <div className="space-y-5 px-3">
           <h2 className="text-lg font-semibold">نحوه پرداخت</h2>
-          <div className="flex justify-between">
+          <div className="flex flex-wrap justify-between">
             <FormControlLabel
-              label="کارت بانکی"
+              label="کارت به کارت"
               control={
                 <Radio
                   size="small"
@@ -125,7 +118,7 @@ export const ConfirmationStage = () => {
           </div>
         </div>
 
-        <div className="flex justify-between items-center px-3">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
           <div className="space-y-1">
             <p>هزینه پرداختی</p>
 
@@ -155,7 +148,7 @@ export const ConfirmationStage = () => {
         </div>
       </div>
 
-      <div className="w-5/6">
+      <div className="w-full lg:w-5/6">
         <Controller
           control={control}
           name="description"
@@ -189,7 +182,7 @@ export const ConfirmationStage = () => {
         <ButtonUI
           type="button"
           className="!py-1"
-          color="primary"
+          color="secondary"
           onClick={handlePrevious}
         >
           برگشت
@@ -198,7 +191,7 @@ export const ConfirmationStage = () => {
           type="submit"
           disabled={isDisabled}
           className="!py-1"
-          color="primary"
+          color="secondary"
           onClick={handleSubmit(onSubmit)}
         >
           ثبت نوبت

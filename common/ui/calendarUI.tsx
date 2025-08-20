@@ -11,9 +11,12 @@ import {
   utils,
 } from "@hassanmojab/react-modern-calendar-datepicker";
 
+import { cn } from "@/lib/cn";
+
 import { ButtonUI } from "./buttonUI";
 
 import "@hassanmojab/react-modern-calendar-datepicker/lib/DatePicker.css";
+import styles from "./styles/calendar.module.css";
 
 interface CalendarUIProps extends CalendarProps<DayValue> {
   highLightedDays?: {
@@ -69,6 +72,7 @@ export const CalendarUI = ({ highLightedDays, ...props }: CalendarUIProps) => {
       onChange={handleChange}
       shouldHighlightWeekends
       customDaysClassName={customDaysClassName}
+      calendarClassName={cn(styles["wrapper"], props.calendarClassName)}
       locale={locale}
       colorPrimary="#5b61fa"
       colorPrimaryLight="#e7f3ff"
@@ -76,7 +80,7 @@ export const CalendarUI = ({ highLightedDays, ...props }: CalendarUIProps) => {
         <div className="flex items-center justify-center !pb-4 !-mt-5">
           <ButtonUI
             onClick={handleToday}
-            className="!bg-primary hover:!bg-primary-dark"
+            className="!bg-secondary hover:!bg-secondary/90"
           >
             امروز
           </ButtonUI>

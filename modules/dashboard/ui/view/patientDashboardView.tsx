@@ -1,39 +1,72 @@
+import { Suspense } from "react";
+
 import { getDoctors } from "@/modules/doctors/services";
 
 import { DoctorItem } from "../components/doctorItem";
 import { PaginationUI } from "@/common/ui/paginationUI";
+import { SearchField } from "@/common/ui/searchField";
+import Link from "next/link";
+import { ICONS } from "@/constants/icons";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 interface PatientDashboardViewProps {
+  name?: string;
   pageNumber?: string;
 }
 
 export const PatientDashboardView = async ({
+  name,
   pageNumber,
 }: PatientDashboardViewProps) => {
   const res = await getDoctors({
+    Name: name,
     PageNumber: +(pageNumber || 1),
     PageSize: 10,
   });
 
   if (!res || !res.data)
     return (
-      <main className="flex items-center justify-center h-11/12 space-y-5">
-        پزشکی یافت نشد
-      </main>
+      <main className="space-y-5 h-5/6">مشکلی پیش آمده بعداً تلاش کنید</main>
     );
 
   const doctors = res.data;
 
   return (
-    <main className="h-full lg:h-11/12 space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 h-[770px] overflow-y-auto">
-        {doctors.list.map((d) => (
-          <DoctorItem key={d.id} doctor={d} />
-        ))}
+    <main className="h-full lg:h-5/6 space-y-5">
+      <div className="w-full flex items-center justify-center gap-2">
+        <div className="w-full md:max-w-xl">
+          <Suspense fallback={<p>Loading....</p>}>
+            <SearchField
+              placeholder="نام پزشک مورد نظر را وارد کنید"
+              queryOn="name"
+            />
+          </Suspense>
+        </div>
+        <Link href={"/doctors"}>
+          <TooltipUI title="جستجوی پیشرفته">
+            <ButtonUI className="!py-2 !min-w-fit !h-full" color="inherit">
+              <ICONS.Filter className="size-4.5" />
+            </ButtonUI>
+          </TooltipUI>
+        </Link>
       </div>
-      <div className="flex items-center justify-center">
-        <PaginationUI pagination={doctors.pagination} />
-      </div>
+      {doctors.list.length === 0 ? (
+        <div className="flex items-center justify-center h-full">
+          پزشکی یافت نشد
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 h-[730px] overflow-y-auto">
+            {doctors.list.map((d) => (
+              <DoctorItem key={d.id} doctor={d} />
+            ))}
+          </div>
+          <div className="flex items-center justify-center">
+            <PaginationUI pagination={doctors.pagination} />
+          </div>
+        </>
+      )}
     </main>
   );
 };

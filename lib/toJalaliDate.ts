@@ -1,4 +1,6 @@
-export function toJalaliDate(date: Date) {
+export function toJalaliDate(date: Date | string) {
+  if (typeof date === "string") date = new Date(date);
+
   const [dayName, year, monthName] = new Intl.DateTimeFormat("fa-IR", {
     weekday: "long",
     month: "long",

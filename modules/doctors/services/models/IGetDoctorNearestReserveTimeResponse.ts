@@ -1,7 +1,8 @@
 import { WeekDays } from "@/constants/enums/weekDays";
 
 export interface IGetDoctorNearestReserveTimeResponse {
-  id: string;
+  shiftId: string;
+  timeId: string;
   startTime: string;
   dayOfWeek: WeekDays;
   isToday: boolean;

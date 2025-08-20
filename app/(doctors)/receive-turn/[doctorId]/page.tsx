@@ -1,17 +1,11 @@
-import React from "react";
 import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
 import { getDoctorById } from "@/modules/doctors/services";
 import { ReceiveTurnView } from "@/modules/doctors/ui/view/receiveTurnView";
 
-import { ReceiveTurnStage } from "@/constants/enums/receiveTurnSteps";
-
 interface ReceiveTurnPageProps {
   params: Promise<{
     doctorId: string;
-  }>;
-  searchParams: Promise<{
-    stage?: ReceiveTurnStage;
   }>;
 }
 
@@ -45,27 +39,29 @@ export async function generateMetadata(
     applicationName: appName,
     openGraph: {
       title: `دکتر ${data.fullName}`,
-      images: [data.picture ?? "", ...previousImages],
+      images: [
+        data.picture ? "data:image/png;base64," + data.picture : "",
+        ...previousImages,
+      ],
     },
     twitter: {
       title: `دکتر ${data.fullName}`,
-      images: [data.picture ?? "", ...previousImages],
+      images: [
+        data.picture ? "data:image/png;base64," + data.picture : "",
+        ...previousImages,
+      ],
     },
   };
 }
 
-const ReceiveTurnPage = async ({
-  params,
-  searchParams,
-}: ReceiveTurnPageProps) => {
+const ReceiveTurnPage = async ({ params }: ReceiveTurnPageProps) => {
   const { doctorId } = await params;
-  const { stage } = await searchParams;
 
   const doctor = await getDoctorById(doctorId);
 
   if (!doctor) return null;
 
-  return <ReceiveTurnView doctor={doctor} stage={stage} />;
+  return <ReceiveTurnView doctor={doctor} />;
 };
 
 export default ReceiveTurnPage;

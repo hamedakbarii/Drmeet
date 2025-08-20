@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import { Divider } from "@mui/material";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { useFormContext } from "react-hook-form";
-import qs from "query-string";
 
 import { cn } from "@/lib/cn";
 
@@ -14,15 +13,14 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { ICONS } from "@/constants/icons";
 import { ReceiveTurnSchema } from "@/constants/schemas";
-import { ReceiveTurnStage } from "@/constants/enums/receiveTurnSteps";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
+  handleNext: () => void;
 }
 
-export const CenterStage = ({ doctor }: CenterStageProps) => {
+export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
   const router = useRouter();
-  const pathname = usePathname();
   const { setValue, watch } =
     useFormContext<Pick<z.infer<typeof ReceiveTurnSchema>, "centerId">>();
 
@@ -31,21 +29,10 @@ export const CenterStage = ({ doctor }: CenterStageProps) => {
     setValue("centerId", centerId);
   };
 
-  const handleNext = () => {
-    const url = qs.stringifyUrl({
-      url: pathname,
-      query: {
-        stage: ReceiveTurnStage.DateTime_Stage,
-      },
-    });
-
-    router.push(url);
-  };
-
   const isDisabled = !centerId;
 
   return (
-    <div className="relative h-full pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
+    <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
       {/* Doctor Info Section */}
       <div className="flex items-start gap-2">
         <div className="relative size-24 rounded-full overflow-hidden">
@@ -72,7 +59,7 @@ export const CenterStage = ({ doctor }: CenterStageProps) => {
           </div>
           <ButtonUI
             onClick={() => router.back()}
-            color="primary"
+            color="error"
             endIcon={<ICONS.Undo className="size-5" />}
             className="!text-center !text-sm !py-1.5 !px-4"
           >
@@ -114,7 +101,7 @@ export const CenterStage = ({ doctor }: CenterStageProps) => {
       <ButtonUI
         disabled={isDisabled}
         className="!py-1 !absolute !bottom-0 !left-2"
-        color="primary"
+        color="secondary"
         onClick={handleNext}
       >
         بعدی

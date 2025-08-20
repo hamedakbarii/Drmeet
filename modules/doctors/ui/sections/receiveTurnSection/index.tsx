@@ -1,8 +1,10 @@
 "use client";
 
+import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
-import { z } from "zod";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 import { createReserveTime } from "@/modules/doctors/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -18,18 +20,13 @@ import {
 import { StageSelection } from "../../components/stageSelection";
 import { ReceiveTurnSchema } from "@/constants/schemas";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
-import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
-  stage?: ReceiveTurnStage;
 }
 
-export const ReceiveTurnSection = ({
-  doctor,
-  stage,
-}: ReceiveTurnSectionProps) => {
+export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const user = useAppLocalStorageStore((s) => s.user);
   const router = useRouter();
   const form = useForm<z.infer<typeof ReceiveTurnSchema>>({
@@ -41,16 +38,43 @@ export const ReceiveTurnSection = ({
     resolver: zodResolver(ReceiveTurnSchema),
   });
 
+  const [stage, setStage] = useState<ReceiveTurnStage>(
+    ReceiveTurnStage.Center_Stage
+  );
+  const [finished, setFinished] = useState(false);
+
   const renderStep = () => {
-    if (!stage) return <CenterStage doctor={doctor} />;
+    if (!stage)
+      return (
+        <CenterStage
+          doctor={doctor}
+          handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
+        />
+      );
 
     switch (+stage) {
       case ReceiveTurnStage.Center_Stage:
-        return <CenterStage doctor={doctor} />;
+        return (
+          <CenterStage
+            doctor={doctor}
+            handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
+          />
+        );
       case ReceiveTurnStage.DateTime_Stage:
-        return <DateTimeStage doctorId={doctor.id} />;
+        return (
+          <DateTimeStage
+            doctorId={doctor.id}
+            handleNext={() => setStage(ReceiveTurnStage.Confirmation_Stage)}
+            handlePrevious={() => setStage(ReceiveTurnStage.Center_Stage)}
+          />
+        );
       case ReceiveTurnStage.Confirmation_Stage:
-        return <ConfirmationStage />;
+        return (
+          <ConfirmationStage
+            onComplete={() => setFinished(true)}
+            handlePrevious={() => setStage(ReceiveTurnStage.DateTime_Stage)}
+          />
+        );
     }
   };
 
@@ -69,6 +93,7 @@ export const ReceiveTurnSection = ({
 
       const { message } = res;
 
+      setFinished(true);
       toast.success(message);
       router.replace(`/doctor/${doctor.id}`);
     } catch (error) {
@@ -77,13 +102,16 @@ export const ReceiveTurnSection = ({
   };
 
   return (
-    <div className="p-2 space-y-2 h-5/6">
+    <div className="p-2 relative space-y-2">
       <h1 className="text-lg text-center text-gray-700 font-semibold">
         {ReceiveTurnStageLabel[stage || ReceiveTurnStage.Center_Stage]}
       </h1>
       <hr className="text-gray-300" />
 
-      <StageSelection stage={+(stage || ReceiveTurnStage.Center_Stage)} />
+      <StageSelection
+        stage={+(stage || ReceiveTurnStage.Center_Stage)}
+        finished={finished}
+      />
 
       <FormProvider {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="h-full">
