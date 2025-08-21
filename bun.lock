@@ -33,7 +33,6 @@
         "react-hook-form": "^7.54.2",
         "react-hot-toast": "^2.5.2",
         "react-leaflet": "^5.0.0",
-        "react-modern-calendar-datepicker": "^3.1.6",
         "react-multi-carousel": "^2.8.5",
         "react-virtuoso": "^4.13.0",
         "reactjs-otp-input": "^2.0.10",
@@ -916,8 +915,6 @@
     "react-is": ["react-is@19.0.0", "", {}, "sha512-H91OHcwjZsbq3ClIDHMzBShc1rotbfACdWENsmEf0IFvZ3FgGPtdHMcsv45bQ1hAbgdfiA8SnxTKfDS+x/8m2g=="],
 
     "react-leaflet": ["react-leaflet@5.0.0", "", { "dependencies": { "@react-leaflet/core": "^3.0.0" }, "peerDependencies": { "leaflet": "^1.9.0", "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-CWbTpr5vcHw5bt9i4zSlPEVQdTVcML390TjeDG0cK59z1ylexpqC6M1PJFjV8jD7CF+ACBFsLIDs6DRMoLEofw=="],
-
-    "react-modern-calendar-datepicker": ["react-modern-calendar-datepicker@3.1.6", "", { "dependencies": { "jalaali-js": "^1.1.0" }, "peerDependencies": { "react": ">=16.8.0", "react-dom": ">=16.8.0" } }, "sha512-lnMqEMj9Wn32/sm119tjCl5lOkq4u9vJE7wggi7hdXV4s8rPdKlH56FVVehlBi0dfYeWQVZ9npY384Zprjn4WA=="],
 
     "react-multi-carousel": ["react-multi-carousel@2.8.5", "", {}, "sha512-C5DAvJkfzR2JK9YixZ3oyF9x6R4LW6nzTpIXrl9Oujxi4uqP9SzVVCjl+JLM3tSdqdjAx/oWZK3dTVBSR73Q+w=="],
 

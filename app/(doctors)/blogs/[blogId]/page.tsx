@@ -42,11 +42,17 @@ export async function generateMetadata(
     applicationName: appName,
     openGraph: {
       title: `مقاله ${data.title}`,
-      images: [data?.imagePath ? "data:image/png;base64," + data?.imagePath : "", ...previousImages],
+      images: [
+        data?.imagePath ? "data:image/png;base64," + data?.imagePath : "",
+        ...previousImages,
+      ],
     },
     twitter: {
       title: `مقاله ${data.title}`,
-      images: [data?.imagePath ? "data:image/png;base64," + data?.imagePath : "", ...previousImages],
+      images: [
+        data?.imagePath ? "data:image/png;base64," + data?.imagePath : "",
+        ...previousImages,
+      ],
     },
   };
 }

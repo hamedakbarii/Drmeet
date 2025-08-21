@@ -6,4 +6,5 @@ export interface IGetDoctorNearestReserveTimeResponse {
   startTime: string;
   dayOfWeek: WeekDays;
   isToday: boolean;
+  date: string;
 }

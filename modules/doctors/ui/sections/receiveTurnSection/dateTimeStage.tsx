@@ -9,7 +9,7 @@ import {
   getDoctorNearestReserveTime,
 } from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
-import { toPersianTimes } from "@/lib/dateTimeHelper";
+import { toPersianTimes, ToShamsiDate } from "@/lib/dateTimeHelper";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { CalendarUI } from "@/common/ui/calendarUI";
@@ -43,7 +43,10 @@ export const DateTimeStage = ({
 }: DateTimeStageProps) => {
   const { setValue, watch } =
     useFormContext<
-      Pick<z.infer<typeof ReceiveTurnSchema>, ["shiftId", "timeId"][number]>
+      Pick<
+        z.infer<typeof ReceiveTurnSchema>,
+        ["shiftId", "timeId", "date"][number]
+      >
     >();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -96,6 +99,7 @@ export const DateTimeStage = ({
 
       setValue("shiftId", data.shiftId);
       setValue("timeId", data.timeId);
+      setValue("date", data.date);
       setDoctorClosestShift(data);
     } catch (error) {
       console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
@@ -119,8 +123,9 @@ export const DateTimeStage = ({
 
   const shiftId = watch("shiftId");
   const timeId = watch("timeId");
+  const date = watch("date");
 
-  const isDisabled = !!!shiftId || !!!timeId;
+  const isDisabled = !!!shiftId || !!!timeId || !!!date;
   const startYear = today.year;
   const endYear = today.year + 2;
 
@@ -158,7 +163,9 @@ export const DateTimeStage = ({
               {doctorClosestShift.isToday
                 ? `امروز (${
                     WeekDaysLabel[doctorClosestShift.dayOfWeek]
-                  }) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
+                  } ${ToShamsiDate(
+                    doctorClosestShift.date
+                  )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
                 : `${
                     WeekDaysLabel[doctorClosestShift.dayOfWeek]
                   } : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
@@ -199,7 +206,7 @@ export const DateTimeStage = ({
               dateTimePickKind !== DateTimePickKind.Custom && "cursor-default"
             )}
           >
-            <div className="h-full w-1/3">
+            <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3">
               <CalendarUI
                 selectorStartingYear={startYear}
                 selectorEndingYear={endYear}
@@ -234,13 +241,13 @@ export const DateTimeStage = ({
                       "& .MuiTabs-indicatorSpan": {
                         maxWidth: 130,
                         width: "100%",
-                        backgroundColor: "#007dfe ",
+                        backgroundColor: "#5b61fa",
                       },
                     }}
                     TabIndicatorProps={{
                       children: <span className="MuiTabs-indicatorSpan" />,
                     }}
-                    textColor="primary"
+                    textColor="secondary"
                   >
                     {doctorShifts[ShiftType.Morning] && (
                       <Tab
@@ -267,15 +274,15 @@ export const DateTimeStage = ({
                       />
                     )}
                   </Tabs>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-64 overflow-y-auto p-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
                     {doctorShifts[currentTab].turnTimes.map((t) => (
                       <button
                         key={t.timeId}
                         disabled={!t.isShiftAvailable}
                         type="button"
                         className={cn(
-                          "py-1 px-3 h-fit disabled:bg-blue-50 disabled:text-gray-600 disabled:hover:bg-blue-50 disabled:cursor-default rounded-sm bg-blue-100 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
-                          t.timeId === timeId && "bg-primary text-gray-50"
+                          "py-1 px-3 h-fit disabled:bg-secondary/10 disabled:text-gray-600 disabled:hover:bg-secondary/20 disabled:cursor-default rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
+                          t.timeId === timeId && "bg-secondary text-gray-50"
                         )}
                         onClick={() => setValue("timeId", t.timeId)}
                       >

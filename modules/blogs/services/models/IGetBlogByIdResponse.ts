@@ -4,11 +4,12 @@ export interface IGetBlogByIdResponse {
   id: string;
   title: string;
   text: string;
+  readTime: string;
   imagePath?: string;
   author: IAuthor;
   tags: string;
   createDate: string;
-  comments: IComment[];
+  comment: IComment[];
 }
 
 type IAuthor = {

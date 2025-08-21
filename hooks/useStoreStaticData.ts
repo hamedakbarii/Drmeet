@@ -1,15 +1,9 @@
-import { useEffect } from "react";
-
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { getCenters, getExpertises, getIranProvinces } from "@/common/services";
 
 const useStoreStaticData = () => {
-  const {
-    data: { centers, expertises, provinces },
-    dispatchCenters,
-    dispatchExpertises,
-    dispatchProvinces,
-  } = useAppLocalStorageStore((s) => s);
+  const { dispatchCenters, dispatchExpertises, dispatchProvinces } =
+    useAppLocalStorageStore((s) => s);
 
   const getCenter = async () => {
     const res = await getCenters({
@@ -44,11 +38,11 @@ const useStoreStaticData = () => {
     dispatchExpertises(data);
   };
 
-  useEffect(() => {
-    if (!centers) getCenter();
-    if (!provinces) getProvinces();
-    if (!expertises) getExpertisesData();
-  }, [centers, expertises, provinces]);
+  return {
+    getCenter,
+    getProvinces,
+    getExpertisesData,
+  };
 };
 
 export { useStoreStaticData };

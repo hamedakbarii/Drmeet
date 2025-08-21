@@ -55,6 +55,7 @@ export const ConfirmationStage = ({
         centerId: values.centerId,
         doctorTimeId: values.timeId,
         patientId: user.personalInfo.id,
+        date: values.date,
         description: values.description ?? undefined,
       });
       if (!res) return;
@@ -87,6 +88,7 @@ export const ConfirmationStage = ({
               label="کارت به کارت"
               control={
                 <Radio
+                  color="secondary"
                   size="small"
                   checked={paymentMethod === PaymentMethod.CreditCard}
                   onChange={() => setPaymentMethod(PaymentMethod.CreditCard)}
@@ -99,6 +101,7 @@ export const ConfirmationStage = ({
               )} ريال)`}
               control={
                 <Radio
+                  color="secondary"
                   size="small"
                   checked={paymentMethod === PaymentMethod.Wallet}
                   onChange={() => setPaymentMethod(PaymentMethod.Wallet)}
@@ -109,6 +112,7 @@ export const ConfirmationStage = ({
               label="نقد (حضوری در مطب)"
               control={
                 <Radio
+                  color="secondary"
                   size="small"
                   checked={paymentMethod === PaymentMethod.Cash}
                   onChange={() => setPaymentMethod(PaymentMethod.Cash)}

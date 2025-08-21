@@ -3,30 +3,14 @@ import { Gender } from "@/constants/types";
 
 export type IPatientPersonalInfo = {
   id: string;
-  fullName: string;
-  picture?: string;
-  bloodGroup?: string;
-  birthPlace?: string;
-  education?: string;
-  job?: string;
-  maritalStatus?: string;
-  height?: number;
-  weight?: number;
-  countChild?: number;
-  homeAddress?: string;
-  insuranceName?: string;
-  insuranceFundsName?: string;
-  supplementInsuranceName?: string;
-  reasonForReference?: string;
-  smsPhone: string;
-  homePhone?: string;
-  areaName?: string;
-  cityName?: string;
-  gender?: string;
+  firstName: string;
+  lastName: string;
   nationalCode: string;
-  birthDate?: string;
-  fatherName?: string;
-  awarenessMethod?: string;
+  mobile: string;
+  fatherName: string | null;
+  birthDate: string | null;
+  userName: string;
+  email: string | null;
 };
 
 interface IUser {
@@ -64,7 +48,6 @@ export interface IDoctorPersonalInfo {
   fatherName: string | null;
   birthDate: string | null;
   email: string | null;
-  centers: ICenter[];
   user: IUser;
   status: boolean;
   inPerson: boolean;

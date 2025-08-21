@@ -35,10 +35,7 @@ export const DashboardHeader = () => {
     };
   });
 
-  const fullName =
-    user?.personalInfo.fullName ||
-    `${user?.personalInfo.firstName} ${user?.personalInfo.lastName}` ||
-    "";
+  const fullName = `${user?.personalInfo?.firstName} ${user?.personalInfo?.lastName}` || "";
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
@@ -81,7 +78,7 @@ export const DashboardHeader = () => {
             />
           ) : (
             <Avatar className="!size-9 !bg-sky-200">
-              {user?.personalInfo.firstName[0].toUpperCase()}
+              {(user?.personalInfo?.firstName[0] || 'ا').toUpperCase()}
             </Avatar>
           )}
           <div

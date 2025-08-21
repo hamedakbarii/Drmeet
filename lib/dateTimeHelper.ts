@@ -190,9 +190,22 @@ export const getDaysBetweenDates = (
   return days;
 };
 
-export const toPersianTimes = (time: string) => {
+export const toPersianTimes = (time: string, delimeter = false) => {
   const [hour, minute] = time.split(":");
 
+  if (delimeter) {
+    if (+hour > 0)
+      return `${toPersianDigits(hour)}:${toPersianDigits(minute)} دقیقه`;
+
+    if (+minute < 10) {
+      const number = minute.slice(1);
+
+      return `${toPersianDigits(number)} ثانیه`;
+    }
+
+    return `${toPersianDigits(minute)} ثانیه`;
+  }
+  
   return `${toPersianDigits(hour)}:${toPersianDigits(minute)}`;
 };
 

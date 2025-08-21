@@ -30,6 +30,7 @@ export const BaseInfoStep = () => {
     getFieldState,
     watch,
   } = useFormContext<z.infer<typeof CenterRegisterSchema>>();
+  const { getProvinces } = useStoreStaticData();
 
   const [centerTypeOptions, setCenterTypesOptions] = useState<
     ICustomAutoCompleteOptions[]
@@ -75,9 +76,9 @@ export const BaseInfoStep = () => {
     }
   };
 
-  useStoreStaticData();
   useEffect(() => {
     getCenterTypesOptions();
+    if (!provinces) getProvinces();
   }, []);
 
   const selectedProvince = watch("baseInfo.province") as string;
@@ -85,7 +86,7 @@ export const BaseInfoStep = () => {
     if (!provinces) return [];
 
     return provinces.map((p) => ({ label: p.name, value: p.id.toString() }));
-  }, []);
+  }, [provinces]);
   const citiesOptions = useMemo(() => {
     if (!provinces || !selectedProvince) return [];
 

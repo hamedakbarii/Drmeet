@@ -27,7 +27,7 @@ const RespondCommentSchema = z.object({
     .max(100, "پاسخ شما نباید بیشتر از 100 حرف باشد"),
 });
 
-const LoginSchema = z
+const LoginPatientSchema = z
   .object({
     username: z.string().min(1, "نام کاربری خود را وارد کنید"),
     // .max(10, "نام کاربری باید ده رقمی باشد"),
@@ -35,6 +35,46 @@ const LoginSchema = z
 
     password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
     patientType: z.nativeEnum(PatientTypes),
+    captchaCode: z.string(),
+    captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
+  })
+  .superRefine(({ captcha, captchaCode }, ctx) => {
+    if (captcha === captchaCode) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["captcha"],
+      message: "مقدار وارد شده با عدد تصویر برابر نیست",
+    });
+  });
+
+const LoginDoctorSchema = z
+  .object({
+    username: z.string().min(1, "نام کاربری خود را وارد کنید"),
+    // .max(10, "نام کاربری باید ده رقمی باشد"),
+    // .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+
+    password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
+    captchaCode: z.string(),
+    captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
+  })
+  .superRefine(({ captcha, captchaCode }, ctx) => {
+    if (captcha === captchaCode) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["captcha"],
+      message: "مقدار وارد شده با عدد تصویر برابر نیست",
+    });
+  });
+
+const LoginCenterSchema = z
+  .object({
+    username: z.string().min(1, "نام کاربری خود را وارد کنید"),
+    // .max(10, "نام کاربری باید ده رقمی باشد"),
+    // .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+
+    password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
     captchaCode: z.string(),
     captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
   })
@@ -535,6 +575,11 @@ const ReceiveTurnSchema = z.object({
       message: "مرکز مورد نظر را انتخاب کنید",
     })
     .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  date: z
+    .string({
+      message: "تاریخ مورد نظر را انتخاب کنید",
+    })
+    .min(1, "تاریخ مورد نظر را انتخاب کنید"),
   description: z
     .string()
     .max(
@@ -546,7 +591,9 @@ const ReceiveTurnSchema = z.object({
 
 export {
   RespondCommentSchema,
-  LoginSchema,
+  LoginPatientSchema,
+  LoginDoctorSchema,
+  LoginCenterSchema,
   ForgotPasswordSchema,
   ForgotPasswordAuthenticationSchema,
   ForgotPasswordSmsVerificationSchema,

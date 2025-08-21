@@ -22,7 +22,7 @@ import { PasswordField } from "@/common/ui/passwordField";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { LoginSchema } from "@/constants/schemas";
+import { LoginPatientSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums/user";
 import { PatientTypes } from "@/constants/enums/patientTypes";
@@ -38,7 +38,7 @@ export const PatientLoginForm = () => {
     setValue,
     resetField,
     watch,
-  } = useForm<z.infer<typeof LoginSchema>>({
+  } = useForm<z.infer<typeof LoginPatientSchema>>({
     defaultValues: {
       username: "",
       password: "",
@@ -46,7 +46,7 @@ export const PatientLoginForm = () => {
       patientType: PatientTypes.DrMeet,
       captchaCode: randomNumberGenerator(),
     },
-    resolver: zodResolver(LoginSchema),
+    resolver: zodResolver(LoginPatientSchema),
   });
   const [isPending, startTransition] = useTransition();
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -62,7 +62,7 @@ export const PatientLoginForm = () => {
     setValue("captchaCode", randomNumberGenerator());
   };
 
-  const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
+  const onSubmit = async (values: z.infer<typeof LoginPatientSchema>) => {
     try {
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
