@@ -7,7 +7,7 @@ import { getUserType } from "@/app/_actions/getUserType";
 
 import { PatientDashboardView } from "@/modules/dashboard/ui/view/patientDashboardView";
 import { DoctorDashboardView } from "@/modules/dashboard/ui/view/doctorDashboardView";
-import { CenterDashboardView } from "@/modules/dashboard/ui/view/CenterDashboardView";
+import { CenterDashboardView } from "@/modules/dashboard/ui/view/centerDashboardView";
 
 import { User } from "@/constants/enums/user";
 

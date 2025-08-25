@@ -59,7 +59,7 @@ export const UserButton = () => {
             />
           ) : (
             <Avatar className="!size-9 !bg-sky-200">
-              {user.personalInfo.firstName[0].toUpperCase()}
+              {(user?.personalInfo?.firstName[0] || "ا").toUpperCase()}
             </Avatar>
           )}
           <div

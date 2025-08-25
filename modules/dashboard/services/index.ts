@@ -19,6 +19,11 @@ import { IAddSliderBody } from "./models/IAddSliderBody";
 import { IEditSliderBody } from "./models/IEditSliderBody";
 import { IGetDoctorTariffsParams } from "../../../common/services/models/IGetDoctorTariffsParams";
 import { IGetDoctorTariffsResponse } from "../../../common/services/models/IGetDoctorTariffsResponse";
+import { IGetCenterServicesParams } from "./models/IGetCenterServicesParams";
+import { IGetCenterServicesResponse } from "./models/IGetCenterServicesResponse";
+import { ICreateCenterServicesBody } from "./models/ICreateCenterServicesBody";
+import { IEditCenterServicesBody } from "./models/IEditCenterServicesBody";
+import { IGetCenterServiceByIdResponse } from "./models/IGetCenterServiceByIdResponse";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -324,6 +329,83 @@ const deleteSlider = async (id: string) => {
   }
 };
 
+const getCenterServices = async (params: IGetCenterServicesParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterServicesResponse>>(
+      "ServicesAvailables/GetServicesAvailables",
+      { params }
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_SERVICES", error);
+  }
+};
+
+const getCenterServiceById = async (id: string) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterServiceByIdResponse>>(
+      `ServicesAvailables/GetServicesAvailables/${id}`
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_SERVICES_BY_ID", error);
+  }
+};
+
+const createCenterService = async (body: ICreateCenterServicesBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "ServicesAvailables/CreateServicesAvailable",
+      body
+    );
+
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_CENTER_SERVICES", error);
+  }
+};
+
+const editCenterService = async (body: IEditCenterServicesBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "ServicesAvailables/EditServicesAvailable",
+      body
+    );
+
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_SERVICES", error);
+  }
+};
+
+const deleteCenterService = async (id: string) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `ServicesAvailables/DeleteServicesAvailable/${id}`
+    );
+
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_CENTER_SERVICES", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -340,4 +422,9 @@ export {
   createSlider,
   editSlider,
   deleteSlider,
+  getCenterServices,
+  getCenterServiceById,
+  createCenterService,
+  editCenterService,
+  deleteCenterService,
 };

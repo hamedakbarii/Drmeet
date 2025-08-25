@@ -7,11 +7,11 @@ import { cn } from "@/lib/cn";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DropdownItem } from "@/common/ui/dropdownItem";
+import { UserSettings } from "@/common/ui/userSettings";
 
 import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
 
 import { ICONS } from "@/constants/icons";
-import { UserSettings } from "@/common/ui/userSettings";
 
 export const DashboardHeader = () => {
   const user = useAppLocalStorageStore((s) => s.user);
@@ -36,9 +36,7 @@ export const DashboardHeader = () => {
   });
 
   const fullName =
-    user?.personalInfo.fullName ||
-    `${user?.personalInfo.firstName} ${user?.personalInfo.lastName}` ||
-    "";
+    `${user?.personalInfo?.firstName} ${user?.personalInfo?.lastName}` || "";
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
@@ -49,17 +47,6 @@ export const DashboardHeader = () => {
           <span className="text-gray-400 text-xs lg:text-sm">خوش آمدی</span>
         </div>
       </div>
-      {/* <div className="hidden lg:block w-full max-w-xs">
-        TODO: Add proper fallbacks
-        <Suspense fallback={<p>Loading....</p>}>
-          <ErrorBoundary fallback={<p>Error...</p>}>
-            <SearchField
-              placeholder="نام پزشک مورد نظر را وارد کنید"
-              queryOn="name"
-            />
-          </ErrorBoundary>
-        </Suspense>
-      </div> */}
 
       <div className="lg:hidden">
         <NavbarMobile />
@@ -81,7 +68,7 @@ export const DashboardHeader = () => {
             />
           ) : (
             <Avatar className="!size-9 !bg-sky-200">
-              {user?.personalInfo.firstName[0].toUpperCase()}
+              {(user?.personalInfo?.firstName[0] || "ا").toUpperCase()}
             </Avatar>
           )}
           <div

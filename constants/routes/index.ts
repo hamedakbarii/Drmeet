@@ -64,6 +64,11 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       label: "خانه",
       icon: ICONS.House,
     },
+    {
+      href: "/dashboard/center-services",
+      label: "خدمات مرکز",
+      icon: ICONS.Services,
+    },
   ],
 };
 
@@ -86,10 +91,15 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard",
     "/dashboard/shifts/*",
     "/dashboard/edit-profile/*",
+    "/dashboard/blogs/*",
     "/dashboard/sliders/*",
     "/receive-turn/*",
   ],
-  [User.Center]: ["/dashboard", "/dashboard/edit-profile/*"],
+  [User.Center]: [
+    "/dashboard",
+    "/dashboard/center-services/*",
+    "/dashboard/edit-profile/*",
+  ],
   [User.Patient]: [
     "/dashboard",
     "/dashboard/consultations/*",

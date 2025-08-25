@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Grid from "@mui/material/Grid2";
@@ -6,7 +7,6 @@ import { Box, Skeleton } from "@mui/material";
 import SearchInput from "./searchInput";
 
 import { ICONS } from "@/constants/icons";
-import { Suspense } from "react";
 
 export const Header = () => {
   return (
@@ -26,19 +26,19 @@ export const Header = () => {
             }}
           />
           <Link href="/doctors" className="inline-block w-full">
-            <div className="text-center shadow-none relative group bg-secondary text-white border border-secondary hover:bg-[#09c7e1] py-2 text-[15px] font-semibold rounded-xl">
+            <div className="text-center shadow-none relative group bg-primary text-white border border-primary hover:bg-primary/80 py-2 text-[15px] font-semibold rounded-xl">
               <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               نمایش کل پزشکان
             </div>
           </Link>
           <Link href="/" className="inline-block w-full">
-            <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-[#09c7e1] hover:border-[#09c7e1] text-secondary border border-secondary font-semibold text-[15px] py-2 rounded-xl">
+            <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-primary/80 hover:border-primary/80 text-primary border border-primary font-semibold text-[15px] py-2 rounded-xl">
               <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               نظردهی به پزشک
             </div>
           </Link>
           <Link href="/blogs" className="inline-block w-full">
-            <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-[#09c7e1] hover:border-[#09c7e1] text-secondary border border-secondary font-semibold text-[15px] py-2 rounded-xl">
+            <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-primary/80 hover:border-primary/80 text-primary border border-primary font-semibold text-[15px] py-2 rounded-xl">
               <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               مقالات
             </div>

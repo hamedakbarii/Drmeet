@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { getDoctors } from "@/modules/doctors/services";
 
@@ -42,23 +42,36 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
   } = searchParams;
   const [doctors, setDoctors] = useState<IGetDoctorsResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   const getDoctorsData = async () => {
     try {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+
       setIsLoading(true);
 
-      const res = await getDoctors({
-        Name: name,
-        ProvinceId: provinceId,
-        CityId: cityId,
-        ExpertiseId: expertiseId,
-        Gender: gender ? (+gender as IGender) : undefined,
-        Score: score ? +score : undefined,
-        ServiceId: serviceId ? +serviceId : undefined,
-        WorkDays: workDays ? workDays.split(",").map((d) => +d) : undefined,
-        PageNumber: page ? +page : 1,
-        PageSize: pageSize ? +pageSize : 10,
-      });
+      const res = await getDoctors(
+        {
+          Name: name,
+          ProvinceId: provinceId,
+          CityId: cityId,
+          ExpertiseId: expertiseId,
+          Gender: gender ? (+gender as IGender) : undefined,
+          Score: score ? +score : undefined,
+          ServiceId: serviceId ? +serviceId : undefined,
+          WorkDays: workDays ? workDays.split(",").map((d) => +d) : undefined,
+          PageNumber: page ? +page : 1,
+          PageSize: pageSize ? +pageSize : 10,
+        },
+        {
+          signal: controller.signal,
+        }
+      );
       if (!res || !res.data) return;
 
       const { data } = res;
@@ -74,6 +87,14 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
   useEffect(() => {
     getDoctorsData();
   }, [searchParams]);
+
+  useEffect(() => {
+    return () => {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+    };
+  }, []);
 
   if (isLoading)
     return (

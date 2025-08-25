@@ -29,15 +29,9 @@ const initialState = {
   cityId: "",
   expertiseId: "",
   serviceId: "",
-  // academicDegree: "",
-  // department: "",
   gender: "",
-  // acceptInsurance: null as boolean | null,
-  // visitInfants: null as boolean | null,
   workDays: null as string[] | null,
   score: "",
-  // maximumGrade: "",
-  // minimumTariff: null as boolean | null,
 };
 
 enum ActionKind {
@@ -46,15 +40,9 @@ enum ActionKind {
   CityId = "cityId",
   ExpertiseId = "expertiseId",
   ServiceId = "serviceId",
-  // AcademicDegree = "academicDegree",
-  // Department = "department",
   Gender = "gender",
-  // AcceptInsurance = "acceptInsurance",
-  // VisitInfants = "visitInfants",
   WorkDays = "workDays",
   Score = "score",
-  // MaximumGrade = "maximumGrade",
-  // MinimumTariff = "minimumTariff",
   Reset = "reset",
 }
 
@@ -90,32 +78,14 @@ const dispatchFunction = (state: typeof initialState, action: actionType) => {
     case ActionKind.ServiceId:
       return { ...state, serviceId: payload as string };
 
-    // case ActionKind.AcademicDegree:
-    //   return { ...state, academicDegree: payload as string };
-
-    // case ActionKind.Department:
-    //   return { ...state, department: payload as string };
-
     case ActionKind.Gender:
       return { ...state, gender: payload as string };
-
-    // case ActionKind.AcceptInsurance:
-    //   return { ...state, acceptInsurance: payload as boolean };
-
-    // case ActionKind.VisitInfants:
-    //   return { ...state, visitInfants: payload as boolean };
 
     case ActionKind.WorkDays:
       return { ...state, workDays: payload as string[] };
 
     case ActionKind.Score:
       return { ...state, score: payload as string };
-
-    // case ActionKind.MaximumGrade:
-    //   return { ...state, maximumGrade: payload as string };
-
-    // case ActionKind.MinimumTariff:
-    //   return { ...state, minimumTariff: payload as boolean };
 
     case ActionKind.Reset:
       return { ...initialState };
@@ -183,13 +153,11 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
 
   const handleSearchQuery = () => {
     const clearProvince = !!!state.provinceId;
-    // const isMinimumTariff = type === ActionKind.MinimumTariff;
     const url = qs.stringifyUrl(
       {
         url: pathname,
         query: {
           ...state,
-          // [type]: [isMinimumTariff && !!!value ? null : value],
           [clearProvince ? ActionKind.CityId : ""]: null,
         },
       },
@@ -285,7 +253,6 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
       {showContactType && (
         <div className="flex items-center justify-center gap-5 my-2">
           {contactType.slice(1).map((c) => (
-            // TODO: Add Functionality to contactType select
             <ButtonUI
               key={c.label}
               onClick={() => {}}
@@ -324,14 +291,11 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           value={
             expertiseOptions.find((e) => e.value === state.expertiseId) ?? null
           }
-          onChange={
-            (option) =>
-              dispatch({
-                type: ActionKind.ExpertiseId,
-                payload: option ? option.value : "",
-              })
-
-            // handleSearchQuery(ActionKind.ExpertiseId, option ? option.value : "")
+          onChange={(option) =>
+            dispatch({
+              type: ActionKind.ExpertiseId,
+              payload: option ? option.value : "",
+            })
           }
           size="small"
         />
@@ -365,13 +329,11 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           value={
             provinceOptions.find((p) => p.value === state.provinceId) ?? null
           }
-          onChange={
-            (option) =>
-              dispatch({
-                type: ActionKind.ProvinceId,
-                payload: option ? option.value : "",
-              })
-            // handleSearchQuery(ActionKind.ProvinceId, option ? option.value : "")
+          onChange={(option) =>
+            dispatch({
+              type: ActionKind.ProvinceId,
+              payload: option ? option.value : "",
+            })
           }
           size="small"
         />
@@ -385,13 +347,11 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           selectOption={citiesOptions}
           placeholder="شهر مورد نظر خود را انتخاب کنید"
           value={citiesOptions.find((c) => c.value === state.cityId) ?? null}
-          onChange={
-            (option) =>
-              dispatch({
-                type: ActionKind.CityId,
-                payload: option ? option.value : "",
-              })
-            // handleSearchQuery(ActionKind.City, option ? option.value : "")
+          onChange={(option) =>
+            dispatch({
+              type: ActionKind.CityId,
+              payload: option ? option.value : "",
+            })
           }
           size="small"
         />
@@ -406,53 +366,15 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           value={
             servicesOptions.find((c) => c.value === state.serviceId) ?? null
           }
-          onChange={
-            (option) =>
-              dispatch({
-                type: ActionKind.ServiceId,
-                payload: option ? option.value : "",
-              })
-            // handleSearchQuery(ActionKind.City, option ? option.value : "")
+          onChange={(option) =>
+            dispatch({
+              type: ActionKind.ServiceId,
+              payload: option ? option.value : "",
+            })
           }
           size="small"
         />
       </div>
-
-      {/* <div className="flex items-center justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">درجه علمی</span>
-        <AutocompleteCustom
-          className="w-3/4"
-          selectOption={academicDegreeOptions}
-          value={
-            academicDegreeOptions.find(
-              (a) => a.value === state.academicDegree
-            ) ?? null
-          }
-          onChange={(option) =>
-            handleSearchQuery(
-              ActionKind.AcademicDegree,
-              option ? option.value : ""
-            )
-          }
-          size="small"
-        />
-      </div> */}
-
-      {/* <div className="flex items-center justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">نوع مرکز</span>
-        <AutocompleteCustom
-          className="w-3/4"
-          selectOption={departmentOptions}
-          placeholder="نوع مرکز مورد نظر خود را انتخاب کنید"
-          value={
-            departmentOptions.find((e) => e.value === state.department) ?? null
-          }
-          onChange={(option) =>
-            handleSearchQuery(ActionKind.Department, option ? option.value : "")
-          }
-          size="small"
-        />
-      </div> */}
 
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">جنسیت</span>
@@ -466,13 +388,11 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
                 <Checkbox
                   size="small"
                   checked={state.gender === g.value}
-                  onChange={
-                    (_, cheked) =>
-                      dispatch({
-                        type: ActionKind.Gender,
-                        payload: cheked ? g.value : "",
-                      })
-                    // handleSearchQuery(ActionKind.Gender, cheked ? g.value : "")
+                  onChange={(_, cheked) =>
+                    dispatch({
+                      type: ActionKind.Gender,
+                      payload: cheked ? g.value : "",
+                    })
                   }
                 />
               }
@@ -480,56 +400,6 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           ))}
         </div>
       </div>
-
-      {/* <div className="flex items-center justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">پذیرش بیمه</span>
-
-        <div className="w-3/4">
-          {yesNo.map((g) => (
-            <FormControlLabel
-              key={g.label}
-              label={g.label}
-              control={
-                <Checkbox
-                  size="small"
-                  checked={state.acceptInsurance === g.value}
-                  onChange={(_, cheked) =>
-                    handleSearchQuery(
-                      ActionKind.AcceptInsurance,
-                      cheked ? g.value : ""
-                    )
-                  }
-                />
-              }
-            />
-          ))}
-        </div>
-      </div> */}
-
-      {/* <div className="flex items-center justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">پذیرش اطفال</span>
-
-        <div className="w-3/4">
-          {yesNo.map((g) => (
-            <FormControlLabel
-              key={g.label}
-              label={g.label}
-              control={
-                <Checkbox
-                  size="small"
-                  checked={state.visitInfants === g.value}
-                  onChange={(_, cheked) =>
-                    handleSearchQuery(
-                      ActionKind.VisitInfants,
-                      cheked ? g.value : ""
-                    )
-                  }
-                />
-              }
-            />
-          ))}
-        </div>
-      </div> */}
 
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">میزان محبوبیت</span>
@@ -548,36 +418,6 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           />
         </div>
       </div>
-
-      {/* <div className="flex items-center justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">بیشترین امتیاز</span>
-
-        <div className="w-3/4 pr-2">
-          <Slider
-            valueLabelDisplay="auto"
-            value={+state.maximumGrade}
-            onChange={(_, v) =>
-              handleSearchQuery(ActionKind.MaximumGrade, !!v ? v : "")
-            }
-          />
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between px-2 text-slate-600">
-        <span className="font-semibold text-sm">کمترین تعرفه</span>
-
-        <div className="w-[77.5%]">
-          <Switch
-            checked={state.minimumTariff ?? false}
-            onChange={(_, checked) =>
-              handleSearchQuery(
-                ActionKind.MinimumTariff,
-                !!checked ? checked : null
-              )
-            }
-          />
-        </div>
-      </div> */}
 
       <div className="w-full flex items-center justify-center px-4 gap-3">
         <ButtonUI

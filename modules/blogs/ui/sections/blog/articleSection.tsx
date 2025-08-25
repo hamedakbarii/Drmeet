@@ -1,7 +1,11 @@
 import Image from "next/image";
 
 import { cn } from "@/lib/cn";
-import { toJalaliDate } from "@/lib/toJalaliDate";
+import {
+  toPersianDigits,
+  toPersianTimes,
+  ToShamsiDate,
+} from "@/lib/dateTimeHelper";
 
 import { ShareButtonUI } from "@/common/ui/shareButtonUI";
 
@@ -13,8 +17,6 @@ interface ArticleSectionProps {
 }
 
 export const ArticleSection = ({ blog }: ArticleSectionProps) => {
-  const { day, hour, minute, monthName, year } = toJalaliDate(blog.createDate);
-
   return (
     <article className="space-y-3">
       {/* Header */}
@@ -37,20 +39,16 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
           <p className="text-gray-600 mr-3">{blog.author.name}</p>
 
           <div className="flex items-center mr-auto ml-4 gap-1 text-gray-500">
-            <ICONS.Clock className="size-5" />
-            <span>
-              {`${(+day).toLocaleString(
-                "fa-IR"
-              )} ${monthName} ${year} | ${hour}:${minute}`}
-            </span>
+            <ICONS.Clock className="size-4.5" />
+            <span>{ToShamsiDate(blog.createDate, "date-time")}</span>
           </div>
         </div>
 
         <p className="text-gray-600">
-          {`زمان مورد نیاز برای مطالعه: ${(5).toLocaleString("fa-IR")} دقیقه`}
-          {/* {`زمان مورد نیاز برای مطالعه: ${(blog.readTime || 5).toLocaleString(
-            "fa-IR"
-          )} دقیقه`} */}
+          {`زمان مورد نیاز برای مطالعه: ${toPersianTimes(
+            blog?.readTime || "5:23",
+            true
+          )}`}
 
           <ICONS.Timer className="size-4.5 inline-block mr-1" />
         </p>
@@ -62,7 +60,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
           src={
             blog?.imagePath
               ? "data:image/png;base64," + blog.imagePath
-              : "/images/mountain.jpg"
+              : "/images/noImage.png"
           }
           alt={blog.title}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
@@ -95,7 +93,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
 
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1">
-            <span>{blog?.comments?.length.toLocaleString("fa-IR")}</span>
+            <span>{toPersianDigits(blog.comment.length)}</span>
             <ICONS.Chat className="size-6 text-gray-600" />
           </div>
           |

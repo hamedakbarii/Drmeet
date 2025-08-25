@@ -22,7 +22,7 @@ import { PasswordField } from "@/common/ui/passwordField";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { LoginSchema } from "@/constants/schemas";
+import { LoginCenterSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 
 export const CenterLoginForm = () => {
@@ -35,14 +35,14 @@ export const CenterLoginForm = () => {
     getValues,
     setValue,
     resetField,
-  } = useForm<z.infer<typeof LoginSchema>>({
+  } = useForm<z.infer<typeof LoginCenterSchema>>({
     defaultValues: {
       username: "",
       password: "",
       captcha: "",
       captchaCode: randomNumberGenerator(),
     },
-    resolver: zodResolver(LoginSchema),
+    resolver: zodResolver(LoginCenterSchema),
   });
   const [isPending, startTransition] = useTransition();
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -51,21 +51,23 @@ export const CenterLoginForm = () => {
 
   const [check, setCheck] = useState<boolean | null>(null);
 
+  console.log(errors);
   const handleRefresh = () => {
     setCheck(null);
     resetField("captcha");
     setValue("captchaCode", randomNumberGenerator());
   };
 
-  const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
+  const onSubmit = async (values: z.infer<typeof LoginCenterSchema>) => {
     try {
-
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
 
       const controller = new AbortController();
       abortControllerRef.current = controller;
+
+      console.log("CALLED!!");
 
       startTransition(async () => {
         const res = await CenterLogin(

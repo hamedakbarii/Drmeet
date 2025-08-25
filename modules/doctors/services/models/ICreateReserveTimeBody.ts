@@ -3,5 +3,6 @@ export interface ICreateReserveTimeBody {
   doctorTimeId: string;
   patientId: string;
   centerId: string;
+  date: string;
   description?: string;
 }

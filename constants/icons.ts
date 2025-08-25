@@ -145,7 +145,7 @@ export const ICONS = {
   ChevronDown,
   ChevronUp,
   Settings,
-  BriefcaseMedical,
+  Services:BriefcaseMedical,
   Add: CirclePlus,
   MoreVertical: EllipsisVertical,
   MoreHorizontal: Ellipsis,

@@ -33,6 +33,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
     defaultValues: {
       shiftId: "",
       centerId: "",
+      date: "",
       description: null,
     },
     resolver: zodResolver(ReceiveTurnSchema),
@@ -87,6 +88,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
         centerId: values.centerId,
         doctorTimeId: values.timeId,
         patientId: user.personalInfo.id,
+        date:values.date,
         description: values.description ?? undefined,
       });
       if (!res) return;

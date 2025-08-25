@@ -28,31 +28,32 @@ export const DoctorEditProfileSection = () => {
     formState: { errors, isSubmitting },
     handleSubmit,
     reset,
-  } = useForm<z.infer<typeof EditDoctorProfileSchema>>({
-    defaultValues: {
-      firstName: user?.personalInfo?.firstName || "",
-      lastName: user?.personalInfo?.lastName || "",
-      picture: null,
-      password: null,
-      bio: user?.personalInfo?.bio || "",
-      birthDate: user?.personalInfo?.birthDate || "",
-      centerId: null,
-      cityId: null,
-      description: null,
-      email: null,
-      expertise: "",
-      fatherName: null,
-      numberOfMedicalSystem: null,
-      over15YearsOfExperience: false,
-      provinceId: null,
-      region: null,
-      webSite: null,
-      inPerson: false,
-      isVideoConsultation: false,
-      isPhoneConsultation: false,
-    },
-    resolver: zodResolver(EditDoctorProfileSchema),
-  });
+  } = useForm();
+  // {
+  //   defaultValues: {
+  //     firstName: user?.personalInfo?.firstName || "",
+  //     lastName: user?.personalInfo?.lastName || "",
+  //     picture: null,
+  //     password: null,
+  //     bio: user?.personalInfo?.bio || "",
+  //     birthDate: user?.personalInfo?.birthDate || "",
+  //     centerId: null,
+  //     cityId: null,
+  //     description: null,
+  //     email: null,
+  //     expertise: "",
+  //     fatherName: null,
+  //     numberOfMedicalSystem: null,
+  //     over15YearsOfExperience: false,
+  //     provinceId: null,
+  //     region: null,
+  //     webSite: null,
+  //     inPerson: false,
+  //     isVideoConsultation: false,
+  //     isPhoneConsultation: false,
+  //   },
+  //   resolver: zodResolver(EditDoctorProfileSchema),
+  // }
   const [isPending, startTransition] = useTransition();
   const controller = new AbortController();
 
@@ -93,7 +94,7 @@ export const DoctorEditProfileSection = () => {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      // onSubmit={handleSubmit(onSubmit)}
       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"
     >
       <div className="space-y-2 col-span-3">

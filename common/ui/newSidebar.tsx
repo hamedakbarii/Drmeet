@@ -6,9 +6,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { LucideProps } from "lucide-react";
 
-import { SidebarItemProps } from "./sidebar";
-
 import { cn } from "@/lib/cn";
+
+import { SidebarItemProps } from "./sidebar";
 
 import { ICONS } from "@/constants/icons";
 

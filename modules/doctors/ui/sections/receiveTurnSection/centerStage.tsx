@@ -25,9 +25,13 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
     useFormContext<Pick<z.infer<typeof ReceiveTurnSchema>, "centerId">>();
 
   const centerId = watch("centerId") as string;
-  const handleClick = (centerId: string) => {
-    setValue("centerId", centerId);
+  const handleClick = (id: string) => {
+    if (id === centerId) return setValue("centerId", "");
+
+    return setValue("centerId", id);
   };
+
+  console.log(doctor)
 
   const isDisabled = !centerId;
 
@@ -81,9 +85,9 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
                 key={c.centerId}
                 type="button"
                 className={cn(
-                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
+                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
                   centerId === c.centerId &&
-                    "bg-primary hover:bg-primary text-gray-50"
+                    "bg-secondary hover:bg-secondary text-gray-50"
                 )}
                 onClick={() => handleClick(c.centerId)}
               >
