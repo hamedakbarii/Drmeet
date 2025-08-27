@@ -17,8 +17,8 @@ export interface ICenterRegisterBody {
   address?: string;
   licensesId?: string;
   description?: string;
-  pictrue?: string;
-  pictrueType?: string;
+  picture?: string;
+  pictureType?: string;
   centerDepartment?: string[];
   servicesAvailableId?: string[];
   contractedBasicInsurancesId?: string[];

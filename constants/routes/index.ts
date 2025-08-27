@@ -1,9 +1,22 @@
+import { SidebarItemProps } from "@/common/ui/sidebar";
+
 import { User } from "../enums/user";
 import { ICONS } from "../icons";
-import { SidebarItemProps } from "@/common/ui/sidebar";
 
 const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
   [User.None]: [],
+  [User.Admin]: [
+    {
+      href: "/dashboard",
+      label: "خانه",
+      icon: ICONS.House,
+    },
+    {
+      href: "/dashboard/available-services",
+      label: "خدمات",
+      icon: ICONS.Services,
+    },
+  ],
   [User.Patient]: [
     {
       href: "/dashboard",
@@ -69,6 +82,11 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       label: "خدمات مرکز",
       icon: ICONS.Services,
     },
+    {
+      href: "/dashboard/edit-profile",
+      label: "پروفایل",
+      icon: ICONS.User,
+    },
   ],
 };
 
@@ -95,6 +113,7 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/sliders/*",
     "/receive-turn/*",
   ],
+  [User.Admin]: ["/dashboard", "/dashboard/center-services/*"],
   [User.Center]: [
     "/dashboard",
     "/dashboard/center-services/*",

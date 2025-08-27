@@ -2,19 +2,14 @@
 
 import { createContext, useContext, useState } from "react";
 
-import { getDoctorBlogs } from "@/common/services";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { getAvailableServices } from "@/modules/dashboard/services";
 
-import { ICtxValue } from "./interface";
-import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+
 import { User } from "@/constants/enums/user";
-import {
-  getCenterServiceById,
-  getCenterServices,
-} from "@/modules/dashboard/services";
-import { IGetCenterServicesResponse } from "@/modules/dashboard/services/models/IGetCenterServicesResponse";
-import { IGetCenterServiceByIdResponse } from "@/modules/dashboard/services/models/IGetCenterServiceByIdResponse";
+import { ICtxValue } from "./interface";
+import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
+import { IGetAvailableServiceByIdResponse } from "@/modules/dashboard/services/models/IGetAvailableServiceByIdResponse";
 
 const CenterServicesCtx = createContext<ICtxValue | null>(null);
 
@@ -23,63 +18,37 @@ const CenterServicesProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [isLoading, setIsLoading] = useState(false);
-  const [centerServicesList, setCenterServicesList] =
-    useState<IGetCenterServicesResponse | null>(null);
-  const [centerService, setCenterService] =
-    useState<IGetCenterServiceByIdResponse | null>(null);
-  const [selectedCenterService, setSelectedCenterService] = useState<
-    IGetCenterServicesResponse["list"][number] | null
+  const [availableServicesList, setAvailableServicesList] =
+    useState<IGetAvailableServicesResponse | null>(null);
+  const [selectedAvailableService, setSelectedAvailableService] = useState<
+    IGetAvailableServicesResponse["list"][number] | null
   >(null);
   const [title, setTitle] = useState("");
-  const [status, setStatus] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
 
-  const getServices = async () => {
+  const getServices = async (reset?: boolean) => {
     try {
-      if (!user || userType !== User.Center)
+      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
       setIsLoading(true);
-      setSelectedCenterService(null);
+      setSelectedAvailableService(null);
 
-      const data = await getCenterServices({
-        Title: title,
-        Status: status,
+      const data = await getAvailableServices({
+        Title: reset ? undefined : !!title ? title : undefined,
+        Status: true,
         PageNumber: pageNumber,
         PageSize: 10,
       });
       if (!data) return;
 
-      setCenterServicesList(data);
-    } catch (error) {
-      console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const getServiceById = async () => {
-    try {
-      if (!user || userType !== User.Center)
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
-
-      if (!selectedCenterService)
-        return console.error("Center ServiceId is not passed!");
-
-      setIsLoading(true);
-
-      const data = await getCenterServiceById(selectedCenterService.id);
-      if (!data) return;
-
-      setCenterService(data);
+      setAvailableServicesList(data);
     } catch (error) {
       console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
     } finally {
@@ -91,22 +60,20 @@ const CenterServicesProvider = ({
     states: {
       isLoading,
       pageNumber,
-      centerServicesList,
-      centerService,
-      selectedCenterService,
+      availableServicesList,
+      selectedAvailableService,
       title,
-      status,
+      selectedServices,
     },
     actions: {
+      setIsLoading,
       setPageNumber,
-      setSelectedCenterService,
-      setCenterService,
+      setSelectedAvailableService,
       setTitle,
-      setStatus,
+      setSelectedServices,
     },
     handlers: {
       getServices,
-      getServiceById,
     },
   };
 

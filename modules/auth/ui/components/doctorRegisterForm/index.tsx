@@ -20,7 +20,7 @@ import { RegisterSchema } from "@/constants/schemas";
 
 export const DoctorRegisterForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
-  const { dispatchUser } = useAppLocalStorageStore((s) => s);
+  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const form = useForm<z.infer<typeof RegisterSchema>>({
     defaultValues: {
       baseInfo: {
@@ -91,7 +91,7 @@ export const DoctorRegisterForm = () => {
 
       const userInfo = userInfoRes.data;
 
-      dispatchUser(userInfo.user);
+      dispatchUserInfo(userInfo);
       dispatchUserType(userInfo.userType);
 
       setTimeout(() => {

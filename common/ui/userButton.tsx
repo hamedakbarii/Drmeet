@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "@mui/material";
 
 import { cn } from "@/lib/cn";
@@ -10,9 +10,10 @@ import { useAppCookieStore } from "../providers/cookieStoreProvider";
 import { DropdownItem } from "./dropdownItem";
 
 import { ICONS } from "@/constants/icons";
+import { User } from "@/constants/enums/user";
 
 export const UserButton = () => {
-  const { user, dispatchUser } = useAppLocalStorageStore((s) => s);
+  const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
 
   const [open, setOpen] = useState(false);
@@ -20,7 +21,7 @@ export const UserButton = () => {
 
   const handleLogout = async () => {
     dispatchToken(null);
-    dispatchUser(null);
+    dispatchUserInfo(null);
     dispatchUserType(null);
   };
 
@@ -39,7 +40,34 @@ export const UserButton = () => {
       document.removeEventListener("mousedown", handler);
     };
   });
-  if (!user) return null;
+
+  const picture = useMemo(() => {
+    if (!userInfo) return null;
+
+    switch (userInfo.userType) {
+      case User.Doctor:
+        return userInfo.user.personalInfo.picture;
+      case User.Patient:
+        return userInfo.user.personalInfo.picture;
+      case User.Center:
+        return userInfo.user.picture;
+    }
+  }, [userInfo]);
+
+  const fullName = useMemo(() => {
+    if (!userInfo) return null;
+
+    switch (userInfo.userType) {
+      case User.Doctor:
+        return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
+      case User.Patient:
+        return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
+      case User.Center:
+        return `${userInfo.user.name}`;
+    }
+  }, [userInfo]);
+
+  if (!userInfo) return null;
 
   return (
     <>
@@ -51,15 +79,15 @@ export const UserButton = () => {
             setOpen(!open);
           }}
         >
-          {user.personalInfo?.picture ? (
+          {picture ? (
             <Avatar
               className="!size-9"
-              src={"data:image/png;base64," + user.personalInfo.picture}
+              src={"data:image/png;base64," + picture}
               alt="UserPicture"
             />
           ) : (
             <Avatar className="!size-9 !bg-sky-200">
-              {(user?.personalInfo?.firstName[0] || "ا").toUpperCase()}
+              {(fullName || "ا")[0].toUpperCase()}
             </Avatar>
           )}
           <div

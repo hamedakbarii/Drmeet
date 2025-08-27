@@ -70,7 +70,7 @@ export const Filter = () => {
   }, []);
 
   return (
-    <form onSubmit={handleSearch} className="flex items-center gap-2 lg:max-w-xs">
+    <form onSubmit={handleSearch} className="w-full flex items-center gap-2 lg:max-w-xs">
       <AutocompleteCustom
         disabled={isLoading}
         loading={isLoading}

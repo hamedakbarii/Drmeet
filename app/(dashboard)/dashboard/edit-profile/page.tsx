@@ -6,6 +6,7 @@ import { getUserType } from "@/app/_actions/getUserType";
 
 import { EditPatientProfileView } from "@/modules/dashboard/ui/view/editPatientProfileView";
 import { EditDoctorProfileView } from "@/modules/dashboard/ui/view/editDoctorProfileView";
+import { EditCenterProfileView } from "@/modules/dashboard/ui/view/editCenterProfileView";
 
 import { User } from "@/constants/enums/user";
 
@@ -35,6 +36,8 @@ const EditProfilePage = async () => {
       return <EditDoctorProfileView />;
     case User.Patient:
       return <EditPatientProfileView />;
+    case User.Center:
+      return <EditCenterProfileView />;
 
     default:
       return <EditPatientProfileView />;

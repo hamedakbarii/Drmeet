@@ -24,14 +24,16 @@ export const Filter = () => {
   return (
     <form
       onSubmit={handleSearch}
-      className="flex items-start gap-2 lg:max-w-xs"
+      className="w-full flex items-start gap-2 sm:max-w-xs"
     >
       <TextFieldUI
+        disabled={isLoading}
         label="عنوان"
         fullWidth
-        defaultValue={title}
+        value={title}
         onChange={(v) => setTitle(v)}
       />
+
       <ButtonUI
         disabled={isLoading}
         type="submit"

@@ -8,7 +8,6 @@ import toast from "react-hot-toast";
 import { createSlider } from "../../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
@@ -29,8 +28,7 @@ const defaultValues = {
 };
 
 export const AddSlider = ({ onClose }: AddSliderProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     handlers: { getSliders },
   } = useDoctorSlidersCtx();
@@ -52,7 +50,7 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
 
   const onSubmit = (values: z.infer<typeof AddSliderSchema>) => {
     try {
-      if (!user || userType !== User.Doctor)
+      if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );

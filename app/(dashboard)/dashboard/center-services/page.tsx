@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
-const EditProfilePage = async () => {
+const AvailableServicesPage = async () => {
   const userType = await getUserType();
 
   if (!userType) {
@@ -31,9 +31,7 @@ const EditProfilePage = async () => {
 
   if (userType !== User.Center) return <p>شما به این بخش دسترسی ندارید</p>;
 
-
-  return <CenterServicesView />
-
+  return <CenterServicesView />;
 };
 
-export default EditProfilePage;
+export default AvailableServicesPage;

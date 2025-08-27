@@ -17,6 +17,7 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 
 import { ICONS } from "@/constants/icons";
 import { MAX_DESCRIPTION_LENGTH, ReceiveTurnSchema } from "@/constants/schemas";
+import { User } from "@/constants/enums/user";
 
 interface ConfirmationStageProps {
   handlePrevious: () => void;
@@ -33,7 +34,7 @@ export const ConfirmationStage = ({
   onComplete,
   handlePrevious,
 }: ConfirmationStageProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
   const {
     control,
@@ -41,20 +42,19 @@ export const ConfirmationStage = ({
     handleSubmit,
   } = useFormContext<z.infer<typeof ReceiveTurnSchema>>();
 
-  console.log(errors);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
     PaymentMethod.Cash
   );
 
   const onSubmit = async (values: z.infer<typeof ReceiveTurnSchema>) => {
     try {
-      if (!user) return;
+      if (!userInfo || User.Patient !== userInfo.userType) return;
 
       const res = await createReserveTime({
         doctorShiftId: values.shiftId,
         centerId: values.centerId,
         doctorTimeId: values.timeId,
-        patientId: user.personalInfo.id,
+        patientId: userInfo.user.personalInfo.id,
         date: values.date,
         description: values.description ?? undefined,
       });

@@ -17,7 +17,7 @@ import { EditProfileSchema } from "@/constants/schemas";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 export const EditPatientProfileView = () => {
-  const user = useAppLocalStorageStore((s) => s.user);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   // TODO: Receive User data and fill the defaultValues
   const form = useForm<z.infer<typeof EditProfileSchema>>({
     defaultValues: {

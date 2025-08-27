@@ -71,7 +71,7 @@ export const Filter = () => {
   return (
     <form
       onSubmit={handleSearch}
-      className="flex items-start gap-2 lg:max-w-xs"
+      className="w-full flex items-start gap-2 lg:max-w-xs"
     >
       <AutocompleteCustom
         disabled={isLoading}

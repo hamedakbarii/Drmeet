@@ -3,23 +3,25 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { deleteCenterService } from "../../../services";
+import { deleteAvailableService } from "../../../services";
 import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 
-import { useCenterServicesCtx } from "../../context/centerServices";
+import { useAvailableServicesCtx } from "../../context/availableServices";
+import { AddService } from "./addService";
+import { EditService } from "./editService";
 
 import { ICONS } from "@/constants/icons";
 
 export const Actions = () => {
   const {
-    states: { isLoading, selectedCenterService, centerService },
-    actions: { setSelectedCenterService, setCenterService },
+    states: { isLoading, selectedAvailableService, availableService },
+    actions: { setSelectedAvailableService, setAvailableService },
     handlers: { getServices, getServiceById },
-  } = useCenterServicesCtx();
+  } = useAvailableServicesCtx();
 
   const [actions, setActions] = useState({
     add: false,
@@ -28,18 +30,18 @@ export const Actions = () => {
   const confirm = useConfirm();
 
   const handleRemove = async () => {
-    if (!selectedCenterService) return;
+    if (!selectedAvailableService) return;
 
     await confirm({
-      description: "آیا از حذف این مقاله مطمئنید؟",
+      description: "آیا از حذف این خدمت مطمئنید؟",
     }).then(async () => {
-      const res = await deleteCenterService(selectedCenterService.id);
+      const res = await deleteAvailableService(selectedAvailableService.id);
       if (!res) return;
 
       const { message } = res;
       toast.success(message);
       getServices();
-      setSelectedCenterService(null);
+      setSelectedAvailableService(null);
     });
   };
 
@@ -58,7 +60,7 @@ export const Actions = () => {
         <ICONS.Edit
           className={cn(
             "size-5",
-            selectedCenterService && !isLoading && "text-sky-600"
+            selectedAvailableService && !isLoading && "text-sky-600"
           )}
         />
       ),
@@ -66,7 +68,7 @@ export const Actions = () => {
         setActions((prev) => ({ ...prev, edit: true }));
         getServiceById();
       },
-      disabled: !selectedCenterService || isLoading,
+      disabled: !selectedAvailableService || isLoading,
     },
     {
       label: "حذف",
@@ -74,12 +76,12 @@ export const Actions = () => {
         <ICONS.Remove
           className={cn(
             "size-5",
-            selectedCenterService && !isLoading && "text-rose-600 "
+            selectedAvailableService && !isLoading && "text-rose-600 "
           )}
         />
       ),
       onClick: handleRemove,
-      disabled: !selectedCenterService || isLoading,
+      disabled: !selectedAvailableService || isLoading,
     },
     {
       label: "بازنشانی",
@@ -88,7 +90,7 @@ export const Actions = () => {
           className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
         />
       ),
-      onClick: getServices,
+      onClick: () => getServices(true),
       disabled: isLoading,
     },
   ];
@@ -108,30 +110,30 @@ export const Actions = () => {
         </ButtonUI>
       ))}
 
-      {/* {actions.add && (
-        <AddCenterService
+      {actions.add && (
+        <AddService
           onClose={() => {
             setActions((prev) => ({
               ...prev,
               add: false,
             }));
-            setSelectedCenterService(null);
+            setSelectedAvailableService(null);
           }}
         />
       )}
 
-      {actions.edit && centerService && (
-        <EditCenterService
+      {actions.edit && availableService && (
+        <EditService
           onClose={() => {
             setActions((prev) => ({
               ...prev,
               edit: false,
             }));
-            setSelectedCenterService(null);
-            setCenterService(null);
+            setSelectedAvailableService(null);
+            setAvailableService(null);
           }}
         />
-      )} */}
+      )}
     </div>
   );
 };

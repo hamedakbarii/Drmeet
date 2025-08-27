@@ -3,7 +3,7 @@ import { IStoreData } from "./IStoreData";
 import { IAppSetting } from "./IAppSetting";
 
 export interface IAppLocalStorageStoreState {
-  user: IGetUserDetailResponse["user"] | null;
+  userInfo: IGetUserDetailResponse | null;
   appSetting: IAppSetting | null;
   data: IStoreData;
 }

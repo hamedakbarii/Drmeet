@@ -11,7 +11,6 @@ import { numberCheck } from "@/lib/numberCheck";
 import { createDoctorShift } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { TimePickerUI } from "@/common/ui/timePickerUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -51,8 +50,7 @@ const shiftActivityStatusOptions = [
 ];
 
 export const AddShift = ({ onClose }: AddShiftProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedShift },
     handlers: { getShifts },
@@ -76,7 +74,7 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
 
   const onSubmit = async (values: z.infer<typeof AddShiftSchema>) => {
     try {
-      if (!user || userType !== User.Doctor)
+      if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -198,6 +196,7 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
                     requierd
                     fullWidth
                     selectOption={shiftActivityStatusOptions}
+                    label="وضعیت"
                     value={
                       shiftActivityStatusOptions.find(
                         (o) => o.value === field.value.toString()
@@ -209,8 +208,6 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
 
                       return field.onChange(+o.value as ShiftActivityStatus);
                     }}
-                    label="وضعیت"
-                    required
                   />
                 )}
               />

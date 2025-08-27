@@ -17,7 +17,7 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { getCenters } from "@/common/services";
 
 export const DoctorEditProfileSection = () => {
-  const user = useAppLocalStorageStore((s) => s.user);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     data: { centers },
     dispatchCenters,

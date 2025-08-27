@@ -7,5 +7,5 @@ export type IAppLocalStorageStoreActions = {
   dispatchCenters: (centers: IGetCenterResponse["list"] | null) => void;
   dispatchProvinces: (provinces: IGetIranProvinceResponse[] | null) => void;
   dispatchExpertises: (expertises: IGetExpertisesResponse[] | null) => void;
-  dispatchUser: (user: IGetUserDetailResponse["user"] | null) => void;
+  dispatchUserInfo: (user: IGetUserDetailResponse | null) => void;
 };

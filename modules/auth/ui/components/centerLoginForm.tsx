@@ -27,7 +27,7 @@ import { ICONS } from "@/constants/icons";
 
 export const CenterLoginForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
-  const { dispatchUser } = useAppLocalStorageStore((s) => s);
+  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
     control,
     formState: { errors },
@@ -51,7 +51,6 @@ export const CenterLoginForm = () => {
 
   const [check, setCheck] = useState<boolean | null>(null);
 
-  console.log(errors);
   const handleRefresh = () => {
     setCheck(null);
     resetField("captcha");
@@ -66,8 +65,6 @@ export const CenterLoginForm = () => {
 
       const controller = new AbortController();
       abortControllerRef.current = controller;
-
-      console.log("CALLED!!");
 
       startTransition(async () => {
         const res = await CenterLogin(
@@ -95,7 +92,7 @@ export const CenterLoginForm = () => {
 
         const userInfo = userInfoRes.data;
 
-        dispatchUser(userInfo.user);
+        dispatchUserInfo(userInfo);
         dispatchUserType(userInfo.userType);
 
         const redirectUrl = searchParams.get("redirectUrl");

@@ -3,13 +3,14 @@ import * as z from "zod";
 
 import { validateNationalCode } from "@/lib/validateNationalCode";
 import { phoneNumberValidator } from "@/lib/phoneNumberValidator";
+import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 import { Gender } from "../types";
-import { toPersianDigits } from "@/lib/dateTimeHelper";
-import { ShiftStatus } from "../enums/shiftStatus";
 import { ShiftActivityStatus } from "../enums/shiftActivityStatus";
-import { ShiftType } from "../enums/shiftType";
 import { PatientTypes } from "../enums/patientTypes";
+import { Status } from "../enums/status";
+import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
+import { PictureTypes } from "../enums/pictureTypes";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -30,8 +31,6 @@ const RespondCommentSchema = z.object({
 const LoginPatientSchema = z
   .object({
     username: z.string().min(1, "نام کاربری خود را وارد کنید"),
-    // .max(10, "نام کاربری باید ده رقمی باشد"),
-    // .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
 
     password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
     patientType: z.nativeEnum(PatientTypes),
@@ -549,14 +548,20 @@ const EditSliderSchema = z.object({
     .min(1, "عنوان الزامیست")
     .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
   imagePath: z
-    .instanceof(File)
+    .instanceof(File, {
+      message: "تصویر الزامیست",
+    })
     .and(
       z.object({
         preview: z.string(),
         base64: z.string(),
       })
     )
-    .or(z.string()),
+    .or(
+      z.string({
+        message: "تصویر الزامیست",
+      })
+    ),
 });
 
 const ReceiveTurnSchema = z.object({
@@ -589,6 +594,48 @@ const ReceiveTurnSchema = z.object({
     .nullable(),
 });
 
+const AddCenterServiceSchema = z.object({
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
+  status: z.nativeEnum(Status),
+});
+
+const CenterGeneralInfoSchema = z.object({
+  faxNumber: z.string().optional(),
+  email: z.string().optional(),
+  webSite: z.string().optional(),
+  address: z.string().optional(),
+  phone: z.array(z.string()).optional(),
+  phoneNumber: z.string().optional(),
+  description: z.string().optional(),
+  bio: z.string().optional(),
+  dateOfEstablishment: z.custom<DayValue>().optional(),
+});
+
+const CenterPictureSchema = z.object({
+  picture: z
+    .instanceof(File, {
+      message: "تصویر الزامیست",
+    })
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+      })
+    )
+    .or(
+      z.string({
+        message: "تصویر الزامیست",
+      })
+    ),
+  pictureType: z.nativeEnum(PictureTypes, {
+    message: "نوع تصویر را انتخاب کنید",
+  }),
+});
+
 export {
   RespondCommentSchema,
   LoginPatientSchema,
@@ -610,4 +657,7 @@ export {
   EditDoctorProfileSchema,
   ReceiveTurnSchema,
   CenterRegisterSchema,
+  AddCenterServiceSchema,
+  CenterGeneralInfoSchema,
+  CenterPictureSchema,
 };

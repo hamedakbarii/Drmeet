@@ -17,13 +17,13 @@ import { IAddBlogBody } from "./models/IAddBlogBody";
 import { IEditBlogBody } from "./models/IEditBlogBody";
 import { IAddSliderBody } from "./models/IAddSliderBody";
 import { IEditSliderBody } from "./models/IEditSliderBody";
-import { IGetDoctorTariffsParams } from "../../../common/services/models/IGetDoctorTariffsParams";
-import { IGetDoctorTariffsResponse } from "../../../common/services/models/IGetDoctorTariffsResponse";
-import { IGetCenterServicesParams } from "./models/IGetCenterServicesParams";
-import { IGetCenterServicesResponse } from "./models/IGetCenterServicesResponse";
-import { ICreateCenterServicesBody } from "./models/ICreateCenterServicesBody";
+import { IGetAvailableServicesParams } from "./models/IGetAvailableServicesParams";
+import { IGetAvailableServicesResponse } from "./models/IGetAvailableServicesResponse";
+import { ICreateAvailableServicesBody } from "./models/ICreateAvailableServicesBody";
+import { IEditAvailableServicesBody } from "./models/IEditAvailableServicesBody";
+import { IGetAvailableServiceByIdResponse } from "./models/IGetAvailableServiceByIdResponse";
+import { IEditCenterGeneralInfoBody } from "./models/IEditCenterGeneralInfoBody";
 import { IEditCenterServicesBody } from "./models/IEditCenterServicesBody";
-import { IGetCenterServiceByIdResponse } from "./models/IGetCenterServiceByIdResponse";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -329,9 +329,9 @@ const deleteSlider = async (id: string) => {
   }
 };
 
-const getCenterServices = async (params: IGetCenterServicesParams) => {
+const getAvailableServices = async (params: IGetAvailableServicesParams) => {
   try {
-    const res = await customAxios.get<IResBase<IGetCenterServicesResponse>>(
+    const res = await customAxios.get<IResBase<IGetAvailableServicesResponse>>(
       "ServicesAvailables/GetServicesAvailables",
       { params }
     );
@@ -346,11 +346,11 @@ const getCenterServices = async (params: IGetCenterServicesParams) => {
   }
 };
 
-const getCenterServiceById = async (id: string) => {
+const getAvailableServiceById = async (id: string) => {
   try {
-    const res = await customAxios.get<IResBase<IGetCenterServiceByIdResponse>>(
-      `ServicesAvailables/GetServicesAvailables/${id}`
-    );
+    const res = await customAxios.get<
+      IResBase<IGetAvailableServiceByIdResponse>
+    >(`ServicesAvailables/GetServicesAvailable/${id}`);
 
     if (!res || !res.data) return;
 
@@ -362,11 +362,15 @@ const getCenterServiceById = async (id: string) => {
   }
 };
 
-const createCenterService = async (body: ICreateCenterServicesBody) => {
+const createAvailableService = async (
+  body: ICreateAvailableServicesBody,
+  config?: AxiosRequestConfig<any> | undefined
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "ServicesAvailables/CreateServicesAvailable",
-      body
+      body,
+      config
     );
 
     if (!res || !res.data) return;
@@ -377,11 +381,15 @@ const createCenterService = async (body: ICreateCenterServicesBody) => {
   }
 };
 
-const editCenterService = async (body: IEditCenterServicesBody) => {
+const editAvailableService = async (
+  body: IEditAvailableServicesBody,
+  config?: AxiosRequestConfig<any> | undefined
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "ServicesAvailables/EditServicesAvailable",
-      body
+      body,
+      config
     );
 
     if (!res || !res.data) return;
@@ -392,7 +400,7 @@ const editCenterService = async (body: IEditCenterServicesBody) => {
   }
 };
 
-const deleteCenterService = async (id: string) => {
+const deleteAvailableService = async (id: string) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `ServicesAvailables/DeleteServicesAvailable/${id}`
@@ -403,6 +411,38 @@ const deleteCenterService = async (id: string) => {
     return res.data;
   } catch (error) {
     console.log("ERROR_IN_DELETING_CENTER_SERVICES", error);
+  }
+};
+
+const editCenterGeneralInfo = async (
+  body: IEditCenterGeneralInfoBody,
+  config?: AxiosRequestConfig<any> | undefined
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/UpdateGeneral",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITTING_CENTER_GENERAL_INFO", error);
+  }
+};
+
+const editCenterServices = async (body: IEditCenterServicesBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/UpdateServicesAvailable",
+      body
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_UPDATING_CENTER_SERVICES", error);
   }
 };
 
@@ -422,9 +462,11 @@ export {
   createSlider,
   editSlider,
   deleteSlider,
-  getCenterServices,
-  getCenterServiceById,
-  createCenterService,
-  editCenterService,
-  deleteCenterService,
+  getAvailableServices,
+  getAvailableServiceById,
+  createAvailableService,
+  editAvailableService,
+  deleteAvailableService,
+  editCenterGeneralInfo,
+  editCenterServices,
 };

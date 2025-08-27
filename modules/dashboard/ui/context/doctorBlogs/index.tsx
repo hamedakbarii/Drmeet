@@ -4,7 +4,6 @@ import { createContext, useContext, useState } from "react";
 
 import { getDoctorBlogs } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { ICtxValue } from "./interface";
 import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
@@ -13,8 +12,7 @@ import { User } from "@/constants/enums/user";
 const DoctorBlogsCtx = createContext<ICtxValue | null>(null);
 
 const DoctorBlogsProvider = ({ children }: { children: React.ReactNode }) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [isLoading, setIsLoading] = useState(false);
   const [doctorBlogsList, setDoctorBlogsList] =
@@ -26,7 +24,7 @@ const DoctorBlogsProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getBlogs = async () => {
     try {
-      if (!user || userType !== User.Doctor)
+      if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -35,7 +33,7 @@ const DoctorBlogsProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedDoctorBlog(null);
 
       const data = await getDoctorBlogs({
-        DoctorId: user.personalInfo.id,
+        DoctorId: userInfo.user.personalInfo.id,
         PageNumber: pageNumber,
         PageSize: 10,
       });

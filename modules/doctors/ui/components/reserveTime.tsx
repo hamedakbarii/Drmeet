@@ -12,17 +12,17 @@ interface ReserveTimeProps {
 }
 
 export const ReserveTime = ({ doctorId }: ReserveTimeProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [showLogInModal, setShowLogInModal] = useState(false);
 
   const handleReserveTime = () => {
-    if (!user) return setShowLogInModal(true);
+    if (!userInfo) return setShowLogInModal(true);
   };
 
   return (
     <>
-      {user ? (
+      {userInfo ? (
         <Link href={`/receive-turn/${doctorId}`} replace>
           <ButtonUI className="!bg-green-600 hover:!bg-green-500 !text-base !px-4 !py-2 !rounded-xl !mt-5">
             دریافت نوبت

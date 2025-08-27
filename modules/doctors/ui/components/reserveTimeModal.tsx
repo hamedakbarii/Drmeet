@@ -19,13 +19,13 @@ interface ReserveTimeProps {
 }
 
 export const ReserveTimeModal = ({ doctor }: ReserveTimeProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [reserveTime, setReserveTime] = useState(false);
   const [showLogInModal, setShowLogInModal] = useState(false);
 
   const handleReserveTime = () => {
-    if (!user) return setShowLogInModal(true);
+    if (!userInfo) return setShowLogInModal(true);
 
     return setReserveTime(true);
   };

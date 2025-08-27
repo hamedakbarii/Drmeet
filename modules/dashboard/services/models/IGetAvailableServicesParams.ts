@@ -1,4 +1,4 @@
-export interface IGetCenterServicesParams {
+export interface IGetAvailableServicesParams {
   Title?: string;
   Status: boolean;
   PageNumber?: number;

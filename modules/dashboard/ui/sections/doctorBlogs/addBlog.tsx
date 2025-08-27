@@ -9,7 +9,6 @@ import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { createBlog } from "../../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
@@ -40,8 +39,7 @@ const tagOptions = tags.map((t, index) => ({
 }));
 
 export const AddBlog = ({ onClose }: AddBlogProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     handlers: { getBlogs },
   } = useDoctorBlogsCtx();
@@ -63,7 +61,7 @@ export const AddBlog = ({ onClose }: AddBlogProps) => {
 
   const onSubmit = (values: z.infer<typeof AddBlogSchema>) => {
     try {
-      if (!user || userType !== User.Doctor)
+      if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );

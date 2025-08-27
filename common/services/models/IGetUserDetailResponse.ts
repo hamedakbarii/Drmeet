@@ -27,6 +27,57 @@ export type IDoctorPersonalInfo = {
   email: string | null;
 };
 
+export type ICenterInfo = {
+  id: string;
+  name: string;
+  type: string | null;
+  centerId: string | null;
+  cityId: string;
+  provinceId: string;
+  region: string;
+  bio: string | null;
+  dateOfEstablishment: string | null;
+  adminName: string;
+  phoneNumber: string | null;
+  phone: string[] | null;
+  faxNumber: string | null;
+  email: string | null;
+  webSite: string | null;
+  address: string | null;
+  licenses: string | null;
+  description: string | null;
+  picture: string | null;
+  servicesAvailable: string | null;
+  contractedBasicInsurances: string | null;
+  contractedSupplementalInsurances: string | null;
+  centerDepartment: string | null;
+};
+
+export type IAdminInfo = {
+  id: string;
+  name: string;
+  type: string | null;
+  centerId: string | null;
+  cityId: string;
+  provinceId: string;
+  region: string;
+  bio: string | null;
+  dateOfEstablishment: string | null;
+  adminName: string;
+  phoneNumber: string | null;
+  phone: string[] | null;
+  faxNumber: string | null;
+  email: string | null;
+  webSite: string | null;
+  address: string | null;
+  licenses: string | null;
+  description: string | null;
+  picture: string | null;
+  servicesAvailable: string | null;
+  contractedBasicInsurances: string | null;
+  contractedSupplementalInsurances: string | null;
+  centerDepartment: string | null;
+};
 interface ICenter {
   id: string;
   name: string;
@@ -45,4 +96,12 @@ export type IGetUserDetailResponse =
   | {
       userType: User.Doctor;
       user: IUserInfo<IDoctorPersonalInfo>;
+    }
+  | {
+      userType: User.Center;
+      user: ICenterInfo;
+    }
+  | {
+      userType: User.Admin;
+      user: ICenterInfo;
     };

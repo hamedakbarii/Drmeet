@@ -11,7 +11,7 @@ export type IAppLocalStorageStore = IAppLocalStorageStoreState &
   IAppLocalStorageStoreActions;
 
 const defaultInitState: IAppLocalStorageStoreState = {
-  user: null,
+  userInfo: null,
   appSetting: null,
   data: {
     centers: null,
@@ -46,7 +46,8 @@ export const createAppLocalStorageStore = (
             ...state,
             data: { ...state.data, centers },
           })),
-        dispatchUser: (user) => set((state) => ({ ...state, user })),
+        dispatchUserInfo: (userInfo) =>
+          set((state) => ({ ...state, userInfo })),
       }),
 
       {
