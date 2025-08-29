@@ -24,6 +24,14 @@ import { IEditAvailableServicesBody } from "./models/IEditAvailableServicesBody"
 import { IGetAvailableServiceByIdResponse } from "./models/IGetAvailableServiceByIdResponse";
 import { IEditCenterGeneralInfoBody } from "./models/IEditCenterGeneralInfoBody";
 import { IEditCenterServicesBody } from "./models/IEditCenterServicesBody";
+import { IEditCenterDepartmentsBody } from "./models/IEditCenterDepartmentsBody";
+import { IEditCenterPictureBody } from "./models/IEditCenterPictureBody";
+import { IEditCenterLocationBody } from "./models/IEditCenterLocationBody";
+import { IGetDoctorTariffsResponse } from "./models/IGetDoctorTariffsResponse";
+import { IGetDoctorTariffsByIdResponse } from "./models/IGetDoctorTariffsByIdResponse";
+import { ICreateDoctorTariffBody } from "./models/ICreateDoctorTariffBody";
+import { IEditDoctorTariffBody } from "./models/IEditDoctorTariffBody";
+import { IGetDoctorTariffsParams } from "./models/IGetDoctorTariffsParams";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -446,6 +454,137 @@ const editCenterServices = async (body: IEditCenterServicesBody) => {
   }
 };
 
+const editCenterDepartments = async (body: IEditCenterDepartmentsBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/CreateCenterDepartment",
+      body
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_DEPARTMENTS", error);
+  }
+};
+
+const editCenterPicture = async (body: IEditCenterPictureBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/UpdatePicture",
+      body
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_PICTURE", error);
+  }
+};
+
+const editCenterLocation = async (body: IEditCenterLocationBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/EditLocationCenter",
+      body
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_LOCATION", error);
+  }
+};
+
+const getDoctorTariffs = async (params: IGetDoctorTariffsParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorTariffsResponse>>(
+      "DoctorTariffs/GetDoctorTariffs",
+      { params }
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_TARIFFS", error);
+  }
+};
+
+const getDoctorTariffsById = async (id: string) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorTariffsByIdResponse>>(
+      `DoctorTariffs/GetDoctorTariff/${id}`
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_TARIFFS", error);
+  }
+};
+
+const createDoctorTariff = async (body: ICreateDoctorTariffBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorTariffs/CreateDoctorTariff",
+      body,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_TARIFF", error);
+  }
+};
+
+const editDoctorTariff = async (body: IEditDoctorTariffBody) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorTariffs/EditDoctorTariff",
+      body,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_TARIFF", error);
+  }
+};
+
+const deleteDoctorTariff = async (id: string) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `DoctorTariffs/DeleteDoctorTariff/${id}`,
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_TARIFF", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -469,4 +608,12 @@ export {
   deleteAvailableService,
   editCenterGeneralInfo,
   editCenterServices,
+  editCenterDepartments,
+  editCenterPicture,
+  editCenterLocation,
+  getDoctorTariffs,
+  getDoctorTariffsById,
+  createDoctorTariff,
+  editDoctorTariff,
+  deleteDoctorTariff,
 };

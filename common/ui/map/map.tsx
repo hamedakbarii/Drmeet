@@ -13,7 +13,7 @@ import { icon, LatLng, LatLngExpression } from "leaflet";
 import L from "leaflet";
 import toast from "react-hot-toast";
 
-import { ButtonUI } from "./buttonUI";
+import { ButtonUI } from "../buttonUI";
 
 import "leaflet/dist/leaflet.css";
 
@@ -134,14 +134,14 @@ export default function Map({
       </MapContainer>
 
       {showLocationControlButton && (
-        <>
+        <div className="flex items-center gap-2 absolute right-2 top-2">
           <ButtonUI type="button" onClick={handleUserCurrentLocation}>
-            Current Location
+            مکان فعلی
           </ButtonUI>
           <ButtonUI type="button" onClick={handleSelectedFromMap}>
-            Select Manually
+            انتخاب دستی
           </ButtonUI>
-        </>
+        </div>
       )}
     </>
   );

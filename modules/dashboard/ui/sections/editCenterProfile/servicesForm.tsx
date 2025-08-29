@@ -13,10 +13,11 @@ import { useCenterServicesCtx } from "../../context/centerServices";
 import { CenterServicesSection } from "../centerServices";
 
 import { User } from "@/constants/enums/user";
+import { getUserDetail } from "@/common/services";
 
-export const CenterServicesForm = () => {
+export const ServicesForm = () => {
   const router = useRouter();
-  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
     states: { isLoading, selectedServices },
     actions: { setIsLoading },
@@ -24,26 +25,28 @@ export const CenterServicesForm = () => {
 
   const { onSubmit } = useAbortableSubmit(
     async () => {
-      try {
-        if (!userInfo || userInfo.userType !== User.Center)
-          return console.error(
-            "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-          );
+      if (!userInfo || userInfo.userType !== User.Center)
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        );
 
-        if (selectedServices.length === 0) return;
+      if (selectedServices.length === 0) return;
 
-        const res = await editCenterServices({
-          centerId: userInfo.user.id,
-          servicesAvailableId: selectedServices,
-        });
-        if (!res) return;
+      const res = await editCenterServices({
+        centerId: userInfo.user.id,
+        servicesAvailableId: selectedServices,
+      });
+      if (!res) return;
 
-        const { message } = res;
+      const { message } = res;
+      const userDetail = await getUserDetail();
+      if (!userDetail) return null;
 
-        return message;
-      } catch (error) {
-        console.log("ERROR_IN_SUBMITTING_CENTER_SERVICES", error);
-      }
+      const { data } = userDetail;
+
+      dispatchUserInfo(data);
+
+      return message;
     },
     (message) => {
       if (typeof message === "string") toast.success(message);

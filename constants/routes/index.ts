@@ -78,6 +78,11 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       icon: ICONS.House,
     },
     {
+      href: "/dashboard/doctor-tariff",
+      label: "تعرفه پزشک",
+      icon: ICONS.Coins,
+    },
+    {
       href: "/dashboard/center-services",
       label: "خدمات مرکز",
       icon: ICONS.Services,
@@ -94,16 +99,7 @@ const authRoutes: string[] = ["/login/*", "/register/*", "/forgotPassword"];
 
 const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*"];
 
-// TODO: Modify Admin Routes
 const privateRoutes: Record<User, string[]> = {
-  // [User.ADMIN]: [
-  //   "/dashboard/*",
-  //   "/consultations/*",
-  //   "/edit-profile/*",
-  //   "/medical-files/*",
-  //   "/reception-records/*",
-  //   "/reserved-times/*",
-  // ],
   [User.None]: [],
   [User.Doctor]: [
     "/dashboard",
@@ -113,9 +109,10 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/sliders/*",
     "/receive-turn/*",
   ],
-  [User.Admin]: ["/dashboard", "/dashboard/center-services/*"],
+  [User.Admin]: ["/dashboard", "/dashboard/available-services/*"],
   [User.Center]: [
     "/dashboard",
+    "/dashboard/doctor-tariff/*",
     "/dashboard/center-services/*",
     "/dashboard/edit-profile/*",
   ],

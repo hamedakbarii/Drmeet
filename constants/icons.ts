@@ -80,6 +80,8 @@ import {
   Minimize,
   Undo,
   CreditCard,
+  Check,
+  Coins,
 } from "lucide-react";
 
 export const ICONS = {
@@ -138,14 +140,15 @@ export const ICONS = {
   ChevronLast,
   AuthCheck: ShieldUser,
   Dashboard: LayoutDashboard,
-  Check: SquareCheckBig,
+  SquareCheck: SquareCheckBig,
+  Check,
   Square,
   CalendarClock,
   ConfirmCheck: BadgeCheck,
   ChevronDown,
   ChevronUp,
   Settings,
-  Services:BriefcaseMedical,
+  Services: BriefcaseMedical,
   Add: CirclePlus,
   MoreVertical: EllipsisVertical,
   MoreHorizontal: Ellipsis,
@@ -164,4 +167,5 @@ export const ICONS = {
   Windowed: Minimize,
   Undo,
   CreditCard,
+  Coins,
 };

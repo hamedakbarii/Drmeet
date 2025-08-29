@@ -6,12 +6,15 @@ import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 import { GeneralInfoForm } from "./generalInfoForm";
 
 import { CenterProfile } from "@/constants/enums/centerProfile";
-import { CenterServicesForm } from "./centerServicesForm";
 import { CenterServicesProvider } from "../../context/centerServices";
+import { ServicesForm } from "./servicesForm";
+import { DepartmentForm } from "./departmentForm";
+import { PictureForm } from "./pictureForm";
+import { LocationForm } from "./locationForm";
 
 export const EditCenterProfileSection = () => {
   const {
-    states: { tab },
+    states: { tab, isLoading },
     actions: { setTab },
   } = useEditCenterProfileCtx();
 
@@ -20,10 +23,19 @@ export const EditCenterProfileSection = () => {
       case CenterProfile.GeneralInfo:
         return <GeneralInfoForm />;
 
-      case CenterProfile.CenterServices:
+      case CenterProfile.Picture:
+        return <PictureForm />;
+
+      case CenterProfile.Location:
+        return <LocationForm />;
+
+      case CenterProfile.Department:
+        return <DepartmentForm />;
+
+      case CenterProfile.Services:
         return (
           <CenterServicesProvider>
-            <CenterServicesForm />
+            <ServicesForm />
           </CenterServicesProvider>
         );
 
@@ -60,14 +72,38 @@ export const EditCenterProfileSection = () => {
         variant="scrollable"
         scrollButtons="auto"
       >
-        <Tab label="اطلاعات پایه" value={CenterProfile.GeneralInfo} />
-        <Tab label="تصویر" value={CenterProfile.Picture} />
-        <Tab label="آدرس" value={CenterProfile.CenterLocation} />
-        <Tab label="بخش" value={CenterProfile.CenterDepartment} />
-        <Tab label="بیمه" value={CenterProfile.ContractedBasicInsurances} />
-        <Tab label="بیمه تکمیلی" value={CenterProfile.SupplementInsurances} />
-        <Tab label="خدمات" value={CenterProfile.CenterServices} />
-        <Tab label="لایسنس" value={CenterProfile.Licences} />
+        <Tab
+          disabled={isLoading}
+          label="اطلاعات پایه"
+          value={CenterProfile.GeneralInfo}
+        />
+        <Tab disabled={isLoading} label="تصویر" value={CenterProfile.Picture} />
+        <Tab disabled={isLoading} label="آدرس" value={CenterProfile.Location} />
+        <Tab
+          disabled={isLoading}
+          label="بخش"
+          value={CenterProfile.Department}
+        />
+        <Tab
+          disabled={isLoading}
+          label="بیمه"
+          value={CenterProfile.ContractedBasicInsurances}
+        />
+        <Tab
+          disabled={isLoading}
+          label="بیمه تکمیلی"
+          value={CenterProfile.SupplementInsurances}
+        />
+        <Tab
+          disabled={isLoading}
+          label="خدمات"
+          value={CenterProfile.Services}
+        />
+        <Tab
+          disabled={isLoading}
+          label="لایسنس"
+          value={CenterProfile.Licences}
+        />
       </Tabs>
 
       {renderContent()}

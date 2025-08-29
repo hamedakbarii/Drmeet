@@ -47,7 +47,7 @@ export const GeneralInfoForm = () => {
       description: "",
       email: "",
       faxNumber: "",
-      phone: [],
+      phone: "",
       phoneNumber: "",
       webSite: "",
       dateOfEstablishment: null,
@@ -55,28 +55,6 @@ export const GeneralInfoForm = () => {
     resolver: zodResolver(CenterGeneralInfoSchema),
   });
   const router = useRouter();
-
-  const phoneArray = watch("phone");
-  const [currentPhone, setCurrentPhone] = useState("");
-  const [phoneFieldError, setPhoneFieldError] = useState("");
-
-  const handleAddPhone = () => {
-    if (!phoneArray) return;
-    const exist = phoneArray.find((p) => p === currentPhone);
-    if (!exist) {
-      setValue("phone", [...(phoneArray || []), currentPhone]);
-      return setCurrentPhone("");
-    }
-
-    return setPhoneFieldError("این شماره قبلاً به لیست اضافه شده است");
-  };
-
-  const handleRemovePhone = (phone: string) => {
-    if (!phoneArray) return;
-    const filteredArray = phoneArray.filter((p) => p !== phone);
-
-    setValue("phone", filteredArray);
-  };
 
   const { onSubmit } = useAbortableSubmit(
     async (values: z.infer<typeof CenterGeneralInfoSchema>) => {
@@ -103,7 +81,7 @@ export const GeneralInfoForm = () => {
         description: values.description ? values.description : undefined,
         email: values.email ? values.email : undefined,
         faxNumber: values.faxNumber ? values.faxNumber : undefined,
-        phone: values.phone?.length ? values.phone : undefined,
+        phone: values.phone ? [values.phone] : undefined,
         phoneNumber: values.phoneNumber ? values.phoneNumber : undefined,
         webSite: values.webSite ? values.webSite : undefined,
         dateOfEstablishment,
@@ -138,7 +116,7 @@ export const GeneralInfoForm = () => {
     setValue("description", user.description || "");
     setValue("email", user.email || "");
     setValue("faxNumber", user.faxNumber || "");
-    setValue("phone", user.phone || []);
+    setValue("phone", user.phone || "");
     setValue("phoneNumber", user.phoneNumber || "");
     setValue("webSite", user.webSite || "");
     if (user.dateOfEstablishment) {
@@ -217,52 +195,20 @@ export const GeneralInfoForm = () => {
             />
           )}
         />
-
-        <div className="md:col-span-2 lg:col-span-3 xl:col-span-2 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <div className="relative">
-              <TextFieldUI
-                value={currentPhone}
-                label="تلفن"
-                inputProps={{
-                  maxLength: 11,
-                }}
-                onChange={(v) => {
-                  numberCheck(v, setCurrentPhone);
-                  setPhoneFieldError("");
-                }}
-              />
-              <button
-                disabled={currentPhone.length !== 11 || isLoading}
-                type="button"
-                className="cursor-pointer absolute left-2 top-1/2 -translate-y-1/2 text-green-600 hover:text-green-500 disabled:text-gray-300 disabled:hover:text-gray-300 transition-colors duration-300"
-                onClick={handleAddPhone}
-              >
-                <ICONS.Add />
-              </button>
-            </div>
-            {!!phoneFieldError && (
-              <p className="text-rose-600 mr-1">{phoneFieldError}</p>
-            )}
-          </div>
-          <div className="w-full overflow-x-auto flex flex-nowrap items-center gap-2 border border-gray-400 rounded-sm lg:col-span-2 xl:col-span-1 min-h-10 max-h-fit px-2">
-            {phoneArray?.map((phone) => (
-              <div
-                key={phone}
-                className="relative w-[150px] px-2 py-1 rounded-sm flex items-center bg-gray-100 h-fit"
-              >
-                <p className="text-center text-sm w-full pl-6">{phone}</p>
-                <button
-                  type="button"
-                  onClick={() => handleRemovePhone(phone)}
-                  className="cursor-pointer absolute left-2 top-1/2 -translate-y-1/2 text-rose-600 hover:text-rose-500 transition-colors duration-300"
-                >
-                  <ICONS.Close className="size-5" />
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Controller
+          control={control}
+          name="phone"
+          render={({ field }) => (
+            <TextFieldUI
+              {...field}
+              label="تلفن"
+              inputProps={{
+                maxLength: 11,
+              }}
+              onChange={(v) => numberCheck(v, field.onChange)}
+            />
+          )}
+        />
 
         <div className="md:col-span-2 lg:col-span-3 xl:col-span-4">
           <Controller

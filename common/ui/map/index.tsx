@@ -1,25 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LatLngExpression } from "leaflet";
 import dynamic from "next/dynamic";
 
-// TODO: Make a reusable component
-
-const Map = dynamic(() => import("@/common/ui/map"), {
+const Map = dynamic(() => import("@/common/ui/map/map"), {
   ssr: false,
-  loading: () => <p>Loading...</p>,
+  loading: () => <p>درحال دریافت اطلاعات...</p>,
 });
 
-interface MapProviderProps {
+interface MapUIProps {
   coordination: LatLngExpression;
+  onChange?: (cords: LatLngExpression | null) => void;
 }
 
-export const MapProvider = ({ coordination }: MapProviderProps) => {
+export const MapUI = ({ coordination, onChange }: MapUIProps) => {
   const [location, setLocation] = useState<LatLngExpression>(coordination);
 
   const [currentLocation, setCurrentLocation] =
     useState<LatLngExpression | null>(location);
+
+  useEffect(() => {
+    onChange?.(currentLocation);
+  }, [currentLocation]);
 
   return (
     <Map
@@ -27,6 +30,7 @@ export const MapProvider = ({ coordination }: MapProviderProps) => {
       currentLocation={currentLocation}
       onLocationChange={setLocation}
       onCurrentLocationChange={setCurrentLocation}
+      showLocationControlButton
     />
   );
 };

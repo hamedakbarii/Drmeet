@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { MapProvider } from "@/common/providers/mapProvider";
+import { MapUI } from "@/common/ui/map";
 
 import { ReserveTime } from "./reserveTime";
 
@@ -89,7 +89,7 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
 
       {/* TODO: Add Map */}
       <div className="flex h-[300px] z-0">
-        <MapProvider
+        <MapUI
           coordination={{
             lat: doctor.gender || 1,
             lng: doctor.gender || 2,

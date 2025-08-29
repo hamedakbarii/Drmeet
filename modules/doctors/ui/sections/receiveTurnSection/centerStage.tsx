@@ -31,8 +31,6 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
     return setValue("centerId", id);
   };
 
-  console.log(doctor)
-
   const isDisabled = !centerId;
 
   return (

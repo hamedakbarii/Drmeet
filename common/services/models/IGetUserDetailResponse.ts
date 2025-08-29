@@ -39,18 +39,18 @@ export type ICenterInfo = {
   dateOfEstablishment: string | null;
   adminName: string;
   phoneNumber: string | null;
-  phone: string[] | null;
+  phone: string | null;
   faxNumber: string | null;
   email: string | null;
   webSite: string | null;
   address: string | null;
   licenses: string | null;
   description: string | null;
-  picture: string | null;
+  picture: IPicture[] | null;
   servicesAvailable: string | null;
   contractedBasicInsurances: string | null;
   contractedSupplementalInsurances: string | null;
-  centerDepartment: string | null;
+  centerDepartment: ICenterDepartment[] | null;
 };
 
 export type IAdminInfo = {
@@ -76,11 +76,23 @@ export type IAdminInfo = {
   servicesAvailable: string | null;
   contractedBasicInsurances: string | null;
   contractedSupplementalInsurances: string | null;
-  centerDepartment: string | null;
+  centerDepartment: ICenterDepartment[] | null;
 };
 interface ICenter {
   id: string;
   name: string;
+}
+
+type ICenterDepartment = {
+  departmentId: number;
+  departmentName: string;
+  centerId: string;
+};
+
+// TODO: Replace this with picture
+type IPicture= {
+  pictrue:string,
+  pictrueType:string
 }
 
 export interface IUserInfo<T> {

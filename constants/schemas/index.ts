@@ -608,7 +608,7 @@ const CenterGeneralInfoSchema = z.object({
   email: z.string().optional(),
   webSite: z.string().optional(),
   address: z.string().optional(),
-  phone: z.array(z.string()).optional(),
+  phone: z.string().optional(),
   phoneNumber: z.string().optional(),
   description: z.string().optional(),
   bio: z.string().optional(),
