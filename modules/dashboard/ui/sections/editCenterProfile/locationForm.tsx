@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
 import { getUserDetail } from "@/common/services";
@@ -24,16 +24,10 @@ export const LocationForm = () => {
     states: { isLoading },
     actions: { setIsLoading },
   } = useEditCenterProfileCtx();
-  // TODO: Add userInfo.user.location as defaultValue
-  const location = useRef<LatLngExpression>({
-    lat: 36.5611,
-    lng: 53.0582,
-  });
-
-  console.log(location);
+  const location = useRef<LatLngExpression | null>(null);
 
   const { onSubmit } = useAbortableSubmit(
-    async () => {
+    async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
@@ -43,13 +37,18 @@ export const LocationForm = () => {
 
       if (!("lat" in location.current)) return;
 
-      const res = await editCenterLocation({
-        centerId: userInfo.user.id,
-        location: {
-          latitude: location.current.lat,
-          longitude: location.current.lng,
+      const res = await editCenterLocation(
+        {
+          centerId: userInfo.user.id,
+          location: {
+            latitude: location.current.lat,
+            longitude: location.current.lng,
+          },
         },
-      });
+        {
+          signal,
+        }
+      );
 
       if (!res) return;
 
@@ -72,10 +71,15 @@ export const LocationForm = () => {
 
   if (!userInfo || userInfo.userType !== User.Center) return;
 
+  const { user } = userInfo;
+
   return (
     <div className="flex flex-col h-[780px] gap-5 relative">
       <MapUI
-        coordination={location.current}
+        coordination={{
+          lat: user.location.latitude,
+          lng: user.location.longitude,
+        }}
         onChange={(cords) => {
           if (!cords) return;
           location.current = cords;

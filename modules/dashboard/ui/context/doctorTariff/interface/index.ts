@@ -1,3 +1,4 @@
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { IGetDoctorTariffsByIdResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsByIdResponse";
 import { IGetDoctorTariffsResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsResponse";
 import { Dispatch, SetStateAction } from "react";
@@ -14,7 +15,7 @@ type IStates = {
   doctorTariffsList: IGetDoctorTariffsResponse | null;
   doctorTariff: IGetDoctorTariffsByIdResponse | null;
   selectedDoctorTariff: IGetDoctorTariffsResponse["list"][number] | null;
-  doctorId: string;
+  doctor: ICustomAutoCompleteOptions | null;
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -22,7 +23,7 @@ type IActions = {
   setSelectedDoctorTariff: Dispatch<
     SetStateAction<IGetDoctorTariffsResponse["list"][number] | null>
   >;
-  setDoctorId: Dispatch<SetStateAction<string>>;
+  setDoctor: Dispatch<SetStateAction<ICustomAutoCompleteOptions | null>>;
   setDoctorTariff: Dispatch<
     SetStateAction<IGetDoctorTariffsByIdResponse | null>
   >;

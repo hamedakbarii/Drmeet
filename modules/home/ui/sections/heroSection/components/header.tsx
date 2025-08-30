@@ -31,6 +31,12 @@ export const Header = () => {
               نمایش کل پزشکان
             </div>
           </Link>
+          <Link href="/centers" className="inline-block w-full">
+            <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-primary/80 hover:border-primary/80 text-primary border border-primary font-semibold text-[15px] py-2 rounded-xl">
+              <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+              لیست مراکز
+            </div>
+          </Link>
           <Link href="/" className="inline-block w-full">
             <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-primary/80 hover:border-primary/80 text-primary border border-primary font-semibold text-[15px] py-2 rounded-xl">
               <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />

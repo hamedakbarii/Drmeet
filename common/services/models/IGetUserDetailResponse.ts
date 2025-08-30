@@ -36,6 +36,7 @@ export type ICenterInfo = {
   provinceId: string;
   region: string;
   bio: string | null;
+  location: ILocation;
   dateOfEstablishment: string | null;
   adminName: string;
   phoneNumber: string | null;
@@ -46,8 +47,9 @@ export type ICenterInfo = {
   address: string | null;
   licenses: string | null;
   description: string | null;
+  mainPicture: string | null;
   picture: IPicture[] | null;
-  servicesAvailable: string | null;
+  servicesAvailable: IServiceAvailable[] | null;
   contractedBasicInsurances: string | null;
   contractedSupplementalInsurances: string | null;
   centerDepartment: ICenterDepartment[] | null;
@@ -89,11 +91,23 @@ type ICenterDepartment = {
   centerId: string;
 };
 
+type ILocation = {
+  latitude: number;
+  longitude: number;
+};
+
+export type IServiceAvailable = {
+  id: string;
+  name: string;
+  status: boolean;
+  order: number;
+};
+
 // TODO: Replace this with picture
-type IPicture= {
-  pictrue:string,
-  pictrueType:string
-}
+type IPicture = {
+  picture: string;
+  pictureType: string;
+};
 
 export interface IUserInfo<T> {
   personalInfo: T;

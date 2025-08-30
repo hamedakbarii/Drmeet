@@ -141,7 +141,7 @@ const getDoctorsShiftByShiftId = async (id: number) => {
 
 const createDoctorShift = async (
   body: ICreateDoctorShiftBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -166,7 +166,7 @@ const createDoctorShift = async (
 
 const editDoctorShift = async (
   body: IEditDoctorShiftBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -372,7 +372,7 @@ const getAvailableServiceById = async (id: string) => {
 
 const createAvailableService = async (
   body: ICreateAvailableServicesBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -391,7 +391,7 @@ const createAvailableService = async (
 
 const editAvailableService = async (
   body: IEditAvailableServicesBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -424,7 +424,7 @@ const deleteAvailableService = async (id: string) => {
 
 const editCenterGeneralInfo = async (
   body: IEditCenterGeneralInfoBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -440,11 +440,15 @@ const editCenterGeneralInfo = async (
   }
 };
 
-const editCenterServices = async (body: IEditCenterServicesBody) => {
+const editCenterServices = async (
+  body: IEditCenterServicesBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "Center/Update/UpdateServicesAvailable",
-      body
+      body,
+      config
     );
     if (!res || !res.data) return;
 
@@ -454,11 +458,15 @@ const editCenterServices = async (body: IEditCenterServicesBody) => {
   }
 };
 
-const editCenterDepartments = async (body: IEditCenterDepartmentsBody) => {
+const editCenterDepartments = async (
+  body: IEditCenterDepartmentsBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "Center/Update/CreateCenterDepartment",
-      body
+      body,
+      config
     );
     if (!res || !res.data) return;
 
@@ -468,11 +476,15 @@ const editCenterDepartments = async (body: IEditCenterDepartmentsBody) => {
   }
 };
 
-const editCenterPicture = async (body: IEditCenterPictureBody) => {
+const editCenterPicture = async (
+  body: IEditCenterPictureBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "Center/Update/UpdatePicture",
-      body
+      body,
+      config
     );
     if (!res || !res.data) return;
 
@@ -482,11 +494,15 @@ const editCenterPicture = async (body: IEditCenterPictureBody) => {
   }
 };
 
-const editCenterLocation = async (body: IEditCenterLocationBody) => {
+const editCenterLocation = async (
+  body: IEditCenterLocationBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "Center/EditLocationCenter",
-      body
+      body,
+      config
     );
     if (!res || !res.data) return;
 
@@ -529,12 +545,16 @@ const getDoctorTariffsById = async (id: string) => {
   }
 };
 
-const createDoctorTariff = async (body: ICreateDoctorTariffBody) => {
+const createDoctorTariff = async (
+  body: ICreateDoctorTariffBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "DoctorTariffs/CreateDoctorTariff",
       body,
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },
@@ -548,12 +568,16 @@ const createDoctorTariff = async (body: ICreateDoctorTariffBody) => {
   }
 };
 
-const editDoctorTariff = async (body: IEditDoctorTariffBody) => {
+const editDoctorTariff = async (
+  body: IEditDoctorTariffBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "DoctorTariffs/EditDoctorTariff",
       body,
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },
@@ -567,11 +591,15 @@ const editDoctorTariff = async (body: IEditDoctorTariffBody) => {
   }
 };
 
-const deleteDoctorTariff = async (id: string) => {
+const deleteDoctorTariff = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `DoctorTariffs/DeleteDoctorTariff/${id}`,
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },

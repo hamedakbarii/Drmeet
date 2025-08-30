@@ -636,6 +636,30 @@ const CenterPictureSchema = z.object({
   }),
 });
 
+const AddDoctorTariffSchema = z.object({
+  doctorId: z
+    .string({
+      message: "پزشک را انتخاب کنید",
+    })
+    .min(1, "پزشک را انتخاب کنید"),
+  servicesAvailableId: z
+    .string({
+      message: "خدمت را انتخاب کنید",
+    })
+    .min(1, "خدمت را انتخاب کنید"),
+  price: z
+    .string({
+      message: "مبلغ را وارد کنید",
+    })
+    .min(1, "مبلغ را وارد کنید"),
+  percentagePayment: z
+    .number({
+      message: "درصد پرداخت را مشخص کنید",
+    })
+    .min(0, "حداقل درصد پرداخت صفر می‌باشد")
+    .max(100, "حداکثر درصد پرداخت صد می‌باشد"),
+});
+
 export {
   RespondCommentSchema,
   LoginPatientSchema,
@@ -660,4 +684,5 @@ export {
   AddCenterServiceSchema,
   CenterGeneralInfoSchema,
   CenterPictureSchema,
+  AddDoctorTariffSchema,
 };

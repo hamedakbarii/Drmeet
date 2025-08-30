@@ -50,7 +50,7 @@ export const UserButton = () => {
       case User.Patient:
         return userInfo.user.personalInfo.picture;
       case User.Center:
-        return userInfo.user.picture;
+        return userInfo.user.mainPicture;
     }
   }, [userInfo]);
 

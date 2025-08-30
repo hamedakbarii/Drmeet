@@ -3,8 +3,8 @@
 import { createContext, useContext, useState } from "react";
 
 import {
-  getAvailableServiceById,
   getDoctorTariffs,
+  getDoctorTariffsById,
 } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -13,14 +13,11 @@ import { User } from "@/constants/enums/user";
 import { ICtxValue } from "./interface";
 import { IGetDoctorTariffsResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsResponse";
 import { IGetDoctorTariffsByIdResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsByIdResponse";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 const DoctorTariffsCtx = createContext<ICtxValue | null>(null);
 
-const DoctorTariffsProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
+const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [isLoading, setIsLoading] = useState(false);
@@ -31,11 +28,12 @@ const DoctorTariffsProvider = ({
   const [selectedDoctorTariff, setSelectedDoctorTariff] = useState<
     IGetDoctorTariffsResponse["list"][number] | null
   >(null);
-  const [doctorId, setDoctorId] = useState("");
+  const [doctor, setDoctor] = useState<ICustomAutoCompleteOptions | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
 
   const getTariffs = async (reset?: boolean) => {
-    try {getTariffById
+    try {
+      getTariffById;
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
@@ -44,11 +42,11 @@ const DoctorTariffsProvider = ({
       setIsLoading(true);
       setSelectedDoctorTariff(null);
       if (reset) {
-        setDoctorId("");
+        setDoctor(null);
       }
 
       const data = await getDoctorTariffs({
-        DoctorId: reset ? undefined : !!doctorId ? doctorId : undefined,
+        DoctorId: reset ? undefined : doctor ? doctor.value : undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -74,7 +72,7 @@ const DoctorTariffsProvider = ({
 
       setIsLoading(true);
 
-      const data = await getAvailableServiceById(selectedDoctorTariff.id);
+      const data = await getDoctorTariffsById(selectedDoctorTariff.id);
       if (!data) return;
 
       setDoctorTariff(data);
@@ -92,14 +90,14 @@ const DoctorTariffsProvider = ({
       doctorTariffsList,
       doctorTariff,
       selectedDoctorTariff,
-      doctorId,
+      doctor,
     },
     actions: {
       setIsLoading,
       setPageNumber,
       setSelectedDoctorTariff,
       setDoctorTariff,
-      setDoctorId,
+      setDoctor,
     },
     handlers: {
       getTariffs,

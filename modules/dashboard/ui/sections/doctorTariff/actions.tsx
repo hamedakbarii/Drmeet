@@ -3,7 +3,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { deleteAvailableService } from "../../../services";
+import { deleteDoctorTariff } from "../../../services";
 import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -11,8 +11,8 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 
 import { useDoctorTariffsCtx } from "../../context/doctorTariff";
-import { AddService } from "./addService";
-import { EditService } from "./editService";
+import { AddTariff } from "./addTariff";
+// import { EditService } from "./editService";
 
 import { ICONS } from "@/constants/icons";
 
@@ -35,7 +35,7 @@ export const Actions = () => {
     await confirm({
       description: "آیا از حذف این خدمت مطمئنید؟",
     }).then(async () => {
-      const res = await deleteAvailableService(selectedDoctorTariff.id);
+      const res = await deleteDoctorTariff(selectedDoctorTariff.id);
       if (!res) return;
 
       const { message } = res;
@@ -111,7 +111,7 @@ export const Actions = () => {
       ))}
 
       {actions.add && (
-        <AddService
+        <AddTariff
           onClose={() => {
             setActions((prev) => ({
               ...prev,
@@ -122,7 +122,7 @@ export const Actions = () => {
         />
       )}
 
-      {actions.edit && doctorTariff && (
+      {/* {actions.edit && doctorTariff && (
         <EditService
           onClose={() => {
             setActions((prev) => ({
@@ -133,7 +133,7 @@ export const Actions = () => {
             setDoctorTariff(null);
           }}
         />
-      )}
+      )} */}
     </div>
   );
 };

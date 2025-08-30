@@ -1,7 +1,8 @@
 export interface IEditCenterPictureBody {
   centerId: string;
+  mainPicture: string;
   picture: {
-    pictrue: string;
-    pictrueType: string;
+    picture: string;
+    pictureType: string;
   }[];
 }

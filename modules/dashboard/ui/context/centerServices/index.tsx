@@ -1,17 +1,16 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-import { getAvailableServices } from "@/modules/dashboard/services";
-
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-
-import { User } from "@/constants/enums/user";
 import { ICtxValue } from "./interface";
-import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
-import { IGetAvailableServiceByIdResponse } from "@/modules/dashboard/services/models/IGetAvailableServiceByIdResponse";
+import { IServiceAvailable } from "@/common/services/models/IGetUserDetailResponse";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { User } from "@/constants/enums/user";
+import { IPagination } from "@/constants/types";
 
 const CenterServicesCtx = createContext<ICtxValue | null>(null);
+
+const pageSize = 10;
 
 const CenterServicesProvider = ({
   children,
@@ -21,59 +20,84 @@ const CenterServicesProvider = ({
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [isLoading, setIsLoading] = useState(false);
-  const [availableServicesList, setAvailableServicesList] =
-    useState<IGetAvailableServicesResponse | null>(null);
-  const [selectedAvailableService, setSelectedAvailableService] = useState<
-    IGetAvailableServicesResponse["list"][number] | null
-  >(null);
+  const [centerServices, setCenterServices] = useState<{
+    list: IServiceAvailable[];
+    pagination: IPagination;
+  } | null>(null);
+  const [selectedCenterService, setSelectedCenterService] =
+    useState<IServiceAvailable | null>(null);
+    const [selectedServices,setSelectedServices] = useState<string[]>([])
   const [title, setTitle] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
 
-  const getServices = async (reset?: boolean) => {
-    try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+  const centerServicesInit = () => {
+    if (!userInfo || userInfo.userType !== User.Center) return;
 
-      setIsLoading(true);
-      setSelectedAvailableService(null);
+    const { servicesAvailable } = userInfo.user;
+    if (!servicesAvailable) return;
 
-      const data = await getAvailableServices({
-        Title: reset ? undefined : !!title ? title : undefined,
-        Status: true,
-        PageNumber: pageNumber,
-        PageSize: 10,
-      });
-      if (!data) return;
+    const newList = servicesAvailable.slice(
+      (pageNumber - 1) * pageSize,
+      pageNumber * pageSize
+    );
 
-      setAvailableServicesList(data);
-    } catch (error) {
-      console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
-    } finally {
-      setIsLoading(false);
-    }
+    const centerServices = {
+      list: newList,
+      pagination: {
+        pageNumber,
+        pageSize,
+        totalCount: servicesAvailable.length,
+        totalPages: Math.ceil(servicesAvailable.length / pageSize),
+      },
+    };
+
+    setCenterServices(centerServices);
   };
+
+  const onSearch = () => {
+    if (!centerServices) return;
+
+    if (!title) return centerServicesInit();
+
+    const newList = centerServices.list.filter((item) =>
+      item.name.includes(title)
+    );
+
+    const newCenterServices = {
+      list: newList,
+      pagination: {
+        pageNumber: 1,
+        pageSize,
+        totalCount: centerServices.list.length,
+        totalPages: Math.ceil(newList.length / pageSize),
+      },
+    };
+
+    setCenterServices(newCenterServices);
+  };
+
+  useEffect(() => {
+    centerServicesInit();
+  }, [pageNumber]);
 
   const value: ICtxValue = {
     states: {
       isLoading,
       pageNumber,
-      availableServicesList,
-      selectedAvailableService,
+      centerServices,
+      selectedCenterService,
       title,
-      selectedServices,
+      selectedServices
     },
     actions: {
       setIsLoading,
       setPageNumber,
-      setSelectedAvailableService,
       setTitle,
-      setSelectedServices,
+      setSelectedCenterService,
+      setSelectedServices
     },
     handlers: {
-      getServices,
+      onSearch,
     },
   };
 

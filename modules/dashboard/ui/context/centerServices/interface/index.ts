@@ -1,5 +1,5 @@
-import { Status } from "@/constants/enums/status";
-import { IGetAvailableServiceByIdResponse } from "@/modules/dashboard/services/models/IGetAvailableServiceByIdResponse";
+import { IServiceAvailable } from "@/common/services/models/IGetUserDetailResponse";
+import { IPagination } from "@/constants/types";
 import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
 import { Dispatch, SetStateAction } from "react";
 
@@ -12,22 +12,18 @@ export interface ICtxValue {
 type IStates = {
   isLoading: boolean;
   pageNumber: number;
-  availableServicesList: IGetAvailableServicesResponse | null;
-  selectedAvailableService:
-    | IGetAvailableServicesResponse["list"][number]
-    | null;
+  centerServices: { list: IServiceAvailable[]; pagination: IPagination } | null;
+  selectedCenterService: IServiceAvailable | null;
   title: string;
   selectedServices: string[];
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
   setPageNumber: Dispatch<SetStateAction<number>>;
-  setSelectedAvailableService: Dispatch<
-    SetStateAction<IGetAvailableServicesResponse["list"][number] | null>
-  >;
+  setSelectedCenterService: Dispatch<SetStateAction<IServiceAvailable | null>>;
   setTitle: Dispatch<SetStateAction<string>>;
   setSelectedServices: Dispatch<SetStateAction<string[]>>;
 };
 type IHandlers = {
-  getServices: (reset?: boolean) => Promise<void>;
+  onSearch: () => void;
 };

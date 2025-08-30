@@ -17,7 +17,7 @@ import { ICreateReserveTimeBody } from "./models/ICreateReserveTimeBody";
 
 const getDoctors = async (
   params: IGetDoctorsParams,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorsResponse>>("doctor", {

@@ -97,7 +97,7 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
 
 const authRoutes: string[] = ["/login/*", "/register/*", "/forgotPassword"];
 
-const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*"];
+const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*","/centers/*"];
 
 const privateRoutes: Record<User, string[]> = {
   [User.None]: [],

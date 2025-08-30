@@ -11,14 +11,14 @@ export const Filter = () => {
   const {
     states: { isLoading, title },
     actions: { setTitle },
-    handlers: { getServices },
+    handlers: { onSearch },
   } = useCenterServicesCtx();
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     e.stopPropagation();
 
-    await getServices();
+    onSearch();
   };
 
   return (

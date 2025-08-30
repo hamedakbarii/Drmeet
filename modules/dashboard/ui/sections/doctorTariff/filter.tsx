@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useDoctorTariffsCtx } from "../../context/doctorTariff";
@@ -15,8 +14,8 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 export const Filter = () => {
   const {
-    states: { isLoading, doctorId },
-    actions: { setDoctorId },
+    states: { isLoading, doctor },
+    actions: { setDoctor },
     handlers: { getTariffs },
   } = useDoctorTariffsCtx();
 
@@ -52,17 +51,22 @@ export const Filter = () => {
     }
   };
 
+  useEffect(() => {
+    onSearch();
+  }, []);
+
   return (
     <form
       onSubmit={handleSearch}
       className="w-full flex items-start gap-2 sm:max-w-sm"
     >
       <AutocompleteCustom
+        disabled={isFetching || isLoading}
         label="پزشک"
         fullWidth
         selectOption={doctorsList}
-        value={doctorsList.find((o) => o.value === doctorId) || null}
-        onChange={(o) => setDoctorId(o ? o.value : "")}
+        value={doctor}
+        onChange={setDoctor}
         onSearch={onSearch}
       />
 

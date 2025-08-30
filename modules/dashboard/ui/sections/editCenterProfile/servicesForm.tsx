@@ -24,7 +24,7 @@ export const ServicesForm = () => {
   } = useCenterServicesCtx();
 
   const { onSubmit } = useAbortableSubmit(
-    async () => {
+    async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
@@ -32,10 +32,13 @@ export const ServicesForm = () => {
 
       if (selectedServices.length === 0) return;
 
-      const res = await editCenterServices({
-        centerId: userInfo.user.id,
-        servicesAvailableId: selectedServices,
-      });
+      const res = await editCenterServices(
+        {
+          centerId: userInfo.user.id,
+          servicesAvailableId: selectedServices,
+        },
+        { signal }
+      );
       if (!res) return;
 
       const { message } = res;

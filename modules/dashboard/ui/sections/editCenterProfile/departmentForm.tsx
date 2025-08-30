@@ -98,16 +98,19 @@ export const DepartmentForm = () => {
   };
 
   const { onSubmit } = useAbortableSubmit(
-    async () => {
+    async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
-      const res = await editCenterDepartments({
-        centerId: userInfo.user.id,
-        centerDepartment: centerDepartments.map((c) => c.name),
-      });
+      const res = await editCenterDepartments(
+        {
+          centerId: userInfo.user.id,
+          centerDepartment: centerDepartments.map((c) => c.name),
+        },
+        { signal }
+      );
       if (!res) return;
 
       const { message } = res;

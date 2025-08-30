@@ -80,19 +80,25 @@ export const PictureForm = () => {
   };
 
   const { onSubmit } = useAbortableSubmit(
-    async () => {
+    async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
-      const res = await editCenterPicture({
-        centerId: userInfo.user.id,
-        picture: centerPictures.map((c) => ({
-          pictrue: c.picture,
-          pictrueType: c.pictureType,
-        })),
-      });
+      const res = await editCenterPicture(
+        {
+          centerId: userInfo.user.id,
+          mainPicture:centerPictures[0].picture,
+          picture: centerPictures.map((c) => ({
+            picture: c.picture,
+            pictureType: c.pictureType,
+          })),
+        },
+        {
+          signal,
+        }
+      );
       if (!res) return;
 
       const { message } = res;
@@ -118,8 +124,8 @@ export const PictureForm = () => {
     const pictures =
       userInfo.user.picture?.map((p, index) => ({
         id: index,
-        picture: p.pictrue,
-        pictureType: p.pictrueType,
+        picture: p.picture,
+        pictureType: p.pictureType,
       })) || [];
 
     setCenterPictures(pictures);

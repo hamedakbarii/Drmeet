@@ -57,7 +57,10 @@ export const GeneralInfoForm = () => {
   const router = useRouter();
 
   const { onSubmit } = useAbortableSubmit(
-    async (values: z.infer<typeof CenterGeneralInfoSchema>) => {
+    async (
+      values: z.infer<typeof CenterGeneralInfoSchema>,
+      { signal }: { signal?: AbortSignal }
+    ) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
@@ -74,18 +77,21 @@ export const GeneralInfoForm = () => {
         ).format("YYYY-MM-DD");
       }
 
-      const res = await editCenterGeneralInfo({
-        centerId: userInfo.user.id,
-        address: values.address ? values.address : undefined,
-        bio: values.bio ? values.bio : undefined,
-        description: values.description ? values.description : undefined,
-        email: values.email ? values.email : undefined,
-        faxNumber: values.faxNumber ? values.faxNumber : undefined,
-        phone: values.phone ? [values.phone] : undefined,
-        phoneNumber: values.phoneNumber ? values.phoneNumber : undefined,
-        webSite: values.webSite ? values.webSite : undefined,
-        dateOfEstablishment,
-      });
+      const res = await editCenterGeneralInfo(
+        {
+          centerId: userInfo.user.id,
+          address: values.address ? values.address : undefined,
+          bio: values.bio ? values.bio : undefined,
+          description: values.description ? values.description : undefined,
+          email: values.email ? values.email : undefined,
+          faxNumber: values.faxNumber ? values.faxNumber : undefined,
+          phone: values.phone ? [values.phone] : undefined,
+          phoneNumber: values.phoneNumber ? values.phoneNumber : undefined,
+          webSite: values.webSite ? values.webSite : undefined,
+          dateOfEstablishment,
+        },
+        { signal }
+      );
       if (!res) return null;
 
       const { message } = res;

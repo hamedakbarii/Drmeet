@@ -1,6 +1,13 @@
 "use client";
 
-import { Fragment, ReactNode, useEffect, useRef, useState } from "react";
+import {
+  Fragment,
+  ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   Autocomplete,
   AutocompleteClasses,
@@ -12,6 +19,7 @@ import { TextFieldUI } from "./textFieldUI";
 
 import { IPagination, IReactFormHookProps } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
+import { debounce } from "@/lib/debounce";
 
 export interface ICustomAutoCompleteOptions {
   value: string;
@@ -45,7 +53,7 @@ export interface ICustomAutoCompleteProps<TApi, TOption>
   filterOptions?:
     | ((options: TOption[], state: FilterOptionsState<TOption>) => TOption[])
     | undefined;
-  onSearch?: (name: string) => Promise<void>;
+  onSearch?: (name?: string) => Promise<void>;
   onLoadMore?: (params: {
     Q?: string;
     PageNumber: number;
@@ -95,6 +103,13 @@ export const AutocompleteCustom = <
   const [totalPages, setTotalPages] = useState<number | null>(null);
   const listboxNodeRef = useRef<HTMLUListElement | null>(null);
   const [isFetchingMore, setIsFetchingMore] = useState(false);
+
+  const debouncedSearch = useCallback(
+    debounce((query?: string) => {
+      if (onSearch) onSearch(query);
+    }, 700),
+    [onSearch]
+  );
 
   // Initial load when query changes
   useEffect(() => {
@@ -179,10 +194,10 @@ export const AutocompleteCustom = <
         onChange(newValue);
       }}
       inputValue={inputValue}
-      onInputChange={(event, newInputValue) => {
+      onInputChange={(event, newInputValue, reason) => {
         setInputValue(newInputValue);
-        if (!onSearch) return;
-        onSearch(newInputValue);
+
+        if (["input", "clear"].includes(reason)) debouncedSearch(newInputValue);
       }}
       options={
         isFetchingMore

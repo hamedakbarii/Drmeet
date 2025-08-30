@@ -7,6 +7,7 @@ import { Checkbox, FormControlLabel } from "@mui/material";
 import toast from "react-hot-toast";
 
 import { editAvailableService } from "@/modules/dashboard/services";
+import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -38,54 +39,40 @@ export const EditService = ({ onClose }: EditServiceProps) => {
     },
     resolver: zodResolver(AddCenterServiceSchema),
   });
-  const [isPending, startTransition] = useTransition();
-  const abortControllerRef = useRef<AbortController | null>(null);
 
   const handleClose = () => {
     reset();
     onClose();
   };
 
-  const onSubmit = async (values: z.infer<typeof AddCenterServiceSchema>) => {
-    try {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-
+  const { isPending, onSubmit } = useAbortableSubmit(
+    async (
+      values: z.infer<typeof AddCenterServiceSchema>,
+      { signal }: { signal?: AbortSignal }
+    ) => {
       if (!availableService) return;
 
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
+      const res = await editAvailableService(
+        {
+          id: availableService.id,
+          name: values.name,
+          status: !!values.status,
+        },
+        { signal }
+      );
+      if (!res) return;
 
-      startTransition(async () => {
-        const res = await editAvailableService(
-          {
-            id: availableService.id,
-            name: values.name,
-            status: !!values.status,
-          },
-          { signal: controller.signal }
-        );
-        if (!res) return;
+      const { message } = res;
 
-        const { message } = res;
-
-        toast.success(message);
-        getServices();
-        handleClose();
-      });
-    } catch (error) {
-      console.log("ERROR_IN_SUBMITTING_ADD_CENTER_SERVICE_MODAL", error);
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    };
-  }, []);
+      toast.success(message);
+      getServices();
+      handleClose();
+    },
+    (message) => {
+      if (typeof message === "string") toast.success(message);
+    },
+    (error) => console.log(error)
+  );
 
   return (
     <DialogUI open title="افزودن خدمت" onClose={handleClose} maxWidth="xs">

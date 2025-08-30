@@ -1,39 +1,41 @@
 import { useEffect, useRef, useTransition } from "react";
 
-export function useAbortableSubmit<T extends (...args: any[]) => Promise<any>>(
-  asyncFn: T,
-  onSuccess?: (result: Awaited<ReturnType<T>>) => void,
+type AsyncFnWithSignal<TArgs extends any[], TResult> = (...args: [...TArgs, { signal?: AbortSignal }]) => Promise<TResult>;
+
+export function useAbortableSubmit<TArgs extends any[], TResult>(
+  asyncFn: AsyncFnWithSignal<TArgs, TResult>,
+  onSuccess?: (result: TResult) => void,
   onError?: (err: unknown) => void,
   onLoad?: (isPending: boolean) => void
 ) {
   const abortControllerRef = useRef<AbortController | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const onSubmit = async (...args: Parameters<T>) => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
+  const onSubmit = async (...args: TArgs) => {
+    // Cancel previous request if any
+    abortControllerRef.current?.abort();
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
     startTransition(async () => {
       try {
-        const result = await asyncFn(...args);
-        if (result && onSuccess) onSuccess(result);
+        // Inject signal as the last argument
+        const result = await asyncFn(...args, { signal: controller.signal });
+        onSuccess?.(result);
       } catch (err) {
-        if (onError) onError(err);
-        else console.error("Abortable submit error:", err);
+        if ((err as any)?.code === "ERR_CANCELED") {
+          console.log("Request canceled");
+        } else {
+          onError?.(err);
+          console.error("Abortable submit error:", err);
+        }
       }
     });
   };
 
   useEffect(() => {
-    return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    };
+    return () => abortControllerRef.current?.abort();
   }, []);
 
   useEffect(() => {
