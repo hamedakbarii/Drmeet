@@ -30,8 +30,7 @@ const CentersPage = async ({ searchParams }: CenterPageProps) => {
 
   return (
     <Suspense key="doctor-filters-loading" fallback={<FilterSectionSkeleton />}>
-      <CentersView
-       searchParams={params} />
+      <CentersView searchParams={params} />
     </Suspense>
   );
 };

@@ -1,27 +1,27 @@
 import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
-import { DoctorView } from "@/modules/doctors/ui/view/doctorView";
-import { getDoctorById } from "@/modules/doctors/services";
+import { getCenterById } from "@/modules/centers/services";
+import { CenterView } from "@/modules/centers/ui/view/centerView";
 
-interface DoctorPageProps {
+interface CenterPageProps {
   params: Promise<{
-    doctorId: string;
+    centerId: string;
   }>;
 }
 
 export async function generateMetadata(
-  { params }: DoctorPageProps,
+  { params }: CenterPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata | ResolvedMetadata> {
   // read route params
-  const { doctorId } = await params;
+  const { centerId } = await params;
 
-  const res = await getDoctorById(doctorId);
+  const data = await getCenterById(centerId);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
 
-  if (!res || !res.data)
+  if (!data)
     return {
       title: `دکتر`,
       description: `صفحه دکتر`,
@@ -31,36 +31,40 @@ export async function generateMetadata(
       },
     };
 
-  const { data } = res;
-
   return {
-    title: `دکتر ${data.fullName}`,
-    description: `صفحه دکتر ${data.fullName}`,
+    title: `مرکز ${data.name}`,
+    description: `صفحه مرکز ${data.name}`,
     applicationName: appName,
     openGraph: {
-      title: `دکتر ${data.fullName}`,
-      images: [data.picture ? "data:image/png;base64," + data.picture : "", ...previousImages],
+      title: `مرکز ${data.name}`,
+      images: [
+        data.picture ? "data:image/png;base64," + data.picture : "",
+        ...previousImages,
+      ],
     },
     twitter: {
-      title: `دکتر ${data.fullName}`,
-      images: [data.picture ? "data:image/png;base64," + data.picture : "", ...previousImages],
+      title: `مرکز ${data.name}`,
+      images: [
+        data.picture ? "data:image/png;base64," + data.picture : "",
+        ...previousImages,
+      ],
     },
   };
 }
 
-const DoctorPage = async ({ params }: DoctorPageProps) => {
-  const { doctorId } = await params;
+const CenterPage = async ({ params }: CenterPageProps) => {
+  const { centerId } = await params;
 
-  const res = await getDoctorById(doctorId);
+  const data = await getCenterById(centerId);
 
-  if (!res || !res.data)
+  if (!data)
     return (
-      <div className="h-full w-full">
-        <p className="text-xl">اطلاعات پزشک مورد نظر یافت نشد</p>
+      <div className="h-[90vh] w-full flex items-center justify-center">
+        <p className="text-xl text-center">اطلاعات مرکز مورد نظر یافت نشد</p>
       </div>
     );
 
-  return <DoctorView doctor={res.data} />;
+  return <CenterView center={data} />;
 };
 
-export default DoctorPage;
+export default CenterPage;

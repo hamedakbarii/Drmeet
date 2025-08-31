@@ -11,6 +11,7 @@ import { IGetDoctorSlidersResponse } from "./models/IGetDoctorSlidersResponse";
 import { IGetCenterTypeParams } from "./models/IGetCenterTypeParams";
 import { IGetCenterTypesResponse } from "./models/IGetCenterTypesResponse";
 import { IGetAppSettingsResponse } from "./models/IGetAppSettingsResponse";
+import { AxiosRequestConfig } from "axios";
 
 const getIranProvinces = async () => {
   try {
@@ -36,9 +37,13 @@ const getExpertises = async () => {
   }
 };
 
-const getCenters = async (params: IGetCenterParams) => {
+const getCenters = async (
+  params: IGetCenterParams,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterResponse>>("Center", {
+      ...config,
       params,
     });
 

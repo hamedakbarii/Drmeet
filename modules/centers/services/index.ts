@@ -10,7 +10,9 @@ const getCenterById = async (id: string, config?: AxiosRequestConfig<any>) => {
     );
     if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+
+    return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_CENTER_BY_ID", error);
   }

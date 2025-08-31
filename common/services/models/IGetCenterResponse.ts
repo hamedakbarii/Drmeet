@@ -8,4 +8,6 @@ export interface IGetCenterResponse {
 type IList = {
   id: string;
   name: string;
+  mainPicture: string;
+  address: string;
 };

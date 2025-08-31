@@ -1,0 +1,57 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Skeleton } from "@mui/material";
+
+import { ButtonUI } from "@/common/ui/buttonUI";
+
+import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
+
+interface CenterItemProps {
+  center: IGetCenterResponse["list"][number];
+}
+
+export const CenterItem = ({ center }: CenterItemProps) => {
+  return (
+    <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-fit max-w-xs mx-auto sm:mx-0">
+      <div className="relative w-full h-[200px]">
+        <Image
+          fill
+          src={
+            center.mainPicture
+              ? "data:image/png;base64," + center.mainPicture
+              : "/images/noImage.png"
+          }
+          alt={center.name}
+        />
+      </div>
+      <div className="space-y-2 px-3 mt-3">
+        <h2 className="text-lg font-semibold">{center.name}</h2>
+
+        <p>{`آدرس: ${center.address}`}</p>
+      </div>
+      <hr className="text-gray-300 mt-2" />
+
+      <div className="flex items-center justify-end p-2">
+        <Link href={`/centers/${center.id}`}>
+          <ButtonUI color="secondary">مشاهده مرکز</ButtonUI>
+        </Link>
+      </div>
+    </div>
+  );
+};
+
+export const CenterItemSkeleton = () => (
+  <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full max-w-xs mx-auto sm:mx-0">
+    <Skeleton variant="rectangular" className="w-full !h-[200px]" />
+
+    <div className="space-y-2 px-3 my-3">
+      <Skeleton variant="rectangular" className="!w-20 !h-6 !rounded-sm" />
+      <Skeleton variant="rectangular" className="!w-40 !h-6 !rounded-sm" />
+    </div>
+    <hr className="text-gray-300" />
+
+    <div className="flex items-center justify-end p-2.5">
+      <Skeleton variant="rectangular" className="!w-20 !h-6.5 !rounded-sm" />
+    </div>
+  </div>
+);

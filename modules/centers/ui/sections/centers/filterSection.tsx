@@ -31,7 +31,7 @@ const dispatchFunction = (state: typeof initialState, action: actionType) => {
 
   switch (type) {
     case ActionKind.Q:
-      return { ...state, name: payload as string };
+      return { ...state, q: payload as string };
 
     case ActionKind.Reset:
       return { ...initialState };
