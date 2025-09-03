@@ -4,24 +4,29 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 import { editCenterServices } from "@/modules/dashboard/services";
+import { getUserDetail } from "@/common/services";
 import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { useCenterServicesCtx } from "../../context/centerServices";
-import { CenterServicesSection } from "../centerServices";
+import { useAvailableServicesCtx } from "../../context/availableServices";
+import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
+import { Filter } from "../availabelServices/filter";
+import { Table } from "../availabelServices/table";
 
 import { User } from "@/constants/enums/user";
-import { getUserDetail } from "@/common/services";
 
 export const ServicesForm = () => {
   const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
-    states: { isLoading, selectedServices },
+    states: { selectedServices },
+  } = useAvailableServicesCtx();
+  const {
+    states: { isLoading },
     actions: { setIsLoading },
-  } = useCenterServicesCtx();
+  } = useEditCenterProfileCtx();
 
   const { onSubmit } = useAbortableSubmit(
     async ({ signal }: { signal?: AbortSignal }) => {
@@ -60,8 +65,9 @@ export const ServicesForm = () => {
 
   return (
     <div className="space-y-1 relative h-full pb-10">
-      <div className="h-5/6">
-        <CenterServicesSection />
+      <div className="h-5/6 space-y-2">
+        <Filter />
+        <Table haveSelect />
       </div>
       <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
         <ButtonUI

@@ -19,6 +19,7 @@ type IStates = {
     | null;
   title: string;
   status: Status;
+  selectedServices: string[];
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -31,6 +32,7 @@ type IActions = {
   setAvailableService: Dispatch<
     SetStateAction<IGetAvailableServiceByIdResponse | null>
   >;
+  setSelectedServices: Dispatch<SetStateAction<string[]>>;
 };
 type IHandlers = {
   getServices: (reset?: boolean) => Promise<void>;

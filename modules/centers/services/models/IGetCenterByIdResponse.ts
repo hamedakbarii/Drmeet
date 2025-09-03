@@ -4,7 +4,9 @@ export interface IGetCenterByIdResponse {
   type: string | null;
   centerId: string | null;
   cityId: string;
+  cityName: string;
   provinceId: string;
+  provinceName: string;
   region: string;
   bio: string | null;
   dateOfEstablishment: string | null;

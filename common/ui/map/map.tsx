@@ -25,7 +25,7 @@ interface SetViewOnLocationProps {
   location: LatLngExpression;
 }
 
-interface MapProps extends MapContainerProps {
+export interface MapProps extends MapContainerProps {
   location: LatLngExpression;
   currentLocation: LatLngExpression | null;
   showLocationControlButton?: boolean;

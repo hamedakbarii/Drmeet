@@ -1,8 +1,8 @@
-import Image from "next/image";
-
 import { CenterInfo } from "../sections/center/centerInfo";
 
 import { IGetCenterByIdResponse } from "../../services/models/IGetCenterByIdResponse";
+import { CenterSliderSection } from "../sections/center/centerSliderSection";
+import { CenterFeatures } from "../sections/center/centerFeatures";
 
 interface CenterViewProps {
   center: IGetCenterByIdResponse;
@@ -10,20 +10,16 @@ interface CenterViewProps {
 
 export const CenterView = ({ center }: CenterViewProps) => {
   return (
-    <div className="p-3 flex flex-col justify-center mx-auto w-full max-w-7xl gap-3">
-      <div className="relative w-full h-[400px]">
-        <Image
-          fill
-          src={
-            center.mainPicture
-              ? "data:image/png;base64," + center.mainPicture
-              : "/images/noImage.png"
-          }
-          alt={center.name}
-        />
+    <div className="px-5 md:px-10 space-y-7 pb-5">
+      <CenterSliderSection pictures={center.picture} />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-10">
+          <CenterInfo center={center} />
+        </section>
+        <section className="col-span-1 h-full max-h-fit space-y-5">
+          <CenterFeatures center={center} />
+        </section>
       </div>
-
-      <CenterInfo center={center} />
     </div>
   );
 };

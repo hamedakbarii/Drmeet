@@ -1,5 +1,8 @@
 "use client";
 
+import { useMemo } from "react";
+import { Checkbox } from "@mui/material";
+
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
 
@@ -8,10 +11,18 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
 
-export const Table = () => {
+interface TableProps {
+  haveSelect?: boolean;
+}
+
+export const Table = ({ haveSelect }: TableProps) => {
   const {
-    states: { isLoading, availableServicesList },
-    actions: { setPageNumber, setSelectedAvailableService },
+    states: { isLoading, availableServicesList, selectedServices },
+    actions: {
+      setPageNumber,
+      setSelectedAvailableService,
+      setSelectedServices,
+    },
   } = useAvailableServicesCtx();
 
   const columns: IColumn<IGetAvailableServicesResponse["list"][number]>[] = [
@@ -34,6 +45,60 @@ export const Table = () => {
       ),
     },
   ];
+
+  const handleCheck = (id: string, checked: boolean) => {
+    if (!haveSelect) return;
+
+    if (checked) {
+      const newList = [...selectedServices, id];
+
+      return setSelectedServices(newList);
+    }
+
+    const newList = selectedServices.filter((s) => s !== id);
+
+    return setSelectedServices(newList);
+  };
+
+  const selectedAll = useMemo(() => {
+    if (!haveSelect || selectedServices.length === 0 || !availableServicesList)
+      return false;
+
+    return availableServicesList.list.every((s) =>
+      selectedServices.includes(s.id)
+    );
+  }, [availableServicesList, selectedServices]);
+
+  if (haveSelect)
+    columns.splice(0, 0, {
+      key: "id",
+      dataIndex: "id",
+      width: 40,
+      title: (
+        <Checkbox
+          size="small"
+          color="secondary"
+          checked={selectedAll}
+          onChange={(e, c) =>
+            setSelectedServices(
+              c
+                ? availableServicesList
+                  ? availableServicesList.list.map((s) => s.id)
+                  : []
+                : []
+            )
+          }
+        />
+      ),
+      render: (v) => (
+        <Checkbox
+          size="small"
+          color="secondary"
+          checked={selectedServices.some((s) => s === v)}
+          onChange={(e, c) => handleCheck(v, c)}
+        />
+      ),
+    });
 
   return (
     <MuiTable

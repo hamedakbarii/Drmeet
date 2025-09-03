@@ -32,6 +32,13 @@ import { IGetDoctorTariffsByIdResponse } from "./models/IGetDoctorTariffsByIdRes
 import { ICreateDoctorTariffBody } from "./models/ICreateDoctorTariffBody";
 import { IEditDoctorTariffBody } from "./models/IEditDoctorTariffBody";
 import { IGetDoctorTariffsParams } from "./models/IGetDoctorTariffsParams";
+import { IGetInsurancesParams } from "./models/IGetInsurancesParams";
+import { IGetInsurancesResponse } from "./models/IGetInsurancesResponse";
+import { IGetInsuranceByIdResponse } from "./models/IGetInsuranceByIdResponse";
+import { ICreateInsuranceBody } from "./models/ICreateInsuranceBody";
+import { IEditInsuranceBody } from "./models/IEditInsuranceBody";
+import { IEditCenterInsurancesBody } from "./models/IEditCenterInsurancesBody";
+import { IEditCenterSupplementalInsurancesBody } from "./models/IEditCenterSupplementalInsurancesBody";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -378,7 +385,12 @@ const createAvailableService = async (
     const res = await customAxios.post<IResBase<null>>(
       "ServicesAvailables/CreateServicesAvailable",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
 
     if (!res || !res.data) return;
@@ -397,7 +409,12 @@ const editAvailableService = async (
     const res = await customAxios.post<IResBase<null>>(
       "ServicesAvailables/EditServicesAvailable",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
 
     if (!res || !res.data) return;
@@ -408,10 +425,19 @@ const editAvailableService = async (
   }
 };
 
-const deleteAvailableService = async (id: string) => {
+const deleteAvailableService = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
-      `ServicesAvailables/DeleteServicesAvailable/${id}`
+      `ServicesAvailables/DeleteServicesAvailable/${id}`,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
 
     if (!res || !res.data) return;
@@ -430,7 +456,12 @@ const editCenterGeneralInfo = async (
     const res = await customAxios.post<IResBase<null>>(
       "Center/Update/UpdateGeneral",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -448,13 +479,64 @@ const editCenterServices = async (
     const res = await customAxios.post<IResBase<null>>(
       "Center/Update/UpdateServicesAvailable",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
     return res.data;
   } catch (error) {
     console.log("ERROR_IN_UPDATING_CENTER_SERVICES", error);
+  }
+};
+
+const editCenterInsurances = async (
+  body: IEditCenterInsurancesBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/UpdateContractedBasicInsurances",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_INSURANCES", error);
+  }
+};
+
+const editCenterSupplementalInsurances = async (
+  body: IEditCenterSupplementalInsurancesBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/UpdateSupplementalInsurances",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_INSURANCES", error);
   }
 };
 
@@ -466,7 +548,12 @@ const editCenterDepartments = async (
     const res = await customAxios.post<IResBase<null>>(
       "Center/Update/CreateCenterDepartment",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -484,7 +571,12 @@ const editCenterPicture = async (
     const res = await customAxios.post<IResBase<null>>(
       "Center/Update/UpdatePicture",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -613,6 +705,115 @@ const deleteDoctorTariff = async (
   }
 };
 
+const getInsurances = async (
+  params: IGetInsurancesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetInsurancesResponse>>(
+      "Insurances/GetInsurances",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_INSURANCES");
+  }
+};
+
+const getInsuranceById = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetInsuranceByIdResponse>>(
+      `Insurances/GetInsurance/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_INSURANCE_BY_ID");
+  }
+};
+
+const createInsurance = async (
+  body: ICreateInsuranceBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Insurances/CreateInsurance",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_INSURANCE");
+  }
+};
+
+const editInsurance = async (
+  body: IEditInsuranceBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Insurances/EditInsurance",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_INSURANCE");
+  }
+};
+
+const deleteInsurance = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `Insurances/DeleteInsurance/${id}`,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_INSURANCE");
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -636,6 +837,8 @@ export {
   deleteAvailableService,
   editCenterGeneralInfo,
   editCenterServices,
+  editCenterInsurances,
+  editCenterSupplementalInsurances,
   editCenterDepartments,
   editCenterPicture,
   editCenterLocation,
@@ -644,4 +847,9 @@ export {
   createDoctorTariff,
   editDoctorTariff,
   deleteDoctorTariff,
+  getInsurances,
+  getInsuranceById,
+  createInsurance,
+  editInsurance,
+  deleteInsurance,
 };

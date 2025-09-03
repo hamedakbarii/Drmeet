@@ -21,7 +21,9 @@ type Item = {
 
 interface PictureItemProps {
   item: Item;
+  profilePicture: string | null;
   onEdit: (item: { id: number; pictureType: string }) => void;
+  onSetAsProfile: (picture: string | null) => void;
   onDelete: (id: number) => void;
 }
 
@@ -42,7 +44,9 @@ const PictureTypeOptions = [
 
 export const PictureItem = ({
   item,
+  profilePicture,
   onEdit,
+  onSetAsProfile,
   onDelete,
 }: PictureItemProps) => {
   const [editMode, setEditMode] = useState(false);
@@ -58,58 +62,81 @@ export const PictureItem = ({
     setEditMode(false);
   };
 
+  const handleSetAsPicture = () => {
+    if (currentItem.picture !== profilePicture)
+      return onSetAsProfile(currentItem.picture);
+
+    return onSetAsProfile(null);
+  };
+
   return (
-    <div className="space-y-1 w-[280px] border border-gray-300 rounded-sm overflow-hidden pb-1">
+    <div className="space-y-1 w-[280px] border border-gray-300 rounded-sm pb-1">
       <div className="relative h-40 w-full group">
         <div
           className={cn(
-            "absolute -left-1 top-1.5 z-10 flex items-center gap-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-3 transition-all duration-300",
+            "absolute -left-1 top-1.5 z-10 flex justify-between w-full pr-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-3 transition-all duration-300",
             editMode && "left-2 opacity-100 group-hover:translate-x-0"
           )}
         >
-          {editMode ? (
-            <>
-              <TooltipUI title="ثبت" position="bottom">
-                <button
-                  type="button"
-                  className="cursor-pointer bg-gray-50 text-green-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
-                  onClick={handleEdit}
-                >
-                  <ICONS.Check className="size-4.5" />
-                </button>
-              </TooltipUI>
-              <TooltipUI title="لغو" position="bottom">
-                <button
-                  type="button"
-                  className="cursor-pointer bg-gray-50 text-rose-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
-                  onClick={handleCancel}
-                >
-                  <ICONS.Close className="size-4.5" />
-                </button>
-              </TooltipUI>
-            </>
-          ) : (
-            <>
-              <TooltipUI title="ویرایش" position="bottom">
-                <button
-                  type="button"
-                  className="cursor-pointer bg-gray-50 text-primary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
-                  onClick={() => setEditMode(true)}
-                >
-                  <ICONS.Edit className="size-4.5" />
-                </button>
-              </TooltipUI>
-              <TooltipUI title="حذف" position="bottom">
-                <button
-                  type="button"
-                  className="cursor-pointer bg-gray-50 text-rose-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
-                  onClick={() => onDelete(item.id)}
-                >
-                  <ICONS.Remove className="size-4.5" />
-                </button>
-              </TooltipUI>
-            </>
-          )}
+          <TooltipUI title="تنظیم به عنوان پروفایل" position="bottom">
+            <button
+              type="button"
+              className="cursor-pointer bg-gray-50 text-secondary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+              onClick={handleSetAsPicture}
+            >
+              <ICONS.Star
+                className={cn(
+                  "size-4.5",
+                  profilePicture === currentItem.picture && "fill-secondary"
+                )}
+              />
+            </button>
+          </TooltipUI>
+          <div className="flex items-center gap-2">
+            {editMode ? (
+              <>
+                <TooltipUI title="ثبت" position="bottom">
+                  <button
+                    type="button"
+                    className="cursor-pointer bg-gray-50 text-green-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+                    onClick={handleEdit}
+                  >
+                    <ICONS.Check className="size-4.5" />
+                  </button>
+                </TooltipUI>
+                <TooltipUI title="لغو" position="bottom">
+                  <button
+                    type="button"
+                    className="cursor-pointer bg-gray-50 text-rose-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+                    onClick={handleCancel}
+                  >
+                    <ICONS.Close className="size-4.5" />
+                  </button>
+                </TooltipUI>
+              </>
+            ) : (
+              <>
+                <TooltipUI title="ویرایش" position="bottom">
+                  <button
+                    type="button"
+                    className="cursor-pointer bg-gray-50 text-primary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+                    onClick={() => setEditMode(true)}
+                  >
+                    <ICONS.Edit className="size-4.5" />
+                  </button>
+                </TooltipUI>
+                <TooltipUI title="حذف" position="bottom">
+                  <button
+                    type="button"
+                    className="cursor-pointer bg-gray-50 text-rose-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+                    onClick={() => onDelete(item.id)}
+                  >
+                    <ICONS.Remove className="size-4.5" />
+                  </button>
+                </TooltipUI>
+              </>
+            )}
+          </div>
         </div>
         <Image
           src={"data:image/png;base64," + item.picture}

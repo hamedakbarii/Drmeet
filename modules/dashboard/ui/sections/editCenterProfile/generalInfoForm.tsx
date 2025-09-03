@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -24,7 +24,6 @@ import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
 
 import { CenterGeneralInfoSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
-import { ICONS } from "@/constants/icons";
 
 const today = utils("fa").getToday();
 
@@ -39,7 +38,6 @@ export const GeneralInfoForm = () => {
     formState: { isDirty },
     handleSubmit,
     setValue,
-    watch,
   } = useForm<z.infer<typeof CenterGeneralInfoSchema>>({
     defaultValues: {
       address: "",

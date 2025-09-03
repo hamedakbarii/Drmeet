@@ -84,6 +84,7 @@ export const LocationForm = () => {
           if (!cords) return;
           location.current = cords;
         }}
+        showLocationControlButton
       />
 
       <div className="flex justify-center items-center gap-2">

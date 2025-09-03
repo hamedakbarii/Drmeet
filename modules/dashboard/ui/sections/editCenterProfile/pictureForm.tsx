@@ -32,6 +32,7 @@ export const PictureForm = () => {
   const confirm = useConfirm();
 
   const [centerPictures, setCenterPictures] = useState<ICenterPicture[]>([]);
+  const [profilePicture, setProfilePicture] = useState<string | null>(null);
 
   const onAdd = ({
     pictureType,
@@ -69,6 +70,10 @@ export const PictureForm = () => {
     setCenterPictures(newList);
   };
 
+  const onSetAsProfile = (picture: string | null) => {
+    setProfilePicture(picture);
+  };
+
   const onDelete = async (id: number) => {
     await confirm({
       description: "آیا از حذف این عکس مطمئنید؟",
@@ -89,7 +94,7 @@ export const PictureForm = () => {
       const res = await editCenterPicture(
         {
           centerId: userInfo.user.id,
-          mainPicture:centerPictures[0].picture,
+          mainPicture: profilePicture ?? centerPictures[0].picture,
           picture: centerPictures.map((c) => ({
             picture: c.picture,
             pictureType: c.pictureType,
@@ -121,13 +126,15 @@ export const PictureForm = () => {
   useEffect(() => {
     if (!userInfo || userInfo.userType !== User.Center) return;
 
+    const { user } = userInfo;
     const pictures =
-      userInfo.user.picture?.map((p, index) => ({
+      user.picture?.map((p, index) => ({
         id: index,
         picture: p.picture,
         pictureType: p.pictureType,
       })) || [];
 
+    setProfilePicture(user.mainPicture);
     setCenterPictures(pictures);
   }, [userInfo]);
 
@@ -135,15 +142,17 @@ export const PictureForm = () => {
 
   return (
     <div className="p-2 h-full relative">
-      <div className="flex flex-wrap items-start gap-2 h-11/12 ">
+      <div className="flex flex-wrap items-start gap-10 h-11/12 overflow-y-auto">
         <AddCenterPicture onAdd={onAdd} />
 
         {centerPictures.map((p) => (
           <PictureItem
             key={p.id}
             item={p}
+            profilePicture={profilePicture}
             onDelete={onDelete}
             onEdit={onEdit}
+            onSetAsProfile={onSetAsProfile}
           />
         ))}
       </div>

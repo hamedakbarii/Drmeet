@@ -1,6 +1,8 @@
 import { useEffect, useRef, useTransition } from "react";
 
-type AsyncFnWithSignal<TArgs extends any[], TResult> = (...args: [...TArgs, { signal?: AbortSignal }]) => Promise<TResult>;
+type AsyncFnWithSignal<TArgs extends any[], TResult> = (
+  ...args: [...TArgs, { signal?: AbortSignal }]
+) => Promise<TResult>;
 
 export function useAbortableSubmit<TArgs extends any[], TResult>(
   asyncFn: AsyncFnWithSignal<TArgs, TResult>,
@@ -12,7 +14,6 @@ export function useAbortableSubmit<TArgs extends any[], TResult>(
   const [isPending, startTransition] = useTransition();
 
   const onSubmit = async (...args: TArgs) => {
-    // Cancel previous request if any
     abortControllerRef.current?.abort();
 
     const controller = new AbortController();
@@ -20,7 +21,6 @@ export function useAbortableSubmit<TArgs extends any[], TResult>(
 
     startTransition(async () => {
       try {
-        // Inject signal as the last argument
         const result = await asyncFn(...args, { signal: controller.signal });
         onSuccess?.(result);
       } catch (err) {

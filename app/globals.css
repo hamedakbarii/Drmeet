@@ -28,26 +28,42 @@ body,
   z-index: 0 !important;
 }
 
-.btnDropDown .MuiPaper-root{
+.btnDropDown .MuiPaper-root {
   width: 200px;
-   padding: 0 10px;
-   box-shadow: 1px 1px 5px 1px rgb(229, 231, 235);
+  padding: 0 10px;
+  box-shadow: 1px 1px 5px 1px rgb(229, 231, 235);
 }
 
-.btnDropDown .MuiPaper-root .MuiButtonBase-root{
- margin-bottom: 10px;
+.btnDropDown .MuiPaper-root .MuiButtonBase-root {
+  margin-bottom: 10px;
   border-bottom: 1px solid rgb(249, 251, 255);
-   border-radius: 5px;
-   /* padding: 3px 30px; */
-
+  border-radius: 5px;
+  /* padding: 3px 30px; */
 }
 
 /* .muirtl-6hp17o-MuiList-root-MuiMenu-list */
-.btnDropDown .MuiPaper-root .MuiButtonBase-root:last-child{
- margin-bottom: 0;
+.btnDropDown .MuiPaper-root .MuiButtonBase-root:last-child {
+  margin-bottom: 0;
 }
- .btnDropDown.profileSubMenu {
-    left: 200px;
-     background: transparent !important;
+.btnDropDown.profileSubMenu {
+  left: 200px;
+  background: transparent !important;
+}
 
-} 
+.react-multiple-carousel__arrow {
+  background-color: rgba(0, 125, 254, 0.8) !important;
+  opacity: 0.8 !important;
+}
+
+.react-multiple-carousel__arrow:hover {
+  background-color: #007dfe !important;
+  opacity: 1 !important;
+}
+
+.react-multi-carousel-dot > button {
+  border: 1px solid rgb(81, 81, 81) !important;
+}
+
+.react-multi-carousel-dot--active > button {
+  background-color: rgba(0, 125, 254, 0.8) !important;
+}

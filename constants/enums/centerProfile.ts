@@ -2,7 +2,7 @@ enum CenterProfile {
   GeneralInfo,
   Location,
   Department,
-  ContractedBasicInsurances,
+  Insurances,
   Licences,
   Picture,
   Services,

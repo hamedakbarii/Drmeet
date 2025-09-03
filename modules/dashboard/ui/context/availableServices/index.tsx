@@ -32,13 +32,14 @@ const AvailableServicesProvider = ({
   const [selectedAvailableService, setSelectedAvailableService] = useState<
     IGetAvailableServicesResponse["list"][number] | null
   >(null);
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState<Status>(Status.Active);
   const [pageNumber, setPageNumber] = useState(1);
 
   const getServices = async (reset?: boolean) => {
     try {
-      if (!userInfo || userInfo.userType !== User.Admin)
+      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );
@@ -98,6 +99,7 @@ const AvailableServicesProvider = ({
       selectedAvailableService,
       title,
       status,
+      selectedServices,
     },
     actions: {
       setIsLoading,
@@ -106,6 +108,7 @@ const AvailableServicesProvider = ({
       setAvailableService,
       setTitle,
       setStatus,
+      setSelectedServices,
     },
     handlers: {
       getServices,

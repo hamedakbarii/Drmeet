@@ -9,7 +9,7 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 import { ICONS } from "@/constants/icons";
 import { Status } from "@/constants/enums/status";
 
-const shiftActivityStatusOptions = [
+const StatusOptions = [
   {
     label: "فعال",
     value: Status.Active.toString(),
@@ -49,12 +49,8 @@ export const Filter = () => {
       <AutocompleteCustom
         disabled={isLoading}
         fullWidth
-        selectOption={shiftActivityStatusOptions}
-        value={
-          shiftActivityStatusOptions.find(
-            (o) => o.value === status.toString()
-          ) || null
-        }
+        selectOption={StatusOptions}
+        value={StatusOptions.find((o) => o.value === status.toString()) || null}
         onChange={(o) => {
           if (!o) return setStatus(Status.DeActive);
 

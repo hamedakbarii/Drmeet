@@ -16,6 +16,11 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       label: "خدمات",
       icon: ICONS.Services,
     },
+    {
+      href: "/dashboard/insurances",
+      label: "بیمه",
+      icon: ICONS.Insurance,
+    },
   ],
   [User.Patient]: [
     {
@@ -88,6 +93,11 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       icon: ICONS.Services,
     },
     {
+      href: "/dashboard/insurances",
+      label: "بیمه",
+      icon: ICONS.Insurance,
+    },
+    {
       href: "/dashboard/edit-profile",
       label: "پروفایل",
       icon: ICONS.User,
@@ -97,7 +107,7 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
 
 const authRoutes: string[] = ["/login/*", "/register/*", "/forgotPassword"];
 
-const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*","/centers/*"];
+const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*", "/centers/*"];
 
 const privateRoutes: Record<User, string[]> = {
   [User.None]: [],
@@ -109,12 +119,17 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/sliders/*",
     "/receive-turn/*",
   ],
-  [User.Admin]: ["/dashboard", "/dashboard/available-services/*"],
+  [User.Admin]: [
+    "/dashboard",
+    "/dashboard/available-services/*",
+    "/dashboard/insurances/*",
+  ],
   [User.Center]: [
     "/dashboard",
     "/dashboard/doctor-tariff/*",
     "/dashboard/center-services/*",
     "/dashboard/edit-profile/*",
+    "/dashboard/insurances/*",
   ],
   [User.Patient]: [
     "/dashboard",

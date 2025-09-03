@@ -45,9 +45,9 @@ export const DashboardHeader = () => {
       case User.Patient:
         return userInfo.user.personalInfo.picture;
       case User.Center:
-        return userInfo.user.picture;
+        return userInfo.user.mainPicture;
       case User.Admin:
-        return userInfo.user.picture;
+        return userInfo.user.mainPicture;
     }
   }, [userInfo]);
 
@@ -67,7 +67,6 @@ export const DashboardHeader = () => {
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
       <div className="space-y-1 hidden lg:block">
-        {/* <h1 className="text-2xl font-bold">پنل بیمار</h1> */}
         <div className="flex items-center gap-2">
           <span className="font-semibold text-slate-700">{fullName}</span>
           <span className="text-gray-400 text-xs lg:text-sm">خوش آمدی</span>

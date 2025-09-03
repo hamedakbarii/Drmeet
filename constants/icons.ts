@@ -82,6 +82,17 @@ import {
   CreditCard,
   Check,
   Coins,
+  Mail,
+  Globe,
+  Mars,
+  Venus,
+  FileHeart,
+  ImageOff,
+  NotepadText,
+  ShieldUserIcon,
+  Compass,
+  Building2,
+  Puzzle,
 } from "lucide-react";
 
 export const ICONS = {
@@ -168,4 +179,15 @@ export const ICONS = {
   Undo,
   CreditCard,
   Coins,
+  Mail,
+  Globe,
+  Male: Mars,
+  Female: Venus,
+  Insurance: FileHeart,
+  NoImage: ImageOff,
+  Description: NotepadText,
+  Admin: ShieldUserIcon,
+  Compass,
+  City: Building2,
+  Province: Puzzle,
 };

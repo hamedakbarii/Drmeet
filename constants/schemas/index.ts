@@ -660,6 +660,31 @@ const AddDoctorTariffSchema = z.object({
     .max(100, "حداکثر درصد پرداخت صد می‌باشد"),
 });
 
+const AddInsuranceSchema = z.object({
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
+  picture: z
+    .instanceof(File, {
+      message: "تصویر الزامیست",
+    })
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+      })
+    )
+    .or(
+      z.string({
+        message: "تصویر الزامیست",
+      })
+    ),
+  isBaseInsurance: z.nativeEnum(Status),
+  status: z.nativeEnum(Status),
+});
+
 export {
   RespondCommentSchema,
   LoginPatientSchema,
@@ -685,4 +710,5 @@ export {
   CenterGeneralInfoSchema,
   CenterPictureSchema,
   AddDoctorTariffSchema,
+  AddInsuranceSchema,
 };

@@ -6,11 +6,14 @@ import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 import { GeneralInfoForm } from "./generalInfoForm";
 
 import { CenterProfile } from "@/constants/enums/centerProfile";
-import { CenterServicesProvider } from "../../context/centerServices";
 import { ServicesForm } from "./servicesForm";
 import { DepartmentForm } from "./departmentForm";
 import { PictureForm } from "./pictureForm";
 import { LocationForm } from "./locationForm";
+import { AvailableServicesProvider } from "../../context/availableServices";
+import { InsurancesProvider } from "../../context/insurances";
+import { InsuranceForm } from "./insuranceForm";
+import { SupplementalInsuranceForm } from "./supplementalInsuranceForm";
 
 export const EditCenterProfileSection = () => {
   const {
@@ -32,11 +35,25 @@ export const EditCenterProfileSection = () => {
       case CenterProfile.Department:
         return <DepartmentForm />;
 
+      case CenterProfile.Insurances:
+        return (
+          <InsurancesProvider>
+            <InsuranceForm />
+          </InsurancesProvider>
+        );
+
+      case CenterProfile.SupplementInsurances:
+        return (
+          <InsurancesProvider>
+            <SupplementalInsuranceForm />
+          </InsurancesProvider>
+        );
+
       case CenterProfile.Services:
         return (
-          <CenterServicesProvider>
+          <AvailableServicesProvider>
             <ServicesForm />
-          </CenterServicesProvider>
+          </AvailableServicesProvider>
         );
 
       default:
@@ -87,7 +104,7 @@ export const EditCenterProfileSection = () => {
         <Tab
           disabled={isLoading}
           label="بیمه"
-          value={CenterProfile.ContractedBasicInsurances}
+          value={CenterProfile.Insurances}
         />
         <Tab
           disabled={isLoading}
