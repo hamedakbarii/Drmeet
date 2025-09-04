@@ -1,5 +1,7 @@
 import { SidebarItemProps } from "@/common/ui/sidebar";
 
+import { SidebarItemProps } from "@/common/ui/sidebar";
+
 import { User } from "../enums/user";
 import { ICONS } from "../icons";
 
@@ -130,6 +132,7 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
 const authRoutes: string[] = ["/login/*", "/register/*", "/forgotPassword"];
 
 const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*", "/centers/*"];
+const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*", "/centers/*"];
 
 const privateRoutes: Record<User, string[]> = {
   [User.None]: [],
@@ -137,6 +140,7 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard",
     "/dashboard/shifts/*",
     "/dashboard/edit-profile/*",
+    "/dashboard/blogs/*",
     "/dashboard/blogs/*",
     "/dashboard/sliders/*",
     "/receive-turn/*",
