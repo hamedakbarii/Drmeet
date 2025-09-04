@@ -15,7 +15,7 @@ import { ICenterRegisterResponse } from "./models/ICenterRegisterResponse";
 
 const LoginPatient = async (
   body: ILoginPatientBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<ILoginPatientResponse>>(
@@ -32,7 +32,7 @@ const LoginPatient = async (
 
 const DoctorLogin = async (
   body: ILoginDoctorBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<ILoginDoctorResponse>>(
@@ -49,7 +49,7 @@ const DoctorLogin = async (
 
 const CenterLogin = async (
   body: ICenterLoginBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<ICenterLoginResponse>>(
@@ -66,7 +66,7 @@ const CenterLogin = async (
 
 const RegisterPatient = async (
   body: IRegisterPatientBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<IRegisterPatientResnponse>>(
@@ -83,7 +83,7 @@ const RegisterPatient = async (
 
 const RegisterDoctor = async (
   body: IRegisterDoctorBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<IRegisterDoctorResnponse>>(
@@ -100,7 +100,7 @@ const RegisterDoctor = async (
 
 const CenterRegister = async (
   body: ICenterRegisterBody,
-  config?: AxiosRequestConfig<any> | undefined
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<ICenterRegisterResponse>>(

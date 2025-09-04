@@ -94,7 +94,7 @@ const AutocompleteMultipleUiKit = (props: ICustomAutoCompleteMultipleProps) => {
   };
 
   const icon = <ICONS.Square className="size-5 ml-3" />;
-  const checkedIcon = <ICONS.Check className="size-5 ml-3" />;
+  const checkedIcon = <ICONS.SquareCheck className="size-5 ml-3" />;
 
   return (
     <Autocomplete

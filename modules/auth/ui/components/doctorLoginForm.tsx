@@ -27,7 +27,7 @@ import { ICONS } from "@/constants/icons";
 
 export const DoctorLoginForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
-  const { dispatchUser } = useAppLocalStorageStore((s) => s);
+  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
     control,
     formState: { errors },
@@ -93,7 +93,7 @@ export const DoctorLoginForm = () => {
 
         const userInfo = userInfoRes.data;
 
-        dispatchUser(userInfo.user);
+        dispatchUserInfo(userInfo);
         dispatchUserType(userInfo.userType);
 
         const redirectUrl = searchParams.get("redirectUrl");

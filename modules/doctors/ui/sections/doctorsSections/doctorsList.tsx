@@ -11,6 +11,7 @@ import { Doctors } from "./listSection";
 
 import { IGender } from "@/constants/enums/gender";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
+import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
 
 interface DoctorsListProps {
   searchParams: {
@@ -41,41 +42,35 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
     pageSize,
   } = searchParams;
   const [doctors, setDoctors] = useState<IGetDoctorsResponse | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
-  const getDoctorsData = async () => {
-    try {
-      setIsLoading(true);
-
-      const res = await getDoctors({
-        Name: name,
-        ProvinceId: provinceId,
-        CityId: cityId,
-        ExpertiseId: expertiseId,
-        Gender: gender ? (+gender as IGender) : undefined,
-        Score: score ? +score : undefined,
-        ServiceId: serviceId ? +serviceId : undefined,
-        WorkDays: workDays ? workDays.split(",").map((d) => +d) : undefined,
-        PageNumber: page ? +page : 1,
-        PageSize: pageSize ? +pageSize : 10,
-      });
+  const { onSubmit: getDoctorsData, isPending } = useAbortableSubmit(
+    async ({ signal }: { signal?: AbortSignal }) => {
+      const res = await getDoctors(
+        {
+          Name: name,
+          ProvinceId: provinceId,
+          CityId: cityId,
+          ExpertiseId: expertiseId,
+          Gender: gender ? (+gender as IGender) : undefined,
+          Score: score ? +score : undefined,
+          ServiceId: serviceId ? +serviceId : undefined,
+          WorkDays: workDays ? workDays.split(",").map((d) => +d) : undefined,
+          PageNumber: page ? +page : 1,
+          PageSize: pageSize ? +pageSize : 10,
+        },
+        { signal }
+      );
       if (!res || !res.data) return;
 
-      const { data } = res;
-
-      setDoctors(data);
-    } catch (error) {
-      console.log("ERROR_IN_GETTING_DOCTORS_LIST", error);
-    } finally {
-      setIsLoading(false);
+      setDoctors(res.data);
     }
-  };
+  );
 
   useEffect(() => {
     getDoctorsData();
   }, [searchParams]);
 
-  if (isLoading)
+  if (isPending)
     return (
       <div className="w-full space-y-2">
         {Array.from({ length: 5 }).map((_, index) => (

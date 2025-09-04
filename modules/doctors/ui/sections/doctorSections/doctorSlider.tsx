@@ -6,7 +6,6 @@ import { getDoctorSliders } from "@/common/services";
 import { CarouselProvider } from "@/common/providers/carouselProvider";
 
 import "react-multi-carousel/lib/styles.css";
-import "../../styles/slider.css";
 
 interface DoctorSliderSectionProps {
   doctorId: string;

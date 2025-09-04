@@ -5,7 +5,6 @@ import _ from "lodash";
 
 import { getDoctorsShifts } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { ICtxValue } from "./interface";
 import { WeekDays } from "@/constants/enums/weekDays";
@@ -32,8 +31,7 @@ export type ICustomGetDoctorsShiftsResponse = {
 const ShiftsCtx = createContext<ICtxValue | null>(null);
 
 const ShiftsProvider = ({ children }: { children: React.ReactNode }) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [isLoading, setIsLoading] = useState(false);
   const [shifts, setShifts] = useState<
@@ -49,7 +47,7 @@ const ShiftsProvider = ({ children }: { children: React.ReactNode }) => {
         .filter(([, value]) => typeof value === "number")
         .map(([key, value]) => ({
           shiftId: value.toString(),
-          doctorId: user?.personalInfo.id,
+          doctorId: "",
           description: null,
           startTime: null,
           endTime: null,
@@ -62,7 +60,7 @@ const ShiftsProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getShifts = async () => {
     try {
-      if (!user || userType !== User.Doctor)
+      if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -71,7 +69,7 @@ const ShiftsProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedShift(null);
 
       const res = await getDoctorsShifts({
-        DoctorId: user.personalInfo.id,
+        DoctorId: userInfo.user.personalInfo.id,
       });
       if (!res || !res.data) return;
 

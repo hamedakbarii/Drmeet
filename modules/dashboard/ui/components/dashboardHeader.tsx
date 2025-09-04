@@ -1,20 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "@mui/material";
 
 import { cn } from "@/lib/cn";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DropdownItem } from "@/common/ui/dropdownItem";
+import { UserSettings } from "@/common/ui/userSettings";
 
 import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
 
 import { ICONS } from "@/constants/icons";
-import { UserSettings } from "@/common/ui/userSettings";
+import { User } from "@/constants/enums/user";
 
 export const DashboardHeader = () => {
-  const user = useAppLocalStorageStore((s) => s.user);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const [open, setOpen] = useState(false);
   const [openSettings, setOpenSettings] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -35,28 +36,42 @@ export const DashboardHeader = () => {
     };
   });
 
-  const fullName = `${user?.personalInfo?.firstName} ${user?.personalInfo?.lastName}` || "";
+  const picture = useMemo(() => {
+    if (!userInfo) return null;
+
+    switch (userInfo.userType) {
+      case User.Doctor:
+        return userInfo.user.personalInfo.picture;
+      case User.Patient:
+        return userInfo.user.personalInfo.picture;
+      case User.Center:
+        return userInfo.user.mainPicture;
+      case User.Admin:
+        return userInfo.user.mainPicture;
+    }
+  }, [userInfo]);
+
+  const fullName = useMemo(() => {
+    if (!userInfo) return null;
+
+    switch (userInfo.userType) {
+      case User.Doctor:
+        return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
+      case User.Patient:
+        return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
+      case User.Center:
+        return `${userInfo.user.adminName}`;
+    }
+  }, [userInfo]);
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
       <div className="space-y-1 hidden lg:block">
-        {/* <h1 className="text-2xl font-bold">پنل بیمار</h1> */}
         <div className="flex items-center gap-2">
           <span className="font-semibold text-slate-700">{fullName}</span>
           <span className="text-gray-400 text-xs lg:text-sm">خوش آمدی</span>
         </div>
       </div>
-      {/* <div className="hidden lg:block w-full max-w-xs">
-        TODO: Add proper fallbacks
-        <Suspense fallback={<p>Loading....</p>}>
-          <ErrorBoundary fallback={<p>Error...</p>}>
-            <SearchField
-              placeholder="نام پزشک مورد نظر را وارد کنید"
-              queryOn="name"
-            />
-          </ErrorBoundary>
-        </Suspense>
-      </div> */}
 
       <div className="lg:hidden">
         <NavbarMobile />
@@ -70,15 +85,15 @@ export const DashboardHeader = () => {
             setOpen(!open);
           }}
         >
-          {user?.personalInfo?.picture ? (
+          {picture ? (
             <Avatar
               className="!size-9"
-              src={"data:image/png;base64," + user.personalInfo.picture}
+              src={"data:image/png;base64," + picture}
               alt="UserPicture"
             />
           ) : (
             <Avatar className="!size-9 !bg-sky-200">
-              {(user?.personalInfo?.firstName[0] || 'ا').toUpperCase()}
+              {(fullName || "ا")[0].toUpperCase()}
             </Avatar>
           )}
           <div

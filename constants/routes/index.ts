@@ -1,9 +1,37 @@
+import { SidebarItemProps } from "@/common/ui/sidebar";
+
 import { User } from "../enums/user";
 import { ICONS } from "../icons";
-import { SidebarItemProps } from "@/common/ui/sidebar";
 
 const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
   [User.None]: [],
+  [User.Admin]: [
+    {
+      href: "/dashboard",
+      label: "خانه",
+      icon: ICONS.House,
+    },
+    {
+      href: "/dashboard/available-services",
+      label: "خدمات",
+      icon: ICONS.Services,
+    },
+    {
+      href: "/dashboard/insurances",
+      label: "بیمه",
+      icon: ICONS.Insurance,
+    },
+    {
+      href: "/dashboard/expertises",
+      label: "تخصص",
+      icon: ICONS.Expertise,
+    },
+    {
+      href: "/dashboard/center-types",
+      label: "نوع مراکز",
+      icon: ICONS.Type,
+    },
+  ],
   [User.Patient]: [
     {
       href: "/dashboard",
@@ -64,32 +92,73 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       label: "خانه",
       icon: ICONS.House,
     },
+    {
+      href: "/dashboard/doctor-tariff",
+      label: "تعرفه پزشک",
+      icon: ICONS.Coins,
+    },
+    {
+      href: "/dashboard/center-services",
+      label: "خدمات مرکز",
+      icon: ICONS.Services,
+    },
+    {
+      href: "/dashboard/insurances",
+      label: "بیمه",
+      icon: ICONS.Insurance,
+    },
+    // TODO: Remove expertise access for center
+    {
+      href: "/dashboard/expertises",
+      label: "تخصص",
+      icon: ICONS.Expertise,
+    },
+    // TODO: Remove centerType access for center
+    {
+      href: "/dashboard/center-types",
+      label: "نوع مراکز",
+      icon: ICONS.Type,
+    },
+    {
+      href: "/dashboard/edit-profile",
+      label: "پروفایل",
+      icon: ICONS.User,
+    },
   ],
 };
 
 const authRoutes: string[] = ["/login/*", "/register/*", "/forgotPassword"];
 
-const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*"];
+const publicRoutes: string[] = ["/", "/doctors/*", "/blogs/*", "/centers/*"];
 
-// TODO: Modify Admin Routes
 const privateRoutes: Record<User, string[]> = {
-  // [User.ADMIN]: [
-  //   "/dashboard/*",
-  //   "/consultations/*",
-  //   "/edit-profile/*",
-  //   "/medical-files/*",
-  //   "/reception-records/*",
-  //   "/reserved-times/*",
-  // ],
   [User.None]: [],
   [User.Doctor]: [
     "/dashboard",
     "/dashboard/shifts/*",
     "/dashboard/edit-profile/*",
+    "/dashboard/blogs/*",
     "/dashboard/sliders/*",
     "/receive-turn/*",
   ],
-  [User.Center]: ["/dashboard", "/dashboard/edit-profile/*"],
+  [User.Admin]: [
+    "/dashboard",
+    "/dashboard/available-services/*",
+    "/dashboard/insurances/*",
+    "/dashboard/expertises/*",
+    "/dashboard/center-types/*",
+  ],
+  [User.Center]: [
+    "/dashboard",
+    "/dashboard/doctor-tariff/*",
+    "/dashboard/center-services/*",
+    "/dashboard/edit-profile/*",
+    "/dashboard/insurances/*",
+    // TODO: Remove expertises route access
+    "/dashboard/expertises/*",
+    // TODO: Remove centerType route access
+    "/dashboard/center-types/*",
+  ],
   [User.Patient]: [
     "/dashboard",
     "/dashboard/consultations/*",

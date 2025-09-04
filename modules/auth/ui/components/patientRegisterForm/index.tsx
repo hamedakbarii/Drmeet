@@ -20,7 +20,7 @@ import { getUserDetail } from "@/common/services";
 
 export const PatientRegisterForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
-  const { dispatchUser } = useAppLocalStorageStore((s) => s);
+  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const form = useForm<z.infer<typeof RegisterSchema>>({
     defaultValues: {
       baseInfo: {
@@ -91,7 +91,7 @@ export const PatientRegisterForm = () => {
       const userInfo = userInfoRes.data;
 
       dispatchUserType(userInfo.userType);
-      dispatchUser(userInfo.user);
+      dispatchUserInfo(userInfo);
 
       setTimeout(() => {
         router.replace("/dashboard");

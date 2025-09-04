@@ -1,14 +1,16 @@
 import { Suspense } from "react";
+import Link from "next/link";
 
 import { getDoctors } from "@/modules/doctors/services";
 
-import { DoctorItem } from "../components/doctorItem";
 import { PaginationUI } from "@/common/ui/paginationUI";
 import { SearchField } from "@/common/ui/searchField";
-import Link from "next/link";
-import { ICONS } from "@/constants/icons";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+
+import { DoctorItem } from "../components/doctorItem";
+
+import { ICONS } from "@/constants/icons";
 
 interface PatientDashboardViewProps {
   name?: string;

@@ -2,6 +2,6 @@ export interface IGetDoctorsSelectListParams {
   CityId?: string;
   ExpertiseId?:string
   Q?: string;
-  Page?: number;
+  PageNumber?: number;
   PageSize?: number;
 }

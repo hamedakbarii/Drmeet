@@ -18,6 +18,8 @@ import { ButtonUI } from "./buttonUI";
 
 import { ICONS } from "@/constants/icons";
 import "@hassanmojab/react-modern-calendar-datepicker/lib/DatePicker.css";
+import { TextFieldUI } from "./textFieldUI";
+import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 export type PickerValue = {
   single: DayValue;
@@ -37,6 +39,8 @@ export interface DateRangePickerUIProps {
     upTo: string;
   };
   fullWidth?: boolean;
+  placeholder?: string;
+  disabled?: boolean;
 }
 
 export const DatePickerUI = memo(
@@ -48,6 +52,8 @@ export const DatePickerUI = memo(
     queryKeys,
     mode,
     fullWidth,
+    placeholder = "تاریخ مورد نظر را انتخاب کنید",
+    disabled,
   }: DateRangePickerUIProps) => {
     const isComponentUsedInCorrectWay =
       (!!updateUrl && !!queryKeys) ||
@@ -155,10 +161,14 @@ export const DatePickerUI = memo(
     if (!isComponentUsedInCorrectWay)
       console.warn("DateRangePickerUI is being in the wrong order!");
 
+    useEffect(() => {
+      setSelectedValue(value);
+    }, [value]);
+
     return (
       <div
         className={cn(
-          "relative flex flex-col",
+          "relative flex flex-col h-fit",
           fullWidth ? "w-full" : "w-full lg:w-fit"
         )}
       >
@@ -168,18 +178,37 @@ export const DatePickerUI = memo(
             onChange={(val) => setSelectedValue(val)}
             locale="fa"
             maximumDate={maximumDate}
-            inputPlaceholder="تاریخ مورد نظر را انتخاب کنید"
-            colorPrimary="#007dfe"
+            inputPlaceholder={placeholder}
+            colorPrimary="#5b61fa"
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-10"
-            inputClassName="!w-full !text-start !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-300 hover:!border-black focus:!border-gray-400"
+            inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
             shouldHighlightWeekends
+            renderInput={(props) => (
+              // @ts-ignore
+              <TextFieldUI
+                {...props}
+                disabled={disabled}
+                label={placeholder}
+                value={
+                  selectedValue
+                    ? `${toPersianDigits(
+                        (selectedValue as DayValue)!.year
+                      ).toString()}/${toPersianDigits(
+                        (selectedValue as DayValue)!.month
+                      ).toString()}/${toPersianDigits(
+                        (selectedValue as DayValue)!.day
+                      ).toString()}`
+                    : ""
+                }
+                inputProps={{
+                  autoComplete: "off",
+                }}
+              />
+            )}
             renderFooter={() => (
               <div className="flex items-center justify-center !pb-4 !-mt-5">
-                <ButtonUI
-                  onClick={handleToday}
-                  className="!bg-primary hover:!bg-primary-dark"
-                >
+                <ButtonUI onClick={handleToday} className="!bg-secondary">
                   امروز
                 </ButtonUI>
               </div>
@@ -193,18 +222,37 @@ export const DatePickerUI = memo(
             onChange={(val) => setSelectedValue(val)}
             locale="fa"
             maximumDate={maximumDate}
-            inputPlaceholder="تاریخ مورد نظر را انتخاب کنید"
-            colorPrimary="#007dfe"
+            inputPlaceholder={placeholder}
+            colorPrimary="#5b61fa"
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-10"
-            inputClassName="!w-full !text-start !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-300 hover:!border-black focus:!border-gray-400"
+            inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
             shouldHighlightWeekends
+            renderInput={(props) => (
+              // @ts-ignore
+              <TextFieldUI
+                {...props}
+                disabled={disabled}
+                label={placeholder}
+                value={
+                  selectedValue
+                    ? `${toPersianDigits(
+                        (selectedValue as DayValue)!.year
+                      ).toString()}-${toPersianDigits(
+                        (selectedValue as DayValue)!.month
+                      ).toString()}-${toPersianDigits(
+                        (selectedValue as DayValue)!.day
+                      ).toString()}`
+                    : ""
+                }
+                inputProps={{
+                  autoComplete: "off",
+                }}
+              />
+            )}
             renderFooter={() => (
               <div className="flex items-center justify-center !pb-4 !-mt-5">
-                <ButtonUI
-                  onClick={handleToday}
-                  className="!bg-primary hover:!bg-primary-dark"
-                >
+                <ButtonUI onClick={handleToday} className="!bg-secondary">
                   امروز
                 </ButtonUI>
               </div>
@@ -218,12 +266,34 @@ export const DatePickerUI = memo(
             onChange={(val) => setSelectedValue(val)}
             locale="fa"
             maximumDate={maximumDate}
-            inputPlaceholder="تاریخ مورد نظر را انتخاب کنید"
-            colorPrimary="#007dfe"
+            inputPlaceholder={placeholder}
+            colorPrimary="#5b61fa"
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-10"
-            inputClassName="!w-full !text-start !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-300 hover:!border-black focus:!border-gray-400"
+            inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
             shouldHighlightWeekends
+            renderInput={(props) => (
+              // @ts-ignore
+              <TextFieldUI
+                {...props}
+                disabled={disabled}
+                label={placeholder}
+                value={
+                  selectedValue
+                    ? `${toPersianDigits(
+                        (selectedValue as DayValue)!.year
+                      ).toString()}-${toPersianDigits(
+                        (selectedValue as DayValue)!.month
+                      ).toString()}-${toPersianDigits(
+                        (selectedValue as DayValue)!.day
+                      ).toString()}`
+                    : ""
+                }
+                inputProps={{
+                  autoComplete: "off",
+                }}
+              />
+            )}
           />
         )}
         {showClear && (

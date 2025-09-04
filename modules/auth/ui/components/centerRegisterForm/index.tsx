@@ -20,7 +20,7 @@ import { getUserDetail } from "@/common/services";
 
 export const CenterRegisterForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
-  const { dispatchUser } = useAppLocalStorageStore((s) => s);
+  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const form = useForm<z.infer<typeof CenterRegisterSchema>>({
     defaultValues: {
       baseInfo: {
@@ -90,7 +90,7 @@ export const CenterRegisterForm = () => {
       const userInfo = userInfoRes.data;
 
       dispatchUserType(userInfo.userType);
-      dispatchUser(userInfo.user);
+      dispatchUserInfo(userInfo);
 
       setTimeout(() => {
         router.replace("/dashboard");

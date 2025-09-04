@@ -42,8 +42,7 @@ const shiftActivityStatusOptions = [
 ];
 
 export const EditShift = ({ onClose }: AddShiftProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedShift },
     handlers: { getShifts },
@@ -72,9 +71,10 @@ export const EditShift = ({ onClose }: AddShiftProps) => {
     onClose();
   };
 
+  // TODO: use useAbortableSubmit hook
   const onSubmit = async (values: z.infer<typeof AddShiftSchema>) => {
     try {
-      if (!user || userType !== User.Doctor)
+      if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );

@@ -7,9 +7,9 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { UserButton } from "@/common/ui/userButton";
 
 export const AuthButtons = () => {
-  const user = useAppLocalStorageStore((s) => s.user);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
-  return user ? (
+  return userInfo ? (
     <UserButton />
   ) : (
     <>

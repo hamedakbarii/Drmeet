@@ -29,7 +29,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       label: "سوابق تحصیلی",
       value: (4).toLocaleString("fa-IR"),
       // value: doctor.experienceYears || (4).toLocaleString("fa-IR"),
-      icon: ICONS.Graduation,
+      icon: ICONS.Expertise,
     },
     {
       id: 3,

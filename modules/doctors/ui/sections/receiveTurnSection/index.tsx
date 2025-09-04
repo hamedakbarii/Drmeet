@@ -21,13 +21,14 @@ import { StageSelection } from "../../components/stageSelection";
 import { ReceiveTurnSchema } from "@/constants/schemas";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { useState } from "react";
+import { User } from "@/constants/enums/user";
 
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
 }
 
 export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
   const form = useForm<z.infer<typeof ReceiveTurnSchema>>({
     defaultValues: {
@@ -81,14 +82,14 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
 
   const onSubmit = async (values: z.infer<typeof ReceiveTurnSchema>) => {
     try {
-      if (!user) return;
+      if (!userInfo || userInfo.userType !== User.Patient) return;
 
       const res = await createReserveTime({
         doctorShiftId: values.shiftId,
         centerId: values.centerId,
         doctorTimeId: values.timeId,
-        patientId: user.personalInfo.id,
-        date:values.date,
+        patientId: userInfo.user.personalInfo.id,
+        date: values.date,
         description: values.description ?? undefined,
       });
       if (!res) return;

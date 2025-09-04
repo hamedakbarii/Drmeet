@@ -9,7 +9,6 @@ import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { editBlog } from "../../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
@@ -20,6 +19,7 @@ import { useDoctorBlogsCtx } from "../../context/doctorBlogs";
 
 import { EditBlogSchema, BLOG_MAXIMUM_LENGTH } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 interface AddBlogProps {
   onClose: () => void;
@@ -33,8 +33,7 @@ const tagOptions = tags.map((t, index) => ({
 }));
 
 export const EditBlog = ({ onClose }: AddBlogProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedDoctorBlog },
     handlers: { getBlogs },
@@ -62,7 +61,7 @@ export const EditBlog = ({ onClose }: AddBlogProps) => {
 
   const onSubmit = (values: z.infer<typeof EditBlogSchema>) => {
     try {
-      if (!user || userType !== User.Doctor)
+      if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -119,6 +118,7 @@ export const EditBlog = ({ onClose }: AddBlogProps) => {
                   disabled={isPending}
                   fullWidth
                   imageClassName="w-full max-w-full border border-black min-h-[344px] rounded-none"
+                  fileUploadType={FileUploadType.Blogs}
                 />
               )}
             />

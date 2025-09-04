@@ -29,7 +29,7 @@ export function useAuthTokenExpirySync({
     dispatchCenters,
     dispatchExpertises,
     dispatchProvinces,
-    dispatchUser,
+    dispatchUserInfo,
   } = useAppLocalStorageStore((s) => s);
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
   const timerRef = useRef<number | null>(null);
@@ -42,7 +42,7 @@ export function useAuthTokenExpirySync({
         dispatchCenters(null);
         dispatchExpertises(null);
         dispatchProvinces(null);
-        dispatchUser(null);
+        dispatchUserInfo(null);
 
         localStorage.removeItem(localStorageKey);
       } catch {}

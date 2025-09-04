@@ -8,7 +8,6 @@ import toast from "react-hot-toast";
 import { editSlider } from "../../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
@@ -18,14 +17,14 @@ import { useDoctorSlidersCtx } from "../../context/doctorSliders";
 
 import { EditSliderSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 interface AddSliderProps {
   onClose: () => void;
 }
 
 export const EditSlider = ({ onClose }: AddSliderProps) => {
-  const user = useAppLocalStorageStore((s) => s.user);
-  const userType = useAppCookieStore((s) => s.userType);
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedDoctorSlider },
     handlers: { getSliders },
@@ -51,7 +50,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
 
   const onSubmit = (values: z.infer<typeof EditSliderSchema>) => {
     try {
-      if (!user || userType !== User.Doctor)
+      if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -129,6 +128,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
                   disabled={isPending}
                   fullWidth
                   imageClassName="w-full max-w-full border border-black min-h-[344px] rounded-none"
+                  fileUploadType={FileUploadType.Banner}
                 />
               )}
             />

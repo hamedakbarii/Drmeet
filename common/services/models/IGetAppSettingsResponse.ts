@@ -1,4 +1,4 @@
-import { FileUploadSetting } from "@/constants/enums/fileUploadSetting";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 export interface IGetAppSettingsResponse {
   appVersion: string;
@@ -7,7 +7,7 @@ export interface IGetAppSettingsResponse {
 }
 
 export type IFileUploadSetting = {
-  type: FileUploadSetting;
+  type: FileUploadType;
   maximumSize: number;
   maximumSizeFriendlyName: string;
   validExtensions: string[];

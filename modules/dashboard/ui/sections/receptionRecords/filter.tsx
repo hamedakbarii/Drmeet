@@ -70,7 +70,7 @@ export const Filter = () => {
   }, []);
 
   return (
-    <form onSubmit={handleSearch} className="flex items-center gap-2 max-w-xs">
+    <form onSubmit={handleSearch} className="w-full flex items-center gap-2 lg:max-w-xs">
       <AutocompleteCustom
         disabled={isLoading}
         loading={isLoading}
@@ -83,7 +83,7 @@ export const Filter = () => {
       <ButtonUI
         disabled={isLoading}
         type="submit"
-        className="!w-full lg:!w-fit lg:!h-fit !bg-[#5b61fa] disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
+        className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
       >
         {isLoading ? (
           <ICONS.Loader className="size-5 animate-spin" />

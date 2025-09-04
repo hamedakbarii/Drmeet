@@ -15,9 +15,13 @@ import { IGetDoctorAvailableReserveTimesParams } from "./models/IGetDoctorAvaila
 import { IGetDoctorAvailableReserveTimesResponse } from "./models/IGetDoctorAvailableReserveTimesResponse";
 import { ICreateReserveTimeBody } from "./models/ICreateReserveTimeBody";
 
-const getDoctors = async (params: IGetDoctorsParams) => {
+const getDoctors = async (
+  params: IGetDoctorsParams,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorsResponse>>("doctor", {
+      ...config,
       params,
       paramsSerializer: {
         indexes: null,
@@ -176,5 +180,5 @@ export {
   getPatienAppointment,
   getDoctorNearestReserveTime,
   getDoctorAvailableReserveTimes,
-  createReserveTime
+  createReserveTime,
 };

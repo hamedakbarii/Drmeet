@@ -1,0 +1,75 @@
+"use client";
+
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+
+import { useCenterTypesCtx } from "../../context/centerType";
+
+import { ICONS } from "@/constants/icons";
+import { Status } from "@/constants/enums/status";
+
+const StatusOptions = [
+  {
+    label: "فعال",
+    value: Status.Active.toString(),
+  },
+  {
+    label: "غیرفعال",
+    value: Status.DeActive.toString(),
+  },
+];
+
+export const Filter = () => {
+  const {
+    states: { isLoading, title, status },
+    actions: { setTitle, setStatus },
+    handlers: { getCenterTypeList },
+  } = useCenterTypesCtx();
+
+  const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    await getCenterTypeList();
+  };
+
+  return (
+    <form
+      onSubmit={handleSearch}
+      className="w-full flex items-start gap-2 sm:max-w-sm"
+    >
+      <TextFieldUI
+        disabled={isLoading}
+        label="عنوان"
+        fullWidth
+        value={title}
+        onChange={(v) => setTitle(v)}
+      />
+
+      <AutocompleteCustom
+        disabled={isLoading}
+        fullWidth
+        selectOption={StatusOptions}
+        value={StatusOptions.find((o) => o.value === status.toString()) || null}
+        onChange={(o) => {
+          if (!o) return setStatus(Status.DeActive);
+
+          return setStatus(+o.value);
+        }}
+        label="وضعیت"
+      />
+      <ButtonUI
+        disabled={isLoading}
+        type="submit"
+        className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
+      >
+        {isLoading ? (
+          <ICONS.Loader className="size-5 animate-spin" />
+        ) : (
+          <ICONS.Search className="size-5" />
+        )}
+      </ButtonUI>
+    </form>
+  );
+};

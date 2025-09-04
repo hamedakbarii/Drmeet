@@ -24,12 +24,11 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { LoginPatientSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
-import { User } from "@/constants/enums/user";
 import { PatientTypes } from "@/constants/enums/patientTypes";
 
 export const PatientLoginForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
-  const { dispatchUser } = useAppLocalStorageStore((s) => s);
+  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
     control,
     formState: { errors },
@@ -98,7 +97,7 @@ export const PatientLoginForm = () => {
 
         const userInfo = userInfoRes.data;
 
-        dispatchUser(userInfo.user);
+        dispatchUserInfo(userInfo);
         dispatchUserType(userInfo.userType);
 
         const redirectUrl = searchParams.get("redirectUrl");
@@ -117,8 +116,6 @@ export const PatientLoginForm = () => {
       }
     };
   }, []);
-
-  console.log(watch("patientType")) ;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">

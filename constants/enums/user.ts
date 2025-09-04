@@ -3,6 +3,7 @@ enum User {
   Doctor,
   Patient,
   Center,
+  Admin,
 }
 
 export { User };

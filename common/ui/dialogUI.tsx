@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogProps, DialogTitle } from "@mui/material";
 
+import { cn } from "@/lib/cn";
+
 import { ButtonUI } from "./buttonUI";
 import { TooltipUI } from "./tooltipUI";
 
 import { ICONS } from "@/constants/icons";
-import { cn } from "@/lib/cn";
 
 interface DialogUIProps extends DialogProps {
   contentClassName?: string;
