@@ -5,20 +5,15 @@ export type IPatientPersonalInfo = {
   lastName: string;
   nationalCode: string;
   firstName: string;
-  firstName: string;
   mobile: string;
   fatherName: string | null;
-  birthDay: string | null;
   birthDay: string | null;
   userName: string;
   email: string | null;
   picture: string | null;
   centerId: string | null;
-  picture: string | null;
-  centerId: string | null;
 };
 
-export type IDoctorPersonalInfo = {
 export type IDoctorPersonalInfo = {
   id: string;
   lastName: string;
@@ -27,25 +22,8 @@ export type IDoctorPersonalInfo = {
   mobile: string;
   fatherName: string | null;
   birthDay: string | null;
-  lastName: string;
-  nationalCode: string;
-  firstName: string;
-  mobile: string;
-  fatherName: string | null;
-  birthDay: string | null;
   userName: string;
   picture: string | null;
-  email: string | null;
-};
-
-export type ICenterInfo = {
-  id: string;
-  name: string;
-  type: string | null;
-  centerId: string | null;
-  cityId: string;
-  provinceId: string;
-  region: string;
   email: string | null;
 };
 
@@ -58,16 +36,6 @@ export type ICenterInfo = {
   provinceId: string;
   region: string;
   bio: string | null;
-  location: ILocation;
-  dateOfEstablishment: string | null;
-  adminName: string;
-  phoneNumber: string | null;
-  phone: string | null;
-  faxNumber: string | null;
-  email: string | null;
-  webSite: string | null;
-  address: string | null;
-  licenses: string | null;
   location: ILocation;
   dateOfEstablishment: string | null;
   adminName: string;
@@ -92,16 +60,6 @@ export type IAdminInfo = {
   name: string;
   type: string | null;
   centerId: string | null;
-  cityId: string;
-  provinceId: string;
-  region: string;
-  bio: string | null;
-  dateOfEstablishment: string | null;
-  adminName: string;
-  phoneNumber: string | null;
-  phone: string[] | null;
-  faxNumber: string | null;
-  email: string | null;
   cityId: string;
   provinceId: string;
   region: string;
