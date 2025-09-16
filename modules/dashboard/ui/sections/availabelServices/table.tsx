@@ -125,6 +125,10 @@ export const Table = ({ haveSelect }: TableProps) => {
       ),
     });
 
+  useEffect(() => {
+    getServices();
+  }, [pageNumber]);
+
   return (
     <MuiTable
       loading={isLoading}

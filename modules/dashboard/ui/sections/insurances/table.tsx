@@ -6,7 +6,6 @@ import { Checkbox } from "@mui/material";
 
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useInsurancesCtx } from "../../context/insurances";
 
