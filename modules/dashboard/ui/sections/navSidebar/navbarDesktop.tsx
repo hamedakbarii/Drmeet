@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { NewSidebar } from "@/common/ui/newSidebar";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
-import { ProfileNavigationLinks } from "@/constants/routes";
+import { DashboardRoutes } from "@/constants/routes";
 
 export const SidebarDesktop = () => {
   const userType = useAppCookieStore((s) => s.userType);
@@ -15,7 +15,7 @@ export const SidebarDesktop = () => {
   const routes = useMemo(() => {
     if (!userType) return [];
 
-    return ProfileNavigationLinks[userType].map((link) => ({
+    return DashboardRoutes[userType].map((link) => ({
       ...link,
       active: pathname === link.href,
       children: link.children?.map((c) => ({

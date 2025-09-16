@@ -67,7 +67,7 @@ export const Table = () => {
               target="_blank"
               className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
             >
-              <TooltipUI title="مشاهده نسخه" position="top">
+              <TooltipUI title="مشاهده نسخه" placement="top">
                 <ICONS.Prescribe className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
               </TooltipUI>
             </Link>
@@ -84,7 +84,7 @@ export const Table = () => {
                 });
               }}
             >
-              <TooltipUI title="مشاهده" position="top">
+              <TooltipUI title="مشاهده" placement="top">
                 <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
               </TooltipUI>
             </ButtonUI>

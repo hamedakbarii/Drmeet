@@ -11,7 +11,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
-import { ProfileNavigationLinks } from "@/constants/routes";
+import { DashboardRoutes } from "@/constants/routes";
 
 export const NavbarMobile = () => {
   const userType = useAppCookieStore((s) => s.userType);
@@ -30,7 +30,7 @@ export const NavbarMobile = () => {
 
   const routes = useMemo(() => {
     if (!userType) return [];
-    return ProfileNavigationLinks[userType].map((link) => ({
+    return DashboardRoutes[userType].map((link) => ({
       ...link,
       isActive: pathname === link.href,
     }));

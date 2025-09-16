@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { getCenters } from "@/common/services";
 
 import { IPaginationUI } from "@/common/ui/IPaginationUI";
@@ -27,7 +27,7 @@ export const CentersList = ({ searchParams }: CentersListProps) => {
     null
   );
 
-  const { onSubmit: getCentersData, isPending } = useAbortableSubmit(
+  const { onSubmit: getCentersData, isPending } = useAbortableCall(
     async ({ signal }: { signal?: AbortSignal }) => {
       const res = await getCenters(
         {

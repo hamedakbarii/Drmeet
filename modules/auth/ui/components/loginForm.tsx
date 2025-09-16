@@ -26,7 +26,7 @@ import { LoginPatientSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 import { PatientTypes } from "@/constants/enums/patientTypes";
 
-export const PatientLoginForm = () => {
+export const LoginForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
@@ -36,7 +36,6 @@ export const PatientLoginForm = () => {
     getValues,
     setValue,
     resetField,
-    watch,
   } = useForm<z.infer<typeof LoginPatientSchema>>({
     defaultValues: {
       username: "",

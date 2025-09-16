@@ -1,10 +1,10 @@
 import { z } from "zod";
-import { useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { createSlider } from "../../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -17,6 +17,7 @@ import { useDoctorSlidersCtx } from "../../context/doctorSliders";
 
 import { AddSliderSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 interface AddSliderProps {
   onClose: () => void;
@@ -41,37 +42,39 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
     defaultValues,
     resolver: zodResolver(AddSliderSchema),
   });
-  const [isPending, startTransition] = useTransition();
 
   const handleClose = () => {
     reset();
     onClose();
   };
 
-  const onSubmit = (values: z.infer<typeof AddSliderSchema>) => {
-    try {
+  const { isPending, onSubmit } = useAbortableCall(
+    async (values: z.infer<typeof AddSliderSchema>, { signal }) => {
       if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
 
-      startTransition(async () => {
-        const res = await createSlider({
+      const res = await createSlider(
+        {
           title: values.title,
           imagePath: values.imagePath.base64,
-        });
-        if (!res) return;
+        },
+        { signal }
+      );
+      if (!res) return;
 
-        const { message } = res;
+      const { message } = res;
 
-        toast.success(message);
-        getSliders();
-        handleClose();
-      });
-    } catch (error) {
-      console.log("ERROR_IN_SUBMITTING_ADD_BLOG_MODAL", error);
-    }
-  };
+      return message;
+    },
+    (message) => {
+      if (typeof message === "string") toast.success(message);
+      getSliders();
+      handleClose();
+    },
+    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG_MODAL", error)
+  );
 
   const title = "افزودن بنر";
 
@@ -118,6 +121,7 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
                   disabled={isPending}
                   fullWidth
                   imageClassName="w-full max-w-full border border-black min-h-[344px] rounded-none"
+                  fileUploadType={FileUploadType.Banner}
                 />
               )}
             />

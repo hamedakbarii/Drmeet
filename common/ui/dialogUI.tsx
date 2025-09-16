@@ -48,7 +48,7 @@ export const DialogUI = ({
           <div className="flex gap-2">
             <TooltipUI
               title={fullScreen ? "کوچک کردن" : "تمام صفحه"}
-              position="bottom"
+              placement="bottom"
             >
               <ButtonUI
                 onClick={() => setFullScreen((prev) => !prev)}

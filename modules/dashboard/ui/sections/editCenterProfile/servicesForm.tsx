@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 
 import { editCenterServices } from "@/modules/dashboard/services";
 import { getUserDetail } from "@/common/services";
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -28,7 +28,7 @@ export const ServicesForm = () => {
     actions: { setIsLoading },
   } = useEditCenterProfileCtx();
 
-  const { onSubmit } = useAbortableSubmit(
+  const { onSubmit } = useAbortableCall(
     async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
@@ -66,7 +66,7 @@ export const ServicesForm = () => {
   return (
     <div className="space-y-1 relative h-full pb-10">
       <div className="h-5/6 space-y-2">
-        <Filter />
+        <Filter showStatus={false} />
         <Table haveSelect />
       </div>
       <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">

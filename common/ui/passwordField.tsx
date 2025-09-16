@@ -24,7 +24,7 @@ export const PasswordField = (props: PasswordFieldProps) => {
   return (
     <div className="relative">
       <input
-        className="w-full rounded-sm pl-10 py-2 px-3 text-base font-medium bg-white border border-gray-300 text-gray-600 focus:outline-primary-dark"
+        className="w-full rounded-sm pl-10 py-2 px-3 text-base font-medium bg-transparent border border-gray-400/70 placeholder:text-gray-500 text-gray-600 focus:outline-primary-dark"
         type={showPassword ? "text" : "password"}
         {...props}
       />

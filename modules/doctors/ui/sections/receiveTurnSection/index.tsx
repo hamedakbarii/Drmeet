@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 import { createReserveTime } from "@/modules/doctors/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { CenterStage } from "./centerStage";
@@ -80,29 +81,35 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
     }
   };
 
-  const onSubmit = async (values: z.infer<typeof ReceiveTurnSchema>) => {
-    try {
+  const { onSubmit } = useAbortableCall(
+    async (values: z.infer<typeof ReceiveTurnSchema>, { signal }) => {
       if (!userInfo || userInfo.userType !== User.Patient) return;
 
-      const res = await createReserveTime({
-        doctorShiftId: values.shiftId,
-        centerId: values.centerId,
-        doctorTimeId: values.timeId,
-        patientId: userInfo.user.personalInfo.id,
-        date: values.date,
-        description: values.description ?? undefined,
-      });
+      const res = await createReserveTime(
+        {
+          doctorShiftId: values.shiftId,
+          centerId: values.centerId,
+          doctorTimeId: values.timeId,
+          patientId: userInfo.user.personalInfo.id,
+          date: values.date,
+          description: values.description ?? undefined,
+        },
+        { signal }
+      );
       if (!res) return;
 
       const { message } = res;
 
+      return message;
+    },
+    (message) => {
       setFinished(true);
-      toast.success(message);
+      if (typeof message === "string") toast.success(message);
+
       router.replace(`/doctor/${doctor.id}`);
-    } catch (error) {
-      console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error);
-    }
-  };
+    },
+    (error) => console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error)
+  );
 
   return (
     <div className="p-2 relative space-y-2">

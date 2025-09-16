@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 
+import { cn } from "@/lib/cn";
+
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
@@ -11,7 +13,6 @@ import {
   PictureTypes,
   PictureTypesLabel,
 } from "@/constants/enums/pictureTypes";
-import { cn } from "@/lib/cn";
 
 type Item = {
   id: number;
@@ -22,6 +23,7 @@ type Item = {
 interface PictureItemProps {
   item: Item;
   profilePicture: string | null;
+  disabled?: boolean;
   onEdit: (item: { id: number; pictureType: string }) => void;
   onSetAsProfile: (picture: string | null) => void;
   onDelete: (id: number) => void;
@@ -45,6 +47,7 @@ const PictureTypeOptions = [
 export const PictureItem = ({
   item,
   profilePicture,
+  disabled,
   onEdit,
   onSetAsProfile,
   onDelete,
@@ -69,8 +72,10 @@ export const PictureItem = ({
     return onSetAsProfile(null);
   };
 
+
   return (
-    <div className="space-y-1 w-[280px] border border-gray-300 rounded-sm pb-1">
+    <div className="relative space-y-1 w-[280px] border border-gray-300 rounded-sm pb-1">
+      {disabled && <div className="absolute inset-0 bg-gray-100/80 z-20" />}
       <div className="relative h-40 w-full group">
         <div
           className={cn(
@@ -78,16 +83,26 @@ export const PictureItem = ({
             editMode && "left-2 opacity-100 group-hover:translate-x-0"
           )}
         >
-          <TooltipUI title="تنظیم به عنوان پروفایل" position="bottom">
+          <TooltipUI
+            title={
+              profilePicture === currentItem.picture
+                ? "پروفایل فعلی"
+                : "تنظیم به عنوان پروفایل"
+            }
+            placement="bottom"
+          >
             <button
               type="button"
-              className="cursor-pointer bg-gray-50 text-secondary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+              disabled={disabled}
+              className="cursor-pointer disabled:bg-gray-100 disabled:text-gray-300 bg-gray-50 text-secondary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
               onClick={handleSetAsPicture}
             >
               <ICONS.Star
                 className={cn(
                   "size-4.5",
-                  profilePicture === currentItem.picture && "fill-secondary"
+                  profilePicture === currentItem.picture &&
+                    !disabled &&
+                    "fill-secondary"
                 )}
               />
             </button>
@@ -95,19 +110,21 @@ export const PictureItem = ({
           <div className="flex items-center gap-2">
             {editMode ? (
               <>
-                <TooltipUI title="ثبت" position="bottom">
+                <TooltipUI title="ثبت" placement="bottom">
                   <button
                     type="button"
-                    className="cursor-pointer bg-gray-50 text-green-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+                    disabled={disabled}
+                    className="cursor-pointer disabled:bg-gray-100 disabled:text-gray-300 bg-gray-50 text-green-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
                     onClick={handleEdit}
                   >
                     <ICONS.Check className="size-4.5" />
                   </button>
                 </TooltipUI>
-                <TooltipUI title="لغو" position="bottom">
+                <TooltipUI title="لغو" placement="bottom">
                   <button
                     type="button"
-                    className="cursor-pointer bg-gray-50 text-rose-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+                    disabled={disabled}
+                    className="cursor-pointer disabled:bg-gray-100 disabled:text-gray-300 bg-gray-50 text-rose-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
                     onClick={handleCancel}
                   >
                     <ICONS.Close className="size-4.5" />
@@ -116,19 +133,21 @@ export const PictureItem = ({
               </>
             ) : (
               <>
-                <TooltipUI title="ویرایش" position="bottom">
+                <TooltipUI title="ویرایش" placement="bottom">
                   <button
                     type="button"
-                    className="cursor-pointer bg-gray-50 text-primary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+                    disabled={disabled}
+                    className="cursor-pointer disabled:bg-gray-100 disabled:text-gray-300 bg-gray-50 text-primary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
                     onClick={() => setEditMode(true)}
                   >
                     <ICONS.Edit className="size-4.5" />
                   </button>
                 </TooltipUI>
-                <TooltipUI title="حذف" position="bottom">
+                <TooltipUI title="حذف" placement="bottom">
                   <button
                     type="button"
-                    className="cursor-pointer bg-gray-50 text-rose-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+                    disabled={disabled}
+                    className="cursor-pointer disabled:bg-gray-100 disabled:text-gray-300 bg-gray-50 text-rose-600 hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
                     onClick={() => onDelete(item.id)}
                   >
                     <ICONS.Remove className="size-4.5" />
@@ -140,7 +159,6 @@ export const PictureItem = ({
         </div>
         <Image
           src={"data:image/png;base64," + item.picture}
-          // src={item.imagePath}
           alt="centerImage"
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"

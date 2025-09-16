@@ -1,5 +1,5 @@
-import { LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { LucideIcon } from "lucide-react";
 
 export function DropdownItem({
   label,
@@ -28,23 +28,29 @@ export function DropdownItem({
       "The DropdownItem component is being used in the wrong order.(Currently you're rendering button with using DropdownItem and onClick is neccessary)"
     );
 
-  return (
-    <li className="py-1.5 flex items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-300 ease-in-out cursor-pointer px-3 hover:bg-gray-100">
-      {Icon ? <Icon /> : null}
-      {link ? (
-        <Link href={href ?? ""} className="text-center inline-block w-full">
-          {" "}
-          {label}
-        </Link>
-      ) : (
-        <button
-          type="button"
-          onClick={onClick}
-          className="text-center w-full cursor-pointer"
+  if (link)
+    return (
+      <li>
+        <Link
+          href={href ?? ""}
+          className="py-1.5 flex items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-300 ease-in-out cursor-pointer px-3 hover:bg-gray-100"
         >
-          {label}
-        </button>
-      )}
+          {Icon && <Icon />}
+          <p className="w-full text-center">{label}</p>
+        </Link>
+      </li>
+    );
+
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={onClick}
+        className="w-full py-1.5 flex items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-300 ease-in-out cursor-pointer px-3 hover:bg-gray-100"
+      >
+        {Icon && <Icon />}
+        <p className="w-full text-center">{label}</p>
+      </button>
     </li>
   );
 }

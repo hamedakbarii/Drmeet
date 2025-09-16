@@ -3,7 +3,7 @@ import { SidebarItemProps } from "@/common/ui/sidebar";
 import { User } from "../enums/user";
 import { ICONS } from "../icons";
 
-const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
+const DashboardRoutes: Record<User, SidebarItemProps[]> = {
   [User.None]: [],
   [User.Admin]: [
     {
@@ -20,6 +20,26 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       href: "/dashboard/insurances",
       label: "بیمه",
       icon: ICONS.Insurance,
+    },
+    {
+      href: "/dashboard/expertises",
+      label: "تخصص",
+      icon: ICONS.Expertise,
+    },
+    {
+      href: "/dashboard/provinces",
+      label: "استان",
+      icon: ICONS.Province,
+    },
+    {
+      href: "/dashboard/cities",
+      label: "شهر",
+      icon: ICONS.City,
+    },
+    {
+      href: "/dashboard/center-types",
+      label: "نوع مراکز",
+      icon: ICONS.Type,
     },
   ],
   [User.Patient]: [
@@ -51,7 +71,7 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
   ],
   [User.Doctor]: [
     {
-      href: "/dashboard/dashboard",
+      href: "/dashboard",
       label: "خانه",
       icon: ICONS.House,
     },
@@ -97,6 +117,36 @@ const ProfileNavigationLinks: Record<User, SidebarItemProps[]> = {
       label: "بیمه",
       icon: ICONS.Insurance,
     },
+    // TODO: Remove expertise access for center
+    {
+      href: "/dashboard/expertises",
+      label: "تخصص",
+      icon: ICONS.Expertise,
+    },
+    // TODO: Remove centerType access for center
+    {
+      href: "/dashboard/center-types",
+      label: "نوع مراکز",
+      icon: ICONS.Type,
+    },
+    // TODO: Remove available-services route access
+    {
+      href: "/dashboard/available-services",
+      label: "خدمات",
+      icon: ICONS.Services,
+    },
+    // TODO: Remove provinces route access
+    {
+      href: "/dashboard/provinces",
+      label: "استان",
+      icon: ICONS.Province,
+    },
+    // TODO: Remove cities route access
+    {
+      href: "/dashboard/cities",
+      label: "شهر",
+      icon: ICONS.City,
+    },
     {
       href: "/dashboard/edit-profile",
       label: "پروفایل",
@@ -123,6 +173,11 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard",
     "/dashboard/available-services/*",
     "/dashboard/insurances/*",
+    "/dashboard/expertises/*",
+    "/dashboard/center-types/*",
+    "/dashboard/provinces/*",
+    "/dashboard/cities/*",
+    "/receive-turn/*",
   ],
   [User.Center]: [
     "/dashboard",
@@ -130,6 +185,16 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/center-services/*",
     "/dashboard/edit-profile/*",
     "/dashboard/insurances/*",
+    // TODO: Remove expertises route access
+    "/dashboard/expertises/*",
+    // TODO: Remove available-services route access
+    "/dashboard/available-services/*",
+    // TODO: Remove centerType route access
+    "/dashboard/center-types/*",
+    // TODO: Remove provinces route access
+    "/dashboard/provinces/*",
+    // TODO: Remove cities route access
+    "/dashboard/cities/*",
   ],
   [User.Patient]: [
     "/dashboard",
@@ -142,4 +207,4 @@ const privateRoutes: Record<User, string[]> = {
   ],
 };
 
-export { ProfileNavigationLinks, authRoutes, publicRoutes, privateRoutes };
+export { DashboardRoutes, authRoutes, publicRoutes, privateRoutes };

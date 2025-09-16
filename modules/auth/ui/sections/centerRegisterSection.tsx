@@ -54,7 +54,7 @@ export const CenterRegisterSection = () => {
           <div className="flex justify-between mt-5">
             <div className="flex items-center gap-1 text-sm">
               <p>قبلاً حساب کاربری دارید؟</p>
-              <Link href="/login/center" className="text-primary hover:underline">
+              <Link href="/login" className="text-primary hover:underline">
                 وارد شوید
               </Link>
             </div>

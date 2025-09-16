@@ -47,6 +47,8 @@ export const Filter = ({
   };
 
   useEffect(() => {
+    if (showIsBaseInsuranceFilter) return;
+
     if (isSupplementInsurance) setIsBaseInsurance(Status.DeActive);
     else setIsBaseInsurance(Status.Active);
   }, [showIsBaseInsuranceFilter]);

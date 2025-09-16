@@ -72,7 +72,7 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
     onClose();
   };
 
-  // TODO: use useAbortableSubmit hook
+  // TODO: use useAbortableCall hook
   const onSubmit = async (values: z.infer<typeof AddShiftSchema>) => {
     try {
       if (!userInfo || userInfo.userType !== User.Doctor)

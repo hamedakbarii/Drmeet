@@ -6,7 +6,7 @@ import { Checkbox, FormControlLabel } from "@mui/material";
 import toast from "react-hot-toast";
 
 import { createAvailableService } from "@/modules/dashboard/services";
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -43,7 +43,7 @@ export const AddService = ({ onClose }: AddServiceProps) => {
     onClose();
   };
 
-  const { isPending, onSubmit } = useAbortableSubmit(
+  const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddCenterServiceSchema>,
       { signal }: { signal?: AbortSignal }

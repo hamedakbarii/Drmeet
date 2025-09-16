@@ -205,7 +205,7 @@ export const toPersianTimes = (time: string, delimeter = false) => {
 
     return `${toPersianDigits(minute)} ثانیه`;
   }
-  
+
   return `${toPersianDigits(hour)}:${toPersianDigits(minute)}`;
 };
 
@@ -232,4 +232,16 @@ export const dateToQueryString = (
   }
 
   return moment(date).format("YYYY-MM-DD");
+};
+
+export const dateObjectToISOString = (date: {
+  year: number;
+  month: number;
+  day: number;
+}): string => {
+  const m = moment(`${date.year}/${date.month}/${date.day}`, "jYYYY/jM/jD");
+
+  const gregorianDate = m.locale("en").format("YYYY-MM-DD");
+
+  return moment(gregorianDate, "YYYY-MM-DD").toISOString();
 };

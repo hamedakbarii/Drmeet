@@ -12,7 +12,7 @@ import { useConfirm } from "@/common/ui/confirmUI";
 
 import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 import { AddTariff } from "./addTariff";
-// import { EditService } from "./editService";
+import { EditTariff } from "./editTariff";
 
 import { ICONS } from "@/constants/icons";
 
@@ -33,7 +33,7 @@ export const Actions = () => {
     if (!selectedDoctorTariff) return;
 
     await confirm({
-      description: "آیا از حذف این خدمت مطمئنید؟",
+      description: "آیا از حذف این تعرفه مطمئنید؟",
     }).then(async () => {
       const res = await deleteDoctorTariff(selectedDoctorTariff.id);
       if (!res) return;
@@ -104,7 +104,7 @@ export const Actions = () => {
           onClick={a.onClick}
           className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm"
         >
-          <TooltipUI title={a.label} position="bottom">
+          <TooltipUI title={a.label} placement="bottom">
             {a.icon}
           </TooltipUI>
         </ButtonUI>
@@ -122,8 +122,8 @@ export const Actions = () => {
         />
       )}
 
-      {/* {actions.edit && doctorTariff && (
-        <EditService
+      {actions.edit && doctorTariff && (
+        <EditTariff
           onClose={() => {
             setActions((prev) => ({
               ...prev,
@@ -133,7 +133,7 @@ export const Actions = () => {
             setDoctorTariff(null);
           }}
         />
-      )} */}
+      )}
     </div>
   );
 };

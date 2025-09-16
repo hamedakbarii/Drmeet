@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
 
@@ -7,33 +9,43 @@ import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetDoctorTariffsResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsResponse";
+import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 export const Table = () => {
   const {
-    states: { isLoading, doctorTariffsList },
+    states: { isLoading, doctorTariffsList, pageNumber },
     actions: { setPageNumber, setSelectedDoctorTariff },
+    handlers: { getTariffs },
   } = useDoctorTariffsCtx();
 
   const columns: IColumn<IGetDoctorTariffsResponse["list"][number]>[] = [
     {
-      key: "name",
-      dataIndex: "name",
-      title: "عنوان",
+      key: "doctorName",
+      dataIndex: "doctorName",
+      title: "پزشک",
     },
     {
-      key: "status",
-      dataIndex: "status",
-      title: "وضعیت",
-      render: (v: boolean) => (
-        <div className="flex justify-center">
-          <BadgeUI
-            label={v ? "فعال" : "غیرفعال"}
-            varriant={v ? "success" : "error"}
-          />
-        </div>
-      ),
+      key: "serviceName",
+      dataIndex: "serviceName",
+      title: "خدمت",
+    },
+    {
+      key: "price",
+      dataIndex: "price",
+      title: "مبلغ (ريال)",
+      render: (v: number) => v.toLocaleString("fa-IR"),
+    },
+    {
+      key: "percentagePayment",
+      dataIndex: "percentagePayment",
+      title: "درصد پرداخت",
+      render: (v: number) => toPersianDigits(v || 23),
     },
   ];
+
+  useEffect(() => {
+    getTariffs();
+  }, [pageNumber]);
 
   return (
     <MuiTable

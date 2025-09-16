@@ -43,7 +43,7 @@ export const Table = () => {
       width: 100,
       render: (v: string, r) => (
         <div className="flex justify-center">
-          <TooltipUI title="مشاهده" position="top">
+          <TooltipUI title="مشاهده" placement="top">
             <ButtonUI
               className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
               onClick={(e) => {

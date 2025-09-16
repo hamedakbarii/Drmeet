@@ -180,7 +180,7 @@ export const Table = () => {
           <div className="flex justify-center gap-2">
             {isEdit ? (
               <>
-                <TooltipUI title="ویرایش" position="top">
+                <TooltipUI title="ویرایش" placement="top">
                   <ButtonUI
                     disabled={isTarget ? isSubmitting : false}
                     className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
@@ -215,7 +215,7 @@ export const Table = () => {
                 </TooltipUI>
               </>
             ) : (
-              <TooltipUI title="افزودن" position="top">
+              <TooltipUI title="افزودن" placement="top">
                 <button
                   className="!min-w-fit !p-1 !relative !z-10 !bg-transparent !border-none !shadow-none"
                   onClick={(e) => {

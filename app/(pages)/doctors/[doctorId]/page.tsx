@@ -16,12 +16,12 @@ export async function generateMetadata(
   // read route params
   const { doctorId } = await params;
 
-  const res = await getDoctorById(doctorId);
+  const data = await getDoctorById(doctorId);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
 
-  if (!res || !res.data)
+  if (!data)
     return {
       title: `دکتر`,
       description: `صفحه دکتر`,
@@ -31,19 +31,23 @@ export async function generateMetadata(
       },
     };
 
-  const { data } = res;
-
   return {
     title: `دکتر ${data.fullName}`,
     description: `صفحه دکتر ${data.fullName}`,
     applicationName: appName,
     openGraph: {
       title: `دکتر ${data.fullName}`,
-      images: [data.picture ? "data:image/png;base64," + data.picture : "", ...previousImages],
+      images: [
+        data.picture ? "data:image/png;base64," + data.picture : "",
+        ...previousImages,
+      ],
     },
     twitter: {
       title: `دکتر ${data.fullName}`,
-      images: [data.picture ? "data:image/png;base64," + data.picture : "", ...previousImages],
+      images: [
+        data.picture ? "data:image/png;base64," + data.picture : "",
+        ...previousImages,
+      ],
     },
   };
 }
@@ -51,16 +55,16 @@ export async function generateMetadata(
 const DoctorPage = async ({ params }: DoctorPageProps) => {
   const { doctorId } = await params;
 
-  const res = await getDoctorById(doctorId);
+  const data = await getDoctorById(doctorId);
 
-  if (!res || !res.data)
+  if (!data)
     return (
       <div className="h-full w-full">
         <p className="text-xl">اطلاعات پزشک مورد نظر یافت نشد</p>
       </div>
     );
 
-  return <DoctorView doctor={res.data} />;
+  return <DoctorView doctor={data} />;
 };
 
 export default DoctorPage;

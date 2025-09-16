@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { PatientLoginSection } from "@/modules/auth/ui/sections/patientLoginSection";
+import { LoginSection } from "@/modules/auth/ui/sections/loginSection";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const LoginPage = () => {
-  return <PatientLoginSection />;
+  return <LoginSection />;
 };
 
 export default LoginPage;

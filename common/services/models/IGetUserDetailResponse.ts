@@ -12,6 +12,7 @@ export type IPatientPersonalInfo = {
   email: string | null;
   picture: string | null;
   centerId: string | null;
+  insuranceId: string | null;
 };
 
 export type IDoctorPersonalInfo = {
@@ -50,8 +51,8 @@ export type ICenterInfo = {
   mainPicture: string | null;
   picture: IPicture[] | null;
   servicesAvailable: IServiceAvailable[] | null;
-  contractedBasicInsurances: string | null;
-  contractedSupplementalInsurances: string | null;
+  contractedBasicInsurances: IContractedBasicInsurances[] | null;
+  contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
   centerDepartment: ICenterDepartment[] | null;
 };
 
@@ -101,6 +102,24 @@ export type IServiceAvailable = {
   name: string;
   status: boolean;
   order: number;
+};
+
+type IContractedBasicInsurances = {
+  id: string;
+  name: string;
+  picture: string;
+  status: boolean;
+  order: number;
+  isBaseInsurance: boolean;
+};
+
+type IContractedSupplementalInsurances = {
+  id: string;
+  name: string;
+  picture: string;
+  status: boolean;
+  order: number;
+  isBaseInsurance: boolean;
 };
 
 // TODO: Replace this with picture

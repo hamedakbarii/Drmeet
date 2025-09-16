@@ -1,11 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 import { editCenterSupplementalInsurances } from "@/modules/dashboard/services";
 import { getUserDetail } from "@/common/services";
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -16,21 +17,20 @@ import { Filter } from "../insurances/filter";
 import { Table } from "../insurances/table";
 
 import { User } from "@/constants/enums/user";
-import { useEffect } from "react";
 
 export const SupplementalInsuranceForm = () => {
   const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
     states: { selectedInsurances },
-    actions: { setInsurancesList },
+    actions: { setInsurancesList, setSelectedInsurances },
   } = useInsurancesCtx();
   const {
     states: { isLoading },
     actions: { setIsLoading },
   } = useEditCenterProfileCtx();
 
-  const { onSubmit } = useAbortableSubmit(
+  const { onSubmit } = useAbortableCall(
     async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
@@ -67,6 +67,16 @@ export const SupplementalInsuranceForm = () => {
 
   useEffect(() => {
     setInsurancesList(null);
+  }, []);
+
+  useEffect(() => {
+    if (!userInfo || userInfo.userType !== User.Center) return;
+
+    const { user } = userInfo;
+    const centerServices =
+      user.contractedSupplementalInsurances?.map((s) => s.id) || [];
+
+    setSelectedInsurances(centerServices);
   }, []);
 
   return (

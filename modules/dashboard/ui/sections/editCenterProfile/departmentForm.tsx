@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 
 import { cn } from "@/lib/cn";
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { editCenterDepartments } from "@/modules/dashboard/services";
 import { getUserDetail } from "@/common/services";
 
@@ -97,7 +97,7 @@ export const DepartmentForm = () => {
     setSelectedCenterDepartment(null);
   };
 
-  const { onSubmit } = useAbortableSubmit(
+  const { onSubmit } = useAbortableCall(
     async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
@@ -189,7 +189,7 @@ export const DepartmentForm = () => {
             onClick={a.onClick}
             className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm"
           >
-            <TooltipUI title={a.label} position="top">
+            <TooltipUI title={a.label} placement="top">
               {a.icon}
             </TooltipUI>
           </ButtonUI>

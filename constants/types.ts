@@ -57,3 +57,9 @@ export interface ICustomFile extends File {
   preview: string;
   base64: string;
 }
+
+export type ISelectListParams = {
+  Q?: string;
+  PageNumber: number;
+  PageSize: number;
+};

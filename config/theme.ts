@@ -26,6 +26,21 @@ const theme = createTheme(
         contrastText: "#fff",
       },
     },
+    components: {
+      MuiTooltip: {
+        styleOverrides: {
+          tooltip: ({ theme }) => ({
+            backgroundColor: theme.palette.background.paper,
+            color: theme.palette.text.primary,
+            boxShadow: theme.shadows[1],
+            fontSize: 14,
+          }),
+          arrow: ({ theme }) => ({
+            color: theme.palette.background.paper,
+          }),
+        },
+      },
+    },
   },
   faIR
 );

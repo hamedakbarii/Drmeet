@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
@@ -17,6 +16,8 @@ import { useDoctorSlidersCtx } from "../../context/doctorSliders";
 
 import { EditSliderSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 interface AddSliderProps {
   onClose: () => void;
@@ -40,15 +41,14 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
     },
     resolver: zodResolver(EditSliderSchema),
   });
-  const [isPending, startTransition] = useTransition();
 
   const handleClose = () => {
     reset();
     onClose();
   };
 
-  const onSubmit = (values: z.infer<typeof EditSliderSchema>) => {
-    try {
+  const { isPending, onSubmit } = useAbortableCall(
+    async (values: z.infer<typeof EditSliderSchema>, { signal }) => {
       if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
@@ -56,31 +56,33 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
 
       if (!selectedDoctorSlider) return;
 
-      startTransition(async () => {
-        let imagePath: string = "";
-        if (values.imagePath) {
-          if (typeof values.imagePath === "string")
-            imagePath = values.imagePath;
-          else imagePath = values.imagePath.base64;
-        }
+      let imagePath: string = "";
+      if (values.imagePath) {
+        if (typeof values.imagePath === "string") imagePath = values.imagePath;
+        else imagePath = values.imagePath.base64;
+      }
 
-        const res = await editSlider({
+      const res = await editSlider(
+        {
           id: selectedDoctorSlider.id,
           title: values.title,
           imagePath,
-        });
-        if (!res) return;
+        },
+        { signal }
+      );
+      if (!res) return;
 
-        const { message } = res;
+      const { message } = res;
 
-        toast.success(message);
-        getSliders();
-        handleClose();
-      });
-    } catch (error) {
-      console.log("ERROR_IN_SUBMITTING_ADD_BLOG_MODAL", error);
-    }
-  };
+      toast.success(message);
+    },
+    (message) => {
+      if (typeof message === "string") toast.success(message);
+      getSliders();
+      handleClose();
+    },
+    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG_MODAL", error)
+  );
 
   const title = `ویرایش بنر ${selectedDoctorSlider?.title}`;
 
@@ -127,6 +129,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
                   disabled={isPending}
                   fullWidth
                   imageClassName="w-full max-w-full border border-black min-h-[344px] rounded-none"
+                  fileUploadType={FileUploadType.Banner}
                 />
               )}
             />

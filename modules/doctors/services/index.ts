@@ -46,11 +46,14 @@ const getDoctorFilters = async () => {
   }
 };
 
-const getDoctorsSelectList = async (params: IGetDoctorsSelectListParams) => {
+const getDoctorsSelectList = async (
+  params: IGetDoctorsSelectListParams,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorsSelectListResponse>>(
       "doctor/SelectList",
-      { params }
+      { ...config, params }
     );
 
     return res.data;
@@ -64,8 +67,11 @@ const getDoctorById = async (id: string) => {
     const res = await customAxios.get<IResBase<IGetDoctorByIdResponse>>(
       `doctor/${id}/Profile`
     );
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+
+    return data;
   } catch (error) {
     console.log("ERROR_IN_FETCHING_DOCTOR_BY_ID", error);
   }
@@ -155,11 +161,15 @@ const getDoctorNearestReserveTime = async (
   }
 };
 
-const createReserveTime = async (body: ICreateReserveTimeBody) => {
+const createReserveTime = async (
+  body: ICreateReserveTimeBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "DoctorReserveTimes/CreateDoctorReserveTime",
-      body
+      body,
+      config
     );
 
     if (!res || !res.data) return;

@@ -93,6 +93,7 @@ import {
   Compass,
   Building2,
   Puzzle,
+  Type,
 } from "lucide-react";
 
 export const ICONS = {
@@ -113,7 +114,7 @@ export const ICONS = {
   Info,
   User: User2,
   IdCard,
-  Graduation: GraduationCap,
+  Expertise: GraduationCap,
   Knowledge: BookOpen,
   Heart,
   Share: Share2,
@@ -190,4 +191,5 @@ export const ICONS = {
   Compass,
   City: Building2,
   Province: Puzzle,
+  Type,
 };

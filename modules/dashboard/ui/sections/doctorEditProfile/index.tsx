@@ -15,6 +15,7 @@ import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { getCenters } from "@/common/services";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 export const DoctorEditProfileSection = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -102,7 +103,7 @@ export const DoctorEditProfileSection = () => {
           control={control}
           name="picture"
           render={({ field }) => (
-            <ImageUploadUI {...field} disabled={isPending} />
+            <ImageUploadUI {...field} disabled={isPending} fileUploadType={FileUploadType.Profile} />
           )}
         />
       </div>

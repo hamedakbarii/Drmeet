@@ -7,9 +7,13 @@ import toast from "react-hot-toast";
 
 import fileHelper from "@/lib/fileHelper";
 import { cn } from "@/lib/cn";
+import { fileUploadValidator } from "@/lib/fileUploadValidator";
+
+import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
 
 import { ICONS } from "@/constants/icons";
 import { ICustomFile } from "@/constants/types";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 interface ImageUploadUIProps {
   value: ICustomFile | string | null;
@@ -17,6 +21,7 @@ interface ImageUploadUIProps {
   className?: string;
   fullWidth?: boolean;
   disabled?: boolean;
+  fileUploadType: FileUploadType;
   imageClassName?: string;
 }
 
@@ -26,26 +31,26 @@ export const ImageUploadUI = ({
   className,
   fullWidth,
   disabled,
+  fileUploadType,
   imageClassName,
 }: ImageUploadUIProps) => {
   const isValueFile = typeof value !== "string";
+  const fileUploadSetting = useAppLocalStorageStore((s) => s.appSetting)
+    ?.fileUploadSetting[fileUploadType];
 
   const onDrop = useCallback(
     async (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
-      if (rejectedFiles.length) {
-        switch (rejectedFiles[0].errors[0].code) {
-          case "file-invalid-type":
-            return toast.error("فرمت عکس باید .jpg , .jpeg, .png باشد");
-          case "file-too-large":
-            return toast.error(
-              `حجم فایل باید کمتر از ${(512).toLocaleString(
-                "fa-IR"
-              )} کیلوبایت باشد`
-            );
-        }
-      }
+      if (!fileUploadSetting) return;
       if (acceptedFiles?.length) {
         const acceptedFile = acceptedFiles[0];
+
+        const { isValid, errorMessage } = fileUploadValidator(
+          fileUploadSetting,
+          acceptedFile
+        );
+
+        if (!isValid) return toast.error(errorMessage);
+
         const base64 = ((await fileHelper().toBase64(acceptedFile)) as string)
           .replace("data:image/jpeg;base64,", "")
           .replace("data:image/png;base64,", "");
@@ -129,7 +134,9 @@ export const ImageUploadUI = ({
         <div
           {...getRootProps({
             className: cn(
-              "p-6 text-center w-full cursor-pointer min-h-[370px] flex items-center justify-center border-2 border-dashed border-gray-400 text-gray-400 hover:text-blue-500 hover:border-blue-500 transition-colors duration-200 rounded-md",
+              "p-6 text-center w-full min-h-[370px] flex items-center justify-center border-2 border-dashed border-gray-400 text-gray-400 rounded-md",
+              !disabled &&
+                "cursor-pointer hover:text-blue-500 hover:border-blue-500 transition-colors duration-200",
               className
             ),
           })}

@@ -6,7 +6,7 @@ import { Checkbox, FormControlLabel } from "@mui/material";
 import toast from "react-hot-toast";
 
 import { editInsurance } from "@/modules/dashboard/services";
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -17,6 +17,7 @@ import { useInsurancesCtx } from "../../context/insurances";
 
 import { AddInsuranceSchema } from "@/constants/schemas";
 import { Status } from "@/constants/enums/status";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 interface EditInsuranceProps {
   onClose: () => void;
@@ -36,7 +37,9 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
     defaultValues: {
       name: insurance?.name || "",
       status: insurance?.status ? Status.Active : Status.DeActive,
-      isBaseInsurance: insurance?.isBaseInsurance ? Status.Active : Status.DeActive,
+      isBaseInsurance: insurance?.isBaseInsurance
+        ? Status.Active
+        : Status.DeActive,
       picture: insurance?.picture || "",
     },
     resolver: zodResolver(AddInsuranceSchema),
@@ -47,7 +50,7 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
     onClose();
   };
 
-  const { isPending, onSubmit } = useAbortableSubmit(
+  const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddInsuranceSchema>,
       { signal }: { signal?: AbortSignal }
@@ -94,7 +97,11 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
             control={control}
             name="picture"
             render={({ field }) => (
-              <ImageUploadUI {...field} className="text-sm min-h-[170px]"/>
+              <ImageUploadUI
+                {...field}
+                className="text-sm min-h-[170px]"
+                fileUploadType={FileUploadType.Insurance}
+              />
             )}
           />
           <ErrorMessage

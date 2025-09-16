@@ -19,6 +19,7 @@ import { useDoctorBlogsCtx } from "../../context/doctorBlogs";
 
 import { AddBlogSchema, BLOG_MAXIMUM_LENGTH } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 interface AddBlogProps {
   onClose: () => void;
@@ -113,6 +114,7 @@ export const AddBlog = ({ onClose }: AddBlogProps) => {
                   disabled={isPending}
                   fullWidth
                   imageClassName="w-full max-w-full border border-black min-h-[344px] rounded-none"
+                  fileUploadType={FileUploadType.Blogs}
                 />
               )}
             />

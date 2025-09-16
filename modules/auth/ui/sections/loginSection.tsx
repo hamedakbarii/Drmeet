@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { PatientLoginForm } from "../components/patientLoginForm";
+import { LoginForm } from "../components/loginForm";
 
-export const PatientLoginSection = () => {
+export const LoginSection = () => {
   return (
     <div className="h-full flex items-center justify-between">
       {/* Image section */}
@@ -36,24 +36,13 @@ export const PatientLoginSection = () => {
           <small className="text-base">جزئیات خود را وارد کنید</small>
         </div>
         <div className="my-3">
-          <PatientLoginForm />
+          <LoginForm />
         </div>
-        <div className="flex justify-between mt-5">
-          <div className="flex items-center gap-1 text-sm">
-            <p>حساب کابری ندارید</p>
-            <Link href="/register" className="text-primary hover:underline">
-              ثبت نام کردن
-            </Link>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <Link href="/login/doctor" className="text-primary hover:underline">
-              ورود پزشکان
-            </Link>
-            <span className="h-4 w-0.5 bg-gray-300" />
-            <Link href="/login/center" className="text-primary hover:underline">
-              ورود مراکز
-            </Link>
-          </div>
+        <div className="flex mt-5 items-center gap-1 text-sm">
+          <p>حساب کابری ندارید</p>
+          <Link href="/register" className="text-primary hover:underline">
+            ثبت نام کردن
+          </Link>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Actions } from "./actions";
 import { Filter } from "./filter";

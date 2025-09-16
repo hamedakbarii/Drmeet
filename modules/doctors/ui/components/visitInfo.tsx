@@ -7,15 +7,20 @@ import { ReserveTime } from "./reserveTime";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
+import { getUserType } from "@/app/_actions/getUserType";
+import { User } from "@/constants/enums/user";
 
 interface VisitInfoProps {
   doctor: IGetDoctorByIdResponse;
 }
 
-export const VisitInfo = ({ doctor }: VisitInfoProps) => {
+export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
+  const userType = await getUserType();
+
   // const { dayName, year, monthName, hour, minute, day } = toJalaliDate(
   //   new Date(doctor.birthDate)
   // );
+  if (!userType) return null;
 
   return (
     <section className="col-span-1 h-full max-h-fit space-y-5">
@@ -30,7 +35,7 @@ export const VisitInfo = ({ doctor }: VisitInfoProps) => {
           ).toLocaleString("fa-IR")} دقیقه`}
         </p>
 
-        <ReserveTime doctorId={doctor.id} />
+        {userType !== User.Center && <ReserveTime doctorId={doctor.id} />}
 
         {/* <ReserveTime
           doctor={{

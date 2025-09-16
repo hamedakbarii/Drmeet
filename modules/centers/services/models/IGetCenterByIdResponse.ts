@@ -53,6 +53,20 @@ type ICenterDepartment = {
   centerId: string;
 };
 
-type IContractedBasicInsurances = {};
+type IContractedBasicInsurances = {
+  id: string;
+  name: string;
+  picture: string;
+  status: boolean;
+  order: number;
+  isBaseInsurance: boolean;
+};
 
-type IContractedSupplementalInsurances = {};
+type IContractedSupplementalInsurances = {
+  id: string;
+  name: string;
+  picture: string;
+  status: boolean;
+  order: number;
+  isBaseInsurance: boolean;
+};

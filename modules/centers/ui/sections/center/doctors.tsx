@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { getCenterDoctors } from "@/modules/centers/services";
 
 import DoctorCard from "./doctorCard";
@@ -17,7 +17,7 @@ interface Doctors {
 export const Doctors = ({ centerId }: Doctors) => {
   const [doctors, setDoctors] = useState<IGetCenterDoctorsResponse[]>([]);
 
-  const { isPending, onSubmit: getDoctors } = useAbortableSubmit(
+  const { isPending, onSubmit: getDoctors } = useAbortableCall(
     async ({ signal }: { signal?: AbortSignal }) => {
       const data = await getCenterDoctors(centerId, { signal });
       if (!data) return;

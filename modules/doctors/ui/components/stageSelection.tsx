@@ -24,7 +24,7 @@ export const StageSelection = ({ stage, finished }: StageSelectionProps) => {
           )}
         />
       </div>
-      <TooltipUI title="انتخاب مرکز" position="bottom">
+      <TooltipUI title="انتخاب مرکز" placement="bottom">
         <div
           className={cn(
             "size-11 border shadow-sm rounded-full flex items-center justify-center z-10",
@@ -43,7 +43,7 @@ export const StageSelection = ({ stage, finished }: StageSelectionProps) => {
           />
         </div>
       </TooltipUI>
-      <TooltipUI title="انتخاب تاریخ و زمان" position="bottom">
+      <TooltipUI title="انتخاب تاریخ و زمان" placement="bottom">
         <div
           className={cn(
             "size-11 border shadow-sm rounded-full flex items-center justify-center z-10",
@@ -62,7 +62,7 @@ export const StageSelection = ({ stage, finished }: StageSelectionProps) => {
           />
         </div>
       </TooltipUI>
-      <TooltipUI title="ثبت نوبت" position="bottom">
+      <TooltipUI title="ثبت نوبت" placement="bottom">
         <div
           className={cn(
             "size-11 border shadow-sm rounded-full flex items-center justify-center z-10",

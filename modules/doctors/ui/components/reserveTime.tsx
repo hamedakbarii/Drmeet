@@ -23,7 +23,7 @@ export const ReserveTime = ({ doctorId }: ReserveTimeProps) => {
   return (
     <>
       {userInfo ? (
-        <Link href={`/receive-turn/${doctorId}`} replace>
+        <Link href={`/receive-turn/${doctorId}`}>
           <ButtonUI className="!bg-green-600 hover:!bg-green-500 !text-base !px-4 !py-2 !rounded-xl !mt-5">
             دریافت نوبت
           </ButtonUI>

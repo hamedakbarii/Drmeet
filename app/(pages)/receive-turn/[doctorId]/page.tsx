@@ -16,12 +16,14 @@ export async function generateMetadata(
   // read route params
   const { doctorId } = await params;
 
-  const res = await getDoctorById(doctorId);
+  const data = await getDoctorById(doctorId);
+
+  console.log(data)
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
 
-  if (!res || !res.data)
+  if (!data)
     return {
       title: `رزرو وقت دکتر`,
       description: `صفحه رزرو وقت دکتر`,
@@ -30,8 +32,6 @@ export async function generateMetadata(
         images: previousImages,
       },
     };
-
-  const { data } = res;
 
   return {
     title: `رزرو وقت دکتر ${data.fullName}`,
@@ -57,11 +57,13 @@ export async function generateMetadata(
 const ReceiveTurnPage = async ({ params }: ReceiveTurnPageProps) => {
   const { doctorId } = await params;
 
-  const doctor = await getDoctorById(doctorId);
+  const data = await getDoctorById(doctorId);
 
-  if (!doctor) return null;
+  console.log(data)
 
-  return <ReceiveTurnView doctor={doctor} />;
+  if (!data) return null;
+
+  return <ReceiveTurnView doctor={data} />;
 };
 
 export default ReceiveTurnPage;

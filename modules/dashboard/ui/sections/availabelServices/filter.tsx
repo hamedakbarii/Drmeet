@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
@@ -8,6 +10,10 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 
 import { ICONS } from "@/constants/icons";
 import { Status } from "@/constants/enums/status";
+
+interface FilterProps {
+  showStatus?: boolean;
+}
 
 const StatusOptions = [
   {
@@ -20,7 +26,7 @@ const StatusOptions = [
   },
 ];
 
-export const Filter = () => {
+export const Filter = ({ showStatus = true }: FilterProps) => {
   const {
     states: { isLoading, title, status },
     actions: { setTitle, setStatus },
@@ -34,6 +40,12 @@ export const Filter = () => {
     await getServices();
   };
 
+  useEffect(() => {
+    if (showStatus) return;
+
+    setStatus(Status.Active);
+  }, [showStatus]);
+
   return (
     <form
       onSubmit={handleSearch}
@@ -46,18 +58,23 @@ export const Filter = () => {
         value={title}
         onChange={(v) => setTitle(v)}
       />
-      <AutocompleteCustom
-        disabled={isLoading}
-        fullWidth
-        selectOption={StatusOptions}
-        value={StatusOptions.find((o) => o.value === status.toString()) || null}
-        onChange={(o) => {
-          if (!o) return setStatus(Status.DeActive);
 
-          return setStatus(+o.value);
-        }}
-        label="وضعیت"
-      />
+      {showStatus && (
+        <AutocompleteCustom
+          disabled={isLoading}
+          fullWidth
+          selectOption={StatusOptions}
+          value={
+            StatusOptions.find((o) => o.value === status.toString()) || null
+          }
+          onChange={(o) => {
+            if (!o) return setStatus(Status.DeActive);
+
+            return setStatus(+o.value);
+          }}
+          label="وضعیت"
+        />
+      )}
       <ButtonUI
         disabled={isLoading}
         type="submit"

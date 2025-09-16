@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 
 import { getInsuranceById, getInsurances } from "@/modules/dashboard/services";
 

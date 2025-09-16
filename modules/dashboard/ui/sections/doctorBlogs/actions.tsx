@@ -101,7 +101,7 @@ export const Actions = () => {
           onClick={a.onClick}
           className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm"
         >
-          <TooltipUI title={a.label} position="bottom">
+          <TooltipUI title={a.label} placement="bottom">
             {a.icon}
           </TooltipUI>
         </ButtonUI>

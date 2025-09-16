@@ -2,7 +2,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { editCenterPicture } from "@/modules/dashboard/services";
 import { getUserDetail } from "@/common/services";
 
@@ -84,7 +84,7 @@ export const PictureForm = () => {
     });
   };
 
-  const { onSubmit } = useAbortableSubmit(
+  const { onSubmit } = useAbortableCall(
     async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
@@ -142,13 +142,14 @@ export const PictureForm = () => {
 
   return (
     <div className="p-2 h-full relative">
-      <div className="flex flex-wrap items-start gap-10 h-11/12 overflow-y-auto">
-        <AddCenterPicture onAdd={onAdd} />
+      <div className="flex flex-wrap items-start gap-10 h-11/12 overflow-y-auto lg:overflow-visible">
+        <AddCenterPicture onAdd={onAdd} disabled={isLoading} />
 
         {centerPictures.map((p) => (
           <PictureItem
             key={p.id}
             item={p}
+            disabled={isLoading}
             profilePicture={profilePicture}
             onDelete={onDelete}
             onEdit={onEdit}
@@ -163,7 +164,7 @@ export const PictureForm = () => {
           type="submit"
           color="secondary"
           className="!text-base !px-7 !py-1"
-          onClick={onSubmit}
+          onClick={() => onSubmit()}
         >
           ثبت
         </ButtonUI>

@@ -11,7 +11,7 @@ import { Doctors } from "./listSection";
 
 import { IGender } from "@/constants/enums/gender";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 interface DoctorsListProps {
   searchParams: {
@@ -43,7 +43,7 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
   } = searchParams;
   const [doctors, setDoctors] = useState<IGetDoctorsResponse | null>(null);
 
-  const { onSubmit: getDoctorsData, isPending } = useAbortableSubmit(
+  const { onSubmit: getDoctorsData, isPending } = useAbortableCall(
     async ({ signal }: { signal?: AbortSignal }) => {
       const res = await getDoctors(
         {

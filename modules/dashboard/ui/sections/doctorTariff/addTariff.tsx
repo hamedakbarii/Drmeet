@@ -11,7 +11,7 @@ import {
   getAvailableServices,
 } from "@/modules/dashboard/services";
 import { getDoctorsSelectList } from "@/modules/doctors/services";
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
@@ -22,6 +22,8 @@ import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AddDoctorTariffSchema } from "@/constants/schemas";
+import { getAvailableServicesSelectList } from "@/common/services";
+import { ISelectListParams } from "@/constants/types";
 
 interface AddTariffProps {
   onClose: () => void;
@@ -59,7 +61,7 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
     onClose();
   };
 
-  const { isPending, onSubmit } = useAbortableSubmit(
+  const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddDoctorTariffSchema>,
       { signal }: { signal?: AbortSignal }
@@ -87,19 +89,26 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
     (error) => console.log(error)
   );
 
-  const getDoctorsList = async (name?: string) => {
+  const getDoctorsList = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
     try {
       setIsFetching(true);
-      const res = await getDoctorsSelectList({ Q: name });
+      const res = await getDoctorsSelectList(params, {
+        signal,
+      });
       if (!res || !res.data) return;
 
       const { list } = res.data;
 
-      const options = list.map((item) => ({
+      const newOptions = list.map((item) => ({
         label: item.fullName,
         value: item.id,
       }));
-      setDoctorsListOptions(options);
+      setDoctorsListOptions([...doctorsListOptions, ...newOptions]);
+
+      return res.data;
     } catch (error) {
       console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
     } finally {
@@ -107,29 +116,32 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
     }
   };
 
-  const getServices = async (name?: string) => {
+  // TODO: Add onLoadMore
+  const getServices = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
     try {
       setIsFetching(true);
-      const data = await getAvailableServices({ Title: name, Status: true });
+      const data = await getAvailableServicesSelectList(params, {
+        signal,
+      });
       if (!data) return;
 
       const { list } = data;
-      const options = list.map((item) => ({
+      const newOptions = list.map((item) => ({
         label: item.name,
         value: item.id,
       }));
-      setCentersListOptions(options);
+      setCentersListOptions([...centersListOptions, ...newOptions]);
+
+      return data;
     } catch (error) {
       console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
     } finally {
       setIsFetching(false);
     }
   };
-
-  useEffect(() => {
-    getDoctorsList();
-    getServices();
-  }, []);
 
   return (
     <DialogUI open title="افزودن خدمت" onClose={handleClose} maxWidth="sm">
@@ -144,12 +156,12 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
                   disabled={isFetching || isPending}
                   label="پزشک"
                   selectOption={doctorsListOptions}
+                  onLoadMore={getDoctorsList}
                   value={
                     doctorsListOptions.find((o) => o.value === field.value) ||
                     null
                   }
                   onChange={(o) => field.onChange(o ? o.value : "")}
-                  onSearch={getDoctorsList}
                 />
               )}
             />
@@ -170,12 +182,12 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
                   disabled={isFetching || isPending}
                   label="خدمت"
                   selectOption={centersListOptions}
+                  onLoadMore={getServices}
                   value={
                     centersListOptions.find((o) => o.value === field.value) ||
                     null
                   }
                   onChange={(o) => field.onChange(o ? o.value : "")}
-                  onSearch={getServices}
                 />
               )}
             />

@@ -39,7 +39,7 @@ export interface DateRangePickerUIProps {
     upTo: string;
   };
   fullWidth?: boolean;
-  placeholder?: string;
+  placeholder?: string | null;
   disabled?: boolean;
 }
 
@@ -178,7 +178,7 @@ export const DatePickerUI = memo(
             onChange={(val) => setSelectedValue(val)}
             locale="fa"
             maximumDate={maximumDate}
-            inputPlaceholder={placeholder}
+            inputPlaceholder={placeholder || ""}
             colorPrimary="#5b61fa"
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-10"
@@ -222,7 +222,7 @@ export const DatePickerUI = memo(
             onChange={(val) => setSelectedValue(val)}
             locale="fa"
             maximumDate={maximumDate}
-            inputPlaceholder={placeholder}
+            inputPlaceholder={placeholder || ""}
             colorPrimary="#5b61fa"
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-10"
@@ -266,7 +266,7 @@ export const DatePickerUI = memo(
             onChange={(val) => setSelectedValue(val)}
             locale="fa"
             maximumDate={maximumDate}
-            inputPlaceholder={placeholder}
+            inputPlaceholder={placeholder || ""}
             colorPrimary="#5b61fa"
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-10"

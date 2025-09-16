@@ -1,4 +1,3 @@
-import { useEffect, useRef, useTransition } from "react";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -6,89 +5,73 @@ import { ErrorMessage } from "@hookform/error-message";
 import { Checkbox, FormControlLabel } from "@mui/material";
 import toast from "react-hot-toast";
 
-import { editAvailableService } from "@/modules/dashboard/services";
+import { createCenterType } from "@/modules/dashboard/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { useAvailableServicesCtx } from "../../context/availableServices";
+import { useCenterTypesCtx } from "../../context/centerType";
 
-import { AddCenterServiceSchema } from "@/constants/schemas";
+import { AddCenterTypeSchema } from "@/constants/schemas";
 import { Status } from "@/constants/enums/status";
 
-interface EditServiceProps {
+interface AddCenterTypeProps {
   onClose: () => void;
 }
 
-export const EditService = ({ onClose }: EditServiceProps) => {
+export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
   const {
-    states: { availableService },
-    handlers: { getServices },
-  } = useAvailableServicesCtx();
+    handlers: { getCenterTypeList },
+  } = useCenterTypesCtx();
   const {
     control,
     formState: { errors },
     handleSubmit,
     reset,
-  } = useForm<z.infer<typeof AddCenterServiceSchema>>({
+  } = useForm<z.infer<typeof AddCenterTypeSchema>>({
     defaultValues: {
-      name: availableService?.name || "",
-      status: availableService?.status ? Status.Active : Status.DeActive,
+      name: "",
+      status: Status.Active,
     },
-    resolver: zodResolver(AddCenterServiceSchema),
+    resolver: zodResolver(AddCenterTypeSchema),
   });
-  const [isPending, startTransition] = useTransition();
-  const abortControllerRef = useRef<AbortController | null>(null);
 
   const handleClose = () => {
     reset();
     onClose();
   };
 
-  const onSubmit = async (values: z.infer<typeof AddCenterServiceSchema>) => {
-    try {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
+  const { isPending, onSubmit } = useAbortableCall(
+    async (
+      values: z.infer<typeof AddCenterTypeSchema>,
+      { signal }: { signal?: AbortSignal }
+    ) => {
+      const res = await createCenterType(
+        {
+          name: values.name,
+          status: !!values.status,
+        },
+        { signal }
+      );
+      if (!res) return;
 
-      if (!availableService) return;
+      const { message } = res;
 
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
+      getCenterTypeList();
+      handleClose();
 
-      startTransition(async () => {
-        const res = await editAvailableService(
-          {
-            id: availableService.id,
-            name: values.name,
-            status: !!values.status,
-          },
-          { signal: controller.signal }
-        );
-        if (!res) return;
-
-        const { message } = res;
-
-        toast.success(message);
-        getServices();
-        handleClose();
-      });
-    } catch (error) {
-      console.log("ERROR_IN_SUBMITTING_ADD_CENTER_SERVICE_MODAL", error);
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    };
-  }, []);
+      return message;
+    },
+    (message) => {
+      if (typeof message === "string") toast.success(message);
+    },
+    (error) => console.log(error)
+  );
 
   return (
-    <DialogUI open title="افزودن خدمت" onClose={handleClose} maxWidth="xs">
+    <DialogUI open title="افزودن نوع مرکز" onClose={handleClose} maxWidth="xs">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="space-y-1">
           <Controller
@@ -110,7 +93,7 @@ export const EditService = ({ onClose }: EditServiceProps) => {
             name="status"
             render={({ field }) => (
               <FormControlLabel
-                label={`وضعیت خدمت (${
+                label={`وضعیت (${
                   field.value === Status.Active ? "فعال" : "غیرفعال"
                 })`}
                 control={

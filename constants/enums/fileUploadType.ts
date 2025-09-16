@@ -1,4 +1,4 @@
-enum FileUploadSetting {
+enum FileUploadType {
   Profile,
   Patient,
   Signature,
@@ -7,6 +7,7 @@ enum FileUploadSetting {
   Documents,
   Reports,
   Center,
+  Insurance
 }
 
-export { FileUploadSetting };
+export { FileUploadType };

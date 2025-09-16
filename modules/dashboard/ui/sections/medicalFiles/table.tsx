@@ -66,7 +66,7 @@ export const Table = () => {
               setSelectedRecord(row);
             }}
           >
-            <TooltipUI title="مشاهده" position="top">
+            <TooltipUI title="مشاهده" placement="top">
               <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
             </TooltipUI>
           </ButtonUI>

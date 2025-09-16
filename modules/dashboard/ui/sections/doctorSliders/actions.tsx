@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 
 import { deleteSlider } from "../../../services";
 import { cn } from "@/lib/cn";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
@@ -29,30 +30,40 @@ export const Actions = () => {
   });
   const confirm = useConfirm();
 
+  const { isPending, onSubmit: onDelete } = useAbortableCall(
+    async (id: string, { signal }) => {
+      const res = await deleteSlider(id, { signal });
+      if (!res) return;
+
+      const { message } = res;
+      return message;
+    },
+    (message) => {
+      if (typeof message === "string") toast.success(message);
+      getSliders();
+      setSelectedDoctorSlider(null);
+    },
+    (error) => console.log("ERROR_IN_DELETING_SLIDER", error)
+  );
+
   const handleRemove = async () => {
     if (!selectedDoctorSlider) return;
 
     await confirm({
       description: "آیا از حذف این بنر مطمئنید؟",
-    }).then(async () => {
-      const res = await deleteSlider(selectedDoctorSlider.id);
-      if (!res) return;
-
-      const { message } = res;
-      toast.success(message);
-      getSliders();
-      setSelectedDoctorSlider(null);
-    });
+    }).then(() => onDelete(selectedDoctorSlider.id));
   };
 
   const actionButtons = [
     {
       label: "افزودن",
       icon: (
-        <ICONS.Add className={cn("size-5", !isLoading && "text-green-600")} />
+        <ICONS.Add
+          className={cn("size-5", !isLoading && !isPending && "text-green-600")}
+        />
       ),
       onClick: () => setActions((prev) => ({ ...prev, add: true })),
-      disabled: isLoading,
+      disabled: isLoading || isPending,
     },
     {
       label: "ویرایش",
@@ -60,12 +71,12 @@ export const Actions = () => {
         <ICONS.Edit
           className={cn(
             "size-5",
-            selectedDoctorSlider && !isLoading && "text-sky-600"
+            selectedDoctorSlider && !isLoading && !isPending && "text-sky-600"
           )}
         />
       ),
       onClick: () => setActions((prev) => ({ ...prev, edit: true })),
-      disabled: !selectedDoctorSlider || isLoading,
+      disabled: !selectedDoctorSlider || isLoading || isPending,
     },
     {
       label: "حذف",
@@ -73,22 +84,25 @@ export const Actions = () => {
         <ICONS.Remove
           className={cn(
             "size-5",
-            selectedDoctorSlider && !isLoading && "text-rose-600 "
+            selectedDoctorSlider && !isLoading && !isPending && "text-rose-600 "
           )}
         />
       ),
       onClick: handleRemove,
-      disabled: !selectedDoctorSlider || isLoading,
+      disabled: !selectedDoctorSlider || isLoading || isPending,
     },
     {
       label: "بازنشانی",
       icon: (
         <ICONS.Refresh
-          className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
+          className={cn(
+            "size-5",
+            isLoading || isPending ? "animate-spin" : "text-sky-600 "
+          )}
         />
       ),
       onClick: getSliders,
-      disabled: isLoading,
+      disabled: isLoading || isPending,
     },
   ];
 
@@ -101,7 +115,7 @@ export const Actions = () => {
           onClick={a.onClick}
           className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm"
         >
-          <TooltipUI title={a.label} position="bottom">
+          <TooltipUI title={a.label} placement="bottom">
             {a.icon}
           </TooltipUI>
         </ButtonUI>

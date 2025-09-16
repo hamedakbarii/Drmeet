@@ -244,7 +244,22 @@ const CenterRegisterSchema = z
   });
 const EditProfileSchema = z
   .object({
-    profileImage: z.array(z.any()).nullable(),
+    picture: z
+      .instanceof(File, {
+        message: "تصویر الزامیست",
+      })
+      .and(
+        z.object({
+          preview: z.string(),
+          base64: z.string(),
+        })
+      )
+      .or(
+        z.string({
+          message: "تصویر الزامیست",
+        })
+      )
+      .nullable(),
     firstName: z
       .string()
       .min(1, "نام الزامیست")
@@ -278,10 +293,18 @@ const EditProfileSchema = z
       .string()
       .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
       .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
-    gender: z.enum([Gender.Male.toString(), Gender.Female.toString()], {
-      message: "جنیست را انتخاب کنید",
-    }),
-    insurance: z.string({ message: "بیمه الزامیست" }).min(1, "بیمه الزامیست"),
+    insurance: z
+      .string({ message: "بیمه الزامیست" })
+      .min(1, "بیمه الزامیست")
+      .nullable(),
+    email: z
+      .string({ message: "بیمه الزامیست" })
+      .min(1, "بیمه الزامیست")
+      .nullable(),
+    supplementInsuranceId: z
+      .string({ message: "بیمه الزامیست" })
+      .min(1, "بیمه الزامیست"),
+    birthDay: z.custom<DayValue>().nullable(),
   })
   .superRefine(({ password, confirmPassword }, ctx) => {
     if (password !== confirmPassword)
@@ -532,12 +555,21 @@ const AddSliderSchema = z.object({
     })
     .min(1, "عنوان الزامیست")
     .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
-  imagePath: z.instanceof(File).and(
-    z.object({
-      preview: z.string(),
-      base64: z.string(),
+  imagePath: z
+    .instanceof(File, {
+      message: "تصویر الزامیست",
     })
-  ),
+    .and(
+      z.object(
+        {
+          preview: z.string(),
+          base64: z.string(),
+        },
+        {
+          message: "تصویر الزامیست",
+        }
+      )
+    ),
 });
 
 const EditSliderSchema = z.object({
@@ -671,18 +703,71 @@ const AddInsuranceSchema = z.object({
       message: "تصویر الزامیست",
     })
     .and(
-      z.object({
-        preview: z.string(),
-        base64: z.string(),
-      })
+      z.object(
+        {
+          preview: z.string(),
+          base64: z.string(),
+        },
+        {
+          message: "تصویر الزامیست",
+        }
+      )
     )
     .or(
-      z.string({
-        message: "تصویر الزامیست",
-      })
+      z
+        .string({
+          message: "تصویر الزامیست",
+        })
+        .refine((v) => v, "تصویر الزامیست")
     ),
   isBaseInsurance: z.nativeEnum(Status),
   status: z.nativeEnum(Status),
+});
+
+const AddExpertiseSchema = z.object({
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
+});
+
+const AddCenterTypeSchema = z.object({
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
+  status: z.nativeEnum(Status),
+});
+
+const AddProvinceSchema = z.object({
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
+});
+
+const AddCitySchema = z.object({
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
+  province: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
+});
+
+const EditCitySchema = z.object({
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
 });
 
 export {
@@ -711,4 +796,9 @@ export {
   CenterPictureSchema,
   AddDoctorTariffSchema,
   AddInsuranceSchema,
+  AddExpertiseSchema,
+  AddCenterTypeSchema,
+  AddProvinceSchema,
+  AddCitySchema,
+  EditCitySchema,
 };

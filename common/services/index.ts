@@ -12,6 +12,8 @@ import { IGetCenterTypeParams } from "./models/IGetCenterTypeParams";
 import { IGetCenterTypesResponse } from "./models/IGetCenterTypesResponse";
 import { IGetAppSettingsResponse } from "./models/IGetAppSettingsResponse";
 import { AxiosRequestConfig } from "axios";
+import { ISelectListParams } from "@/constants/types";
+import { IGetAvailableServicesSelectListResponse } from "./models/IGetAvailableServicesSelectListResponse";
 
 const getIranProvinces = async () => {
   try {
@@ -139,6 +141,27 @@ const getAppSettings = async () => {
   }
 };
 
+const getAvailableServicesSelectList = async (
+  params: ISelectListParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetAvailableServicesSelectListResponse>
+    >("ServicesAvailables/GetServicesAvailablesSelectList", {
+      ...config,
+      params,
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_AVAILABLE_SERVICES_SELECT_LIST", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -148,4 +171,5 @@ export {
   getDoctorSliders,
   getCenterTypes,
   getAppSettings,
+  getAvailableServicesSelectList,
 };

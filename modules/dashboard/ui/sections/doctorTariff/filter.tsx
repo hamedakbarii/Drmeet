@@ -31,10 +31,10 @@ export const Filter = () => {
     await getTariffs();
   };
 
-  const onSearch = async (name?: string) => {
+  const onSearch = async (Q?: string, signal?: AbortSignal) => {
     try {
       setIsFetching(true);
-      const res = await getDoctorsSelectList({ Q: name });
+      const res = await getDoctorsSelectList({ Q }, { signal });
       if (!res || !res.data) return;
 
       const { list } = res.data;
@@ -44,6 +44,8 @@ export const Filter = () => {
         value: item.id,
       }));
       setDoctorsList(options);
+
+      return res.data;
     } catch (error) {
       console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
     } finally {

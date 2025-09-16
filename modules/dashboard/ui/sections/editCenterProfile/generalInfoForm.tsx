@@ -20,7 +20,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 import { editCenterGeneralInfo } from "@/modules/dashboard/services";
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { CenterGeneralInfoSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
@@ -54,7 +54,7 @@ export const GeneralInfoForm = () => {
   });
   const router = useRouter();
 
-  const { onSubmit } = useAbortableSubmit(
+  const { onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof CenterGeneralInfoSchema>,
       { signal }: { signal?: AbortSignal }

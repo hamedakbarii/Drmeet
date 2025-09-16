@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
-import { useAbortableSubmit } from "@/hooks/useAbortableSumbit";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { getUserDetail } from "@/common/services";
 import { editCenterLocation } from "@/modules/dashboard/services";
 
@@ -26,7 +26,7 @@ export const LocationForm = () => {
   } = useEditCenterProfileCtx();
   const location = useRef<LatLngExpression | null>(null);
 
-  const { onSubmit } = useAbortableSubmit(
+  const { onSubmit } = useAbortableCall(
     async ({ signal }: { signal?: AbortSignal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(

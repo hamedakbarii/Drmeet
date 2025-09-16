@@ -39,6 +39,27 @@ import { ICreateInsuranceBody } from "./models/ICreateInsuranceBody";
 import { IEditInsuranceBody } from "./models/IEditInsuranceBody";
 import { IEditCenterInsurancesBody } from "./models/IEditCenterInsurancesBody";
 import { IEditCenterSupplementalInsurancesBody } from "./models/IEditCenterSupplementalInsurancesBody";
+import { IGetExpertisesParams } from "./models/IGetExpertisesParams";
+import { IGetExpertisesResponse } from "./models/IGetExpertisesResponse";
+import { IGetExpertiseByIdResponse } from "./models/IGetExpertiseByIdResponse";
+import { ICreateExpertiseBody } from "./models/ICreateExpertiseBody";
+import { IEditExpertiseBody } from "./models/IEditExpertiseBody";
+import { IGetCenterTypesResponse } from "@/common/services/models/IGetCenterTypesResponse";
+import { IGetCenterTypesParams } from "./models/IGetCenterTypesParams";
+import { IGetCenterTypeByIdResponse } from "./models/IGetCenterTypeByIdResponse";
+import { ICreateCenterTypeBody } from "./models/ICreateCenterTypeBody";
+import { IEditCenterTypeBody } from "./models/IEditCenterTypeBody";
+import { IGetIranProvincesResponse } from "./models/IGetIranProvincesResponse";
+import { IGetIranProvincesParams } from "./models/IGetIranProvincesParams";
+import { IGetIranProvinceByIdResponse } from "./models/IGetIranProvinceByIdResponse";
+import { ICreateIranProvinceBody } from "./models/ICreateIranProvinceBody";
+import { IEditIranProvinceBody } from "./models/IEditIranProvinceBody";
+import { IEditIranCityBody } from "./models/IEditIranCityBody";
+import { ICreateIranCityBody } from "./models/ICreateIranCityBody";
+import { IGetIranCityByIdResponse } from "./models/IGetIranCityByIdResponse";
+import { IGetIranCitiesResponse } from "./models/IGetIranCitiesResponse";
+import { IGetIranCitiesParams } from "./models/IGetIranCitiesParams";
+import { IEditPatientBody } from "./models/IEditPatientBody";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -116,6 +137,29 @@ const getPatientMedicalFiles = async (
     return res.data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_PATIENT_MEDICAL_FILES", error);
+  }
+};
+
+const editPatientProfile = async (
+  body: IEditPatientBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "patient/EditPatient",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_PATIENT_PROFILE", error);
   }
 };
 
@@ -272,17 +316,16 @@ const deleteBlog = async (id: string) => {
   }
 };
 
-const createSlider = async (body: IAddSliderBody) => {
+const createSlider = async (
+  body: IAddSliderBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
-    const formData = new FormData();
-
-    for (const key in body)
-      formData.append(key, body[key as keyof IAddSliderBody]);
-
     const res = await customAxios.post<IResBase<null>>(
       "Sliders/CreateSlider",
-      formData,
+      body,
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },
@@ -290,25 +333,22 @@ const createSlider = async (body: IAddSliderBody) => {
     );
     if (!res || !res.data) return;
 
-    const { data } = res;
-
-    return data;
+    return res.data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_DOCTOR_SLIDERS", error);
   }
 };
 
-const editSlider = async (body: IEditSliderBody) => {
+const editSlider = async (
+  body: IEditSliderBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
-    const formData = new FormData();
-
-    for (const key in body)
-      formData.append(key, body[key as keyof IEditSliderBody]);
-
     const res = await customAxios.post<IResBase<null>>(
       "Sliders/EditSlider",
-      formData,
+      body,
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },
@@ -324,11 +364,12 @@ const editSlider = async (body: IEditSliderBody) => {
   }
 };
 
-const deleteSlider = async (id: string) => {
+const deleteSlider = async (id: string, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `Sliders/DeleteSlider/${id}`,
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },
@@ -344,11 +385,14 @@ const deleteSlider = async (id: string) => {
   }
 };
 
-const getAvailableServices = async (params: IGetAvailableServicesParams) => {
+const getAvailableServices = async (
+  params: IGetAvailableServicesParams,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.get<IResBase<IGetAvailableServicesResponse>>(
       "ServicesAvailables/GetServicesAvailables",
-      { params }
+      { ...config, params }
     );
 
     if (!res || !res.data) return;
@@ -814,11 +858,373 @@ const deleteInsurance = async (
   }
 };
 
+const getExpertises = async (
+  params: IGetExpertisesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetExpertisesResponse>>(
+      "Expertises/GetExpertises",
+      { ...config, params }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_EXPERTISES", error);
+  }
+};
+
+const getExpertiseById = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetExpertiseByIdResponse>>(
+      `Expertises/GetExpertise/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_EXPERTISE_BY_ID", error);
+  }
+};
+
+const createExpertise = async (
+  body: ICreateExpertiseBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Expertises/CreateExpertise",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_EXPERTISE", error);
+  }
+};
+
+const editExpertise = async (
+  body: IEditExpertiseBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Expertises/EditExpertise",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_EXPERTISE", error);
+  }
+};
+
+const deleteExpertise = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `Expertises/DeleteExpertise/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_EXPERTISE", error);
+  }
+};
+
+const getCenterTypes = async (
+  params: IGetCenterTypesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterTypesResponse>>(
+      "CenterTypes/GetCenterTypes",
+      { ...config, params }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_TYPES", error);
+  }
+};
+
+const getCenterTypeById = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterTypeByIdResponse>>(
+      `CenterTypes/GetCenterType/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_TYPE_BY_ID", error);
+  }
+};
+
+const createCenterType = async (
+  body: ICreateCenterTypeBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "CenterTypes/CreateCenterType",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_CENTER_TYPE", error);
+  }
+};
+
+const editCenterType = async (
+  body: IEditCenterTypeBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "CenterTypes/EditCenterType",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_TYPE", error);
+  }
+};
+
+const deleteCenterType = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `CenterTypes/DeleteCenterType/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_TYPE", error);
+  }
+};
+
+const getIranProvinces = async (
+  params: IGetIranProvincesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetIranProvincesResponse>>(
+      "IranProvinces/GetIranProvinces",
+      { ...config, params }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_IRAN_PROVINCES", error);
+  }
+};
+
+const getIranProvinceById = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetIranProvinceByIdResponse>>(
+      `IranProvinces/GetIranProvince/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_IRAN_PROVINCE_BY_ID", error);
+  }
+};
+
+const createIranProvince = async (
+  body: ICreateIranProvinceBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "IranProvinces/CreateIranProvince",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_IRAN_PROVINCE", error);
+  }
+};
+
+const editIranProvince = async (
+  body: IEditIranProvinceBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "IranProvinces/EditIranProvince",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_IRAN_PROVINCE", error);
+  }
+};
+
+const deleteIranProvince = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `IranProvinces/DeleteIranProvince/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_IRAN_PROVINCE", error);
+  }
+};
+
+const getIranCities = async (
+  params: IGetIranCitiesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetIranCitiesResponse>>(
+      "IranCity/GetIranCitys",
+      { ...config, params }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_IRAN_CITIES", error);
+  }
+};
+
+const getIranCityById = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetIranCityByIdResponse>>(
+      `IranCity/GetIranCity/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_IRAN_CITY_BY_ID", error);
+  }
+};
+
+const createIranCity = async (
+  body: ICreateIranCityBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "IranCity/CreateIranCity",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_IRAN_CITY", error);
+  }
+};
+
+const editIranCity = async (
+  body: IEditIranCityBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "IranCity/EditIranCity",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_IRAN_CITY", error);
+  }
+};
+
+const deleteIranCity = async (id: string, config?: AxiosRequestConfig<any>) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `IranCity/DeleteIranCity/${id}`,
+      config
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_IRAN_CITY", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
   getPatientReservedTimes,
   getPatientMedicalFiles,
+  editPatientProfile,
   getDoctorsShifts,
   getDoctorsShiftByShiftId,
   createDoctorShift,
@@ -852,4 +1258,24 @@ export {
   createInsurance,
   editInsurance,
   deleteInsurance,
+  getExpertises,
+  getExpertiseById,
+  createExpertise,
+  editExpertise,
+  deleteExpertise,
+  getCenterTypes,
+  getCenterTypeById,
+  createCenterType,
+  editCenterType,
+  deleteCenterType,
+  getIranProvinces,
+  getIranProvinceById,
+  createIranProvince,
+  editIranProvince,
+  deleteIranProvince,
+  getIranCities,
+  getIranCityById,
+  createIranCity,
+  editIranCity,
+  deleteIranCity,
 };

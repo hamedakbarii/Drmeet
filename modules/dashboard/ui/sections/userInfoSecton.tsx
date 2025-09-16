@@ -4,19 +4,70 @@ import * as z from "zod";
 import { Controller, useFormContext } from "react-hook-form";
 import Grid from "@mui/material/Grid2";
 import { FormLabel, MenuItem, Select } from "@mui/material";
+import { useEffect, useState } from "react";
 import { ErrorMessage } from "@hookform/error-message";
+
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { getInsurances } from "../../services";
 
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { PasswordField } from "@/common/ui/passwordField";
+import { DatePickerUI } from "@/common/ui/datePickerUI";
 
 import { EditProfileSchema } from "@/constants/schemas";
-import { genders, insuranceOptions } from "@/constants/fakeData";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
-export const UserInfoSecton = () => {
+interface UserInfoSectonProps {
+  isPending: boolean;
+}
+
+export const UserInfoSecton = ({ isPending }: UserInfoSectonProps) => {
   const {
     control,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useFormContext<z.infer<typeof EditProfileSchema>>();
+
+  const [insuranceOptions, setInsuranceOptions] = useState<
+    ICustomAutoCompleteOptions[]
+  >([]);
+  const [supplementInsuranceOptions, setSupplementInsuranceOptions] = useState<
+    ICustomAutoCompleteOptions[]
+  >([]);
+
+  // TODO: use the SelectList API
+  const { onSubmit: getInsuranceOptions, isPending: isFetching } =
+    useAbortableCall(async ({ signal }: { signal?: AbortSignal }) => {
+      console.log(signal);
+      const insurance = await getInsurances({
+        IsBaseInsurance: true,
+        PageNumber: 1,
+        PageSize: 50,
+      });
+      const supplementInsurance = await getInsurances({
+        IsBaseInsurance: false,
+        PageNumber: 1,
+        PageSize: 50,
+      });
+      if (!insurance || !supplementInsurance) return null;
+
+      const insuranceOptions = insurance.list.map((insurance) => ({
+        label: insurance.name,
+        value: insurance.id,
+      }));
+      const supplementInsuranceOptions = insurance.list.map(
+        (suppInsurance) => ({
+          label: suppInsurance.name,
+          value: suppInsurance.id,
+        })
+      );
+
+      setInsuranceOptions(insuranceOptions);
+      setSupplementInsuranceOptions(supplementInsuranceOptions);
+    });
+
+  useEffect(() => {
+    getInsuranceOptions();
+  }, []);
 
   return (
     <Grid className="w-full max-w-xs sm:max-w-sm md:max-w-full space-y-3">
@@ -34,7 +85,7 @@ export const UserInfoSecton = () => {
             render={({ field }) => (
               <TextFieldUI
                 {...field}
-                id="userName"
+                disabled
                 placeholder="نام کاربری"
                 autoComplete="userName"
               />
@@ -56,7 +107,7 @@ export const UserInfoSecton = () => {
             render={({ field }) => (
               <PasswordField
                 {...field}
-                id="password"
+                disabled={isPending}
                 autoComplete="current-password"
               />
             )}
@@ -85,7 +136,7 @@ export const UserInfoSecton = () => {
             render={({ field }) => (
               <PasswordField
                 {...field}
-                id="confirmPassword"
+                disabled={isPending}
                 autoComplete="current-password"
               />
             )}
@@ -106,7 +157,7 @@ export const UserInfoSecton = () => {
             render={({ field }) => (
               <TextFieldUI
                 {...field}
-                id="firstName"
+                disabled={isPending}
                 placeholder="نام"
                 autoComplete="firstName"
               />
@@ -136,7 +187,7 @@ export const UserInfoSecton = () => {
             render={({ field }) => (
               <TextFieldUI
                 {...field}
-                id="lastName"
+                disabled={isPending}
                 autoComplete="lastName"
                 placeholder="نام خانوادگی"
               />
@@ -159,7 +210,7 @@ export const UserInfoSecton = () => {
               <TextFieldUI
                 {...field}
                 type="number"
-                id="mobile"
+                disabled={isPending}
                 placeholder="تلفن همراه"
                 autoComplete="mobile"
               />
@@ -189,7 +240,7 @@ export const UserInfoSecton = () => {
             render={({ field }) => (
               <TextFieldUI
                 {...field}
-                id="nationalCode"
+                disabled={true}
                 autoComplete="nationalCode"
                 placeholder="کد ملی"
               />
@@ -204,43 +255,6 @@ export const UserInfoSecton = () => {
           />
         </Grid>
         <Grid className="w-full max-w-xs">
-          <FormLabel htmlFor="gender">جنسیت</FormLabel>
-          <Controller
-            control={control}
-            name="gender"
-            render={({ field }) => (
-              <Select
-                {...field}
-                disabled={isSubmitting}
-                id="gender"
-                autoComplete="gender"
-                className="!w-full !h-10.5"
-              >
-                {genders.map((g) => (
-                  <MenuItem key={g.value} value={g.value}>
-                    {g.label}
-                  </MenuItem>
-                ))}
-              </Select>
-            )}
-          />
-          <ErrorMessage
-            errors={errors}
-            name="gender"
-            render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
-            )}
-          />
-        </Grid>
-      </Grid>
-
-      <Grid
-        container
-        columns={{ xs: 1, md: 2 }}
-        spacing={1.5}
-        className="flex items-start justify-center"
-      >
-        <Grid className="w-full max-w-xs">
           <FormLabel htmlFor="insurance">بیمه</FormLabel>
           <Controller
             control={control}
@@ -248,8 +262,7 @@ export const UserInfoSecton = () => {
             render={({ field }) => (
               <Select
                 {...field}
-                disabled={isSubmitting}
-                id="insurance"
+                disabled={isPending}
                 className="!w-full !h-10.5"
               >
                 {insuranceOptions.map((insurance) => (
@@ -263,6 +276,59 @@ export const UserInfoSecton = () => {
           <ErrorMessage
             errors={errors}
             name="insurance"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </Grid>
+      </Grid>
+
+      <Grid
+        container
+        columns={{ xs: 1, md: 2 }}
+        spacing={1.5}
+        className="flex items-center justify-center"
+      >
+        <Grid className="w-full max-w-xs">
+          <FormLabel htmlFor="birthDay">تاریخ تولد</FormLabel>
+          <Controller
+            control={control}
+            name="birthDay"
+            render={({ field }) => (
+              <DatePickerUI
+                {...field}
+                fullWidth
+                mode="single"
+                disabled={isPending}
+                placeholder={null}
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="birthDay"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </Grid>
+        <Grid className="w-full max-w-xs">
+          <FormLabel htmlFor="email">ایمیل</FormLabel>
+          <Controller
+            control={control}
+            name="email"
+            render={({ field }) => (
+              <TextFieldUI
+                {...field}
+                fullWidth
+                disabled={isPending}
+                autoComplete="mobile"
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="email"
             render={({ message }) => (
               <p className="text-rose-500 text-sm">{message}</p>
             )}

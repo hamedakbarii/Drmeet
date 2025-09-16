@@ -1,11 +1,12 @@
 "use client";
 
+import { useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import { Checkbox } from "@mui/material";
-import { useMemo } from "react";
 
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useInsurancesCtx } from "../../context/insurances";
 
@@ -19,9 +20,60 @@ interface TableProps {
 
 export const Table = ({ haveSelect }: TableProps) => {
   const {
-    states: { isLoading, insurancesList, selectedInsurances },
+    states: { isLoading, insurancesList, selectedInsurances, pageNumber },
     actions: { setPageNumber, setSelectedInsurance, setSelectedInsurances },
+    handlers: { getInsurancesList },
   } = useInsurancesCtx();
+  const initialLoad = useRef(true);
+
+  const handleSelect = (id: string, checked: boolean) => {
+    if (!haveSelect) return;
+
+    if (checked) {
+      const newList = [...selectedInsurances, id];
+
+      return setSelectedInsurances(newList);
+    }
+
+    const newList = selectedInsurances.filter((s) => s !== id);
+
+    return setSelectedInsurances(newList);
+  };
+
+  const handleSelectAll = (checked: boolean) => {
+    if (!insurancesList || !haveSelect) return;
+
+    const currentListIds = insurancesList.list.map((item) => item.id);
+
+    if (checked) {
+      const newList = [...new Set([...selectedInsurances, ...currentListIds])];
+
+      return setSelectedInsurances(newList);
+    }
+
+    const newList = selectedInsurances.filter(
+      (s) => !currentListIds.includes(s)
+    );
+
+    return setSelectedInsurances(newList);
+  };
+
+  const handlePageChange = (pageNumber: number, pageSize: number) => {
+    initialLoad.current = false;
+    setPageNumber(pageNumber);
+  };
+
+  useEffect(() => {
+    if (initialLoad.current) return;
+    getInsurancesList();
+  }, [pageNumber]);
+
+  const selectedAll = useMemo(() => {
+    if (!haveSelect || selectedInsurances.length === 0 || !insurancesList)
+      return false;
+
+    return insurancesList.list.every((s) => selectedInsurances.includes(s.id));
+  }, [insurancesList, selectedInsurances]);
 
   const columns: IColumn<IGetInsurancesResponse["list"][number]>[] = [
     {
@@ -73,27 +125,6 @@ export const Table = ({ haveSelect }: TableProps) => {
     },
   ];
 
-  const handleCheck = (id: string, checked: boolean) => {
-    if (!haveSelect) return;
-
-    if (checked) {
-      const newList = [...selectedInsurances, id];
-
-      return setSelectedInsurances(newList);
-    }
-
-    const newList = selectedInsurances.filter((s) => s !== id);
-
-    return setSelectedInsurances(newList);
-  };
-
-  const selectedAll = useMemo(() => {
-    if (!haveSelect || selectedInsurances.length === 0 || !insurancesList)
-      return false;
-
-    return insurancesList.list.every((s) => selectedInsurances.includes(s.id));
-  }, [insurancesList, selectedInsurances]);
-
   if (haveSelect)
     columns.splice(0, 0, {
       key: "id",
@@ -104,15 +135,7 @@ export const Table = ({ haveSelect }: TableProps) => {
           size="small"
           color="secondary"
           checked={selectedAll}
-          onChange={(e, c) =>
-            setSelectedInsurances(
-              c
-                ? insurancesList
-                  ? insurancesList.list.map((s) => s.id)
-                  : []
-                : []
-            )
-          }
+          onChange={(e, c) => handleSelectAll(c)}
         />
       ),
       render: (v) => (
@@ -120,7 +143,7 @@ export const Table = ({ haveSelect }: TableProps) => {
           size="small"
           color="secondary"
           checked={selectedInsurances.some((s) => s === v)}
-          onChange={(e, c) => handleCheck(v, c)}
+          onChange={(e, c) => handleSelect(v, c)}
         />
       ),
     });
@@ -135,7 +158,7 @@ export const Table = ({ haveSelect }: TableProps) => {
       totalPages={insurancesList?.pagination.totalPages}
       totalCount={insurancesList?.pagination.totalCount}
       pageSize={insurancesList?.pagination.pageSize}
-      onPaginationLoad={(pn) => setPageNumber(pn)}
+      onPaginationLoad={handlePageChange}
       onClick={(r) => setSelectedInsurance(r)}
     />
   );

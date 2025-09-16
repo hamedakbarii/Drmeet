@@ -39,7 +39,7 @@ const AvailableServicesProvider = ({
 
   const getServices = async (reset?: boolean) => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (!userInfo || userInfo.userType !== User.Admin)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );
