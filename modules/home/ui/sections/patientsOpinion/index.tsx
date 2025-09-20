@@ -20,8 +20,7 @@ export const PatientsOpinion = () => {
         درباره ما چه می‌گویند
       </h2>
 
-        <UserOpinionSlider />
-
+      <UserOpinionSlider />
     </section>
   );
 };

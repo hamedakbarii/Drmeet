@@ -21,6 +21,7 @@
     "@mui/x-data-grid": "^7.27.3",
     "@mui/x-date-pickers": "^8.10.0",
     "@tailwindcss/postcss": "^4.0.7",
+    "@vercel/speed-insights": "^1.2.0",
     "axios": "^1.7.9",
     "clsx": "^2.1.1",
     "jalali-moment": "^3.2.3",

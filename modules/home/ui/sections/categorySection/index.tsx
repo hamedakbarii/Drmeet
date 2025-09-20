@@ -22,17 +22,20 @@ export const CategorySection = () => {
             را تجربه خواهید کرد.
           </p>
           <Link
+            rel="canonical"
             href="/doctors"
             className="inline-block text-sm p-2 px-4 rounded-xl bg-white hover:bg-white/90 transition-colors duration-200 ease-in-out"
           >
             مشاهده لیست پزشکان
           </Link>
         </div>
-        <div className="relative size-52 xl:ml-20">
+        <div className="xl:ml-20">
           <Image
+            width={200}
+            height={200}
             loading="lazy"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
-            fill
+            className="aspect-square"
             src="/images/health.png"
             alt="HealthImage"
           />
@@ -44,6 +47,7 @@ export const CategorySection = () => {
             key={item.id}
             title={item.title}
             imageSrc={item.imageSrc}
+            alt={item.alt}
           />
         ))}
       </div>

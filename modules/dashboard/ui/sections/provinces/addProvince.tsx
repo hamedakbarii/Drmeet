@@ -43,7 +43,7 @@ export const AddProvince = ({ onClose }: AddProvinceProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddProvinceSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       const res = await createIranProvince(
         {

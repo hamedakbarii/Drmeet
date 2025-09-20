@@ -64,7 +64,7 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddDoctorTariffSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       const res = await createDoctorTariff(
         {

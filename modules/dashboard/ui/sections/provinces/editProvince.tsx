@@ -44,7 +44,7 @@ export const EditProvince = ({ onClose }: EditProvinceProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddProvinceSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       if (!province) return;
 

@@ -108,6 +108,7 @@ const SearchInput = () => {
       case "provinceId":
         return (
           <AutocompleteCustom
+            aria-label="province-select"
             selectOption={provinceOptions}
             value={
               provinceOptions.find((p) => p.value === state.inputValue) ?? null
@@ -124,6 +125,7 @@ const SearchInput = () => {
       case "cityId":
         return (
           <AutocompleteCustom
+            aria-label="city-select"
             selectOption={cityOptions}
             value={
               cityOptions.find((p) => p.value === state.inputValue) ?? null
@@ -140,6 +142,7 @@ const SearchInput = () => {
       case "expertiseId":
         return (
           <AutocompleteCustom
+            aria-label="expertise-select"
             selectOption={expertisesOptions}
             value={
               expertisesOptions.find((p) => p.value === state.inputValue) ??
@@ -157,6 +160,7 @@ const SearchInput = () => {
       default:
         return (
           <input
+            aria-label="search-input"
             className="w-full rounded-md pr-[140px] py-2 text-base font-medium bg-white border-2 border-gray-200 text-gray-600 focus:outline-none placeholder:text-base"
             placeholder="جستجو کنید..."
             value={state.inputValue}
@@ -188,6 +192,7 @@ const SearchInput = () => {
     <div className="relative">
       <div className="relative rounded-r-full overflow-hidden">
         <Select
+          aria-label="category-select"
           className="!absolute right-0 !h-full !bg-gray-100 !w-full !max-w-[130px] !text-center !text-slate-500"
           value={state.categoryType}
           onChange={(e) =>

@@ -44,7 +44,7 @@ export const EditCity = ({ onClose }: EditCityProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof EditCitySchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       if (!city) return;
 

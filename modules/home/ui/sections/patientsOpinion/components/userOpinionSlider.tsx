@@ -114,6 +114,7 @@ export const UserOpinionSlider = () => {
           <div className="w-full flex justify-center gap-5 sm:gap-0 sm:justify-between items-center">
             <div className="flex gap-4">
               <button
+                aria-label="previous-page"
                 type="button"
                 onClick={goPrevious}
                 className="group bg-[#ffe4d5] hover:bg-[#ffe4d5]/80 cursor-pointer p-2.5 px-4 rounded-lg transition-all duration-300"
@@ -121,6 +122,7 @@ export const UserOpinionSlider = () => {
                 <ICONS.ArrowRight className="fill-[#f17732] text-[#f17732] group-hover:fill-[#f17732]/80 group-hover:text-[#f17732]/80 size-6 duration-300" />
               </button>
               <button
+                aria-label="next-page"
                 type="button"
                 onClick={goNext}
                 className="group bg-[#ffe4d5] hover:bg-[#ffe4d5]/80 cursor-pointer p-2.5 px-4 rounded-lg transition-all duration-300"

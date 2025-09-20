@@ -46,7 +46,7 @@ export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddCenterTypeSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       const res = await createCenterType(
         {

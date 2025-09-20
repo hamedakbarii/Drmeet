@@ -4,16 +4,11 @@ import { cn } from "@/lib/cn";
 import { FileExtention } from "@/constants/enums/fileExtention";
 
 interface FileIconProps {
-  fileName?: string;
   fileExtention: FileExtention;
   className?: string;
 }
 
-export const FileIcon = ({
-  fileName,
-  fileExtention,
-  className,
-}: FileIconProps) => {
+export const FileIcon = ({ fileExtention, className }: FileIconProps) => {
   const fileIconPath = {
     ".jpg": "/images/fileExtentions/jpg.svg",
     ".jpeg": "/images/fileExtentions/jpeg.svg",

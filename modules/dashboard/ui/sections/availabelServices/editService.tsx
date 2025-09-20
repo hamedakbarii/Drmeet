@@ -45,10 +45,7 @@ export const EditService = ({ onClose }: EditServiceProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddCenterServiceSchema>,
-      { signal }: { signal?: AbortSignal }
-    ) => {
+    async (values: z.infer<typeof AddCenterServiceSchema>, { signal }) => {
       if (!availableService) return;
 
       const res = await editAvailableService(

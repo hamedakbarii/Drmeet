@@ -45,10 +45,7 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddCenterTypeSchema>,
-      { signal }: { signal?: AbortSignal }
-    ) => {
+    async (values: z.infer<typeof AddCenterTypeSchema>, { signal }) => {
       if (!centerType) return;
 
       const res = await editCenterType(

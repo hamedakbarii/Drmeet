@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import * as z from "zod";
@@ -12,15 +12,16 @@ import { Checkbox, FormControlLabel, FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 
 import { getUserDetail } from "@/common/services";
-import { LoginPatient } from "../../services";
+import { Login } from "../../services";
 import { randomNumberGenerator } from "@/lib/randomNumberGenerator";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { Captcha } from "@/common/ui/captcha";
 import { PasswordField } from "@/common/ui/passwordField";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { LoginPatientSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
@@ -46,8 +47,6 @@ export const LoginForm = () => {
     },
     resolver: zodResolver(LoginPatientSchema),
   });
-  const [isPending, startTransition] = useTransition();
-  const abortControllerRef = useRef<AbortController | null>(null);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -60,61 +59,50 @@ export const LoginForm = () => {
     setValue("captchaCode", randomNumberGenerator());
   };
 
-  const onSubmit = async (values: z.infer<typeof LoginPatientSchema>) => {
-    try {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
+  const { isPending, onSubmit } = useAbortableCall(
+    async (
+      values: z.infer<typeof LoginPatientSchema>,
+      { signal }: { signal: AbortSignal }
+    ) => {
+      const res = await Login(
+        {
+          username: values.username,
+          password: values.password,
+          patientType: values.patientType,
+        },
+        {
+          signal,
+        }
+      );
 
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
+      if (!res || !res.data) return;
 
-      startTransition(async () => {
-        const res = await LoginPatient(
-          {
-            username: values.username,
-            password: values.password,
-            patientType: values.patientType,
-          },
-          {
-            signal: controller.signal,
-          }
-        );
+      const {
+        data: { token: tokenObj },
+      } = res;
 
-        if (!res || !res.data) return;
+      return tokenObj;
+    },
+    async (tokenObj: { token: string; expireDate: Date } | undefined) => {
+      if (!tokenObj) return;
 
-        const {
-          data: { token: tokenObj },
-        } = res;
+      dispatchToken(tokenObj);
 
-        toast.success("عملیات با موفقیت انجام شد");
-        dispatchToken(tokenObj);
+      const userInfoRes = await getUserDetail();
 
-        const userInfoRes = await getUserDetail();
+      if (!userInfoRes || !userInfoRes.data) return;
 
-        if (!userInfoRes || !userInfoRes.data) return;
+      const userInfo = userInfoRes.data;
 
-        const userInfo = userInfoRes.data;
+      toast.success("عملیات با موفقیت انجام شد");
+      dispatchUserInfo(userInfo);
+      dispatchUserType(userInfo.userType);
 
-        dispatchUserInfo(userInfo);
-        dispatchUserType(userInfo.userType);
-
-        const redirectUrl = searchParams.get("redirectUrl");
-        if (!redirectUrl) return router.replace("/dashboard");
-        return router.replace(redirectUrl);
-      });
-    } catch (error) {
-      console.log("ERROR_IN_LOGIN_FORM", error);
+      const redirectUrl = searchParams.get("redirectUrl");
+      if (!redirectUrl) return router.replace("/dashboard");
+      return router.replace(redirectUrl);
     }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    };
-  }, []);
+  );
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">

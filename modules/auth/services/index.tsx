@@ -1,25 +1,18 @@
 import { AxiosRequestConfig } from "axios";
 import { customAxios, IResBase } from "@/config/interceptor";
-import { ILoginPatientBody } from "./models/ILoginPatientBody";
 import { IRegisterPatientBody } from "./models/IRegisterPatientBody";
 import { IRegisterPatientResnponse } from "./models/IRegisterPatientResnponse";
-import { ILoginPatientResponse } from "./models/ILoginPatientResponse";
-import { ILoginDoctorBody } from "./models/ILoginDoctorBody";
-import { ILoginDoctorResponse } from "./models/ILoginDoctorResponse";
 import { IRegisterDoctorResnponse } from "./models/IRegisterDoctorResnponse";
 import { IRegisterDoctorBody } from "./models/IRegisterDoctorBody";
-import { ICenterLoginBody } from "./models/ICenterLoginBody";
-import { ICenterLoginResponse } from "./models/ICenterLoginResponse";
 import { ICenterRegisterBody } from "./models/ICenterRegisterBody";
 import { ICenterRegisterResponse } from "./models/ICenterRegisterResponse";
+import { ILoginBody } from "./models/ILoginBody";
+import { ILoginResponse } from "./models/ILoginResponse";
 
-const LoginPatient = async (
-  body: ILoginPatientBody,
-  config?: AxiosRequestConfig<any>
-) => {
+const Login = async (body: ILoginBody, config?: AxiosRequestConfig<any>) => {
   try {
-    const res = await customAxios.post<IResBase<ILoginPatientResponse>>(
-      "Account/PatientLogin",
+    const res = await customAxios.post<IResBase<ILoginResponse>>(
+      "Account/GlobalLogin",
       body,
       config
     );
@@ -27,40 +20,6 @@ const LoginPatient = async (
     return res.data;
   } catch (error) {
     console.log(error);
-  }
-};
-
-const DoctorLogin = async (
-  body: ILoginDoctorBody,
-  config?: AxiosRequestConfig<any>
-) => {
-  try {
-    const res = await customAxios.post<IResBase<ILoginDoctorResponse>>(
-      "Account/DoctorLogin",
-      body,
-      config
-    );
-
-    return res.data;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-const CenterLogin = async (
-  body: ICenterLoginBody,
-  config?: AxiosRequestConfig<any>
-) => {
-  try {
-    const res = await customAxios.post<IResBase<ICenterLoginResponse>>(
-      "Account/CenterLogin",
-      body,
-      config
-    );
-
-    return res.data;
-  } catch (error) {
-    console.log("ERROR_IN_CENTER_LOGIN", error);
   }
 };
 
@@ -115,11 +74,4 @@ const CenterRegister = async (
   }
 };
 
-export {
-  LoginPatient,
-  DoctorLogin,
-  CenterLogin,
-  RegisterPatient,
-  RegisterDoctor,
-  CenterRegister,
-};
+export { Login, RegisterPatient, RegisterDoctor, CenterRegister };

@@ -1,3 +1,4 @@
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import localfont from "next/font/local";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 
@@ -28,8 +29,11 @@ export default function RootLayout({
             <AppCookieStoreProvider>
               <AppLocalStorageStoreProvider>
                 <ThemeProvider>
-                  <ToastProvider />
-                  <ConfirmProvider>{children}</ConfirmProvider>
+                  <ConfirmProvider>
+                    <ToastProvider />
+                    {children}
+                    <SpeedInsights />
+                  </ConfirmProvider>
                 </ThemeProvider>
               </AppLocalStorageStoreProvider>
             </AppCookieStoreProvider>

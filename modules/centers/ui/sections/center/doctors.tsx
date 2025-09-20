@@ -18,7 +18,7 @@ export const Doctors = ({ centerId }: Doctors) => {
   const [doctors, setDoctors] = useState<IGetCenterDoctorsResponse[]>([]);
 
   const { isPending, onSubmit: getDoctors } = useAbortableCall(
-    async ({ signal }: { signal?: AbortSignal }) => {
+    async ({ signal }) => {
       const data = await getCenterDoctors(centerId, { signal });
       if (!data) return;
 

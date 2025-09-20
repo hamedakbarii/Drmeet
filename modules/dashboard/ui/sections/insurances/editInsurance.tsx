@@ -53,7 +53,7 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddInsuranceSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       if (!insurance) return;
 

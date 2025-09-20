@@ -7,17 +7,16 @@ export const LoginSection = () => {
   return (
     <div className="h-full flex items-center justify-between">
       {/* Image section */}
-      <div className="hidden relative w-[500px] h-[550px] border border-black rounded-sm lg:flex items-center justify-center">
-        در دست اقدام...
-        {/* <Image
+      <div className="hidden relative w-[500px] h-[550px] rounded-sm lg:flex items-center justify-center overflow-hidden">
+        <Image
           loading="eager"
           priority
-          src={"/images/login.png"}
+          src={"/images/login.jpg"}
           alt="login"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           fill
           className="object-fill"
-        /> */}
+        />
       </div>
       {/* Form section */}
       <div className="space-y-2 w-full max-w-sm mx-auto">
@@ -38,7 +37,7 @@ export const LoginSection = () => {
         <div className="my-3">
           <LoginForm />
         </div>
-        <div className="flex mt-5 items-center gap-1 text-sm">
+        <div className="flex items-center mt-5 gap-1 text-sm">
           <p>حساب کابری ندارید</p>
           <Link href="/register" className="text-primary hover:underline">
             ثبت نام کردن

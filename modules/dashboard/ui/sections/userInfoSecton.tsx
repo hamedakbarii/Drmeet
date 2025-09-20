@@ -36,7 +36,7 @@ export const UserInfoSecton = ({ isPending }: UserInfoSectonProps) => {
 
   // TODO: use the SelectList API
   const { onSubmit: getInsuranceOptions, isPending: isFetching } =
-    useAbortableCall(async ({ signal }: { signal?: AbortSignal }) => {
+    useAbortableCall(async ({ signal }) => {
       console.log(signal);
       const insurance = await getInsurances({
         IsBaseInsurance: true,

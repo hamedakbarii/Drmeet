@@ -1,14 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 
 interface CategoryCardProps {
   title: string;
   imageSrc: string;
   href?: string;
+  alt: string;
 }
 
-export const CategoryCard = ({ title, imageSrc, href }: CategoryCardProps) => {
+export const CategoryCard = ({
+  title,
+  imageSrc,
+  href,
+  alt,
+}: CategoryCardProps) => {
   return (
     <Link
       href={href ?? ""}
@@ -20,7 +25,7 @@ export const CategoryCard = ({ title, imageSrc, href }: CategoryCardProps) => {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           fill
           src={imageSrc}
-          alt={title}
+          alt={alt}
         />
       </div>
       <p>{title}</p>

@@ -7,17 +7,16 @@ export const PatientRegisterSection = () => {
   return (
     <div className="flex items-center justify-between h-full">
       {/* Image section */}
-      <div className="hidden relative w-[500px] h-[550px] border border-black rounded-sm lg:flex items-center justify-center">
-        در دست اقدام...
-        {/* <Image
+      <div className="hidden relative w-[500px] h-[550px]  rounded-sm lg:flex items-center justify-center overflow-hidden">
+        <Image
           loading="eager"
           priority
-          src={"/images/login.png"}
+          src={"/images/patientRegister.jpg"}
           alt="login"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           fill
           className="object-fill"
-        /> */}
+        />
       </div>
       {/* Form section */}
       <div className="space-y-2 w-full max-w-sm mx-auto">

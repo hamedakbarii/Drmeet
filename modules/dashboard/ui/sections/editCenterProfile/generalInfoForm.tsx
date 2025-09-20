@@ -57,7 +57,7 @@ export const GeneralInfoForm = () => {
   const { onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof CenterGeneralInfoSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(

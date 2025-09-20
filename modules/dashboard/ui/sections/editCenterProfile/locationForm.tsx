@@ -27,7 +27,7 @@ export const LocationForm = () => {
   const location = useRef<LatLngExpression | null>(null);
 
   const { onSubmit } = useAbortableCall(
-    async ({ signal }: { signal?: AbortSignal }) => {
+    async ({ signal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"

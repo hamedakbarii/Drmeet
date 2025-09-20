@@ -44,7 +44,7 @@ export const EditExpertise = ({ onClose }: EditExpertiseProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddExpertiseSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       if (!expertise) return;
 

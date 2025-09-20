@@ -59,13 +59,13 @@ export const Captcha = ({
           onChange={handleChange}
           style={{ padding: "7px 15px" }}
           className={cn(
-            "w-full rounded-sm pl-10 py-2 px-3 text-base font-medium bg-white border border-gray-300 text-gray-600 focus:outline-primary-dark",
+            "w-full rounded-sm pl-10 py-2 px-3 text-base font-medium bg-white border border-gray-300 text-gray-600 focus:outline-primary-dark disabled:text-gray-300",
             check === true &&
               `border-green-500 text-green-500 placeholder-green-500 focus:border-green-500 
-            dark:border-green-600 dark:placeholder-green-600 dark:text-green-600 dark:focus:border-green-600 focus:outline-green-600`,
+            dark:border-green-600 dark:placeholder-green-600 dark:text-green-600 dark:focus:border-green-600 focus:outline-green-600 disabled:border-gray-300`,
             check === false &&
               `border-rose-500 text-rose-500 placeholder-rose-500 focus:border-rose-500
-                  dark:border-rose-500 dark:placeholder-rose-500 dark:text-rose-500 dark:focus:border-rose-500 focus:outline-rose-600`
+                  dark:border-rose-500 dark:placeholder-rose-500 dark:text-rose-500 dark:focus:border-rose-500 focus:outline-rose-600 disabled:border-gray-300`
           )}
         />
       </div>
@@ -73,9 +73,10 @@ export const Captcha = ({
       <div className="py-0.5 pr-1 pl-15 relative border border-gray-300 rounded-sm text-[#3d3d3d] overflow-hidden">
         <ColorfullCaptcha captcha={randomString} />
         <ButtonUI
+          disabled={disabled}
           type="button"
           onClick={refreshCaptcha}
-          className="!bg-transparent hover:!bg-gray-50 !h-full !shadow-none !min-w-fit !absolute !left-0 !top-1/2 !-translate-y-1/2 !text-primary-dark hover:!text-primary !transition-colors !duration-300"
+          className="!bg-transparent hover:!bg-gray-50 !h-full !shadow-none !min-w-fit !absolute !left-0 !top-1/2 !-translate-y-1/2 !text-primary-dark hover:!text-primary disabled:!text-gray-300 !transition-colors !duration-300"
         >
           <ICONS.Refresh className="size-4" />
         </ButtonUI>

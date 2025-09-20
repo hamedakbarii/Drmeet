@@ -44,10 +44,7 @@ export const AddService = ({ onClose }: AddServiceProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddCenterServiceSchema>,
-      { signal }: { signal?: AbortSignal }
-    ) => {
+    async (values: z.infer<typeof AddCenterServiceSchema>, { signal }) => {
       const res = await createAvailableService(
         {
           name: values.name,

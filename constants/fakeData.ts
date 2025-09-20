@@ -1589,61 +1589,73 @@ const categoriesList = [
     id: 1,
     title: "پوست و مو زیبایی",
     imageSrc: "/images/categoriesIcon/dermis.png",
+    alt: "hair",
   },
   {
     id: 2,
     title: "کلیه مجاری ادراری",
     imageSrc: "/images/categoriesIcon/kidney2.png",
+    alt: "kidney",
   },
   {
     id: 3,
     title: "روده و گوارش",
     imageSrc: "/images/categoriesIcon/colon.png",
+    alt: "intestine",
   },
   {
     id: 4,
     title: "قلب و عروق",
     imageSrc: "/images/categoriesIcon/heart.png",
+    alt: "heart",
   },
   {
     id: 5,
     title: "مغز استخوان",
     imageSrc: "/images/categoriesIcon/brainstorm.png",
+    alt: "bone",
   },
   {
     id: 6,
     title: "ریه و تنفس",
     imageSrc: "/images/categoriesIcon/lungs.png",
+    alt: "lung",
   },
   {
     id: 7,
     title: "کبد و گوارش",
     imageSrc: "/images/categoriesIcon/liver.png",
+    alt: "liver",
   },
   {
     id: 8,
     title: "دهان حلق بینی",
     imageSrc: "/images/categoriesIcon/nasal.png",
+    alt: "nose",
   },
   {
     id: 9,
     title: "واکسیناسیون",
     imageSrc: "/images/categoriesIcon/syringe.png",
+    alt: "vaccine",
   },
   {
     id: 10,
     title: "ارتوپدی",
     imageSrc: "/images/categoriesIcon/ankle.png",
+    alt: "orthopedist",
   },
   {
     id: 11,
     title: "گبد و گوارش",
     imageSrc: "/images/categoriesIcon/liver2.png",
+    alt: "digestion",
   },
   {
     id: 12,
     title: "سایر دسته‌ها",
     imageSrc: "/images/categoriesIcon/medical-kit.png",
+    alt: "others",
   },
 ];
 

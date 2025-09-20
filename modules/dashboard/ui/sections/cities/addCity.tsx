@@ -102,10 +102,7 @@ export const AddCity = ({ onClose }: AddCityProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddCitySchema>,
-      { signal }: { signal?: AbortSignal }
-    ) => {
+    async (values: z.infer<typeof AddCitySchema>, { signal }) => {
       const res = await createIranCity(
         {
           provinceId: values.province,

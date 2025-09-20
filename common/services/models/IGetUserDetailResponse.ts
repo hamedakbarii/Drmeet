@@ -57,29 +57,8 @@ export type ICenterInfo = {
 };
 
 export type IAdminInfo = {
-  id: string;
-  name: string;
-  type: string | null;
-  centerId: string | null;
-  cityId: string;
-  provinceId: string;
-  region: string;
-  bio: string | null;
-  dateOfEstablishment: string | null;
-  adminName: string;
-  phoneNumber: string | null;
-  phone: string[] | null;
-  faxNumber: string | null;
-  email: string | null;
-  webSite: string | null;
-  address: string | null;
-  licenses: string | null;
-  description: string | null;
-  picture: string | null;
-  servicesAvailable: string | null;
-  contractedBasicInsurances: string | null;
-  contractedSupplementalInsurances: string | null;
-  centerDepartment: ICenterDepartment[] | null;
+  userName: string;
+  fullName: string;
 };
 interface ICenter {
   id: string;
@@ -122,7 +101,6 @@ type IContractedSupplementalInsurances = {
   isBaseInsurance: boolean;
 };
 
-// TODO: Replace this with picture
 type IPicture = {
   picture: string;
   pictureType: string;
@@ -148,5 +126,5 @@ export type IGetUserDetailResponse =
     }
   | {
       userType: User.Admin;
-      user: ICenterInfo;
+      user: Omit<IUserInfo<IAdminInfo>, "centers">;
     };

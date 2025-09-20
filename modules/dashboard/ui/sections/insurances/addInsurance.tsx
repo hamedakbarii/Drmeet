@@ -50,7 +50,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddInsuranceSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       let picture: string = "";
       if (typeof values.picture === "string") picture = values.picture;

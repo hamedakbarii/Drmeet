@@ -16,7 +16,6 @@ import { Filter } from "../availabelServices/filter";
 import { Table } from "../availabelServices/table";
 
 import { User } from "@/constants/enums/user";
-import { Status } from "@/constants/enums/status";
 
 export const ServicesForm = () => {
   const router = useRouter();
@@ -30,7 +29,7 @@ export const ServicesForm = () => {
   } = useEditCenterProfileCtx();
 
   const { onSubmit } = useAbortableCall(
-    async ({ signal }: { signal?: AbortSignal }) => {
+    async ({ signal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"

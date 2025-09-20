@@ -43,7 +43,7 @@ export const AddExpertise = ({ onClose }: AddExpertiseProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (
       values: z.infer<typeof AddExpertiseSchema>,
-      { signal }: { signal?: AbortSignal }
+      { signal }
     ) => {
       const res = await createExpertise(
         {

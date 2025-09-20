@@ -25,25 +25,26 @@ export const Header = () => {
               height: "auto",
             }}
           />
-          <Link href="/doctors" className="inline-block w-full">
+          <Link rel="canonical" href="/doctors" className="inline-block w-full">
             <div className="text-center shadow-none relative group bg-primary text-white border border-primary hover:bg-primary/80 py-2 text-[15px] font-semibold rounded-xl">
               <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               نمایش کل پزشکان
             </div>
           </Link>
-          <Link href="/centers" className="inline-block w-full">
+          <Link rel="canonical" href="/centers" className="inline-block w-full">
             <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-primary/80 hover:border-primary/80 text-primary border border-primary font-semibold text-[15px] py-2 rounded-xl">
               <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               لیست مراکز
             </div>
           </Link>
-          <Link href="/" className="inline-block w-full">
+          {/* TODO: Add Poll Page */}
+          {/* <Link  href="/" className="inline-block w-full">
             <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-primary/80 hover:border-primary/80 text-primary border border-primary font-semibold text-[15px] py-2 rounded-xl">
               <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               نظردهی به پزشک
             </div>
-          </Link>
-          <Link href="/blogs" className="inline-block w-full">
+          </Link> */}
+          <Link rel="canonical" href="/blogs" className="inline-block w-full">
             <div className="text-center shadow-none relative group bg-gray-50 hover:bg-gray-50/70 hover:text-primary/80 hover:border-primary/80 text-primary border border-primary font-semibold text-[15px] py-2 rounded-xl">
               <ICONS.ChevronRight className="size-5 absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               مقالات
@@ -52,17 +53,16 @@ export const Header = () => {
         </Grid>
       </Grid>
       <Grid className="w-full lg:w-3/5 lg:pl-16 !h-full">
-        <Box className="bg-[#009BE0] pt-10 lg:pt-48 px-10 lg:px-24 pb-10 lg:pb-14 rounded-[3rem] lg:!rounded-b-[3rem] lg:!rounded-t-[0rem] text-center h-96 lg:h-11/12 flex flex-col justify-evenly">
-          <p className="flex justify-center items-center gap-3 flex-col text-white rounded-lg text-[1rem] lg:text-[1.5rem] mb-10">
-            <span>در هر زمان و هر مکان، خدمات پزشکی در دسترس شماست</span>
+        <Box className="bg-primary-dark pt-10 lg:pt-48 px-10 lg:px-24 pb-10 lg:pb-14 rounded-[3rem] lg:!rounded-b-[3rem] lg:!rounded-t-[0rem] text-center h-96 lg:h-11/12 flex flex-col justify-evenly">
+          <h1 className="flex justify-center items-center gap-3 flex-col text-white rounded-lg text-[1rem] lg:text-[1.5rem] mb-10">
+            در هر زمان و هر مکان، خدمات پزشکی در دسترس شماست
             <span className="!font-bold text-full max-w-xl">
               بدون نیاز به مراجعه حضوری، با پزشک موردنظر خود تماس ویدیویی یا
               صوتی برقرار کنید.
             </span>
-            <span>
-              مشاوره‌ای ایمن، خصوصی و در دسترس را به‌سادگی از خانه تجربه نمایید.
-            </span>
-          </p>
+            مشاوره‌ای ایمن، خصوصی و در دسترس را به‌سادگی از خانه تجربه نمایید.
+            <br />
+          </h1>
           <Suspense
             fallback={<Skeleton className="!p-2 !rounded-xl !w-full" />}
           >

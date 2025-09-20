@@ -1,41 +1,72 @@
 import { useEffect, useRef, useTransition } from "react";
 
-// 1. If asyncFn uses values
 type AsyncFnWithValues<TValues, TResult> = (
   values: TValues,
   options: { signal: AbortSignal }
-) => Promise<TResult>;
+) => Promise<TResult | undefined>;
 
-// 2. If asyncFn only uses signal
 type AsyncFnSignalOnly<TResult> = (options: {
   signal: AbortSignal;
-}) => Promise<TResult>;
+}) => Promise<TResult | undefined>;
 
-export function useAbortableCall<TValues = void, TResult = void>(
+// --- Overloads ---
+// Case 1: asyncFn with values
+export function useAbortableCall<TValues, TResult>(
+  asyncFn: AsyncFnWithValues<TValues, TResult>,
+  onSuccess?: (
+    result: TResult
+  ) => Promise<void | null | undefined> | void | null | undefined,
+  onError?: (err: unknown) => void,
+  onLoad?: (isPending: boolean) => void
+): { onSubmit: (values: TValues) => void; isPending: boolean };
+
+// Case 2: asyncFn with signal only
+export function useAbortableCall<TResult>(
+  asyncFn: AsyncFnSignalOnly<TResult>,
+  onSuccess?: (
+    result: TResult
+  ) => Promise<void | null | undefined> | void | null | undefined,
+  onError?: (err: unknown) => void,
+  onLoad?: (isPending: boolean) => void
+): { onSubmit: () => void; isPending: boolean };
+
+// --- Implementation ---
+export function useAbortableCall<TValues, TResult>(
   asyncFn: AsyncFnWithValues<TValues, TResult> | AsyncFnSignalOnly<TResult>,
-  onSuccess?: (result: TResult) => void,
+  onSuccess?: (
+    result: TResult
+  ) => Promise<void | null | undefined> | void | null | undefined,
   onError?: (err: unknown) => void,
   onLoad?: (isPending: boolean) => void
 ) {
   const abortControllerRef = useRef<AbortController | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const onSubmit = async (values?: TValues) => {
+  const onSubmit = (values?: TValues) => {
     abortControllerRef.current?.abort();
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
     startTransition(async () => {
       try {
-        let result: TResult | null = null;
-        if (asyncFn.length === 2) {
-          // @ts-expect-error - TS can't infer overload at runtime
-          result = await asyncFn(values, { signal: controller.signal });
+        let result: TResult | undefined;
+
+        if (values !== undefined) {
+          result = await (asyncFn as AsyncFnWithValues<TValues, TResult>)(
+            values,
+            { signal: controller.signal }
+          );
         } else {
-          // @ts-expect-error
-          result = await asyncFn({ signal: controller.signal });
+          result = await (asyncFn as AsyncFnSignalOnly<TResult>)({
+            signal: controller.signal,
+          });
         }
-        if (result) onSuccess?.(result);
+
+        if (result) {
+          startTransition(async () => {
+            await onSuccess?.(result);
+          });
+        }
       } catch (err) {
         if (
           (err as any)?.name === "AbortError" ||
@@ -45,6 +76,8 @@ export function useAbortableCall<TValues = void, TResult = void>(
         }
         onError?.(err);
         console.error("Abortable submit error:", err);
+      } finally {
+        abortControllerRef.current = null;
       }
     });
   };
@@ -55,7 +88,7 @@ export function useAbortableCall<TValues = void, TResult = void>(
 
   useEffect(() => {
     onLoad?.(isPending);
-  }, [isPending]);
+  }, [isPending, onLoad]);
 
   return { onSubmit, isPending };
 }

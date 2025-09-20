@@ -57,7 +57,11 @@ const ProfilePage = async ({ searchParams }: ProfilePageProps) => {
       );
 
     case User.Center:
-      return <CenterDashboardView />
+      return <CenterDashboardView />;
+
+    // TODO: Add an Admin Dashboard View
+    case User.Admin:
+      return <CenterDashboardView />;
 
     default:
       return <PatientDashboardView />;

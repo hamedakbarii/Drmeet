@@ -64,6 +64,8 @@ export const UserButton = () => {
         return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
       case User.Center:
         return `${userInfo.user.name}`;
+      case User.Admin:
+        return `${userInfo.user.personalInfo.fullName}`;
     }
   }, [userInfo]);
 

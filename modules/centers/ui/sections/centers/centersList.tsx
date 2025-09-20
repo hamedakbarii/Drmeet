@@ -28,7 +28,7 @@ export const CentersList = ({ searchParams }: CentersListProps) => {
   );
 
   const { onSubmit: getCentersData, isPending } = useAbortableCall(
-    async ({ signal }: { signal?: AbortSignal }) => {
+    async ({ signal }) => {
       const res = await getCenters(
         {
           Q: q,

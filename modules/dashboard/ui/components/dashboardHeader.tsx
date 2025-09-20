@@ -46,8 +46,9 @@ export const DashboardHeader = () => {
         return userInfo.user.personalInfo.picture;
       case User.Center:
         return userInfo.user.mainPicture;
+      // TODO: Add admin Picture
       case User.Admin:
-        return userInfo.user.mainPicture;
+        return "";
     }
   }, [userInfo]);
 
@@ -60,7 +61,9 @@ export const DashboardHeader = () => {
       case User.Patient:
         return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
       case User.Center:
-        return `${userInfo.user.adminName}`;
+        return userInfo.user.adminName;
+      case User.Admin:
+        return userInfo.user.personalInfo.fullName;
     }
   }, [userInfo]);
 
