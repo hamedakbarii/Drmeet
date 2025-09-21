@@ -20,7 +20,6 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
   // const { dayName, year, monthName, hour, minute, day } = toJalaliDate(
   //   new Date(doctor.birthDate)
   // );
-  if (!userType) return null;
 
   return (
     <section className="col-span-1 h-full max-h-fit space-y-5">

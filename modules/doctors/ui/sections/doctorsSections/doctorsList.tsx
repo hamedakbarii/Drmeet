@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { getDoctors } from "@/modules/doctors/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { IPagiationUISkeleton, IPaginationUI } from "@/common/ui/IPaginationUI";
 
@@ -11,7 +12,6 @@ import { Doctors } from "./listSection";
 
 import { IGender } from "@/constants/enums/gender";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 interface DoctorsListProps {
   searchParams: {

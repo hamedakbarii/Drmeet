@@ -6,7 +6,7 @@ import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { wait } from "@/lib/wait";
 import { getBlogs } from "../../../services";
 
-import { IPaginationUI, IPagiationUISkeleton } from "@/common/ui/IPaginationUI";
+import { IPagiationUISkeleton, IPaginationUI } from "@/common/ui/IPaginationUI";
 
 import { BlogItem, BlogItemSkeleton } from "./blogItem";
 

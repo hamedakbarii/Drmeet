@@ -19,15 +19,16 @@ export const CenterItem = ({ center }: CenterItemProps) => {
           src={
             center.mainPicture
               ? "data:image/png;base64," + center.mainPicture
-              : "/images/noImage.png"
+              : "/images/profile-banner.png"
           }
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           alt={center.name}
         />
       </div>
       <div className="space-y-2 px-3 mt-3">
         <h2 className="text-lg font-semibold">{center.name}</h2>
 
-        <p>{`آدرس: ${center.address}`}</p>
+        <p>{`آدرس: ${center.address || "ثبت نشد"}`}</p>
       </div>
       <hr className="text-gray-300 mt-2" />
 

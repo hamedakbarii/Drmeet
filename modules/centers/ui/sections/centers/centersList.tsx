@@ -5,11 +5,10 @@ import { useEffect, useState } from "react";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { getCenters } from "@/common/services";
 
-import { IPaginationUI } from "@/common/ui/IPaginationUI";
+import { IPagiationUISkeleton, IPaginationUI } from "@/common/ui/IPaginationUI";
 
 import { Centers } from "./centers";
 import { CenterItemSkeleton } from "./centerItem";
-import { IPagiationUISkeleton } from "@/common/ui/IPaginationUI";
 
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
 
