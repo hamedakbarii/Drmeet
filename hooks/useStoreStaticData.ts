@@ -1,45 +1,54 @@
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { getCenters, getExpertises, getIranProvinces } from "@/common/services";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+
+import { useAbortableCall } from "./useAbortableCall";
 
 const useStoreStaticData = () => {
   const { dispatchCenters, dispatchExpertises, dispatchProvinces } =
     useAppLocalStorageStore((s) => s);
 
-  const getCenter = async () => {
-    const res = await getCenters({
-      PageNumber: 1,
-      PageSize: 50,
-    });
+  const { onSubmit: getCentersData } = useAbortableCall(async ({ signal }) => {
+    const res = await getCenters(
+      {
+        PageNumber: 1,
+        PageSize: 50,
+      },
+      { signal }
+    );
 
     if (!res || !res.data) return;
 
     const { list } = res.data;
 
     dispatchCenters(list);
-  };
+  });
 
-  const getProvinces = async () => {
-    const res = await getIranProvinces();
+  const { onSubmit: getProvinces } = useAbortableCall<void>(
+    async ({ signal }) => {
+      const res = await getIranProvinces({ signal });
 
-    if (!res || !res.data) return;
+      if (!res || !res.data) return;
 
-    const { data } = res;
+      const { data } = res;
 
-    dispatchProvinces(data);
-  };
+      dispatchProvinces(data);
+    }
+  );
 
-  const getExpertisesData = async () => {
-    const res = await getExpertises();
+  const { onSubmit: getExpertisesData } = useAbortableCall<void>(
+    async ({ signal }) => {
+      const res = await getExpertises({ signal });
 
-    if (!res || !res.data) return;
+      if (!res || !res.data) return;
 
-    const { data } = res;
+      const { data } = res;
 
-    dispatchExpertises(data);
-  };
+      dispatchExpertises(data);
+    }
+  );
 
   return {
-    getCenter,
+    getCentersData,
     getProvinces,
     getExpertisesData,
   };

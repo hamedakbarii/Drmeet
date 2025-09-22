@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@mui/material";
+import qs from "query-string";
 
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
@@ -12,6 +13,7 @@ import { SearchParamsTypes } from "@/constants/types";
 import { IGetDoctorsSelectListResponse } from "@/modules/doctors/services/models/IGetDoctorsSelectListResponse";
 
 interface SearchResultModalProps {
+  categoryType: string;
   params?: SearchParamsTypes;
 }
 
@@ -51,9 +53,13 @@ const SearchResultLoading = () => {
   );
 };
 
-export const SearchResultModal = ({ params }: SearchResultModalProps) => {
+export const SearchResultModal = ({
+  categoryType,
+  params,
+}: SearchResultModalProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState<IGetDoctorsSelectListResponse | null>(null);
+  console.log(categoryType)
 
   const getDoctorsList = async () => {
     try {
@@ -78,6 +84,19 @@ export const SearchResultModal = ({ params }: SearchResultModalProps) => {
   useEffect(() => {
     getDoctorsList();
   }, [params]);
+
+  const url = qs.stringifyUrl(
+    {
+      url: "/doctors",
+      query: {
+        [categoryType]: Object.values(params || {})[0],
+      },
+    },
+    {
+      skipNull: true,
+      skipEmptyString: true,
+    }
+  );
 
   if (isLoading) return <SearchResultLoading />;
 
@@ -116,7 +135,7 @@ export const SearchResultModal = ({ params }: SearchResultModalProps) => {
       </div>
       <div className="sticky bottom-0 z-10 flex items-center justify-center w-full bg-gray-50 py-2">
         <Link
-          href="/doctors"
+          href={url}
           className="text-primary border-2 border-primary px-2 py-1 rounded-lg hover:bg-white/80 hover:text-primary/80 transition-colors ease-in-out duration-300"
         >
           نمایش همه

@@ -1,12 +1,13 @@
 import Image from "next/image";
 
 import { toPersianDigits } from "@/lib/dateTimeHelper";
+import { cn } from "@/lib/cn";
 
-import { Stars } from "@/common/ui/stars";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { Commnets } from "./commnets";
 import { DoctorBlogsSlider } from "./doctorBlogsSlider";
+import { DoctorRate } from "./doctorRate";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
@@ -20,43 +21,43 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     {
       id: 1,
       label: "شماره نظام پزشکی",
-      value: toPersianDigits("549651299766"),
-      // value: toPersianDigits(doctor.medicalSystemCode ?? "549651299766"),
+      value: doctor.numberMedicalSystem
+        ? toPersianDigits(doctor.numberMedicalSystem)
+        : "مشخص نشده",
       icon: ICONS.IdCard,
-    },
-    {
-      id: 2,
-      label: "سوابق تحصیلی",
-      value: (4).toLocaleString("fa-IR"),
-      // value: doctor.experienceYears || (4).toLocaleString("fa-IR"),
-      icon: ICONS.Expertise,
     },
     {
       id: 3,
       label: "مدرک تحصیلی",
-      value: "متخصص بینایی شهید بهشتی",
-      // value: doctor.degree || "متخصص بینایی شهید بهشتی",
+      value: doctor.degree || "مشخص نشده",
       icon: ICONS.Knowledge,
     },
     {
       id: 4,
-      label: "بیمارستان ها",
+      label: "مراکز درمانی",
       value: doctor.centers.map((c) => c.name).join("، "),
       icon: ICONS.Hospital,
     },
     {
+      id: 6,
+      label: "منطقه",
+      value:
+        `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}` ||
+        "تهران، تجریش",
+      icon: ICONS.Location,
+    },
+    {
       id: 5,
-      label: "نظرات ثبت شده",
-      // value: doctor.commentsSubmittedCount || (300).toLocaleString("fa-IR"),
-      value: (300).toLocaleString("fa-IR"),
+      label: "تعداد نظرات ثبت شده",
+      value:
+        toPersianDigits(doctor.commentCount) || (300).toLocaleString("fa-IR"),
       icon: ICONS.Chat,
     },
     {
-      id: 6,
-      label: "منطقه",
-      value: "تهران، تجریش",
-      // value: doctor.address || "تهران، تجریش",
-      icon: ICONS.Location,
+      id: 2,
+      label: "سابقه طبابت",
+      value: doctor.experienceYears || (4).toLocaleString("fa-IR"),
+      icon: ICONS.Expertise,
     },
   ];
 
@@ -78,12 +79,12 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               />
             </div>
             <div className="flex items-center justify-center">
-              <Stars doctorId={doctor.id} defaultRate={doctor.gender || 0} />
+              <DoctorRate doctorId={doctor.id} score={doctor.score} />
             </div>
           </div>
           <div className="space-y-2">
             <p className="w-fit text-gray-50 text-sm bg-[#0095de] rounded-full px-3 py-1.5">
-              {doctor.bio || "جراح و متخصص قلب"}
+              {doctor.expertiseName || "مشخص نشده"}
             </p>
             <p className="font-semibold">{doctor.fullName}</p>
             <p className="text-gray-500">{doctor.expertiseName}</p>
@@ -91,8 +92,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               <span className="flex items-center justify-start gap-1">
                 <ICONS.User className="size-5" />
                 <p className="text-lg">
-                  {(10).toLocaleString("fa")}
-                  {/* {(doctor.visitCount || 10).toLocaleString("fa")} */}
+                  {toPersianDigits(doctor.monthlyVisitCount || 10)}
                 </p>
               </span>
             </TooltipUI>
@@ -116,14 +116,17 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           خدمات قابل ارائه
         </h2>
         <div className="flex flex-wrap items-center justify-start gap-3">
-          {/* {doctor.availableServices?.map((s) => (
-            <span
-              key={s}
-              className="bg-sky-600 text-gray-50 text-base rounded-lg min-w-[100px] text-center px-4 py-2"
+          {doctor.availableServices?.map((s) => (
+            <p
+              key={s.id}
+              className={cn(
+                "bg-sky-600 text-gray-50 text-sm rounded-lg min-w-[100px] text-center px-4 py-2",
+                !s.status && "!opacity-50"
+              )}
             >
-              {s}
-            </span>
-          ))} */}
+              {s.name}
+            </p>
+          ))}
         </div>
       </div>
 

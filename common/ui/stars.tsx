@@ -1,42 +1,33 @@
 "use client";
 
-import { useOptimistic, useTransition } from "react";
+import { useOptimistic } from "react";
 import toast from "react-hot-toast";
+
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { ICONS } from "@/constants/icons";
 
 interface StarsProps {
-  doctorId: string;
   defaultRate: number;
+  onUpdateRate: (rate: number, signal: AbortSignal) => Promise<void>;
 }
 
-export const Stars = ({ doctorId, defaultRate }: StarsProps) => {
+export const Stars = ({ defaultRate, onUpdateRate }: StarsProps) => {
   const [currentRate, updateRate] = useOptimistic(
     defaultRate,
     (state, action: number) => action
   );
-  const [isPending, startTransition] = useTransition();
 
-  const handleRate = async (rate: number) => {
-    try {
-      startTransition(async () => {
-        if (rate !== currentRate) updateRate(rate);
-        else updateRate(0);
+  const { isPending, onSubmit: handleRate } = useAbortableCall(
+    async (rate: number, { signal }) => {
+      if (rate !== currentRate) updateRate(rate);
+      else updateRate(0);
 
-        // TODO: Make API Request
-        return await new Promise((resolve) => {
-          setTimeout(() => {
-            toast.success("امتباز شما ثبت شد");
-            resolve();
-          }, 2000);
-        });
-      });
-    } catch {
-      toast.error("بعداٌ دوباره تلاش کنید");
+      await onUpdateRate(rate, signal);
     }
-  };
+  );
 
-  return Array.from({ length: 5 }).map((star, index) => {
+  return Array.from({ length: 5 }).map((_, index) => {
     const rate = index + 1;
     return (
       <button

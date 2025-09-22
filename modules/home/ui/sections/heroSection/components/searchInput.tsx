@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useReducer } from "react";
 import { MenuItem, Select } from "@mui/material";
 
-import { getExpertises, getIranProvinces } from "@/common/services";
+import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 import useDebounce from "@/hooks/useDebounce";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
@@ -41,9 +41,10 @@ const disptachFunction = (state: InitialState, action: ActionType) => {
 };
 
 const SearchInput = () => {
-  const { data, dispatchExpertises, dispatchProvinces } =
-    useAppLocalStorageStore((s) => s);
+  const data = useAppLocalStorageStore((s) => s.data);
+  const { getProvinces, getExpertisesData } = useStoreStaticData();
 
+  console.log(data);
   const provinceOptions = useMemo(() => {
     if (!data.provinces) return [];
 
@@ -77,29 +78,9 @@ const SearchInput = () => {
   }, [data.expertises]);
 
   const [state, dispatchFunc] = useReducer(disptachFunction, {
-    categoryType: "doctorName",
+    categoryType: filterOptions[0].value,
     inputValue: "",
   });
-
-  const getData = async () => {
-    if (!data.provinces) {
-      const provincesResponse = await getIranProvinces();
-      if (!provincesResponse) return;
-
-      const { data } = provincesResponse;
-
-      dispatchProvinces(data);
-    }
-
-    if (!data.expertises) {
-      const expertisesResponse = await getExpertises();
-      if (!expertisesResponse) return;
-
-      const { data } = expertisesResponse;
-
-      dispatchExpertises(data);
-    }
-  };
 
   const debouncedValue = useDebounce(state.inputValue, 800);
 
@@ -176,7 +157,8 @@ const SearchInput = () => {
   };
 
   useEffect(() => {
-    getData();
+    if (!data.provinces) getProvinces();
+    if (!data.expertises) getExpertisesData();
   }, []);
 
   const params = useMemo(() => {
@@ -212,7 +194,9 @@ const SearchInput = () => {
 
         {renderSearchInput()}
       </div>
-      {params ? <SearchResultModal params={params} /> : null}
+      {params ? (
+        <SearchResultModal params={params} categoryType={state.categoryType} />
+      ) : null}
     </div>
   );
 };

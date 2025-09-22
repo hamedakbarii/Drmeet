@@ -32,7 +32,7 @@ export const LoginSection = () => {
         </div>
         <div className="space-y-1">
           <p className="text-2xl font-bold">به دکترمیت خوش آمدید!</p>
-          <small className="text-base">جزئیات خود را وارد کنید</small>
+          <small className="text-base">اطلاعات کاربری خود رو وارد نمائید</small>
         </div>
         <div className="my-3">
           <LoginForm />

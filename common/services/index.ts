@@ -14,11 +14,13 @@ import { IGetAppSettingsResponse } from "./models/IGetAppSettingsResponse";
 import { AxiosRequestConfig } from "axios";
 import { ISelectListParams } from "@/constants/types";
 import { IGetAvailableServicesSelectListResponse } from "./models/IGetAvailableServicesSelectListResponse";
+import { IUpdateDoctorRateBody } from "./models/IUpdateDoctorRateBody";
 
-const getIranProvinces = async () => {
+const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetIranProvinceResponse[]>>(
-      "Iran/province"
+      "Iran/province",
+      config
     );
 
     return res.data;
@@ -27,10 +29,11 @@ const getIranProvinces = async () => {
   }
 };
 
-const getExpertises = async () => {
+const getExpertises = async (config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetExpertisesResponse[]>>(
-      "Expertises/SelectList"
+      "Expertises/SelectList",
+      config
     );
 
     return res.data;
@@ -162,6 +165,26 @@ const getAvailableServicesSelectList = async (
   }
 };
 
+// TODO: Adjust this request and url
+const updateDoctorRate = async (
+  body: IUpdateDoctorRateBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>("/asd", body, {
+      ...config,
+      headers: {
+        requiresAuth: true,
+      },
+    });
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_UPDATING_DOCTOR'S_RATE");
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -172,4 +195,5 @@ export {
   getCenterTypes,
   getAppSettings,
   getAvailableServicesSelectList,
+  updateDoctorRate,
 };

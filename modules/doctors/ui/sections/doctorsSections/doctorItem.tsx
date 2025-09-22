@@ -4,14 +4,16 @@ import Image from "next/image";
 import { Divider, Skeleton } from "@mui/material";
 
 import { isToday } from "@/lib/isToday";
+import { ToShamsiDate } from "@/lib/dateTimeHelper";
 
 import { Stars } from "@/common/ui/stars";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
+import { ReserveTime } from "./reserveTime";
+
 import { ICONS } from "@/constants/icons";
 import { IWorkTypeICONS, WorkTypeICONS } from "@/constants/enums/workTypes";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
-import { ReserveTime } from "./reserveTime";
 
 interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];
@@ -40,7 +42,10 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
               <span className="absolute bottom-0 right-1/5 translate-x-1/5 inline-block size-5 rounded-full bg-green-400" />
             </div>
             <div className="flex items-center justify-center">
-              <Stars doctorId={doctor.id} defaultRate={doctor.score.average} />
+              <Stars
+                onUpdateRate={async () => {}}
+                defaultRate={doctor.score.average}
+              />
             </div>
           </div>
 
@@ -64,9 +69,7 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
             <p className="text-gray-500 text-center">
               نزدیکترین نوبت حضوری:
               <span>
-                {new Date(
-                  doctor.appointment.nextAvailableAppointment
-                ).toLocaleDateString("fa")}
+                {ToShamsiDate(doctor.appointment.nextAvailableAppointment)}
               </span>
               {isToday(
                 new Date(doctor.appointment.nextAvailableAppointment)
@@ -117,7 +120,11 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
           <p className="inline text-gray-500">
             آدرس:
             <span className="text-gray-700">
-              {`${doctor.address.province}،${doctor.address.city}،${doctor.address.addressLine}`}
+              {doctor.address.province &&
+              doctor.address.city &&
+              doctor.address.addressLine
+                ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
+                : "مشخص نشده"}
             </span>
           </p>
         </span>

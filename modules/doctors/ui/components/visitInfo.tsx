@@ -68,37 +68,42 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
           </ButtonUI>
         </Link>
       </div>
+      {doctor.onlineVisit && (
+        <div className="rounded-xl px-14 py-10 bg-gray-100 text-center space-y-2">
+          <div className="text-lg text-gray-500 flex items-center justify-between">
+            <h3>مبلغ مشاوره تلفنی</h3>
+            <p className="font-semibold text-slate-700">
+              {`${doctor.mobile} ريال`}
+            </p>
+          </div>
 
-      <div className="rounded-xl px-14 py-10 bg-gray-100 text-center space-y-2">
-        <div className="text-lg text-gray-500 flex items-center justify-between">
-          <h3>مبلغ مشاوره تلفنی</h3>
-          <p className="font-semibold text-slate-700">
-            {`${(+doctor.mobile).toLocaleString("fa")} ريال`}
-          </p>
+          <Link href={`/chat/${doctor.id}`}>
+            <ButtonUI className="!bg-pink-600 hover:!bg-pink-500 !text-sm !p-3 !rounded-xl !mt-5">
+              مشاوره تلفنی
+            </ButtonUI>
+          </Link>
         </div>
-
-        <Link href={`/chat/${doctor.id}`}>
-          <ButtonUI className="!bg-pink-600 hover:!bg-pink-500 !text-sm !p-3 !rounded-xl !mt-5">
-            مشاوره تلفنی
-          </ButtonUI>
-        </Link>
-      </div>
+      )}
 
       <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-0 rounded-xl p-3 bg-[#ffa8a8] space-x-2">
         <span className="inline-block w-fit rounded-full bg-gray-100/80 p-2">
           <ICONS.Location className="size-7" />
         </span>
-        <h4 className="text-slate-700 text-ellipsis">{doctor.bio}</h4>
+        <h4 className="text-slate-700 text-ellipsis">{`${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`}</h4>
       </div>
 
       {/* TODO: Add Map */}
       <div className="flex h-[300px] z-0">
-        <MapUI
-          coordination={{
-            lat: doctor.gender || 1,
-            lng: doctor.gender || 2,
-          }}
-        />
+        {doctor.address.longitude && doctor.address.latitude ? (
+          <MapUI
+            coordination={{
+              lat: doctor.address.latitude || 1,
+              lng: doctor.address.longitude || 2,
+            }}
+          />
+        ) : (
+          <p>مشخص نشده</p>
+        )}
       </div>
 
       {/* TODO: Check if user is loggedIn */}

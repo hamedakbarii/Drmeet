@@ -60,10 +60,7 @@ export const LoginForm = () => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof LoginPatientSchema>,
-      { signal }: { signal: AbortSignal }
-    ) => {
+    async (values: z.infer<typeof LoginPatientSchema>, { signal }) => {
       const res = await Login(
         {
           username: values.username,

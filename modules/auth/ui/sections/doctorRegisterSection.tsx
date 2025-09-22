@@ -31,7 +31,7 @@ export const DoctorRegisterSection = () => {
           />
         </div>
         <div className="space-y-1">
-          <p className="text-2xl font-bold">ثبت نام در دکترمیت</p>
+          <p className="text-2xl font-bold">ثبت نام پزشکان در دکترمیت</p>
           <small className="text-base">اطلاعات خود را وارد کنید</small>
         </div>
         <div>

@@ -25,36 +25,32 @@ export function useAuthTokenExpirySync({
   skewMs?: number;
   clearIfCookieMissing?: boolean;
 }) {
-  const {
-    dispatchCenters,
-    dispatchExpertises,
-    dispatchProvinces,
-    dispatchUserInfo,
-  } = useAppLocalStorageStore((s) => s);
+  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
   const timerRef = useRef<number | null>(null);
+
+  const clearUserInfo = () => {
+    try {
+      dispatchUserInfo(null);
+      const stored = localStorage.getItem(localStorageKey);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        parsed.state.userInfo = null;
+        localStorage.setItem(localStorageKey, JSON.stringify(parsed));
+      }
+
+      dispatchToken(null);
+      dispatchUserType(null);
+      cookiesStorage.removeItem(cookieName);
+    } catch (err) {
+      console.warn("Failed to clear userInfo", err);
+    }
+  };
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const clearAll = () => {
-      try {
-        dispatchCenters(null);
-        dispatchExpertises(null);
-        dispatchProvinces(null);
-        dispatchUserInfo(null);
-
-        localStorage.removeItem(localStorageKey);
-      } catch {}
-      try {
-        dispatchToken(null);
-        dispatchUserType(null);
-        cookiesStorage.removeItem(cookieName);
-      } catch {}
-    };
-
     const schedule = async () => {
-      // Cancel previous timeout
       if (timerRef.current) {
         clearTimeout(timerRef.current);
         timerRef.current = null;
@@ -62,7 +58,7 @@ export function useAuthTokenExpirySync({
 
       const rawToken = await cookiesStorage.getItem(cookieName);
       if (!rawToken) {
-        if (clearIfCookieMissing) clearAll();
+        if (clearIfCookieMissing) clearUserInfo();
         return;
       }
 
@@ -73,21 +69,18 @@ export function useAuthTokenExpirySync({
 
         const delay = Math.max(0, expireAt - skewMs - Date.now());
         if (delay === 0) {
-          clearAll();
+          clearUserInfo();
           return;
         }
 
-        timerRef.current = window.setTimeout(clearAll, delay);
+        timerRef.current = window.setTimeout(clearUserInfo, delay);
       } catch {
-        // malformed cookie data → clear defensively
-        clearAll();
+        clearUserInfo();
       }
     };
 
-    // Run immediately
     schedule();
 
-    // Re-schedule on focus/visibility change
     const onFocus = () => schedule();
     const onVis = () => {
       if (document.visibilityState === "visible") schedule();

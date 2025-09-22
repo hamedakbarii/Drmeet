@@ -5,10 +5,11 @@ import { Controller, useForm } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { ICONS } from "@/constants/icons";
-import { RespondCommentSchema } from "@/constants/schemas";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+
+import { ICONS } from "@/constants/icons";
+import { RespondCommentSchema } from "@/constants/schemas";
 
 interface AddCommentProps {
   inputFieldLabel: string;

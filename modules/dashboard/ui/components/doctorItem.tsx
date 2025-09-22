@@ -29,7 +29,10 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
             />
           </div>
-          <Stars defaultRate={doctor.score.count} doctorId={doctor.id} />
+          <Stars
+            defaultRate={doctor.score.count}
+            onUpdateRate={async () => {}}
+          />
         </div>
 
         <div className="space-y-1">

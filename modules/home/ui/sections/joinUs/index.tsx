@@ -12,7 +12,7 @@ export const JoinUs = () => {
           href="/register"
           className="order-2 md:order-none p-2 md:p-4 px-7 md:pl-16 text-center rounded-xl md:rounded-l-none bg-secondary hover:bg-secondary/80 text-gray-50"
         >
-          ثبت نام بیمار
+          ثبت نام بیماران
         </Link>
 
         <div className="order-1 md:order-none relative w-[300px] h-[240px] md:w-[400px] lg:w-[600px] lg:h-[450px]">
@@ -26,12 +26,18 @@ export const JoinUs = () => {
         </div>
 
         <Link
-          href="/register"
+          href="/register/doctor"
           className="order-2 md:order-none p-2 md:p-4 px-7 md:pr-16 text-center rounded-xl md:rounded-r-none bg-primary-dark hover:bg-primary-dark/80 text-gray-50"
         >
-          ثبت نام پزشک
+          ثبت نام پزشکان
         </Link>
       </div>
+      <Link
+        href="/register/center"
+        className="order-2 md:order-none p-2 md:p-4 px-7 text-center rounded-xl bg-primary-dark hover:bg-primary-dark/80 text-gray-50"
+      >
+        ثبت نام مراکز
+      </Link>
     </section>
   );
 };

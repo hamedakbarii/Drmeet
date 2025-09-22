@@ -1376,7 +1376,7 @@ const doctorsFilters = [
 const filterOptions = [
   {
     label: "نام پزشک",
-    value: "doctorName",
+    value: "name",
   },
   {
     label: "استان",
