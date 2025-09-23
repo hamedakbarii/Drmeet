@@ -7,7 +7,6 @@ import { getUserType } from "@/app/_actions/getUserType";
 
 import { PatientDashboardView } from "@/modules/dashboard/ui/view/patientDashboardView";
 import { DoctorDashboardView } from "@/modules/dashboard/ui/view/doctorDashboardView";
-import { CenterDashboardView } from "@/modules/dashboard/ui/view/centerDashboardView";
 
 import { User } from "@/constants/enums/user";
 
@@ -56,12 +55,12 @@ const ProfilePage = async ({ searchParams }: ProfilePageProps) => {
         </Suspense>
       );
 
-    case User.Center:
-      return <CenterDashboardView />;
+    // case User.Center:
+    //   return <CenterDashboardView />;
 
-    // TODO: Add an Admin Dashboard View
-    case User.Admin:
-      return <CenterDashboardView />;
+    // // TODO: Add an Admin Dashboard View
+    // case User.Admin:
+    //   return <CenterDashboardView />;
 
     default:
       return <PatientDashboardView />;
