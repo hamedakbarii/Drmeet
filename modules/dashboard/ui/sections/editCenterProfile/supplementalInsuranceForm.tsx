@@ -23,7 +23,8 @@ export const SupplementalInsuranceForm = () => {
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
     states: { selectedInsurances },
-    actions: { setInsurancesList, setSelectedInsurances },
+    actions: { setSelectedInsurances },
+    handlers: { getInsurancesList },
   } = useInsurancesCtx();
   const {
     states: { isLoading },
@@ -66,7 +67,7 @@ export const SupplementalInsuranceForm = () => {
   );
 
   useEffect(() => {
-    setInsurancesList(null);
+    getInsurancesList({ reset: false, isBaseInsuranceForce: false });
   }, []);
 
   useEffect(() => {

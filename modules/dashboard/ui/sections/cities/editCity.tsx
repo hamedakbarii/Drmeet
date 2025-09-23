@@ -71,7 +71,7 @@ export const EditCity = ({ onClose }: EditCityProps) => {
   );
 
   return (
-    <DialogUI open title="افزودن خدمت" onClose={handleClose} maxWidth="xs">
+    <DialogUI open title="ویرایش شهر" onClose={handleClose} maxWidth="xs">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="space-y-1">
           <Controller

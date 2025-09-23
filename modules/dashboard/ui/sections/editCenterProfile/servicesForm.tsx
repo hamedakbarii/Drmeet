@@ -66,7 +66,7 @@ export const ServicesForm = () => {
   return (
     <div className="space-y-1 relative h-full pb-10">
       <div className="h-5/6 space-y-2">
-        <Filter showStatus={false} />
+        <Filter className="sm:max-w-xs" showStatus={false} />
         <Table haveSelect />
       </div>
       <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">

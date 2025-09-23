@@ -4,8 +4,6 @@ import { Tab, Tabs } from "@mui/material";
 
 import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 import { GeneralInfoForm } from "./generalInfoForm";
-
-import { CenterProfile } from "@/constants/enums/centerProfile";
 import { ServicesForm } from "./servicesForm";
 import { DepartmentForm } from "./departmentForm";
 import { PictureForm } from "./pictureForm";
@@ -14,6 +12,8 @@ import { AvailableServicesProvider } from "../../context/availableServices";
 import { InsurancesProvider } from "../../context/insurances";
 import { InsuranceForm } from "./insuranceForm";
 import { SupplementalInsuranceForm } from "./supplementalInsuranceForm";
+
+import { CenterProfile } from "@/constants/enums/centerProfile";
 
 export const EditCenterProfileSection = () => {
   const {

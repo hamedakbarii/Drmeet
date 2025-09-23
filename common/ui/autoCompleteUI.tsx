@@ -142,6 +142,13 @@ export const AutocompleteCustom = <
     });
   }, [debouncedValue]);
 
+  useEffect(() => {
+    fetchPage({
+      PageNumber: 1,
+      PageSize: pageSize,
+    });
+  }, []);
+
   const filter = (
     options: TOption[],
     state: FilterOptionsState<TOption>

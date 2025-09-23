@@ -75,7 +75,7 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
 
       const { message } = res;
 
-      getInsurancesList();
+      getInsurancesList({});
       handleClose();
 
       return message;

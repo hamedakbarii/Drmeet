@@ -33,6 +33,9 @@ type IActions = {
   setSelectedInsurances: Dispatch<SetStateAction<string[]>>;
 };
 type IHandlers = {
-  getInsurancesList: (reset?: boolean) => Promise<void>;
+  getInsurancesList: (values: {
+    reset?: boolean;
+    isBaseInsuranceForce?: boolean;
+  }) => void;
   getInsurance: () => Promise<void>;
 };

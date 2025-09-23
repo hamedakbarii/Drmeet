@@ -6,13 +6,13 @@ import { Checkbox } from "@mui/material";
 
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useInsurancesCtx } from "../../context/insurances";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
 import { ICONS } from "@/constants/icons";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 interface TableProps {
   haveSelect?: boolean;
@@ -24,7 +24,6 @@ export const Table = ({ haveSelect }: TableProps) => {
     actions: { setPageNumber, setSelectedInsurance, setSelectedInsurances },
     handlers: { getInsurancesList },
   } = useInsurancesCtx();
-  const initialLoad = useRef(true);
 
   const handleSelect = (id: string, checked: boolean) => {
     if (!haveSelect) return;
@@ -59,13 +58,11 @@ export const Table = ({ haveSelect }: TableProps) => {
   };
 
   const handlePageChange = (pageNumber: number, pageSize: number) => {
-    initialLoad.current = false;
     setPageNumber(pageNumber);
   };
 
   useEffect(() => {
-    if (initialLoad.current) return;
-    getInsurancesList();
+    getInsurancesList({});
   }, [pageNumber]);
 
   const selectedAll = useMemo(() => {

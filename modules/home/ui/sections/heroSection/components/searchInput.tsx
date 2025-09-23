@@ -44,7 +44,6 @@ const SearchInput = () => {
   const data = useAppLocalStorageStore((s) => s.data);
   const { getProvinces, getExpertisesData } = useStoreStaticData();
 
-  console.log(data);
   const provinceOptions = useMemo(() => {
     if (!data.provinces) return [];
 

@@ -29,7 +29,12 @@ const ProvincesPage = async () => {
     redirect(referer);
   }
 
-  if (userType !== User.Admin) return <p>شما به این بخش دسترسی ندارید</p>;
+  if (userType !== User.Admin)
+    return (
+      <p className="شما به این بخش دسترسی ندارید">
+        شما به این بخش دسترسی ندارید
+      </p>
+    );
 
   return <ProvincesView />;
 };

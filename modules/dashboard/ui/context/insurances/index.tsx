@@ -11,6 +11,7 @@ import { Status } from "@/constants/enums/status";
 import { ICtxValue } from "./interface";
 import { IGetInsuranceByIdResponse } from "@/modules/dashboard/services/models/IGetInsuranceByIdResponse";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 const InsurancesCtx = createContext<ICtxValue | null>(null);
 
@@ -31,13 +32,17 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
   const [isBaseInsurance, setIsBaseInsurance] = useState<Status>(Status.Active);
   const [pageNumber, setPageNumber] = useState(1);
 
-  const getInsurancesList = async (reset?: boolean) => {
-    try {
-      if (!userInfo || userInfo.userType !== User.Center)
+  const { onSubmit: getInsurancesList } = useAbortableCall<
+    { reset?: boolean; isBaseInsuranceForce?: boolean },
+    void | IGetInsurancesResponse | null
+  >(
+    async ({ reset, isBaseInsuranceForce }, { signal }) => {
+      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType))
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
 
+      setInsurancesList(null);
       setIsLoading(true);
       setSelectedInsurance(null);
       if (reset) {
@@ -45,27 +50,32 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
         setIsBaseInsurance(Status.Active);
       }
 
-      const data = await getInsurances({
-        Title: reset ? undefined : !!title ? title : undefined,
-        IsBaseInsurance: reset ? true : !!isBaseInsurance,
-        PageNumber: pageNumber,
-        PageSize: 10,
-      });
-      if (!data) return;
+      const data = await getInsurances(
+        {
+          Title: reset ? undefined : !!title ? title : undefined,
+          IsBaseInsurance: isBaseInsuranceForce ?? !!isBaseInsurance,
+          PageNumber: pageNumber,
+          PageSize: 10,
+        },
+        { signal }
+      );
 
-      setInsurancesList(data);
-    } catch (error) {
-      console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return data;
+    },
+    (result) => {
+      if (!result) return;
+
+      setInsurancesList(result);
+    },
+    (error) => console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error),
+    (isPending) => setIsLoading(isPending)
+  );
 
   const getInsurance = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType))
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
 
       if (!selectedInsurance)

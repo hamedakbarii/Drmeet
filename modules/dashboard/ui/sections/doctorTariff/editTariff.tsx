@@ -144,7 +144,7 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
   }, []);
 
   return (
-    <DialogUI open title="افزودن خدمت" onClose={handleClose} maxWidth="sm">
+    <DialogUI open title="ویرایش تعرفه" onClose={handleClose} maxWidth="sm">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           <div className="space-y-1">

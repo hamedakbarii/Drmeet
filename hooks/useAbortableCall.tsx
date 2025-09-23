@@ -1,4 +1,4 @@
-import { useEffect, useRef, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 
 type AsyncFnWithValues<TValues, TResult> = (
   values: TValues,
@@ -40,46 +40,45 @@ export function useAbortableCall<TValues, TResult>(
   onLoad?: (isPending: boolean) => void
 ) {
   const abortControllerRef = useRef<AbortController | null>(null);
-  const [isPending, startTransition] = useTransition();
+  const [isPending, setIsPending] = useState(false);
 
-  const onSubmit = (values?: TValues) => {
+  const onSubmit = async (values?: TValues) => {
     abortControllerRef.current?.abort();
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    startTransition(async () => {
-      try {
-        let result: TResult | undefined;
+    setIsPending(true);
 
-        if (values !== undefined) {
-          result = await (asyncFn as AsyncFnWithValues<TValues, TResult>)(
-            values,
-            { signal: controller.signal }
-          );
-        } else {
-          result = await (asyncFn as AsyncFnSignalOnly<TResult>)({
-            signal: controller.signal,
-          });
-        }
+    try {
+      let result: TResult | undefined;
 
-        if (result) {
-          startTransition(async () => {
-            await onSuccess?.(result);
-          });
-        }
-      } catch (err) {
-        if (
-          (err as any)?.name === "AbortError" ||
-          (err as any)?.code === "ERR_CANCELED"
-        ) {
-          return;
-        }
-        onError?.(err);
-        console.error("Abortable submit error:", err);
-      } finally {
-        abortControllerRef.current = null;
+      if (values !== undefined) {
+        result = await (asyncFn as AsyncFnWithValues<TValues, TResult>)(
+          values,
+          { signal: controller.signal }
+        );
+      } else {
+        result = await (asyncFn as AsyncFnSignalOnly<TResult>)({
+          signal: controller.signal,
+        });
       }
-    });
+
+      if (result !== undefined) {
+        await onSuccess?.(result);
+      }
+    } catch (err) {
+      if (
+        (err as any)?.name === "AbortError" ||
+        (err as any)?.code === "ERR_CANCELED"
+      ) {
+        return;
+      }
+      onError?.(err);
+      console.error("Abortable submit error:", err);
+    } finally {
+      abortControllerRef.current = null;
+      setIsPending(false);
+    }
   };
 
   useEffect(() => {

@@ -40,7 +40,7 @@ export const Actions = () => {
 
       const { message } = res;
       toast.success(message);
-      getInsurancesList();
+      getInsurancesList({});
       setSelectedInsurance(null);
     });
   };
@@ -90,7 +90,7 @@ export const Actions = () => {
           className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
         />
       ),
-      onClick: () => getInsurancesList(true),
+      onClick: () => getInsurancesList({ reset: true }),
       disabled: isLoading,
     },
   ];

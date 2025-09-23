@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+import { cn } from "@/lib/cn";
+
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
@@ -13,6 +15,7 @@ import { Status } from "@/constants/enums/status";
 
 interface FilterProps {
   showStatus?: boolean;
+  className?: string;
 }
 
 const StatusOptions = [
@@ -26,7 +29,7 @@ const StatusOptions = [
   },
 ];
 
-export const Filter = ({ showStatus = true }: FilterProps) => {
+export const Filter = ({ className, showStatus = true }: FilterProps) => {
   const {
     states: { isLoading, title, status },
     actions: { setTitle, setStatus },
@@ -49,7 +52,7 @@ export const Filter = ({ showStatus = true }: FilterProps) => {
   return (
     <form
       onSubmit={handleSearch}
-      className="w-full flex items-start gap-2 sm:max-w-sm"
+      className={cn("w-full flex items-start gap-2 sm:max-w-sm", className)}
     >
       <TextFieldUI
         disabled={isLoading}

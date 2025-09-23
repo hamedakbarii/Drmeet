@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -6,13 +6,11 @@ import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 
 import { numberCheck } from "@/lib/numberCheck";
-import {
-  createDoctorTariff,
-  getAvailableServices,
-} from "@/modules/dashboard/services";
+import { createDoctorTariff } from "@/modules/dashboard/services";
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
+import { getAvailableServicesSelectList } from "@/common/services";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { DialogUI } from "@/common/ui/dialogUI";
@@ -22,7 +20,6 @@ import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AddDoctorTariffSchema } from "@/constants/schemas";
-import { getAvailableServicesSelectList } from "@/common/services";
 import { ISelectListParams } from "@/constants/types";
 
 interface AddTariffProps {
@@ -62,10 +59,7 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddDoctorTariffSchema>,
-      { signal }
-    ) => {
+    async (values: z.infer<typeof AddDoctorTariffSchema>, { signal }) => {
       const res = await createDoctorTariff(
         {
           doctorId: values.doctorId,
@@ -144,7 +138,7 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
   };
 
   return (
-    <DialogUI open title="افزودن خدمت" onClose={handleClose} maxWidth="sm">
+    <DialogUI open title="افزودن تعرفه" onClose={handleClose} maxWidth="sm">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           <div className="space-y-1">

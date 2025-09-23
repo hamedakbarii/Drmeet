@@ -69,7 +69,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
 
       const { message } = res;
 
-      getInsurancesList();
+      getInsurancesList({});
       handleClose();
 
       return message;

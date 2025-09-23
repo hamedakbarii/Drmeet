@@ -31,7 +31,7 @@ export const Filter = () => {
     e.preventDefault();
     e.stopPropagation();
 
-    await getInsurancesList();
+    await getInsurancesList({});
   };
 
   return (
