@@ -29,9 +29,7 @@ const CitiesPage = async () => {
     redirect(referer);
   }
 
-  // TODO: UnComment the below code and remove the check for center
-  // if (userType !== User.Admin) return <p>شما به این بخش دسترسی ندارید</p>;
-  if (userType !== User.Center) return <p>شما به این بخش دسترسی ندارید</p>;
+  if (userType !== User.Admin) return <p>شما به این بخش دسترسی ندارید</p>;
 
   return <CitiesView />;
 };

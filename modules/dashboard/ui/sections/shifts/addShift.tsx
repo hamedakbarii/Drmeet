@@ -1,4 +1,3 @@
-import { useEffect, useRef, useTransition } from "react";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,6 +8,7 @@ import { ErrorMessage } from "@hookform/error-message";
 import { timeToQueryString } from "@/lib/timeToQueryString";
 import { numberCheck } from "@/lib/numberCheck";
 import { createDoctorShift } from "@/modules/dashboard/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TimePickerUI } from "@/common/ui/timePickerUI";
@@ -55,8 +55,6 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
     states: { selectedShift },
     handlers: { getShifts },
   } = useShiftsCtx();
-  const abortControllerRef = useRef<AbortController | null>(null);
-  const [isPending, startTransition] = useTransition();
   const {
     control,
     formState: { errors },
@@ -72,9 +70,8 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
     onClose();
   };
 
-  // TODO: use useAbortableCall hook
-  const onSubmit = async (values: z.infer<typeof AddShiftSchema>) => {
-    try {
+  const { isPending, onSubmit } = useAbortableCall(
+    async (values: z.infer<typeof AddShiftSchema>, { signal }) => {
       if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
@@ -82,48 +79,31 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
 
       if (!selectedShift) return;
 
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
+      const res = await createDoctorShift(
+        {
+          ...values,
+          shiftType: selectedShift.shiftType,
+          description: values.description ? values.description : undefined,
+          dayOfWeek: selectedShift.dayOfWeek,
+          startTime: timeToQueryString(values.startTime, false),
+          endTime: timeToQueryString(values.endTime, false),
+          // TODO: Bind it with actual serviceId
+          serviceId: "68a18fd6a52d86697d57eef0",
+        },
+        {
+          signal,
+        }
+      );
+      if (!res) return;
 
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-
-      startTransition(async () => {
-        const res = await createDoctorShift(
-          {
-            ...values,
-            shiftType: selectedShift.shiftType,
-            description: values.description ? values.description : undefined,
-            dayOfWeek: selectedShift.dayOfWeek,
-            startTime: timeToQueryString(values.startTime, false),
-            endTime: timeToQueryString(values.endTime, false),
-            // TODO: Bind it with actual serviceId
-            serviceId: "68a18fd6a52d86697d57eef0",
-          },
-          {
-            signal: controller.signal,
-          }
-        );
-        if (!res) return;
-
-        const { message } = res;
-        toast.success(message);
-        getShifts();
-        handleClose();
-      });
-    } catch (error) {
-      console.log("ERROR_IN_SUBMITTING_ADD_DOCTOR_SHIFT", error);
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    };
-  }, []);
+      const { message } = res;
+      toast.success(message);
+      getShifts();
+      handleClose();
+    },
+    () => {},
+    (error) => console.log("ERROR_IN_SUBMITTING_ADD_DOCTOR_SHIFT", error)
+  );
 
   if (!selectedShift) return null;
 

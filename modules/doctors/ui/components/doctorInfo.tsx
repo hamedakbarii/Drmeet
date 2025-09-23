@@ -42,8 +42,11 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       id: 6,
       label: "منطقه",
       value:
-        `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}` ||
-        "تهران، تجریش",
+        doctor.address.province &&
+        doctor.address.city &&
+        doctor.address.addressLine
+          ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
+          : "مشخص نشده",
       icon: ICONS.Location,
     },
     {
@@ -57,7 +60,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       id: 2,
       label: "سابقه طبابت",
       value: doctor.experienceYears || (4).toLocaleString("fa-IR"),
-      icon: ICONS.Expertise,
+      icon: ICONS.Clock,
     },
   ];
 

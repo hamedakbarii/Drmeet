@@ -117,36 +117,6 @@ const DashboardRoutes: Record<User, SidebarItemProps[]> = {
       label: "بیمه",
       icon: ICONS.Insurance,
     },
-    // TODO: Remove expertise access for center
-    {
-      href: "/dashboard/expertises",
-      label: "تخصص",
-      icon: ICONS.Expertise,
-    },
-    // TODO: Remove centerType access for center
-    {
-      href: "/dashboard/center-types",
-      label: "نوع مراکز",
-      icon: ICONS.Type,
-    },
-    // TODO: Remove available-services route access
-    {
-      href: "/dashboard/available-services",
-      label: "خدمات",
-      icon: ICONS.Services,
-    },
-    // TODO: Remove provinces route access
-    {
-      href: "/dashboard/provinces",
-      label: "استان",
-      icon: ICONS.Province,
-    },
-    // TODO: Remove cities route access
-    {
-      href: "/dashboard/cities",
-      label: "شهر",
-      icon: ICONS.City,
-    },
     {
       href: "/dashboard/edit-profile",
       label: "پروفایل",
@@ -185,16 +155,6 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/center-services/*",
     "/dashboard/edit-profile/*",
     "/dashboard/insurances/*",
-    // TODO: Remove expertises route access
-    "/dashboard/expertises/*",
-    // TODO: Remove available-services route access
-    "/dashboard/available-services/*",
-    // TODO: Remove centerType route access
-    "/dashboard/center-types/*",
-    // TODO: Remove provinces route access
-    "/dashboard/provinces/*",
-    // TODO: Remove cities route access
-    "/dashboard/cities/*",
   ],
   [User.Patient]: [
     "/dashboard",

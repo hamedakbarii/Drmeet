@@ -29,6 +29,14 @@ export interface IGetDoctorByIdResponse {
   availableServices: IAvailableService[];
   onlineVisit: any[];
   degree: string | null;
+  telephoneConsultation: {
+    isAvailable: boolean;
+    price: number;
+  };
+  textConsultation: {
+    isAvailable: boolean;
+    price: number;
+  };
 }
 
 type ICenter = {

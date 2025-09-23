@@ -1,13 +1,16 @@
 import Link from "next/link";
 
+import { getUserType } from "@/app/_actions/getUserType";
+
+import { AuthCheck } from "@/common/ui/authCheck";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { MapUI } from "@/common/ui/map";
 
 import { ReserveTime } from "./reserveTime";
+import { SuggestDoctor } from "./suggestDoctor";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
-import { getUserType } from "@/app/_actions/getUserType";
 import { User } from "@/constants/enums/user";
 
 interface VisitInfoProps {
@@ -58,30 +61,48 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
         <div className="text-lg text-gray-500 flex items-center justify-between">
           <h3>مبلغ مشاوره متنی</h3>
           <p className="font-semibold text-slate-700">
-            {`${(+(doctor?.gender || 1)).toLocaleString("fa")} ريال`}
+            {`${doctor.textConsultation.price.toLocaleString("fa")} ريال`}
           </p>
         </div>
-
-        <Link href={`/chat/${doctor.id}`}>
-          <ButtonUI className="!bg-sky-600 hover:!bg-sky-500 !text-sm !p-3 !rounded-xl !mt-5">
+        {doctor.textConsultation.isAvailable ? (
+          <Link href={`/chat/${doctor.id}`}>
+            <ButtonUI className="!bg-sky-600 hover:!bg-sky-500 !text-sm !p-3 !rounded-xl !mt-5">
+              مشاوره متنی
+            </ButtonUI>
+          </Link>
+        ) : (
+          <ButtonUI
+            disabled
+            className="!bg-sky-600 hover:!bg-sky-500 disabled:!bg-sky-600/30 !cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
+          >
             مشاوره متنی
           </ButtonUI>
-        </Link>
+        )}
       </div>
       {doctor.onlineVisit && (
         <div className="rounded-xl px-14 py-10 bg-gray-100 text-center space-y-2">
           <div className="text-lg text-gray-500 flex items-center justify-between">
             <h3>مبلغ مشاوره تلفنی</h3>
             <p className="font-semibold text-slate-700">
-              {`${doctor.mobile} ريال`}
+              {`${doctor.telephoneConsultation.price.toLocaleString(
+                "fa-IR"
+              )} ريال`}
             </p>
           </div>
-
-          <Link href={`/chat/${doctor.id}`}>
-            <ButtonUI className="!bg-pink-600 hover:!bg-pink-500 !text-sm !p-3 !rounded-xl !mt-5">
+          {doctor.telephoneConsultation.isAvailable ? (
+            <Link href={`/chat/${doctor.id}`}>
+              <ButtonUI className="!bg-pink-600 hover:!bg-pink-500 !text-sm !p-3 !rounded-xl !mt-5">
+                مشاوره تلفنی
+              </ButtonUI>
+            </Link>
+          ) : (
+            <ButtonUI
+              disabled
+              className="!bg-pink-600 hover:!bg-pink-500 disabled:!bg-pink-600/30 disabled:!cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
+            >
               مشاوره تلفنی
             </ButtonUI>
-          </Link>
+          )}
         </div>
       )}
 
@@ -89,11 +110,16 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
         <span className="inline-block w-fit rounded-full bg-gray-100/80 p-2">
           <ICONS.Location className="size-7" />
         </span>
-        <h4 className="text-slate-700 text-ellipsis">{`${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`}</h4>
+        <h4 className="text-slate-700 text-ellipsis">
+          {doctor.address.province &&
+          doctor.address.city &&
+          doctor.address.addressLine
+            ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
+            : "مشخص نشده"}
+        </h4>
       </div>
 
-      {/* TODO: Add Map */}
-      <div className="flex h-[300px] z-0">
+      <div className="flex items-center justify-center h-[300px] z-0 border border-gray-300 rounded-sm">
         {doctor.address.longitude && doctor.address.latitude ? (
           <MapUI
             coordination={{
@@ -102,24 +128,12 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
             }}
           />
         ) : (
-          <p>مشخص نشده</p>
+          <p>موقعیت مکانی مشخص نشده</p>
         )}
       </div>
-
-      {/* TODO: Check if user is loggedIn */}
-      <div className="rounded-xl px-14 py-10 bg-gray-100 text-center space-y-8">
-        <p className="text-gray-600">
-          آیا این پزشک را به دیگران پیشنهاد می دهید ؟
-        </p>
-        <span className="flex flex-row items-center justify-center gap-5">
-          <ButtonUI className="!bg-green-600 hover:!bg-green-500 !shadow-none !rounded-lg !text-base !px-10 !py-2">
-            بله
-          </ButtonUI>
-          <ButtonUI className="!bg-rose-600 hover:!bg-rose-500 !shadow-none !rounded-lg !text-base !px-10 !py-2">
-            خیر
-          </ButtonUI>
-        </span>
-      </div>
+      <AuthCheck>
+        <SuggestDoctor />
+      </AuthCheck>
     </section>
   );
 };

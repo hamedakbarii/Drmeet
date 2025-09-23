@@ -29,9 +29,7 @@ const AvailableServicesPage = async () => {
     redirect(referer);
   }
 
-  // TODO: remove the access for center
-  // if (userType !== User.Admin) return <p>شما به این بخش دسترسی ندارید</p>;
-  if (userType !== User.Center) return <p>شما به این بخش دسترسی ندارید</p>;
+  if (userType !== User.Admin) return <p>شما به این بخش دسترسی ندارید</p>;
 
   return <AvailableServicesView />;
 };
