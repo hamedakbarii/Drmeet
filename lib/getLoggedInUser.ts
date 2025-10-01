@@ -1,6 +1,6 @@
 export const getLoggedInUser = async () => {
   try {
-    const res = await fetch(process.env.NEXT_PUBLIC_APP_URL + "api/auth", {
+    const res = await fetch("/api/auth", {
       method: "GET",
       credentials: "include",
     });
@@ -10,5 +10,6 @@ export const getLoggedInUser = async () => {
     return token;
   } catch (error) {
     console.log(error);
+    return null;
   }
 };
