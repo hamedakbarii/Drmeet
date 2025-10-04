@@ -12,6 +12,8 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 
 import { ICONS } from "@/constants/icons";
 import { Status } from "@/constants/enums/status";
+import { User } from "@/constants/enums/user";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 interface FilterProps {
   showStatus?: boolean;
@@ -30,17 +32,25 @@ const StatusOptions = [
 ];
 
 export const Filter = ({ className, showStatus = true }: FilterProps) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { isLoading, title, status },
     actions: { setTitle, setStatus },
-    handlers: { getServices },
+    handlers: { getServicesByAdmin, getServicesByCenter },
   } = useAvailableServicesCtx();
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
+    if (!userInfo) return;
+
     e.preventDefault();
     e.stopPropagation();
 
-    await getServices();
+    switch (userInfo.userType) {
+      case User.Admin:
+        return await getServicesByAdmin();
+      case User.Center:
+        return await getServicesByCenter();
+    }
   };
 
   useEffect(() => {

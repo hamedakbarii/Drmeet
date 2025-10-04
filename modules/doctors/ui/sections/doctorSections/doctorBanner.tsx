@@ -11,7 +11,7 @@ export const DoctorBanner = ({
   expertise,
 }: DoctorBannerProps) => {
   return (
-    <section className="py-10 px-5 md:py-32 md:px-20 rounded-sm bg-secondary">
+    <section className="py-10 px-5 md:py-24 md:px-20 rounded-lg bg-secondary">
       <div className="flex items-center gap-6">
         <div className="relative size-20 md:size-44 rounded-sm overflow-hidden">
           <Image

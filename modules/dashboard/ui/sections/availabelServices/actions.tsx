@@ -3,24 +3,32 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { deleteAvailableService } from "../../../services";
+import { deleteAvailableService, editCenterServices } from "../../../services";
 import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
 import { AddService } from "./addService";
 import { EditService } from "./editService";
 
 import { ICONS } from "@/constants/icons";
+import { User } from "@/constants/enums/user";
 
 export const Actions = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, selectedAvailableService, availableService },
+    states: {
+      isLoading,
+      selectedAvailableService,
+      availableService,
+      centerServicesList,
+    },
     actions: { setSelectedAvailableService, setAvailableService },
-    handlers: { getServices, getServiceById },
+    handlers: { getServicesByAdmin, getServicesByCenter, getServiceById },
   } = useAvailableServicesCtx();
 
   const [actions, setActions] = useState({
@@ -29,19 +37,61 @@ export const Actions = () => {
   });
   const confirm = useConfirm();
 
+  const handleReset = async () => {
+    if (!userInfo) return;
+
+    switch (userInfo.userType) {
+      case User.Admin:
+        return await getServicesByAdmin(true);
+      case User.Center:
+        return await getServicesByCenter(true);
+    }
+  };
+
+  const onDelete = async () => {
+    if (!userInfo) return;
+
+    switch (userInfo.userType) {
+      case User.Admin: {
+        if (!selectedAvailableService) return;
+
+        const res = await deleteAvailableService(selectedAvailableService.id);
+        if (!res) return;
+
+        const { message } = res;
+        toast.success(message);
+        getServicesByAdmin();
+        return setSelectedAvailableService(null);
+      }
+
+      case User.Center: {
+        if (!selectedAvailableService || !centerServicesList) return;
+
+        const newList = centerServicesList.list
+          .filter((item) => item.id !== selectedAvailableService.id)
+          .map((s) => s.id);
+
+        const res = await editCenterServices({
+          centerId: userInfo.user.id,
+          servicesAvailableId: newList,
+        });
+        if (!res) return;
+
+        const { message } = res;
+        toast.success(message);
+        getServicesByCenter();
+        return setSelectedAvailableService(null);
+      }
+    }
+  };
+
   const handleRemove = async () => {
     if (!selectedAvailableService) return;
 
     await confirm({
       description: "آیا از حذف این خدمت مطمئنید؟",
     }).then(async () => {
-      const res = await deleteAvailableService(selectedAvailableService.id);
-      if (!res) return;
-
-      const { message } = res;
-      toast.success(message);
-      getServices();
-      setSelectedAvailableService(null);
+      await onDelete();
     });
   };
 
@@ -53,22 +103,6 @@ export const Actions = () => {
       ),
       onClick: () => setActions((prev) => ({ ...prev, add: true })),
       disabled: isLoading,
-    },
-    {
-      label: "ویرایش",
-      icon: (
-        <ICONS.Edit
-          className={cn(
-            "size-5",
-            selectedAvailableService && !isLoading && "text-sky-600"
-          )}
-        />
-      ),
-      onClick: () => {
-        setActions((prev) => ({ ...prev, edit: true }));
-        getServiceById();
-      },
-      disabled: !selectedAvailableService || isLoading,
     },
     {
       label: "حذف",
@@ -90,10 +124,28 @@ export const Actions = () => {
           className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
         />
       ),
-      onClick: () => getServices(true),
+      onClick: handleReset,
       disabled: isLoading,
     },
   ];
+
+  if (userInfo && userInfo.userType === User.Admin)
+    actionButtons.splice(1, 0, {
+      label: "ویرایش",
+      icon: (
+        <ICONS.Edit
+          className={cn(
+            "size-5",
+            selectedAvailableService && !isLoading && "text-sky-600"
+          )}
+        />
+      ),
+      onClick: () => {
+        setActions((prev) => ({ ...prev, edit: true }));
+        getServiceById();
+      },
+      disabled: !selectedAvailableService || isLoading,
+    });
 
   return (
     <div className="flex items-center gap-2">

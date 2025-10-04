@@ -1,7 +1,7 @@
 import { customAxios, IResBase } from "@/config/interceptor";
 import { AxiosRequestConfig } from "axios";
 import { IGetCenterByIdResponse } from "./models/IGetCenterByIdResponse";
-import { IGetCenterDoctorsResponse } from "./models/IGetCenterDoctorsResponse";
+import { ICreateCenterCommentBody } from "./models/ICreateCenterCommentBody";
 
 const getCenterById = async (id: string, config?: AxiosRequestConfig<any>) => {
   try {
@@ -19,23 +19,27 @@ const getCenterById = async (id: string, config?: AxiosRequestConfig<any>) => {
   }
 };
 
-const getCenterDoctors = async (
-  id: string,
+const createCenterComment = async (
+  body: ICreateCenterCommentBody,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
-    const res = await customAxios.get<IResBase<IGetCenterDoctorsResponse[]>>(
-      `Center/GetCenterDoctor/${id}`,
-      config
+    const res = await customAxios.post<IResBase<null>>(
+      "CentersComment/CreateCommentCenter",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
-    const { data } = res.data;
-
-    return data;
+    return res.data;
   } catch (error) {
-    console.log("ERROR_IN_GETTING_CENTER_DOCTORS", error);
+    console.log("ERROR_IN_CREATING_CENTER_COMMENT", error);
   }
 };
 
-export { getCenterById, getCenterDoctors };
+export { getCenterById, createCenterComment };

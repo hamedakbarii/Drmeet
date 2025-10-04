@@ -34,10 +34,11 @@ export type ICenterInfo = {
   type: string | null;
   centerId: string | null;
   cityId: string;
+  cityName: string;
+  provinceName: string;
   provinceId: string;
-  region: string;
+  region: string | null;
   bio: string | null;
-  location: ILocation;
   dateOfEstablishment: string | null;
   adminName: string;
   phoneNumber: string | null;
@@ -48,17 +49,14 @@ export type ICenterInfo = {
   address: string | null;
   licenses: string | null;
   description: string | null;
+  location: ILocation;
   mainPicture: string | null;
-  picture: IPicture[] | null;
-  servicesAvailable: IServiceAvailable[] | null;
-  contractedBasicInsurances: IContractedBasicInsurances[] | null;
-  contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
-  centerDepartment: ICenterDepartment[] | null;
 };
 
 export type IAdminInfo = {
   userName: string;
   fullName: string;
+  picture: string | null;
 };
 interface ICenter {
   id: string;

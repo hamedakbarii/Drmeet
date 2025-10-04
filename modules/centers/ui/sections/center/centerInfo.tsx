@@ -1,11 +1,12 @@
 import Image from "next/image";
 
 import { ToShamsiDate } from "@/lib/dateTimeHelper";
-import { cn } from "@/lib/cn";
 
 import { TooltipUI } from "@/common/ui/tooltipUI";
+import { Services } from "@/common/ui/services";
 
 import { Doctors } from "./doctors";
+import { Commnets } from "./commnets";
 
 import { ICONS } from "@/constants/icons";
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
@@ -15,7 +16,7 @@ interface CenterInfoProps {
 }
 
 export const CenterInfo = ({ center }: CenterInfoProps) => {
-  const doctorInfos = [
+  const centerInfos = [
     {
       label: "نام مرکز",
       value: center.name,
@@ -50,12 +51,12 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
     },
     {
       label: "نشانی",
-      value: center.address,
+      value: center.address || "مشخص نشده",
       icon: ICONS.Location,
     },
     {
       label: "توضیحات",
-      value: center.description,
+      value: center.description || "مشخص نشده",
       icon: ICONS.Description,
     },
   ];
@@ -71,7 +72,7 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
                 src={
                   center.mainPicture
                     ? "data:image/png;base64," + center.mainPicture
-                    : "/images/doctorAvatar/men.png"
+                    : "/images/noProfile.png"
                 }
                 alt="doctor-img"
               />
@@ -86,7 +87,7 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
               <span className="flex items-center justify-start gap-1">
                 <ICONS.User className="size-5" />
                 <p className="text-lg">
-                  {center.centerDepartment.length.toLocaleString("fa")}
+                  {(center.centerDepartment?.length || 0).toLocaleString("fa")}
                 </p>
               </span>
             </TooltipUI>
@@ -94,11 +95,11 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
         </div>
 
         <div className="space-y-1">
-          {doctorInfos.map(({ label, value, icon: Icon }, index) => (
+          {centerInfos.map(({ label, value, icon: Icon }, index) => (
             <div key={index}>
-              <span className="text-gray-600 text-center">
-                <Icon className="md:inline-block size-6 text-center mx-auto md:ml-2" />
-                <p className="md:inline-block text-[17px]">{`${label} : ${value}`}</p>
+              <span className="w-fit flex flex-row items-start gap-2">
+                <Icon className="md:inline-block size-6 text-center mx-auto" />
+                <p className="md:inline-block w-fit text-[17px]">{`${label} : ${value}`}</p>
               </span>
             </div>
           ))}
@@ -109,19 +110,8 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
         <h2 className="text-lg text-slate-700 font-semibold text-center">
           خدمات قابل ارائه
         </h2>
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {center.servicesAvailable.map((s) => (
-            <p
-              key={s.id}
-              className={cn(
-                "bg-sky-600 text-gray-50 text-sm rounded-lg min-w-[100px] text-center px-4 py-2",
-                !s.status && "!opacity-50"
-              )}
-            >
-              {s.name}
-            </p>
-          ))}
-        </div>
+
+        <Services services={center.servicesAvailable?.map((s) => s.name)} />
       </div>
 
       <div className="space-y-4">
@@ -140,6 +130,14 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
           {center.bio}
         </p>
       </div>
+
+      <Commnets
+        centerId={center.id}
+        headerTitle="لطفا تجربه درمان از مراجعه به این مرکز را بنویسید:"
+        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد کارکنان مرکز"
+      />
     </>
   );
 };
+
+

@@ -13,7 +13,7 @@ export const CenterFeatures = ({ center }: CenterFeaturesProps) => {
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">بخش‌ها</p>
         <div className="flex items-center gap-3">
-          {center.centerDepartment.map((d) => (
+          {center.centerDepartment?.map((d) => (
             <p
               key={d.departmentId}
               className="text-gray-700 border border-gray-300 rounded-sm py-1.5 px-3"

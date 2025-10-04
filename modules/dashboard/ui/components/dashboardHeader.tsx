@@ -46,9 +46,8 @@ export const DashboardHeader = () => {
         return userInfo.user.personalInfo.picture;
       case User.Center:
         return userInfo.user.mainPicture;
-      // TODO: Add admin Picture
       case User.Admin:
-        return "";
+        return userInfo.user.personalInfo.picture;
     }
   }, [userInfo]);
 

@@ -1,0 +1,107 @@
+"use client";
+
+import { Fragment, useState } from "react";
+import { Popover } from "@mui/material";
+
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+
+import { ICONS } from "@/constants/icons";
+import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
+
+interface DepartmentButtonProps {
+  disabled?: boolean;
+  departments: IGetCenterDoctorsResponse["list"][number]["departments"];
+  handleAdd: () => void;
+  handleRemove: (departmentId: number) => Promise<void>;
+}
+
+export const DepartmentButton = ({
+  disabled,
+  departments,
+  handleAdd,
+  handleRemove,
+}: DepartmentButtonProps) => {
+  const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <div>
+      <ButtonUI
+        type="button"
+        disabled={disabled}
+        color="inherit"
+        className="!bg-transparent !border-none !min-w-fit !shadow-none"
+        onClick={handleClick}
+      >
+        <ICONS.Departments className="text-secondary" />
+      </ButtonUI>
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="w-full min-w-[150px] max-w-[200px] space-y-2 p-2"
+        >
+          <div className="flex justify-center">
+            <TooltipUI title="افزودن بخش">
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => handleAdd()}
+                className="cursor-pointer disabled:text-gray-300 disabled:hover:text-gray-300 disabled:cursor-not-allowed text-green-600 hover:text-green-500 transition-colors duration-300"
+              >
+                <ICONS.Add className="size-6" />
+              </button>
+            </TooltipUI>
+          </div>
+          <hr className="text-gray-300" />
+          {departments.map((d, index) => (
+            <Fragment key={d.id}>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-gray-500">{d.name}</p>
+                <TooltipUI title="حذف پزشک از بخش">
+                  <ButtonUI
+                    loading={disabled}
+                    size="small"
+                    color="error"
+                    onClick={async (e) => {
+                      e.stopPropagation();
+                      await handleRemove(d.id);
+                    }}
+                    className="!min-w-[50px]"
+                  >
+                    <ICONS.Remove className="size-5" />
+                  </ButtonUI>
+                </TooltipUI>
+              </div>
+              {index !== departments.length - 1 && (
+                <hr className="text-gray-300" />
+              )}
+            </Fragment>
+          ))}
+        </div>
+      </Popover>
+    </div>
+  );
+};

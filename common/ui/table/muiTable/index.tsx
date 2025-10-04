@@ -369,7 +369,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
           )}
         </Table>
       </TableContainer>
-      {onPaginationLoad && pageSize && pageSize && totalCount && totalPages ? (
+      {onPaginationLoad && pageSize && pageNumber && totalCount && totalPages ? (
         <div className="absolute bottom-1 z-10 bg-gray-50 border-t border-t-gray-200 pt-1 w-full flex flex-col sm:flex-row justify-between items-center sm:px-4 gap-2 sm:gap-0">
           <p className="text-sm text-gray-700">
             {`نمایش ${calculateRenderedRows()} از ${(

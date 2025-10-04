@@ -1,6 +1,7 @@
 "use client";
 
 import { ICONS } from "@/constants/icons";
+import { cn } from "@/lib/cn";
 import { Button, ButtonProps } from "@mui/material";
 import { FC } from "react";
 
@@ -20,15 +21,16 @@ export const ButtonUI: FC<IBtnUiKitProps> = ({
       variant={variant || "contained"}
       size="small"
       disabled={loading}
-      sx={loading ? { background: "#a8a8a8 !important", padding:"10px 0" } : {}}
-      className={`!flex !gap-x-0 ${
-        variant === "contained" ? "!text-white" : ""
-      } `}
+      className={cn(
+        "!flex !gap-x-0",
+        variant === "contained" && "!text-white",
+        (loading || props.disabled) && "!bg-gray-300"
+      )}
       ref={ref}
       {...props}
       classes={{ startIcon: "!mx-0 !ml-1" }}
     >
-      {loading ? <ICONS.Loader className="size-[26px] animate-spin" /> : children}
+      {loading ? <ICONS.Loader className="size-5 animate-spin" /> : children}
     </Button>
   );
 };

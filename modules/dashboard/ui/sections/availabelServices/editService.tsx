@@ -14,7 +14,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
 
-import { AddCenterServiceSchema } from "@/constants/schemas";
+import { AddCenterServiceByAdminSchema } from "@/constants/schemas";
 import { Status } from "@/constants/enums/status";
 
 interface EditServiceProps {
@@ -24,19 +24,19 @@ interface EditServiceProps {
 export const EditService = ({ onClose }: EditServiceProps) => {
   const {
     states: { availableService },
-    handlers: { getServices },
+    handlers: { getServicesByAdmin },
   } = useAvailableServicesCtx();
   const {
     control,
     formState: { errors },
     handleSubmit,
     reset,
-  } = useForm<z.infer<typeof AddCenterServiceSchema>>({
+  } = useForm<z.infer<typeof AddCenterServiceByAdminSchema>>({
     defaultValues: {
       name: availableService?.name || "",
       status: availableService?.status ? Status.Active : Status.DeActive,
     },
-    resolver: zodResolver(AddCenterServiceSchema),
+    resolver: zodResolver(AddCenterServiceByAdminSchema),
   });
 
   const handleClose = () => {
@@ -45,7 +45,7 @@ export const EditService = ({ onClose }: EditServiceProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof AddCenterServiceSchema>, { signal }) => {
+    async (values: z.infer<typeof AddCenterServiceByAdminSchema>, { signal }) => {
       if (!availableService) return;
 
       const res = await editAvailableService(
@@ -61,7 +61,7 @@ export const EditService = ({ onClose }: EditServiceProps) => {
       const { message } = res;
 
       toast.success(message);
-      getServices();
+      getServicesByAdmin();
       handleClose();
     },
     (message) => {

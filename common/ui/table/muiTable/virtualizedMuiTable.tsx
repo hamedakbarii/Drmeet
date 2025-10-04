@@ -37,7 +37,6 @@ interface VirtualizedMuiTableProps<T> {
   bodyRowProps?: TableRowProps;
   onClick?: (record: T) => void;
   onDoubleClick?: (record: T) => void;
-  height?: number;
   footer?: ReactNode;
 }
 
@@ -50,8 +49,8 @@ export function VirtualizedMuiTable<T>({
   bodyRowProps,
   onClick,
   onDoubleClick,
-  height = 400,
 }: VirtualizedMuiTableProps<T>) {
+  const [selectedRowKey, setSelectedRowKey] = useState<React.Key | null>(null);
   const [sortedData, setSortedData] = useState<T[]>([]);
   const [sortConfig, setSortConfig] = useState<{ key?: string; asc: boolean }>({
     key: undefined,
@@ -148,12 +147,23 @@ export function VirtualizedMuiTable<T>({
     </TableRow>
   );
 
-  const rowContent = (_: number, row: T) =>
-    columns.map((col, index) => (
+  const rowContent = (index: number, row: T) => {
+    const currentKey = rowKey ? (row[rowKey] as React.Key) : index;
+    const isSelected = selectedRowKey === currentKey;
+
+    return columns.map((col, index) => (
       <TableCell
         key={col.key}
         align={col.align ?? "center"}
         style={{ width: col.width || "100%" }}
+        onClick={() => {
+          setSelectedRowKey(currentKey);
+          onClick?.(row);
+        }}
+        sx={{
+          cursor: "pointer",
+          backgroundColor: isSelected ? "#e2e8ff" : "inherit",
+        }}
         {...col.bodyProps}
       >
         {col.render
@@ -161,9 +171,13 @@ export function VirtualizedMuiTable<T>({
           : (row[col.dataIndex as keyof T] as ReactNode)}
       </TableCell>
     ));
+  };
 
   return (
-    <Paper style={{ height }} className="!shadow-none !border !border-gray-200">
+    <Paper
+      style={{ height: "100%" }}
+      className="!shadow-none !border !border-gray-200"
+    >
       {sortedData.length > 0 ? (
         <TableVirtuoso
           data={sortedData}
@@ -172,7 +186,11 @@ export function VirtualizedMuiTable<T>({
           itemContent={rowContent}
         />
       ) : (
-        <TableContainer component={Paper} sx={{ height, overflow: "auto" }}>
+        <TableContainer
+          component={Paper}
+          sx={{ height: "100%", overflow: "auto" }}
+          className="!shadow-none"
+        >
           <Table
             size="small"
             stickyHeader
@@ -180,7 +198,7 @@ export function VirtualizedMuiTable<T>({
             {...tableProps}
           >
             <TableHead>{fixedHeaderContent()}</TableHead>
-            <TableBody className="border ">
+            <TableBody>
               <TableRow>
                 <TableCell
                   colSpan={columns.length}

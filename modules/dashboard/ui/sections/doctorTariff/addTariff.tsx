@@ -89,9 +89,16 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
   ) => {
     try {
       setIsFetching(true);
-      const res = await getDoctorsSelectList(params, {
-        signal,
-      });
+      const res = await getDoctorsSelectList(
+        {
+          Q: params.searchedValue,
+          PageNumber: params.PageNumber,
+          PageSize: params.PageSize,
+        },
+        {
+          signal,
+        }
+      );
       if (!res || !res.data) return;
 
       const { list } = res.data;
@@ -117,9 +124,16 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
   ) => {
     try {
       setIsFetching(true);
-      const data = await getAvailableServicesSelectList(params, {
-        signal,
-      });
+      const data = await getAvailableServicesSelectList(
+        {
+          Q: params.searchedValue,
+          PageNumber: params.PageNumber,
+          PageSize: params.PageSize,
+        },
+        {
+          signal,
+        }
+      );
       if (!data) return;
 
       const { list } = data;

@@ -71,12 +71,14 @@ export const DoctorEditProfileSection = () => {
   };
 
   const handleLoadMore = async (params: {
-    Q?: string;
+    searchedValue?: string;
     PageNumber: number;
     PageSize: number;
   }) => {
     const res = await getCenters({
-      ...params,
+      Q: params.searchedValue,
+      PageNumber: params.PageNumber,
+      PageSize: params.PageSize,
     });
 
     if (!res || !res.data) return;
@@ -103,7 +105,11 @@ export const DoctorEditProfileSection = () => {
           control={control}
           name="picture"
           render={({ field }) => (
-            <ImageUploadUI {...field} disabled={isPending} fileUploadType={FileUploadType.Profile} />
+            <ImageUploadUI
+              {...field}
+              disabled={isPending}
+              fileUploadType={FileUploadType.Profile}
+            />
           )}
         />
       </div>

@@ -26,7 +26,7 @@ interface EditInsuranceProps {
 export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
   const {
     states: { insurance },
-    handlers: { getInsurancesList },
+    handlers: { getInsurancesListByAdmin },
   } = useInsurancesCtx();
   const {
     control,
@@ -75,7 +75,7 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
 
       const { message } = res;
 
-      getInsurancesList({});
+      getInsurancesListByAdmin({});
       handleClose();
 
       return message;

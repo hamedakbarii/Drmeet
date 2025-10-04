@@ -1,5 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
+
+import { cn } from "@/lib/cn";
+
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
@@ -8,13 +13,10 @@ import { useInsurancesCtx } from "../../context/insurances";
 
 import { ICONS } from "@/constants/icons";
 import { Status } from "@/constants/enums/status";
-import { cn } from "@/lib/cn";
-import { useEffect } from "react";
+import { User } from "@/constants/enums/user";
 
 interface FilterProps {
   className?: string;
-  showIsBaseInsuranceFilter?: boolean;
-  isSupplementInsurance?: boolean;
 }
 
 const StatusOptions = [
@@ -28,30 +30,28 @@ const StatusOptions = [
   },
 ];
 
-export const Filter = ({
-  showIsBaseInsuranceFilter = true,
-  isSupplementInsurance = false,
-  className,
-}: FilterProps) => {
+export const Filter = ({ className }: FilterProps) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+
   const {
     states: { isLoading, title, isBaseInsurance },
     actions: { setTitle, setIsBaseInsurance },
-    handlers: { getInsurancesList },
+    handlers: { getInsurancesListByAdmin, getInsurancesListByCenter },
   } = useInsurancesCtx();
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
+    if (!userInfo) return;
+
     e.preventDefault();
     e.stopPropagation();
 
-    await getInsurancesList({});
+    switch (userInfo.userType) {
+      case User.Admin:
+        return await getInsurancesListByAdmin({});
+      case User.Center:
+        return await getInsurancesListByCenter({});
+    }
   };
-
-  useEffect(() => {
-    if (showIsBaseInsuranceFilter) return;
-
-    if (isSupplementInsurance) setIsBaseInsurance(Status.DeActive);
-    else setIsBaseInsurance(Status.Active);
-  }, [showIsBaseInsuranceFilter]);
 
   return (
     <form
@@ -65,23 +65,21 @@ export const Filter = ({
         value={title}
         onChange={(v) => setTitle(v)}
       />
-      {showIsBaseInsuranceFilter && (
-        <AutocompleteCustom
-          disabled={isLoading}
-          fullWidth
-          selectOption={StatusOptions}
-          value={
-            StatusOptions.find((o) => o.value === isBaseInsurance.toString()) ||
-            null
-          }
-          onChange={(o) => {
-            if (!o) return setIsBaseInsurance(Status.DeActive);
+      <AutocompleteCustom
+        disabled={isLoading}
+        fullWidth
+        selectOption={StatusOptions}
+        value={
+          StatusOptions.find((o) => o.value === isBaseInsurance.toString()) ||
+          null
+        }
+        onChange={(o) => {
+          if (!o) return setIsBaseInsurance(Status.DeActive);
 
-            return setIsBaseInsurance(+o.value);
-          }}
-          label="نوع بیمه"
-        />
-      )}
+          return setIsBaseInsurance(+o.value);
+        }}
+        label="نوع بیمه"
+      />
       <ButtonUI
         disabled={isLoading}
         type="submit"

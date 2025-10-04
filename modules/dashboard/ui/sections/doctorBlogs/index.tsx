@@ -1,3 +1,5 @@
+"use client"
+
 import { Actions } from "./actions";
 import { Table } from "./table";
 

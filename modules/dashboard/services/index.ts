@@ -60,6 +60,22 @@ import { IGetIranCityByIdResponse } from "./models/IGetIranCityByIdResponse";
 import { IGetIranCitiesResponse } from "./models/IGetIranCitiesResponse";
 import { IGetIranCitiesParams } from "./models/IGetIranCitiesParams";
 import { IEditPatientBody } from "./models/IEditPatientBody";
+import { IAddDoctorToCenterBody } from "./models/IAddDoctorToCenterBody";
+import { IToggleCenterDoctorStatusBody } from "./models/IToggleCenterDoctorStatusBody";
+import { IDeleteCenterDoctorBody } from "./models/IDeleteCenterDoctorBody";
+import { IGetCenterDepartmentsParams } from "./models/IGetCenterDepartmentsParams";
+import { IGetCenterDepartmentsResponse } from "./models/IGetCenterDepartmentsResponse";
+import { IGetCenterPicturesResponse } from "./models/IGetCenterPicturesResponse";
+import { IGetCenterInsuranceContractsResponse } from "./models/IGetCenterInsuranceContractsResponse";
+import { IGetCenterSupplementInsuranceContractsResponse } from "./models/IGetCenterSupplementInsuranceContractsResponse";
+import { IGetCenterAvailableServicesResponse } from "./models/IGetCenterAvailableServicesResponse";
+import { IGetCenterAvailableServicesParams } from "./models/IGetCenterAvailableServicesParams";
+import { IGetCenterInsuranceContractsParams } from "./models/IGetCenterInsuranceContractsParams";
+import { IGetCenterSupplementInsuranceContractsParams } from "./models/IGetCenterSupplementInsuranceContractsParams";
+import { IToggleCenterDepartmentStatusBody } from "./models/IToggleCenterDepartmentStatusBody";
+import { IGetCenterDoctorShiftsParams } from "./models/IGetCenterDoctorShiftsParams";
+import { IGetCenterDoctorShiftsResponse } from "./models/IGetCenterDoctorShiftsResponse";
+import { IToggleAvailableServiceBody } from "./models/IToggleAvailableServiceBody";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -200,9 +216,6 @@ const createDoctorShift = async (
       body,
       {
         ...config,
-        paramsSerializer: {
-          indexes: null,
-        },
         headers: {
           requiresAuth: true,
         },
@@ -225,9 +238,6 @@ const editDoctorShift = async (
       body,
       {
         ...config,
-        paramsSerializer: {
-          indexes: null,
-        },
         headers: {
           requiresAuth: true,
         },
@@ -590,7 +600,7 @@ const editCenterDepartments = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "Center/Update/CreateCenterDepartment",
+      "Center/Dapartmant/CreateCenterDepartment",
       body,
       {
         ...config,
@@ -1219,6 +1229,246 @@ const deleteIranCity = async (id: string, config?: AxiosRequestConfig<any>) => {
   }
 };
 
+const addDoctorToCenter = async (
+  body: IAddDoctorToCenterBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Dapartmant/AddDoctorCenterDepartmant",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_ASSIGNING_DOCTOR_TO_CENTER", error);
+  }
+};
+
+const toggleCenterDoctorStatus = async (
+  body: IToggleCenterDoctorStatusBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Dapartmant/ToggleStatusDoctorCenter",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_TOGGLING_CENTER_DOCTOR_STATUS", error);
+  }
+};
+
+const deleteCenterDoctor = async (
+  params: IDeleteCenterDoctorBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Dapartmant/DeleteDoctorCenterDepartmant",
+      undefined,
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_TARIFF", error);
+  }
+};
+
+const getCenterDepartments = async (
+  params: IGetCenterDepartmentsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterDepartmentsResponse>>(
+      "Center/Dapartmant/GetDepartmant",
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETING_CENTER_DEPARTMENTS", error);
+  }
+};
+
+const getCenterPictures = async (config?: AxiosRequestConfig<any>) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterPicturesResponse>>(
+      "Account/Center/GetCenterDetailsPicture",
+      { ...config, headers: { requiresAuth: true } }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_PICTURES", error);
+  }
+};
+
+const getCenterInsuranceContracts = async (
+  params: IGetCenterInsuranceContractsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetCenterInsuranceContractsResponse>
+    >("Account/Center/GetCenterDetailsContractedBasicInsurances", {
+      ...config,
+      params,
+      headers: { requiresAuth: true },
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_PICTURES", error);
+  }
+};
+
+const getCenterSupplementInsuranceContracts = async (
+  params: IGetCenterSupplementInsuranceContractsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetCenterSupplementInsuranceContractsResponse>
+    >("Account/Center/GetCenterDetailsContractedSupplementalInsurances", {
+      ...config,
+      params,
+      headers: { requiresAuth: true },
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_PICTURES", error);
+  }
+};
+
+const getCenterAvailableServices = async (
+  params: IGetCenterAvailableServicesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetCenterAvailableServicesResponse>
+    >("Account/Center/GetCenterDetailsServicesAvailable", {
+      ...config,
+      params,
+      headers: { requiresAuth: true },
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_PICTURES", error);
+  }
+};
+
+const toggleCenterDepartmentStatus = async (
+  body: IToggleCenterDepartmentStatusBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Dapartmant/ToggleCenterDepartment",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_TOGGLING_CENTER_DEPARTMENT_STATUS", error);
+  }
+};
+
+const getCenterDoctorShifts = async (
+  params: IGetCenterDoctorShiftsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    // TODO: Remove the array
+    const res = await customAxios.get<
+      IResBase<IGetCenterDoctorShiftsResponse[]>
+    >("doctorshifts/GetCenterShifts", {
+      ...config,
+      params,
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_DOCTOR_SHIFTS", error);
+  }
+};
+
+const toggleAvailabeService = async (
+  body: IToggleAvailableServiceBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/ToggleServicesAvailable",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_DOCTOR_SHIFTS", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -1278,4 +1528,15 @@ export {
   createIranCity,
   editIranCity,
   deleteIranCity,
+  addDoctorToCenter,
+  toggleCenterDoctorStatus,
+  deleteCenterDoctor,
+  getCenterDepartments,
+  getCenterPictures,
+  getCenterInsuranceContracts,
+  getCenterSupplementInsuranceContracts,
+  getCenterAvailableServices,
+  toggleCenterDepartmentStatus,
+  getCenterDoctorShifts,
+  toggleAvailabeService,
 };

@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { AddComment } from "./addComment";
+import { AddComment } from "../../../../common/ui/addComment";
 
 import { ICONS } from "@/constants/icons";
 import { doctorComments } from "@/constants/fakeData";
@@ -70,12 +70,14 @@ export const CommentAction = ({
     <div className="flex items-center justify-end gap-10 w-full">
       {/* Add functionality to like button */}
       {isRespondMode ? (
-        <AddComment
-          inputFieldLabel="پاسخ"
-          cancelLabel="لغو"
-          handleClose={() => setIsRespondMode(false)}
-          apiCall={() => {}}
-        />
+        // TODO: Add ReplyComment component
+        <></>
+        // <AddComment
+        //   inputFieldLabel="پاسخ"
+        //   cancelLabel="لغو"
+        //   handleClose={() => setIsRespondMode(false)}
+        //   apiCall={}
+        // />
       ) : (
         <>
           <button

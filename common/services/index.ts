@@ -12,9 +12,11 @@ import { IGetCenterTypeParams } from "./models/IGetCenterTypeParams";
 import { IGetCenterTypesResponse } from "./models/IGetCenterTypesResponse";
 import { IGetAppSettingsResponse } from "./models/IGetAppSettingsResponse";
 import { AxiosRequestConfig } from "axios";
-import { ISelectListParams } from "@/constants/types";
 import { IGetAvailableServicesSelectListResponse } from "./models/IGetAvailableServicesSelectListResponse";
 import { IUpdateDoctorRateBody } from "./models/IUpdateDoctorRateBody";
+import { IGetCenterDoctorsParams } from "./models/IGetCenterDoctorsParams";
+import { IGetCenterDoctorsResponse } from "./models/IGetCenterDoctorsResponse";
+import { IGetAvailableServicesSelectListParams } from "./models/IGetAvailableServicesSelectListParams";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -145,7 +147,7 @@ const getAppSettings = async () => {
 };
 
 const getAvailableServicesSelectList = async (
-  params: ISelectListParams,
+  params: IGetAvailableServicesSelectListParams,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -185,6 +187,25 @@ const updateDoctorRate = async (
   }
 };
 
+const getCenterDoctors = async (
+  params: IGetCenterDoctorsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterDoctorsResponse>>(
+      `Center/GetCenterDoctor`,
+      { ...config, params }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_DOCTORS", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -196,4 +217,5 @@ export {
   getAppSettings,
   getAvailableServicesSelectList,
   updateDoctorRate,
+  getCenterDoctors,
 };

@@ -3,6 +3,8 @@ import { ShiftType } from "@/constants/enums/shiftType";
 import { WeekDays } from "@/constants/enums/weekDays";
 
 export interface ICreateDoctorShiftBody {
+  centerId?: string;
+  doctorId?: string;
   description?: string;
   startTime: string;
   endTime: string;
@@ -10,5 +12,4 @@ export interface ICreateDoctorShiftBody {
   activityStatus: ShiftActivityStatus;
   shiftType: ShiftType;
   dayOfWeek: WeekDays;
-  serviceId: string;
 }

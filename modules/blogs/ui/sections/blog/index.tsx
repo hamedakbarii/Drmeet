@@ -16,11 +16,12 @@ export const BlogSection = ({ blog }: BlogSectionProps) => {
       <div className="space-y-4">
         <strong className="inline-block">دیدگاه شما</strong>
 
-        <Commnets
-          id={""}
+        {/* TODO: Add blog Comments */}
+        {/* <Commnets
+          blog={""}
           headerTitle="نظر خود درباره مقاله را بنویسید"
           headerSubtitle="لطفاً میزان مفید بودن مقاله هم در نظر خود بنویسید"
-        />
+        /> */}
       </div>
     </div>
   );

@@ -23,6 +23,7 @@ interface ImageUploadUIProps {
   disabled?: boolean;
   fileUploadType: FileUploadType;
   imageClassName?: string;
+  showFileName?: boolean;
 }
 
 export const ImageUploadUI = ({
@@ -33,23 +34,18 @@ export const ImageUploadUI = ({
   disabled,
   fileUploadType,
   imageClassName,
+  showFileName = true,
 }: ImageUploadUIProps) => {
   const isValueFile = typeof value !== "string";
   const fileUploadSetting = useAppLocalStorageStore((s) => s.appSetting)
     ?.fileUploadSetting[fileUploadType];
 
+  if (!fileUploadSetting) return;
+
   const onDrop = useCallback(
     async (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
-      if (!fileUploadSetting) return;
       if (acceptedFiles?.length) {
         const acceptedFile = acceptedFiles[0];
-
-        const { isValid, errorMessage } = fileUploadValidator(
-          fileUploadSetting,
-          acceptedFile
-        );
-
-        if (!isValid) return toast.error(errorMessage);
 
         const base64 = ((await fileHelper().toBase64(acceptedFile)) as string)
           .replace("data:image/jpeg;base64,", "")
@@ -66,13 +62,29 @@ export const ImageUploadUI = ({
     []
   );
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: {
-      "image/*": [".png", ".jpeg", ".jpg"],
-    },
-    maxSize: 512 * 1000,
-    onDrop,
-  });
+  const { getRootProps, getInputProps, isDragActive, acceptedFiles } =
+    useDropzone({
+      accept: {
+        "image/*": fileUploadSetting.validExtensions.map(
+          (ext) => `.${ext}`
+        ) || [".jpg"],
+      },
+      maxSize: fileUploadSetting.maximumSize,
+      validator: (file) => {
+        const { isValid, errorMessage } = fileUploadValidator(
+          fileUploadSetting,
+          file
+        );
+        if (isValid) return null;
+
+        toast.error(errorMessage);
+        return {
+          code: "file-invalid",
+          message: errorMessage,
+        };
+      },
+      onDrop,
+    });
 
   useEffect(() => {
     if (!value) return;
@@ -126,9 +138,11 @@ export const ImageUploadUI = ({
           >
             <ICONS.Close className="w-5 h-5" />
           </button>
-          <p className="mt-2 text-neutral-500 text-[12px] font-medium text-center">
-            {isValueFile ? value.name : ""}
-          </p>
+          {showFileName && (
+            <p className="mt-2 text-neutral-500 text-[12px] font-medium text-center">
+              {isValueFile ? value.name : ""}
+            </p>
+          )}
         </div>
       ) : (
         <div

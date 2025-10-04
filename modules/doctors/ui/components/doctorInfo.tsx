@@ -1,16 +1,18 @@
 import Image from "next/image";
 
 import { toPersianDigits } from "@/lib/dateTimeHelper";
-import { cn } from "@/lib/cn";
 
 import { TooltipUI } from "@/common/ui/tooltipUI";
+import { Services } from "@/common/ui/services";
+import { Stars } from "@/common/ui/stars";
 
 import { Commnets } from "./commnets";
 import { DoctorBlogsSlider } from "./doctorBlogsSlider";
-import { DoctorRate } from "./doctorRate";
+import { Bar } from "./bar";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
+import { doctors } from "@/constants/fakeData";
 
 interface DoctorInfoProps {
   doctor: IGetDoctorByIdResponse;
@@ -64,6 +66,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     },
   ];
 
+  const fakeDoctor = doctors[0];
   return (
     <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-10">
       <div className="bg-gray-100 rounded-xl p-2 space-y-3">
@@ -82,7 +85,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               />
             </div>
             <div className="flex items-center justify-center">
-              <DoctorRate doctorId={doctor.id} score={doctor.score} />
+              <Stars readOnly={true} value={doctor.score.average ?? 0} />
             </div>
           </div>
           <div className="space-y-2">
@@ -91,7 +94,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
             </p>
             <p className="font-semibold">{doctor.fullName}</p>
             <p className="text-gray-500">{doctor.expertiseName}</p>
-            <TooltipUI title="تعداد ویزیت ماه">
+            <TooltipUI title="تعداد ویزیت ماه" className="size-fit">
               <span className="flex items-center justify-start gap-1">
                 <ICONS.User className="size-5" />
                 <p className="text-lg">
@@ -118,19 +121,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
         <h2 className="text-lg text-slate-700 font-semibold text-center">
           خدمات قابل ارائه
         </h2>
-        <div className="flex flex-wrap items-center justify-start gap-3">
-          {doctor.availableServices?.map((s) => (
-            <p
-              key={s.id}
-              className={cn(
-                "bg-sky-600 text-gray-50 text-sm rounded-lg min-w-[100px] text-center px-4 py-2",
-                !s.status && "!opacity-50"
-              )}
-            >
-              {s.name}
-            </p>
-          ))}
-        </div>
+        <Services services={doctor.availableServices.map((s) => s.name)} />
       </div>
 
       <div className="space-y-4">
@@ -151,9 +142,10 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       </div>
 
       <div className="border border-gray-200 rounded-xl p-5 space-y-4">
-        <h2 className="font-semibold text-slate-700">نظرات در مورد</h2>
+        <h2 className="font-semibold text-slate-700">{`نظرات در مورد دکتر ${doctor.fullName}`}</h2>
 
-        {/* {doctor.survey.map((s) => (
+        {/* TODO: Add Survey for doctor */}
+        {fakeDoctor.survey.map((s) => (
           <div key={s.id}>
             <div className="flex items-center justify-between text-base px-2 space-y-1">
               <p>{s.title}</p>
@@ -161,11 +153,11 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
             </div>
             <Bar value={s.score} />
           </div>
-        ))} */}
+        ))}
       </div>
 
       <Commnets
-        id={doctor.id}
+        doctorId={doctor.id}
         headerTitle="لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:"
         headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک"
       />

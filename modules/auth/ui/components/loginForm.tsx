@@ -177,7 +177,7 @@ export const LoginForm = () => {
         />
       </Grid>
 
-      <Grid className="flex justify-between items-center">
+      <Grid className="flex flex-col sm:flex-row justify-between sm:items-center !p-0">
         <Controller
           control={control}
           name="patientType"

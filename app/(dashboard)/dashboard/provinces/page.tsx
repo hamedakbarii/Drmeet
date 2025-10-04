@@ -31,7 +31,7 @@ const ProvincesPage = async () => {
 
   if (userType !== User.Admin)
     return (
-      <p className="شما به این بخش دسترسی ندارید">
+      <p className="flex justify-center items-center w-full h-11/12">
         شما به این بخش دسترسی ندارید
       </p>
     );

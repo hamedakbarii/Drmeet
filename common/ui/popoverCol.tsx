@@ -1,6 +1,9 @@
-import { cn } from "@/lib/cn";
-import { Popover } from "@mui/material";
+"use client";
+
 import { FC, useState } from "react";
+import { Popover } from "@mui/material";
+
+import { cn } from "@/lib/cn";
 
 const PopoverCol: FC<{
   title: string;
@@ -52,8 +55,7 @@ const PopoverCol: FC<{
         disableRestoreFocus
       >
         <div className="py-1 px-4">
-
-        {code ? `( ${code} )  ${title}` : title}
+          {code ? `( ${code} )  ${title}` : title}
         </div>
       </Popover>
     </>

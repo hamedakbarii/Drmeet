@@ -22,6 +22,7 @@ import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AddDoctorTariffSchema } from "@/constants/schemas";
+import { ISelectListParams } from "@/constants/types";
 
 interface EditTariffProps {
   onClose: () => void;
@@ -61,10 +62,7 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddDoctorTariffSchema>,
-      { signal }
-    ) => {
+    async (values: z.infer<typeof AddDoctorTariffSchema>, { signal }) => {
       if (!doctorTariff) return;
 
       const res = await editDoctorTariff(
@@ -91,10 +89,20 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
     (error) => console.log(error)
   );
 
-  const getDoctorsList = async (Q?: string, signal?: AbortSignal) => {
+  const getDoctorsList = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
     try {
       setIsFetching(true);
-      const res = await getDoctorsSelectList({ Q }, { signal });
+      const res = await getDoctorsSelectList(
+        {
+          Q: params.searchedValue,
+          PageNumber: params.PageNumber,
+          PageSize: params.PageSize,
+        },
+        { signal }
+      );
       if (!res || !res.data) return;
 
       const { list } = res.data;
@@ -114,11 +122,19 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
   };
 
   // TODO: Add onLoadMore
-  const getServices = async (Q?: string, signal?: AbortSignal) => {
+  const getServices = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
     try {
       setIsFetching(true);
       const data = await getAvailableServices(
-        { Title: Q, Status: true },
+        {
+          Title: params.searchedValue,
+          Status: true,
+          PageNumber: params.PageNumber,
+          PageSize: params.PageSize,
+        },
         { signal }
       );
       if (!data) return;
@@ -138,11 +154,6 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
     }
   };
 
-  useEffect(() => {
-    getDoctorsList();
-    getServices();
-  }, []);
-
   return (
     <DialogUI open title="ویرایش تعرفه" onClose={handleClose} maxWidth="sm">
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -161,7 +172,7 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
                     null
                   }
                   onChange={(o) => field.onChange(o ? o.value : "")}
-                  onSearch={getDoctorsList}
+                  onLoadMore={getDoctorsList}
                 />
               )}
             />
@@ -187,7 +198,7 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
                     null
                   }
                   onChange={(o) => field.onChange(o ? o.value : "")}
-                  onSearch={getServices}
+                  onLoadMore={getServices}
                 />
               )}
             />

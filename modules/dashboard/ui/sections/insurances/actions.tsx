@@ -3,24 +3,42 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { deleteInsurance } from "../../../services";
+import {
+  deleteInsurance,
+  editCenterInsurances,
+  editCenterSupplementalInsurances,
+} from "../../../services";
 import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useInsurancesCtx } from "../../context/insurances";
 import { AddInsurance } from "./addInsurance";
 import { EditInsurance } from "./editInsurance";
 
 import { ICONS } from "@/constants/icons";
+import { User } from "@/constants/enums/user";
+import { Status } from "@/constants/enums/status";
 
 export const Actions = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, selectedInsurance, insurance },
+    states: {
+      isLoading,
+      selectedInsurance,
+      insurance,
+      centetInsuranceList,
+      isBaseInsurance,
+    },
     actions: { setSelectedInsurance, setInsurance },
-    handlers: { getInsurancesList, getInsurance },
+    handlers: {
+      getInsurancesListByAdmin,
+      getInsurancesListByCenter,
+      getInsurance,
+    },
   } = useInsurancesCtx();
 
   const [actions, setActions] = useState({
@@ -29,19 +47,78 @@ export const Actions = () => {
   });
   const confirm = useConfirm();
 
+  const handleReset = () => {
+    if (!userInfo) return;
+
+    switch (userInfo.userType) {
+      case User.Admin:
+        return getInsurancesListByAdmin({
+          reset: true,
+        });
+      case User.Center:
+        return getInsurancesListByCenter({
+          reset: true,
+        });
+    }
+  };
+
+  const onDelete = async () => {
+    if (!userInfo) return;
+
+    switch (userInfo.userType) {
+      case User.Admin: {
+        if (!selectedInsurance) return;
+
+        const res = await deleteInsurance(selectedInsurance.id);
+        if (!res) return;
+
+        const { message } = res;
+        toast.success(message);
+        getInsurancesListByAdmin({});
+        return setSelectedInsurance(null);
+      }
+
+      case User.Center: {
+        if (!selectedInsurance || !centetInsuranceList) return;
+
+        const newList = centetInsuranceList.list
+          .filter((item) => item.id !== selectedInsurance.id)
+          .map((s) => s.id);
+
+        if (isBaseInsurance === Status.Active) {
+          const res = await editCenterInsurances({
+            centerId: userInfo.user.id,
+            contractedBasicInsurancesId: newList,
+          });
+          if (!res) return;
+
+          const { message } = res;
+          toast.success(message);
+        }
+        if (isBaseInsurance === Status.DeActive) {
+          const res = await editCenterSupplementalInsurances({
+            centerId: userInfo.user.id,
+            contractedSupplementalInsurancesId: newList,
+          });
+          if (!res) return;
+
+          const { message } = res;
+          toast.success(message);
+        }
+
+        getInsurancesListByCenter({});
+        return setSelectedInsurance(null);
+      }
+    }
+  };
+
   const handleRemove = async () => {
     if (!selectedInsurance) return;
 
     await confirm({
       description: "آیا از حذف این بیمه مطمئنید؟",
     }).then(async () => {
-      const res = await deleteInsurance(selectedInsurance.id);
-      if (!res) return;
-
-      const { message } = res;
-      toast.success(message);
-      getInsurancesList({});
-      setSelectedInsurance(null);
+      await onDelete();
     });
   };
 
@@ -53,22 +130,6 @@ export const Actions = () => {
       ),
       onClick: () => setActions((prev) => ({ ...prev, add: true })),
       disabled: isLoading,
-    },
-    {
-      label: "ویرایش",
-      icon: (
-        <ICONS.Edit
-          className={cn(
-            "size-5",
-            selectedInsurance && !isLoading && "text-sky-600"
-          )}
-        />
-      ),
-      onClick: () => {
-        setActions((prev) => ({ ...prev, edit: true }));
-        getInsurance();
-      },
-      disabled: !selectedInsurance || isLoading,
     },
     {
       label: "حذف",
@@ -90,10 +151,28 @@ export const Actions = () => {
           className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
         />
       ),
-      onClick: () => getInsurancesList({ reset: true }),
+      onClick: handleReset,
       disabled: isLoading,
     },
   ];
+
+  if (userInfo && userInfo.userType === User.Admin)
+    actionButtons.splice(1, 0, {
+      label: "ویرایش",
+      icon: (
+        <ICONS.Edit
+          className={cn(
+            "size-5",
+            selectedInsurance && !isLoading && "text-sky-600"
+          )}
+        />
+      ),
+      onClick: () => {
+        setActions((prev) => ({ ...prev, edit: true }));
+        getInsurance();
+      },
+      disabled: !selectedInsurance || isLoading,
+    });
 
   return (
     <div className="flex items-center gap-2">

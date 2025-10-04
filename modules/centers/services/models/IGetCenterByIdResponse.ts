@@ -24,7 +24,7 @@ export interface IGetCenterByIdResponse {
   servicesAvailable: IServicesAvailable[];
   contractedBasicInsurances: IContractedBasicInsurances[] | null;
   contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
-  centerDepartment: ICenterDepartment[];
+  centerDepartment: ICenterDepartment[] | null;
   location: ILocation;
 }
 

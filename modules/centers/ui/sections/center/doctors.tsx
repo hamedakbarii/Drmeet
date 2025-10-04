@@ -3,23 +3,29 @@
 import { useEffect, useState } from "react";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { getCenterDoctors } from "@/modules/centers/services";
+
+import { getCenterDoctors } from "@/common/services";
 
 import DoctorCard from "./doctorCard";
 
-import { IGetCenterDoctorsResponse } from "@/modules/centers/services/models/IGetCenterDoctorsResponse";
 import { ICONS } from "@/constants/icons";
+import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
 
 interface Doctors {
   centerId: string;
 }
 
 export const Doctors = ({ centerId }: Doctors) => {
-  const [doctors, setDoctors] = useState<IGetCenterDoctorsResponse[]>([]);
+  const [doctors, setDoctors] = useState<IGetCenterDoctorsResponse | null>(
+    null
+  );
 
   const { isPending, onSubmit: getDoctors } = useAbortableCall(
     async ({ signal }) => {
-      const data = await getCenterDoctors(centerId, { signal });
+      const data = await getCenterDoctors(
+        { CenterId: centerId, PageNumber: 1, PageSize: 10 },
+        { signal }
+      );
       if (!data) return;
 
       setDoctors(data);
@@ -39,7 +45,7 @@ export const Doctors = ({ centerId }: Doctors) => {
 
   return (
     <div className="p-2 border border-gray-300 rounded-sm">
-      {doctors.map((d) => (
+      {doctors?.list.map((d) => (
         <DoctorCard key={d.id} doctor={d} />
       ))}
     </div>

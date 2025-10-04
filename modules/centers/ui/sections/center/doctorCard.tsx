@@ -7,20 +7,20 @@ import Link from "next/link";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { cn } from "@/lib/cn";
 
-import { IGetCenterDoctorsResponse } from "@/modules/centers/services/models/IGetCenterDoctorsResponse";
 import { Gender } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
+import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
 
 interface DoctorCardProps {
-  doctor: IGetCenterDoctorsResponse;
+  doctor: IGetCenterDoctorsResponse["list"][number];
 }
 
 export default function DoctorCard({ doctor }: DoctorCardProps) {
   const [openCenters, setOpenCenters] = useState<Record<string, boolean>>({});
   const [showFullBio, setShowFullBio] = useState(false);
 
-  const toggleCenter = (centerId: string) => {
-    setOpenCenters((prev) => ({ ...prev, [centerId]: !prev[centerId] }));
+  const toggleCenter = (id: number) => {
+    setOpenCenters((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const renderGender = (gender: Gender | null) => {
@@ -152,31 +152,9 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
 
         <div>
           <h4 className="font-medium text-gray-800 mb-1">مراکز:</h4>
-          <ul className="text-gray-600 space-y-2 max-h-32 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
-            {doctor.centers.map((c) => (
-              <li key={c.centerId}>
-                <button
-                  onClick={() => toggleCenter(c.centerId)}
-                  className="flex items-center gap-2 w-full text-right font-medium hover:text-gray-800"
-                >
-                  {c.name}
-                  {c.departments.length > 0 && (
-                    <ICONS.ChevronUp
-                      className={cn(
-                        "size-4 transition-transform duration-300",
-                        openCenters[c.centerId] && "rotate-180"
-                      )}
-                    />
-                  )}
-                </button>
-                {openCenters[c.centerId] && c.departments.length > 0 && (
-                  <ul className="list-disc list-inside text-xs text-gray-500 mt-1 ml-4 space-y-1">
-                    {c.departments.map((d) => (
-                      <li key={d.id}>{d.name}</li>
-                    ))}
-                  </ul>
-                )}
-              </li>
+          <ul className="list-disc list-inside text-xs text-gray-500 mt-1 ml-4 space-y-1">
+            {doctor.departments.map((d) => (
+              <li key={d.id}>{d.name}</li>
             ))}
           </ul>
         </div>

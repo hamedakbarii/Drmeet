@@ -10,7 +10,10 @@ interface BlogItemProps {
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
-    <div className="bg-gray-50 shadow-sm w-full sm:max-w-[280] rounded-xl overflow-hidden space-y-3 pb-2 h-[340px] relative">
+    <Link
+      href={`/blogs/${blog.id}`}
+      className="inline-block hover:shadow-lg transition-shadow duration-300 bg-gray-50 shadow-sm w-full sm:max-w-[280] rounded-xl overflow-hidden space-y-3 pb-2 h-[340px] relative"
+    >
       <div className="relative sm:w-[280px] h-44">
         <Image
           loading="eager"
@@ -36,15 +39,6 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
         </span>
         <p className="text-gray-500 text-ellipsis line-clamp-2">{blog.text}</p>
       </div>
-
-      <div className="text-left pl-5 absolute bottom-2.5 left-0.5">
-        <Link
-          href={`/blogs/${blog.id}`}
-          className="text-gray-700 hover:text-gray-600 transition-colors duration-300"
-        >
-          مشاهده
-        </Link>
-      </div>
-    </div>
+    </Link>
   );
 };

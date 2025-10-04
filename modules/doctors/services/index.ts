@@ -14,6 +14,7 @@ import { IGetDoctorNearestReserveTimeResponse } from "./models/IGetDoctorNearest
 import { IGetDoctorAvailableReserveTimesParams } from "./models/IGetDoctorAvailableReserveTimesParams";
 import { IGetDoctorAvailableReserveTimesResponse } from "./models/IGetDoctorAvailableReserveTimesResponse";
 import { ICreateReserveTimeBody } from "./models/ICreateReserveTimeBody";
+import { ICreateDoctorCommentBody } from "./models/ICreateDoctorCommentBody";
 
 const getDoctors = async (
   params: IGetDoctorsParams,
@@ -180,6 +181,29 @@ const createReserveTime = async (
   }
 };
 
+const createDoctorComment = async (
+  body: ICreateDoctorCommentBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorsComment/CreateCommentDoctor",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_COMMENT", error);
+  }
+};
+
 export {
   getDoctors,
   getDoctorFilters,
@@ -191,4 +215,5 @@ export {
   getDoctorNearestReserveTime,
   getDoctorAvailableReserveTimes,
   createReserveTime,
+  createDoctorComment,
 };

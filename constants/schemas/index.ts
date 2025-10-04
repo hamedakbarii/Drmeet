@@ -5,7 +5,6 @@ import { validateNationalCode } from "@/lib/validateNationalCode";
 import { phoneNumberValidator } from "@/lib/phoneNumberValidator";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
-import { Gender } from "../types";
 import { ShiftActivityStatus } from "../enums/shiftActivityStatus";
 import { PatientTypes } from "../enums/patientTypes";
 import { Status } from "../enums/status";
@@ -21,11 +20,28 @@ const TimeMomentStrict = z
     message: "زمان را انتخاب کنید",
   });
 
-const RespondCommentSchema = z.object({
-  message: z
-    .string()
-    .min(1, { message: "پاسخ خود را وارد کنید" })
-    .max(100, "پاسخ شما نباید بیشتر از 100 حرف باشد"),
+const CreateCommentSchema = z.object({
+  subject: z
+    .string({
+      message: "موضوع نظر خود را وارد کنید",
+    })
+    .min(1, {
+      message: "موضوع نظر خود را وارد کنید",
+    })
+    .max(50, `موضوع شما نباید بیشتر از ${toPersianDigits(50)} حرف باشد`),
+  text: z
+    .string({
+      message: "موضوع نظر خود را وارد کنید",
+    })
+    .min(1, {
+      message: "موضوع نظر خود را وارد کنید",
+    })
+    .max(100, `موضوع شما نباید بیشتر از ${toPersianDigits(100)} حرف باشد`),
+  score: z
+    .number({
+      message: "امتیاز خود را وارد ثبت کنید",
+    })
+    .max(5, `امتیاز نمی‌‌تواند بیشتر از ${toPersianDigits(5)} باشد`),
 });
 
 const LoginPatientSchema = z
@@ -490,6 +506,12 @@ const AddBlogSchema = z.object({
     })
     .min(1, "عنوان الزامیست")
     .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+  summaryText: z
+    .string({
+      message: "عنوان الزامیسیت",
+    })
+    .min(1, "عنوان الزامیست")
+    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
   text: z
     .string({
       message: "متن الزامیست",
@@ -626,7 +648,7 @@ const ReceiveTurnSchema = z.object({
     .nullable(),
 });
 
-const AddCenterServiceSchema = z.object({
+const AddCenterServiceByAdminSchema = z.object({
   name: z
     .string({
       message: "نام الزامیست",
@@ -637,6 +659,11 @@ const AddCenterServiceSchema = z.object({
 
 const CenterGeneralInfoSchema = z.object({
   faxNumber: z.string().optional(),
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(4, `نام باید حداقل ${(4).toLocaleString("fa-IR")} حرف باشد`),
   email: z.string().optional(),
   webSite: z.string().optional(),
   address: z.string().optional(),
@@ -770,8 +797,29 @@ const EditCitySchema = z.object({
     .min(1, "نام الزامیست"),
 });
 
+const AddDoctorToCenterSchema = z.object({
+  doctorId: z
+    .string({
+      message: "پزشک مورد نظر راانتخاب کنید",
+    })
+    .min(1, "پزشک مورد نظر راانتخاب کنید"),
+  departmentId: z
+    .number({
+      message: "بخش مورد نظر راانتخاب کنید",
+    })
+    .min(1, "بخش مورد نظر راانتخاب کنید"),
+});
+
+const EditDoctorToCenterSchema = z.object({
+  departmentId: z
+    .number({
+      message: "بخش مورد نظر راانتخاب کنید",
+    })
+    .min(1, "بخش مورد نظر راانتخاب کنید"),
+});
+
 export {
-  RespondCommentSchema,
+  CreateCommentSchema,
   LoginPatientSchema,
   LoginDoctorSchema,
   LoginCenterSchema,
@@ -791,7 +839,7 @@ export {
   EditDoctorProfileSchema,
   ReceiveTurnSchema,
   CenterRegisterSchema,
-  AddCenterServiceSchema,
+  AddCenterServiceByAdminSchema,
   CenterGeneralInfoSchema,
   CenterPictureSchema,
   AddDoctorTariffSchema,
@@ -801,4 +849,6 @@ export {
   AddProvinceSchema,
   AddCitySchema,
   EditCitySchema,
+  AddDoctorToCenterSchema,
+  EditDoctorToCenterSchema,
 };

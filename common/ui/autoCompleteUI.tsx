@@ -1,6 +1,13 @@
 "use client";
 
-import { Fragment, ReactNode, useCallback, useEffect, useState } from "react";
+import {
+  Fragment,
+  ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   Autocomplete,
   AutocompleteClasses,
@@ -14,6 +21,7 @@ import useDebounce from "@/hooks/useDebounce";
 import { TextFieldUI } from "./textFieldUI";
 import { IPagination, IReactFormHookProps } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
+import { throttle } from "lodash";
 
 export interface ICustomAutoCompleteOptions {
   value: string;
@@ -24,6 +32,12 @@ interface IApiResponse<TApi> {
   list: TApi[];
   pagination: IPagination;
 }
+
+type ILoadMoreParams = {
+  searchedValue?: string;
+  PageNumber: number;
+  PageSize: number;
+};
 
 export interface ICustomAutoCompleteProps<TApi, TOption>
   extends BaseTextFieldProps,
@@ -48,16 +62,8 @@ export interface ICustomAutoCompleteProps<TApi, TOption>
     options: TOption[],
     state: FilterOptionsState<TOption>
   ) => TOption[];
-  onSearch?: (
-    name?: string,
-    signal?: AbortSignal
-  ) => Promise<IApiResponse<TApi> | undefined>;
   onLoadMore?: (
-    params: {
-      Q?: string;
-      PageNumber: number;
-      PageSize: number;
-    },
+    params: ILoadMoreParams,
     signal?: AbortSignal
   ) => Promise<IApiResponse<TApi> | undefined>;
   pageSize?: number;
@@ -93,18 +99,19 @@ export const AutocompleteCustom = <
     onChange,
     filterOptions,
     onLoadMore,
-    onSearch,
     pageSize = 10,
     onTextFieldKeyDown,
     autoFocus,
   } = props;
+  const lastScrollTop = useRef(0);
 
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState(value ? value.label : "");
+  const [searchQuery, setSearchQuery] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
   const [totalPages, setTotalPages] = useState<number | null>(null);
 
   const { onSubmit: fetchPage, isPending: isFetchingMore } = useAbortableCall<
-    { Q?: string; PageNumber: number; PageSize: number },
+    ILoadMoreParams,
     IApiResponse<TApi> | undefined
   >(
     async (params, { signal }) => {
@@ -118,36 +125,35 @@ export const AutocompleteCustom = <
     (err) => console.error("Load more error:", err)
   );
 
-  const { onSubmit: fetchValue, isPending: isFetchingValue } = useAbortableCall<
-    { Q?: string },
-    IApiResponse<TApi> | undefined
-  >(
-    async ({ Q }, { signal }) => {
-      return onSearch?.(Q, signal);
-    },
-    (res) => {
-      if (res) {
-        setTotalPages(res.pagination.totalPages);
+  const handleScroll = useCallback(
+    throttle((listboxNode: HTMLUListElement | null) => {
+      if (!listboxNode) return;
+
+      const { scrollTop, clientHeight, scrollHeight } = listboxNode;
+
+      const isScrollingDown = scrollTop > lastScrollTop.current;
+      lastScrollTop.current = scrollTop;
+
+      if (!isScrollingDown) return;
+
+      if (isFetchingMore || (totalPages !== null && pageNumber >= totalPages)) {
+        return;
       }
-    },
-    (err) => console.error("Load more error:", err)
+
+      const isNearBottom = scrollTop + clientHeight >= scrollHeight - 50;
+
+      if (isNearBottom) {
+        const nextPage = pageNumber + 1;
+        setPageNumber(nextPage);
+        fetchPage({
+          searchedValue: inputValue || undefined,
+          PageNumber: nextPage,
+          PageSize: pageSize,
+        });
+      }
+    }, 300),
+    [isFetchingMore, totalPages, pageNumber, inputValue, fetchPage, pageSize]
   );
-
-  const debouncedValue = useDebounce(inputValue, 700);
-
-  useEffect(() => {
-    setPageNumber(1);
-    fetchValue({
-      Q: debouncedValue || undefined,
-    });
-  }, [debouncedValue]);
-
-  useEffect(() => {
-    fetchPage({
-      PageNumber: 1,
-      PageSize: pageSize,
-    });
-  }, []);
 
   const filter = (
     options: TOption[],
@@ -158,12 +164,36 @@ export const AutocompleteCustom = <
     );
   };
 
+  const debouncedValue = useDebounce(searchQuery, 700);
+
+  useEffect(() => {
+    setPageNumber(1);
+    fetchPage({
+      searchedValue: debouncedValue || undefined,
+      PageNumber: 1,
+      PageSize: pageSize,
+    });
+  }, [debouncedValue]);
+
+  useEffect(() => {
+    fetchPage({
+      PageNumber: 1,
+      PageSize: pageSize,
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      handleScroll.cancel?.();
+    };
+  }, [handleScroll]);
+
   return (
     <Autocomplete
       disabled={disabled}
       className={className}
       classes={classes}
-      loading={loading || isFetchingValue}
+      loading={loading}
       loadingText={<ICONS.Loader className="w-8 h-8 animate-spin mx-auto" />}
       fullWidth={fullWidth}
       popupIcon={popupIcon}
@@ -172,10 +202,14 @@ export const AutocompleteCustom = <
       filterOptions={filterOptions || filter}
       onChange={(_, newValue: TOption | null) => {
         onChange?.(newValue);
+        setInputValue(newValue?.label ?? "");
       }}
       inputValue={inputValue}
       onInputChange={(event, newInputValue, reason) => {
-        setInputValue(newInputValue);
+        if (reason === "input") {
+          setInputValue(newInputValue);
+          setSearchQuery(newInputValue);
+        }
       }}
       options={selectOption}
       getOptionLabel={(option) => option?.label ?? ""}
@@ -187,24 +221,8 @@ export const AutocompleteCustom = <
             maxHeight: 300,
             overflow: "auto",
           },
-          onScroll: (event) => {
-            const listboxNode = event.currentTarget;
-
-            if (isFetchingMore) return;
-            if (totalPages !== null && pageNumber >= totalPages) return;
-
-            if (
-              listboxNode.scrollTop + listboxNode.clientHeight >=
-              listboxNode.scrollHeight - 10
-            ) {
-              const nextPage = pageNumber + 1;
-              setPageNumber(nextPage);
-              fetchPage({
-                Q: inputValue || undefined,
-                PageNumber: nextPage,
-                PageSize: pageSize,
-              });
-            }
+          onScroll: (event: React.UIEvent<HTMLUListElement>) => {
+            handleScroll(event.currentTarget);
           },
         },
       }}

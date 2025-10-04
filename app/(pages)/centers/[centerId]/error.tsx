@@ -22,7 +22,7 @@ export default function Error({
   return (
     <div className="fixed w-full h-full flex flex-col items-center justify-center gap-2">
       <div className="flex items-center gap-3">
-        <p className="text-2xl text-rose-600">دکتر با مشخصات ارسالی یافت نشد</p>
+        <p className="text-2xl text-rose-600">مرکز با مشخصات ارسالی یافت نشد</p>
         <ICONS.ServerCrash className="size-10 text-rose-600" />
       </div>
 

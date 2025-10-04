@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { editCenterPicture } from "@/modules/dashboard/services";
-import { getUserDetail } from "@/common/services";
+import {
+  editCenterPicture,
+  getCenterPictures,
+} from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useConfirm } from "@/common/ui/confirmUI";
@@ -12,14 +14,14 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 import { AddCenterPicture } from "../../components/addCenterPicture";
-import { PictureItem } from "../../components/pictureItem";
+import { PictureItem, PictureItemSkeleton } from "../../components/pictureItem";
 
 import { User } from "@/constants/enums/user";
+import { IGetCenterPicturesResponse } from "@/modules/dashboard/services/models/IGetCenterPicturesResponse";
+import { getUserDetail } from "@/common/services";
 
-type ICenterPicture = {
+type ICenterPicture = IGetCenterPicturesResponse["user"]["picture"][number] & {
   id: number;
-  picture: string;
-  pictureType: string;
 };
 
 export const PictureForm = () => {
@@ -84,6 +86,27 @@ export const PictureForm = () => {
     });
   };
 
+  const { isPending: isLoadingPictures, onSubmit: loadCenterPictures } =
+    useAbortableCall(
+      async ({ signal }) => {
+        if (!userInfo || userInfo.userType !== User.Center) return;
+
+        const data = await getCenterPictures({ signal });
+        if (!data) return;
+
+        const { user } = data;
+        return user;
+      },
+      (user) => {
+        setProfilePicture(user.mainPicture);
+        setCenterPictures(
+          user.picture.map((p, index) => ({ ...p, id: index }))
+        );
+      },
+      (error) => console.log("ERROR_IN_LOADING_CENTER_PICTURES", error),
+      (isPending) => setIsLoading(isPending)
+    );
+
   const { onSubmit } = useAbortableCall(
     async ({ signal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
@@ -107,35 +130,23 @@ export const PictureForm = () => {
       if (!res) return;
 
       const { message } = res;
-      const userDetail = await getUserDetail();
-      if (!userDetail) return null;
-
-      const { data } = userDetail;
-
-      dispatchUserInfo(data);
 
       return message;
     },
-    (message) => {
+    async (message) => {
       if (typeof message === "string") toast.success(message);
+
+      const res = await getUserDetail();
+      if (!res || !res.data) return;
+
+      dispatchUserInfo(res.data);
     },
     (error) => console.log(error),
     (isPending) => setIsLoading(isPending)
   );
 
   useEffect(() => {
-    if (!userInfo || userInfo.userType !== User.Center) return;
-
-    const { user } = userInfo;
-    const pictures =
-      user.picture?.map((p, index) => ({
-        id: index,
-        picture: p.picture,
-        pictureType: p.pictureType,
-      })) || [];
-
-    setProfilePicture(user.mainPicture);
-    setCenterPictures(pictures);
+    loadCenterPictures();
   }, [userInfo]);
 
   if (userInfo?.userType !== User.Center) return;
@@ -145,17 +156,21 @@ export const PictureForm = () => {
       <div className="flex flex-wrap items-start gap-10 h-11/12 overflow-y-auto lg:overflow-visible">
         <AddCenterPicture onAdd={onAdd} disabled={isLoading} />
 
-        {centerPictures.map((p) => (
-          <PictureItem
-            key={p.id}
-            item={p}
-            disabled={isLoading}
-            profilePicture={profilePicture}
-            onDelete={onDelete}
-            onEdit={onEdit}
-            onSetAsProfile={onSetAsProfile}
-          />
-        ))}
+        {isLoadingPictures
+          ? Array.from({ length: 4 }).map((_, index) => (
+              <PictureItemSkeleton key={index} />
+            ))
+          : centerPictures.map((p) => (
+              <PictureItem
+                key={p.id}
+                item={p}
+                disabled={isLoading}
+                profilePicture={profilePicture}
+                onDelete={onDelete}
+                onEdit={onEdit}
+                onSetAsProfile={onSetAsProfile}
+              />
+            ))}
       </div>
 
       <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">

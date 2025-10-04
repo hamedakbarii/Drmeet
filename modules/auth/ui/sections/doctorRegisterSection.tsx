@@ -39,7 +39,7 @@ export const DoctorRegisterSection = () => {
         </div>
 
         <div className="space-y-3">
-          <p className="text-sm">
+          <p className="text-sm text-justify">
             با تأیید ایمیل خود، شما با&nbsp;
             <Link
               href="/terms"
@@ -50,7 +50,7 @@ export const DoctorRegisterSection = () => {
             &nbsp;ما را خوانده و متوجه شده‌اید.
           </p>
 
-          <div className="flex justify-between">
+          <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-3 sm:gap-0 mt-5">
             <div className="flex items-center gap-0.5 text-sm">
               <p>قبلاً حساب کاربری دارید.</p>
               <Link href="/login" className="text-primary hover:underline">

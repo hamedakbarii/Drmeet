@@ -13,6 +13,7 @@ import {
   PictureTypes,
   PictureTypesLabel,
 } from "@/constants/enums/pictureTypes";
+import { Skeleton } from "@mui/material";
 
 type Item = {
   id: number;
@@ -44,7 +45,7 @@ const PictureTypeOptions = [
   },
 ];
 
-export const PictureItem = ({
+const PictureItem = ({
   item,
   profilePicture,
   disabled,
@@ -71,7 +72,6 @@ export const PictureItem = ({
 
     return onSetAsProfile(null);
   };
-
 
   return (
     <div className="relative space-y-1 w-[280px] border border-gray-300 rounded-sm pb-1">
@@ -185,3 +185,14 @@ export const PictureItem = ({
     </div>
   );
 };
+
+const PictureItemSkeleton = () => (
+  <div className="relative space-y-1 w-[280px] border border-gray-300 rounded-sm pb-1">
+    <Skeleton variant="rectangular" className="!w-full !h-40" />
+    <div className="p-1">
+      <Skeleton variant="rectangular" className="!w-full !h-10 !rounded-sm" />
+    </div>
+  </div>
+);
+
+export { PictureItem, PictureItemSkeleton };

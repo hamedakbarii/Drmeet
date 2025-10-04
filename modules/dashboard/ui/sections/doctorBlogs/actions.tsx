@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import toast from "react-hot-toast";
 
 import { deleteBlog } from "../../../services";
@@ -11,22 +11,18 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 
 import { useDoctorBlogsCtx } from "../../context/doctorBlogs";
-import { AddBlog } from "./addBlog";
-import { EditBlog } from "./editBlog";
 
 import { ICONS } from "@/constants/icons";
 
 export const Actions = () => {
+  const router = useRouter();
+  const pathname = usePathname();
   const {
     states: { isLoading, selectedDoctorBlog },
     actions: { setSelectedDoctorBlog },
     handlers: { getBlogs },
   } = useDoctorBlogsCtx();
 
-  const [actions, setActions] = useState({
-    add: false,
-    edit: false,
-  });
   const confirm = useConfirm();
 
   const handleRemove = async () => {
@@ -51,7 +47,7 @@ export const Actions = () => {
       icon: (
         <ICONS.Add className={cn("size-5", !isLoading && "text-green-600")} />
       ),
-      onClick: () => setActions((prev) => ({ ...prev, add: true })),
+      onClick: () => router.push(`${pathname}/new`),
       disabled: isLoading,
     },
     {
@@ -64,7 +60,11 @@ export const Actions = () => {
           )}
         />
       ),
-      onClick: () => setActions((prev) => ({ ...prev, edit: true })),
+      onClick: () => {
+        if (!selectedDoctorBlog) return;
+
+        return router.push(`${pathname}/${selectedDoctorBlog.id}`);
+      },
       disabled: !selectedDoctorBlog || isLoading,
     },
     {
@@ -107,7 +107,7 @@ export const Actions = () => {
         </ButtonUI>
       ))}
 
-      {actions.add && (
+      {/* {actions.add && (
         <AddBlog
           onClose={() => {
             setActions((prev) => ({
@@ -129,7 +129,7 @@ export const Actions = () => {
             setSelectedDoctorBlog(null);
           }}
         />
-      )}
+      )} */}
     </div>
   );
 };

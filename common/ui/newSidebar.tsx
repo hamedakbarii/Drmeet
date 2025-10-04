@@ -13,6 +13,9 @@ import { SidebarItemProps } from "./sidebar";
 import { ICONS } from "@/constants/icons";
 
 import "./styles/sidebar.css";
+import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
+import { useAppCookieStore } from "../providers/cookieStoreProvider";
+import { useRouter } from "next/navigation";
 
 export const NewSidebar = ({
   routes,
@@ -28,7 +31,19 @@ export const NewSidebar = ({
     children?: SidebarItemProps[];
   }[];
 }) => {
+  const dispatchUserInfo = useAppLocalStorageStore((s) => s.dispatchUserInfo);
+  const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
+  const router = useRouter();
+
   const [isCollapsed, setIsCollapsed] = useState(false);
+
+  const handleLogout = async () => {
+    dispatchToken(null);
+    dispatchUserInfo(null);
+    dispatchUserType(null);
+
+    router.push("/");
+  };
 
   return (
     <aside
@@ -80,12 +95,12 @@ export const NewSidebar = ({
             </a>
           </li>
           <li className="nav-item">
-            <Link href="/" className="nav-link">
+            <button type="button" onClick={handleLogout} className="w-full cursor-pointer nav-link">
               <span>
                 <ICONS.LogOut className="size-5" />
               </span>
               <span className="nav-label">خروج</span>
-            </Link>
+            </button>
           </li>
         </ul>
       </nav>

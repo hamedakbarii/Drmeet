@@ -42,10 +42,7 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
               <span className="absolute bottom-0 right-1/5 translate-x-1/5 inline-block size-5 rounded-full bg-green-400" />
             </div>
             <div className="flex items-center justify-center">
-              <Stars
-                onUpdateRate={async () => {}}
-                defaultRate={doctor.score.average}
-              />
+              <Stars readOnly value={doctor.score.average} />
             </div>
           </div>
 

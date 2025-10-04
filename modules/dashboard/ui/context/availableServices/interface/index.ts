@@ -2,6 +2,7 @@ import { Status } from "@/constants/enums/status";
 import { IGetAvailableServiceByIdResponse } from "@/modules/dashboard/services/models/IGetAvailableServiceByIdResponse";
 import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
 import { Dispatch, SetStateAction } from "react";
+import { IGetCenterAvailableService } from "..";
 
 export interface ICtxValue {
   states: IStates;
@@ -13,9 +14,11 @@ type IStates = {
   isLoading: boolean;
   pageNumber: number;
   availableServicesList: IGetAvailableServicesResponse | null;
+  centerServicesList: IGetCenterAvailableService | null;
   availableService: IGetAvailableServiceByIdResponse | null;
   selectedAvailableService:
     | IGetAvailableServicesResponse["list"][number]
+    | IGetCenterAvailableService["list"][number]
     | null;
   title: string;
   status: Status;
@@ -25,7 +28,11 @@ type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
   setPageNumber: Dispatch<SetStateAction<number>>;
   setSelectedAvailableService: Dispatch<
-    SetStateAction<IGetAvailableServicesResponse["list"][number] | null>
+    SetStateAction<
+      | IGetAvailableServicesResponse["list"][number]
+      | IGetCenterAvailableService["list"][number]
+      | null
+    >
   >;
   setTitle: Dispatch<SetStateAction<string>>;
   setStatus: Dispatch<SetStateAction<Status>>;
@@ -33,8 +40,12 @@ type IActions = {
     SetStateAction<IGetAvailableServiceByIdResponse | null>
   >;
   setSelectedServices: Dispatch<SetStateAction<string[]>>;
+  setCenterServicesList: Dispatch<
+    SetStateAction<IGetCenterAvailableService | null>
+  >;
 };
 type IHandlers = {
-  getServices: (reset?: boolean) => Promise<void>;
+  getServicesByAdmin: (reset?: boolean) => Promise<void>;
+  getServicesByCenter: (reset?: boolean) => Promise<void>;
   getServiceById: () => Promise<void>;
 };

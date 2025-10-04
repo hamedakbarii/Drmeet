@@ -2,13 +2,15 @@ import Image from "next/image";
 import { Paper } from "@mui/material";
 
 import { getDoctorSliders } from "@/common/services";
-
 import { CarouselProvider } from "@/common/providers/carouselProvider";
 
+import { DoctorBanner } from "./doctorBanner";
+
+import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import "react-multi-carousel/lib/styles.css";
 
 interface DoctorSliderSectionProps {
-  doctorId: string;
+  doctor: IGetDoctorByIdResponse;
 }
 
 const responsive = {
@@ -31,19 +33,21 @@ const responsive = {
 };
 
 export const DoctorSliderSection = async ({
-  doctorId,
+  doctor,
 }: DoctorSliderSectionProps) => {
   const doctorSliders = await getDoctorSliders({
-    DoctorId: doctorId,
+    DoctorId: doctor.id,
     PageNumber: 1,
     PageSize: 3,
   });
 
-  if (!doctorSliders)
+  if (!doctorSliders || doctorSliders.list.length === 0)
     return (
-      <section className="w-full h-[300px] flex items-center justify-center border border-gray-300 rounded-md">
-        محل قرارگیری بنرهای پزشک
-      </section>
+      <DoctorBanner
+        fullName={doctor.fullName}
+        picture={doctor.picture}
+        expertise={doctor.expertiseName}
+      />
     );
 
   const doctorSlidesArray = doctorSliders.list.map((item) => ({

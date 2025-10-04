@@ -17,7 +17,7 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { useShiftsCtx } from "../../context/shifts";
+import { useDoctorShiftsCtx } from "../../context/shifts";
 
 import { WeekDaysLabel } from "@/constants/enums/weekDays";
 import { ShiftType, ShiftTypeLabel } from "@/constants/enums/shiftType";
@@ -54,7 +54,7 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
   const {
     states: { selectedShift },
     handlers: { getShifts },
-  } = useShiftsCtx();
+  } = useDoctorShiftsCtx();
   const {
     control,
     formState: { errors },
@@ -82,13 +82,12 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
       const res = await createDoctorShift(
         {
           ...values,
+          doctorId: userInfo.user.personalInfo.id,
           shiftType: selectedShift.shiftType,
           description: values.description ? values.description : undefined,
           dayOfWeek: selectedShift.dayOfWeek,
           startTime: timeToQueryString(values.startTime, false),
           endTime: timeToQueryString(values.endTime, false),
-          // TODO: Bind it with actual serviceId
-          serviceId: "68a18fd6a52d86697d57eef0",
         },
         {
           signal,
@@ -97,11 +96,15 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
       if (!res) return;
 
       const { message } = res;
-      toast.success(message);
-      getShifts();
+
+      return message;
+    },
+    async (message) => {
+      if (typeof message === "string") toast.success(message);
+
+      await getShifts();
       handleClose();
     },
-    () => {},
     (error) => console.log("ERROR_IN_SUBMITTING_ADD_DOCTOR_SHIFT", error)
   );
 

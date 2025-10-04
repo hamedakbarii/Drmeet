@@ -3,6 +3,7 @@ import { IGetAvailableServiceByIdResponse } from "@/modules/dashboard/services/m
 import { IGetInsuranceByIdResponse } from "@/modules/dashboard/services/models/IGetInsuranceByIdResponse";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
 import { Dispatch, RefObject, SetStateAction } from "react";
+import { ICenterInsuranceContracts } from "..";
 
 export interface ICtxValue {
   states: IStates;
@@ -19,6 +20,7 @@ type IStates = {
   title: string;
   isBaseInsurance: Status;
   selectedInsurances: string[];
+  centetInsuranceList: ICenterInsuranceContracts | null;
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -33,7 +35,11 @@ type IActions = {
   setSelectedInsurances: Dispatch<SetStateAction<string[]>>;
 };
 type IHandlers = {
-  getInsurancesList: (values: {
+  getInsurancesListByAdmin: (values: {
+    reset?: boolean;
+    isBaseInsuranceForce?: boolean;
+  }) => void;
+  getInsurancesListByCenter: (values: {
     reset?: boolean;
     isBaseInsuranceForce?: boolean;
   }) => void;

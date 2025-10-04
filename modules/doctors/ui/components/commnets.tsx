@@ -1,46 +1,58 @@
+import Link from "next/link";
 import Image from "next/image";
 
-import { wait } from "@/lib/wait";
+import { getLoggedInUserServer } from "@/app/_actions/getLoggedInUserServer";
+
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { CommentAction } from "./commentAction";
-import { AddComment } from "./addComment";
+import { AddDoctorComment } from "./addDoctorComment";
 
 import { doctorComments } from "@/constants/fakeData";
 import { ICONS } from "@/constants/icons";
 
 interface CommnetsProps {
-  id: string;
+  doctorId: string;
   headerTitle?: string;
   headerSubtitle?: string;
 }
 
-export const Commnets = ({
-  id,
+export const Commnets = async ({
+  doctorId,
   headerTitle,
   headerSubtitle,
 }: CommnetsProps) => {
-  const commnets = doctorComments.filter((c) => c.doctorId === +id);
-
-  const handleAddComment = async () => {
-    "use server";
-    await wait(2000);
-  };
+  const userToken = await getLoggedInUserServer();
+  const commnets = doctorComments.filter((c) => c.doctorId === +doctorId);
 
   return (
     <div className="space-y-4">
-      <div className="space-y-1">
-        {headerTitle && (
-          <p className="text-slate-700 font-semibold">{headerTitle}</p>
-        )}
-        {headerTitle && <p className="text-gray-400">{headerSubtitle}</p>}
+      <div className="relative space-y-1 z-0">
+        {!userToken && (
+          <div className="absolute size-full z-10 bg-white/30 backdrop-blur-xs flex flex-col items-center justify-center gap-10">
+            <p className="text-gray-600 text-xl">
+              برای ثبت نظر ابتدا باید وارد شوید
+            </p>
 
-        <AddComment
-          inputFieldLabel="نظر"
-          submitLabel="ارسال نظر"
-          multiline
-          rows={3}
-          apiCall={handleAddComment}
-        />
+            <Link href={`/login?redirectUrl=/doctors/${doctorId}`}>
+              <ButtonUI
+                className="!w-fit !text-base !px-6 !py-1.5"
+                color="primary"
+                endIcon={<ICONS.AuthCheck />}
+              >
+                ورود
+              </ButtonUI>
+            </Link>
+          </div>
+        )}
+        {headerTitle && (
+          <p className="text-slate-700 font-semibold pr-2">{headerTitle}</p>
+        )}
+        {headerTitle && <p className="text-gray-400 pr-2">{headerSubtitle}</p>}
+
+        <div className="px-2">
+          <AddDoctorComment doctorId={doctorId} />
+        </div>
       </div>
 
       <div className="space-y-4">

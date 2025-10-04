@@ -29,7 +29,12 @@ const InsurancesPage = async () => {
     redirect(referer);
   }
 
-  if (userType !== User.Admin) return <p className="flex justify-center items-center w-full h-11/12">شما به این بخش دسترسی ندارید</p>;
+  if (![User.Admin, User.Center].includes(userType))
+    return (
+      <p className="flex justify-center items-center w-full h-11/12">
+        شما به این بخش دسترسی ندارید
+      </p>
+    );
 
   return <InsurancesView />;
 };

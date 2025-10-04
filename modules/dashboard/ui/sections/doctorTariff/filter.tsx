@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import { getDoctorsSelectList } from "@/modules/doctors/services";
+import { getCenterDoctors } from "@/common/services";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
@@ -11,6 +12,8 @@ import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
 import { ICONS } from "@/constants/icons";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { ISelectListParams } from "@/constants/types";
+import { User } from "@/constants/enums/user";
 
 export const Filter = () => {
   const {
@@ -18,8 +21,8 @@ export const Filter = () => {
     actions: { setDoctor },
     handlers: { getTariffs },
   } = useDoctorTariffsCtx();
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
-  const [isFetching, setIsFetching] = useState(false);
   const [doctorsList, setDoctorsList] = useState<ICustomAutoCompleteOptions[]>(
     []
   );
@@ -31,31 +34,42 @@ export const Filter = () => {
     await getTariffs();
   };
 
-  const onSearch = async (Q?: string, signal?: AbortSignal) => {
+  const loadCenterDoctors = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
     try {
-      setIsFetching(true);
-      const res = await getDoctorsSelectList({ Q }, { signal });
-      if (!res || !res.data) return;
+      if (!userInfo || User.Center !== userInfo.userType) {
+        console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        );
+        return;
+      }
 
-      const { list } = res.data;
+      const data = await getCenterDoctors(
+        {
+          CenterId: userInfo.user.id,
+          Title: params.searchedValue,
+          PageNumber: params.PageNumber,
+          PageSize: params.PageSize,
+        },
+        { signal }
+      );
+      if (!data) return;
 
-      const options = list.map((item) => ({
+      const options = data.list.map((item) => ({
         label: item.fullName,
         value: item.id,
       }));
-      setDoctorsList(options);
+      setDoctorsList((prev) =>
+        params.PageNumber === 1 ? options : [...prev, ...options]
+      );
 
-      return res.data;
+      return data;
     } catch (error) {
       console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
-    } finally {
-      setIsFetching(false);
     }
   };
-
-  useEffect(() => {
-    onSearch();
-  }, []);
 
   return (
     <form
@@ -63,13 +77,13 @@ export const Filter = () => {
       className="w-full flex items-start gap-2 sm:max-w-sm"
     >
       <AutocompleteCustom
-        disabled={isFetching || isLoading}
+        disabled={isLoading}
         label="پزشک"
         fullWidth
         selectOption={doctorsList}
+        onLoadMore={loadCenterDoctors}
         value={doctor}
         onChange={setDoctor}
-        onSearch={onSearch}
       />
 
       <ButtonUI

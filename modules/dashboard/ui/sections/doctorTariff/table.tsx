@@ -49,8 +49,8 @@ export const Table = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      loading={isLoading}
       columns={columns}
       data={doctorTariffsList?.list || []}
       pageNumber={doctorTariffsList?.pagination.pageNumber}

@@ -1,8 +1,14 @@
 "use client";
 
-import { createContext, useContext, useRef, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
-import { getInsuranceById, getInsurances } from "@/modules/dashboard/services";
+import {
+  getCenterInsuranceContracts,
+  getCenterSupplementInsuranceContracts,
+  getInsuranceById,
+  getInsurances,
+} from "@/modules/dashboard/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
@@ -11,7 +17,10 @@ import { Status } from "@/constants/enums/status";
 import { ICtxValue } from "./interface";
 import { IGetInsuranceByIdResponse } from "@/modules/dashboard/services/models/IGetInsuranceByIdResponse";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { IGetCenterInsuranceContractsResponse } from "@/modules/dashboard/services/models/IGetCenterInsuranceContractsResponse";
+import { IGetCenterSupplementInsuranceContractsResponse } from "@/modules/dashboard/services/models/IGetCenterSupplementInsuranceContractsResponse";
+
+type ICenterInsuranceContracts = IGetCenterInsuranceContractsResponse["user"];
 
 const InsurancesCtx = createContext<ICtxValue | null>(null);
 
@@ -24,6 +33,8 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
   const [insurance, setInsurance] = useState<IGetInsuranceByIdResponse | null>(
     null
   );
+  const [centetInsuranceList, setCentetInsuranceList] =
+    useState<ICenterInsuranceContracts | null>(null);
   const [selectedInsurance, setSelectedInsurance] = useState<
     IGetInsurancesResponse["list"][number] | null
   >(null);
@@ -32,18 +43,18 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
   const [isBaseInsurance, setIsBaseInsurance] = useState<Status>(Status.Active);
   const [pageNumber, setPageNumber] = useState(1);
 
-  const { onSubmit: getInsurancesList } = useAbortableCall<
+  const { onSubmit: getInsurancesListByAdmin } = useAbortableCall<
     { reset?: boolean; isBaseInsuranceForce?: boolean },
     void | IGetInsurancesResponse | null
   >(
     async ({ reset, isBaseInsuranceForce }, { signal }) => {
-      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType))
-        return console.error(
+      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType)) {
+        console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
+        return null;
+      }
 
-      setInsurancesList(null);
-      setIsLoading(true);
       setSelectedInsurance(null);
       if (reset) {
         setTitle("");
@@ -66,6 +77,63 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
       if (!result) return;
 
       setInsurancesList(result);
+    },
+    (error) => console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error),
+    (isPending) => setIsLoading(isPending)
+  );
+
+  const { onSubmit: getInsurancesListByCenter } = useAbortableCall<
+    { reset?: boolean },
+    | void
+    | IGetCenterSupplementInsuranceContractsResponse
+    | IGetCenterInsuranceContractsResponse
+    | null
+  >(
+    async ({ reset }, { signal }) => {
+      if (!userInfo || User.Center !== userInfo.userType) {
+        console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        );
+        return null;
+      }
+
+      setSelectedInsurance(null);
+      if (reset) {
+        setTitle("");
+        setIsBaseInsurance(Status.Active);
+      }
+
+      if (isBaseInsurance === Status.Active || reset) {
+        const data = await getCenterInsuranceContracts(
+          {
+            Title: reset ? undefined : !!title ? title : undefined,
+            PageNumber: pageNumber,
+            PageSize: 10,
+          },
+          { signal }
+        );
+
+        return data;
+      }
+      if (isBaseInsurance === Status.DeActive) {
+        const data = await getCenterSupplementInsuranceContracts(
+          {
+            Title: reset ? undefined : !!title ? title : undefined,
+            PageNumber: pageNumber,
+            PageSize: 10,
+          },
+          { signal }
+        );
+
+        return data;
+      }
+    },
+    (result) => {
+      if (!result) return;
+
+      const centerInsurances = result.user;
+      setCentetInsuranceList(centerInsurances);
+      setSelectedInsurances(centerInsurances.list.map((c) => c.id));
     },
     (error) => console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error),
     (isPending) => setIsLoading(isPending)
@@ -104,6 +172,7 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
       title,
       isBaseInsurance,
       selectedInsurances,
+      centetInsuranceList,
     },
     actions: {
       setIsLoading,
@@ -116,7 +185,8 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedInsurances,
     },
     handlers: {
-      getInsurancesList,
+      getInsurancesListByAdmin,
+      getInsurancesListByCenter,
       getInsurance,
     },
   };
@@ -126,4 +196,4 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
 
 const useInsurancesCtx = () => useContext(InsurancesCtx)!;
 
-export { InsurancesProvider, useInsurancesCtx };
+export { InsurancesProvider, useInsurancesCtx, type ICenterInsuranceContracts };

@@ -1,5 +1,6 @@
 export interface IEditCenterGeneralInfoBody {
   centerId: string;
+  name: string;
   faxNumber?: string;
   email?: string;
   webSite?: string;

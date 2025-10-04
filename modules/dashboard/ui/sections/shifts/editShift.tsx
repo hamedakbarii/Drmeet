@@ -17,7 +17,7 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { useShiftsCtx } from "../../context/shifts";
+import { useDoctorShiftsCtx } from "../../context/shifts";
 
 import { WeekDaysLabel } from "@/constants/enums/weekDays";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
@@ -25,7 +25,7 @@ import { AddShiftSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 import { ShiftTypeLabel } from "@/constants/enums/shiftType";
 
-interface AddShiftProps {
+interface EditShiftProps {
   onClose: () => void;
 }
 
@@ -40,12 +40,12 @@ const shiftActivityStatusOptions = [
   },
 ];
 
-export const EditShift = ({ onClose }: AddShiftProps) => {
+export const EditShift = ({ onClose }: EditShiftProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedShift },
     handlers: { getShifts },
-  } = useShiftsCtx();
+  } = useDoctorShiftsCtx();
 
   const {
     control,
@@ -87,8 +87,6 @@ export const EditShift = ({ onClose }: AddShiftProps) => {
             endTime: timeToQueryString(values.endTime, false),
             description: values.description ? values.description : undefined,
             dayOfWeek: selectedShift.dayOfWeek,
-            // TODO: Bind it with actual serviceId
-            serviceId: "68a18fd6a52d86697d57eef0",
           },
           {
             signal,

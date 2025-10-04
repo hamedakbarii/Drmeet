@@ -13,7 +13,11 @@ export const CenterBanner = ({ name, picture }: CenterBannerProps) => {
             priority
             loading="eager"
             fill
-            src={picture ? "data:image/png;base64," + picture : ""}
+            src={
+              picture
+                ? "data:image/png;base64," + picture
+                : "/images/noProfile.png"
+            }
             alt="docPic"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />

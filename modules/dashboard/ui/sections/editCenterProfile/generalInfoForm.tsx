@@ -10,6 +10,8 @@ import toast from "react-hot-toast";
 import _ from "lodash";
 
 import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
+import { editCenterGeneralInfo } from "@/modules/dashboard/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { numberCheck } from "@/lib/numberCheck";
 import { getUserDetail } from "@/common/services";
@@ -19,8 +21,6 @@ import { DatePickerUI } from "@/common/ui/datePickerUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
-import { editCenterGeneralInfo } from "@/modules/dashboard/services";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { CenterGeneralInfoSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
@@ -41,6 +41,7 @@ export const GeneralInfoForm = () => {
   } = useForm<z.infer<typeof CenterGeneralInfoSchema>>({
     defaultValues: {
       address: "",
+      name:"",
       bio: "",
       description: "",
       email: "",
@@ -55,10 +56,7 @@ export const GeneralInfoForm = () => {
   const router = useRouter();
 
   const { onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof CenterGeneralInfoSchema>,
-      { signal }
-    ) => {
+    async (values: z.infer<typeof CenterGeneralInfoSchema>, { signal }) => {
       if (!userInfo || userInfo.userType !== User.Center)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
@@ -78,6 +76,7 @@ export const GeneralInfoForm = () => {
       const res = await editCenterGeneralInfo(
         {
           centerId: userInfo.user.id,
+          name:values.name,
           address: values.address ? values.address : undefined,
           bio: values.bio ? values.bio : undefined,
           description: values.description ? values.description : undefined,
@@ -116,6 +115,7 @@ export const GeneralInfoForm = () => {
 
     const { user } = userInfo;
     setValue("address", user.address || "");
+    setValue("name", user.name || "");
     setValue("bio", user.bio || "");
     setValue("description", user.description || "");
     setValue("email", user.email || "");
@@ -147,12 +147,45 @@ export const GeneralInfoForm = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <Controller
           control={control}
+          name="name"
+          render={({ field }) => (
+            <TextFieldUI
+              {...field}
+              disabled={isLoading}
+              label="نام مرکز"
+              onChange={(v) => numberCheck(v, field.onChange)}
+            />
+          )}
+        />
+        <Controller
+          control={control}
           name="faxNumber"
           render={({ field }) => (
             <TextFieldUI
               {...field}
               disabled={isLoading}
               label="شماره فکس"
+              onChange={(v) => numberCheck(v, field.onChange)}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="phoneNumber"
+          render={({ field }) => (
+            <TextFieldUI {...field} disabled={isLoading} label="موبایل" />
+          )}
+        />
+        <Controller
+          control={control}
+          name="phone"
+          render={({ field }) => (
+            <TextFieldUI
+              {...field}
+              label="تلفن"
+              inputProps={{
+                maxLength: 11,
+              }}
               onChange={(v) => numberCheck(v, field.onChange)}
             />
           )}
@@ -178,13 +211,7 @@ export const GeneralInfoForm = () => {
             <TextFieldUI {...field} disabled={isLoading} label="آدرس" />
           )}
         />
-        <Controller
-          control={control}
-          name="phoneNumber"
-          render={({ field }) => (
-            <TextFieldUI {...field} disabled={isLoading} label="موبایل" />
-          )}
-        />
+
         <Controller
           control={control}
           name="dateOfEstablishment"
@@ -195,21 +222,7 @@ export const GeneralInfoForm = () => {
               fullWidth
               mode="single"
               maximumDate={today}
-              placeholder="تاریخ استقرار"
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="phone"
-          render={({ field }) => (
-            <TextFieldUI
-              {...field}
-              label="تلفن"
-              inputProps={{
-                maxLength: 11,
-              }}
-              onChange={(v) => numberCheck(v, field.onChange)}
+              placeholder="تاریخ تاسیس"
             />
           )}
         />

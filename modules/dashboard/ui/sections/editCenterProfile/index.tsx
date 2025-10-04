@@ -4,14 +4,8 @@ import { Tab, Tabs } from "@mui/material";
 
 import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 import { GeneralInfoForm } from "./generalInfoForm";
-import { ServicesForm } from "./servicesForm";
-import { DepartmentForm } from "./departmentForm";
 import { PictureForm } from "./pictureForm";
 import { LocationForm } from "./locationForm";
-import { AvailableServicesProvider } from "../../context/availableServices";
-import { InsurancesProvider } from "../../context/insurances";
-import { InsuranceForm } from "./insuranceForm";
-import { SupplementalInsuranceForm } from "./supplementalInsuranceForm";
 
 import { CenterProfile } from "@/constants/enums/centerProfile";
 
@@ -31,30 +25,6 @@ export const EditCenterProfileSection = () => {
 
       case CenterProfile.Location:
         return <LocationForm />;
-
-      case CenterProfile.Department:
-        return <DepartmentForm />;
-
-      case CenterProfile.Insurances:
-        return (
-          <InsurancesProvider>
-            <InsuranceForm />
-          </InsurancesProvider>
-        );
-
-      case CenterProfile.SupplementInsurances:
-        return (
-          <InsurancesProvider>
-            <SupplementalInsuranceForm />
-          </InsurancesProvider>
-        );
-
-      case CenterProfile.Services:
-        return (
-          <AvailableServicesProvider>
-            <ServicesForm />
-          </AvailableServicesProvider>
-        );
 
       default:
         return (
@@ -100,21 +70,6 @@ export const EditCenterProfileSection = () => {
           disabled={isLoading}
           label="بخش"
           value={CenterProfile.Department}
-        />
-        <Tab
-          disabled={isLoading}
-          label="بیمه"
-          value={CenterProfile.Insurances}
-        />
-        <Tab
-          disabled={isLoading}
-          label="بیمه تکمیلی"
-          value={CenterProfile.SupplementInsurances}
-        />
-        <Tab
-          disabled={isLoading}
-          label="خدمات"
-          value={CenterProfile.Services}
         />
         <Tab
           disabled={isLoading}

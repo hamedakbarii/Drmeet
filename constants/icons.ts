@@ -94,6 +94,8 @@ import {
   Building2,
   Puzzle,
   Type,
+  Stethoscope,
+  Building,
 } from "lucide-react";
 
 export const ICONS = {
@@ -192,4 +194,6 @@ export const ICONS = {
   City: Building2,
   Province: Puzzle,
   Type,
+  Doctor: Stethoscope,
+  Departments: Building,
 };

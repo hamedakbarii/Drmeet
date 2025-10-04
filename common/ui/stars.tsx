@@ -1,54 +1,80 @@
 "use client";
 
 import { useOptimistic } from "react";
-import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { ICONS } from "@/constants/icons";
+import { cn } from "@/lib/cn";
 
 interface StarsProps {
-  defaultRate: number;
-  onUpdateRate: (rate: number, signal: AbortSignal) => Promise<void>;
+  disabled?: boolean;
+  readOnly?: boolean;
+  value: number;
+  className?: string;
+  onChange?: (rate: number, signal: AbortSignal) => Promise<void> | void;
 }
 
-export const Stars = ({ defaultRate, onUpdateRate }: StarsProps) => {
+export const Stars = ({
+  value,
+  disabled,
+  readOnly,
+  className,
+  onChange,
+}: StarsProps) => {
   const [currentRate, updateRate] = useOptimistic(
-    defaultRate,
+    value,
     (state, action: number) => action
   );
 
   const { isPending, onSubmit: handleRate } = useAbortableCall(
     async (rate: number, { signal }) => {
-      if (rate !== currentRate) updateRate(rate);
-      else updateRate(0);
+      const newRate = rate !== currentRate ? rate : 0;
 
-      await onUpdateRate(rate, signal);
+      updateRate(newRate);
+      await onChange?.(newRate, signal);
     }
   );
 
-  return Array.from({ length: 5 }).map((_, index) => {
-    const rate = index + 1;
-    return (
-      <button
-        key={index}
-        disabled={isPending}
-        className="disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer text-gray-600/70 hover:text-gray-600"
-      >
-        <input
-          disabled={isPending}
-          type="radio"
-          name="rate"
-          value={rate}
-          className="hidden"
-        />
-
-        <ICONS.Star
-          size={18}
-          fill={rate <= currentRate ? "#fff700" : "#FFFFFF"}
-          onClick={() => handleRate(rate)}
-        />
-      </button>
+  if (readOnly && onChange)
+    console.warn(
+      "When component is readOnly you can't have interactivity(if want to be interactive remove the readOnly prop) and vice versa."
     );
-  });
+
+  return (
+    <div className={cn("", className)}>
+      {Array.from({ length: 5 }).map((_, index) => {
+        const rate = index + 1;
+        return (
+          <button
+            key={index}
+            type="button"
+            aria-label="rate-button"
+            disabled={isPending || disabled}
+            className={cn(
+              "disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer text-gray-600/70 hover:text-gray-600",
+              readOnly && "text-gray-600 cursor-default"
+            )}
+            onClick={() => {
+              if (readOnly) return;
+              handleRate(rate);
+            }}
+          >
+            <input
+              disabled={isPending || disabled}
+              type="radio"
+              name="rate"
+              value={rate}
+              className="hidden"
+            />
+
+            <ICONS.Star
+              size={18}
+              fill={rate <= currentRate ? "#fff700" : "#FFFFFF"}
+            />
+          </button>
+        );
+      })}
+    </div>
+  );
 };

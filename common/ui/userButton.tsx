@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "@mui/material";
+import { useRouter } from "next/navigation";
 
 import { cn } from "@/lib/cn";
 
@@ -13,6 +14,7 @@ import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums/user";
 
 export const UserButton = () => {
+  const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
 
@@ -23,6 +25,8 @@ export const UserButton = () => {
     dispatchToken(null);
     dispatchUserInfo(null);
     dispatchUserType(null);
+
+    router.refresh();
   };
 
   useEffect(() => {
@@ -49,8 +53,10 @@ export const UserButton = () => {
         return userInfo.user.personalInfo.picture;
       case User.Patient:
         return userInfo.user.personalInfo.picture;
+      // TODO: Add mainPicture
       case User.Center:
-        return userInfo.user.mainPicture;
+        return "";
+      // return userInfo.user.mainPicture;
     }
   }, [userInfo]);
 

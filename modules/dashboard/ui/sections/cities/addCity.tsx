@@ -56,7 +56,7 @@ export const AddCity = ({ onClose }: AddCityProps) => {
     // TODO: Use selectList API
     const data = await getIranProvinces(
       {
-        Title: params.Q,
+        Title: params.searchedValue,
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
@@ -71,17 +71,17 @@ export const AddCity = ({ onClose }: AddCityProps) => {
       value: item.id,
     }));
 
-    if (!params.Q) setProvincesOptions([...provincesOptions, ...newOptions]);
+    if (!params.searchedValue) setProvincesOptions([...provincesOptions, ...newOptions]);
     else setProvincesOptions(newOptions);
 
     return data;
   };
 
-  const handleSearch = async (Q?: string, signal?: AbortSignal) => {
+  const handleSearch = async (searchedValue?: string, signal?: AbortSignal) => {
     // TODO: Use selectList API
     const data = await getIranProvinces(
       {
-        Title: Q,
+        Title: searchedValue,
         PageNumber: 1,
         PageSize: 10,
       },
@@ -141,7 +141,6 @@ export const AddCity = ({ onClose }: AddCityProps) => {
                 }
                 onChange={(o) => field.onChange(o ? o.value : "")}
                 onLoadMore={handleLoadMore}
-                onSearch={handleSearch}
               />
             )}
           />

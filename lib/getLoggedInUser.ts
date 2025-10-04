@@ -10,6 +10,6 @@ export const getLoggedInUser = async () => {
     return token;
   } catch (error) {
     console.log(error);
-    return null;
+    return null
   }
 };

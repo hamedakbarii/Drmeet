@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Box, Divider, Drawer, List, useMediaQuery } from "@mui/material";
 
 import { cn } from "@/lib/cn";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 
@@ -14,7 +15,11 @@ import { ICONS } from "@/constants/icons";
 import { DashboardRoutes } from "@/constants/routes";
 
 export const NavbarMobile = () => {
-  const userType = useAppCookieStore((s) => s.userType);
+  const { userType, dispatchToken, dispatchUserType } = useAppCookieStore(
+    (s) => s
+  );
+  const dispatchUserInfo = useAppLocalStorageStore((s) => s.dispatchUserInfo);
+  const router = useRouter();
   const largeScreen = useMediaQuery("(min-width:1024px)");
   const pathname = usePathname();
 
@@ -22,6 +27,14 @@ export const NavbarMobile = () => {
 
   const toggleDrawer = (newOpen: boolean) => {
     setOpen(newOpen);
+  };
+
+  const handleLogout = async () => {
+    dispatchToken(null);
+    dispatchUserInfo(null);
+    dispatchUserType(null);
+
+    router.push("/");
   };
 
   useEffect(() => {
@@ -72,12 +85,16 @@ export const NavbarMobile = () => {
           </Link>
         ))}
         <hr className="text-gray-300" />
-        <Link href="/">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="cursor-pointer hover:bg-blue-50 text-gray-600 w-full"
+        >
           <li className="relative flex items-center py-2 px-3 my-1 font-semibold rounded-md cursor-pointer transition-colors group">
             <ICONS.LogOut size={20} />
             <span className="overflow-hidden transition-all">خروج</span>
           </li>
-        </Link>
+        </button>
       </List>
     </Box>
   );
