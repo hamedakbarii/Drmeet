@@ -544,6 +544,12 @@ const EditBlogSchema = z.object({
     })
     .min(1, "عنوان الزامیست")
     .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+  summaryText: z
+    .string({
+      message: "عنوان الزامیسیت",
+    })
+    .min(1, "عنوان الزامیست")
+    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
   text: z
     .string({
       message: "متن الزامیست",

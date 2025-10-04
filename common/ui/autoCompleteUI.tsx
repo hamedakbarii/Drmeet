@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { throttle } from "lodash";
 import {
   Autocomplete,
   AutocompleteClasses,
@@ -21,7 +22,6 @@ import useDebounce from "@/hooks/useDebounce";
 import { TextFieldUI } from "./textFieldUI";
 import { IPagination, IReactFormHookProps } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
-import { throttle } from "lodash";
 
 export interface ICustomAutoCompleteOptions {
   value: string;
@@ -188,12 +188,14 @@ export const AutocompleteCustom = <
     };
   }, [handleScroll]);
 
+  const isLoading = pageNumber === 1 ? isFetchingMore : loading;
+
   return (
     <Autocomplete
       disabled={disabled}
       className={className}
       classes={classes}
-      loading={loading}
+      loading={isLoading}
       loadingText={<ICONS.Loader className="w-8 h-8 animate-spin mx-auto" />}
       fullWidth={fullWidth}
       popupIcon={popupIcon}

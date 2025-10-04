@@ -1713,6 +1713,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1726,6 +1727,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1739,6 +1741,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1752,6 +1755,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1765,6 +1769,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1778,6 +1783,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1791,6 +1797,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1804,6 +1811,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1817,6 +1825,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",
@@ -1830,6 +1839,7 @@ const blogsList: IGetBlogsResponse = {
       tags: "پزشکی,علمی,دلنوشته",
       createDate: new Date().toISOString(),
       imagePath: "/images/mountain.jpg",
+      summaryText:'',
       author: {
         countOfBlog: 1,
         name: "علی پروین",

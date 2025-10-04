@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 
+import { ICONS } from "@/constants/icons";
+
 interface RichTextEditorProps {
   value: string;
   onChange: (v: string) => void;
@@ -19,22 +21,31 @@ export default function RichTextEditor({
     if (!isMounted) return setIsMounted(true);
   }, []);
 
-  if (!isMounted) return null;
+  if (!isMounted)
+    return (
+      <div className="flex h-[300px] w-full items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-50">
+        <ICONS.Loader className="size-5 animate-spin text-gray-500" />
+        <p className="text-gray-600 text-sm">در حال آماده‌سازی ویرایشگر...</p>
+      </div>
+    );
 
   // TODO: Modify the fonts
   return (
     <Editor
+      scriptLoading={{
+        async: true,
+      }}
       apiKey={process.env.NEXT_PUBLIC_TINY_MCE_API_KEY}
       onInit={(_evt, editor) => (editorRef.current = editor)}
-      initialValue={value}
+      value={value}
       init={{
         height: "100%",
-        minHeight: "100%",
-        maxHeight: "100%",
+        width: "100%",
         language: "fa",
         promotion: false,
         onboarding: false,
         help_tabs: ["shortcuts", "keyboardnav"],
+        // inline_styles: true,
         plugins: [
           "preview",
           "importcss",
@@ -63,6 +74,7 @@ export default function RichTextEditor({
           "help",
           "quickbars",
           "emoticons",
+          "inlinecss",
         ],
         toolbar:
           "undo redo | blocks fontfamily fontsize | " +

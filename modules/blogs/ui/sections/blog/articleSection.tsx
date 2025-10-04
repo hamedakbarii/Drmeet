@@ -8,6 +8,7 @@ import {
 } from "@/lib/dateTimeHelper";
 
 import { ShareButtonUI } from "@/common/ui/shareButtonUI";
+import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { IGetBlogByIdResponse } from "@/modules/blogs/services/models/IGetBlogByIdResponse";
 import { ICONS } from "@/constants/icons";
@@ -38,13 +39,15 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
 
           <p className="text-gray-600 mr-3">{blog.author.name}</p>
 
-          <div className="flex items-center mr-auto ml-4 gap-1 text-gray-500">
-            <ICONS.Clock className="size-4.5" />
+          <div className="flex items-center gap-1.5 mr-auto ml-4 text-gray-500">
+            <TooltipUI title="تاریخ انتشار">
+              <ICONS.Clock className="size-4.5" />
+            </TooltipUI>
             <span>{ToShamsiDate(blog.createDate, "date-time")}</span>
           </div>
         </div>
 
-        <p className="text-gray-600">
+        <p className="text-gray-600 space-x-2">
           {`زمان مورد نیاز برای مطالعه: ${toPersianTimes(
             blog?.readTime || "5:23",
             true
@@ -67,7 +70,12 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
         />
       </figure>
 
-      <p className="text-justify text-lg">{blog.text}</p>
+      <p
+        dangerouslySetInnerHTML={{
+          __html: blog.text,
+        }}
+        className="text-justify text-lg"
+      />
 
       <div
         className={cn(

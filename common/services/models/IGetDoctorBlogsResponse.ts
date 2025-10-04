@@ -8,6 +8,7 @@ export interface IGetDoctorBlogsResponse {
 type IList = {
   id: string;
   title: string;
+  summaryText: string;
   text: string;
   imagePath: string | null;
   author: IAuthor;

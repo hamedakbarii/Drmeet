@@ -47,7 +47,7 @@ export const DepartmentButton = ({
         className="!bg-transparent !border-none !min-w-fit !shadow-none"
         onClick={handleClick}
       >
-        <ICONS.Departments className="text-secondary" />
+        <ICONS.Departments className="text-secondary hover:text-secondary/50 transition-colors duration-300" />
       </ButtonUI>
       <Popover
         id={id}
@@ -89,9 +89,9 @@ export const DepartmentButton = ({
                       e.stopPropagation();
                       await handleRemove(d.id);
                     }}
-                    className="!min-w-[50px]"
+                    className="!min-w-[45px]"
                   >
-                    <ICONS.Remove className="size-5" />
+                    <ICONS.Remove className="size-4.5" />
                   </ButtonUI>
                 </TooltipUI>
               </div>

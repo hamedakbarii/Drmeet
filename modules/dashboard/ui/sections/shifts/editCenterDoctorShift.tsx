@@ -56,6 +56,7 @@ export const EditCenterDoctorShift = ({
     formState: { errors },
     handleSubmit,
     reset,
+    watch,
   } = useForm<z.infer<typeof AddShiftSchema>>({
     defaultValues: {
       startTime: moment(selectedShift!.startTime, "HH:mm"),

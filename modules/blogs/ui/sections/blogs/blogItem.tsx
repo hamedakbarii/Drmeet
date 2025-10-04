@@ -12,7 +12,7 @@ interface BlogItemProps {
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full max-w-xs sm:max-w-sm mx-auto sm:mx-0">
+    <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-fit max-w-xs sm:max-w-sm mx-auto sm:mx-0">
       <div className="relative w-full h-58">
         <Image
           fill
@@ -28,7 +28,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
       <div className="space-y-2 p-3">
         <p className="text-lg md:text-2xl">{blog.title || "Test"}</p>
         <p className="text-base md:text-sm line-clamp-1 text-justify">
-          {blog.text}
+          {blog.summaryText}
         </p>
       </div>
 

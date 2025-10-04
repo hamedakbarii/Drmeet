@@ -1,0 +1,269 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
+import { z } from "zod";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ErrorMessage } from "@hookform/error-message";
+import toast from "react-hot-toast";
+import { Skeleton } from "@mui/material";
+
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { editBlog } from "../../../services";
+
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
+  loading: () => (
+    <p className="w-full h-full flex items-center justify-center gap-2">
+      درحال آماده سازی ادیتور
+      <ICONS.Loader className="size-5 animate-spin" />
+    </p>
+  ),
+});
+import { TagInputUI } from "@/common/ui/tagInputUI";
+
+import { EditBlogSchema } from "@/constants/schemas";
+import { User } from "@/constants/enums/user";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { ICONS } from "@/constants/icons";
+import { IGetBlogByIdResponse } from "@/modules/blogs/services/models/IGetBlogByIdResponse";
+
+interface EditBlogSectionProps {
+  blog: IGetBlogByIdResponse;
+}
+
+const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
+  console.log(blog)
+  const router = useRouter();
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const {
+    control,
+    formState: { errors },
+    handleSubmit,
+    reset,
+    watch,
+  } = useForm<z.infer<typeof EditBlogSchema>>({
+    defaultValues: {
+      title: blog.title,
+      text: blog.text,
+      summaryText: blog.summaryText,
+      imagePath: blog.imagePath,
+      tags: blog.tags.split(","),
+    },
+    resolver: zodResolver(EditBlogSchema),
+  });
+
+  const handleClose = () => {
+    reset();
+    router.back();
+  };
+
+  const { isPending, onSubmit } = useAbortableCall(
+    async (values: z.infer<typeof EditBlogSchema>, { signal }) => {
+      if (!userInfo || userInfo.userType !== User.Doctor)
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
+        );
+      if (!blog) return;
+
+      let imagePath: string = "";
+      if (values.imagePath) {
+        if (typeof values.imagePath === "string") imagePath = values.imagePath;
+        else imagePath = values.imagePath.base64;
+      }
+
+      const res = await editBlog(
+        {
+          id: blog.id,
+          summaryText: values.summaryText,
+          title: values.title,
+          text: values.text,
+          imagePath: !!imagePath ? imagePath : undefined,
+          tags: values.tags,
+        },
+        {
+          signal,
+        }
+      );
+      if (!res) return;
+
+      const { message } = res;
+
+      return message;
+    },
+    async (message) => {
+      if (typeof message === "string") toast.success(message);
+
+      handleClose();
+    },
+    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG", error)
+  );
+
+  return (
+    <div className="overflow-y-auto h-full">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 py-3 h-full">
+        <div className="flex flex-col md:flex-row h-fit gap-4">
+          <div className="space-y-2 w-full md:w-3/5">
+            <Controller
+              control={control}
+              name="imagePath"
+              render={({ field }) => (
+                <ImageUploadUI
+                  {...field}
+                  disabled={isPending}
+                  fullWidth
+                  className="min-h-[200px]"
+                  imageClassName="w-full border border-black min-h-[200px] rounded-none"
+                  fileUploadType={FileUploadType.Blogs}
+                  showFileName={false}
+                />
+              )}
+            />
+          </div>
+          <div className="flex flex-col h-[200px] justify-between items-start gap-2 w-full md:w-2/3">
+            <div className="space-y-2 w-full">
+              <Controller
+                control={control}
+                name="title"
+                render={({ field }) => (
+                  <TextFieldUI
+                    {...field}
+                    disabled={isPending}
+                    fullWidth
+                    label="عنوان"
+                    required
+                  />
+                )}
+              />
+              <ErrorMessage
+                errors={errors}
+                name="title"
+                render={({ message }) => (
+                  <p className="text-rose-500 text-sm">{message}</p>
+                )}
+              />
+            </div>
+            <div className="space-y-2 w-full">
+              <Controller
+                control={control}
+                name="tags"
+                render={({ field }) => (
+                  <TagInputUI {...field} label="برچسب" required limitTags={4} />
+                )}
+              />
+              <ErrorMessage
+                errors={errors}
+                name="tags"
+                render={({ message }) => (
+                  <p className="text-rose-500 text-sm">{message}</p>
+                )}
+              />
+            </div>
+            <div className="space-y-2 w-full">
+              <Controller
+                control={control}
+                name="summaryText"
+                render={({ field }) => (
+                  <TextFieldUI
+                    {...field}
+                    disabled={isPending}
+                    fullWidth
+                    label="خلاصه متن"
+                    required
+                  />
+                )}
+              />
+              <ErrorMessage
+                errors={errors}
+                name="summaryText"
+                render={({ message }) => (
+                  <p className="text-rose-500 text-sm">{message}</p>
+                )}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2 w-full h-4/6">
+          <Controller
+            control={control}
+            name="text"
+            render={({ field }) => <RichTextEditor {...field} />}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="text"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
+
+        <div className="sticky bottom-0 flex items-center justify-center gap-2">
+          <ButtonUI
+            loading={isPending}
+            type="submit"
+            color="secondary"
+            className="!text-base !px-7 !py-1"
+            onClick={handleSubmit(onSubmit)}
+          >
+            ثبت
+          </ButtonUI>
+          <ButtonUI
+            disabled={isPending}
+            color="error"
+            onClick={handleClose}
+            className="!text-base !px-4 !py-1"
+          >
+            برگشت
+          </ButtonUI>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+const EditBlogSkeleton = () => (
+  <div className="overflow-y-auto h-full">
+    <div className="space-y-5 py-3 h-full">
+      <div className="flex flex-col md:flex-row h-fit gap-4">
+        <Skeleton
+          variant="rectangular"
+          className="!h-[200px] !rounded-sm !w-full md:!w-3/5"
+        />
+        <div className="flex flex-col h-[200px] justify-between items-start gap-2 w-full md:w-2/3">
+          <Skeleton
+            variant="rectangular"
+            className="!w-full !h-12 !rounded-sm"
+          />
+          <Skeleton
+            variant="rectangular"
+            className="!w-full !h-12 !rounded-sm"
+          />
+          <Skeleton
+            variant="rectangular"
+            className="!w-full !h-12 !rounded-sm"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-2 w-full h-3/5">
+        <Skeleton variant="rectangular" className="!size-full !rounded-sm" />
+      </div>
+
+      <div className="sticky bottom-0 flex items-center justify-center gap-2">
+        <Skeleton
+          variant="rectangular"
+          className="!w-[70px] !h-8.5 !rounded-sm"
+        />
+        <Skeleton variant="rectangular" className="!w-20 !h-8.5 !rounded-sm" />
+      </div>
+    </div>
+  </div>
+);
+
+export { EditBlogSection, EditBlogSkeleton };

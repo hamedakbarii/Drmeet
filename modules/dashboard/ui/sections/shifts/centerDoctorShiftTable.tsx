@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Paper,
   TableContainer,
@@ -244,7 +244,7 @@ export const CenterDoctorShiftTable = () => {
     getShifts();
   }, []);
 
-  const Row = (props: { row: ICustomGetDoctorsShiftsResponse }) => {
+  const Row = useCallback((props: { row: ICustomGetDoctorsShiftsResponse }) => {
     const { row } = props;
     const [open, setOpen] = useState(false);
 
@@ -391,7 +391,7 @@ export const CenterDoctorShiftTable = () => {
         </TableRow>
       </>
     );
-  };
+  }, []);
 
   return (
     <>

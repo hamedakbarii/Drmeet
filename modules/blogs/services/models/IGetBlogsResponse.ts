@@ -9,6 +9,7 @@ type IList = {
   id: string;
   title: string;
   text: string;
+  summaryText: string;
   imagePath: string | null;
   author: IAuthor;
   tags: string | null;

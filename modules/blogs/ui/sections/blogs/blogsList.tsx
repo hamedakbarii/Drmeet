@@ -30,7 +30,6 @@ export const BlogsList = () => {
 
       const { data } = res;
 
-      await wait(1000);
       setBlogs(data);
     } catch (error) {
       console.log("ERROR_IN_GETTING_BLOGS_LIST", error);

@@ -2,6 +2,7 @@ import { customAxios, IResBase } from "@/config/interceptor";
 import { IGetBlogByIdResponse } from "./models/IGetBlogByIdResponse";
 import { IGetBlogsResponse } from "./models/IGetBlogsResponse";
 import { IGetBlogsParams } from "./models/IGetBlogsParams";
+import { AxiosRequestConfig } from "axios";
 
 const getBlogs = async (params: IGetBlogsParams) => {
   try {
@@ -16,13 +17,16 @@ const getBlogs = async (params: IGetBlogsParams) => {
   }
 };
 
-const getBlogById = async (id: string) => {
+const getBlogById = async (id: string, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetBlogByIdResponse>>(
       `blogs/GetBlog/${id}`
     );
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+
+    return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
   }

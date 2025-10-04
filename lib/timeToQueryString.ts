@@ -14,5 +14,7 @@ export const timeToQueryString = (
     second: time?.second(),
   });
 
-  return haveSeconds ? date.format("HH:mm:ss") : date.format("HH:mm");
+  return haveSeconds
+    ? date.locale("en").format("HH:mm:ss")
+    : date.locale("en").format("HH:mm");
 };

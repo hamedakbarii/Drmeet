@@ -187,8 +187,10 @@ const getDoctorsShifts = async (params: IGetDoctorShiftsParams) => {
         params,
       }
     );
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+    return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
   }
@@ -250,11 +252,15 @@ const editDoctorShift = async (
   }
 };
 
-const deleteDoctorShift = async (id: string) => {
+const deleteDoctorShift = async (
+  id: string,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `doctorshifts/DeleteShift/${id}`,
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },
@@ -267,12 +273,16 @@ const deleteDoctorShift = async (id: string) => {
   }
 };
 
-const createBlog = async (body: IAddBlogBody) => {
+const createBlog = async (
+  body: IAddBlogBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "blogs/CreateBlog",
       body,
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },
@@ -281,16 +291,19 @@ const createBlog = async (body: IAddBlogBody) => {
 
     if (!res || !res.data) return;
 
-    const { data } = res;
-    return data;
+    return res.data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
   }
 };
 
-const editBlog = async (body: IEditBlogBody) => {
+const editBlog = async (
+  body: IEditBlogBody,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.post<IResBase<null>>("blogs/EditBlog", body, {
+      ...config,
       headers: {
         requiresAuth: true,
       },
@@ -298,8 +311,7 @@ const editBlog = async (body: IEditBlogBody) => {
 
     if (!res || !res.data) return;
 
-    const { data } = res;
-    return data;
+    return res.data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
   }
@@ -1429,13 +1441,13 @@ const getCenterDoctorShifts = async (
   config?: AxiosRequestConfig<any>
 ) => {
   try {
-    // TODO: Remove the array
-    const res = await customAxios.get<
-      IResBase<IGetCenterDoctorShiftsResponse[]>
-    >("doctorshifts/GetCenterShifts", {
-      ...config,
-      params,
-    });
+    const res = await customAxios.get<IResBase<IGetCenterDoctorShiftsResponse>>(
+      "doctorshifts/GetCenterShifts",
+      {
+        ...config,
+        params,
+      }
+    );
     if (!res || !res.data) return;
 
     const { data } = res.data;

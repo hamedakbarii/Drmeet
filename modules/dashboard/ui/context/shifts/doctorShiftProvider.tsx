@@ -68,27 +68,30 @@ const DoctorShiftsProvider = ({ children }: { children: React.ReactNode }) => {
       setIsLoading(true);
       setSelectedShift(null);
 
-      const res = await getDoctorsShifts({
+      const data = await getDoctorsShifts({
         DoctorId: userInfo.user.personalInfo.id,
       });
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      const { data } = res;
+      let normalizedData: IShift[] = [];
 
-      const normalizedData = emptyShiftList
-        .flatMap((s) => s.shifts)
-        .map((shift) => {
-          const match = data.find((d) => d.dayOfWeek === shift.dayOfWeek);
+      if (data.length === 0)
+        normalizedData = emptyShiftList.flatMap((s) => s.shifts);
+      else
+        normalizedData = emptyShiftList
+          .flatMap((s) => s.shifts)
+          .map((shift) => {
+            const match = data.find((d) => d.dayOfWeek === shift.dayOfWeek);
 
-          if (!match) return shift;
+            if (!match) return shift;
 
-          const result = match.shifts.find(
-            (s) => shift.shiftType === s.shiftType
-          );
-          if (!result) return shift;
+            const result = match.shifts.find(
+              (s) => shift.shiftType === s.shiftType
+            );
+            if (!result) return shift;
 
-          return result;
-        });
+            return result;
+          });
 
       const groupedByShift = _.groupBy(normalizedData, (s) => s.dayOfWeek);
 

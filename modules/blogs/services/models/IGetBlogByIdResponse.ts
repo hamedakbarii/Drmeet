@@ -2,6 +2,7 @@
 
 export interface IGetBlogByIdResponse {
   id: string;
+  summaryText: string;
   title: string;
   text: string;
   readTime: string;

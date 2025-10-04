@@ -1,5 +1,3 @@
-"use client";
-
 import { Actions } from "./actions";
 import { Filter } from "./filter";
 import { Table } from "./table";

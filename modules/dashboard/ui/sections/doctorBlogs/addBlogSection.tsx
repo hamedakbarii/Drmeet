@@ -2,26 +2,34 @@
 
 import { useRouter } from "next/navigation";
 import { z } from "zod";
-import { useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
+import dynamic from "next/dynamic";
 
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { createBlog } from "../../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
-import { AutocompleteMultipleUiKit } from "@/common/ui/autocompleteMultipleUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import RichTextEditor from "@/common/ui/richTextEditor";
-
-import { useDoctorBlogsCtx } from "../../context/doctorBlogs";
+const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex size-full items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-50">
+      <ICONS.Loader className="size-5 animate-spin text-gray-500" />
+      <p className="text-gray-600 text-sm">در حال آماده‌سازی ویرایشگر...</p>
+    </div>
+  ),
+});
+import { TagInputUI } from "@/common/ui/tagInputUI";
 
 import { AddBlogSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { ICONS } from "@/constants/icons";
 
 const defaultValues = {
   title: "",
@@ -31,19 +39,9 @@ const defaultValues = {
   tags: [] as string[],
 };
 
-const tags = ["علمی", "پزشکی", "کاربردی", "اقتصادی"];
-
-const tagOptions = tags.map((t, index) => ({
-  label: t,
-  value: index.toString(),
-}));
-
 export const AddBlogSection = () => {
   const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
-  const {
-    handlers: { getBlogs },
-  } = useDoctorBlogsCtx();
   const {
     control,
     formState: { errors },
@@ -53,44 +51,47 @@ export const AddBlogSection = () => {
     defaultValues,
     resolver: zodResolver(AddBlogSchema),
   });
-  const [isPending, startTransition] = useTransition();
 
   const handleClose = () => {
     router.back();
     reset();
   };
 
-  const onSubmit = (values: z.infer<typeof AddBlogSchema>) => {
-    try {
+  const { isPending, onSubmit } = useAbortableCall(
+    async (values: z.infer<typeof AddBlogSchema>, { signal }) => {
       if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
 
-      startTransition(async () => {
-        let imagePath: string = "";
-        if (values.imagePath) {
-          imagePath = values.imagePath.base64;
-        }
+      let imagePath: string = "";
+      if (values.imagePath) {
+        imagePath = values.imagePath.base64;
+      }
 
-        const res = await createBlog({
+      const res = await createBlog(
+        {
           title: values.title,
+          summaryText: values.summaryText,
           text: values.text,
           imagePath: !!imagePath ? imagePath : undefined,
           tags: values.tags,
-        });
-        if (!res) return;
+        },
+        { signal }
+      );
+      if (!res) return;
 
-        const { message } = res;
+      const { message } = res;
 
-        toast.success(message);
-        getBlogs();
-        handleClose();
-      });
-    } catch (error) {
-      console.log("ERROR_IN_SUBMITTING_ADD_BLOG_MODAL", error);
-    }
-  };
+      return message;
+    },
+    async (message) => {
+      if (typeof message === "string") toast.success(message);
+
+      handleClose();
+    },
+    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG", error)
+  );
 
   return (
     <div className="overflow-y-auto h-full">
@@ -141,18 +142,7 @@ export const AddBlogSection = () => {
                 control={control}
                 name="tags"
                 render={({ field }) => (
-                  <AutocompleteMultipleUiKit
-                    disabled={isPending}
-                    requierd
-                    fullWidth
-                    limitTags={3}
-                    label="برچسب‌"
-                    selectOption={tagOptions}
-                    value={tagOptions.filter((o) =>
-                      field.value.includes(o.label)
-                    )}
-                    onChange={(o) => field.onChange(o.map((o) => o.label))}
-                  />
+                  <TagInputUI {...field} label="برچسب" required limitTags={4} />
                 )}
               />
               <ErrorMessage

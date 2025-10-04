@@ -270,7 +270,7 @@ export const DatePickerUI = memo(
             colorPrimary="#5b61fa"
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-10"
-            inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
+            inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus"
             shouldHighlightWeekends
             renderInput={(props) => (
               // @ts-ignore

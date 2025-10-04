@@ -62,30 +62,33 @@ const CenterDoctorShiftsProvider = ({
       setIsLoading(true);
       setSelectedShift(null);
 
-      const res = await getCenterDoctorShifts({
+      const data = await getCenterDoctorShifts({
         CenterId: userInfo.user.id,
         DoctorId: params.doctorId,
       });
-      if (!res) return;
+      if (!data) return;
 
-      const data = res[0];
+      let normalizedData: IShift[] = [];
 
-      const normalizedData = emptyShiftList
-        .flatMap((s) => s.shifts)
-        .map((shift) => {
-          const match = data.workDays.find(
-            (d) => d.dayOfWeek === shift.dayOfWeek
-          );
+      if (data.workDays.length === 0)
+        normalizedData = emptyShiftList.flatMap((s) => s.shifts);
+      else
+        normalizedData = emptyShiftList
+          .flatMap((s) => s.shifts)
+          .map((shift) => {
+            const match = data.workDays.find(
+              (d) => d.dayOfWeek === shift.dayOfWeek
+            );
 
-          if (!match) return shift;
+            if (!match) return shift;
 
-          const result = match.shifts.find(
-            (s) => shift.shiftType === s.shiftType
-          );
-          if (!result) return shift;
+            const result = match.shifts.find(
+              (s) => shift.shiftType === s.shiftType
+            );
+            if (!result) return shift;
 
-          return result;
-        });
+            return result;
+          });
 
       const groupedByShift = _.groupBy(normalizedData, (s) => s.dayOfWeek);
 
@@ -94,7 +97,6 @@ const CenterDoctorShiftsProvider = ({
         shifts,
       }));
 
-      console.log(result, data.doctorInfo);
       setShifts(result);
       setDoctorInfo(data.doctorInfo);
     } catch (error) {
