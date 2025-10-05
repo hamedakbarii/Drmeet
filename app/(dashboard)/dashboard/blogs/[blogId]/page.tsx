@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 
 import { EditBlogView } from "@/modules/dashboard/ui/view/editBlogView";
-import { EditBlogSkeleton } from "@/modules/dashboard/ui/sections/doctorBlogs/editBlogSection";
+import { EditBlogSkeleton } from "@/modules/dashboard/ui/sections/blogs/editBlogSection";
 
 interface BlogPageProps {
   params: Promise<{

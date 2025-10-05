@@ -76,6 +76,9 @@ import { IToggleCenterDepartmentStatusBody } from "./models/IToggleCenterDepartm
 import { IGetCenterDoctorShiftsParams } from "./models/IGetCenterDoctorShiftsParams";
 import { IGetCenterDoctorShiftsResponse } from "./models/IGetCenterDoctorShiftsResponse";
 import { IToggleAvailableServiceBody } from "./models/IToggleAvailableServiceBody";
+import { IGetDoctorAvailableServicesParams } from "./models/IGetDoctorAvailableServicesParams";
+import { IGetDoctorAvailableServicesResponse } from "./models/IGetDoctorAvailableServicesResponse";
+import { IGetDoctorAvailableServicesBody } from "./models/IGetDoctorAvailableServicesBody";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -1481,6 +1484,51 @@ const toggleAvailabeService = async (
   }
 };
 
+const getDoctorAvailableServices = async (
+  params: IGetDoctorAvailableServicesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetDoctorAvailableServicesResponse>
+    >("ServicesAvailables/GetDoctorServicesAvailables", {
+      ...config,
+      params,
+      headers: {
+        requiresAuth: true,
+      },
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SERVICES", error);
+  }
+};
+
+const updateDoctorAvailableServices = async (
+  body: IGetDoctorAvailableServicesBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<
+      IResBase<IGetDoctorAvailableServicesResponse>
+    >("Center/Update/UpdateDoctorServicesAvailable", body, {
+      ...config,
+      headers: {
+        requiresAuth: true,
+      },
+    });
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SERVICES", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -1551,4 +1599,6 @@ export {
   toggleCenterDepartmentStatus,
   getCenterDoctorShifts,
   toggleAvailabeService,
+  getDoctorAvailableServices,
+  updateDoctorAvailableServices,
 };

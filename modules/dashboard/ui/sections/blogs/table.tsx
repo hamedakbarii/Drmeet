@@ -5,17 +5,19 @@ import { useEffect } from "react";
 import MuiTable from "@/common/ui/table/muiTable";
 import { PopoverCol } from "@/common/ui/popoverCol";
 
-import { useDoctorBlogsCtx } from "../../context/doctorBlogs";
+import { useBlogsCtx } from "../../context/blogs";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
+
+// TODO: Create a separator Table Component for CenterView and DoctorView
 
 export const Table = () => {
   const {
     states: { isLoading, pageNumber, doctorBlogsList },
     actions: { setPageNumber, setSelectedDoctorBlog },
     handlers: { getBlogs },
-  } = useDoctorBlogsCtx();
+  } = useBlogsCtx();
 
   useEffect(() => {
     getBlogs();

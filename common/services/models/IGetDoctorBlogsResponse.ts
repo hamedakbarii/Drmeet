@@ -10,7 +10,7 @@ type IList = {
   title: string;
   summaryText: string;
   text: string;
-  imagePath: string | null;
+  imagePath: string;
   author: IAuthor;
   tags: string;
   createDate: string;
@@ -19,5 +19,5 @@ type IList = {
 type IAuthor = {
   name: string;
   countOfBlog: number;
-  imagePath: string;
+  imagePath: string | null;
 };

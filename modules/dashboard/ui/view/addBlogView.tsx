@@ -1,4 +1,4 @@
-import { AddBlogSection } from "../sections/doctorBlogs/addBlogSection";
+import { AddBlogSection } from "../sections/blogs/addBlogSection";
 
 export const AddBlogView = () => {
   return (

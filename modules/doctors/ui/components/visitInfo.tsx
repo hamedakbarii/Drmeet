@@ -61,10 +61,12 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
         <div className="text-lg text-gray-500 flex items-center justify-between">
           <h3>مبلغ مشاوره متنی</h3>
           <p className="font-semibold text-slate-700">
-            {`${doctor.textConsultation.price.toLocaleString("fa")} ريال`}
+            {doctor.textConsultation
+              ? `${doctor.textConsultation.price.toLocaleString("fa")} ريال`
+              : "نا مشخص"}
           </p>
         </div>
-        {doctor.textConsultation.isAvailable ? (
+        {doctor.textConsultation?.isAvailable ? (
           <Link href={`/chat/${doctor.id}`}>
             <ButtonUI className="!bg-sky-600 hover:!bg-sky-500 !text-sm !p-3 !rounded-xl !mt-5">
               مشاوره متنی
@@ -84,12 +86,14 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
           <div className="text-lg text-gray-500 flex items-center justify-between">
             <h3>مبلغ مشاوره تلفنی</h3>
             <p className="font-semibold text-slate-700">
-              {`${doctor.telephoneConsultation.price.toLocaleString(
-                "fa-IR"
-              )} ريال`}
+              {doctor.telephoneConsultation
+                ? `${doctor.telephoneConsultation?.price.toLocaleString(
+                    "fa-IR"
+                  )} ريال`
+                : "نا مشخص"}
             </p>
           </div>
-          {doctor.telephoneConsultation.isAvailable ? (
+          {doctor.telephoneConsultation?.isAvailable ? (
             <Link href={`/chat/${doctor.id}`}>
               <ButtonUI className="!bg-pink-600 hover:!bg-pink-500 !text-sm !p-3 !rounded-xl !mt-5">
                 مشاوره تلفنی
@@ -111,7 +115,8 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
           <ICONS.Location className="size-7" />
         </span>
         <h4 className="text-slate-700 text-ellipsis">
-          {doctor.address.province &&
+          {doctor.address &&
+          doctor.address.province &&
           doctor.address.city &&
           doctor.address.addressLine
             ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
@@ -120,7 +125,9 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
       </div>
 
       <div className="flex items-center justify-center h-[300px] z-0 border border-gray-300 rounded-sm">
-        {doctor.address.longitude && doctor.address.latitude ? (
+        {doctor.address &&
+        doctor.address.longitude &&
+        doctor.address.latitude ? (
           <MapUI
             coordination={{
               lat: doctor.address.latitude || 1,

@@ -1,7 +1,7 @@
 import { Actions } from "./actions";
 import { Table } from "./table";
 
-export const DoctorBlogsSection = () => {
+export const BlogsSection = () => {
   return (
     <section className="w-full h-full space-y-2">
       <Actions />

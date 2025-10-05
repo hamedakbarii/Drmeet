@@ -2,16 +2,16 @@
 
 import { createContext, useContext, useState } from "react";
 
-import { getDoctorBlogs } from "@/common/services";
+import { getDoctorBlogs, getCenterBlogs } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { ICtxValue } from "./interface";
 import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
 import { User } from "@/constants/enums/user";
 
-const DoctorBlogsCtx = createContext<ICtxValue | null>(null);
+const BlogsCtx = createContext<ICtxValue | null>(null);
 
-const DoctorBlogsProvider = ({ children }: { children: React.ReactNode }) => {
+const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [isLoading, setIsLoading] = useState(false);
@@ -22,7 +22,7 @@ const DoctorBlogsProvider = ({ children }: { children: React.ReactNode }) => {
   >(null);
   const [pageNumber, setPageNumber] = useState(1);
 
-  const getBlogs = async () => {
+  const getBlogsByDoctor = async () => {
     try {
       if (!userInfo || userInfo.userType !== User.Doctor)
         return console.error(
@@ -47,6 +47,42 @@ const DoctorBlogsProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  const getBlogsByCenter = async () => {
+    try {
+      if (!userInfo || userInfo.userType !== User.Center)
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        );
+
+      setIsLoading(true);
+      setSelectedDoctorBlog(null);
+
+      const data = await getCenterBlogs({
+        CenterId: userInfo.user.id,
+        PageNumber: pageNumber,
+        PageSize: 10,
+      });
+      if (!data) return;
+
+      setDoctorBlogsList(data);
+    } catch (error) {
+      console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const getBlogs = async () => {
+    if (!userInfo) return;
+
+    switch (userInfo.userType) {
+      case User.Center:
+        return await getBlogsByCenter();
+      case User.Doctor:
+        return await getBlogsByDoctor();
+    }
+  };
+
   const value: ICtxValue = {
     states: {
       isLoading,
@@ -63,9 +99,9 @@ const DoctorBlogsProvider = ({ children }: { children: React.ReactNode }) => {
     },
   };
 
-  return <DoctorBlogsCtx value={value}> {children}</DoctorBlogsCtx>;
+  return <BlogsCtx value={value}> {children}</BlogsCtx>;
 };
 
-const useDoctorBlogsCtx = () => useContext(DoctorBlogsCtx)!;
+const useBlogsCtx = () => useContext(BlogsCtx)!;
 
-export { DoctorBlogsProvider, useDoctorBlogsCtx };
+export { BlogsProvider, useBlogsCtx };

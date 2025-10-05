@@ -10,7 +10,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 
-import { useDoctorBlogsCtx } from "../../context/doctorBlogs";
+import { useBlogsCtx } from "../../context/blogs";
 
 import { ICONS } from "@/constants/icons";
 
@@ -21,7 +21,7 @@ export const Actions = () => {
     states: { isLoading, selectedDoctorBlog },
     actions: { setSelectedDoctorBlog },
     handlers: { getBlogs },
-  } = useDoctorBlogsCtx();
+  } = useBlogsCtx();
 
   const confirm = useConfirm();
 

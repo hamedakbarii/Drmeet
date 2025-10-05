@@ -7,13 +7,13 @@ import { cn } from "@/lib/cn";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
 
 import { ICONS } from "@/constants/icons";
 import { Status } from "@/constants/enums/status";
 import { User } from "@/constants/enums/user";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 interface FilterProps {
   showStatus?: boolean;

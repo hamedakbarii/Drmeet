@@ -17,6 +17,8 @@ import { IUpdateDoctorRateBody } from "./models/IUpdateDoctorRateBody";
 import { IGetCenterDoctorsParams } from "./models/IGetCenterDoctorsParams";
 import { IGetCenterDoctorsResponse } from "./models/IGetCenterDoctorsResponse";
 import { IGetAvailableServicesSelectListParams } from "./models/IGetAvailableServicesSelectListParams";
+import { IGetCenterBlogsParams } from "./models/IGetCenterBlogsParams";
+import { IGetCenterBlogsResponse } from "./models/IGetCenterBlogsResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -81,6 +83,25 @@ const getDoctorBlogs = async (params: IGetDoctorBlogsParams) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorBlogsResponse>>(
       "blogs/GetBlogByDoctorId",
+      {
+        params,
+      }
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_INDIVIDUAL_DOCTOR_BLOG");
+  }
+};
+
+const getCenterBlogs = async (params: IGetCenterBlogsParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterBlogsResponse>>(
+      "blogs/GetBlogByCenterId",
       {
         params,
       }
@@ -212,6 +233,7 @@ export {
   getCenters,
   getUserDetail,
   getDoctorBlogs,
+  getCenterBlogs,
   getDoctorSliders,
   getCenterTypes,
   getAppSettings,

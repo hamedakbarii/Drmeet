@@ -3,32 +3,30 @@ export interface IGetCenterByIdResponse {
   name: string;
   type: string | null;
   centerId: string | null;
-  cityId: string;
-  cityName: string;
-  provinceId: string;
-  provinceName: string;
-  region: string;
+  cityId: string | null;
+  cityName: string | null;
+  provinceId: string | null;
+  provinceName: string | null;
+  region: string | null;
   bio: string | null;
   dateOfEstablishment: string | null;
-  adminName: string;
+  adminName: string | null;
   phoneNumber: string | null;
   phone: string | null;
   faxNumber: string | null;
   email: string | null;
   webSite: string | null;
   address: string | null;
-  licenses: ILicense | null;
+  licenses: string[] | null;
   description: string | null;
   mainPicture: string | null;
   picture: IPicture[] | null;
-  servicesAvailable: IServicesAvailable[];
+  servicesAvailable: IServicesAvailable[] | null;
   contractedBasicInsurances: IContractedBasicInsurances[] | null;
   contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
   centerDepartment: ICenterDepartment[] | null;
-  location: ILocation;
+  location: ILocation | null;
 }
-
-type ILicense = {};
 
 type IPicture = {
   picture: string;
@@ -39,7 +37,6 @@ type IServicesAvailable = {
   id: string;
   name: string;
   status: boolean;
-  order: number;
 };
 
 type ILocation = {

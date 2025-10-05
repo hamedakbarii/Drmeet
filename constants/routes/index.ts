@@ -108,8 +108,13 @@ const DashboardRoutes: Record<User, SidebarItemProps[]> = {
       icon: ICONS.Insurance,
     },
     {
+      href: "/dashboard/blogs",
+      label: "مقالات",
+      icon: ICONS.Blog,
+    },
+    {
       href: "/dashboard/center-doctors",
-      label: "پزشکان مرکز",
+      label: "پزشکان",
       icon: ICONS.Doctor,
     },
     {
@@ -119,7 +124,7 @@ const DashboardRoutes: Record<User, SidebarItemProps[]> = {
     },
     {
       href: "/dashboard/available-services",
-      label: "خدمات مرکز",
+      label: "خدمات",
       icon: ICONS.Services,
     },
     {
@@ -162,6 +167,7 @@ const privateRoutes: Record<User, string[]> = {
   [User.Center]: [
     "/dashboard",
     "/dashboard/insurances/*",
+    "/dashboard/blogs/*",
     "/dashboard/center-doctors/*",
     "/dashboard/doctor-tariff/*",
     "/dashboard/available-services/*",

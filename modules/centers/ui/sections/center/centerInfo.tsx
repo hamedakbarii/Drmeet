@@ -111,7 +111,9 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
           خدمات قابل ارائه
         </h2>
 
-        <Services services={center.servicesAvailable?.map((s) => s.name)} />
+        <Services
+          services={center.servicesAvailable?.map((s) => s.name) || []}
+        />
       </div>
 
       <div className="space-y-4">
@@ -139,5 +141,3 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
     </>
   );
 };
-
-

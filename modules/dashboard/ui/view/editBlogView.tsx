@@ -1,5 +1,5 @@
 import { getBlogById } from "@/modules/blogs/services";
-import { EditBlogSection } from "../sections/doctorBlogs/editBlogSection";
+import { EditBlogSection } from "../sections/blogs/editBlogSection";
 
 interface EditBlogViewProps {
   blogId: string;

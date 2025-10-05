@@ -44,6 +44,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       id: 6,
       label: "منطقه",
       value:
+        doctor.address &&
         doctor.address.province &&
         doctor.address.city &&
         doctor.address.addressLine
@@ -85,7 +86,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               />
             </div>
             <div className="flex items-center justify-center">
-              <Stars readOnly={true} value={doctor.score.average ?? 0} />
+              <Stars readOnly={true} value={doctor.score?.average ?? 0} />
             </div>
           </div>
           <div className="space-y-2">
@@ -121,7 +122,9 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
         <h2 className="text-lg text-slate-700 font-semibold text-center">
           خدمات قابل ارائه
         </h2>
-        <Services services={doctor.availableServices.map((s) => s.name)} />
+        <Services
+          services={doctor.availableServices?.map((s) => s.name) || []}
+        />
       </div>
 
       <div className="space-y-4">

@@ -9,56 +9,66 @@ export interface IGetDoctorByIdResponse {
   phoneNumber: string | null;
   mobile: string | null;
   bio: string | null;
-  showInOnlineReserveTime: false;
+  showInOnlineReserveTime: boolean;
   gender: IGender | null;
   expertiseName: string | null;
   experienceYears: number;
   commentCount: number;
-  numberMedicalSystem: string | null;
   monthlyVisitCount: number;
+  dayVisitTime: number;
+  numberMedicalSystem: string | null;
   centers: ICenter[];
-  score: {
-    count: number;
-    average: number;
-  };
-  address: IAddress;
-  appointment: {
-    isAppointmentAvailable: boolean;
-    nextAvailableAppointment: string;
-  };
-  availableServices: IAvailableService[];
-  onlineVisit: any[];
+  score: IScore | null;
+  address: IAddress | null;
+  appointment: IAppointment | null;
+  availableServices: IAvailableService[] | null;
+  onlineVisit: IOnlineVisit[] | null;
+  textConsultation: IConsultation | null;
+  telephoneConsultation: IConsultation | null;
   degree: string | null;
-  telephoneConsultation: {
-    isAvailable: boolean;
-    price: number;
-  };
-  textConsultation: {
-    isAvailable: boolean;
-    price: number;
-  };
 }
 
-type ICenter = {
+interface ICenter {
   centerId: string;
   name: string;
-  departments: {
-    id: number;
-    name: string;
-  }[];
-};
+  departments: IDepartment[];
+}
 
-type IAddress = {
-  addressLine: string;
-  city: string;
-  province: string;
+interface IDepartment {
+  id: number;
+  name: string | null;
+}
+
+interface IScore {
+  count: number;
+  average: number;
+}
+
+interface IAddress {
+  addressLine: string | null;
+  city: string | null;
+  province: string | null;
   latitude: number | null;
   longitude: number | null;
-};
+}
 
-type IAvailableService = {
+interface IAppointment {
+  isAppointmentAvailable: boolean;
+  nextAvailableAppointment: string | null;
+}
+
+interface IAvailableService {
   id: string;
   name: string;
-  status: boolean;
-  order: number;
-};
+}
+
+interface IOnlineVisit {
+  isOnlineVisitAvailable: boolean;
+  price: number;
+  serviceName: string | null;
+}
+
+interface IConsultation {
+  isAvailable: boolean;
+  price: number;
+}

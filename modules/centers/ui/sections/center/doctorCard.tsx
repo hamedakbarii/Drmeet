@@ -90,7 +90,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
       <hr className="text-gray-300" />
 
       <div className="p-4 space-y-3 text-sm">
-        {doctor.bio && (
+        {/* {doctor.bio && (
           <div className="relative">
             <p
               className={`text-gray-700 ${!showFullBio ? "line-clamp-3" : ""}`}
@@ -118,24 +118,24 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
               </div>
             )}
           </div>
-        )}
+        )} */}
 
         <div className="space-y-2">
-          {doctor.email && (
+          {/* {doctor.email && (
             <div className="flex items-center gap-2 text-gray-600">
               <ICONS.Mail className="size-4" />
               <a href={`mailto:${doctor.email}`} className="hover:underline">
                 {doctor.email}
               </a>
             </div>
-          )}
+          )} */}
           {doctor.phoneNumber && (
             <div className="flex items-center gap-2 text-gray-600">
               <ICONS.Call className="size-4" />
               <span>{toPersianDigits(doctor.phoneNumber)}</span>
             </div>
           )}
-          {doctor.webSite && (
+          {/* {doctor.webSite && (
             <div className="flex items-center gap-2 text-gray-600">
               <ICONS.Globe className="size-4" />
               <a
@@ -147,7 +147,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
                 وبسایت
               </a>
             </div>
-          )}
+          )} */}
         </div>
 
         <div>

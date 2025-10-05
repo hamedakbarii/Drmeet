@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
@@ -9,6 +7,7 @@ import toast from "react-hot-toast";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import {
+  deleteAvailableService,
   deleteCenterDoctor,
   deleteDoctorShift,
   toggleCenterDoctorStatus,
@@ -19,20 +18,19 @@ import { useConfirm } from "@/common/ui/confirmUI";
 import MuiTable from "@/common/ui/table/muiTable";
 import { PopoverCol } from "@/common/ui/popoverCol";
 import { ToggleButton } from "@/common/ui/toggleButton";
-import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { useCenterDoctorsCtx } from "../../context/centerDoctors";
 import { DepartmentButton } from "./departmentButton";
+import { ShiftsButton } from "./shiftsButton";
+import { ServicesButton } from "./servicesButton";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
 import { Gender, IGender } from "@/constants/enums/gender";
 import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
 import { User } from "@/constants/enums/user";
-import { ShiftsButton } from "./shiftsButton";
 
 export const Table = () => {
-  const pathname = usePathname();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { isLoading, doctorsList, pageNumber },
@@ -69,7 +67,7 @@ export const Table = () => {
     setActions((prev) => ({ ...prev, edit: true }));
   };
 
-  const { isPending: isDepartmentDeleting, onSubmit: onDepartmentDelete } =
+  const { isPending: isDeletingDepartment, onSubmit: onDeleteDepartment } =
     useAbortableCall(
       async (
         { doctorId, departmanId }: { departmanId: number; doctorId: string },
@@ -102,7 +100,7 @@ export const Table = () => {
       (error) => console.log("ERROR_IN_DELETING_DOCTOR_FROM_DEPARTMENT", error)
     );
 
-  const { isPending: isShiftDeleting, onSubmit: onShiftDelete } =
+  const { isPending: isDeletingShift, onSubmit: onDeleteShift } =
     useAbortableCall(
       async ({ shiftId }: { shiftId: string }, { signal }) => {
         if (!userInfo || User.Center !== userInfo.userType)
@@ -111,6 +109,29 @@ export const Table = () => {
           );
 
         const res = await deleteDoctorShift(shiftId, { signal });
+        if (!res) return;
+
+        const { message } = res;
+        return message;
+      },
+      async (message) => {
+        if (typeof message === "string") toast.success(message);
+
+        setSelectedDoctor(null);
+        await getCenterDoctorsList();
+      },
+      (error) => console.log("ERROR_IN_DELETING_DOCTOR_FROM_DEPARTMENT", error)
+    );
+
+  const { isPending: isDeletingService, onSubmit: onDeleteService } =
+    useAbortableCall(
+      async ({ serviceId }: { serviceId: string }, { signal }) => {
+        if (!userInfo || User.Center !== userInfo.userType)
+          return console.error(
+            "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+          );
+
+        const res = await deleteAvailableService(serviceId, { signal });
         if (!res) return;
 
         const { message } = res;
@@ -137,7 +158,7 @@ export const Table = () => {
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
-      onDepartmentDelete({
+      onDeleteDepartment({
         departmanId,
         doctorId,
       });
@@ -153,8 +174,23 @@ export const Table = () => {
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
-      onShiftDelete({
+      onDeleteShift({
         shiftId,
+      });
+    });
+  };
+
+  const handleRemoveService = async (serviceId: string) => {
+    await confirm({
+      description: "آیا از حذف شیفت پزشک مطمئنید؟",
+    }).then(async () => {
+      if (!userInfo || User.Center !== userInfo.userType)
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        );
+
+      onDeleteService({
+        serviceId,
       });
     });
   };
@@ -217,7 +253,7 @@ export const Table = () => {
       width: 80,
       render: (v, r) => (
         <DepartmentButton
-          disabled={isDepartmentDeleting}
+          disabled={isDeletingDepartment}
           departments={v}
           handleAdd={() => handleAddDepartment(r)}
           handleRemove={(departmentId) =>
@@ -234,9 +270,23 @@ export const Table = () => {
       render: (v, r) => (
         <ShiftsButton
           doctorId={r.id}
-          disabled={isShiftDeleting}
+          disabled={isDeletingShift}
           shifts={v}
           handleRemove={handleRemoveShift}
+        />
+      ),
+    },
+    {
+      key: "services",
+      dataIndex: "services",
+      title: "خدمات",
+      width: 80,
+      render: (v, r) => (
+        <ServicesButton
+          disabled={isDeletingService}
+          doctorId={r.id}
+          handleRemove={handleRemoveService}
+          services={[]}
         />
       ),
     },

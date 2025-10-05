@@ -76,12 +76,18 @@ export const CenterFeatures = ({ center }: CenterFeaturesProps) => {
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">آدرس</p>
         <div className="flex h-[300px]">
-          <MapUI
-            coordination={{
-              lat: center.location.latitude,
-              lng: center.location.longitude,
-            }}
-          />
+          {center.location &&
+          center.location.latitude &&
+          center.location.latitude ? (
+            <MapUI
+              coordination={{
+                lat: center.location.latitude || 1,
+                lng: center.location.longitude || 2,
+              }}
+            />
+          ) : (
+            <p>موقعیت مکانی مشخص نشده</p>
+          )}
         </div>
       </div>
     </>
