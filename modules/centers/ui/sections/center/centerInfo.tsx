@@ -7,12 +7,13 @@ import { Services } from "@/common/ui/services";
 
 import { Doctors } from "./doctors";
 import { Commnets } from "./commnets";
+import { CenterBlogsSlider } from "./centerBlogsSlider";
 
 import { ICONS } from "@/constants/icons";
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 
 interface CenterInfoProps {
-  center: IGetCenterByIdResponse;
+  center: IGetCenterByIdResponse["center"];
 }
 
 export const CenterInfo = ({ center }: CenterInfoProps) => {
@@ -114,6 +115,14 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
         <Services
           services={center.servicesAvailable?.map((s) => s.name) || []}
         />
+      </div>
+
+      <div className="space-y-4">
+        <h2 className="text-lg text-slate-700 font-semibold text-center">
+          مقالات
+        </h2>
+
+        <CenterBlogsSlider centerId={center.id} />
       </div>
 
       <div className="space-y-4">

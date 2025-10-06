@@ -41,7 +41,7 @@ export const AddCity = ({ onClose }: AddCityProps) => {
   });
 
   const [provincesOptions, setProvincesOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
 
   const handleClose = () => {
@@ -71,7 +71,8 @@ export const AddCity = ({ onClose }: AddCityProps) => {
       value: item.id,
     }));
 
-    if (!params.searchedValue) setProvincesOptions([...provincesOptions, ...newOptions]);
+    if (!params.searchedValue)
+      setProvincesOptions([...provincesOptions, ...newOptions]);
     else setProvincesOptions(newOptions);
 
     return data;

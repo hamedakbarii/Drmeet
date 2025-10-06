@@ -10,6 +10,7 @@ import { Checkbox } from "@mui/material";
 import { BadgeUI } from "@/common/ui/badgeUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useCenterDoctorServicesCtx } from "../../context/centerDoctorServices";
 
@@ -17,12 +18,24 @@ import { IGetCenterAvailableService } from "../../context/availableServices";
 import { User } from "@/constants/enums/user";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
+import { Status } from "@/constants/enums/status";
+
+const StatusOptions = [
+  {
+    label: "فعال",
+    value: Status.Active,
+  },
+  {
+    label: "غیرفعال",
+    value: Status.DeActive,
+  },
+];
 
 export const CenterServices = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { selectedServices },
-    actions: { setSelectedServices },
+    states: { selectedServices, status },
+    actions: { setSelectedServices, setStatus },
   } = useCenterDoctorServicesCtx();
 
   const [centerServices, setCenterServices] =
@@ -46,7 +59,9 @@ export const CenterServices = () => {
 
       const data = await getCenterAvailableServices({
         Title: reset ? undefined : !!title ? title : undefined,
-        Status: true,
+        Status: reset ? true : status !== null ? !!status : undefined,
+        PageNumber: pageNumber,
+        PageSize: 10,
       });
       if (!data) return;
 
@@ -152,6 +167,19 @@ export const CenterServices = () => {
           fullWidth
           value={title}
           onChange={(v) => setTitle(v)}
+        />
+
+        <AutocompleteCustom
+          disabled={isPending}
+          fullWidth
+          selectOption={StatusOptions}
+          value={StatusOptions.find((o) => o.value === status) || null}
+          onChange={(o) => {
+            if (!o) return setStatus(Status.DeActive);
+
+            return setStatus(o.value);
+          }}
+          label="وضعیت"
         />
 
         <ButtonUI

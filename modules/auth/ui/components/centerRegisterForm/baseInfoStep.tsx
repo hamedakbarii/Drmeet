@@ -33,7 +33,7 @@ export const BaseInfoStep = () => {
   const { getProvinces } = useStoreStaticData();
 
   const [centerTypeOptions, setCenterTypesOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
 
   const getCenterTypesOptions = async () => {
@@ -47,7 +47,7 @@ export const BaseInfoStep = () => {
 
       const options = data.list.map((d) => ({
         label: d.name,
-        value: d.id.toString(),
+        value: d.id,
       }));
 
       setCenterTypesOptions(options);

@@ -22,11 +22,11 @@ interface FilterProps {
 const StatusOptions = [
   {
     label: "پایه",
-    value: Status.Active.toString(),
+    value: Status.Active,
   },
   {
     label: "تکمیلی",
-    value: Status.DeActive.toString(),
+    value: Status.DeActive,
   },
 ];
 
@@ -69,14 +69,11 @@ export const Filter = ({ className }: FilterProps) => {
         disabled={isLoading}
         fullWidth
         selectOption={StatusOptions}
-        value={
-          StatusOptions.find((o) => o.value === isBaseInsurance.toString()) ||
-          null
-        }
+        value={StatusOptions.find((o) => o.value === isBaseInsurance) || null}
         onChange={(o) => {
-          if (!o) return setIsBaseInsurance(Status.DeActive);
+          if (!o) return setIsBaseInsurance(Status.Active);
 
-          return setIsBaseInsurance(+o.value);
+          return setIsBaseInsurance(o.value);
         }}
         label="نوع بیمه"
       />

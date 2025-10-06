@@ -10,7 +10,7 @@ const Map = dynamic(() => import("@/common/ui/map/map"), {
   ssr: false,
   loading: () => (
     <p className="w-full h-full flex items-center justify-center gap-2">
-      درحال دریافت اطلاعات
+      درحال دریافت اطلاعات نقشه
       <ICONS.Loader className="size-5 animate-spin" />
     </p>
   ),

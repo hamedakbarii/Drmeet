@@ -5,20 +5,33 @@ import { cn } from "@/lib/cn";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useCenterDoctorServicesCtx } from "../../context/centerDoctorServices";
 
 import { ICONS } from "@/constants/icons";
+import { Status } from "@/constants/enums/status";
 
 interface FilterProps {
   className?: string;
 }
 
+const StatusOptions = [
+  {
+    label: "فعال",
+    value: Status.Active,
+  },
+  {
+    label: "غیرفعال",
+    value: Status.DeActive,
+  },
+];
+
 export const Filter = ({ className }: FilterProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, title },
-    actions: { setTitle },
+    states: { isLoading, title, status },
+    actions: { setTitle, setStatus },
     handlers: { getServices },
   } = useCenterDoctorServicesCtx();
 
@@ -42,6 +55,21 @@ export const Filter = ({ className }: FilterProps) => {
         fullWidth
         value={title}
         onChange={(v) => setTitle(v)}
+      />
+
+      <AutocompleteCustom
+        fullWidth
+        disabled={isLoading}
+        selectOption={StatusOptions}
+        value={
+          StatusOptions.find((o) => o.value === status) || null
+        }
+        onChange={(o) => {
+          if (!o) return setStatus(null);
+
+          return setStatus(o.value);
+        }}
+        label="وضعیت"
       />
 
       <ButtonUI

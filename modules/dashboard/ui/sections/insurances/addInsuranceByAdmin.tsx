@@ -5,17 +5,19 @@ import { ErrorMessage } from "@hookform/error-message";
 import { Checkbox, FormControlLabel } from "@mui/material";
 import toast from "react-hot-toast";
 
-import { createAvailableService } from "@/modules/dashboard/services";
+import { createInsurance } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 
 import { useInsurancesCtx } from "../../context/insurances";
 
-import { AddCenterServiceByAdminSchema } from "@/constants/schemas";
+import { AddInsuranceSchema } from "@/constants/schemas";
 import { Status } from "@/constants/enums/status";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 interface AddInsuranceByAdminProps {
   onClose: () => void;
@@ -30,13 +32,16 @@ export const AddInsuranceByAdmin = ({ onClose }: AddInsuranceByAdminProps) => {
     formState: { errors },
     handleSubmit,
     reset,
-  } = useForm<z.infer<typeof AddCenterServiceByAdminSchema>>({
+  } = useForm<z.infer<typeof AddInsuranceSchema>>({
     defaultValues: {
       name: "",
       status: Status.Active,
+      isBaseInsurance: Status.Active,
+      picture: "",
     },
-    resolver: zodResolver(AddCenterServiceByAdminSchema),
+    resolver: zodResolver(AddInsuranceSchema),
   });
+
 
   const handleClose = () => {
     reset();
@@ -44,13 +49,16 @@ export const AddInsuranceByAdmin = ({ onClose }: AddInsuranceByAdminProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddCenterServiceByAdminSchema>,
-      { signal }
-    ) => {
-      const res = await createAvailableService(
+    async (values: z.infer<typeof AddInsuranceSchema>, { signal }) => {
+      let picture: string = "";
+      if (typeof values.picture === "string") picture = values.picture;
+      else picture = values.picture.base64;
+
+      const res = await createInsurance(
         {
           name: values.name,
+          picture,
+          isBaseInsurance: !!values.isBaseInsurance,
           status: !!values.status,
         },
         { signal }
@@ -59,21 +67,44 @@ export const AddInsuranceByAdmin = ({ onClose }: AddInsuranceByAdminProps) => {
 
       const { message } = res;
 
+      getInsurancesListByAdmin({});
+      handleClose();
+
       return message;
     },
     (message) => {
       if (typeof message === "string") toast.success(message);
-
-      getInsurancesListByAdmin({});
-      handleClose();
     },
     (error) => console.log(error)
   );
 
   return (
-    <DialogUI open title="افزودن خدمت" onClose={handleClose} maxWidth="xs">
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="space-y-1">
+    <DialogUI open title="ویرایش بیمه" onClose={handleClose} maxWidth="sm">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="grid grid-cols-1 md:grid-cols-2 gap-2"
+      >
+        <div className="space-y-1 col-span-2">
+          <Controller
+            control={control}
+            name="picture"
+            render={({ field }) => (
+              <ImageUploadUI
+                {...field}
+                className="text-sm min-h-[170px]"
+                fileUploadType={FileUploadType.Insurance}
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="picture"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
+        <div className="space-y-1 col-span-2">
           <Controller
             control={control}
             name="name"
@@ -87,33 +118,59 @@ export const AddInsuranceByAdmin = ({ onClose }: AddInsuranceByAdminProps) => {
             )}
           />
         </div>
-        <div className="space-y-1">
-          <Controller
-            control={control}
-            name="status"
-            render={({ field }) => (
-              <FormControlLabel
-                label={`وضعیت خدمت (${
-                  field.value === Status.Active ? "فعال" : "غیرفعال"
-                })`}
-                control={
-                  <Checkbox
-                    {...field}
-                    size="small"
-                    color="secondary"
-                    checked={field.value === Status.Active}
-                    onClick={() =>
-                      field.onChange(
-                        !!field.value ? Status.DeActive : Status.Active
-                      )
-                    }
-                  />
-                }
-              />
-            )}
-          />
+        <div className="flex items-center gap-2">
+          <div className="space-y-1">
+            <Controller
+              control={control}
+              name="status"
+              render={({ field }) => (
+                <FormControlLabel
+                  label={`وضعیت (${
+                    field.value === Status.Active ? "فعال" : "غیرفعال"
+                  })`}
+                  control={
+                    <Checkbox
+                      {...field}
+                      size="small"
+                      color="secondary"
+                      checked={field.value === Status.Active}
+                      onClick={() =>
+                        field.onChange(
+                          !!field.value ? Status.DeActive : Status.Active
+                        )
+                      }
+                    />
+                  }
+                />
+              )}
+            />
+          </div>
+          <div className="space-y-1">
+            <Controller
+              control={control}
+              name="isBaseInsurance"
+              render={({ field }) => (
+                <FormControlLabel
+                  label="بیمه پایه"
+                  control={
+                    <Checkbox
+                      {...field}
+                      size="small"
+                      color="secondary"
+                      checked={field.value === Status.Active}
+                      onClick={() =>
+                        field.onChange(
+                          !!field.value ? Status.DeActive : Status.Active
+                        )
+                      }
+                    />
+                  }
+                />
+              )}
+            />
+          </div>
         </div>
-        <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
+        <div className="col-span-2 sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
           <ButtonUI
             loading={isPending}
             type="submit"

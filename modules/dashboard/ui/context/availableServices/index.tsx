@@ -42,7 +42,7 @@ const AvailableServicesProvider = ({
     | null
   >(null);
   const [title, setTitle] = useState("");
-  const [status, setStatus] = useState<Status>(Status.Active);
+  const [status, setStatus] = useState<Status | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
 
@@ -66,7 +66,9 @@ const AvailableServicesProvider = ({
           ? true
           : userInfo.userType === User.Center
           ? true
-          : !!status,
+          : status !== null
+          ? !!status
+          : undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -96,7 +98,9 @@ const AvailableServicesProvider = ({
 
       const data = await getCenterAvailableServices({
         Title: reset ? undefined : !!title ? title : undefined,
-        Status: reset ? true : !!status,
+        Status: reset ? true : status !== null ? !!status : undefined,
+        PageNumber: pageNumber,
+        PageSize: 10,
       });
       if (!data) return;
 

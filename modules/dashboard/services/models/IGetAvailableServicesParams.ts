@@ -1,6 +1,6 @@
 export interface IGetAvailableServicesParams {
   Title?: string;
-  Status: boolean;
+  Status?: boolean;
   PageNumber?: number;
   PageSize?: number;
 }

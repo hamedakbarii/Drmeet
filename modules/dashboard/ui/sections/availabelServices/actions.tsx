@@ -69,11 +69,11 @@ export const Actions = () => {
 
         const newList = centerServicesList.list
           .filter((item) => item.id !== selectedAvailableService.id)
-          .map((s) => s.id);
+          .map((s) => ({ servicesAvailableId: s.id }));
 
         const res = await editCenterServices({
           centerId: userInfo.user.id,
-          servicesAvailableId: newList,
+          servicesDoctor: newList,
         });
         if (!res) return;
 

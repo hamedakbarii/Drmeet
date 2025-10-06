@@ -12,11 +12,11 @@ import { Status } from "@/constants/enums/status";
 const StatusOptions = [
   {
     label: "فعال",
-    value: Status.Active.toString(),
+    value: Status.Active,
   },
   {
     label: "غیرفعال",
-    value: Status.DeActive.toString(),
+    value: Status.DeActive,
   },
 ];
 
@@ -51,11 +51,11 @@ export const Filter = () => {
         disabled={isLoading}
         fullWidth
         selectOption={StatusOptions}
-        value={StatusOptions.find((o) => o.value === status.toString()) || null}
+        value={StatusOptions.find((o) => o.value === status) || null}
         onChange={(o) => {
           if (!o) return setStatus(Status.DeActive);
 
-          return setStatus(+o.value);
+          return setStatus(o.value);
         }}
         label="وضعیت"
       />

@@ -50,10 +50,10 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
 
   const [isFetching, setIsFetching] = useState(false);
   const [doctorsListOptions, setDoctorsListOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
   const [centersListOptions, setCentersListOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
 
   const handleClose = () => {

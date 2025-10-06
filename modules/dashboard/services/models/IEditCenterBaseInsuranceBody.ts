@@ -1,4 +1,4 @@
-export interface IEditCenterInsurancesBody {
+export interface IEditCenterBaseInsuranceBody {
   centerId: string;
   contractedBasicInsurancesId: string[];
 }

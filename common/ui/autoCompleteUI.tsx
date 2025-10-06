@@ -23,9 +23,12 @@ import { TextFieldUI } from "./textFieldUI";
 import { IPagination, IReactFormHookProps } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
 
-export interface ICustomAutoCompleteOptions {
-  value: string;
-  label: string;
+export interface ICustomAutoCompleteOptions<
+  L extends string,
+  V extends number | string | boolean
+> {
+  label: L;
+  value: V;
 }
 
 interface IApiResponse<TApi> {
@@ -73,7 +76,7 @@ export interface ICustomAutoCompleteProps<TApi, TOption>
 
 export const AutocompleteCustom = <
   TApi,
-  TOption extends { value: string; label: string }
+  TOption extends ICustomAutoCompleteOptions<string, string | number | boolean>
 >(
   props: ICustomAutoCompleteProps<TApi, TOption>
 ) => {

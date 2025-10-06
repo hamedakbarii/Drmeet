@@ -20,7 +20,6 @@ import { IEditSliderBody } from "./models/IEditSliderBody";
 import { IGetAvailableServicesParams } from "./models/IGetAvailableServicesParams";
 import { IGetAvailableServicesResponse } from "./models/IGetAvailableServicesResponse";
 import { ICreateAvailableServicesBody } from "./models/ICreateAvailableServicesBody";
-import { IEditAvailableServicesBody } from "./models/IEditAvailableServicesBody";
 import { IGetAvailableServiceByIdResponse } from "./models/IGetAvailableServiceByIdResponse";
 import { IEditCenterGeneralInfoBody } from "./models/IEditCenterGeneralInfoBody";
 import { IEditCenterServicesBody } from "./models/IEditCenterServicesBody";
@@ -37,7 +36,6 @@ import { IGetInsurancesResponse } from "./models/IGetInsurancesResponse";
 import { IGetInsuranceByIdResponse } from "./models/IGetInsuranceByIdResponse";
 import { ICreateInsuranceBody } from "./models/ICreateInsuranceBody";
 import { IEditInsuranceBody } from "./models/IEditInsuranceBody";
-import { IEditCenterInsurancesBody } from "./models/IEditCenterInsurancesBody";
 import { IEditCenterSupplementalInsurancesBody } from "./models/IEditCenterSupplementalInsurancesBody";
 import { IGetExpertisesParams } from "./models/IGetExpertisesParams";
 import { IGetExpertisesResponse } from "./models/IGetExpertisesResponse";
@@ -62,7 +60,6 @@ import { IGetIranCitiesParams } from "./models/IGetIranCitiesParams";
 import { IEditPatientBody } from "./models/IEditPatientBody";
 import { IAddDoctorToCenterBody } from "./models/IAddDoctorToCenterBody";
 import { IToggleCenterDoctorStatusBody } from "./models/IToggleCenterDoctorStatusBody";
-import { IDeleteCenterDoctorBody } from "./models/IDeleteCenterDoctorBody";
 import { IGetCenterDepartmentsParams } from "./models/IGetCenterDepartmentsParams";
 import { IGetCenterDepartmentsResponse } from "./models/IGetCenterDepartmentsResponse";
 import { IGetCenterPicturesResponse } from "./models/IGetCenterPicturesResponse";
@@ -78,7 +75,12 @@ import { IGetCenterDoctorShiftsResponse } from "./models/IGetCenterDoctorShiftsR
 import { IToggleAvailableServiceBody } from "./models/IToggleAvailableServiceBody";
 import { IGetDoctorAvailableServicesParams } from "./models/IGetDoctorAvailableServicesParams";
 import { IGetDoctorAvailableServicesResponse } from "./models/IGetDoctorAvailableServicesResponse";
-import { IGetDoctorAvailableServicesBody } from "./models/IGetDoctorAvailableServicesBody";
+import { IUpdateDoctorAvailableServicesBody } from "./models/IGetDoctorAvailableServicesBody";
+import { IToggleCenterDoctorServiceBody } from "./models/IToggleDoctorServiceBody";
+import { IEditAvailableServicesBody } from "./models/IEditAvailableServicesBody";
+import { IDeleteCenterDoctorFromDepartmentParams } from "./models/IDeleteCenterDoctorFromDepartmentParams";
+import { IDeleteCenterDoctorParams } from "./models/IDeleteCenterDoctorParams";
+import { IEditCenterBaseInsuranceBody } from "./models/IEditCenterBaseInsuranceBody";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -563,8 +565,8 @@ const editCenterServices = async (
   }
 };
 
-const editCenterInsurances = async (
-  body: IEditCenterInsurancesBody,
+const editCenterBaseInsurance = async (
+  body: IEditCenterBaseInsuranceBody,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -1290,13 +1292,37 @@ const toggleCenterDoctorStatus = async (
   }
 };
 
-const deleteCenterDoctor = async (
-  params: IDeleteCenterDoctorBody,
+const deleteCenterDoctorFromDepartment = async (
+  params: IDeleteCenterDoctorFromDepartmentParams,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "Center/Dapartmant/DeleteDoctorCenterDepartmant",
+      undefined,
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_TARIFF", error);
+  }
+};
+
+const deleteCenterDoctor = async (
+  params: IDeleteCenterDoctorParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Dapartmant/DeleteDoctorCenter",
       undefined,
       {
         ...config,
@@ -1509,18 +1535,43 @@ const getDoctorAvailableServices = async (
 };
 
 const updateDoctorAvailableServices = async (
-  body: IGetDoctorAvailableServicesBody,
+  body: IUpdateDoctorAvailableServicesBody,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
-    const res = await customAxios.post<
-      IResBase<IGetDoctorAvailableServicesResponse>
-    >("Center/Update/UpdateDoctorServicesAvailable", body, {
-      ...config,
-      headers: {
-        requiresAuth: true,
-      },
-    });
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/UpdateDoctorServicesAvailable",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SERVICES", error);
+  }
+};
+
+const toggleCenterDoctorService = async (
+  body: IToggleCenterDoctorServiceBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/ToggleDoctorServicesAvailable",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
     if (!res || !res.data) return;
 
     return res.data;
@@ -1553,7 +1604,7 @@ export {
   deleteAvailableService,
   editCenterGeneralInfo,
   editCenterServices,
-  editCenterInsurances,
+  editCenterBaseInsurance,
   editCenterSupplementalInsurances,
   editCenterDepartments,
   editCenterPicture,
@@ -1590,6 +1641,7 @@ export {
   deleteIranCity,
   addDoctorToCenter,
   toggleCenterDoctorStatus,
+  deleteCenterDoctorFromDepartment,
   deleteCenterDoctor,
   getCenterDepartments,
   getCenterPictures,
@@ -1601,4 +1653,5 @@ export {
   toggleAvailabeService,
   getDoctorAvailableServices,
   updateDoctorAvailableServices,
+  toggleCenterDoctorService,
 };

@@ -35,9 +35,13 @@ export const AppointmentModal = ({
 }: AppointmentModalProps) => {
   const form = useForm<z.infer<typeof ReserveAppointmentSchema>>({
     defaultValues: {
-      center: undefined as ICustomAutoCompleteOptions | undefined,
-      department: undefined as ICustomAutoCompleteOptions | undefined,
-      date: undefined as ICustomAutoCompleteOptions | undefined,
+      center: undefined as
+        | ICustomAutoCompleteOptions<string, string>
+        | undefined,
+      department: undefined as
+        | ICustomAutoCompleteOptions<string, number>
+        | undefined,
+      date: undefined as ICustomAutoCompleteOptions<string, string> | undefined,
       times: undefined as ICustomAutoCompleteMultipleOptions[] | undefined,
     },
     resolver: zodResolver(ReserveAppointmentSchema),
@@ -63,7 +67,7 @@ export const AppointmentModal = ({
             doctorId: doctor.id,
             centerId: values.center.value,
             dateId: values.date.value,
-            departmentId: +values.department.value,
+            departmentId: values.department.value,
             timeIds: values.times.map((t) => t.value),
           },
           {

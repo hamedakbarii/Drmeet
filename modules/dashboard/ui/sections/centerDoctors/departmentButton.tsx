@@ -61,9 +61,9 @@ export const DepartmentButton = ({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="w-full min-w-[150px] max-w-[200px] space-y-2 p-2"
+          className="w-full min-w-[150px] max-w-[200px] space-y-2 p-2 h-fit max-h-[250px] overflow-y-auto"
         >
-          <div className="flex justify-center">
+          <div className="flex justify-center sticky top-0 py-0.5 bg-white z-10">
             <TooltipUI title="افزودن بخش">
               <button
                 type="button"

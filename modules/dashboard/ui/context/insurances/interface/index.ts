@@ -19,7 +19,8 @@ type IStates = {
   selectedInsurance: IGetInsurancesResponse["list"][number] | null;
   title: string;
   isBaseInsurance: Status;
-  selectedInsurances: string[];
+  selectedBaseInsurances: string[];
+  selectedSupplementInsurances: string[];
   centetInsuranceList: ICenterInsuranceContracts | null;
 };
 type IActions = {
@@ -32,7 +33,8 @@ type IActions = {
   setTitle: Dispatch<SetStateAction<string>>;
   setIsBaseInsurance: Dispatch<SetStateAction<Status>>;
   setInsurance: Dispatch<SetStateAction<IGetInsuranceByIdResponse | null>>;
-  setSelectedInsurances: Dispatch<SetStateAction<string[]>>;
+  setSelectedBaseInsurances: Dispatch<SetStateAction<string[]>>;
+  setSelectedSupplementInsurances: Dispatch<SetStateAction<string[]>>;
 };
 type IHandlers = {
   getInsurancesListByAdmin: (values: {

@@ -1,5 +1,6 @@
 import { Dispatch, SetStateAction } from "react";
 import { IGetCenterAvailableService } from "..";
+import { Status } from "@/constants/enums/status";
 
 export interface ICtxValue {
   states: IStates;
@@ -14,6 +15,7 @@ type IStates = {
   title: string;
   selectedService: IGetCenterAvailableService["list"][number] | null;
   selectedServices: string[];
+  status: Status | null;
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -26,6 +28,7 @@ type IActions = {
   setSelectedService: Dispatch<
     SetStateAction<IGetCenterAvailableService["list"][number] | null>
   >;
+  setStatus: Dispatch<SetStateAction<Status | null>>;
 };
 type IHandlers = {
   getServices: (reset?: boolean) => Promise<void>;

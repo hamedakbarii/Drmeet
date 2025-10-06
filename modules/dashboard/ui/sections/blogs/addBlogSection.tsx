@@ -59,9 +59,9 @@ export const AddBlogSection = () => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddBlogSchema>, { signal }) => {
-      if (!userInfo || userInfo.userType !== User.Doctor)
+      if (!userInfo || ![User.Doctor, User.Center].includes(userInfo.userType))
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center/Doctor.)"
         );
 
       let imagePath: string = "";

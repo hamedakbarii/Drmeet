@@ -55,8 +55,8 @@ export const CenterSelection = ({ centers, goNext }: CenterSelectionProps) => {
     if (!selectedCenterObj) return [];
 
     return selectedCenterObj.departments.map((d) => ({
-      label: d.name,
-      value: d.id.toString(),
+      label: d.name || '',
+      value: d.id,
     }));
   }, [centers, selectedCenter]);
 
@@ -74,7 +74,7 @@ export const CenterSelection = ({ centers, goNext }: CenterSelectionProps) => {
               selectOption={centerOptions}
               onChange={(o) => {
                 field.onChange(o);
-                if (!o) return setValue("department", { label: "", value: "" });
+                if (!o) return setValue("department", { label: "", value: 0 });
               }}
               autoFocus
               disabled={isPending}

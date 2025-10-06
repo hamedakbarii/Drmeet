@@ -41,8 +41,8 @@ export const ReserveAppointmentForm = () => {
   const [isPending, startTransition] = useTransition();
   const [isLoading, setIsLoading] = useState(false);
   const [doctorsOptions, setDoctorsOptions] = useState<
-    ICustomAutoCompleteOptions[] | null
-  >(null);
+    ICustomAutoCompleteOptions<string, string>[]
+  >([]);
 
   // TODO: Make API Call to login and pass the controller.signal
   const controller = new AbortController();
@@ -58,7 +58,7 @@ export const ReserveAppointmentForm = () => {
 
       const options = data.list.map((d) => ({
         label: d.fullName,
-        value: d.id.toString(),
+        value: d.id,
       }));
 
       setDoctorsOptions(options);

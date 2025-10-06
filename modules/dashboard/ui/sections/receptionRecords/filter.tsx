@@ -22,7 +22,7 @@ export const Filter = () => {
   } = useReceptionRecordsCtx();
 
   const [centerOptions, setCenterOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string,string>[]
   >([]);
 
   const getCentersOptions = async () => {

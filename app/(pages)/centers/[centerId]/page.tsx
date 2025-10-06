@@ -23,31 +23,37 @@ export async function generateMetadata(
 
   if (!data)
     return {
-      title: `دکتر`,
-      description: `صفحه دکتر`,
+      title: `مرکز`,
+      description: `صفحه مرکز`,
       applicationName: appName,
       openGraph: {
         images: previousImages,
       },
     };
 
+  const { center } = data;
+
   return {
-    title: `مرکز ${data.name}`,
-    description: `صفحه مرکز ${data.name}`,
+    title: `مرکز ${center.name}`,
+    description: `صفحه مرکز ${center.name}`,
     applicationName: appName,
     openGraph: {
-      title: `مرکز ${data.name}`,
-      images: [
-        data.picture ? "data:image/png;base64," + data.picture : "",
-        ...previousImages,
-      ],
+      title: `مرکز ${center.name}`,
+      images: center.picture
+        ? [
+            ...center.picture.map((p) => `data:image/png;base64,${p}`),
+            ...previousImages,
+          ]
+        : previousImages,
     },
     twitter: {
-      title: `مرکز ${data.name}`,
-      images: [
-        data.picture ? "data:image/png;base64," + data.picture : "",
-        ...previousImages,
-      ],
+      title: `مرکز ${center.name}`,
+      images: center.picture
+        ? [
+            ...center.picture.map((p) => `data:image/png;base64,${p}`),
+            ...previousImages,
+          ]
+        : previousImages,
     },
   };
 }
@@ -64,7 +70,8 @@ const CenterPage = async ({ params }: CenterPageProps) => {
       </div>
     );
 
-  return <CenterView center={data} />;
+
+  return <CenterView centerData={data} />;
 };
 
 export default CenterPage;

@@ -16,7 +16,7 @@ const ReservedTimesProvider = ({ children }: { children: React.ReactNode }) => {
   const [reservedTimes, setReservedTimes] =
     useState<IGetPatientReservedTimesResponse | null>(null);
 
-  const [center, setCenter] = useState<ICustomAutoCompleteOptions | null>(null);
+  const [center, setCenter] = useState<ICustomAutoCompleteOptions<string, string> | null>(null);
 
   const getReservedTimes = async () => {
     try {

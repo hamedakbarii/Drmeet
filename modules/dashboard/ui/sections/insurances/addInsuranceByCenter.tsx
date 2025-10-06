@@ -1,6 +1,9 @@
 import toast from "react-hot-toast";
 
-import { editCenterInsurances } from "@/modules/dashboard/services";
+import {
+  editCenterBaseInsurance,
+  editCenterSupplementalInsurances,
+} from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -23,20 +26,27 @@ interface AddInsuranceByCenterProps {
 const StatusOptions = [
   {
     label: "پایه",
-    value: Status.Active.toString(),
+    value: Status.Active,
   },
   {
     label: "تکمیلی",
-    value: Status.DeActive.toString(),
+    value: Status.DeActive,
   },
 ];
 
+// TODO: Separate the Context of CenterView and AdminView
 export const AddInsuranceByCenter = ({
   onClose,
 }: AddInsuranceByCenterProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, selectedInsurances, isBaseInsurance, title },
+    states: {
+      isLoading,
+      selectedBaseInsurances,
+      selectedSupplementInsurances,
+      isBaseInsurance,
+      title,
+    },
     actions: { setIsBaseInsurance, setTitle },
     handlers: { getInsurancesListByCenter, getInsurancesListByAdmin },
   } = useInsurancesCtx();
@@ -56,16 +66,32 @@ export const AddInsuranceByCenter = ({
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
-      const res = await editCenterInsurances(
-        {
-          centerId: userInfo.user.id,
-          contractedBasicInsurancesId: selectedInsurances,
-        },
-        { signal }
-      );
-      if (!res) return;
+      let message: string | null = null;
 
-      const { message } = res;
+      if (selectedBaseInsurances.length > 0) {
+        const res = await editCenterBaseInsurance(
+          {
+            centerId: userInfo.user.id,
+            contractedBasicInsurancesId: selectedBaseInsurances,
+          },
+          { signal }
+        );
+        if (!res) return;
+
+        message = res.message;
+      }
+      if (selectedBaseInsurances.length > 0) {
+        const res = await editCenterSupplementalInsurances(
+          {
+            centerId: userInfo.user.id,
+            contractedSupplementalInsurancesId: selectedSupplementInsurances,
+          },
+          { signal }
+        );
+        if (!res) return;
+
+        message = res.message;
+      }
 
       return message;
     },
@@ -100,14 +126,12 @@ export const AddInsuranceByCenter = ({
               fullWidth
               selectOption={StatusOptions}
               value={
-                StatusOptions.find(
-                  (o) => o.value === isBaseInsurance.toString()
-                ) || null
+                StatusOptions.find((o) => o.value === isBaseInsurance) || null
               }
               onChange={(o) => {
-                if (!o) return setIsBaseInsurance(Status.DeActive);
+                if (!o) return setIsBaseInsurance(Status.Active);
 
-                return setIsBaseInsurance(+o.value);
+                return setIsBaseInsurance(o.value);
               }}
               label="نوع بیمه"
             />

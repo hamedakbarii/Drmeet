@@ -12,7 +12,7 @@ export const Table = async () => {
     case User.Admin:
       return (
         <div className="h-11/12">
-          <AdminTable />;
+          <AdminTable />
         </div>
       );
 

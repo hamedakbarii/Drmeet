@@ -28,7 +28,10 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
   const [selectedDoctorTariff, setSelectedDoctorTariff] = useState<
     IGetDoctorTariffsResponse["list"][number] | null
   >(null);
-  const [doctor, setDoctor] = useState<ICustomAutoCompleteOptions | null>(null);
+  const [doctor, setDoctor] = useState<ICustomAutoCompleteOptions<
+    string,
+    string
+  > | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
 
   const getTariffs = async (reset?: boolean) => {

@@ -38,7 +38,11 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
   const [selectedInsurance, setSelectedInsurance] = useState<
     IGetInsurancesResponse["list"][number] | null
   >(null);
-  const [selectedInsurances, setSelectedInsurances] = useState<string[]>([]);
+  const [selectedBaseInsurances, setSelectedBaseInsurances] = useState<
+    string[]
+  >([]);
+  const [selectedSupplementInsurances, setSelectedSupplementInsurances] =
+    useState<string[]>([]);
   const [title, setTitle] = useState("");
   const [isBaseInsurance, setIsBaseInsurance] = useState<Status>(Status.Active);
   const [pageNumber, setPageNumber] = useState(1);
@@ -64,7 +68,9 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await getInsurances(
         {
           Title: reset ? undefined : !!title ? title : undefined,
-          IsBaseInsurance: isBaseInsuranceForce ?? !!isBaseInsurance,
+          IsBaseInsurance: reset
+            ? true
+            : isBaseInsuranceForce ?? !!isBaseInsurance,
           PageNumber: pageNumber,
           PageSize: 10,
         },
@@ -133,7 +139,7 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
 
       const centerInsurances = result.user;
       setCentetInsuranceList(centerInsurances);
-      setSelectedInsurances(centerInsurances.list.map((c) => c.id));
+      setSelectedBaseInsurances(centerInsurances.list.map((c) => c.id));
     },
     (error) => console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error),
     (isPending) => setIsLoading(isPending)
@@ -171,7 +177,8 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
       selectedInsurance,
       title,
       isBaseInsurance,
-      selectedInsurances,
+      selectedBaseInsurances,
+      selectedSupplementInsurances,
       centetInsuranceList,
     },
     actions: {
@@ -182,7 +189,8 @@ const InsurancesProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedInsurance,
       setTitle,
       setIsBaseInsurance,
-      setSelectedInsurances,
+      setSelectedBaseInsurances,
+      setSelectedSupplementInsurances,
     },
     handlers: {
       getInsurancesListByAdmin,

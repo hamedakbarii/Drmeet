@@ -67,7 +67,7 @@ export const ShiftsButton = ({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="w-full min-w-[270px] max-w-[450px] space-y-2 p-3"
+          className="w-full min-w-[270px] max-w-[450px] space-y-2 p-3 h-fit max-h-[250px] overflow-y-auto"
         >
           {shifts.map((s, index) => (
             <Fragment key={s.shiftId}>
@@ -97,7 +97,7 @@ export const ShiftsButton = ({
           ))}
 
           {shifts.length > 0 && <hr className="text-gray-300" />}
-          <div className="flex justify-center">
+          <div className="flex justify-center sticky -bottom-3 py-1 bg-white z-10">
             {disabled ? (
               <button
                 type="button"

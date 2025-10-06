@@ -45,9 +45,7 @@ export const Doctors = ({ centerId }: Doctors) => {
 
   return (
     <div className="p-2 border border-gray-300 rounded-sm">
-      {doctors?.list.map((d) => (
-        <DoctorCard key={d.id} doctor={d} />
-      ))}
+      <DoctorCard doctors={doctors?.list || []} />
     </div>
   );
 };

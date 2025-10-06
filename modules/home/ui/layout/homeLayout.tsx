@@ -1,3 +1,5 @@
+import { Footer } from "@/common/ui/footer";
+
 import { CategorySection } from "../sections/categorySection";
 import { HeroSection } from "../sections/heroSection";
 import { InfoSection } from "../sections/infoSection";
@@ -18,6 +20,7 @@ export const HomeLayout = () => {
       <JoinUs />
       <QuestionAnswer />
       <PatientsOpinion />
+      <Footer />
     </div>
   );
 };

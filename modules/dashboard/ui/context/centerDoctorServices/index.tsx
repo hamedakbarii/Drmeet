@@ -10,6 +10,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { User } from "@/constants/enums/user";
 import { ICtxValue } from "./interface";
 import { IGetDoctorAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetDoctorAvailableServicesResponse";
+import { Status } from "@/constants/enums/status";
 
 type IGetCenterAvailableService =
   IGetDoctorAvailableServicesResponse["service"];
@@ -33,6 +34,7 @@ const CenterDoctorServicesProvider = ({
     IGetCenterAvailableService["list"][number] | null
   >(null);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [status, setStatus] = useState<Status | null>(null);
 
   const getServices = async (reset?: boolean) => {
     try {
@@ -50,7 +52,7 @@ const CenterDoctorServicesProvider = ({
       const data = await getDoctorAvailableServices({
         DoctorId: params.doctorId,
         Title: reset ? undefined : !!title ? title : undefined,
-        Status: true,
+        Status: reset ? true : status !== null ? !!status : undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -74,6 +76,7 @@ const CenterDoctorServicesProvider = ({
       selectedService,
       selectedServices,
       centerDoctorServicesList,
+      status,
     },
     actions: {
       setIsLoading,
@@ -82,6 +85,7 @@ const CenterDoctorServicesProvider = ({
       setSelectedService,
       setSelectedServices,
       setCenterDoctorServicesList,
+      setStatus,
     },
     handlers: {
       getServices,

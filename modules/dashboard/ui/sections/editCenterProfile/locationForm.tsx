@@ -75,7 +75,6 @@ export const LocationForm = () => {
 
   return (
     <div className="flex flex-col h-[780px] gap-5 relative">
-      {/* TODO: Fix the blue screen of the map */}
       <MapUI
         coordination={{
           lat: user.location.latitude,

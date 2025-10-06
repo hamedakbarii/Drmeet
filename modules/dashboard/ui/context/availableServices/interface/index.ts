@@ -21,7 +21,7 @@ type IStates = {
     | IGetCenterAvailableService["list"][number]
     | null;
   title: string;
-  status: Status;
+  status: Status | null;
   selectedServices: string[];
 };
 type IActions = {
@@ -35,7 +35,7 @@ type IActions = {
     >
   >;
   setTitle: Dispatch<SetStateAction<string>>;
-  setStatus: Dispatch<SetStateAction<Status>>;
+  setStatus: Dispatch<SetStateAction<Status | null>>;
   setAvailableService: Dispatch<
     SetStateAction<IGetAvailableServiceByIdResponse | null>
   >;

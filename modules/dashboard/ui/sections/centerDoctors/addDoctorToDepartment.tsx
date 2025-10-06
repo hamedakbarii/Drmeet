@@ -51,7 +51,7 @@ export const AddDoctorToDepartment = ({
   });
 
   const [departmentListOptions, setDepartmentListOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   const handleClose = () => {
@@ -115,7 +115,7 @@ export const AddDoctorToDepartment = ({
 
       const options = data.list.map((d) => ({
         label: d.name,
-        value: d.id.toString(),
+        value: d.id,
       }));
       setDepartmentListOptions((prev) =>
         params.PageNumber === 1 ? options : [...prev, ...options]

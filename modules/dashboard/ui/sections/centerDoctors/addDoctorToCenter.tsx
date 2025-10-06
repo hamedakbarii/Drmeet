@@ -38,6 +38,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
     formState: { errors },
     handleSubmit,
     reset,
+    watch,
   } = useForm<z.infer<typeof AddDoctorToCenterSchema>>({
     defaultValues: {
       doctorId: "",
@@ -47,10 +48,10 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
   });
 
   const [doctorsListOptions, setDoctorsListOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
   const [departmentListOptions, setDepartmentListOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   const handleClose = () => {
@@ -148,7 +149,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
 
       const options = data.list.map((d) => ({
         label: d.name,
-        value: d.id.toString(),
+        value: d.id,
       }));
       setDepartmentListOptions((prev) =>
         params.PageNumber === 1 ? options : [...prev, ...options]
@@ -209,7 +210,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
                       (o) => +o.value === field.value
                     ) || null
                   }
-                  onChange={(o) => field.onChange(o ? o.value : "")}
+                  onChange={(o) => field.onChange(o ? +o.value : 0)}
                 />
               )}
             />

@@ -8,7 +8,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
-import { AdminTable } from "./adminTable";
+import { AvailableServices } from "./availableServices";
 
 import { User } from "@/constants/enums/user";
 
@@ -37,7 +37,9 @@ export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
       const res = await editCenterServices(
         {
           centerId: userInfo.user.id,
-          servicesAvailableId: selectedServices,
+          servicesDoctor: selectedServices.map((s) => ({
+            servicesAvailableId: s,
+          })),
         },
         { signal }
       );
@@ -57,7 +59,12 @@ export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
   );
 
   return (
-    <DialogUI open title="افزودن خدمات به مرکز" onClose={handleClose} maxWidth="md">
+    <DialogUI
+      open
+      title="افزودن خدمات به مرکز"
+      onClose={handleClose}
+      maxWidth="md"
+    >
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -68,7 +75,7 @@ export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
         className="h-11/12"
       >
         <div className="space-y-1 h-full">
-          <AdminTable haveSelect />
+          <AvailableServices />
         </div>
 
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">

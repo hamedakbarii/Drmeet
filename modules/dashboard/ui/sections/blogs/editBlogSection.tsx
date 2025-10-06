@@ -64,9 +64,9 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof EditBlogSchema>, { signal }) => {
-      if (!userInfo || userInfo.userType !== User.Doctor)
+      if (!userInfo || ![User.Doctor, User.Center].includes(userInfo.userType))
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center/Doctor.)"
         );
       if (!blog) return;
 

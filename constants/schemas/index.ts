@@ -423,7 +423,11 @@ const ReserveAppointmentSchema = z.object({
     .object(
       {
         label: z.string().nonempty("بخش مورد نظر را انتخاب کنید"),
-        value: z.string().nonempty("بخش مورد نظر را انتخاب کنید"),
+        value: z
+          .number({
+            message: "بخش مورد نظر را انتخاب کنید",
+          })
+          .min(0, "بخش مورد نظر را انتخاب کنید"),
       },
       {
         message: "مرکز مورد نظر را انتخاب کنید",

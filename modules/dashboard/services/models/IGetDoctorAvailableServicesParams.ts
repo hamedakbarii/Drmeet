@@ -1,5 +1,5 @@
 export interface IGetDoctorAvailableServicesParams {
-  Status: boolean;
+  Status?: boolean;
   Title?: string;
   DoctorId: string;
   PageNumber: number;

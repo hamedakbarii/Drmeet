@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import toast from "react-hot-toast";
+import { useParams } from "next/navigation";
 
-import { toggleAvailabeService } from "@/modules/dashboard/services";
+import { toggleCenterDoctorService } from "@/modules/dashboard/services";
 import { ToggleButton } from "@/common/ui/toggleButton";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import MuiTable from "@/common/ui/table/muiTable";
@@ -16,6 +17,7 @@ import { User } from "@/constants/enums/user";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const params = useParams<{ doctorId: string }>();
   const {
     states: { isLoading, centerDoctorServicesList, pageNumber },
     actions: { setSelectedService, setPageNumber },
@@ -31,9 +33,10 @@ export const Table = () => {
         "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
       );
 
-    const res = await toggleAvailabeService(
+    const res = await toggleCenterDoctorService(
       {
         centerId: userInfo.user.id,
+        doctorId: params.doctorId,
         servicesAvailableId,
       },
       { signal }

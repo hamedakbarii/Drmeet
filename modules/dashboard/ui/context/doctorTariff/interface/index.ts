@@ -15,7 +15,7 @@ type IStates = {
   doctorTariffsList: IGetDoctorTariffsResponse | null;
   doctorTariff: IGetDoctorTariffsByIdResponse | null;
   selectedDoctorTariff: IGetDoctorTariffsResponse["list"][number] | null;
-  doctor: ICustomAutoCompleteOptions | null;
+  doctor: ICustomAutoCompleteOptions<string, string> | null;
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -23,7 +23,9 @@ type IActions = {
   setSelectedDoctorTariff: Dispatch<
     SetStateAction<IGetDoctorTariffsResponse["list"][number] | null>
   >;
-  setDoctor: Dispatch<SetStateAction<ICustomAutoCompleteOptions | null>>;
+  setDoctor: Dispatch<
+    SetStateAction<ICustomAutoCompleteOptions<string, string> | null>
+  >;
   setDoctorTariff: Dispatch<
     SetStateAction<IGetDoctorTariffsByIdResponse | null>
   >;

@@ -5,7 +5,6 @@ import { getDoctorBlogs } from "@/common/services";
 
 interface DoctorBlogsSliderProps {
   doctorId: string;
-  authorName: string;
 }
 
 const responsive = {
@@ -29,7 +28,6 @@ const responsive = {
 
 export const DoctorBlogsSlider = async ({
   doctorId,
-  authorName,
 }: DoctorBlogsSliderProps) => {
   const doctorBlogs = await getDoctorBlogs({
     DoctorId: doctorId,

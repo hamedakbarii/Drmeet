@@ -132,7 +132,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           مقالات
         </h2>
 
-        <DoctorBlogsSlider doctorId={doctor.id} authorName={doctor.fullName} />
+        <DoctorBlogsSlider doctorId={doctor.id} />
       </div>
 
       <div className="space-y-4">

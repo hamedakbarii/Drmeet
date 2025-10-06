@@ -117,8 +117,8 @@ export default function Map({
       <MapContainer
         center={location}
         zoom={13}
-        scrollWheelZoom={false}
-        preferCanvas={false}
+        scrollWheelZoom={true}
+        preferCanvas
         style={{ flex: 1, width: "100%" }}
         {...props}
       >

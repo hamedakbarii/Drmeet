@@ -1,4 +1,13 @@
 export interface IGetCenterByIdResponse {
+  center: ICenter;
+  centerDepartment: ICenterDepartment[];
+  contractedBasicInsurances: IContractedBasicInsurances[];
+  contractedSupplementalInsurances: IContractedSupplementalInsurances[];
+  picture: IPicture[];
+  servicesAvailable: IServicesAvailable;
+}
+
+type ICenter = {
   id: string;
   name: string;
   type: string | null;
@@ -26,7 +35,7 @@ export interface IGetCenterByIdResponse {
   contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
   centerDepartment: ICenterDepartment[] | null;
   location: ILocation | null;
-}
+};
 
 type IPicture = {
   picture: string;

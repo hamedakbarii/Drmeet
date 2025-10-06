@@ -22,7 +22,7 @@ export const Filter = () => {
   } = useReservedTimesCtx();
 
   const [centerOptions, setCenterOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
 
   const getCentersOptions = async () => {

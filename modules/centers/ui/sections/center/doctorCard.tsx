@@ -2,163 +2,75 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 
-import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { cn } from "@/lib/cn";
 
-import { Gender } from "@/constants/types";
-import { ICONS } from "@/constants/icons";
+import { ButtonUI } from "@/common/ui/buttonUI";
+
 import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
 
 interface DoctorCardProps {
-  doctor: IGetCenterDoctorsResponse["list"][number];
+  doctors: IGetCenterDoctorsResponse["list"];
 }
 
-export default function DoctorCard({ doctor }: DoctorCardProps) {
-  const [openCenters, setOpenCenters] = useState<Record<string, boolean>>({});
-  const [showFullBio, setShowFullBio] = useState(false);
+const MAX_DISPLAY_SERVICES = 5;
 
-  const toggleCenter = (id: number) => {
-    setOpenCenters((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const renderGender = (gender: Gender | null) => {
-    if (!gender)
-      return {
-        label: "نامشخص",
-        icon: <ICONS.User className="w-3 h-3 inline" />,
-      };
-    if (gender === Gender.Male)
-      return {
-        label: "مرد",
-        icon: <ICONS.Male className="w-3 h-3 inline text-blue-500" />,
-      };
-    if (gender === Gender.Female)
-      return {
-        label: "زن",
-        icon: <ICONS.Female className="w-3 h-3 inline text-pink-500" />,
-      };
-    return { label: "نامشخص", icon: <ICONS.User className="w-3 h-3 inline" /> };
-  };
-
-  const formatWebsite = (url: string) => {
-    if (!url.startsWith("http")) {
-      return `https://${url}`;
-    }
-    return url;
-  };
-
-  const genderData = renderGender(doctor.gender);
+export default function DoctorCard({ doctors }: DoctorCardProps) {
+  const [showMore, setShowMore] = useState(false);
 
   return (
-    <div className="w-full max-w-xl shadow-md rounded-lg border border-gray-300 overflow-hidden">
-      <div className="flex flex-row items-center gap-4 p-4">
-        <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
-          {doctor.picture ? (
-            <div className="relative size-18 rounded-full overflow-hidden">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-center justify-center gap-2 relative">
+      {doctors
+        .slice(0, showMore ? doctors.length : MAX_DISPLAY_SERVICES)
+        .map((d, index) => (
+          <div
+            key={index}
+            className="bg-sky-600 rounded-lg min-w-[100px] px-4 py-2 flex items-center gap-2"
+          >
+            <div className="size-10 relative overflow-hidden rounded-full">
               <Image
-                fill
                 src={
-                  doctor.picture
-                    ? "data:image/png;base64," + doctor.picture
+                  d.picture
+                    ? "data:image/png;base64," + d.picture
                     : "/images/noProfile.png"
                 }
-                alt={doctor.fullName}
+                alt="doctorProfile"
+                fill
               />
             </div>
-          ) : (
-            <ICONS.User className="w-6 h-6 text-gray-500" />
-          )}
-        </div>
-        <div>
-          <Link
-            href={`/doctors/${doctor.id}`}
-            className="text-lg font-semibold hover:text-secondary transition-colors duration-300"
-          >
-            {doctor.fullName}
-          </Link>
-          <p className="text-sm text-gray-500">
-            {doctor.expertiseName || "بدون تخصص"}
-          </p>
-          <p className="text-xs text-gray-400 mt-1 flex items-center gap-1">
-            جنسیت: {genderData.icon} {genderData.label}
-          </p>
-        </div>
-      </div>
-
-      <hr className="text-gray-300" />
-
-      <div className="p-4 space-y-3 text-sm">
-        {/* {doctor.bio && (
-          <div className="relative">
-            <p
-              className={`text-gray-700 ${!showFullBio ? "line-clamp-3" : ""}`}
-            >
-              {doctor.bio}
-            </p>
-            {!showFullBio && doctor.bio.length > 150 && (
-              <div className="absolute bottom-0 left-0 w-full h-10 bg-gradient-to-t from-white to-transparent flex items-end justify-end pr-2">
-                <button
-                  onClick={() => setShowFullBio(true)}
-                  className="text-blue-500 text-sm hover:underline bg-gray-50 rounded-sm cursor-pointer shadow-sm px-1 py-0.5"
-                >
-                  بیشتر
-                </button>
-              </div>
-            )}
-            {showFullBio && doctor.bio.length > 150 && (
-              <div className="flex justify-end mt-2">
-                <button
-                  onClick={() => setShowFullBio(false)}
-                  className="text-blue-500 text-sm hover:underline cursor-pointer"
-                >
-                  کمتر
-                </button>
-              </div>
-            )}
+            <p className="text-gray-50 text-sm text-center">{d.fullName}</p>
           </div>
-        )} */}
-
-        <div className="space-y-2">
-          {/* {doctor.email && (
-            <div className="flex items-center gap-2 text-gray-600">
-              <ICONS.Mail className="size-4" />
-              <a href={`mailto:${doctor.email}`} className="hover:underline">
-                {doctor.email}
-              </a>
-            </div>
-          )} */}
-          {doctor.phoneNumber && (
-            <div className="flex items-center gap-2 text-gray-600">
-              <ICONS.Call className="size-4" />
-              <span>{toPersianDigits(doctor.phoneNumber)}</span>
-            </div>
+        ))}
+      {!showMore &&
+        doctors
+          .slice(
+            MAX_DISPLAY_SERVICES,
+            MAX_DISPLAY_SERVICES + MAX_DISPLAY_SERVICES
+          )
+          .map((d, index) => (
+            <p
+              key={index}
+              className="bg-sky-600/20 text-gray-50 text-sm rounded-lg min-w-[100px] text-center px-4 py-2"
+            >
+              {d.fullName}
+            </p>
+          ))}
+      {doctors.length > MAX_DISPLAY_SERVICES && (
+        <div
+          className={cn(
+            "absolute -bottom-1 w-full flex justify-center bg-white/10 backdrop-blur-xs py-1 rounded border border-white/20 shadow-inner",
+            showMore &&
+              "relative bottom-0 col-span-2 md:col-span-3 lg:col-span-4 xl:col-span-5  border-0 shadow-none"
           )}
-          {/* {doctor.webSite && (
-            <div className="flex items-center gap-2 text-gray-600">
-              <ICONS.Globe className="size-4" />
-              <a
-                href={formatWebsite(doctor.webSite)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline"
-              >
-                وبسایت
-              </a>
-            </div>
-          )} */}
+        >
+          <ButtonUI
+            onClick={() => setShowMore((prev) => !prev)}
+            className="!px-2 !py-1"
+          >
+            {showMore ? "کمتر" : "بیشتر"}
+          </ButtonUI>
         </div>
-
-        <div>
-          <h4 className="font-medium text-gray-800 mb-1">مراکز:</h4>
-          <ul className="list-disc list-inside text-xs text-gray-500 mt-1 ml-4 space-y-1">
-            {doctor.departments.map((d) => (
-              <li key={d.id}>{d.name}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

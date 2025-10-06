@@ -23,9 +23,9 @@ export const Filter = () => {
   } = useDoctorTariffsCtx();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
-  const [doctorsList, setDoctorsList] = useState<ICustomAutoCompleteOptions[]>(
-    []
-  );
+  const [doctorsList, setDoctorsList] = useState<
+    ICustomAutoCompleteOptions<string, string>[]
+  >([]);
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

@@ -1,9 +1,7 @@
 import { useParams } from "next/navigation";
 import toast from "react-hot-toast";
 
-import {
-  updateDoctorAvailableServices,
-} from "@/modules/dashboard/services";
+import { updateDoctorAvailableServices } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { DialogUI } from "@/common/ui/dialogUI";

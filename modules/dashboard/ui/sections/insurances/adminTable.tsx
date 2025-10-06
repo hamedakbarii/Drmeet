@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { Checkbox } from "@mui/material";
 
@@ -19,23 +19,54 @@ interface AdminTableProps {
 
 export const AdminTable = ({ haveSelect }: AdminTableProps) => {
   const {
-    states: { isLoading, insurancesList, selectedInsurances, pageNumber },
-    actions: { setPageNumber, setSelectedInsurance, setSelectedInsurances },
+    states: {
+      isLoading,
+      insurancesList,
+      selectedBaseInsurances,
+      selectedSupplementInsurances,
+      pageNumber,
+      isBaseInsurance,
+    },
+    actions: {
+      setPageNumber,
+      setSelectedInsurance,
+      setSelectedBaseInsurances,
+      setSelectedSupplementInsurances,
+    },
     handlers: { getInsurancesListByAdmin },
   } = useInsurancesCtx();
+
+  console.log({
+    isBaseInsurance,
+    type: typeof isBaseInsurance,
+    boolean: !!isBaseInsurance,
+    selectedSupplementInsurances,
+  });
 
   const handleSelect = (id: string, checked: boolean) => {
     if (!haveSelect) return;
 
     if (checked) {
-      const newList = [...selectedInsurances, id];
+      if (!!isBaseInsurance) {
+        const newList = [...selectedBaseInsurances, id];
 
-      return setSelectedInsurances(newList);
+        return setSelectedBaseInsurances(newList);
+      } else {
+        const newList = [...selectedSupplementInsurances, id];
+
+        return setSelectedSupplementInsurances(newList);
+      }
     }
 
-    const newList = selectedInsurances.filter((s) => s !== id);
+    if (!!isBaseInsurance) {
+      const newList = selectedBaseInsurances.filter((s) => s !== id);
 
-    return setSelectedInsurances(newList);
+      return setSelectedBaseInsurances(newList);
+    } else {
+      const newList = selectedSupplementInsurances.filter((s) => s !== id);
+
+      return setSelectedSupplementInsurances(newList);
+    }
   };
 
   const handleSelectAll = (checked: boolean) => {
@@ -44,16 +75,32 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
     const currentListIds = insurancesList.list.map((item) => item.id);
 
     if (checked) {
-      const newList = [...new Set([...selectedInsurances, ...currentListIds])];
-
-      return setSelectedInsurances(newList);
+      if (!!isBaseInsurance) {
+        const newList = [
+          ...new Set([...selectedBaseInsurances, ...currentListIds]),
+        ];
+        return setSelectedBaseInsurances(newList);
+      } else {
+        const newList = [
+          ...new Set([...selectedSupplementInsurances, ...currentListIds]),
+        ];
+        return setSelectedSupplementInsurances(newList);
+      }
     }
 
-    const newList = selectedInsurances.filter(
-      (s) => !currentListIds.includes(s)
-    );
+    if (!!isBaseInsurance) {
+      const newList = selectedBaseInsurances.filter(
+        (s) => !currentListIds.includes(s)
+      );
 
-    return setSelectedInsurances(newList);
+      return setSelectedBaseInsurances(newList);
+    } else {
+      const newList = selectedSupplementInsurances.filter(
+        (s) => !currentListIds.includes(s)
+      );
+
+      return setSelectedSupplementInsurances(newList);
+    }
   };
 
   const handlePageChange = (pageNumber: number, pageSize: number) => {
@@ -65,11 +112,34 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
   }, [pageNumber]);
 
   const selectedAll = useMemo(() => {
-    if (!haveSelect || selectedInsurances.length === 0 || !insurancesList)
-      return false;
+    if (!haveSelect || !insurancesList) return false;
 
-    return insurancesList.list.every((s) => selectedInsurances.includes(s.id));
-  }, [insurancesList, selectedInsurances]);
+    if (!!isBaseInsurance) {
+      if (selectedBaseInsurances.length === 0) return false;
+
+      return insurancesList.list.every((s) =>
+        selectedBaseInsurances.includes(s.id)
+      );
+    } else {
+      if (selectedSupplementInsurances.length === 0) return false;
+
+      return insurancesList.list.every((s) =>
+        selectedSupplementInsurances.includes(s.id)
+      );
+    }
+  }, [insurancesList, selectedBaseInsurances]);
+
+  const isSelected = useCallback(
+    (id: string) => {
+      if (!haveSelect) return false;
+
+      if (!!isBaseInsurance)
+        return selectedBaseInsurances.some((s) => s === id);
+
+      return selectedSupplementInsurances.some((s) => s === id);
+    },
+    [selectedBaseInsurances, selectedSupplementInsurances]
+  );
 
   const columns: IColumn<IGetInsurancesResponse["list"][number]>[] = [
     {
@@ -138,9 +208,9 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
         <Checkbox
           size="small"
           color="secondary"
-          checked={selectedInsurances.some((s) => s === v)}
+          checked={isSelected(v)}
           onClick={() => {
-            const isChecked = !selectedInsurances.includes(v);
+            const isChecked = !selectedBaseInsurances.includes(v);
             handleSelect(v, isChecked);
           }}
         />

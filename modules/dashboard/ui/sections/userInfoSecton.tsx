@@ -28,16 +28,15 @@ export const UserInfoSecton = ({ isPending }: UserInfoSectonProps) => {
   } = useFormContext<z.infer<typeof EditProfileSchema>>();
 
   const [insuranceOptions, setInsuranceOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
   const [supplementInsuranceOptions, setSupplementInsuranceOptions] = useState<
-    ICustomAutoCompleteOptions[]
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
 
   // TODO: use the SelectList API
   const { onSubmit: getInsuranceOptions, isPending: isFetching } =
     useAbortableCall(async ({ signal }) => {
-      console.log(signal);
       const insurance = await getInsurances({
         IsBaseInsurance: true,
         PageNumber: 1,

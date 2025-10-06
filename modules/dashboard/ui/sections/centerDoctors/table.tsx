@@ -7,10 +7,10 @@ import toast from "react-hot-toast";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import {
-  deleteAvailableService,
-  deleteCenterDoctor,
+  deleteCenterDoctorFromDepartment,
   deleteDoctorShift,
   toggleCenterDoctorStatus,
+  updateDoctorAvailableServices,
 } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -78,11 +78,11 @@ export const Table = () => {
             "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
           );
 
-        const res = await deleteCenterDoctor(
+        const res = await deleteCenterDoctorFromDepartment(
           {
-            centerId: userInfo.user.id,
-            departmanId,
-            doctorId,
+            CenterId: userInfo.user.id,
+            DepartmanId: departmanId,
+            DoctorId: doctorId,
           },
           { signal }
         );
@@ -125,13 +125,23 @@ export const Table = () => {
 
   const { isPending: isDeletingService, onSubmit: onDeleteService } =
     useAbortableCall(
-      async ({ serviceId }: { serviceId: string }, { signal }) => {
+      async (
+        { services, doctorId }: { services: string[]; doctorId: string },
+        { signal }
+      ) => {
         if (!userInfo || User.Center !== userInfo.userType)
           return console.error(
             "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
           );
 
-        const res = await deleteAvailableService(serviceId, { signal });
+        const res = await updateDoctorAvailableServices(
+          {
+            centerId: userInfo.user.id,
+            doctorId,
+            servicesAvailableId: services,
+          },
+          { signal }
+        );
         if (!res) return;
 
         const { message } = res;
@@ -180,17 +190,26 @@ export const Table = () => {
     });
   };
 
-  const handleRemoveService = async (serviceId: string) => {
+  const handleRemoveService = async (
+    doctorId: string,
+    serviceId: string,
+    servicesList: IGetCenterDoctorsResponse["list"][number]["services"]
+  ) => {
     await confirm({
-      description: "آیا از حذف شیفت پزشک مطمئنید؟",
+      description: "آیا از حذف خدمت پزشک مطمئنید؟",
     }).then(async () => {
       if (!userInfo || User.Center !== userInfo.userType)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
+      const services = servicesList
+        .filter((s) => s.id !== serviceId)
+        .map((s) => s.id);
+
       onDeleteService({
-        serviceId,
+        doctorId,
+        services,
       });
     });
   };
@@ -285,8 +304,10 @@ export const Table = () => {
         <ServicesButton
           disabled={isDeletingService}
           doctorId={r.id}
-          handleRemove={handleRemoveService}
-          services={[]}
+          handleRemove={(serviceId) =>
+            handleRemoveService(r.id, serviceId, r.services)
+          }
+          services={v}
         />
       ),
     },

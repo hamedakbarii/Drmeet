@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 
 import {
   deleteInsurance,
-  editCenterInsurances,
+  editCenterBaseInsurance,
   editCenterSupplementalInsurances,
 } from "../../../services";
 import { cn } from "@/lib/cn";
@@ -86,7 +86,7 @@ export const Actions = () => {
           .map((s) => s.id);
 
         if (isBaseInsurance === Status.Active) {
-          const res = await editCenterInsurances({
+          const res = await editCenterBaseInsurance({
             centerId: userInfo.user.id,
             contractedBasicInsurancesId: newList,
           });

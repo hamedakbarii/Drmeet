@@ -30,7 +30,7 @@ const ReceptionRecordsProvider = ({
   const [selectedRecord, setSelectedRecord] = useState<
     IGetPatientReceptionRecordResponse["list"][number] | null
   >(null);
-  const [center, setCenter] = useState<ICustomAutoCompleteOptions | null>(null);
+  const [center, setCenter] = useState<ICustomAutoCompleteOptions<string, string> | null>(null);
 
   const getReceptionRecords = async () => {
     try {
