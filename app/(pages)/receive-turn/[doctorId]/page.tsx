@@ -18,7 +18,7 @@ export async function generateMetadata(
 
   const data = await getDoctorById(doctorId);
 
-  console.log(data)
+  console.log(data);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
@@ -58,8 +58,6 @@ const ReceiveTurnPage = async ({ params }: ReceiveTurnPageProps) => {
   const { doctorId } = await params;
 
   const data = await getDoctorById(doctorId);
-
-  console.log(data)
 
   if (!data) return null;
 

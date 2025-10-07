@@ -6,6 +6,7 @@ import { Stars } from "@/common/ui/stars";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
+import { PopoverCol } from "@/common/ui/popoverCol";
 
 interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];
@@ -34,9 +35,11 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
 
         <div className="space-y-1">
           <p className="font-semibold">{doctor.fullName}</p>
-          <p className="text-sm text-gray-400">
-            {doctor.expertise || "دندان پزشک"}
-          </p>
+          <PopoverCol
+            title={doctor.expertise || "دندان پزشک"}
+            className="text-sm text-gray-400"
+            maxLengthValue={20}
+          />
           <div className="flex items-center">
             <ICONS.Location className="size-4" />
             <span className="text-xs text-gray-500">

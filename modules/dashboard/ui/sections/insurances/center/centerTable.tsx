@@ -8,18 +8,18 @@ import MuiTable from "@/common/ui/table/muiTable";
 
 import {
   ICenterInsuranceContracts,
-  useInsurancesCtx,
-} from "../../context/insurances";
+  useCenterInsurancesCtx,
+} from "../../../context/insurances";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
 
 export const CenterTable = () => {
   const {
-    states: { isLoading, centetInsuranceList },
-    actions: { setSelectedInsurance, setPageNumber },
-    handlers: { getInsurancesListByCenter },
-  } = useInsurancesCtx();
+    states: { isLoading, centerInsurancesList, pageNumber },
+    actions: { setSelectedCenterInsurance, setPageNumber },
+    handlers: { getInsurancesList },
+  } = useCenterInsurancesCtx();
 
   const handlePageChange = (pageNumber: number, pageSize: number) => {
     setPageNumber(pageNumber);
@@ -66,21 +66,23 @@ export const CenterTable = () => {
   ];
 
   useEffect(() => {
-    getInsurancesListByCenter({});
-  }, []);
+    getInsurancesList();
+  }, [pageNumber]);
+
+  useEffect(() => {}, [centerInsurancesList]);
 
   return (
     <MuiTable
       loading={isLoading}
       rowKey="id"
       columns={columns}
-      data={centetInsuranceList?.list || []}
-      pageNumber={centetInsuranceList?.pagination.pageNumber}
-      totalPages={centetInsuranceList?.pagination.totalPages}
-      totalCount={centetInsuranceList?.pagination.totalCount}
-      pageSize={centetInsuranceList?.pagination.pageSize}
+      data={centerInsurancesList?.list || []}
+      pageNumber={centerInsurancesList?.pagination.pageNumber}
+      totalPages={centerInsurancesList?.pagination.totalPages}
+      totalCount={centerInsurancesList?.pagination.totalCount}
+      pageSize={centerInsurancesList?.pagination.pageSize}
       onPaginationLoad={handlePageChange}
-      onClick={(r) => setSelectedInsurance(r)}
+      onClick={(r) => setSelectedCenterInsurance(r)}
     />
   );
 };

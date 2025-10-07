@@ -40,7 +40,7 @@ export const DialogUI = ({
       fullWidth
       fullScreen={fullScreen}
       onClose={onClose}
-      onClick={preventDefaultBehavior}
+      // onClick={preventDefaultBehavior}
     >
       {title ? (
         <DialogTitle className="!flex !justify-between !items-center border-b border-b-gray-200 !py-2.5">

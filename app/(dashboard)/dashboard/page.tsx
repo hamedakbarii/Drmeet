@@ -11,6 +11,7 @@ import { CenterDashboardView } from "@/modules/dashboard/ui/view/centerDashboard
 import { AdminDashboardView } from "@/modules/dashboard/ui/view/adminDashboardView";
 
 import { User } from "@/constants/enums/user";
+import { ICONS } from "@/constants/icons";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
@@ -49,7 +50,8 @@ const ProfilePage = async ({ searchParams }: ProfilePageProps) => {
         <Suspense
           fallback={
             <div className="h-full w-full flex items-center justify-center">
-              Loading...
+              درحال دریافت اطلاعات
+              <ICONS.Loader className="size-5 animate-spin" />
             </div>
           }
         >

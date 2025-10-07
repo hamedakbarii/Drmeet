@@ -1,18 +1,17 @@
 import { User } from "@/constants/enums/user";
 
 export type IPatientPersonalInfo = {
-  id: string;
   lastName: string;
   nationalCode: string;
   firstName: string;
-  mobile: string;
+  id: string;
+  mobile: string | null;
   fatherName: string | null;
   birthDay: string | null;
   userName: string;
   email: string | null;
-  picture: string | null;
   centerId: string | null;
-  insuranceId: string | null;
+  picture: string | null;
 };
 
 export type IDoctorPersonalInfo = {

@@ -1,0 +1,128 @@
+"use client";
+
+import { createContext, useContext, useState } from "react";
+
+import {
+  getCenterInsuranceContracts,
+  getCenterSupplementInsuranceContracts,
+} from "@/modules/dashboard/services";
+
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+
+import { User } from "@/constants/enums/user";
+import { Status } from "@/constants/enums/status";
+import { ICenterInsuranceValue } from "./interface";
+import { IGetInsuranceByIdResponse } from "@/modules/dashboard/services/models/IGetInsuranceByIdResponse";
+import { IGetCenterInsuranceContractsResponse } from "@/modules/dashboard/services/models/IGetCenterInsuranceContractsResponse";
+
+type ICenterInsuranceContracts = IGetCenterInsuranceContractsResponse["user"];
+
+const CenterInsurancesCtx = createContext<ICenterInsuranceValue | null>(null);
+
+// TODO: Separate the Admin and Center Context
+const CenterInsurancesProvider = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [centerInsurancesList, setCenterInsurancesList] =
+    useState<ICenterInsuranceContracts | null>(null);
+  const [selectedCenterInsurance, setSelectedCenterInsurance] = useState<
+    ICenterInsuranceContracts["list"][number] | null
+  >(null);
+  const [selectedBaseInsurances, setSelectedBaseInsurances] = useState<
+    string[]
+  >([]);
+  const [selectedSupplementInsurances, setSelectedSupplementInsurances] =
+    useState<string[]>([]);
+  const [title, setTitle] = useState("");
+  const [isBaseInsurance, setIsBaseInsurance] = useState<Status>(Status.Active);
+  const [pageNumber, setPageNumber] = useState(1);
+
+  const getInsurancesList = async (reset?: boolean) => {
+    try {
+      if (!userInfo || User.Center !== userInfo.userType) {
+        console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        );
+        return;
+      }
+
+      setIsLoading(true);
+
+      setSelectedCenterInsurance(null);
+      if (reset) {
+        setTitle("");
+        setIsBaseInsurance(Status.Active);
+      }
+
+      if (isBaseInsurance === Status.Active || reset) {
+        const data = await getCenterInsuranceContracts({
+          Title: reset ? undefined : !!title ? title : undefined,
+          PageNumber: pageNumber,
+          PageSize: 10,
+        });
+        if (!data) return;
+        const centerInsurances = data.user;
+
+        setCenterInsurancesList(centerInsurances);
+        setSelectedBaseInsurances(centerInsurances.list.map((c) => c.id));
+      }
+      if (isBaseInsurance === Status.DeActive) {
+        const data = await getCenterSupplementInsuranceContracts({
+          Title: reset ? undefined : !!title ? title : undefined,
+          PageNumber: pageNumber,
+          PageSize: 10,
+        });
+        if (!data) return;
+
+        const centerInsurances = data.user;
+
+        setCenterInsurancesList(centerInsurances);
+        setSelectedSupplementInsurances(centerInsurances.list.map((c) => c.id));
+      }
+    } catch (error) {
+      console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const value: ICenterInsuranceValue = {
+    states: {
+      isLoading,
+      pageNumber,
+      centerInsurancesList,
+      selectedCenterInsurance,
+      title,
+      isBaseInsurance,
+      selectedBaseInsurances,
+      selectedSupplementInsurances,
+    },
+    actions: {
+      setIsLoading,
+      setPageNumber,
+      setSelectedCenterInsurance,
+      setTitle,
+      setIsBaseInsurance,
+      setSelectedBaseInsurances,
+      setSelectedSupplementInsurances,
+    },
+    handlers: {
+      getInsurancesList,
+    },
+  };
+
+  return <CenterInsurancesCtx value={value}> {children}</CenterInsurancesCtx>;
+};
+
+const useCenterInsurancesCtx = () => useContext(CenterInsurancesCtx)!;
+
+export {
+  CenterInsurancesProvider,
+  useCenterInsurancesCtx,
+  type ICenterInsuranceContracts,
+};

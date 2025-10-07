@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
@@ -10,7 +12,6 @@ import {
   deleteCenterDoctorFromDepartment,
   deleteDoctorShift,
   toggleCenterDoctorStatus,
-  updateDoctorAvailableServices,
 } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -18,11 +19,11 @@ import { useConfirm } from "@/common/ui/confirmUI";
 import MuiTable from "@/common/ui/table/muiTable";
 import { PopoverCol } from "@/common/ui/popoverCol";
 import { ToggleButton } from "@/common/ui/toggleButton";
+import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { useCenterDoctorsCtx } from "../../context/centerDoctors";
 import { DepartmentButton } from "./departmentButton";
 import { ShiftsButton } from "./shiftsButton";
-import { ServicesButton } from "./servicesButton";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
@@ -32,6 +33,7 @@ import { User } from "@/constants/enums/user";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const pathname = usePathname();
   const {
     states: { isLoading, doctorsList, pageNumber },
     actions: { setPageNumber, setSelectedDoctor, setActions },
@@ -123,39 +125,6 @@ export const Table = () => {
       (error) => console.log("ERROR_IN_DELETING_DOCTOR_FROM_DEPARTMENT", error)
     );
 
-  const { isPending: isDeletingService, onSubmit: onDeleteService } =
-    useAbortableCall(
-      async (
-        { services, doctorId }: { services: string[]; doctorId: string },
-        { signal }
-      ) => {
-        if (!userInfo || User.Center !== userInfo.userType)
-          return console.error(
-            "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-          );
-
-        const res = await updateDoctorAvailableServices(
-          {
-            centerId: userInfo.user.id,
-            doctorId,
-            servicesAvailableId: services,
-          },
-          { signal }
-        );
-        if (!res) return;
-
-        const { message } = res;
-        return message;
-      },
-      async (message) => {
-        if (typeof message === "string") toast.success(message);
-
-        setSelectedDoctor(null);
-        await getCenterDoctorsList();
-      },
-      (error) => console.log("ERROR_IN_DELETING_DOCTOR_FROM_DEPARTMENT", error)
-    );
-
   const handleRemoveDepartment = async (
     departmanId: number,
     doctorId: string
@@ -186,30 +155,6 @@ export const Table = () => {
 
       onDeleteShift({
         shiftId,
-      });
-    });
-  };
-
-  const handleRemoveService = async (
-    doctorId: string,
-    serviceId: string,
-    servicesList: IGetCenterDoctorsResponse["list"][number]["services"]
-  ) => {
-    await confirm({
-      description: "آیا از حذف خدمت پزشک مطمئنید؟",
-    }).then(async () => {
-      if (!userInfo || User.Center !== userInfo.userType)
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
-
-      const services = servicesList
-        .filter((s) => s.id !== serviceId)
-        .map((s) => s.id);
-
-      onDeleteService({
-        doctorId,
-        services,
       });
     });
   };
@@ -301,14 +246,12 @@ export const Table = () => {
       title: "خدمات",
       width: 80,
       render: (v, r) => (
-        <ServicesButton
-          disabled={isDeletingService}
-          doctorId={r.id}
-          handleRemove={(serviceId) =>
-            handleRemoveService(r.id, serviceId, r.services)
-          }
-          services={v}
-        />
+        <Link
+          href={`${pathname}/services/${r.id}`}
+          className="block w-fit mx-auto"
+        >
+          <ICONS.Services className="text-secondary hover:text-secondary/50 transition-colors duration-300" />
+        </Link>
       ),
     },
     {

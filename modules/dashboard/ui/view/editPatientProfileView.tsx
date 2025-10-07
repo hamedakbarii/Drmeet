@@ -97,7 +97,7 @@ export const EditPatientProfileView = () => {
 
     setValue("firstName", personalInfo.firstName);
     setValue("lastName", personalInfo.lastName);
-    setValue("mobile", personalInfo.mobile);
+    setValue("mobile", personalInfo.mobile || '');
     setValue("nationalCode", personalInfo.nationalCode);
     setValue("picture", personalInfo.picture);
     setValue("userName", personalInfo.nationalCode);

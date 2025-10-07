@@ -11,6 +11,7 @@ import {
   TableProps,
   TableCellProps,
   TableRowProps,
+  Box,
 } from "@mui/material";
 import { ReactNode, useState, useEffect, useMemo } from "react";
 import { TableVirtuoso, TableComponents } from "react-virtuoso";
@@ -174,44 +175,46 @@ export function VirtualizedMuiTable<T>({
   };
 
   return (
-    <Paper
-      style={{ height: "100%" }}
-      className="!shadow-none !border !border-gray-200"
-    >
-      {sortedData.length > 0 ? (
-        <TableVirtuoso
-          data={sortedData}
-          components={VirtuosoComponents}
-          fixedHeaderContent={fixedHeaderContent}
-          itemContent={rowContent}
-        />
-      ) : (
-        <TableContainer
-          component={Paper}
-          sx={{ height: "100%", overflow: "auto" }}
-          className="!shadow-none"
-        >
-          <Table
-            size="small"
-            stickyHeader
-            sx={{ width: "100%" }}
-            {...tableProps}
+    <Box className="relative h-full min-h-[300px] border border-gray-200 rounded-lg overflow-hidden">
+      <Paper
+        style={{ height: "100%" }}
+        className="absolute inset-0 flex flex-col !shadow-none !border-none"
+      >
+        {sortedData.length > 0 ? (
+          <TableVirtuoso
+            data={sortedData}
+            components={VirtuosoComponents}
+            fixedHeaderContent={fixedHeaderContent}
+            itemContent={rowContent}
+          />
+        ) : (
+          <TableContainer
+            component={Paper}
+            sx={{ height: "100%", overflow: "auto" }}
+            className="!shadow-none"
           >
-            <TableHead>{fixedHeaderContent()}</TableHead>
-            <TableBody>
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  align="center"
-                  sx={{ py: 2, color: "gray" }}
-                >
-                  داده‌ای برای نمایش وجود ندارد
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </TableContainer>
-      )}
-    </Paper>
+            <Table
+              size="small"
+              stickyHeader
+              sx={{ width: "100%" }}
+              {...tableProps}
+            >
+              <TableHead>{fixedHeaderContent()}</TableHead>
+              <TableBody>
+                <TableRow>
+                  <TableCell
+                    colSpan={columns.length}
+                    align="center"
+                    sx={{ py: 2, color: "gray" }}
+                  >
+                    داده‌ای برای نمایش وجود ندارد
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </TableContainer>
+        )}
+      </Paper>
+    </Box>
   );
 }

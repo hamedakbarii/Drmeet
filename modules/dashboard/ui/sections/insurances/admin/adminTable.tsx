@@ -7,65 +7,60 @@ import { Checkbox } from "@mui/material";
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
 
-import { useInsurancesCtx } from "../../context/insurances";
+import { useAdminInsurancesCtx } from "../../../context/insurances/adminInsurancesCtx";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
 import { ICONS } from "@/constants/icons";
 
-interface AdminTableProps {
-  haveSelect?: boolean;
+interface BaseAdminTableProps {
+  haveSelect?: false;
 }
 
-export const AdminTable = ({ haveSelect }: AdminTableProps) => {
-  const {
-    states: {
-      isLoading,
-      insurancesList,
-      selectedBaseInsurances,
-      selectedSupplementInsurances,
-      pageNumber,
-      isBaseInsurance,
-    },
-    actions: {
-      setPageNumber,
-      setSelectedInsurance,
-      setSelectedBaseInsurances,
-      setSelectedSupplementInsurances,
-    },
-    handlers: { getInsurancesListByAdmin },
-  } = useInsurancesCtx();
+interface SelectableAdminTableProps {
+  haveSelect: true;
+  selectedBaseInsurances: string[];
+  selectedSupplementInsurances: string[];
+  onSelectBasicInsuranceChange: (ids: string[]) => void;
+  onSelectSupplementInsuranceChange: (ids: string[]) => void;
+}
 
-  console.log({
-    isBaseInsurance,
-    type: typeof isBaseInsurance,
-    boolean: !!isBaseInsurance,
-    selectedSupplementInsurances,
-  });
+type AdminTableProps = BaseAdminTableProps | SelectableAdminTableProps;
+
+export const AdminTable = (props: AdminTableProps) => {
+  const {
+    states: { isLoading, insurancesList, pageNumber, isBaseInsurance },
+    actions: { setPageNumber, setSelectedInsurance },
+    handlers: { getInsurancesList },
+  } = useAdminInsurancesCtx();
+
+  const haveSelect = props.haveSelect === true;
 
   const handleSelect = (id: string, checked: boolean) => {
     if (!haveSelect) return;
 
     if (checked) {
       if (!!isBaseInsurance) {
-        const newList = [...selectedBaseInsurances, id];
+        const newList = [...props.selectedBaseInsurances, id];
 
-        return setSelectedBaseInsurances(newList);
+        return props.onSelectBasicInsuranceChange(newList);
       } else {
-        const newList = [...selectedSupplementInsurances, id];
+        const newList = [...props.selectedSupplementInsurances, id];
 
-        return setSelectedSupplementInsurances(newList);
+        return props.onSelectSupplementInsuranceChange(newList);
       }
     }
 
     if (!!isBaseInsurance) {
-      const newList = selectedBaseInsurances.filter((s) => s !== id);
+      const newList = props.selectedBaseInsurances.filter((s) => s !== id);
 
-      return setSelectedBaseInsurances(newList);
+      return props.onSelectBasicInsuranceChange(newList);
     } else {
-      const newList = selectedSupplementInsurances.filter((s) => s !== id);
+      const newList = props.selectedSupplementInsurances.filter(
+        (s) => s !== id
+      );
 
-      return setSelectedSupplementInsurances(newList);
+      return props.onSelectSupplementInsuranceChange(newList);
     }
   };
 
@@ -77,29 +72,32 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
     if (checked) {
       if (!!isBaseInsurance) {
         const newList = [
-          ...new Set([...selectedBaseInsurances, ...currentListIds]),
+          ...new Set([...props.selectedBaseInsurances, ...currentListIds]),
         ];
-        return setSelectedBaseInsurances(newList);
+        return props.onSelectBasicInsuranceChange(newList);
       } else {
         const newList = [
-          ...new Set([...selectedSupplementInsurances, ...currentListIds]),
+          ...new Set([
+            ...props.selectedSupplementInsurances,
+            ...currentListIds,
+          ]),
         ];
-        return setSelectedSupplementInsurances(newList);
+        return props.onSelectSupplementInsuranceChange(newList);
       }
     }
 
     if (!!isBaseInsurance) {
-      const newList = selectedBaseInsurances.filter(
+      const newList = props.selectedBaseInsurances.filter(
         (s) => !currentListIds.includes(s)
       );
 
-      return setSelectedBaseInsurances(newList);
+      return props.onSelectBasicInsuranceChange(newList);
     } else {
-      const newList = selectedSupplementInsurances.filter(
+      const newList = props.selectedSupplementInsurances.filter(
         (s) => !currentListIds.includes(s)
       );
 
-      return setSelectedSupplementInsurances(newList);
+      return props.onSelectSupplementInsuranceChange(newList);
     }
   };
 
@@ -108,37 +106,37 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
   };
 
   useEffect(() => {
-    getInsurancesListByAdmin({});
+    getInsurancesList({});
   }, [pageNumber]);
 
   const selectedAll = useMemo(() => {
     if (!haveSelect || !insurancesList) return false;
 
     if (!!isBaseInsurance) {
-      if (selectedBaseInsurances.length === 0) return false;
+      if (props.selectedBaseInsurances.length === 0) return false;
 
       return insurancesList.list.every((s) =>
-        selectedBaseInsurances.includes(s.id)
+        props.selectedBaseInsurances.includes(s.id)
       );
     } else {
-      if (selectedSupplementInsurances.length === 0) return false;
+      if (props.selectedSupplementInsurances.length === 0) return false;
 
       return insurancesList.list.every((s) =>
-        selectedSupplementInsurances.includes(s.id)
+        props.selectedSupplementInsurances.includes(s.id)
       );
     }
-  }, [insurancesList, selectedBaseInsurances]);
+  }, [insurancesList, props]);
 
   const isSelected = useCallback(
     (id: string) => {
       if (!haveSelect) return false;
 
       if (!!isBaseInsurance)
-        return selectedBaseInsurances.some((s) => s === id);
+        return props.selectedBaseInsurances.some((s) => s === id);
 
-      return selectedSupplementInsurances.some((s) => s === id);
+      return props.selectedSupplementInsurances.some((s) => s === id);
     },
-    [selectedBaseInsurances, selectedSupplementInsurances]
+    [props]
   );
 
   const columns: IColumn<IGetInsurancesResponse["list"][number]>[] = [
@@ -210,7 +208,7 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
           color="secondary"
           checked={isSelected(v)}
           onClick={() => {
-            const isChecked = !selectedBaseInsurances.includes(v);
+            const isChecked = !props.selectedBaseInsurances.includes(v);
             handleSelect(v, isChecked);
           }}
         />

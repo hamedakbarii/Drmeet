@@ -1,7 +1,7 @@
 import { getUserType } from "@/app/_actions/getUserType";
 
-import { AdminTable } from "./adminTable";
-import { CenterTable } from "./centerTable";
+import { AdminTable } from "./admin/adminTable";
+import { CenterTable } from "./center/centerTable";
 
 import { User } from "@/constants/enums/user";
 

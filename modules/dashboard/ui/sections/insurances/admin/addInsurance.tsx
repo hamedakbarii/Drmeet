@@ -13,20 +13,20 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 
-import { useInsurancesCtx } from "../../context/insurances";
+import { useAdminInsurancesCtx } from "../../../context/insurances/adminInsurancesCtx";
 
 import { AddInsuranceSchema } from "@/constants/schemas";
 import { Status } from "@/constants/enums/status";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
 
-interface AddInsuranceByAdminProps {
+interface AddInsuranceProps {
   onClose: () => void;
 }
 
-export const AddInsuranceByAdmin = ({ onClose }: AddInsuranceByAdminProps) => {
+export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
   const {
-    handlers: { getInsurancesListByAdmin },
-  } = useInsurancesCtx();
+    handlers: { getInsurancesList },
+  } = useAdminInsurancesCtx();
   const {
     control,
     formState: { errors },
@@ -41,7 +41,6 @@ export const AddInsuranceByAdmin = ({ onClose }: AddInsuranceByAdminProps) => {
     },
     resolver: zodResolver(AddInsuranceSchema),
   });
-
 
   const handleClose = () => {
     reset();
@@ -67,7 +66,7 @@ export const AddInsuranceByAdmin = ({ onClose }: AddInsuranceByAdminProps) => {
 
       const { message } = res;
 
-      getInsurancesListByAdmin({});
+      getInsurancesList({});
       handleClose();
 
       return message;

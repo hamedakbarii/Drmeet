@@ -32,6 +32,10 @@ interface ICenter {
   centerId: string;
   name: string;
   departments: IDepartment[];
+  doctorAppointment: {
+    isAppointmentAvailable: boolean;
+    nextAvailableAppointment: string | null;
+  };
 }
 
 interface IDepartment {

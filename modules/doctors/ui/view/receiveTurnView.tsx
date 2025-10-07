@@ -16,8 +16,8 @@ export const ReceiveTurnView = async ({ doctor }: ReserveTimeViewProps) => {
   }
 
   return (
-    <div className="w-full max-w-7xl p-3 bg-white shadow-md border border-gray-50 rounded-lg mx-auto">
+    <main className="w-full max-w-7xl p-3 bg-white shadow-md border border-gray-50 rounded-lg mx-auto">
       <ReceiveTurnSection doctor={doctor} />
-    </div>
+    </main>
   );
 };

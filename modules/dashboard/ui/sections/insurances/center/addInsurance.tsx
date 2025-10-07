@@ -1,3 +1,5 @@
+"use client"
+
 import toast from "react-hot-toast";
 
 import {
@@ -12,14 +14,17 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
-import { useInsurancesCtx } from "../../context/insurances";
-import { AdminTable } from "./adminTable";
+import {
+  useCenterInsurancesCtx,
+  useAdminInsurancesCtx,
+} from "../../../context/insurances";
+import { AdminTable } from "../admin/adminTable";
 
 import { User } from "@/constants/enums/user";
 import { Status } from "@/constants/enums/status";
 import { ICONS } from "@/constants/icons";
 
-interface AddInsuranceByCenterProps {
+interface AddInsurance {
   onClose: () => void;
 }
 
@@ -34,29 +39,26 @@ const StatusOptions = [
   },
 ];
 
-// TODO: Separate the Context of CenterView and AdminView
-export const AddInsuranceByCenter = ({
-  onClose,
-}: AddInsuranceByCenterProps) => {
+export const AddInsurance = ({ onClose }: AddInsurance) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: {
-      isLoading,
-      selectedBaseInsurances,
-      selectedSupplementInsurances,
-      isBaseInsurance,
-      title,
-    },
-    actions: { setIsBaseInsurance, setTitle },
-    handlers: { getInsurancesListByCenter, getInsurancesListByAdmin },
-  } = useInsurancesCtx();
+    states: { selectedBaseInsurances, selectedSupplementInsurances },
+    actions: { setSelectedBaseInsurances, setSelectedSupplementInsurances },
+    handlers: { getInsurancesList: getCenterInsuranceList },
+  } = useCenterInsurancesCtx();
+
+  const {
+    states: { isLoading, title, isBaseInsurance },
+    actions: { setTitle, setIsBaseInsurance },
+    handlers: { getInsurancesList },
+  } = useAdminInsurancesCtx();
 
   const handleClose = () => {
     onClose();
   };
 
   const handleSearch = async () => {
-    await getInsurancesListByAdmin({});
+    await getInsurancesList({});
   };
 
   const { isPending, onSubmit } = useAbortableCall(
@@ -98,7 +100,7 @@ export const AddInsuranceByCenter = ({
     (message) => {
       if (typeof message === "string") toast.success(message);
 
-      getInsurancesListByCenter({});
+      getCenterInsuranceList();
       handleClose();
     },
     (error) => console.log(error)
@@ -149,7 +151,15 @@ export const AddInsuranceByCenter = ({
             </ButtonUI>
           </div>
           <div className="h-11/12">
-            <AdminTable haveSelect />
+            <AdminTable
+              haveSelect
+              selectedBaseInsurances={selectedBaseInsurances}
+              selectedSupplementInsurances={selectedSupplementInsurances}
+              onSelectBasicInsuranceChange={setSelectedBaseInsurances}
+              onSelectSupplementInsuranceChange={
+                setSelectedSupplementInsurances
+              }
+            />
           </div>
         </div>
 

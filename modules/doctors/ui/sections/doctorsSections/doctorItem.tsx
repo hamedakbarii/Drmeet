@@ -126,7 +126,8 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
           </p>
         </span>
         <div className="w-full max-w-full md:max-w-[260px] flex flex-col md:flex-row items-center justify-center gap-2">
-          <ReserveTime
+          {/* TODO: Add ReserveTime modal */}
+          {/* <ReserveTime
             doctor={{
               id: doctor.id,
               name: doctor.fullName,
@@ -138,6 +139,7 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
                     {
                       id: 3,
                       name: "Dev Dep 3",
+
                     },
                     {
                       id: 16,
@@ -155,7 +157,7 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
                 },
               ],
             }}
-          />
+          /> */}
           <Link
             href={`/onlineConsultation/${doctor.id}`}
             className="block w-full lg:inline"

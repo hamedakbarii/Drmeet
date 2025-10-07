@@ -13,7 +13,7 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 
-import { useInsurancesCtx } from "../../context/insurances";
+import { useAdminInsurancesCtx } from "../../../context/insurances/adminInsurancesCtx";
 
 import { AddInsuranceSchema } from "@/constants/schemas";
 import { Status } from "@/constants/enums/status";
@@ -26,8 +26,8 @@ interface EditInsuranceProps {
 export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
   const {
     states: { insurance },
-    handlers: { getInsurancesListByAdmin },
-  } = useInsurancesCtx();
+    handlers: { getInsurancesList },
+  } = useAdminInsurancesCtx();
   const {
     control,
     formState: { errors },
@@ -51,10 +51,7 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddInsuranceSchema>,
-      { signal }
-    ) => {
+    async (values: z.infer<typeof AddInsuranceSchema>, { signal }) => {
       if (!insurance) return;
 
       let picture: string = "";
@@ -75,7 +72,7 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
 
       const { message } = res;
 
-      getInsurancesListByAdmin({});
+      getInsurancesList({});
       handleClose();
 
       return message;
