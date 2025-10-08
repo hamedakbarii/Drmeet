@@ -18,8 +18,6 @@ export async function generateMetadata(
 
   const data = await getDoctorById(doctorId);
 
-  console.log(data);
-
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
 

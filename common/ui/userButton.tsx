@@ -55,8 +55,7 @@ export const UserButton = () => {
         return userInfo.user.personalInfo.picture;
       // TODO: Add mainPicture
       case User.Center:
-        return "";
-      // return userInfo.user.mainPicture;
+        return userInfo.user.mainPicture;
     }
   }, [userInfo]);
 

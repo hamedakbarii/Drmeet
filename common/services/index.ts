@@ -19,6 +19,8 @@ import { IGetCenterDoctorsResponse } from "./models/IGetCenterDoctorsResponse";
 import { IGetAvailableServicesSelectListParams } from "./models/IGetAvailableServicesSelectListParams";
 import { IGetCenterBlogsParams } from "./models/IGetCenterBlogsParams";
 import { IGetCenterBlogsResponse } from "./models/IGetCenterBlogsResponse";
+import { IGetPatientSelectListParams } from "./models/IGetPatientSelectListParams";
+import { IGetPatientSelectListResponse } from "./models/IGetPatientSelectListResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -227,6 +229,29 @@ const getCenterDoctors = async (
   }
 };
 
+// TODO: Adjust the url
+const getPatientSelectList = async (
+  params: IGetPatientSelectListParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetPatientSelectListResponse>>(
+      "/example",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_PATIENT_SELECT_LIST", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -240,4 +265,5 @@ export {
   getAvailableServicesSelectList,
   updateDoctorRate,
   getCenterDoctors,
+  getPatientSelectList,
 };

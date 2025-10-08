@@ -45,7 +45,10 @@ export const EditService = ({ onClose }: EditServiceProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof AddCenterServiceByAdminSchema>, { signal }) => {
+    async (
+      values: z.infer<typeof AddCenterServiceByAdminSchema>,
+      { signal }
+    ) => {
       if (!availableService) return;
 
       const res = await editAvailableService(
@@ -102,10 +105,8 @@ export const EditService = ({ onClose }: EditServiceProps) => {
                     size="small"
                     color="secondary"
                     checked={field.value === Status.Active}
-                    onClick={() =>
-                      field.onChange(
-                        !!field.value ? Status.DeActive : Status.Active
-                      )
+                    onChange={(e, c) =>
+                      field.onChange(c ? Status.Active : Status.DeActive)
                     }
                   />
                 }

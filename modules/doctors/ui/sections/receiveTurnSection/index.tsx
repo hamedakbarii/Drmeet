@@ -23,6 +23,8 @@ import { ReceiveTurnSchema } from "@/constants/schemas";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { useState } from "react";
 import { User } from "@/constants/enums/user";
+import { ICreateReserveTimeBody } from "@/modules/doctors/services/models/ICreateReserveTimeBody";
+import { PatientSelectionStage } from "./patientSelectionStage";
 
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
@@ -36,6 +38,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
       shiftId: "",
       centerId: "",
       date: "",
+      patientId: undefined,
       description: null,
     },
     resolver: zodResolver(ReceiveTurnSchema),
@@ -47,13 +50,25 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const [finished, setFinished] = useState(false);
 
   const renderStep = () => {
-    if (!stage)
-      return (
-        <CenterStage
-          doctor={doctor}
-          handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
-        />
-      );
+    if (!userInfo) return null;
+
+    if (!stage) {
+      switch (userInfo?.userType) {
+        case User.Center:
+          return (
+            <PatientSelectionStage
+              handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
+            />
+          );
+        case User.Patient:
+          return (
+            <CenterStage
+              doctor={doctor}
+              handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
+            />
+          );
+      }
+    }
 
     switch (+stage) {
       case ReceiveTurnStage.Center_Stage:
@@ -86,19 +101,37 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
 
   const { onSubmit } = useAbortableCall(
     async (values: z.infer<typeof ReceiveTurnSchema>, { signal }) => {
-      if (!userInfo || userInfo.userType !== User.Patient) return;
+      if (!userInfo) return;
 
-      const res = await createReserveTime(
-        {
-          doctorShiftId: values.shiftId,
-          centerId: values.centerId,
-          doctorTimeId: values.timeId,
-          patientId: userInfo.user.personalInfo.id.toString(),
-          date: values.date,
-          description: values.description ?? undefined,
-        },
-        { signal }
-      );
+      let body: ICreateReserveTimeBody | null = null;
+
+      switch (userInfo.userType) {
+        case User.Center: {
+          body = {
+            doctorShiftId: values.shiftId,
+            centerId: userInfo.user.id,
+            doctorTimeId: values.timeId,
+            patientId: values.patientId!,
+            date: values.date,
+            description: values.description ?? undefined,
+          };
+          break;
+        }
+        case User.Patient: {
+          body = {
+            doctorShiftId: values.shiftId,
+            centerId: values.centerId,
+            doctorTimeId: values.timeId,
+            patientId: userInfo.user.personalInfo.id.toString(),
+            date: values.date,
+            description: values.description ?? undefined,
+          };
+          break;
+        }
+      }
+      if (!body) return;
+
+      const res = await createReserveTime(body, { signal });
       if (!res) return;
 
       const { message } = res;

@@ -6,11 +6,13 @@ import { useRef, useState } from "react";
 import { ButtonUI } from "./buttonUI";
 
 import { ICONS } from "@/constants/icons";
-import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 
 interface PicturePreviewUIProps {
   selectedIndex: number;
-  pictures: NonNullable<IGetCenterByIdResponse["picture"]>;
+  pictures: {
+    picture: string;
+    caption: string;
+  }[];
   onClose: () => void;
 }
 
@@ -84,7 +86,7 @@ export const PicturePreviewUI = ({
         </ButtonUI>
       </div>
       <p className="text-gray-50 text-lg text-center">
-        {currentPicture.pictureType}
+        {currentPicture.caption}
       </p>
 
       <div className="flex justify-center items-center gap-2 w-full overflow-x-auto">

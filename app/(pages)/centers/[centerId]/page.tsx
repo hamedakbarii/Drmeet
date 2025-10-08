@@ -1,6 +1,7 @@
 import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
 import { getCenterById } from "@/modules/centers/services";
+
 import { CenterView } from "@/modules/centers/ui/view/centerView";
 
 interface CenterPageProps {
@@ -31,7 +32,7 @@ export async function generateMetadata(
       },
     };
 
-  const { center } = data;
+  const { center, picture } = data;
 
   return {
     title: `مرکز ${center.name}`,
@@ -39,18 +40,18 @@ export async function generateMetadata(
     applicationName: appName,
     openGraph: {
       title: `مرکز ${center.name}`,
-      images: center.picture
+      images: picture
         ? [
-            ...center.picture.map((p) => `data:image/png;base64,${p}`),
+            ...picture.map((p) => `data:image/png;base64,${p}`),
             ...previousImages,
           ]
         : previousImages,
     },
     twitter: {
       title: `مرکز ${center.name}`,
-      images: center.picture
+      images: picture
         ? [
-            ...center.picture.map((p) => `data:image/png;base64,${p}`),
+            ...picture.map((p) => `data:image/png;base64,${p}`),
             ...previousImages,
           ]
         : previousImages,
@@ -69,7 +70,6 @@ const CenterPage = async ({ params }: CenterPageProps) => {
         <p className="text-xl text-center">اطلاعات مرکز مورد نظر یافت نشد</p>
       </div>
     );
-
 
   return <CenterView centerData={data} />;
 };

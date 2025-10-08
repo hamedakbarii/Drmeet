@@ -1,11 +1,11 @@
 "use client";
 
-import { useOptimistic } from "react";
+import { useOptimistic, useTransition } from "react";
 
+import { cn } from "@/lib/cn";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { ICONS } from "@/constants/icons";
-import { cn } from "@/lib/cn";
 
 interface StarsProps {
   disabled?: boolean;
@@ -26,13 +26,19 @@ export const Stars = ({
     value,
     (state, action: number) => action
   );
+  const [isPending, startTransition] = useTransition();
 
-  const { isPending, onSubmit: handleRate } = useAbortableCall(
+  const { onSubmit: handleRate } = useAbortableCall(
     async (rate: number, { signal }) => {
-      const newRate = rate !== currentRate ? rate : 0;
+      startTransition(() => {
+        const newRate = rate !== currentRate ? rate : 0;
 
-      updateRate(newRate);
-      await onChange?.(newRate, signal);
+        updateRate(newRate);
+
+        startTransition(async () => {
+          await onChange?.(newRate, signal);
+        });
+      });
     }
   );
 

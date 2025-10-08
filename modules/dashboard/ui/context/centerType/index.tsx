@@ -50,7 +50,7 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
         Title: reset ? undefined : !!title ? title : undefined,
         Status: reset ? true : !!status,
         PageNumber: pageNumber,
-        PageSize: 10,
+        PageSize: 15,
       });
       if (!data) return;
 

@@ -10,6 +10,9 @@ import { PatientTypes } from "../enums/patientTypes";
 import { Status } from "../enums/status";
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { PictureTypes } from "../enums/pictureTypes";
+import { getUserType } from "@/app/_actions/getUserType";
+import { cookiesStorage } from "@/store/cookieStore";
+import { User } from "../enums/user";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -628,35 +631,54 @@ const EditSliderSchema = z.object({
     ),
 });
 
-const ReceiveTurnSchema = z.object({
-  shiftId: z
-    .string({
-      message: "زمان مراجعه را انتخاب کنید",
-    })
-    .min(1, "زمان مراجعه را انتخاب کنید"),
-  timeId: z
-    .string({
-      message: "زمان مراجعه را انتخاب کنید",
-    })
-    .min(1, "زمان مراجعه را انتخاب کنید"),
-  centerId: z
-    .string({
-      message: "مرکز مورد نظر را انتخاب کنید",
-    })
-    .min(1, "مرکز مورد نظر را انتخاب کنید"),
-  date: z
-    .string({
-      message: "تاریخ مورد نظر را انتخاب کنید",
-    })
-    .min(1, "تاریخ مورد نظر را انتخاب کنید"),
-  description: z
-    .string()
-    .max(
-      200,
-      `توضیحات نباید بیشتر از ${(200).toLocaleString("fa-IR")} کارکتر باشد`
-    )
-    .nullable(),
-});
+const ReceiveTurnSchema = z
+  .object({
+    shiftId: z
+      .string({
+        message: "زمان مراجعه را انتخاب کنید",
+      })
+      .min(1, "زمان مراجعه را انتخاب کنید"),
+    timeId: z
+      .string({
+        message: "زمان مراجعه را انتخاب کنید",
+      })
+      .min(1, "زمان مراجعه را انتخاب کنید"),
+    centerId: z
+      .string({
+        message: "مرکز مورد نظر را انتخاب کنید",
+      })
+      .min(1, "مرکز مورد نظر را انتخاب کنید"),
+    patientId: z.string().optional(),
+    date: z
+      .string({
+        message: "تاریخ مورد نظر را انتخاب کنید",
+      })
+      .min(1, "تاریخ مورد نظر را انتخاب کنید"),
+    description: z
+      .string()
+      .max(
+        200,
+        `توضیحات نباید بیشتر از ${(200).toLocaleString("fa-IR")} کارکتر باشد`
+      )
+      .nullable(),
+  })
+  .superRefine(async (data, ctx) => {
+    const stringStore = await cookiesStorage.getItem("appStore");
+    if (!stringStore) return null;
+
+    const parsedStore = JSON.parse(stringStore) as {
+      state: { token: { token: string; expireDate: string }; userType: User };
+      version: number;
+    };
+    const userType = parsedStore.state.userType;
+
+    if (userType && userType === User.Center && !data.patientId)
+      ctx.addIssue({
+        path: ["patientId"],
+        code: z.ZodIssueCode.custom,
+        message: "انتخاب بیمار الزامی است",
+      });
+  });
 
 const AddCenterServiceByAdminSchema = z.object({
   name: z

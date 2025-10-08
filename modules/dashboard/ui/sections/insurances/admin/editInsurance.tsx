@@ -33,6 +33,7 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
     formState: { errors },
     handleSubmit,
     reset,
+    watch,
   } = useForm<z.infer<typeof AddInsuranceSchema>>({
     defaultValues: {
       name: insurance?.name || "",
@@ -49,6 +50,8 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
     reset();
     onClose();
   };
+
+  console.log({ errors });
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddInsuranceSchema>, { signal }) => {
@@ -82,6 +85,8 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
     },
     (error) => console.log(error)
   );
+
+  console.log(watch("isBaseInsurance"));
 
   return (
     <DialogUI open title="ویرایش بیمه" onClose={handleClose} maxWidth="sm">
@@ -163,10 +168,8 @@ export const EditInsurance = ({ onClose }: EditInsuranceProps) => {
                       size="small"
                       color="secondary"
                       checked={field.value === Status.Active}
-                      onClick={() =>
-                        field.onChange(
-                          !!field.value ? Status.DeActive : Status.Active
-                        )
+                      onChange={(e, c) =>
+                        field.onChange(c ? Status.Active : Status.DeActive)
                       }
                     />
                   }

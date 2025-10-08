@@ -23,7 +23,7 @@ export const CenterView = ({ centerData }: CenterViewProps) => {
       )}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-10">
-          <CenterInfo center={centerData.center} />
+          <CenterInfo centerData={centerData} />
         </section>
         <section className="col-span-1 h-full max-h-fit space-y-5">
           <CenterFeatures centerData={centerData} />

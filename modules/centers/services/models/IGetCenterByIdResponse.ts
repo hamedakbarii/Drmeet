@@ -1,10 +1,12 @@
+import { PictureTypes } from "@/constants/enums/pictureTypes";
+
 export interface IGetCenterByIdResponse {
   center: ICenter;
-  centerDepartment: ICenterDepartment[];
-  contractedBasicInsurances: IContractedBasicInsurances[];
-  contractedSupplementalInsurances: IContractedSupplementalInsurances[];
+  centerDepartment: ICenterDepartment[] | null;
+  contractedBasicInsurances: IContractedBasicInsurances[] | null;
+  contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
   picture: IPicture[];
-  servicesAvailable: IServicesAvailable;
+  servicesAvailable: IServicesAvailable[] | null;
 }
 
 type ICenter = {
@@ -29,17 +31,12 @@ type ICenter = {
   licenses: string[] | null;
   description: string | null;
   mainPicture: string | null;
-  picture: IPicture[] | null;
-  servicesAvailable: IServicesAvailable[] | null;
-  contractedBasicInsurances: IContractedBasicInsurances[] | null;
-  contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
-  centerDepartment: ICenterDepartment[] | null;
   location: ILocation | null;
 };
 
 type IPicture = {
   picture: string;
-  pictureType: string;
+  pictureType: PictureTypes;
 };
 
 type IServicesAvailable = {

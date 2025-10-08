@@ -14,6 +14,8 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
 import { CreateCommentSchema } from "@/constants/schemas";
+import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
+import toast from "react-hot-toast";
 
 interface AddCommentProps {
   submitLabel?: string;
@@ -31,6 +33,7 @@ export const AddComment = ({
   apiCall,
   handleClose,
 }: AddCommentProps) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     control,
     formState: { errors },
@@ -47,6 +50,12 @@ export const AddComment = ({
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof CreateCommentSchema>, { signal }) => {
+      if (!userInfo) {
+        toast.error("برای ثبت نظر ابتدا باید وارد شوید");
+
+        return;
+      }
+
       const isSuccess = await apiCall(values, signal);
 
       return isSuccess;
@@ -62,7 +71,7 @@ export const AddComment = ({
     <form onSubmit={handleSubmit(onSubmit)} className="w-full my-2">
       <div className="w-full space-y-4">
         <div className="w-full flex flex-col md:flex-row items-center justify-between">
-          <div className="space-y-1 w-4/5">
+          <div className="space-y-1 w-4/6">
             <Controller
               name="subject"
               control={control}
@@ -83,7 +92,7 @@ export const AddComment = ({
               )}
             />
           </div>
-          <div className="space-y-1 w-1/5 flex flex-col items-center">
+          <div className="space-y-1 w-2/6 flex flex-col items-center">
             <FormLabel>میزان رضایت</FormLabel>
             <Controller
               name="score"

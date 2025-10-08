@@ -3,7 +3,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { deleteAvailableService, editCenterServices } from "../../../services";
+import { editCenterServices } from "../../../services";
 import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -49,40 +49,27 @@ export const Actions = () => {
   };
 
   const onDelete = async () => {
-    if (!userInfo) return;
+    if (!userInfo || User.Center !== userInfo.userType)
+      return console.error(
+        "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+      );
 
-    switch (userInfo.userType) {
-      case User.Admin: {
-        if (!selectedAvailableService) return;
+    if (!selectedAvailableService || !centerServicesList) return;
 
-        const res = await deleteAvailableService(selectedAvailableService.id);
-        if (!res) return;
+    const newList = centerServicesList.list
+      .filter((item) => item.id !== selectedAvailableService.id)
+      .map((s) => ({ servicesAvailableId: s.id }));
 
-        const { message } = res;
-        toast.success(message);
-        getServicesByAdmin();
-        return setSelectedAvailableService(null);
-      }
+    const res = await editCenterServices({
+      centerId: userInfo.user.id,
+      servicesDoctor: newList,
+    });
+    if (!res) return;
 
-      case User.Center: {
-        if (!selectedAvailableService || !centerServicesList) return;
-
-        const newList = centerServicesList.list
-          .filter((item) => item.id !== selectedAvailableService.id)
-          .map((s) => ({ servicesAvailableId: s.id }));
-
-        const res = await editCenterServices({
-          centerId: userInfo.user.id,
-          servicesDoctor: newList,
-        });
-        if (!res) return;
-
-        const { message } = res;
-        toast.success(message);
-        getServicesByCenter();
-        return setSelectedAvailableService(null);
-      }
-    }
+    const { message } = res;
+    toast.success(message);
+    getServicesByCenter();
+    return setSelectedAvailableService(null);
   };
 
   const handleRemove = async () => {
@@ -105,19 +92,6 @@ export const Actions = () => {
       disabled: isLoading,
     },
     {
-      label: "حذف",
-      icon: (
-        <ICONS.Remove
-          className={cn(
-            "size-5",
-            selectedAvailableService && !isLoading && "text-rose-600 "
-          )}
-        />
-      ),
-      onClick: handleRemove,
-      disabled: !selectedAvailableService || isLoading,
-    },
-    {
       label: "بازنشانی",
       icon: (
         <ICONS.Refresh
@@ -129,6 +103,20 @@ export const Actions = () => {
     },
   ];
 
+  if (userInfo && userInfo.userType === User.Center)
+    actionButtons.splice(1, 0, {
+      label: "حذف",
+      icon: (
+        <ICONS.Remove
+          className={cn(
+            "size-5",
+            selectedAvailableService && !isLoading && "text-rose-600 "
+          )}
+        />
+      ),
+      onClick: handleRemove,
+      disabled: !selectedAvailableService || isLoading,
+    });
   if (userInfo && userInfo.userType === User.Admin)
     actionButtons.splice(1, 0, {
       label: "ویرایش",

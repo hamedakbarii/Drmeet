@@ -6,17 +6,20 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { Services } from "@/common/ui/services";
 
 import { Doctors } from "./doctors";
-import { Commnets } from "./commnets";
 import { CenterBlogsSlider } from "./centerBlogsSlider";
+import { PictureGallery } from "@/common/ui/pictureGallery";
 
 import { ICONS } from "@/constants/icons";
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
+import { PictureTypesLabel } from "@/constants/enums/pictureTypes";
 
 interface CenterInfoProps {
-  center: IGetCenterByIdResponse["center"];
+  centerData: IGetCenterByIdResponse;
 }
 
-export const CenterInfo = ({ center }: CenterInfoProps) => {
+export const CenterInfo = ({ centerData }: CenterInfoProps) => {
+  const { center, centerDepartment, servicesAvailable } = centerData;
+
   const centerInfos = [
     {
       label: "نام مرکز",
@@ -88,7 +91,7 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
               <span className="flex items-center justify-start gap-1">
                 <ICONS.User className="size-5" />
                 <p className="text-lg">
-                  {(center.centerDepartment?.length || 0).toLocaleString("fa")}
+                  {(centerDepartment?.length || 0).toLocaleString("fa")}
                 </p>
               </span>
             </TooltipUI>
@@ -112,9 +115,7 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
           خدمات قابل ارائه
         </h2>
 
-        <Services
-          services={center.servicesAvailable?.map((s) => s.name) || []}
-        />
+        <Services services={servicesAvailable?.map((s) => s.name) || []} />
       </div>
 
       <div className="space-y-4">
@@ -142,11 +143,18 @@ export const CenterInfo = ({ center }: CenterInfoProps) => {
         </p>
       </div>
 
-      <Commnets
-        centerId={center.id}
-        headerTitle="لطفا تجربه درمان از مراجعه به این مرکز را بنویسید:"
-        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد کارکنان مرکز"
-      />
+      <div className="space-y-4">
+        <h2 className="text-lg text-slate-700 font-semibold text-center">
+          گالری تصاویر
+        </h2>
+
+        <PictureGallery
+          pictures={centerData.picture.map((p) => ({
+            picture: p.picture,
+            caption: PictureTypesLabel[p.pictureType],
+          }))}
+        />
+      </div>
     </>
   );
 };

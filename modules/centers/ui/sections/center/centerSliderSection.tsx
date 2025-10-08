@@ -4,10 +4,14 @@ import { Paper } from "@mui/material";
 import { CarouselProvider } from "@/common/providers/carouselProvider";
 
 import "react-multi-carousel/lib/styles.css";
+import {
+  PictureTypes,
+  PictureTypesLabel,
+} from "@/constants/enums/pictureTypes";
 
 type IPicture = {
   picture: string;
-  pictureType: string;
+  pictureType: PictureTypes;
 };
 
 interface CenterSliderSectionProps {
@@ -39,7 +43,7 @@ export const CenterSliderSection = ({ pictures }: CenterSliderSectionProps) => {
   const doctorSlidesArray = pictures.map((item, index) => ({
     id: index,
     src: "data:image/png;base64," + item.picture,
-    alt: item.pictureType,
+    alt: PictureTypesLabel[item.pictureType],
   }));
   return (
     <section>

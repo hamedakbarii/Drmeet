@@ -3,6 +3,7 @@ import Image from "next/image";
 import { MapUI } from "@/common/ui/map";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
+import { Commnets } from "./commnets";
 
 interface CenterFeaturesProps {
   centerData: IGetCenterByIdResponse;
@@ -91,6 +92,11 @@ export const CenterFeatures = ({ centerData }: CenterFeaturesProps) => {
           )}
         </div>
       </div>
+      <Commnets
+        centerId={centerData.center.id}
+        headerTitle="لطفا تجربه درمان از مراجعه به این مرکز را بنویسید:"
+        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد کارکنان مرکز"
+      />
     </>
   );
 };
