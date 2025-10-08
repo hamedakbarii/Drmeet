@@ -28,7 +28,7 @@ export const Commnets = async ({
   return (
     <div className="space-y-4">
       <div className="relative space-y-1 z-0">
-        {!userToken && (
+        {/* {!userToken && (
           <div className="absolute size-full z-10 bg-white/30 backdrop-blur-xs flex flex-col items-center justify-center gap-10">
             <p className="text-gray-600 text-xl">
               برای ثبت نظر ابتدا باید وارد شوید
@@ -44,7 +44,7 @@ export const Commnets = async ({
               </ButtonUI>
             </Link>
           </div>
-        )}
+        )} */}
         {headerTitle && (
           <p className="text-slate-700 font-semibold pr-2">{headerTitle}</p>
         )}

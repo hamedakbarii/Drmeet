@@ -26,7 +26,7 @@ type IList = {
   appointment: {
     isAppointmentAvailable: boolean;
     nextAvailableAppointment: Date;
-  };
+  } | null;
   onlineVisit: {
     isOnlineVisitAvailable: boolean;
     price: number;

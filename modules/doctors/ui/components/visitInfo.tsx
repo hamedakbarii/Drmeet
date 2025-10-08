@@ -8,6 +8,7 @@ import { MapUI } from "@/common/ui/map";
 
 import { ReserveTime } from "./reserveTime";
 import { SuggestDoctor } from "./suggestDoctor";
+import { Commnets } from "./commnets";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
@@ -141,6 +142,12 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
       <AuthCheck>
         <SuggestDoctor />
       </AuthCheck>
+
+      <Commnets
+        doctorId={doctor.id}
+        headerTitle="لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:"
+        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک"
+      />
     </section>
   );
 };

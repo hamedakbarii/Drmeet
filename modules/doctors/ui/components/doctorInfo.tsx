@@ -6,7 +6,6 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { Services } from "@/common/ui/services";
 import { Stars } from "@/common/ui/stars";
 
-import { Commnets } from "./commnets";
 import { DoctorBlogsSlider } from "./doctorBlogsSlider";
 import { Bar } from "./bar";
 
@@ -158,12 +157,6 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           </div>
         ))}
       </div>
-
-      <Commnets
-        doctorId={doctor.id}
-        headerTitle="لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:"
-        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک"
-      />
     </section>
   );
 };

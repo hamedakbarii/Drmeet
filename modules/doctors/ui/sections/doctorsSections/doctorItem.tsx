@@ -65,16 +65,22 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
             </h4> */}
             <p className="text-gray-500 text-center">
               نزدیکترین نوبت حضوری:
-              <span>
-                {ToShamsiDate(doctor.appointment.nextAvailableAppointment)}
-              </span>
-              {isToday(
-                new Date(doctor.appointment.nextAvailableAppointment)
-              ) ? (
-                <span className="inline-block text-green-500 mr-1">
-                  ( نوبت امروز )
-                </span>
-              ) : null}
+              {doctor.appointment ? (
+                <>
+                  <span>
+                    {ToShamsiDate(doctor.appointment.nextAvailableAppointment)}
+                  </span>
+                  {isToday(
+                    new Date(doctor.appointment.nextAvailableAppointment)
+                  ) ? (
+                    <span className="inline-block text-green-500 mr-1">
+                      ( نوبت امروز )
+                    </span>
+                  ) : null}
+                </>
+              ) : (
+                <span> نامشخص</span>
+              )}
             </p>
           </div>
         </div>
