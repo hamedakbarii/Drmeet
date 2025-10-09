@@ -38,7 +38,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
             {ToShamsiDate(blog.createDate)}
           </span>
         </span>
-        <p className="text-gray-500 text-ellipsis line-clamp-2">{blog.text}</p>
+        <p className="text-gray-500 text-ellipsis line-clamp-2">{blog.summaryText}</p>
       </div>
     </Link>
   );

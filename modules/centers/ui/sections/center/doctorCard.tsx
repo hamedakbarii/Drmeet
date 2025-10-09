@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import qs from "query-string";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 import { cn } from "@/lib/cn";
 
@@ -14,18 +16,51 @@ interface DoctorCardProps {
 }
 
 const MAX_DISPLAY_SERVICES = 5;
+const SELECTED_DOCTOR_QUERY_KEY = "doctorId";
 
 export default function DoctorCard({ doctors }: DoctorCardProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const selectedDoctorId = searchParams.get(SELECTED_DOCTOR_QUERY_KEY);
+
   const [showMore, setShowMore] = useState(false);
+
+  const handleClick = (doctorId: string) => {
+    const url = qs.stringifyUrl(
+      {
+        url: pathname,
+        query: {
+          [SELECTED_DOCTOR_QUERY_KEY]:
+            selectedDoctorId === doctorId ? null : doctorId,
+        },
+      },
+      {
+        skipNull: true,
+        skipEmptyString: true,
+      }
+    );
+
+    router.push(url, {
+      scroll: false,
+    });
+  };
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-center justify-center gap-2 relative">
       {doctors
         .slice(0, showMore ? doctors.length : MAX_DISPLAY_SERVICES)
         .map((d, index) => (
-          <div
+          <button
             key={index}
-            className="bg-sky-600 rounded-lg min-w-[100px] px-4 py-2 flex items-center gap-2"
+            type="button"
+            className={cn(
+              "cursor-pointer border border-gray-200 rounded-lg min-w-[100px] px-4 py-2 flex items-center gap-2 hover:bg-gray-100 transition-colors duration-300 hover:shadow-md",
+              selectedDoctorId === d.id &&
+                "bg-sky-600 border-0 text-white hover:bg-sky-600 hover:shadow-none"
+            )}
+            onClick={() => handleClick(d.id)}
           >
             <div className="size-10 relative overflow-hidden rounded-full">
               <Image
@@ -38,19 +73,23 @@ export default function DoctorCard({ doctors }: DoctorCardProps) {
                 fill
               />
             </div>
-            <p className="text-gray-50 text-sm text-center">{d.fullName}</p>
-          </div>
+            <p
+              className={cn(
+                "text-sm text-center",
+                selectedDoctorId === d.id && "text-gray-50"
+              )}
+            >
+              {d.fullName}
+            </p>
+          </button>
         ))}
       {!showMore &&
         doctors
-          .slice(
-            MAX_DISPLAY_SERVICES,
-            MAX_DISPLAY_SERVICES + MAX_DISPLAY_SERVICES
-          )
+          .slice(MAX_DISPLAY_SERVICES, 2 * MAX_DISPLAY_SERVICES)
           .map((d, index) => (
             <p
               key={index}
-              className="bg-sky-600/20 text-gray-50 text-sm rounded-lg min-w-[100px] text-center px-4 py-2"
+              className="border border-gray-200 text-sm rounded-lg min-w-[100px] text-center px-4 py-2"
             >
               {d.fullName}
             </p>

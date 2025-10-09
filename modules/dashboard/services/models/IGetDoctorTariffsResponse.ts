@@ -7,4 +7,7 @@ export interface IGetDoctorTariffsResponse {
 
 type IList = {
   id: string;
+  doctorName: string;
+  serviceName: string;
+  price: number;
 };

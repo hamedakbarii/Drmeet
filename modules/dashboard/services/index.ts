@@ -731,6 +731,7 @@ const createDoctorTariff = async (
   }
 };
 
+
 const editDoctorTariff = async (
   body: IEditDoctorTariffBody,
   config?: AxiosRequestConfig<any>
