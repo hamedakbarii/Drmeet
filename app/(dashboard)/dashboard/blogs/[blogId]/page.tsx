@@ -27,7 +27,7 @@ const BlogsPage = async ({ params }: BlogPageProps) => {
   const { blogId } = await params;
   return (
     <Suspense fallback={<EditBlogSkeleton />}>
-      <EditBlogView blogId={blogId} />
+      <EditBlogView blogId={+blogId} />
     </Suspense>
   );
 };

@@ -9,7 +9,7 @@ import { AddCenterComment } from "./addCenterComment";
 import { ICONS } from "@/constants/icons";
 
 interface CommnetsProps {
-  centerId: string;
+  centerId: number;
   headerTitle?: string;
   headerSubtitle?: string;
 }

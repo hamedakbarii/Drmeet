@@ -1,7 +1,7 @@
 import { WeekDays } from "@/constants/enums/weekDays";
 
 export interface IGetCenterDoctorShiftsParams {
-  CenterId: string;
-  DoctorId: string;
+  CenterId: number;
+  DoctorId: number;
   DayOfWeek?: WeekDays;
 }

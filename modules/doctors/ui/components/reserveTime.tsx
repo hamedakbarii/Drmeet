@@ -8,7 +8,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { UnAuthorized } from "@/common/ui/unAuthorized";
 
 interface ReserveTimeProps {
-  doctorId: string;
+  doctorId: number;
 }
 
 export const ReserveTime = ({ doctorId }: ReserveTimeProps) => {

@@ -16,7 +16,7 @@ export async function generateMetadata(
   // read route params
   const { doctorId } = await params;
 
-  const data = await getDoctorById(doctorId);
+  const data = await getDoctorById(+doctorId);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
@@ -55,7 +55,7 @@ export async function generateMetadata(
 const DoctorPage = async ({ params }: DoctorPageProps) => {
   const { doctorId } = await params;
 
-  const data = await getDoctorById(doctorId);
+  const data = await getDoctorById(+doctorId);
 
   if (!data)
     return (

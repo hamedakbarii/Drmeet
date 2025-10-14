@@ -1,5 +1,5 @@
 export interface IGetInsuranceByIdResponse {
-  id: string;
+  id: number;
   name: string;
   picture: string;
   status: boolean;

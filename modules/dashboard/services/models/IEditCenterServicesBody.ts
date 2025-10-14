@@ -1,8 +1,8 @@
 export interface IEditCenterServicesBody {
-  centerId: string;
+  centerId: number;
   servicesDoctor: IServicesDoctor[];
 }
 
 type IServicesDoctor = {
-  servicesAvailableId: string;
+  servicesAvailableId: number;
 };

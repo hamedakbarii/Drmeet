@@ -1,5 +1,5 @@
 export interface IEditCenterTypeBody {
-  id: string;
+  id:number;
   name: string;
   status: boolean;
 }

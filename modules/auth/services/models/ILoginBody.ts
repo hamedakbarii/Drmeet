@@ -1,5 +1,4 @@
-export interface ILoginBody{
-    username:string
-    password:string
-    patientType?:number
+export interface ILoginBody {
+  username: string;
+  password: string;
 }

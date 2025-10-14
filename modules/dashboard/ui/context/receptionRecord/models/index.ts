@@ -11,13 +11,13 @@ export type ICtxValue = {
     receptionDetails: IGetPatientReceptionRecordByReceptionIdResponse | null;
     selectedRecord: IGetPatientReceptionRecordResponse["list"][number] | null;
     pageNumber: number;
-    center: ICustomAutoCompleteOptions<string, string> | null;
+    center: ICustomAutoCompleteOptions<string, number> | null;
   };
   actions: {
     setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
     setIsSecondaryLoading: React.Dispatch<React.SetStateAction<boolean>>;
     setCenter: React.Dispatch<
-      React.SetStateAction<ICustomAutoCompleteOptions<string, string> | null>
+      React.SetStateAction<ICustomAutoCompleteOptions<string, number> | null>
     >;
     setSelectedRecord: React.Dispatch<
       React.SetStateAction<

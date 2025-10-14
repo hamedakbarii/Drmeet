@@ -1,6 +1,6 @@
 import { IPagination } from "@/constants/types";
 
 export interface IGetExpertisesResponse {
-  id: string;
+  id:number;
   name: string;
 }

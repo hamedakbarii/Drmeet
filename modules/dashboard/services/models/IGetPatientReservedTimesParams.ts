@@ -1,5 +1,5 @@
 export interface IGetPatientReservedTimesParams {
-  CenterId?: string;
+  CenterId?: number;
   PageNumber?: number;
   PageSize?: number;
 }

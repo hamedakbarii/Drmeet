@@ -3,15 +3,22 @@
 import { useCallback, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { Checkbox } from "@mui/material";
+import toast from "react-hot-toast";
 
+import { toggleInsuranceStatus } from "@/modules/dashboard/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
+import { ToggleButton } from "@/common/ui/toggleButton";
 
 import { useAdminInsurancesCtx } from "../../../context/insurances/adminInsurancesCtx";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
 import { ICONS } from "@/constants/icons";
+import { User } from "@/constants/enums/user";
 
 interface BaseAdminTableProps {
   haveSelect?: false;
@@ -19,15 +26,16 @@ interface BaseAdminTableProps {
 
 interface SelectableAdminTableProps {
   haveSelect: true;
-  selectedBaseInsurances: string[];
-  selectedSupplementInsurances: string[];
-  onSelectBasicInsuranceChange: (ids: string[]) => void;
-  onSelectSupplementInsuranceChange: (ids: string[]) => void;
+  selectedBaseInsurances: number[];
+  selectedSupplementInsurances: number[];
+  onSelectBasicInsuranceChange: (ids: number[]) => void;
+  onSelectSupplementInsuranceChange: (ids: number[]) => void;
 }
 
 type AdminTableProps = BaseAdminTableProps | SelectableAdminTableProps;
 
 export const AdminTable = (props: AdminTableProps) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { isLoading, insurancesList, pageNumber, isBaseInsurance },
     actions: { setPageNumber, setSelectedInsurance },
@@ -36,7 +44,28 @@ export const AdminTable = (props: AdminTableProps) => {
 
   const haveSelect = props.haveSelect === true;
 
-  const handleSelect = (id: string, checked: boolean) => {
+  const { onSubmit: handleToggle } = useAbortableCall(
+    async (id:number, { signal }) => {
+      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType))
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
+        );
+
+      const res = await toggleInsuranceStatus(id, { signal });
+      if (!res) return;
+
+      const { message } = res;
+
+      return message;
+    },
+    (message) => {
+      if (typeof message === "string") toast.success(message);
+
+      getInsurancesList({});
+    }
+  );
+
+  const handleSelect = (id:number, checked: boolean) => {
     if (!haveSelect) return;
 
     if (checked) {
@@ -128,7 +157,7 @@ export const AdminTable = (props: AdminTableProps) => {
   }, [insurancesList, props]);
 
   const isSelected = useCallback(
-    (id: string) => {
+    (id:number) => {
       if (!haveSelect) return false;
 
       if (!!isBaseInsurance)
@@ -162,19 +191,6 @@ export const AdminTable = (props: AdminTableProps) => {
       title: "عنوان",
     },
     {
-      key: "status",
-      dataIndex: "status",
-      title: "وضعیت",
-      render: (v: boolean) => (
-        <div className="flex justify-center">
-          <BadgeUI
-            label={v ? "فعال" : "غیرفعال"}
-            varriant={v ? "success" : "error"}
-          />
-        </div>
-      ),
-    },
-    {
       key: "isBaseInsurance",
       dataIndex: "isBaseInsurance",
       title: "نوع بیمه",
@@ -187,9 +203,22 @@ export const AdminTable = (props: AdminTableProps) => {
         </div>
       ),
     },
+    {
+      key: "status",
+      dataIndex: "status",
+      title: "وضعیت",
+      render: (v: boolean, r) => (
+        <div className="flex justify-center">
+          <ToggleButton
+            currentStatus={v}
+            onToggle={async () => await handleToggle(r.id)}
+          />
+        </div>
+      ),
+    },
   ];
 
-  if (haveSelect)
+  if (haveSelect) {
     columns.splice(0, 0, {
       key: "id",
       dataIndex: "id",
@@ -214,6 +243,9 @@ export const AdminTable = (props: AdminTableProps) => {
         />
       ),
     });
+
+    columns.pop();
+  }
 
   return (
     <MuiTable

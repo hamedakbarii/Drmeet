@@ -1,5 +1,5 @@
 export interface IGetCenterTypeByIdResponse {
-  id: string;
+  id: number;
   name: string;
   status: boolean;
   order: number;

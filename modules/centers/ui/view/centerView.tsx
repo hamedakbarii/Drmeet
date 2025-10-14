@@ -7,9 +7,10 @@ import { IGetCenterByIdResponse } from "../../services/models/IGetCenterByIdResp
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
+  doctorId?: string;
 }
 
-export const CenterView = ({ centerData }: CenterViewProps) => {
+export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
   return (
     <div className="px-5 md:px-10 space-y-7 pb-5">
       {/* TODO: Receive the center slider and display them */}
@@ -26,7 +27,7 @@ export const CenterView = ({ centerData }: CenterViewProps) => {
           <CenterInfo centerData={centerData} />
         </section>
         <section className="col-span-1 h-full max-h-fit space-y-5">
-          <CenterFeatures centerData={centerData} />
+          <CenterFeatures centerData={centerData} doctorId={doctorId} />
         </section>
       </div>
     </div>

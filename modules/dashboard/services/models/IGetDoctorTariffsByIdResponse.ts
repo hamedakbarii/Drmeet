@@ -1,7 +1,7 @@
 export interface IGetDoctorTariffsByIdResponse {
-  id: string;
-  doctorId: string;
-  serviceId: string;
+  id: number;
+  doctorId: number;
+  serviceId: number;
   price: number;
   status: boolean;
   percentagePayment: number;

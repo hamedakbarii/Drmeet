@@ -23,7 +23,7 @@ export const CenterTable = () => {
   } = useAvailableServicesCtx();
 
   const handleToggle = async (
-    servicesAvailableId: string,
+    servicesAvailableId: number,
     signal: AbortSignal
   ) => {
     if (!userInfo || User.Center !== userInfo.userType)

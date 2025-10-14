@@ -17,19 +17,12 @@ import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
   ssr: false,
-  loading: () => (
-    <div className="flex size-full items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-50">
-      <ICONS.Loader className="size-5 animate-spin text-gray-500" />
-      <p className="text-gray-600 text-sm">در حال آماده‌سازی ویرایشگر...</p>
-    </div>
-  ),
 });
 import { TagInputUI } from "@/common/ui/tagInputUI";
 
 import { AddBlogSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
-import { ICONS } from "@/constants/icons";
 
 const defaultValues = {
   title: "",

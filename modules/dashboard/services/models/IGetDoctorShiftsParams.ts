@@ -1,3 +1,3 @@
 export interface IGetDoctorShiftsParams {
-    DoctorId:string
+  DoctorId: number;
 }

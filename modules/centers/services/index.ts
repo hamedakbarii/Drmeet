@@ -3,7 +3,7 @@ import { AxiosRequestConfig } from "axios";
 import { IGetCenterByIdResponse } from "./models/IGetCenterByIdResponse";
 import { ICreateCenterCommentBody } from "./models/ICreateCenterCommentBody";
 
-const getCenterById = async (id: string, config?: AxiosRequestConfig<any>) => {
+const getCenterById = async (id:number, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterByIdResponse>>(
       `Center/GetCenter/${id}`,

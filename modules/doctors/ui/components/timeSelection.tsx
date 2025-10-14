@@ -16,7 +16,7 @@ import { ReserveAppointmentSchema } from "@/constants/schemas";
 import { IGetAvailableAppointmentsResponse } from "../../services/models/IGetAvailableAppointmentsResponse";
 
 interface TimeSelectionProps {
-  doctorId: string;
+  doctorId: number;
   goPrevious: () => void;
   goNext: () => void;
 }
@@ -52,7 +52,7 @@ export const TimeSelection = ({
 
       const res = await getDoctorAvailableAppointments({
         doctorId: doctorId,
-        centerId: center.value,
+        centerId: +center.value,
         departmentId: +department.value,
       });
       if (!res) return;
@@ -95,14 +95,14 @@ export const TimeSelection = ({
 
     return doctorAppointments.map((a) => ({
       label: `${ToShamsiDate(a.date)} - ${a.dayName}`,
-      value: a.id,
+      value: a.id.toString(),
     }));
   }, [doctorAppointments]);
   const timeOptions = useMemo(() => {
     if (!selectedDate || !doctorAppointments) return [];
 
     const selcetedDateAppointment = doctorAppointments.find(
-      (a) => a.id === selectedDate.value
+      (a) => a.id.toString() === selectedDate.value
     );
     if (!selcetedDateAppointment) return [];
 
@@ -113,7 +113,7 @@ export const TimeSelection = ({
         label: `${(+hour).toLocaleString("fa-IR")}:${(+minute).toLocaleString(
           "fa-IR"
         )}:${(+seconds).toLocaleString("fa-IR")}`,
-        value: f.id,
+        value: f.id.toString(),
       };
     });
   }, [doctorAppointments, selectedDate]);

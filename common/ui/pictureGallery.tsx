@@ -1,10 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+
+import { cn } from "@/lib/cn";
 
 import { CarouselProvider } from "../providers/carouselProvider";
 import { PicturePreviewUI } from "./picturePreviewUI";
+
+import {
+  IPictureTypesLabel,
+  PictureTypes,
+  PictureTypesLabel,
+} from "@/constants/enums/pictureTypes";
+import { ICustomAutoCompleteOptions } from "./autoCompleteUI";
 
 type IPicture = {
   picture: string;
@@ -38,8 +47,23 @@ const defaultValue = {
   index: 0,
 };
 
+const pictureTypesOptions = Object.entries(PictureTypes)
+  .filter(([key, value]) => typeof value === "number")
+  .map(([key, value]) => ({
+    label: PictureTypesLabel[value as PictureTypes],
+    value,
+  })) as {
+  label: IPictureTypesLabel;
+  value: PictureTypes;
+}[];
+
 export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
   const [isMounted, setIsMounted] = useState(false);
+  const [selectedFilter, setSelectedFilter] =
+    useState<ICustomAutoCompleteOptions<
+      IPictureTypesLabel,
+      PictureTypes
+    > | null>(null);
   const [selectedPicture, setSelectedPicture] = useState<{
     picture: IPicture | null;
     index: number;
@@ -52,6 +76,20 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
     });
   };
 
+  const handleFilterClick = (option: (typeof pictureTypesOptions)[number]) => {
+    if (!selectedFilter) return setSelectedFilter(option);
+
+    if (option.value === selectedFilter.value) return setSelectedFilter(null);
+
+    return setSelectedFilter(option);
+  };
+
+  const filteredPictures = useMemo(() => {
+    if (!selectedFilter) return null;
+
+    return pictures.filter((p) => p.caption === selectedFilter.label);
+  }, [selectedFilter, pictures]);
+
   useEffect(() => {
     if (!isMounted) setIsMounted(true);
   }, []);
@@ -59,7 +97,22 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
   if (!isMounted) return null;
 
   return (
-    <div>
+    <div className="space-y-3">
+      <div className="flex gap-2 w-full overflow-x-auto">
+        {pictureTypesOptions.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            className={cn(
+              "p-2 rounded-md bg-gray-200 hover:bg-gray-50 border border-gray-200 transition-colors duration-300 cursor-pointer",
+              option.value === selectedFilter?.value && "bg-gray-50 shadow-xl"
+            )}
+            onClick={() => handleFilterClick(option)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
       <CarouselProvider
         responsive={responsive}
         draggable
@@ -68,7 +121,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
         swipeable
         className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full"
       >
-        {pictures.map((p, index) => (
+        {(filteredPictures ?? pictures).map((p, index) => (
           <button
             key={index}
             type="button"

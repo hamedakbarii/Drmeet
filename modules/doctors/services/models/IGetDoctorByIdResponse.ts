@@ -1,7 +1,7 @@
 import { IGender } from "@/constants/enums/gender";
 
 export interface IGetDoctorByIdResponse {
-  id: string;
+  id:number;
   picture: string | null;
   fullName: string;
   email: string | null;
@@ -29,7 +29,7 @@ export interface IGetDoctorByIdResponse {
 }
 
 interface ICenter {
-  centerId: string;
+  centerId: number;
   name: string;
   departments: IDepartment[];
   doctorAppointment: {
@@ -62,7 +62,7 @@ interface IAppointment {
 }
 
 interface IAvailableService {
-  id: string;
+  id: number;
   name: string;
 }
 

@@ -6,7 +6,7 @@ export interface IGetPatientReceptionRecordResponse {
 }
 
 type IList = {
-  centerId: string;
+  centerId: number;
   centerName: string;
   doctorName: string;
   receptionCustomId: number;

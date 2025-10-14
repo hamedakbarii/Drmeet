@@ -1,5 +1,5 @@
 export interface IEditCenterPictureBody {
-  centerId: string;
+  centerId: number;
   mainPicture: string;
   picture: {
     picture: string;

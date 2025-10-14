@@ -14,7 +14,7 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";
 
 export const Filter = () => {
-    const { data, dispatchCenters } = useAppLocalStorageStore((s) => s);
+  const { data, dispatchCenters } = useAppLocalStorageStore((s) => s);
   const {
     states: { center, isLoading },
     actions: { setCenter, setIsLoading },
@@ -22,7 +22,7 @@ export const Filter = () => {
   } = useReceptionRecordsCtx();
 
   const [centerOptions, setCenterOptions] = useState<
-    ICustomAutoCompleteOptions<string,string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   const getCentersOptions = async () => {
@@ -32,8 +32,8 @@ export const Filter = () => {
       // TODO: Add infinite loading
       if (!data.centers) {
         const res = await getCenters({
-          PageNumber:1,
-          PageSize:50
+          PageNumber: 1,
+          PageSize: 50,
         });
         if (!res || !res.data) return;
 
@@ -70,7 +70,10 @@ export const Filter = () => {
   }, []);
 
   return (
-    <form onSubmit={handleSearch} className="w-full flex items-center gap-2 lg:max-w-xs">
+    <form
+      onSubmit={handleSearch}
+      className="w-full flex items-center gap-2 lg:max-w-xs"
+    >
       <AutocompleteCustom
         disabled={isLoading}
         loading={isLoading}

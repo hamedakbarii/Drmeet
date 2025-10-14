@@ -1,4 +1,4 @@
 export interface ICreateIranCityBody {
-    provinceId:string
+    provinceId:number
     name:string
 }

@@ -258,7 +258,7 @@ const editDoctorShift = async (
 };
 
 const deleteDoctorShift = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -322,7 +322,7 @@ const editBlog = async (
   }
 };
 
-const deleteBlog = async (id: string) => {
+const deleteBlog = async (id:number) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `blogs/DeleteBlog/${id}`,
@@ -391,7 +391,7 @@ const editSlider = async (
   }
 };
 
-const deleteSlider = async (id: string, config?: AxiosRequestConfig<any>) => {
+const deleteSlider = async (id:number, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `Sliders/DeleteSlider/${id}`,
@@ -432,7 +432,7 @@ const getAvailableServices = async (
   }
 };
 
-const getAvailableServiceById = async (id: string) => {
+const getAvailableServiceById = async (id: number) => {
   try {
     const res = await customAxios.get<
       IResBase<IGetAvailableServiceByIdResponse>
@@ -497,7 +497,7 @@ const editAvailableService = async (
 };
 
 const deleteAvailableService = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -692,7 +692,7 @@ const getDoctorTariffs = async (params: IGetDoctorTariffsParams) => {
   }
 };
 
-const getDoctorTariffsById = async (id: string) => {
+const getDoctorTariffsById = async (id:number) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorTariffsByIdResponse>>(
       `DoctorTariffs/GetDoctorTariff/${id}`
@@ -755,7 +755,7 @@ const editDoctorTariff = async (
 };
 
 const deleteDoctorTariff = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -799,7 +799,7 @@ const getInsurances = async (
 };
 
 const getInsuranceById = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -864,7 +864,7 @@ const editInsurance = async (
 };
 
 const deleteInsurance = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -882,6 +882,28 @@ const deleteInsurance = async (
     return res.data;
   } catch (error) {
     console.log("ERROR_IN_DELETING_INSURANCE");
+  }
+};
+
+const toggleInsuranceStatus = async (
+  id:number,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<null>>(
+      `Insurances/InsuranceToggle/${id}`,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_TOGGLING_INSURANCE_STATUS");
   }
 };
 
@@ -905,7 +927,7 @@ const getExpertises = async (
 };
 
 const getExpertiseById = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -960,7 +982,7 @@ const editExpertise = async (
 };
 
 const deleteExpertise = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -996,7 +1018,7 @@ const getCenterTypes = async (
 };
 
 const getCenterTypeById = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -1051,7 +1073,7 @@ const editCenterType = async (
 };
 
 const deleteCenterType = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -1087,7 +1109,7 @@ const getIranProvinces = async (
 };
 
 const getIranProvinceById = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -1142,7 +1164,7 @@ const editIranProvince = async (
 };
 
 const deleteIranProvince = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -1178,7 +1200,7 @@ const getIranCities = async (
 };
 
 const getIranCityById = async (
-  id: string,
+  id:number,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -1232,7 +1254,7 @@ const editIranCity = async (
   }
 };
 
-const deleteIranCity = async (id: string, config?: AxiosRequestConfig<any>) => {
+const deleteIranCity = async (id:number, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `IranCity/DeleteIranCity/${id}`,
@@ -1619,6 +1641,7 @@ export {
   createInsurance,
   editInsurance,
   deleteInsurance,
+  toggleInsuranceStatus,
   getExpertises,
   getExpertiseById,
   createExpertise,

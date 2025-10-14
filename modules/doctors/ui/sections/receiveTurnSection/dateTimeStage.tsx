@@ -24,8 +24,8 @@ import { ICONS } from "@/constants/icons";
 import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 
 interface DateTimeStageProps {
-  doctorId: string;
-  centerId: string;
+  doctorId: number;
+  centerId: number;
   handlePrevious: () => void;
   handleNext: () => void;
 }
@@ -81,7 +81,7 @@ export const DateTimeStage = ({
       if (!data || Object.keys(data).length === 0) return setDoctorShifts(null);
 
       setValue("shiftId", data[currentTab].shiftId);
-      setValue("timeId", "");
+      setValue("timeId", 0);
       setDoctorShifts(data);
     } catch (error) {
       console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
@@ -140,8 +140,8 @@ export const DateTimeStage = ({
           color="secondary"
           checked={dateTimePickKind === DateTimePickKind.Closest}
           onChange={() => {
-            setValue("shiftId", "");
-            setValue("timeId", "");
+            setValue("shiftId", 0);
+            setValue("timeId", 0);
             setSelectedDay(null);
             setDoctorShifts(null);
             setDateTimePickKind(DateTimePickKind.Closest);
@@ -186,8 +186,8 @@ export const DateTimeStage = ({
           color="secondary"
           checked={dateTimePickKind === DateTimePickKind.Custom}
           onChange={() => {
-            setValue("shiftId", "");
-            setValue("timeId", "");
+            setValue("shiftId", 0);
+            setValue("timeId", 0);
             setDoctorClosestShift(null);
             setDateTimePickKind(DateTimePickKind.Custom);
           }}

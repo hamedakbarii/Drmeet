@@ -12,7 +12,7 @@ import { ICONS } from "@/constants/icons";
 import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
 
 interface Doctors {
-  centerId: string;
+  centerId: number;
 }
 
 export const Doctors = ({ centerId }: Doctors) => {

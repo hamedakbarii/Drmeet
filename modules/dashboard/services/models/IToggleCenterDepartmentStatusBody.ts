@@ -1,4 +1,4 @@
 export interface IToggleCenterDepartmentStatusBody {
-  centerId: string;
+  centerId: number;
   departmentId: number;
 }

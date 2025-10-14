@@ -6,7 +6,7 @@ export interface IGetBlogsResponse {
 }
 
 type IList = {
-  id: string;
+  id:number;
   title: string;
   text: string;
   summaryText: string;

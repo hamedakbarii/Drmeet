@@ -1,5 +1,5 @@
 export interface ICreateCenterCommentBody {
-  centerId: string;
+  centerId: number;
   subject: string;
   text: string;
   score: number;

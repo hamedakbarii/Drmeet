@@ -24,7 +24,7 @@ export const PatientDashboardView = async ({
   const res = await getDoctors({
     Name: name,
     PageNumber: +(pageNumber || 1),
-    PageSize: 10,
+    PageSize: 15,
   });
 
   if (!res || !res.data)

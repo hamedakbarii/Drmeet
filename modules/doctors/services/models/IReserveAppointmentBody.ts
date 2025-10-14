@@ -1,7 +1,7 @@
 export interface IReserveAppointmentBody {
-  doctorId: string;
-  centerId: string;
+  doctorId: number;
+  centerId: number;
   departmentId: number;
-  dateId: string;
-  timeIds: string[];
+  dateId: number;
+  timeIds: number[];
 }

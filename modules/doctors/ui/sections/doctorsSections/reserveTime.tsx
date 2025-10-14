@@ -10,7 +10,7 @@ import { AppointmentModal } from "../../components/appointmentModal";
 
 interface ReserveTimeProps {
   doctor: {
-    id: string;
+    id:number;
     name: string;
     centers: IGetDoctorByIdResponse["centers"];
   };

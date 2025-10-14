@@ -6,7 +6,7 @@ export interface IGetDoctorSlidersResponse {
 }
 
 type IList = {
-  id: string;
+  id: number;
   title: string;
   imagePath: string;
 };

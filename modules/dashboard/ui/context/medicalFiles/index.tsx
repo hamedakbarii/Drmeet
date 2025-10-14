@@ -15,10 +15,13 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [medicalFiles, setMedicalFiles] =
     useState<IGetPatientMedicalFilesResponse | null>(null);
-  const [selectedRecord, setSelectedRecord] =
-    useState<IGetPatientMedicalFilesResponse["list"][number] | null>(null);
-
-  const [center, setCenter] = useState<ICustomAutoCompleteOptions<string, string> | null>(null);
+  const [selectedRecord, setSelectedRecord] = useState<
+    IGetPatientMedicalFilesResponse["list"][number] | null
+  >(null);
+  const [center, setCenter] = useState<ICustomAutoCompleteOptions<
+    string,
+    number
+  > | null>(null);
 
   const getMedicalFiles = async () => {
     try {

@@ -125,7 +125,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
     if (!filters) return [];
 
     const selectedProvince = filters.province.find(
-      (p) => p.id === state.provinceId
+      (p) => p.id.toString() === state.provinceId
     );
 
     if (!selectedProvince) return [];

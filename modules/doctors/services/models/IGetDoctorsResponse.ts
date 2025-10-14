@@ -7,7 +7,7 @@ export interface IGetDoctorsResponse {
 }
 
 type IList = {
-  id: string;
+  id:number;
   fullName: string;
   picture?: string;
   expertise: string;

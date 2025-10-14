@@ -28,10 +28,7 @@ export const UserInfoSecton = ({ isPending }: UserInfoSectonProps) => {
   } = useFormContext<z.infer<typeof EditProfileSchema>>();
 
   const [insuranceOptions, setInsuranceOptions] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
-  >([]);
-  const [supplementInsuranceOptions, setSupplementInsuranceOptions] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   // TODO: use the SelectList API
@@ -61,7 +58,6 @@ export const UserInfoSecton = ({ isPending }: UserInfoSectonProps) => {
       );
 
       setInsuranceOptions(insuranceOptions);
-      setSupplementInsuranceOptions(supplementInsuranceOptions);
     });
 
   useEffect(() => {

@@ -55,7 +55,7 @@ export const CenterSelection = ({ centers, goNext }: CenterSelectionProps) => {
     if (!selectedCenterObj) return [];
 
     return selectedCenterObj.departments.map((d) => ({
-      label: d.name || '',
+      label: d.name || "",
       value: d.id,
     }));
   }, [centers, selectedCenter]);

@@ -6,6 +6,6 @@ export interface IGetIranCitiesResponse {
 }
 
 type IList = {
-  id: string;
+  id:number;
   name: string;
 };

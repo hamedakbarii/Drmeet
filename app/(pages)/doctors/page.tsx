@@ -40,7 +40,7 @@ const DoctorsPage = async ({ searchParams }: DoctorPageProps) => {
 
   const filtersPromise = getDoctorFilters();
 
-  if(!filtersPromise) return null
+  if (!filtersPromise) return null;
 
   return (
     <Suspense key="doctor-filters-loading" fallback={<FilterSectionSkeleton />}>

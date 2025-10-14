@@ -1,5 +1,5 @@
 export interface IGetPatientMedicalFilesParams {
-  CenterId?: string;
+  CenterId?: number;
   PageNumber?: number;
   PageSize?: number;
 }

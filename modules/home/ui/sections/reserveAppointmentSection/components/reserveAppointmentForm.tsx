@@ -41,7 +41,7 @@ export const ReserveAppointmentForm = () => {
   const [isPending, startTransition] = useTransition();
   const [isLoading, setIsLoading] = useState(false);
   const [doctorsOptions, setDoctorsOptions] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   // TODO: Make API Call to login and pass the controller.signal

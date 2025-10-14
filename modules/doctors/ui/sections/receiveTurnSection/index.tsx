@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
@@ -14,6 +15,7 @@ import { CenterStage } from "./centerStage";
 import { DateTimeStage } from "./dateTimeStage";
 import { ConfirmationStage } from "./confirmationStage";
 
+import { PatientSelectionStage } from "./patientSelectionStage";
 import {
   ReceiveTurnStage,
   ReceiveTurnStageLabel,
@@ -21,10 +23,8 @@ import {
 import { StageSelection } from "../../components/stageSelection";
 import { ReceiveTurnSchema } from "@/constants/schemas";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
-import { useState } from "react";
 import { User } from "@/constants/enums/user";
 import { ICreateReserveTimeBody } from "@/modules/doctors/services/models/ICreateReserveTimeBody";
-import { PatientSelectionStage } from "./patientSelectionStage";
 
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
@@ -35,9 +35,9 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const router = useRouter();
   const form = useForm<z.infer<typeof ReceiveTurnSchema>>({
     defaultValues: {
-      shiftId: "",
-      centerId: "",
-      date: "",
+      shiftId: 0,
+      centerId: 0,
+      date: '',
       patientId: undefined,
       description: null,
     },
@@ -79,7 +79,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
           />
         );
       case ReceiveTurnStage.DateTime_Stage: {
-        const centerId = form.watch("centerId") as string;
+        const centerId = form.watch("centerId");
         return (
           <DateTimeStage
             doctorId={doctor.id}
@@ -108,10 +108,10 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
       switch (userInfo.userType) {
         case User.Center: {
           body = {
-            doctorShiftId: values.shiftId,
+            doctorShiftId: +values.shiftId,
             centerId: userInfo.user.id,
-            doctorTimeId: values.timeId,
-            patientId: values.patientId!,
+            doctorTimeId: +values.timeId,
+            patientId: +values.patientId!,
             date: values.date,
             description: values.description ?? undefined,
           };
@@ -119,10 +119,10 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
         }
         case User.Patient: {
           body = {
-            doctorShiftId: values.shiftId,
-            centerId: values.centerId,
-            doctorTimeId: values.timeId,
-            patientId: userInfo.user.personalInfo.id.toString(),
+            doctorShiftId: +values.shiftId,
+            centerId: +values.centerId,
+            doctorTimeId: +values.timeId,
+            patientId: userInfo.user.personalInfo.id,
             date: values.date,
             description: values.description ?? undefined,
           };

@@ -8,8 +8,9 @@ import { ErrorMessage } from "@hookform/error-message";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { PasswordField } from "@/common/ui/passwordField";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
 
-import { RegisterSchema } from "@/constants/schemas";
+import { CenterRegisterSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 
 export const UserInfoStep = () => {
@@ -18,7 +19,7 @@ export const UserInfoStep = () => {
     formState: { errors, isSubmitting },
     setValue,
     getValues,
-  } = useFormContext<z.infer<typeof RegisterSchema>>();
+  } = useFormContext<z.infer<typeof CenterRegisterSchema>>();
 
   const handleBack = () => {
     setValue("step", step - 1);
@@ -28,6 +29,30 @@ export const UserInfoStep = () => {
 
   return (
     <div className="flex flex-col gap-3 w-full max-w-lg">
+      <Grid className="w-full">
+        <FormLabel htmlFor="adminName">ادمین</FormLabel>
+        <Controller
+          control={control}
+          name="userInfo.adminName"
+          render={({ field }) => (
+            <TextFieldUI
+              {...field}
+              disabled={isSubmitting}
+              autoComplete="current-password"
+              id="adminName"
+              placeholder="رمز عبور جدید را وارد کنید"
+            />
+          )}
+        />
+
+        <ErrorMessage
+          errors={errors}
+          name="userInfo.adminName"
+          render={({ message }) => (
+            <p className="text-rose-500 text-sm">{message}</p>
+          )}
+        />
+      </Grid>
       <Grid className="w-full">
         <FormLabel htmlFor="password">رمز عبور</FormLabel>
         <Controller

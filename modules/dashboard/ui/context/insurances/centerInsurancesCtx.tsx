@@ -12,7 +12,6 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { User } from "@/constants/enums/user";
 import { Status } from "@/constants/enums/status";
 import { ICenterInsuranceValue } from "./interface";
-import { IGetInsuranceByIdResponse } from "@/modules/dashboard/services/models/IGetInsuranceByIdResponse";
 import { IGetCenterInsuranceContractsResponse } from "@/modules/dashboard/services/models/IGetCenterInsuranceContractsResponse";
 
 type ICenterInsuranceContracts = IGetCenterInsuranceContractsResponse["user"];
@@ -34,10 +33,10 @@ const CenterInsurancesProvider = ({
     ICenterInsuranceContracts["list"][number] | null
   >(null);
   const [selectedBaseInsurances, setSelectedBaseInsurances] = useState<
-    string[]
+    number[]
   >([]);
   const [selectedSupplementInsurances, setSelectedSupplementInsurances] =
-    useState<string[]>([]);
+    useState<number[]>([]);
   const [title, setTitle] = useState("");
   const [isBaseInsurance, setIsBaseInsurance] = useState<Status>(Status.Active);
   const [pageNumber, setPageNumber] = useState(1);

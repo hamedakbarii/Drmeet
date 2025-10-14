@@ -1,5 +1,5 @@
 export interface IGetAvailableAppointmentsParams {
-  doctorId: string;
-  centerId: string;
+  doctorId: number;
+  centerId: number;
   departmentId: number;
 }

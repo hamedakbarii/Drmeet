@@ -1,4 +1,4 @@
 export interface IGetExpertiseByIdResponse {
-  id: string;
+  id: number;
   name: string;
 }

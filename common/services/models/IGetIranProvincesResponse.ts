@@ -1,10 +1,10 @@
 export interface IGetIranProvinceResponse {
-  id: string;
+  id:number;
   name: string;
   cities: ICitiesList[];
 }
 
 type ICitiesList = {
-  id: string;
+  id:number;
   name: string;
 };

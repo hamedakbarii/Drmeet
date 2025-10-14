@@ -17,8 +17,8 @@ type IStates = {
   selectedCenterInsurance: ICenterInsuranceContracts["list"][number] | null;
   title: string;
   isBaseInsurance: Status;
-  selectedBaseInsurances: string[];
-  selectedSupplementInsurances: string[];
+  selectedBaseInsurances: number[];
+  selectedSupplementInsurances: number[];
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -28,8 +28,8 @@ type IActions = {
   >;
   setTitle: Dispatch<SetStateAction<string>>;
   setIsBaseInsurance: Dispatch<SetStateAction<Status>>;
-  setSelectedBaseInsurances: Dispatch<SetStateAction<string[]>>;
-  setSelectedSupplementInsurances: Dispatch<SetStateAction<string[]>>;
+  setSelectedBaseInsurances: Dispatch<SetStateAction<number[]>>;
+  setSelectedSupplementInsurances: Dispatch<SetStateAction<number[]>>;
 };
 type IHandlers = {
   getInsurancesList: (reset?: boolean) => Promise<void>;

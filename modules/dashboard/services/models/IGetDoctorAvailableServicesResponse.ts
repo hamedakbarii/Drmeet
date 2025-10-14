@@ -13,7 +13,7 @@ type IDoctorInfo = {
 };
 
 type IService = {
-  id: string;
+  id: number;
   name: string;
   status: boolean;
 };

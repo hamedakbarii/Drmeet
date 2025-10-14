@@ -8,8 +8,8 @@ export interface IGetDoctorsShiftsResponse {
 }
 
 type IShift = {
-  shiftId: string;
-  doctorId: string;
+  shiftId: number;
+  doctorId: number;
   description: string;
   startTime: string;
   endTime: string;

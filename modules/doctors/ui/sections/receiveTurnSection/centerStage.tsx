@@ -24,9 +24,9 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
   const { setValue, watch } =
     useFormContext<Pick<z.infer<typeof ReceiveTurnSchema>, "centerId">>();
 
-  const centerId = watch("centerId") as string;
-  const handleClick = (id: string) => {
-    if (id === centerId) return setValue("centerId", "");
+  const centerId = watch("centerId");
+  const handleClick = (id: number) => {
+    if (id === centerId) return setValue("centerId", 0);
 
     return setValue("centerId", id);
   };

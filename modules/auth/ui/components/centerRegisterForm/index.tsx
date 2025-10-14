@@ -28,8 +28,10 @@ export const CenterRegisterForm = () => {
         centerType: "",
         city: "",
         province: "",
+        region: "",
       },
       userInfo: {
+        adminName: "",
         password: "",
         confirmPassword: "",
       },
@@ -63,9 +65,11 @@ export const CenterRegisterForm = () => {
       const res = await CenterRegister(
         {
           name: values.baseInfo.name,
-          centerTypeId: values.baseInfo.centerType,
-          provinceId: values.baseInfo.province,
-          cityId: values.baseInfo.city,
+          centerTypeId: +values.baseInfo.centerType,
+          provinceId: +values.baseInfo.province,
+          cityId: +values.baseInfo.city,
+          region: values.baseInfo.region,
+          adminName: values.userInfo.adminName,
           password: values.userInfo.password,
         },
         {

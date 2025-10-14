@@ -19,7 +19,7 @@ export async function generateMetadata(
   // read route params
   const { blogId } = await params;
 
-  const data = await getBlogById(blogId);
+  const data = await getBlogById(+blogId);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
@@ -58,7 +58,7 @@ export async function generateMetadata(
 const BlogPage = async ({ params }: BlogPageProps) => {
   const { blogId } = await params;
 
-  const data = await getBlogById(blogId);
+  const data = await getBlogById(+blogId);
 
   if (!data) return <DataNotFoundUI title="مقاله یافت نشد" />;
 

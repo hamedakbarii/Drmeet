@@ -1,6 +1,6 @@
 export interface IGetCenterDoctorsParams {
   Title?: string;
-  CenterId: string;
+  CenterId: number;
   PageNumber: number;
   PageSize: number;
 }

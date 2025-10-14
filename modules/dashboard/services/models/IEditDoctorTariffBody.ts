@@ -1,7 +1,8 @@
 export interface IEditDoctorTariffBody {
-  id: string;
-  doctorId: string;
-  servicesAvailableId: string;
+  id: number;
+  centerId?: number;
+  doctorId: number;
+  servicesAvailableId: number;
   percentagePayment: number;
   price: number;
 }

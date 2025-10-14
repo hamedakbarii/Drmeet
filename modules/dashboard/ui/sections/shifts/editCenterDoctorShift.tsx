@@ -87,7 +87,7 @@ export const EditCenterDoctorShift = ({
           {
             ...values,
             centerId: userInfo.user.id,
-            doctorId: params.doctorId,
+            doctorId: +params.doctorId,
             shiftId: selectedShift.shiftId,
             shiftType: selectedShift.shiftType,
             startTime: timeToQueryString(values.startTime, false),

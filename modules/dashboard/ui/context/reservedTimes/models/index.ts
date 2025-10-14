@@ -6,12 +6,12 @@ export type ICtxValue = {
     isLoading: boolean;
     reservedTimes: IGetPatientReservedTimesResponse | null;
     pageNumber: number;
-    center: ICustomAutoCompleteOptions<string, string> | null;
+    center: ICustomAutoCompleteOptions<string, number> | null;
   };
   actions: {
     setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
     setCenter: React.Dispatch<
-      React.SetStateAction<ICustomAutoCompleteOptions<string, string> | null>
+      React.SetStateAction<ICustomAutoCompleteOptions<string, number> | null>
     >;
     setPageNumber: React.Dispatch<React.SetStateAction<number>>;
   };

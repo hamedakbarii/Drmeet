@@ -1,4 +1,4 @@
 export interface IUpdateDoctorRateBody {
-  doctorId: string;
+  doctorId: number;
   rate: number;
 }

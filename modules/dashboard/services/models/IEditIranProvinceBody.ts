@@ -1,4 +1,4 @@
 export interface IEditIranProvinceBody {
-  id: string;
+  id:number;
   name: string;
 }

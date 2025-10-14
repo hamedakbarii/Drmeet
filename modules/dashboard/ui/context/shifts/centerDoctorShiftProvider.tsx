@@ -40,8 +40,8 @@ const CenterDoctorShiftsProvider = ({
       shifts: Object.entries(ShiftType)
         .filter(([, value]) => typeof value === "number")
         .map(([key, value]) => ({
-          shiftId: value.toString(),
-          doctorId: "",
+          shiftId: value,
+          doctorId: 0,
           description: null,
           startTime: null,
           endTime: null,
@@ -64,7 +64,7 @@ const CenterDoctorShiftsProvider = ({
 
       const data = await getCenterDoctorShifts({
         CenterId: userInfo.user.id,
-        DoctorId: params.doctorId,
+        DoctorId: +params.doctorId,
       });
       if (!data) return;
 

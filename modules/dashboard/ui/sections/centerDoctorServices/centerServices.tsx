@@ -130,7 +130,7 @@ export const CenterServices = () => {
     },
   ];
 
-  const handleSelect = (id: string, checked: boolean) => {
+  const handleSelect = (id:number, checked: boolean) => {
     if (checked) {
       const newList = [...selectedServices, id];
 

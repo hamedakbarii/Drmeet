@@ -1,5 +1,5 @@
 export interface IGetCenterDepartmentsParams {
-  CenterId: string;
+  CenterId: number;
   Title?:string
   PageNumber: number;
   PageSize: number;

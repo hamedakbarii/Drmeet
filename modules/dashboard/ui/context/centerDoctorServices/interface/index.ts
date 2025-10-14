@@ -14,14 +14,14 @@ type IStates = {
   centerDoctorServicesList: IGetCenterAvailableService | null;
   title: string;
   selectedService: IGetCenterAvailableService["list"][number] | null;
-  selectedServices: string[];
+  selectedServices: number[];
   status: Status | null;
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
   setPageNumber: Dispatch<SetStateAction<number>>;
   setTitle: Dispatch<SetStateAction<string>>;
-  setSelectedServices: Dispatch<SetStateAction<string[]>>;
+  setSelectedServices: Dispatch<SetStateAction<number[]>>;
   setCenterDoctorServicesList: Dispatch<
     SetStateAction<IGetCenterAvailableService | null>
   >;

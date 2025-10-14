@@ -10,7 +10,7 @@ import { AddComment } from "@/common/ui/addComment";
 import { CreateCommentSchema } from "@/constants/schemas";
 
 interface AddCenterCommentProps {
-  centerId: string;
+  centerId: number;
 }
 
 export const AddCenterComment = ({ centerId }: AddCenterCommentProps) => {

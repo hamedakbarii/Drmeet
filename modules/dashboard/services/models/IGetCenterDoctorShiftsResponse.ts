@@ -17,8 +17,8 @@ type IWorkDay = {
 };
 
 type IShift = {
-  shiftId: string;
-  doctorId: string;
+  shiftId: number;
+  doctorId: number;
   description: string | null;
   startTime: string;
   endTime: string;

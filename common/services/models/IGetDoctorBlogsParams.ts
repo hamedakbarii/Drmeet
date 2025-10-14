@@ -1,5 +1,5 @@
 export interface IGetDoctorBlogsParams {
-  DoctorId: string;
+  DoctorId: number;
   PageNumber: number;
   PageSize: number;
 }

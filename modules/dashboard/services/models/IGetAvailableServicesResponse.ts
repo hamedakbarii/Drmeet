@@ -6,7 +6,7 @@ export interface IGetAvailableServicesResponse {
 }
 
 type IList = {
-  id: string;
+  id: number;
   name: string;
   status: boolean;
 };

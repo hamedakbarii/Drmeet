@@ -35,13 +35,13 @@ export const AddCity = ({ onClose }: AddCityProps) => {
   } = useForm<z.infer<typeof AddCitySchema>>({
     defaultValues: {
       name: "",
-      province: "",
+      province: 0,
     },
     resolver: zodResolver(AddCitySchema),
   });
 
   const [provincesOptions, setProvincesOptions] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   const handleClose = () => {

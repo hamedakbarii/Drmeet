@@ -6,6 +6,6 @@ export interface IGetPatientSelectListResponse {
 }
 
 type IList = {
-  id: string;
+  id:number;
   fullName: string;
 };

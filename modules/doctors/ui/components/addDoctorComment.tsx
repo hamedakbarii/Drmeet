@@ -10,7 +10,7 @@ import { AddComment } from "@/common/ui/addComment";
 import { CreateCommentSchema } from "@/constants/schemas";
 
 interface AddDoctorCommentProps {
-  doctorId: string;
+  doctorId: number;
 }
 
 export const AddDoctorComment = ({ doctorId }: AddDoctorCommentProps) => {

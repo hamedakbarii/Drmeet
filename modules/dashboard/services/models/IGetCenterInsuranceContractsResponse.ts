@@ -10,7 +10,7 @@ export interface IGetCenterInsuranceContractsResponse {
 }
 
 type IList = {
-  id: string;
+  id:number;
   name: string;
   picture: string | null;
   status: boolean;

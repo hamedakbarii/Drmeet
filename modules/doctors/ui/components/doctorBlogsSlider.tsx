@@ -4,7 +4,7 @@ import { BlogItem } from "./blogItem";
 import { getDoctorBlogs } from "@/common/services";
 
 interface DoctorBlogsSliderProps {
-  doctorId: string;
+  doctorId: number;
 }
 
 const responsive = {

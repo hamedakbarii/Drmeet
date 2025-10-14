@@ -5,6 +5,7 @@ import {
   ReactNode,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -192,6 +193,7 @@ export const AutocompleteCustom = <
   }, [handleScroll]);
 
   const isLoading = pageNumber === 1 ? isFetchingMore : loading;
+  const memoizedOptions = useMemo(() => selectOption, [selectOption.length]);
 
   return (
     <Autocomplete
@@ -216,7 +218,7 @@ export const AutocompleteCustom = <
           setSearchQuery(newInputValue);
         }
       }}
-      options={selectOption}
+      options={memoizedOptions}
       getOptionLabel={(option) => option?.label ?? ""}
       isOptionEqualToValue={(option, val) => option.value === val.value}
       noOptionsText={noOptionsText}

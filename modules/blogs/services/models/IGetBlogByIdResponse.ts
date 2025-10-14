@@ -1,7 +1,7 @@
 // TODO: Add proper type
 
 export interface IGetBlogByIdResponse {
-  id: string;
+  id:number;
   summaryText: string;
   title: string;
   text: string;
@@ -20,7 +20,7 @@ type IAuthor = {
 };
 
 type IComment = {
-  id: string;
+  id:number;
   comment: string;
   author: IAuthor;
   createDate: Date;

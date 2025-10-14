@@ -9,7 +9,7 @@ export interface IGetCenterDoctorsResponse {
 }
 
 type IList = {
-  id: string;
+  id: number;
   picture: string | null;
   fullName: string;
   phoneNumber: string;
@@ -29,8 +29,8 @@ type IDepartment = {
 };
 
 type IShift = {
-  shiftId: string;
-  doctorId: string;
+  shiftId: number;
+  doctorId: number;
   startTime: string;
   endTime: string;
   shiftType: ShiftType;
@@ -38,7 +38,7 @@ type IShift = {
 };
 
 type IService = {
-  id: string;
-  name: string;
+  id: number;
+  name: number;
   status: boolean;
 };

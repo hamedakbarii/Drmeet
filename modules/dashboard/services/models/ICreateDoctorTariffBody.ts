@@ -1,6 +1,7 @@
 export interface ICreateDoctorTariffBody {
-  doctorId: string;
-  servicesAvailableId: string;
+  centerId?: number;
+  doctorId: number;
+  servicesAvailableId: number;
   price: number;
   percentagePayment: number;
 }

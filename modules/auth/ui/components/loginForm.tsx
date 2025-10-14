@@ -23,9 +23,8 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { Captcha } from "@/common/ui/captcha";
 import { PasswordField } from "@/common/ui/passwordField";
 
-import { LoginPatientSchema } from "@/constants/schemas";
+import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
-import { PatientTypes } from "@/constants/enums/patientTypes";
 
 export const LoginForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
@@ -37,15 +36,14 @@ export const LoginForm = () => {
     getValues,
     setValue,
     resetField,
-  } = useForm<z.infer<typeof LoginPatientSchema>>({
+  } = useForm<z.infer<typeof LoginSchema>>({
     defaultValues: {
       username: "",
       password: "",
       captcha: "",
-      patientType: PatientTypes.DrMeet,
       captchaCode: randomNumberGenerator(),
     },
-    resolver: zodResolver(LoginPatientSchema),
+    resolver: zodResolver(LoginSchema),
   });
 
   const router = useRouter();
@@ -60,12 +58,11 @@ export const LoginForm = () => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof LoginPatientSchema>, { signal }) => {
+    async (values: z.infer<typeof LoginSchema>, { signal }) => {
       const res = await Login(
         {
           username: values.username,
           password: values.password,
-          patientType: values.patientType,
         },
         {
           signal,
@@ -178,31 +175,6 @@ export const LoginForm = () => {
       </Grid>
 
       <Grid className="flex flex-col sm:flex-row justify-between sm:items-center !p-0">
-        <Controller
-          control={control}
-          name="patientType"
-          render={({ field }) => (
-            <FormControlLabel
-              className="!m-0 !p-0"
-              classes={{
-                label: "!text-sm",
-              }}
-              control={
-                <Checkbox
-                  size="small"
-                  checked={field.value === PatientTypes.ParsizTeb}
-                  onChange={(e, c) =>
-                    field.onChange(
-                      c ? PatientTypes.ParsizTeb : PatientTypes.DrMeet
-                    )
-                  }
-                />
-              }
-              name="patientType"
-              label="ورود با اطلاعات پارسیزطب"
-            />
-          )}
-        />
         <Link
           href="/forgotPassword"
           className="text-primary hover:underline inline-block text-sm"

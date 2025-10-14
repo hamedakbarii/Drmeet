@@ -31,7 +31,7 @@ export const Actions = () => {
   const confirm = useConfirm();
 
   const { isPending, onSubmit: onDelete } = useAbortableCall(
-    async (id: string, { signal }) => {
+    async (id:number, { signal }) => {
       const res = await deleteSlider(id, { signal });
       if (!res) return;
 

@@ -1,4 +1,4 @@
 export interface IEditIranCityBody {
-  id: string;
+  id:number;
   name: string;
 }

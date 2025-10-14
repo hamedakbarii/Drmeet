@@ -1,5 +1,5 @@
 export interface IAddDoctorToCenterBody {
-  centerId: string;
+  centerId: number;
   departmanId: number;
-  doctorId: string;
+  doctorId: number;
 }

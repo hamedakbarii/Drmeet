@@ -10,6 +10,6 @@ type IList = {
   id: number;
   file: string;
   fileExtension: FileExtention;
-  centerId: string;
+  centerId: number;
   createDate: Date;
 };

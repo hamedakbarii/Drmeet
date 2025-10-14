@@ -3,7 +3,7 @@ import { IPagination } from "@/constants/types";
 export interface IGetPatientReservedTimesResponse {
   list: {
     id: number;
-    centerId: string;
+    centerId: number;
     centerName: string;
     doctorFullName: string;
     date: Date;

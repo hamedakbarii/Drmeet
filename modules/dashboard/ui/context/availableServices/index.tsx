@@ -44,7 +44,7 @@ const AvailableServicesProvider = ({
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState<Status | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [selectedServices, setSelectedServices] = useState<number[]>([]);
 
   const getServicesByAdmin = async (reset?: boolean) => {
     try {

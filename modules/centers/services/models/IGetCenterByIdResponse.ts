@@ -10,7 +10,7 @@ export interface IGetCenterByIdResponse {
 }
 
 type ICenter = {
-  id: string;
+  id: number;
   name: string;
   type: string | null;
   centerId: string | null;
@@ -40,7 +40,7 @@ type IPicture = {
 };
 
 type IServicesAvailable = {
-  id: string;
+  id:number;
   name: string;
   status: boolean;
 };
@@ -53,11 +53,11 @@ type ILocation = {
 type ICenterDepartment = {
   departmentId: number;
   departmentName: string;
-  centerId: string;
+  centerId: number;
 };
 
 type IContractedBasicInsurances = {
-  id: string;
+  id: number;
   name: string;
   picture: string;
   status: boolean;
@@ -66,7 +66,7 @@ type IContractedBasicInsurances = {
 };
 
 type IContractedSupplementalInsurances = {
-  id: string;
+  id: number;
   name: string;
   picture: string;
   status: boolean;

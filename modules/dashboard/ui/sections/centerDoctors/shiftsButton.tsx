@@ -15,9 +15,9 @@ import { WeekDaysLabel } from "@/constants/enums/weekDays";
 
 interface ShiftsButtonProps {
   disabled?: boolean;
-  doctorId: string;
+  doctorId: number;
   shifts: IGetCenterDoctorsResponse["list"][number]["shifts"];
-  handleRemove: (shiftId: string) => Promise<void>;
+  handleRemove: (shiftId: number) => Promise<void>;
 }
 
 export const ShiftsButton = ({

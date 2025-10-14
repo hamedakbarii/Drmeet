@@ -8,6 +8,9 @@ interface CenterPageProps {
   params: Promise<{
     centerId: string;
   }>;
+  searchParams: Promise<{
+    doctorId?: string;
+  }>;
 }
 
 export async function generateMetadata(
@@ -17,7 +20,7 @@ export async function generateMetadata(
   // read route params
   const { centerId } = await params;
 
-  const data = await getCenterById(centerId);
+  const data = await getCenterById(+centerId);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
@@ -59,10 +62,11 @@ export async function generateMetadata(
   };
 }
 
-const CenterPage = async ({ params }: CenterPageProps) => {
+const CenterPage = async ({ params, searchParams }: CenterPageProps) => {
   const { centerId } = await params;
+  const { doctorId } = await searchParams;
 
-  const data = await getCenterById(centerId);
+  const data = await getCenterById(+centerId);
 
   if (!data)
     return (
@@ -71,7 +75,7 @@ const CenterPage = async ({ params }: CenterPageProps) => {
       </div>
     );
 
-  return <CenterView centerData={data} />;
+  return <CenterView centerData={data} doctorId={doctorId} />;
 };
 
 export default CenterPage;

@@ -1,7 +1,7 @@
 export interface IEditInsuranceBody {
-  id:string
+  id: number
   name: string;
-  status:boolean
+  status: boolean;
   picture: string;
   isBaseInsurance: boolean;
 }

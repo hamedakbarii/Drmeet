@@ -33,6 +33,7 @@ export const DoctorsView = ({
 
   const { data: filters } = filterResponse;
 
+  console.log({ filters });
   return (
     <div className="h-full flex items-start justify-start gap-3 z-10 px-4">
       {/* Filter Section */}

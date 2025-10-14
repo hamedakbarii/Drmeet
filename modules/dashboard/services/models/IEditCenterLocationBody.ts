@@ -1,5 +1,5 @@
 export interface IEditCenterLocationBody {
-  centerId: string;
+  centerId: number;
   location: {
     latitude: number;
     longitude: number;

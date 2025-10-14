@@ -6,7 +6,7 @@ export interface IGetCenterResponse {
 }
 
 type IList = {
-  id: string;
+  id:number;
   name: string;
   mainPicture: string;
   address: string;

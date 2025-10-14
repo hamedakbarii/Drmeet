@@ -4,7 +4,7 @@ export type IPatientPersonalInfo = {
   lastName: string;
   nationalCode: string;
   firstName: string;
-  id: string;
+  id: number;
   mobile: string | null;
   fatherName: string | null;
   birthDay: string | null;
@@ -15,7 +15,7 @@ export type IPatientPersonalInfo = {
 };
 
 export type IDoctorPersonalInfo = {
-  id: string;
+  id: number;
   lastName: string;
   nationalCode: string;
   firstName: string;
@@ -28,7 +28,7 @@ export type IDoctorPersonalInfo = {
 };
 
 export type ICenterInfo = {
-  id: string;
+  id: number;
   name: string;
   type: string | null;
   centerId: string | null;
@@ -50,6 +50,7 @@ export type ICenterInfo = {
   description: string | null;
   location: ILocation;
   mainPicture: string | null;
+  centerIds: number[];
 };
 
 export type IAdminInfo = {
@@ -58,15 +59,9 @@ export type IAdminInfo = {
   picture: string | null;
 };
 interface ICenter {
-  id: string;
+  id: number;
   name: string;
 }
-
-type ICenterDepartment = {
-  departmentId: number;
-  departmentName: string;
-  centerId: string;
-};
 
 type ILocation = {
   latitude: number;
@@ -74,33 +69,10 @@ type ILocation = {
 };
 
 export type IServiceAvailable = {
-  id: string;
+  id: number;
   name: string;
   status: boolean;
   order: number;
-};
-
-type IContractedBasicInsurances = {
-  id: string;
-  name: string;
-  picture: string;
-  status: boolean;
-  order: number;
-  isBaseInsurance: boolean;
-};
-
-type IContractedSupplementalInsurances = {
-  id: string;
-  name: string;
-  picture: string;
-  status: boolean;
-  order: number;
-  isBaseInsurance: boolean;
-};
-
-type IPicture = {
-  picture: string;
-  pictureType: string;
 };
 
 export interface IUserInfo<T> {

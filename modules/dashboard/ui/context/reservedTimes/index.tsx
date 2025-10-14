@@ -15,15 +15,17 @@ const ReservedTimesProvider = ({ children }: { children: React.ReactNode }) => {
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [reservedTimes, setReservedTimes] =
     useState<IGetPatientReservedTimesResponse | null>(null);
-
-  const [center, setCenter] = useState<ICustomAutoCompleteOptions<string, string> | null>(null);
+  const [center, setCenter] = useState<ICustomAutoCompleteOptions<
+    string,
+    number
+  > | null>(null);
 
   const getReservedTimes = async () => {
     try {
       setIsLoading(true);
 
       const res = await getPatientReservedTimes({
-        CenterId: center ? center.value : undefined,
+        CenterId: center ? +center.value : undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });

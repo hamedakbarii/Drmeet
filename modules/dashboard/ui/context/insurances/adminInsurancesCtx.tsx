@@ -12,7 +12,6 @@ import { Status } from "@/constants/enums/status";
 import { IAdminInsuranceValue } from "./interface";
 import { IGetInsuranceByIdResponse } from "@/modules/dashboard/services/models/IGetInsuranceByIdResponse";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
-import { IGetCenterInsuranceContractsResponse } from "@/modules/dashboard/services/models/IGetCenterInsuranceContractsResponse";
 
 const AdminInsurancesCtx = createContext<IAdminInsuranceValue | null>(null);
 

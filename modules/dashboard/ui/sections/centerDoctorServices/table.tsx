@@ -25,7 +25,7 @@ export const Table = () => {
   } = useCenterDoctorServicesCtx();
 
   const handleToggle = async (
-    servicesAvailableId: string,
+    servicesAvailableId: number,
     signal: AbortSignal
   ) => {
     if (!userInfo || User.Center !== userInfo.userType)
@@ -36,7 +36,7 @@ export const Table = () => {
     const res = await toggleCenterDoctorService(
       {
         centerId: userInfo.user.id,
-        doctorId: params.doctorId,
+        doctorId: +params.doctorId,
         servicesAvailableId,
       },
       { signal }

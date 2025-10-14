@@ -41,7 +41,7 @@ export const Actions = () => {
   };
 
   const { isPending: isDeleting, onSubmit: onDelete } = useAbortableCall(
-    async ({ serviceId }: { serviceId: string }, { signal }) => {
+    async ({ serviceId }: { serviceId: number }, { signal }) => {
       if (!userInfo || User.Center !== userInfo.userType)
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
@@ -56,7 +56,7 @@ export const Actions = () => {
       const res = await updateDoctorAvailableServices(
         {
           centerId: userInfo.user.id,
-          doctorId: params.doctorId,
+          doctorId: +params.doctorId,
           servicesAvailableId: newList,
         },
         { signal }

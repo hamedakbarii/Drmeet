@@ -5,7 +5,7 @@ import { getCenterBlogs } from "@/common/services";
 import { BlogItem } from "./blogItem";
 
 interface CenterBlogsSliderProps {
-  centerId: string;
+  centerId: number;
 }
 
 const responsive = {

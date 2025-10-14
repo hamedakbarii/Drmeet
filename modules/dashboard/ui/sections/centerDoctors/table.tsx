@@ -41,7 +41,7 @@ export const Table = () => {
   } = useCenterDoctorsCtx();
   const confirm = useConfirm();
 
-  const handleToggle = async (doctorId: string, signal: AbortSignal) => {
+  const handleToggle = async (doctorId: number, signal: AbortSignal) => {
     if (!userInfo || User.Center !== userInfo.userType)
       return console.error(
         "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
@@ -72,7 +72,7 @@ export const Table = () => {
   const { isPending: isDeletingDepartment, onSubmit: onDeleteDepartment } =
     useAbortableCall(
       async (
-        { doctorId, departmanId }: { departmanId: number; doctorId: string },
+        { doctorId, departmanId }: { departmanId: number; doctorId: number },
         { signal }
       ) => {
         if (!userInfo || User.Center !== userInfo.userType)
@@ -104,7 +104,7 @@ export const Table = () => {
 
   const { isPending: isDeletingShift, onSubmit: onDeleteShift } =
     useAbortableCall(
-      async ({ shiftId }: { shiftId: string }, { signal }) => {
+      async ({ shiftId }: { shiftId: number }, { signal }) => {
         if (!userInfo || User.Center !== userInfo.userType)
           return console.error(
             "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
@@ -127,7 +127,7 @@ export const Table = () => {
 
   const handleRemoveDepartment = async (
     departmanId: number,
-    doctorId: string
+    doctorId: number
   ) => {
     await confirm({
       description: "آیا از حذف پزشک از این بخش مطمئنید؟",
@@ -144,7 +144,7 @@ export const Table = () => {
     });
   };
 
-  const handleRemoveShift = async (shiftId: string) => {
+  const handleRemoveShift = async (shiftId: number) => {
     await confirm({
       description: "آیا از حذف شیفت پزشک مطمئنید؟",
     }).then(async () => {

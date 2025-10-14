@@ -22,7 +22,7 @@ import { ReceiveTurnStage } from "@/constants/enums/receiveTurnSteps";
 
 interface AppointmentModalProps {
   doctor: {
-    id: string;
+    id:number;
     name: string;
     centers: IGetDoctorByIdResponse["centers"];
   };
@@ -36,7 +36,7 @@ export const AppointmentModal = ({
   const form = useForm<z.infer<typeof ReserveAppointmentSchema>>({
     defaultValues: {
       center: undefined as
-        | ICustomAutoCompleteOptions<string, string>
+        | ICustomAutoCompleteOptions<string, number>
         | undefined,
       department: undefined as
         | ICustomAutoCompleteOptions<string, number>
@@ -65,10 +65,10 @@ export const AppointmentModal = ({
         const res = await reserveAppointment(
           {
             doctorId: doctor.id,
-            centerId: values.center.value,
-            dateId: values.date.value,
+            centerId: +values.center.value,
+            dateId: +values.date.value,
             departmentId: values.department.value,
-            timeIds: values.times.map((t) => t.value),
+            timeIds: values.times.map((t) => +t.value),
           },
           {
             signal: controller.signal,

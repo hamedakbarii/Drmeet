@@ -2,7 +2,13 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
+import { toggleInsuranceStatus } from "@/modules/dashboard/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { ToggleButton } from "@/common/ui/toggleButton";
 import { BadgeUI } from "@/common/ui/badgeUI";
 import MuiTable from "@/common/ui/table/muiTable";
 
@@ -13,13 +19,36 @@ import {
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
+import { User } from "@/constants/enums/user";
 
 export const CenterTable = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { isLoading, centerInsurancesList, pageNumber },
     actions: { setSelectedCenterInsurance, setPageNumber },
     handlers: { getInsurancesList },
   } = useCenterInsurancesCtx();
+
+  const { onSubmit: handleToggle } = useAbortableCall(
+    async (id:number, { signal }) => {
+      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType))
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
+        );
+
+      const res = await toggleInsuranceStatus(id, { signal });
+      if (!res) return;
+
+      const { message } = res;
+
+      return message;
+    },
+    (message) => {
+      if (typeof message === "string") toast.success(message);
+
+      getInsurancesList();
+    }
+  );
 
   const handlePageChange = (pageNumber: number, pageSize: number) => {
     setPageNumber(pageNumber);
@@ -47,7 +76,6 @@ export const CenterTable = () => {
       key: "name",
       dataIndex: "name",
       title: "عنوان",
-      width: 140,
     },
     {
       key: "isBaseInsurance",
@@ -59,6 +87,20 @@ export const CenterTable = () => {
           <BadgeUI
             label={v ? "پایه" : "تکمیلی"}
             varriant={v ? "success" : "secondary"}
+          />
+        </div>
+      ),
+    },
+    {
+      key: "status",
+      dataIndex: "status",
+      title: "وضعیت",
+      width: 250,
+      render: (v: boolean, r) => (
+        <div className="flex justify-center">
+          <ToggleButton
+            currentStatus={v}
+            onToggle={async () => await handleToggle(r.id)}
           />
         </div>
       ),

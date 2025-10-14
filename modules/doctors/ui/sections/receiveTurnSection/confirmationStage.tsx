@@ -36,11 +36,8 @@ export const ConfirmationStage = ({
 }: ConfirmationStageProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
-  const {
-    control,
-    formState: { errors },
-    handleSubmit,
-  } = useFormContext<z.infer<typeof ReceiveTurnSchema>>();
+  const { control, handleSubmit } =
+    useFormContext<z.infer<typeof ReceiveTurnSchema>>();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
     PaymentMethod.Cash

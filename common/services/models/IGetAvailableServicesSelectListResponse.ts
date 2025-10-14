@@ -5,4 +5,4 @@ export interface IGetAvailableServicesSelectListResponse {
   pagination: IPagination;
 }
 
-type IList = { id: string; name: string; status: boolean };
+type IList = { id: number; name: string; status: boolean };

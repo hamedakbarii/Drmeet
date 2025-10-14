@@ -24,7 +24,7 @@ export const Filter = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [doctorsList, setDoctorsList] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {

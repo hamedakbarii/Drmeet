@@ -1,4 +1,4 @@
 export interface IDeleteCenterDoctorParams {
-  CenterId: string;
-  DoctorId: string;
+  CenterId: number;
+  DoctorId: number;
 }

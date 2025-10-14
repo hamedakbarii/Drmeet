@@ -12,7 +12,7 @@ import { IGetDoctorByIdResponse } from "../../services/models/IGetDoctorByIdResp
 
 interface ReserveTimeProps {
   doctor: {
-    id: string;
+    id:number;
     name: string;
     centers: IGetDoctorByIdResponse["centers"];
   };

@@ -17,7 +17,7 @@ const getBlogs = async (params: IGetBlogsParams) => {
   }
 };
 
-const getBlogById = async (id: string, config?: AxiosRequestConfig<any>) => {
+const getBlogById = async (id:number, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetBlogByIdResponse>>(
       `blogs/GetBlog/${id}`

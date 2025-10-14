@@ -17,19 +17,13 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
-  loading: () => (
-    <p className="w-full h-full flex items-center justify-center gap-2">
-      درحال آماده سازی ادیتور
-      <ICONS.Loader className="size-5 animate-spin" />
-    </p>
-  ),
+  ssr: false,
 });
 import { TagInputUI } from "@/common/ui/tagInputUI";
 
 import { EditBlogSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
-import { ICONS } from "@/constants/icons";
 import { IGetBlogByIdResponse } from "@/modules/blogs/services/models/IGetBlogByIdResponse";
 
 interface EditBlogSectionProps {
@@ -37,7 +31,6 @@ interface EditBlogSectionProps {
 }
 
 const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
-  console.log(blog)
   const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {

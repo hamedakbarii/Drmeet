@@ -3,15 +3,13 @@ import * as z from "zod";
 
 import { validateNationalCode } from "@/lib/validateNationalCode";
 import { phoneNumberValidator } from "@/lib/phoneNumberValidator";
+import { cookiesStorage } from "@/store/cookieStore";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 import { ShiftActivityStatus } from "../enums/shiftActivityStatus";
-import { PatientTypes } from "../enums/patientTypes";
 import { Status } from "../enums/status";
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { PictureTypes } from "../enums/pictureTypes";
-import { getUserType } from "@/app/_actions/getUserType";
-import { cookiesStorage } from "@/store/cookieStore";
 import { User } from "../enums/user";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
@@ -47,12 +45,10 @@ const CreateCommentSchema = z.object({
     .max(5, `امتیاز نمی‌‌تواند بیشتر از ${toPersianDigits(5)} باشد`),
 });
 
-const LoginPatientSchema = z
+const LoginSchema = z
   .object({
     username: z.string().min(1, "نام کاربری خود را وارد کنید"),
-
     password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
-    patientType: z.nativeEnum(PatientTypes),
     captchaCode: z.string(),
     captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
   })
@@ -234,8 +230,14 @@ const CenterRegisterSchema = z
       province: z
         .string({ message: "استان را انتخاب کنید" })
         .min(1, "استان را انتخاب کنید"),
+      region: z
+        .string({ message: "منطقه را وارد کنید" })
+        .min(1, "منطقه را وارد کنید"),
     }),
     userInfo: z.object({
+      adminName: z
+        .string({ message: "نام ادمین را وارد کنید" })
+        .min(1, "نام ادمین را وارد کنید"),
       password: z
         .string()
         .min(6, `رمز عبور باید حداقل ${(6).toLocaleString("fa-IR")} رقمی باشد`)
@@ -415,7 +417,11 @@ const ReserveAppointmentSchema = z.object({
     .object(
       {
         label: z.string().nonempty("مرکز مورد نظر را انتخاب کنید"),
-        value: z.string().nonempty("مرکز مورد نظر را انتخاب کنید"),
+        value: z
+          .number({
+            message: "مرکز مورد نظر را انتخاب کنید",
+          })
+          .min(1, "مرکز مورد نظر را انتخاب کنید"),
       },
       {
         message: "مرکز مورد نظر را انتخاب کنید",
@@ -430,7 +436,7 @@ const ReserveAppointmentSchema = z.object({
           .number({
             message: "بخش مورد نظر را انتخاب کنید",
           })
-          .min(0, "بخش مورد نظر را انتخاب کنید"),
+          .min(1, "بخش مورد نظر را انتخاب کنید"),
       },
       {
         message: "مرکز مورد نظر را انتخاب کنید",
@@ -440,8 +446,16 @@ const ReserveAppointmentSchema = z.object({
   date: z
     .object(
       {
-        label: z.string().nonempty("تاریخ مورد نظر را انتخاب کنید"),
-        value: z.string().nonempty("تاریخ مورد نظر را انتخاب کنید"),
+        label: z
+          .string({
+            message: "تاریخ مورد نظر را انتخاب کنید",
+          })
+          .nonempty("تاریخ مورد نظر را انتخاب کنید"),
+        value: z
+          .string({
+            message: "تاریخ مورد نظر را انتخاب کنید",
+          })
+          .min(1, "تاریخ مورد نظر را انتخاب کنید"),
       },
       {
         message: "مرکز مورد نظر را انتخاب کنید",
@@ -634,21 +648,21 @@ const EditSliderSchema = z.object({
 const ReceiveTurnSchema = z
   .object({
     shiftId: z
-      .string({
+      .number({
         message: "زمان مراجعه را انتخاب کنید",
       })
       .min(1, "زمان مراجعه را انتخاب کنید"),
     timeId: z
-      .string({
+      .number({
         message: "زمان مراجعه را انتخاب کنید",
       })
       .min(1, "زمان مراجعه را انتخاب کنید"),
     centerId: z
-      .string({
+      .number({
         message: "مرکز مورد نظر را انتخاب کنید",
       })
       .min(1, "مرکز مورد نظر را انتخاب کنید"),
-    patientId: z.string().optional(),
+    patientId: z.number().optional(),
     date: z
       .string({
         message: "تاریخ مورد نظر را انتخاب کنید",
@@ -729,12 +743,12 @@ const CenterPictureSchema = z.object({
 
 const AddDoctorTariffSchema = z.object({
   doctorId: z
-    .string({
+    .number({
       message: "پزشک را انتخاب کنید",
     })
     .min(1, "پزشک را انتخاب کنید"),
   servicesAvailableId: z
-    .string({
+    .number({
       message: "خدمت را انتخاب کنید",
     })
     .min(1, "خدمت را انتخاب کنید"),
@@ -815,7 +829,7 @@ const AddCitySchema = z.object({
     })
     .min(1, "نام الزامیست"),
   province: z
-    .string({
+    .number({
       message: "نام الزامیست",
     })
     .min(1, "نام الزامیست"),
@@ -831,7 +845,7 @@ const EditCitySchema = z.object({
 
 const AddDoctorToCenterSchema = z.object({
   doctorId: z
-    .string({
+    .number({
       message: "پزشک مورد نظر راانتخاب کنید",
     })
     .min(1, "پزشک مورد نظر راانتخاب کنید"),
@@ -852,7 +866,7 @@ const EditDoctorToCenterSchema = z.object({
 
 export {
   CreateCommentSchema,
-  LoginPatientSchema,
+  LoginSchema,
   LoginDoctorSchema,
   LoginCenterSchema,
   ForgotPasswordSchema,

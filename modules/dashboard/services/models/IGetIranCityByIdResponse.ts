@@ -1,4 +1,4 @@
 export interface IGetIranCityByIdResponse {
-  id: string;
+  id: number;
   name: string;
 }

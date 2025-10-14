@@ -62,7 +62,6 @@ export const DoctorRegisterForm = () => {
 
       const res = await RegisterDoctor(
         {
-          centerId: "",
           firstName: values.baseInfo.firstName,
           lastName: values.baseInfo.lastName,
           nationalCode: values.baseInfo.nationalCode,

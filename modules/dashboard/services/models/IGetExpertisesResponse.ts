@@ -6,6 +6,6 @@ export interface IGetExpertisesResponse {
 }
 
 type IList = {
-  id: string;
+  id:number;
   name: string;
 };

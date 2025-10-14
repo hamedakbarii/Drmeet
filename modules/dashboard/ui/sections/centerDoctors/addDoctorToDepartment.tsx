@@ -24,7 +24,7 @@ import { ISelectListParams } from "@/constants/types";
 import { User } from "@/constants/enums/user";
 
 interface AddDoctorToDepartmentProps {
-  doctorId: string;
+  doctorId: number;
   doctorName: string;
   onClose: () => void;
 }

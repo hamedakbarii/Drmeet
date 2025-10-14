@@ -2,7 +2,7 @@ import { getBlogById } from "@/modules/blogs/services";
 import { EditBlogSection } from "../sections/blogs/editBlogSection";
 
 interface EditBlogViewProps {
-  blogId: string;
+  blogId: number;
 }
 
 export const EditBlogView = async ({ blogId }: EditBlogViewProps) => {

@@ -6,6 +6,6 @@ export interface IGetCenterTypesResponse {
 }
 
 type IList = {
-  id: string;
+  id:number;
   name: string;
 };

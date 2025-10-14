@@ -1,5 +1,5 @@
 export interface IGetDoctorSlidersParams {
-  DoctorId: string;
+  DoctorId: number;
   PageNumber: number;
   PageSize: number;
 }

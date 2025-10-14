@@ -12,7 +12,7 @@ import { doctorComments } from "@/constants/fakeData";
 import { ICONS } from "@/constants/icons";
 
 interface CommnetsProps {
-  doctorId: string;
+  doctorId: number;
   headerTitle?: string;
   headerSubtitle?: string;
 }

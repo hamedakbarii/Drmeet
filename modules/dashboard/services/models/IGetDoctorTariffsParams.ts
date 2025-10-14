@@ -1,5 +1,5 @@
 export interface IGetDoctorTariffsParams {
-  DoctorId?: string;
+  DoctorId?: number;
   PageNumber: number;
   PageSize: number;
 }

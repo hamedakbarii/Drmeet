@@ -22,7 +22,7 @@ export const Filter = () => {
   } = useMedicalFilesCtx();
 
   const [centerOptions, setCenterOptions] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   const getCentersOptions = async () => {

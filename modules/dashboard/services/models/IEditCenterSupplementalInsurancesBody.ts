@@ -1,4 +1,4 @@
 export interface IEditCenterSupplementalInsurancesBody {
-  centerId: string;
-  contractedSupplementalInsurancesId: string[];
+  centerId: number;
+  contractedSupplementalInsurancesId: number[];
 }

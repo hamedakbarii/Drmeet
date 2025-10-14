@@ -41,14 +41,14 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
     watch,
   } = useForm<z.infer<typeof AddDoctorToCenterSchema>>({
     defaultValues: {
-      doctorId: "",
+      doctorId: 0,
       departmentId: 0,
     },
     resolver: zodResolver(AddDoctorToCenterSchema),
   });
 
   const [doctorsListOptions, setDoctorsListOptions] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
   const [departmentListOptions, setDepartmentListOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]

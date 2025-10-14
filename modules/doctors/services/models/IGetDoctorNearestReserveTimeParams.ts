@@ -1,5 +1,5 @@
 export interface IGetDoctorNearestReserveTimeParams {
-  DoctorId: string;
-  CenterId: string;
+  DoctorId: number;
+  CenterId: number;
   Date?: string;
 }

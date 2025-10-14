@@ -47,7 +47,7 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
     },
   ];
 
-  const handleSelect = (id: string, checked: boolean) => {
+  const handleSelect = (id:number, checked: boolean) => {
     if (!haveSelect) return;
 
     if (checked) {

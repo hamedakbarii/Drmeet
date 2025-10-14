@@ -1,5 +1,5 @@
 export interface IGetPatientReceptionRecordParams {
-    CenterId?:string
-    PageNumber?:number
-    PageSize?:number
+  CenterId?: number;
+  PageNumber?: number;
+  PageSize?: number;
 }

@@ -3,9 +3,10 @@ import { ShiftType } from "@/constants/enums/shiftType";
 import { WeekDays } from "@/constants/enums/weekDays";
 
 export interface IEditDoctorShiftBody {
-  centerId?: string;
-  doctorId?: string;
-  shiftId: string;
+  centerId?: number;
+  doctorId?: number;
+  departmentId?: number;
+  shiftId: number;
   description?: string;
   startTime: string;
   endTime: string;

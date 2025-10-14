@@ -22,7 +22,7 @@ type IStates = {
     | null;
   title: string;
   status: Status | null;
-  selectedServices: string[];
+  selectedServices: number[];
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -39,7 +39,7 @@ type IActions = {
   setAvailableService: Dispatch<
     SetStateAction<IGetAvailableServiceByIdResponse | null>
   >;
-  setSelectedServices: Dispatch<SetStateAction<string[]>>;
+  setSelectedServices: Dispatch<SetStateAction<number[]>>;
   setCenterServicesList: Dispatch<
     SetStateAction<IGetCenterAvailableService | null>
   >;

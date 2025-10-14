@@ -13,8 +13,8 @@ import { ShiftType } from "@/constants/enums/shiftType";
 import { User } from "@/constants/enums/user";
 
 export type IShift = {
-  shiftId: string;
-  doctorId: string;
+  shiftId: number;
+  doctorId: number;
   description: string | null;
   startTime: string | null;
   endTime: string | null;
@@ -46,8 +46,8 @@ const DoctorShiftsProvider = ({ children }: { children: React.ReactNode }) => {
       shifts: Object.entries(ShiftType)
         .filter(([, value]) => typeof value === "number")
         .map(([key, value]) => ({
-          shiftId: value.toString(),
-          doctorId: "",
+          shiftId: value,
+          doctorId: 0,
           description: null,
           startTime: null,
           endTime: null,

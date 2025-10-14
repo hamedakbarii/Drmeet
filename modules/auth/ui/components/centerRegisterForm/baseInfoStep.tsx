@@ -7,17 +7,17 @@ import { ErrorMessage } from "@hookform/error-message";
 import { FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 
+import { getCenterTypes } from "@/common/services";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useStoreStaticData } from "@/hooks/useStoreStaticData";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { CenterRegisterSchema } from "@/constants/schemas";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { useStoreStaticData } from "@/hooks/useStoreStaticData";
-import {
-  AutocompleteCustom,
-  ICustomAutoCompleteOptions,
-} from "@/common/ui/autoCompleteUI";
-import { getCenterTypes } from "@/common/services";
+
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 export const BaseInfoStep = () => {
   const { provinces } = useAppLocalStorageStore((s) => s.data);
@@ -33,7 +33,7 @@ export const BaseInfoStep = () => {
   const { getProvinces } = useStoreStaticData();
 
   const [centerTypeOptions, setCenterTypesOptions] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   const getCenterTypesOptions = async () => {
@@ -90,7 +90,9 @@ export const BaseInfoStep = () => {
   const citiesOptions = useMemo(() => {
     if (!provinces || !selectedProvince) return [];
 
-    const targetProvince = provinces.find((p) => p.id === selectedProvince);
+    const targetProvince = provinces.find(
+      (p) => p.id.toString() === selectedProvince
+    );
     if (!targetProvince) return [];
 
     return targetProvince.cities.map((c) => ({
@@ -134,7 +136,7 @@ export const BaseInfoStep = () => {
               {...field}
               selectOption={centerTypeOptions}
               value={
-                centerTypeOptions.find((o) => o.value === field.value) || null
+                centerTypeOptions.find((o) => o.value === +field.value) || null
               }
               onChange={(o) => field.onChange(o ? o.value : "")}
               id="centerType"
@@ -201,6 +203,27 @@ export const BaseInfoStep = () => {
         <ErrorMessage
           errors={errors}
           name="baseInfo.city"
+          render={({ message }) => (
+            <p className="text-rose-500 text-sm">{message}</p>
+          )}
+        />
+      </Grid>
+      <Grid className="w-full">
+        <FormLabel htmlFor="region">منطقه</FormLabel>
+        <Controller
+          control={control}
+          name="baseInfo.region"
+          render={({ field }) => (
+            <TextFieldUI
+              {...field}
+              disabled={!selectedProvince}
+              placeholder="منطقه خود را وارد کنید"
+            />
+          )}
+        />
+        <ErrorMessage
+          errors={errors}
+          name="baseInfo.region"
           render={({ message }) => (
             <p className="text-rose-500 text-sm">{message}</p>
           )}

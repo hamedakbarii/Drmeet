@@ -41,7 +41,7 @@ export const AddCenterDoctorService = ({
       const res = await updateDoctorAvailableServices(
         {
           centerId: userInfo.user.id,
-          doctorId: params.doctorId,
+          doctorId: +params.doctorId,
           servicesAvailableId: selectedServices,
         },
         { signal }

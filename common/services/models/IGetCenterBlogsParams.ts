@@ -1,5 +1,5 @@
 export interface IGetCenterBlogsParams {
-  CenterId: string;
+  CenterId: number;
   PageNumber: number;
   PageSize: number;
 }

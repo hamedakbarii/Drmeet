@@ -6,13 +6,13 @@ export type ICtxValue = {
     isLoading: boolean;
     medicalFiles: IGetPatientMedicalFilesResponse | null;
     pageNumber: number;
-    center: ICustomAutoCompleteOptions<string, string> | null;
+    center: ICustomAutoCompleteOptions<string, number> | null;
     selectedRecord: IGetPatientMedicalFilesResponse["list"][number] | null;
   };
   actions: {
     setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
     setCenter: React.Dispatch<
-      React.SetStateAction<ICustomAutoCompleteOptions<string, string> | null>
+      React.SetStateAction<ICustomAutoCompleteOptions<string, number> | null>
     >;
     setPageNumber: React.Dispatch<React.SetStateAction<number>>;
     setSelectedRecord: React.Dispatch<

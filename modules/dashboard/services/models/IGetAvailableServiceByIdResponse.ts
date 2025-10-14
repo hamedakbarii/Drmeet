@@ -1,6 +1,6 @@
 export interface IGetAvailableServiceByIdResponse {
-    id:string,
-    name:string,
-    status:boolean
-    order:number
+  id: number;
+  name: string;
+  status: boolean;
+  order: number;
 }

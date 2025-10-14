@@ -1,8 +1,8 @@
 export interface ICreateReserveTimeBody {
-  doctorShiftId: string;
-  doctorTimeId: string;
-  patientId: string;
-  centerId: string;
+  doctorShiftId: number;
+  doctorTimeId: number;
+  patientId: number;
+  centerId: number;
   date: string;
   description?: string;
 }

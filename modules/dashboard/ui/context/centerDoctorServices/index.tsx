@@ -33,7 +33,7 @@ const CenterDoctorServicesProvider = ({
   const [selectedService, setSelectedService] = useState<
     IGetCenterAvailableService["list"][number] | null
   >(null);
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [selectedServices, setSelectedServices] = useState<number[]>([]);
   const [status, setStatus] = useState<Status | null>(null);
 
   const getServices = async (reset?: boolean) => {
@@ -50,7 +50,7 @@ const CenterDoctorServicesProvider = ({
       }
 
       const data = await getDoctorAvailableServices({
-        DoctorId: params.doctorId,
+        DoctorId: +params.doctorId,
         Title: reset ? undefined : !!title ? title : undefined,
         Status: reset ? true : status !== null ? !!status : undefined,
         PageNumber: pageNumber,

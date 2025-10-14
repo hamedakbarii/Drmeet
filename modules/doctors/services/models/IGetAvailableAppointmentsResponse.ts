@@ -1,11 +1,11 @@
 export interface IGetAvailableAppointmentsResponse {
-  id: string;
+  id:number;
   dayName: string;
   date: string;
   freeTimes: IFreeTime[];
 }
 
 type IFreeTime = {
-  id: string;
+  id:number;
   time: string;
 };

@@ -1,5 +1,5 @@
 export interface ICreateDoctorCommentBody {
-  doctorId: string;
+  doctorId: number;
   subject: string;
   text: string;
   score: number;

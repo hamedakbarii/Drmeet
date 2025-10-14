@@ -4,12 +4,18 @@ import { MapUI } from "@/common/ui/map";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 import { Commnets } from "./commnets";
+import { DoctorVisitInfo } from "./doctorVisitInfo";
+import { Suspense } from "react";
 
 interface CenterFeaturesProps {
   centerData: IGetCenterByIdResponse;
+  doctorId?: string;
 }
 
-export const CenterFeatures = ({ centerData }: CenterFeaturesProps) => {
+export const CenterFeatures = ({
+  centerData,
+  doctorId,
+}: CenterFeaturesProps) => {
   return (
     <>
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
@@ -92,6 +98,11 @@ export const CenterFeatures = ({ centerData }: CenterFeaturesProps) => {
           )}
         </div>
       </div>
+
+      <Suspense fallback={<p>Loading...</p>}>
+        <DoctorVisitInfo doctorId={doctorId} />
+      </Suspense>
+
       <Commnets
         centerId={centerData.center.id}
         headerTitle="لطفا تجربه درمان از مراجعه به این مرکز را بنویسید:"

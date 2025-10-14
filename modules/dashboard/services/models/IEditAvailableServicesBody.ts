@@ -1,5 +1,5 @@
 export interface IEditAvailableServicesBody {
-  id: string;
+  id:number;
   name: string;
   status: boolean;
 }

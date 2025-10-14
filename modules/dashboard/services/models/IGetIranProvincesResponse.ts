@@ -6,6 +6,6 @@ export interface IGetIranProvincesResponse {
 }
 
 type IList = {
-  id: string;
+  id: number;
   name: string;
 };

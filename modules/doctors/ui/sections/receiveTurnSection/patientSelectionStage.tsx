@@ -27,7 +27,7 @@ export const PatientSelectionStage = ({
     useFormContext<Pick<z.infer<typeof ReceiveTurnSchema>, "patientId">>();
 
   const [patientOptions, setPatientOptions] = useState<
-    ICustomAutoCompleteOptions<string, string>[]
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   const onLoadPatients = async (
@@ -54,7 +54,7 @@ export const PatientSelectionStage = ({
     return data;
   };
 
-  const patientId = watch("patientId") as string;
+  const patientId = watch("patientId");
   const isDisabled = !patientId;
 
   return (
