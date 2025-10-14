@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import qs from "query-string";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import qs from "query-string";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 import { cn } from "@/lib/cn";
 
@@ -17,8 +19,15 @@ interface DoctorCardProps {
 
 const MAX_DISPLAY_SERVICES = 5;
 const SELECTED_DOCTOR_QUERY_KEY = "doctorId";
+const SELECTED_DOCTOR_QUERY_KEY = "doctorId";
 
 export default function DoctorCard({ doctors }: DoctorCardProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const selectedDoctorId = searchParams.get(SELECTED_DOCTOR_QUERY_KEY);
+
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -47,11 +56,32 @@ export default function DoctorCard({ doctors }: DoctorCardProps) {
     });
   };
 
+  const handleClick = (doctorId: string) => {
+    const url = qs.stringifyUrl(
+      {
+        url: pathname,
+        query: {
+          [SELECTED_DOCTOR_QUERY_KEY]:
+            selectedDoctorId === doctorId ? null : doctorId,
+        },
+      },
+      {
+        skipNull: true,
+        skipEmptyString: true,
+      }
+    );
+
+    router.push(url, {
+      scroll: false,
+    });
+  };
+
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-center justify-center gap-2 relative">
       {doctors
         .slice(0, showMore ? doctors.length : MAX_DISPLAY_SERVICES)
         .map((d, index) => (
+          <button
           <button
             key={index}
             type="button"
@@ -86,9 +116,11 @@ export default function DoctorCard({ doctors }: DoctorCardProps) {
       {!showMore &&
         doctors
           .slice(MAX_DISPLAY_SERVICES, 2 * MAX_DISPLAY_SERVICES)
+          .slice(MAX_DISPLAY_SERVICES, 2 * MAX_DISPLAY_SERVICES)
           .map((d, index) => (
             <p
               key={index}
+              className="border border-gray-200 text-sm rounded-lg min-w-[100px] text-center px-4 py-2"
               className="border border-gray-200 text-sm rounded-lg min-w-[100px] text-center px-4 py-2"
             >
               {d.fullName}
