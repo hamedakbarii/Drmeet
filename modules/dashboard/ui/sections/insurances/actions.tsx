@@ -1,16 +1,14 @@
-"use client";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { getUserType } from "@/app/_actions/getUserType";
 
 import { CenterActions } from "./center/centerActions";
 import { AdminActions } from "./admin/adminActions";
 
-
 import { User } from "@/constants/enums/user";
 
-export const Actions = () => {
-  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+export const Actions = async () => {
+  const userType = await getUserType();
 
-  switch (userInfo?.userType) {
+  switch (userType) {
     case User.Admin:
       return <AdminActions />;
 

@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import qs from "query-string";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 import { cn } from "@/lib/cn";
 
@@ -85,7 +85,6 @@ export default function DoctorCard({ doctors }: DoctorCardProps) {
         ))}
       {!showMore &&
         doctors
-          .slice(MAX_DISPLAY_SERVICES, 2 * MAX_DISPLAY_SERVICES)
           .slice(MAX_DISPLAY_SERVICES, 2 * MAX_DISPLAY_SERVICES)
           .map((d, index) => (
             <p

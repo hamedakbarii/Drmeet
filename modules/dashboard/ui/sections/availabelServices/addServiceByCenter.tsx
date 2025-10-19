@@ -37,7 +37,7 @@ export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
       const res = await editCenterServices(
         {
           centerId: userInfo.user.id,
-          servicesDoctor: selectedServices.map((s) => ({
+          services: selectedServices.map((s) => ({
             servicesAvailableId: s,
           })),
         },

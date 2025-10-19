@@ -44,7 +44,7 @@ const shiftActivityStatusOptions = [
 export const EditCenterDoctorShift = ({
   onClose,
 }: EditCenterDoctorShiftProps) => {
-  const params = useParams<{ doctorId: string }>();
+  const params = useParams<{ doctorId: string; departmentId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedShift },
@@ -88,6 +88,7 @@ export const EditCenterDoctorShift = ({
             ...values,
             centerId: userInfo.user.id,
             doctorId: +params.doctorId,
+            departmentId: +params.departmentId,
             shiftId: selectedShift.shiftId,
             shiftType: selectedShift.shiftType,
             startTime: timeToQueryString(values.startTime, false),

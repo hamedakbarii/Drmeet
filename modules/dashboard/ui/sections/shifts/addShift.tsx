@@ -24,6 +24,7 @@ import { ShiftType, ShiftTypeLabel } from "@/constants/enums/shiftType";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { AddShiftSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { useParams } from "next/navigation";
 
 interface AddShiftProps {
   onClose: () => void;
@@ -50,6 +51,7 @@ const shiftActivityStatusOptions = [
 ];
 
 export const AddShift = ({ onClose }: AddShiftProps) => {
+  const params = useParams<{ departmentId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedShift },
@@ -83,6 +85,7 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
         {
           ...values,
           doctorId: userInfo.user.personalInfo.id,
+          departmentId: +params.departmentId,
           shiftType: selectedShift.shiftType,
           description: values.description ? values.description : undefined,
           dayOfWeek: selectedShift.dayOfWeek,

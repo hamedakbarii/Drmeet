@@ -163,10 +163,21 @@ const SearchInput = () => {
   const params = useMemo(() => {
     if (!!!state.inputValue) return null;
 
-    return {
-      [state.categoryType !== "cityId" ? "q" : state.categoryType]:
-        debouncedValue,
-    };
+    switch (state.categoryType) {
+      case "cityId":
+        return {
+          cityId: debouncedValue,
+        };
+      case "expertiseId":
+        return {
+          expertiseId: debouncedValue,
+        };
+
+      default:
+        return {
+          q: debouncedValue,
+        };
+    }
   }, [debouncedValue]);
 
   return (

@@ -3,6 +3,7 @@ import { FieldValues, RegisterOptions, UseFormRegister } from "react-hook-form";
 export type SearchParamsTypes = {
   q?: string;
   cityId?: string;
+  expertiseId?: string;
 };
 export interface IReactFormHookProps {
   validation?: Pick<

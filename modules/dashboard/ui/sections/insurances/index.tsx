@@ -2,7 +2,6 @@ import { Actions } from "./actions";
 import { Filter } from "./filter";
 import { Table } from "./table";
 
-// TODO: Recheck the impletement
 export const InsurancesSection = () => {
   return (
     <section className="space-y-2 w-full h-full">

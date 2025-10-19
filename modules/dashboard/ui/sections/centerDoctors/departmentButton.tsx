@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { Fragment, useState } from "react";
 import { Popover } from "@mui/material";
 
@@ -11,6 +13,7 @@ import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDo
 
 interface DepartmentButtonProps {
   disabled?: boolean;
+  doctorId: number;
   departments: IGetCenterDoctorsResponse["list"][number]["departments"];
   handleAdd: () => void;
   handleRemove: (departmentId: number) => Promise<void>;
@@ -18,10 +21,13 @@ interface DepartmentButtonProps {
 
 export const DepartmentButton = ({
   disabled,
+  doctorId,
   departments,
   handleAdd,
   handleRemove,
 }: DepartmentButtonProps) => {
+  const pathname = usePathname();
+
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
 
   const open = Boolean(anchorEl);
@@ -61,7 +67,7 @@ export const DepartmentButton = ({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="w-full min-w-[150px] max-w-[200px] space-y-2 p-2 h-fit max-h-[250px] overflow-y-auto"
+          className="w-full min-w-[220px] max-w-[350px] space-y-2 p-2 h-fit max-h-[250px] overflow-y-auto"
         >
           <div className="flex justify-center sticky top-0 py-0.5 bg-white z-10">
             <TooltipUI title="افزودن بخش">
@@ -80,20 +86,30 @@ export const DepartmentButton = ({
             <Fragment key={d.id}>
               <div className="flex items-center justify-between gap-2">
                 <p className="text-gray-500">{d.name}</p>
-                <TooltipUI title="حذف پزشک از بخش">
-                  <ButtonUI
-                    loading={disabled}
-                    size="small"
-                    color="error"
-                    onClick={async (e) => {
-                      e.stopPropagation();
-                      await handleRemove(d.id);
-                    }}
-                    className="!min-w-[45px]"
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`${pathname}/shift/${doctorId}/${d.id}`}
+                    className="block w-fit mx-auto"
                   >
-                    <ICONS.Remove className="size-4.5" />
-                  </ButtonUI>
-                </TooltipUI>
+                    <TooltipUI title="مدیریت شیفت">
+                      <ICONS.CalendarClock className="text-secondary hover:text-secondary/50 transition-colors duration-300" />
+                    </TooltipUI>
+                  </Link>
+                  <TooltipUI title="حذف پزشک از بخش">
+                    <ButtonUI
+                      loading={disabled}
+                      size="small"
+                      color="error"
+                      onClick={async (e) => {
+                        e.stopPropagation();
+                        await handleRemove(d.id);
+                      }}
+                      className="!min-w-[45px]"
+                    >
+                      <ICONS.Remove className="size-4.5" />
+                    </ButtonUI>
+                  </TooltipUI>
+                </div>
               </div>
               {index !== departments.length - 1 && (
                 <hr className="text-gray-300" />

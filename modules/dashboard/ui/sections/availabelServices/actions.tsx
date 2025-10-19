@@ -62,7 +62,7 @@ export const Actions = () => {
 
     const res = await editCenterServices({
       centerId: userInfo.user.id,
-      servicesDoctor: newList,
+      services: newList,
     });
     if (!res) return;
 

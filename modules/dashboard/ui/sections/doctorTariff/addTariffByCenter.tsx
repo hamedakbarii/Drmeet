@@ -5,17 +5,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 
-import { numberCheck } from "@/lib/numberCheck";
 import { createDoctorTariff } from "@/modules/dashboard/services";
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { getAvailableServicesSelectList } from "@/common/services";
-import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
 
 import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
@@ -42,7 +41,7 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
     defaultValues: {
       doctorId: 0,
       servicesAvailableId: 0,
-      price: "",
+      price: 0,
       percentagePayment: 0,
     },
     resolver: zodResolver(AddDoctorTariffSchema),
@@ -115,7 +114,7 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
 
       const newOptions = list.map((item) => ({
         label: item.fullName,
-        value: item.id,
+        value: +item.id,
       }));
       setDoctorsListOptions((prev) =>
         params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
@@ -227,11 +226,10 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
               control={control}
               name="price"
               render={({ field }) => (
-                <TextFieldUI
+                <CurrencyTextFieldUI
                   {...field}
                   disabled={isFetching || isPending}
                   label="مبلغ"
-                  onChange={(v) => numberCheck(v, field.onChange)}
                 />
               )}
             />
@@ -248,13 +246,11 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
               control={control}
               name="percentagePayment"
               render={({ field }) => (
-                <TextFieldUI
+                <CurrencyTextFieldUI
                   {...field}
                   disabled={isFetching || isPending}
                   label="درصد پرداخت"
-                  onChange={(v) =>
-                    numberCheck(v, (v) => field.onChange(+v), true)
-                  }
+                  unit="%"
                 />
               )}
             />

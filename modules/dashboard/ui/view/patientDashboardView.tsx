@@ -29,7 +29,7 @@ export const PatientDashboardView = async ({
 
   if (!res || !res.data)
     return (
-      <main className="space-y-5 h-5/6">مشکلی پیش آمده بعداً تلاش کنید</main>
+      <main className="space-y-5 h-5/6 flex items-center justify-center">مشکلی پیش آمده بعداً تلاش کنید</main>
     );
 
   const doctors = res.data;

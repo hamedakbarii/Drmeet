@@ -1,15 +1,14 @@
-"use client";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { getUserType } from "@/app/_actions/getUserType";
 
 import { CenterFilter } from "./center/centerFilter";
 import { AdminFilter } from "./admin/adminfilter";
 
 import { User } from "@/constants/enums/user";
 
-export const Filter = () => {
-  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+export const Filter = async () => {
+  const userType = await getUserType();
 
-  switch (userInfo?.userType) {
+  switch (userType) {
     case User.Admin:
       return <AdminFilter />;
 

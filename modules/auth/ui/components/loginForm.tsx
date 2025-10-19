@@ -25,6 +25,7 @@ import { PasswordField } from "@/common/ui/passwordField";
 
 import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
+import { PatientTypes } from "@/constants/enums/patientTypes";
 
 export const LoginForm = () => {
   const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
@@ -41,6 +42,7 @@ export const LoginForm = () => {
       username: "",
       password: "",
       captcha: "",
+      patientType: PatientTypes.DrMeet,
       captchaCode: randomNumberGenerator(),
     },
     resolver: zodResolver(LoginSchema),
@@ -63,6 +65,7 @@ export const LoginForm = () => {
         {
           username: values.username,
           password: values.password,
+          typeOrigin: values.patientType,
         },
         {
           signal,
@@ -175,6 +178,31 @@ export const LoginForm = () => {
       </Grid>
 
       <Grid className="flex flex-col sm:flex-row justify-between sm:items-center !p-0">
+        <Controller
+          control={control}
+          name="patientType"
+          render={({ field }) => (
+            <FormControlLabel
+              className="!m-0 !p-0"
+              classes={{
+                label: "!text-sm",
+              }}
+              control={
+                <Checkbox
+                  size="small"
+                  checked={field.value === PatientTypes.ParsizTeb}
+                  onChange={(e, c) =>
+                    field.onChange(
+                      c ? PatientTypes.ParsizTeb : PatientTypes.DrMeet
+                    )
+                  }
+                />
+              }
+              name="patientType"
+              label="ورود با اطلاعات پارسیزطب"
+            />
+          )}
+        />
         <Link
           href="/forgotPassword"
           className="text-primary hover:underline inline-block text-sm"

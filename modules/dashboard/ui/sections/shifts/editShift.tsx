@@ -24,6 +24,7 @@ import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { AddShiftSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 import { ShiftTypeLabel } from "@/constants/enums/shiftType";
+import { useParams } from "next/navigation";
 
 interface EditShiftProps {
   onClose: () => void;
@@ -41,6 +42,7 @@ const shiftActivityStatusOptions = [
 ];
 
 export const EditShift = ({ onClose }: EditShiftProps) => {
+  const params = useParams<{ departmentId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedShift },
@@ -82,6 +84,7 @@ export const EditShift = ({ onClose }: EditShiftProps) => {
           {
             ...values,
             shiftId: selectedShift.shiftId,
+            departmentId: +params.departmentId,
             shiftType: selectedShift.shiftType,
             startTime: timeToQueryString(values.startTime, false),
             endTime: timeToQueryString(values.endTime, false),

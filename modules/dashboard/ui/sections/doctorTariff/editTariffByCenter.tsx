@@ -18,6 +18,7 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
 
 import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
@@ -45,7 +46,7 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
     defaultValues: {
       doctorId: doctorTariff?.doctorId || 0,
       servicesAvailableId: doctorTariff?.serviceId || 0,
-      price: doctorTariff?.price.toString() || "",
+      price: doctorTariff?.price || 0,
       percentagePayment: doctorTariff?.percentagePayment || 0,
     },
     resolver: zodResolver(AddDoctorTariffSchema),
@@ -230,11 +231,10 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
               control={control}
               name="price"
               render={({ field }) => (
-                <TextFieldUI
+                <CurrencyTextFieldUI
                   {...field}
                   disabled={isFetching || isPending}
                   label="مبلغ"
-                  onChange={(v) => numberCheck(v, field.onChange)}
                 />
               )}
             />
@@ -251,13 +251,11 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
               control={control}
               name="percentagePayment"
               render={({ field }) => (
-                <TextFieldUI
+                <CurrencyTextFieldUI
                   {...field}
                   disabled={isFetching || isPending}
                   label="درصد پرداخت"
-                  onChange={(v) =>
-                    numberCheck(v, (v) => field.onChange(+v), true)
-                  }
+                  unit="%"
                 />
               )}
             />

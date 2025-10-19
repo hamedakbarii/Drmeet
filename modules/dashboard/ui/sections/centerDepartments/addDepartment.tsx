@@ -26,17 +26,23 @@ export const AddCenterDepartment = ({
     handleClose();
   };
 
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    handleAdd();
+  };
+
   return (
     <DialogUI open title="افزودن بخش" onClose={handleClose}>
-      <div className="h-full relative pb-14">
-        <TextFieldUI autoFocus label="عنوان" onChange={(v) => setTitle(v)} />
+      <form onSubmit={handleSubmit} className="h-full relative pb-14">
+      <TextFieldUI autoFocus label="عنوان" onChange={(v) => setTitle(v)} />
 
         <div className="absolute bottom-0 right-1/2 translate-x-1/2 flex justify-center items-center gap-2">
           <ButtonUI
-            type="button"
+            type="submit"
             color="secondary"
             className="!text-base !px-7 !py-1"
-            onClick={handleAdd}
           >
             ثبت
           </ButtonUI>
@@ -48,7 +54,7 @@ export const AddCenterDepartment = ({
             لغو
           </ButtonUI>
         </div>
-      </div>
+      </form>
     </DialogUI>
   );
 };

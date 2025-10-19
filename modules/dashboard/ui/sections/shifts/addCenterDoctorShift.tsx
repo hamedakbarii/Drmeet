@@ -25,6 +25,7 @@ import { ShiftType, ShiftTypeLabel } from "@/constants/enums/shiftType";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { AddShiftSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
 
 interface AddCenterDoctorShiftProps {
   onClose: () => void;
@@ -53,7 +54,7 @@ const shiftActivityStatusOptions = [
 export const AddCenterDoctorShift = ({
   onClose,
 }: AddCenterDoctorShiftProps) => {
-  const params = useParams<{ doctorId: string }>();
+  const params = useParams<{ doctorId: string; departmentId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { selectedShift },
@@ -88,6 +89,7 @@ export const AddCenterDoctorShift = ({
           ...values,
           centerId: userInfo.user.id,
           doctorId: +params.doctorId,
+          departmentId: +params.departmentId,
           shiftType: selectedShift.shiftType,
           description: values.description ? values.description : undefined,
           dayOfWeek: selectedShift.dayOfWeek,
@@ -157,12 +159,11 @@ export const AddCenterDoctorShift = ({
                 control={control}
                 name="meetTime"
                 render={({ field }) => (
-                  <TextFieldUI
+                  <CurrencyTextFieldUI
                     {...field}
                     disabled={isPending}
                     label="زمان ویزیت"
-                    onChange={(v) => numberCheck(v, (v) => field.onChange(+v))}
-                    required
+                    unit="دقیقه"
                   />
                 )}
               />

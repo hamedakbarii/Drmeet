@@ -18,7 +18,6 @@ type ICenterInsuranceContracts = IGetCenterInsuranceContractsResponse["user"];
 
 const CenterInsurancesCtx = createContext<ICenterInsuranceValue | null>(null);
 
-// TODO: Separate the Admin and Center Context
 const CenterInsurancesProvider = ({
   children,
 }: {
@@ -60,6 +59,7 @@ const CenterInsurancesProvider = ({
 
       if (isBaseInsurance === Status.Active || reset) {
         const data = await getCenterInsuranceContracts({
+          CenterId: userInfo.user.id,
           Title: reset ? undefined : !!title ? title : undefined,
           PageNumber: pageNumber,
           PageSize: 10,
@@ -72,6 +72,7 @@ const CenterInsurancesProvider = ({
       }
       if (isBaseInsurance === Status.DeActive) {
         const data = await getCenterSupplementInsuranceContracts({
+          CenterId: userInfo.user.id,
           Title: reset ? undefined : !!title ? title : undefined,
           PageNumber: pageNumber,
           PageSize: 10,

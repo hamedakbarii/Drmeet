@@ -8,7 +8,7 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 
 interface EditCenterDepartmentProps {
   defaultValue: string;
-  onEdit: (title: string) => void;
+  onEdit: (title: string) => Promise<void>;
   onClose: () => void;
 }
 
@@ -23,14 +23,21 @@ export const EditCenterDepartment = ({
     onClose();
   };
 
-  const handleEdit = () => {
-    onEdit(title);
+  const handleEdit = async () => {
+    await onEdit(title);
     handleClose();
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    handleEdit();
   };
 
   return (
     <DialogUI open title="ویرایش بخش" onClose={handleClose}>
-      <div className="h-full relative pb-14">
+      <form onSubmit={handleSubmit} className="h-full relative pb-14">
         <TextFieldUI
           defaultValue={defaultValue}
           autoFocus
@@ -40,10 +47,9 @@ export const EditCenterDepartment = ({
 
         <div className="absolute bottom-0 right-1/2 translate-x-1/2 flex justify-center items-center gap-2 mt-5">
           <ButtonUI
-            type="button"
+            type="submit"
             color="secondary"
             className="!text-base !px-7 !py-1"
-            onClick={handleEdit}
           >
             ثبت
           </ButtonUI>
@@ -55,7 +61,7 @@ export const EditCenterDepartment = ({
             لغو
           </ButtonUI>
         </div>
-      </div>
+      </form>
     </DialogUI>
   );
 };

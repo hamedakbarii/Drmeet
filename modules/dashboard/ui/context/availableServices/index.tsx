@@ -97,6 +97,7 @@ const AvailableServicesProvider = ({
       }
 
       const data = await getCenterAvailableServices({
+        centerId:userInfo.user.id,
         Title: reset ? undefined : !!title ? title : undefined,
         Status: reset ? true : status !== null ? !!status : undefined,
         PageNumber: pageNumber,

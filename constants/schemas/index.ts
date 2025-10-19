@@ -11,6 +11,7 @@ import { Status } from "../enums/status";
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { PictureTypes } from "../enums/pictureTypes";
 import { User } from "../enums/user";
+import { PatientTypes } from "../enums/patientTypes";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -49,6 +50,7 @@ const LoginSchema = z
   .object({
     username: z.string().min(1, "نام کاربری خود را وارد کنید"),
     password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
+    patientType: z.nativeEnum(PatientTypes),
     captchaCode: z.string(),
     captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
   })
@@ -753,7 +755,7 @@ const AddDoctorTariffSchema = z.object({
     })
     .min(1, "خدمت را انتخاب کنید"),
   price: z
-    .string({
+    .number({
       message: "مبلغ را وارد کنید",
     })
     .min(1, "مبلغ را وارد کنید"),

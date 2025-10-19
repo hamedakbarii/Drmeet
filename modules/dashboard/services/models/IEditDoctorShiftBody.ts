@@ -5,7 +5,7 @@ import { WeekDays } from "@/constants/enums/weekDays";
 export interface IEditDoctorShiftBody {
   centerId?: number;
   doctorId?: number;
-  departmentId?: number;
+  departmentId: number;
   shiftId: number;
   description?: string;
   startTime: string;

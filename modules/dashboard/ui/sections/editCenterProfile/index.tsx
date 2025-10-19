@@ -68,11 +68,6 @@ export const EditCenterProfileSection = () => {
         <Tab disabled={isLoading} label="آدرس" value={CenterProfile.Location} />
         <Tab
           disabled={isLoading}
-          label="بخش"
-          value={CenterProfile.Department}
-        />
-        <Tab
-          disabled={isLoading}
           label="لایسنس"
           value={CenterProfile.Licences}
         />

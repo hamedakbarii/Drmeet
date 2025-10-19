@@ -91,7 +91,10 @@ export const PictureForm = () => {
       async ({ signal }) => {
         if (!userInfo || userInfo.userType !== User.Center) return;
 
-        const data = await getCenterPictures({ signal });
+        const data = await getCenterPictures(
+          { centerId: userInfo.user.id },
+          { signal }
+        );
         if (!data) return;
 
         const { user } = data;

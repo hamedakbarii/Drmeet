@@ -219,6 +219,7 @@ export const Table = () => {
         <DepartmentButton
           disabled={isDeletingDepartment}
           departments={v}
+          doctorId={r.id}
           handleAdd={() => handleAddDepartment(r)}
           handleRemove={(departmentId) =>
             handleRemoveDepartment(departmentId, r.id)
@@ -226,20 +227,20 @@ export const Table = () => {
         />
       ),
     },
-    {
-      key: "shifts",
-      dataIndex: "shifts",
-      title: "شیفت",
-      width: 80,
-      render: (v, r) => (
-        <ShiftsButton
-          doctorId={r.id}
-          disabled={isDeletingShift}
-          shifts={v}
-          handleRemove={handleRemoveShift}
-        />
-      ),
-    },
+    // {
+    //   key: "shifts",
+    //   dataIndex: "shifts",
+    //   title: "شیفت",
+    //   width: 80,
+    //   render: (v, r) => (
+    //     <ShiftsButton
+    //       doctorId={r.id}
+    //       disabled={isDeletingShift}
+    //       shifts={v}
+    //       handleRemove={handleRemoveShift}
+    //     />
+    //   ),
+    // },
     {
       key: "services",
       dataIndex: "services",

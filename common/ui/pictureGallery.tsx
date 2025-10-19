@@ -126,7 +126,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
             key={index}
             type="button"
             onClick={() => handleClick(p, index)}
-            className="size-52 relative rounded-sm cursor-pointer border border-black group overflow-hidden"
+            className="size-52 relative rounded-sm cursor-pointer border border-gray-200 group overflow-hidden"
           >
             <div className="absolute w-[300px] h-16 bg-white/10 backdrop-blur-xs drop-shadow-lg z-10 rotate-45 -bottom-5 -left-52 group-hover:-translate-y-48 group-hover:translate-x-80 transition-transform duration-1000" />
 

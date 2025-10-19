@@ -68,6 +68,7 @@ export const SearchResultModal = ({
       const res = await getDoctorsSelectList({
         Q: params?.q,
         CityId: params?.cityId,
+        ExpertiseId:params?.expertiseId
       });
       if (!res) return;
 

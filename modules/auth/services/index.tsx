@@ -29,7 +29,7 @@ const RegisterPatient = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<IRegisterPatientResnponse>>(
-      "patient",
+      "patient/Create",
       body,
       config
     );

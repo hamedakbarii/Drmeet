@@ -5,16 +5,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 
-import { numberCheck } from "@/lib/numberCheck";
 import { createDoctorTariff } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { getAvailableServicesSelectList } from "@/common/services";
-import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
 
 import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
@@ -40,7 +39,7 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
   } = useForm<Omit<z.infer<typeof AddDoctorTariffSchema>, "doctorId">>({
     defaultValues: {
       servicesAvailableId: 0,
-      price: "",
+      price: 0,
       percentagePayment: 0,
     },
     resolver: zodResolver(
@@ -167,11 +166,10 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
               control={control}
               name="price"
               render={({ field }) => (
-                <TextFieldUI
+                <CurrencyTextFieldUI
                   {...field}
                   disabled={isFetching || isPending}
                   label="مبلغ"
-                  onChange={(v) => numberCheck(v, field.onChange)}
                 />
               )}
             />
@@ -188,13 +186,11 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
               control={control}
               name="percentagePayment"
               render={({ field }) => (
-                <TextFieldUI
+                <CurrencyTextFieldUI
                   {...field}
                   disabled={isFetching || isPending}
                   label="درصد پرداخت"
-                  onChange={(v) =>
-                    numberCheck(v, (v) => field.onChange(+v), true)
-                  }
+                  unit="%"
                 />
               )}
             />

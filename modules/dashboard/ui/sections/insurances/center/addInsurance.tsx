@@ -82,7 +82,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
 
         message = res.message;
       }
-      if (selectedBaseInsurances.length > 0) {
+      if (selectedSupplementInsurances.length > 0) {
         const res = await editCenterSupplementalInsurances(
           {
             centerId: userInfo.user.id,
