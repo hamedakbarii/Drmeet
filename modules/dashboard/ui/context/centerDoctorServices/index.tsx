@@ -38,7 +38,7 @@ const CenterDoctorServicesProvider = ({
 
   const getServices = async (reset?: boolean) => {
     try {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (!userInfo || !userInfo.userRoles.includes(User.Center))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );

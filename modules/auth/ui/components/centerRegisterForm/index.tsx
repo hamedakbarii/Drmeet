@@ -17,9 +17,12 @@ import { UserInfoStep } from "./userInfoStep";
 
 import { CenterRegisterSchema } from "@/constants/schemas";
 import { getUserDetail } from "@/common/services";
+import { User } from "@/constants/enums/user";
 
 export const CenterRegisterForm = () => {
-  const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
+  const { workPlace, dispatchToken, dispatchWorkPlace } = useAppCookieStore(
+    (s) => s
+  );
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const form = useForm<z.infer<typeof CenterRegisterSchema>>({
     defaultValues: {
@@ -93,7 +96,13 @@ export const CenterRegisterForm = () => {
 
       const userInfo = userInfoRes.data;
 
-      dispatchUserType(userInfo.userType);
+      const workPlace = {
+        centerId: 1,
+        departmentId: 1,
+        userType: User.Center,
+      };
+
+      dispatchWorkPlace(workPlace);
       dispatchUserInfo(userInfo);
 
       setTimeout(() => {

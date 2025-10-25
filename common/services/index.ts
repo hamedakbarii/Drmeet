@@ -64,11 +64,12 @@ const getCenters = async (
   }
 };
 
-const getUserDetail = async () => {
+const getUserDetail = async (config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetUserDetailResponse>>(
       "Account/GetDetailsUser",
       {
+        ...config,
         headers: {
           requiresAuth: true,
         },

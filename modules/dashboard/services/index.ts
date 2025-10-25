@@ -82,6 +82,10 @@ import { IDeleteCenterDoctorFromDepartmentParams } from "./models/IDeleteCenterD
 import { IDeleteCenterDoctorParams } from "./models/IDeleteCenterDoctorParams";
 import { IEditCenterBaseInsuranceBody } from "./models/IEditCenterBaseInsuranceBody";
 import { IGetCenterPicturesParams } from "./models/IGetCenterPicturesParms";
+import { IGetCenterGeneralInfosResponse } from "./models/IGetCenterGeneralInfosResponse";
+import { IEditCenterDepartmentNameBody } from "./models/IEditCenterDepartmentNameBody";
+import { IGetDoctorVisitInfoParams } from "./models/IGetDoctorVisitInfoParams";
+import { IGetDoctorVisitInfoResponse } from "./models/IGetDoctorVisitInfoResponse";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -619,6 +623,29 @@ const editCenterDepartments = async (
   try {
     const res = await customAxios.post<IResBase<null>>(
       "Center/Dapartmant/CreateCenterDepartment",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_CENTER_DEPARTMENTS", error);
+  }
+};
+
+const editCenterDepartmentName = async (
+  body: IEditCenterDepartmentNameBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Dapartmant/UpdateCenterDepartmentName",
       body,
       {
         ...config,
@@ -1611,6 +1638,73 @@ const toggleCenterDoctorService = async (
   }
 };
 
+const getCenterGeneralInfos = async (config: AxiosRequestConfig<any>) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterGeneralInfosResponse>>(
+      "Account/GetCenterGeneralDetailsUser",
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_GENERAL_INFOS", error);
+  }
+};
+
+const getPatientGeneralInfos = async (config: AxiosRequestConfig<any>) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterGeneralInfosResponse>>(
+      "Account/GetPatientGeneralDetailsUser",
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_GENERAL_INFOS", error);
+  }
+};
+
+const getDoctorVisitInfo = async (
+  params: IGetDoctorVisitInfoParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorVisitInfoResponse>>(
+      "DoctorReserveTimes/GetDoctorVisitInfo",
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_VISIT_INFO", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -1638,6 +1732,7 @@ export {
   editCenterBaseInsurance,
   editCenterSupplementalInsurances,
   editCenterDepartments,
+  editCenterDepartmentName,
   editCenterPicture,
   editCenterLocation,
   getDoctorTariffs,
@@ -1686,4 +1781,7 @@ export {
   getDoctorAvailableServices,
   updateDoctorAvailableServices,
   toggleCenterDoctorService,
+  getCenterGeneralInfos,
+  getPatientGeneralInfos,
+  getDoctorVisitInfo,
 };

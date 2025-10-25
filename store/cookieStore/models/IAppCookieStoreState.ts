@@ -3,5 +3,9 @@ import { IAuthResponse } from "@/modules/auth/services/models/IAuthResponse";
 
 export interface IAppCookieStoreState {
   token: IAuthResponse["token"] | null;
-  userType: User | null;
+  workPlace: {
+    userType: User | null;
+    centerId: number | null;
+    departmentId: number | null;
+  } | null;
 }

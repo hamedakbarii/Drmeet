@@ -40,7 +40,7 @@ const AdminInsurancesProvider = ({
     void | IGetInsurancesResponse | null
   >(
     async ({ reset, isBaseInsuranceForce }, { signal }) => {
-      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType)) {
+      if (!userInfo || !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
@@ -78,7 +78,7 @@ const AdminInsurancesProvider = ({
 
   const getInsurance = async () => {
     try {
-      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType))
+      if (!userInfo || !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );

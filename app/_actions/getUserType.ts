@@ -15,7 +15,11 @@ export const getUserType = async () => {
     const store: { state: IAppCookieStoreState; version: number } = JSON.parse(
       tokenStore.value
     );
-    return store.state.userType ?? null;
+
+    const { workPlace } = store.state;
+    if (!workPlace) return null;
+
+    return workPlace.userType;
   } catch (e) {
     console.error("Failed to parse cookie store:", e);
     return null;

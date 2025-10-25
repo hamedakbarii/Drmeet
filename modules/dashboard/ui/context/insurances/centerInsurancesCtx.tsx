@@ -8,6 +8,7 @@ import {
 } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { User } from "@/constants/enums/user";
 import { Status } from "@/constants/enums/status";
@@ -24,6 +25,7 @@ const CenterInsurancesProvider = ({
   children: React.ReactNode;
 }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
   const [isLoading, setIsLoading] = useState(false);
   const [centerInsurancesList, setCenterInsurancesList] =
@@ -42,15 +44,21 @@ const CenterInsurancesProvider = ({
 
   const getInsurancesList = async (reset?: boolean) => {
     try {
-      if (!userInfo || User.Center !== userInfo.userType) {
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      ) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
         return;
       }
 
-      setIsLoading(true);
+      const { centerId } = workPlace;
 
+      setIsLoading(true);
       setSelectedCenterInsurance(null);
       if (reset) {
         setTitle("");
@@ -59,7 +67,7 @@ const CenterInsurancesProvider = ({
 
       if (isBaseInsurance === Status.Active || reset) {
         const data = await getCenterInsuranceContracts({
-          CenterId: userInfo.user.id,
+          CenterId: centerId,
           Title: reset ? undefined : !!title ? title : undefined,
           PageNumber: pageNumber,
           PageSize: 10,
@@ -72,7 +80,7 @@ const CenterInsurancesProvider = ({
       }
       if (isBaseInsurance === Status.DeActive) {
         const data = await getCenterSupplementInsuranceContracts({
-          CenterId: userInfo.user.id,
+          CenterId: centerId,
           Title: reset ? undefined : !!title ? title : undefined,
           PageNumber: pageNumber,
           PageSize: 10,

@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@mui/material";
 
-import { ButtonUI } from "@/common/ui/buttonUI";
-
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
 
 interface CenterItemProps {
@@ -12,7 +10,10 @@ interface CenterItemProps {
 
 export const CenterItem = ({ center }: CenterItemProps) => {
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-fit max-w-xs mx-auto sm:mx-0">
+    <Link
+      href={`/centers/${center.id}`}
+      className="border border-gray-200 rounded-lg overflow-hidden w-full h-fit max-w-xs mx-auto sm:mx-0 hover:shadow-md transition-shadow duration-300"
+    >
       <div className="relative w-full h-[200px]">
         <Image
           fill
@@ -25,34 +26,34 @@ export const CenterItem = ({ center }: CenterItemProps) => {
           alt={center.name}
         />
       </div>
-      <div className="space-y-2 px-3 mt-3">
+      <div className="space-y-2 px-3 mt-3 pb-2">
         <h2 className="text-lg font-semibold">{center.name}</h2>
 
         <p>{`آدرس: ${center.address || "ثبت نشد"}`}</p>
       </div>
-      <hr className="text-gray-300 mt-2" />
+      {/* <hr className="text-gray-300 mt-2" /> */}
 
-      <div className="flex items-center justify-end p-2">
+      {/* <div className="flex items-center justify-end p-2">
         <Link href={`/centers/${center.id}`}>
           <ButtonUI color="secondary">مشاهده مرکز</ButtonUI>
         </Link>
-      </div>
-    </div>
+      </div> */}
+    </Link>
   );
 };
 
 export const CenterItemSkeleton = () => (
-  <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full max-w-xs mx-auto sm:mx-0">
+  <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full max-w-xs mx-auto sm:mx-0 h-fit">
     <Skeleton variant="rectangular" className="w-full !h-[200px]" />
 
     <div className="space-y-2 px-3 my-3">
       <Skeleton variant="rectangular" className="!w-20 !h-6 !rounded-sm" />
       <Skeleton variant="rectangular" className="!w-40 !h-6 !rounded-sm" />
     </div>
-    <hr className="text-gray-300" />
+    {/* <hr className="text-gray-300" /> */}
 
-    <div className="flex items-center justify-end p-2.5">
+    {/* <div className="flex items-center justify-end p-2.5">
       <Skeleton variant="rectangular" className="!w-20 !h-6.5 !rounded-sm" />
-    </div>
+    </div> */}
   </div>
 );

@@ -37,7 +37,7 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
   const getTariffs = async (reset?: boolean) => {
     try {
       getTariffById;
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (!userInfo || !userInfo.userRoles.includes(User.Center))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
@@ -65,7 +65,7 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getTariffById = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (!userInfo || !userInfo.userRoles.includes(User.Center))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );

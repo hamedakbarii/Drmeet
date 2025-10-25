@@ -30,9 +30,9 @@ const ExpertisesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getExpertiseList = async (reset?: boolean) => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (!userInfo || !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
 
       setIsLoading(true);
@@ -58,9 +58,9 @@ const ExpertisesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getExpertise = async () => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (!userInfo || userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
 
       if (!selectedExpertise)

@@ -10,4 +10,5 @@ export interface IEditCenterGeneralInfoBody {
   description?: string;
   bio?: string;
   dateOfEstablishment?: string;
+  mainPicture?: string;
 }

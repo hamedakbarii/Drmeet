@@ -9,16 +9,16 @@ import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
+import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 
 interface DoctorCardProps {
-  doctors: IGetCenterDoctorsResponse["list"];
+  doctors: IGetCenterByIdResponse["centerDoctors"];
 }
 
 const MAX_DISPLAY_SERVICES = 5;
 const SELECTED_DOCTOR_QUERY_KEY = "doctorId";
 
-export default function DoctorCard({ doctors }: DoctorCardProps) {
+export function DoctorCard({ doctors }: DoctorCardProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -58,7 +58,7 @@ export default function DoctorCard({ doctors }: DoctorCardProps) {
             className={cn(
               "cursor-pointer border border-gray-200 rounded-lg min-w-[100px] px-4 py-2 flex items-center gap-2 hover:bg-gray-100 transition-colors duration-300 hover:shadow-md",
               selectedDoctorId === d.id.toString() &&
-                "bg-sky-600 border-0 text-white hover:bg-sky-600 hover:shadow-none"
+                "bg-secondary border-0 text-white hover:bg-secondary hover:shadow-none"
             )}
             onClick={() => handleClick(d.id.toString())}
           >

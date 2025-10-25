@@ -5,6 +5,7 @@ import { useState } from "react";
 import { getCenterDoctors } from "@/common/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
@@ -22,6 +23,7 @@ export const Filter = () => {
     handlers: { getTariffs },
   } = useDoctorTariffsCtx();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
   const [doctorsList, setDoctorsList] = useState<
     ICustomAutoCompleteOptions<string, number>[]
@@ -39,16 +41,23 @@ export const Filter = () => {
     signal?: AbortSignal
   ) => {
     try {
-      if (!userInfo || User.Center !== userInfo.userType) {
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      ) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
         return;
       }
 
+      const { centerId } = workPlace;
+
       const data = await getCenterDoctors(
         {
-          CenterId: userInfo.user.id,
+          CenterId: centerId,
           Title: params.searchedValue,
           PageNumber: params.PageNumber,
           PageSize: params.PageSize,

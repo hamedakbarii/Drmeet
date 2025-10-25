@@ -24,16 +24,16 @@ const DoctorSlidersProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getSliders = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Doctor)
+      if (!userInfo || !userInfo.userRoles.includes(User.Doctor))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
-        
+
       setIsLoading(true);
       setSelectedDoctorSlider(null);
 
       const data = await getDoctorSliders({
-        DoctorId: userInfo.user.personalInfo.id,
+        DoctorId: userInfo.user.personalInfo.userId,
         PageNumber: pageNumber,
         PageSize: 10,
       });

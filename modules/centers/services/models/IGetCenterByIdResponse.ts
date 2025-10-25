@@ -7,6 +7,7 @@ export interface IGetCenterByIdResponse {
   contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
   picture: IPicture[];
   servicesAvailable: IServicesAvailable[] | null;
+  centerDoctors: ICenterDoctor[];
 }
 
 type ICenter = {
@@ -40,7 +41,7 @@ type IPicture = {
 };
 
 type IServicesAvailable = {
-  id:number;
+  id: number;
   name: string;
   status: boolean;
 };
@@ -72,4 +73,16 @@ type IContractedSupplementalInsurances = {
   status: boolean;
   order: number;
   isBaseInsurance: boolean;
+};
+
+type ICenterDoctor = {
+  id: number;
+  fullName: string;
+  picture: string | null;
+  departmentsInfo: IDepartment[];
+};
+
+type IDepartment = {
+  id: number;
+  name: string;
 };

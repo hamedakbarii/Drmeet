@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { getUserDetail } from "@/common/services";
 import { editCenterLocation } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { MapUI } from "@/common/ui/map";
 
@@ -17,9 +17,21 @@ import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 import { User } from "@/constants/enums/user";
 import { LatLngExpression } from "leaflet";
 
-export const LocationForm = () => {
+interface LocationFormProps {
+  coordination: {
+    lat: number;
+    lng: number;
+  };
+  getUserInfo: () => void;
+}
+
+export const LocationForm = ({
+  coordination,
+  getUserInfo,
+}: LocationFormProps) => {
   const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading },
     actions: { setIsLoading },
@@ -28,7 +40,12 @@ export const LocationForm = () => {
 
   const { onSubmit } = useAbortableCall(
     async ({ signal }) => {
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
@@ -37,9 +54,10 @@ export const LocationForm = () => {
 
       if (!("lat" in location.current)) return;
 
+      const { centerId } = workPlace;
       const res = await editCenterLocation(
         {
-          centerId: userInfo.user.id,
+          centerId,
           location: {
             latitude: location.current.lat,
             longitude: location.current.lng,
@@ -53,12 +71,7 @@ export const LocationForm = () => {
       if (!res) return;
 
       const { message } = res;
-      const userDetail = await getUserDetail();
-      if (!userDetail) return null;
-
-      const { data } = userDetail;
-
-      dispatchUserInfo(data);
+      getUserInfo();
 
       return message;
     },
@@ -69,17 +82,12 @@ export const LocationForm = () => {
     (isPending) => setIsLoading(isPending)
   );
 
-  if (!userInfo || userInfo.userType !== User.Center) return;
-
-  const { user } = userInfo;
+  if (!userInfo || !userInfo.userRoles.includes(User.Center)) return;
 
   return (
     <div className="flex flex-col h-[780px] gap-5 relative">
       <MapUI
-        coordination={{
-          lat: user.location.latitude,
-          lng: user.location.longitude,
-        }}
+        coordination={coordination}
         onChange={(cords) => {
           if (!cords) return;
           location.current = cords;

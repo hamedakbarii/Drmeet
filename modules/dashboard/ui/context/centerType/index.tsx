@@ -34,7 +34,7 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getCenterTypeList = async (reset?: boolean) => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (!userInfo || !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );
@@ -64,7 +64,7 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getCenterType = async () => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (!userInfo || userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );

@@ -5,7 +5,7 @@ import { ToShamsiDate } from "@/lib/dateTimeHelper";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { Services } from "@/common/ui/services";
 
-import { Doctors } from "./doctors";
+import { DoctorCard } from "./doctorCard";
 import { CenterBlogsSlider } from "./centerBlogsSlider";
 import { PictureGallery } from "@/common/ui/pictureGallery";
 
@@ -131,7 +131,9 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
           پزشکان
         </h2>
 
-        <Doctors centerId={center.id} />
+        <div className="p-2 border border-gray-300 rounded-sm">
+          <DoctorCard doctors={centerData.centerDoctors} />
+        </div>
       </div>
 
       <div className="space-y-4">

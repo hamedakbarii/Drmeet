@@ -15,7 +15,7 @@ import { ICONS } from "@/constants/icons";
 import { DashboardRoutes } from "@/constants/routes";
 
 export const NavbarMobile = () => {
-  const { userType, dispatchToken, dispatchUserType } = useAppCookieStore(
+  const { workPlace, dispatchToken, dispatchWorkPlace } = useAppCookieStore(
     (s) => s
   );
   const dispatchUserInfo = useAppLocalStorageStore((s) => s.dispatchUserInfo);
@@ -32,7 +32,7 @@ export const NavbarMobile = () => {
   const handleLogout = async () => {
     dispatchToken(null);
     dispatchUserInfo(null);
-    dispatchUserType(null);
+    dispatchWorkPlace(null);
 
     router.push("/");
   };
@@ -42,7 +42,10 @@ export const NavbarMobile = () => {
   }, [largeScreen]);
 
   const routes = useMemo(() => {
-    if (!userType) return [];
+    if (!workPlace || !workPlace.userType) return [];
+
+    const { userType } = workPlace;
+
     return DashboardRoutes[userType].map((link) => ({
       ...link,
       isActive: pathname === link.href,

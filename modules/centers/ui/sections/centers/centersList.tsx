@@ -11,17 +11,14 @@ import { Centers } from "./centers";
 import { CenterItemSkeleton } from "./centerItem";
 
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
+import { ICenterPageSearchParams } from "@/app/(pages)/centers/page";
 
 interface CentersListProps {
-  searchParams: {
-    q?: string;
-    page?: string;
-    pageSize?: string;
-  };
+  searchParams: ICenterPageSearchParams;
 }
 
 export const CentersList = ({ searchParams }: CentersListProps) => {
-  const { q, page, pageSize } = searchParams;
+  const { q, page, pageSize, centerType, cityId, provinceId } = searchParams;
   const [centersList, setCentersList] = useState<IGetCenterResponse | null>(
     null
   );
@@ -31,6 +28,9 @@ export const CentersList = ({ searchParams }: CentersListProps) => {
       const res = await getCenters(
         {
           Q: q,
+          ProvinceId: provinceId ? +provinceId : undefined,
+          CityId: cityId ? +cityId : undefined,
+          CenterType: centerType,
           PageNumber: page ? +page : 1,
           PageSize: pageSize ? +pageSize : 10,
         },

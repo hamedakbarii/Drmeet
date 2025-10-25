@@ -6,6 +6,7 @@ import _ from "lodash";
 
 import { getCenterDoctorShifts } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { ICenterDoctorShiftCtx } from "./interface";
 import { WeekDays } from "@/constants/enums/weekDays";
@@ -22,7 +23,8 @@ const CenterDoctorShiftsProvider = ({
   children: React.ReactNode;
 }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
-  const params = useParams<{ doctorId: string }>();
+  const params = useParams<{ doctorId: string; departmentId: string }>();
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
   const [isLoading, setIsLoading] = useState(false);
   const [shifts, setShifts] = useState<
@@ -54,17 +56,25 @@ const CenterDoctorShiftsProvider = ({
 
   const getShifts = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
+
+      const { centerId } = workPlace;
 
       setIsLoading(true);
       setSelectedShift(null);
 
       const data = await getCenterDoctorShifts({
-        CenterId: userInfo.user.id,
+        CenterId: centerId,
         DoctorId: +params.doctorId,
+        DepartmentId: +params.departmentId,
       });
       if (!data) return;
 

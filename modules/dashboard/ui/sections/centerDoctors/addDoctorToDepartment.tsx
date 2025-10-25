@@ -10,11 +10,12 @@ import {
   getCenterDepartments,
 } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { useCenterDoctorsCtx } from "../../context/centerDoctors";
 
@@ -35,6 +36,7 @@ export const AddDoctorToDepartment = ({
   onClose,
 }: AddDoctorToDepartmentProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     handlers: { getCenterDoctorsList },
   } = useCenterDoctorsCtx();
@@ -61,14 +63,21 @@ export const AddDoctorToDepartment = ({
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof EditDoctorToCenterSchema>, { signal }) => {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
+      const { centerId } = workPlace;
+
       const res = await addDoctorToCenter(
         {
-          centerId: userInfo.user.id,
+          centerId,
           doctorId,
           departmanId: values.departmentId,
         },
@@ -94,15 +103,23 @@ export const AddDoctorToDepartment = ({
     signal?: AbortSignal
   ) => {
     try {
-      if (!userInfo || User.Center !== userInfo.userType) {
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      ) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
         return;
       }
+
+      const { centerId } = workPlace;
+
       const data = await getCenterDepartments(
         {
-          CenterId: userInfo.user.id,
+          CenterId: centerId,
           Title: params.searchedValue,
           PageNumber: params.PageNumber,
           PageSize: params.PageSize,

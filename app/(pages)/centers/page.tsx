@@ -4,12 +4,17 @@ import { Suspense } from "react";
 import { FilterSectionSkeleton } from "@/modules/doctors/ui/sections/doctorsSections/filterSection";
 import { CentersView } from "@/modules/centers/ui/view/centersView";
 
+export type ICenterPageSearchParams = {
+  q?: string;
+  provinceId?: string;
+  cityId?: string;
+  centerType?: string;
+  page?: string;
+  pageSize?: string;
+};
+
 interface CenterPageProps {
-  searchParams: Promise<{
-    q?: string;
-    page?: string;
-    pageSize?: string;
-  }>;
+  searchParams: Promise<ICenterPageSearchParams>;
 }
 
 export const metadata: Metadata = {

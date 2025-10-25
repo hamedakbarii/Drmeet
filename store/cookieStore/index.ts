@@ -24,7 +24,7 @@ export const cookiesStorage: StateStorage = {
 
 const defaultInitState: IAppCookieStoreState = {
   token: null,
-  userType: null,
+  workPlace:null
 };
 
 export const initAppStore = (): IAppCookieStoreState => {
@@ -39,8 +39,8 @@ export const createAppCookieStore = (
       (set) => ({
         ...initState,
         dispatchToken: (token) => set((state) => ({ ...state, token })),
-        dispatchUserType: (userType) =>
-          set((state) => ({ ...state, userType })),
+        dispatchWorkPlace: (workPlace) =>
+          set((state) => ({ ...state, workPlace })),
       }),
       {
         name: AppStoreKey,

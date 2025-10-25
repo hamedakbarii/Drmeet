@@ -11,6 +11,7 @@ import dynamic from "next/dynamic";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { createBlog } from "../../../services";
 
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
@@ -35,6 +36,7 @@ const defaultValues = {
 export const AddBlogSection = () => {
   const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     control,
     formState: { errors },
@@ -52,11 +54,17 @@ export const AddBlogSection = () => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddBlogSchema>, { signal }) => {
-      if (!userInfo || ![User.Doctor, User.Center].includes(userInfo.userType))
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.some((r) => [User.Doctor, User.Center].includes(r))
+      )
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center/Doctor.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
+      const { centerId } = workPlace;
       let imagePath: string = "";
       if (values.imagePath) {
         imagePath = values.imagePath.base64;
@@ -64,6 +72,7 @@ export const AddBlogSection = () => {
 
       const res = await createBlog(
         {
+          centerId,
           title: values.title,
           summaryText: values.summaryText,
           text: values.text,

@@ -8,6 +8,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { User } from "@/constants/enums/user";
 import { ICtxValue } from "./interface";
 import { IGetCenterDepartmentsResponse } from "@/modules/dashboard/services/models/IGetCenterDepartmentsResponse";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 const CenterDepartmentsCtx = createContext<ICtxValue | null>(null);
 
@@ -17,6 +18,7 @@ const CenterDepartmentsProvider = ({
   children: React.ReactNode;
 }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
   const [isLoading, setIsLoading] = useState(false);
   const [departmentsList, setDepartmentsList] =
@@ -29,10 +31,17 @@ const CenterDepartmentsProvider = ({
 
   const getCenterDepartmentsList = async (reset?: boolean) => {
     try {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
+
+      const { centerId } = workPlace;
 
       setIsLoading(true);
       setSelectedDepartment(null);
@@ -41,7 +50,7 @@ const CenterDepartmentsProvider = ({
       }
 
       const data = await getCenterDepartments({
-        CenterId: userInfo.user.id,
+        CenterId: centerId,
         Title: reset ? undefined : !!title ? title : undefined,
         PageNumber: pageNumber,
         PageSize: 10,

@@ -1,21 +1,33 @@
+import { Suspense } from "react";
 import Image from "next/image";
 
 import { MapUI } from "@/common/ui/map";
 
-import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 import { Commnets } from "./commnets";
 import { DoctorVisitInfo } from "./doctorVisitInfo";
-import { Suspense } from "react";
+
+import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 
 interface CenterFeaturesProps {
   centerData: IGetCenterByIdResponse;
   doctorId?: string;
+  departmentId?: string;
 }
 
 export const CenterFeatures = ({
   centerData,
   doctorId,
+  departmentId,
 }: CenterFeaturesProps) => {
+  const findDoctorDepartments = () => {
+    if (!doctorId) return [];
+
+    return (
+      centerData.centerDoctors?.find((d) => d.id.toString() === doctorId)
+        ?.departmentsInfo || []
+    );
+  };
+
   return (
     <>
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
@@ -84,9 +96,7 @@ export const CenterFeatures = ({
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">آدرس</p>
         <div className="flex h-[300px]">
-          {centerData.center.location &&
-          centerData.center.location.latitude &&
-          centerData.center.location.latitude ? (
+          {centerData.center.location ? (
             <MapUI
               coordination={{
                 lat: centerData.center.location.latitude || 1,
@@ -99,9 +109,16 @@ export const CenterFeatures = ({
         </div>
       </div>
 
-      <Suspense fallback={<p>Loading...</p>}>
-        <DoctorVisitInfo doctorId={doctorId} />
-      </Suspense>
+      {doctorId && (
+        <Suspense fallback={<p>Loading...</p>}>
+          <DoctorVisitInfo
+            centerId={centerData.center.id}
+            doctorId={doctorId}
+            departments={findDoctorDepartments()}
+            departmentId={departmentId}
+          />
+        </Suspense>
+      )}
 
       <Commnets
         centerId={centerData.center.id}

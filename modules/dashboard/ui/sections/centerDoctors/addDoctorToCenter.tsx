@@ -14,6 +14,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
@@ -30,6 +31,7 @@ interface AddDoctorToCenterProps {
 
 export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     handlers: { getCenterDoctorsList },
   } = useCenterDoctorsCtx();
@@ -38,14 +40,14 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
     formState: { errors },
     handleSubmit,
     reset,
-    watch,
   } = useForm<z.infer<typeof AddDoctorToCenterSchema>>({
     defaultValues: {
       doctorId: 0,
-      departmentId: 0,
     },
     resolver: zodResolver(AddDoctorToCenterSchema),
   });
+
+  console.log(errors);
 
   const [doctorsListOptions, setDoctorsListOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
@@ -61,16 +63,24 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddDoctorToCenterSchema>, { signal }) => {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !workPlace.departmentId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
+      const { centerId, departmentId } = workPlace;
+
       const res = await addDoctorToCenter(
         {
-          centerId: userInfo.user.id,
+          centerId,
           doctorId: values.doctorId,
-          departmanId: values.departmentId,
+          departmanId: departmentId,
         },
         { signal }
       );
@@ -128,15 +138,24 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
     signal?: AbortSignal
   ) => {
     try {
-      if (!userInfo || User.Center !== userInfo.userType) {
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      ) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
+
         return;
       }
+
+      const { centerId } = workPlace;
+
       const data = await getCenterDepartments(
         {
-          CenterId: userInfo.user.id,
+          CenterId: centerId,
           Title: params.searchedValue,
           PageNumber: params.PageNumber,
           PageSize: params.PageSize,
@@ -165,37 +184,36 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
       open
       title="افزودن پزشک به مرکز"
       onClose={handleClose}
-      maxWidth="sm"
+      maxWidth="xs"
     >
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="space-y-1">
-            <Controller
-              control={control}
-              name="doctorId"
-              render={({ field }) => (
-                <AutocompleteCustom
-                  disabled={isPending}
-                  label="پزشک"
-                  selectOption={doctorsListOptions}
-                  onLoadMore={loadDoctorsList}
-                  value={
-                    doctorsListOptions.find((o) => o.value === field.value) ||
-                    null
-                  }
-                  onChange={(o) => field.onChange(o ? o.value : "")}
-                />
-              )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="doctorId"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
-              )}
-            />
-          </div>
-          <div className="space-y-1">
+        <div className="space-y-1">
+          <Controller
+            control={control}
+            name="doctorId"
+            render={({ field }) => (
+              <AutocompleteCustom
+                disabled={isPending}
+                label="پزشک"
+                selectOption={doctorsListOptions}
+                onLoadMore={loadDoctorsList}
+                value={
+                  doctorsListOptions.find((o) => o.value === field.value) ||
+                  null
+                }
+                onChange={(o) => field.onChange(o ? o.value : "")}
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="doctorId"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
+        {/* <div className="space-y-1">
             <Controller
               control={control}
               name="departmentId"
@@ -221,8 +239,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
                 <p className="text-rose-500 text-sm">{message}</p>
               )}
             />
-          </div>
-        </div>
+          </div> */}
 
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
           <ButtonUI

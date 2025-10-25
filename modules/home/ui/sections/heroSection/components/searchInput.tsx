@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useReducer } from "react";
+import { useEffect, useMemo, useReducer, useState } from "react";
 import { MenuItem, Select } from "@mui/material";
 
 import { useStoreStaticData } from "@/hooks/useStoreStaticData";
@@ -12,6 +12,8 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { SearchResultModal } from "./searchResultModal";
 
 import { filterOptions } from "@/constants/fakeData";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { ISelectListParams } from "@/constants/types";
 
 enum ActionKind {
   CategoryType = "CategoryType",
@@ -42,29 +44,55 @@ const disptachFunction = (state: InitialState, action: ActionType) => {
 
 const SearchInput = () => {
   const data = useAppLocalStorageStore((s) => s.data);
-  const { getProvinces, getExpertisesData } = useStoreStaticData();
+  const { getProvincesList, getExpertisesData, getCitiesList } =
+    useStoreStaticData();
+  const [provinceOptions, setProvinceOptions] = useState<
+    ICustomAutoCompleteOptions<string, number>[]
+  >([]);
+  const [cityOptions, setCityOptions] = useState<
+    ICustomAutoCompleteOptions<string, number>[]
+  >([]);
 
-  const provinceOptions = useMemo(() => {
-    if (!data.provinces) return [];
+  const loadProvinceOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getProvincesList(params, signal);
 
-    const options = data.provinces.map((p) => ({
-      label: p.name,
-      value: p.id.toString(),
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id,
     }));
-    return options;
-  }, [data.provinces]);
-  const cityOptions = useMemo(() => {
-    if (!data.provinces) return [];
 
-    const options = data.provinces
-      .flatMap((p) => p.cities)
-      .map((c) => ({
-        label: c.name,
-        value: c.id.toString(),
-      }));
+    setProvinceOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
 
-    return options;
-  }, [data.provinces]);
+    return data;
+  };
+
+  const loadCityOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCitiesList(params, signal);
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id,
+    }));
+
+    setCityOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
   const expertisesOptions = useMemo(() => {
     if (!data.expertises) return [];
 
@@ -89,14 +117,17 @@ const SearchInput = () => {
         return (
           <AutocompleteCustom
             aria-label="province-select"
+            onLoadMore={loadProvinceOptions}
             selectOption={provinceOptions}
             value={
-              provinceOptions.find((p) => p.value === state.inputValue) ?? null
+              provinceOptions.find(
+                (p) => p.value.toString() === state.inputValue
+              ) ?? null
             }
             onChange={(o) =>
               dispatchFunc({
                 type: ActionKind.InputValue,
-                payload: o ? o.value : "",
+                payload: o ? o.value.toString() : "",
               })
             }
             className="!w-full !rounded-md !pr-[130px] !m-0 !p-0 !text-base !font-medium !bg-white !border-2 !border-gray-200 !text-gray-100 focus:!outline-none placeholder:!text-base"
@@ -106,14 +137,17 @@ const SearchInput = () => {
         return (
           <AutocompleteCustom
             aria-label="city-select"
+            onLoadMore={loadCityOptions}
             selectOption={cityOptions}
             value={
-              cityOptions.find((p) => p.value === state.inputValue) ?? null
+              cityOptions.find(
+                (p) => p.value.toString() === state.inputValue
+              ) ?? null
             }
             onChange={(o) =>
               dispatchFunc({
                 type: ActionKind.InputValue,
-                payload: o ? o.value : "",
+                payload: o ? o.value.toString() : "",
               })
             }
             className="!w-full !rounded-md !pr-[130px] !m-0 !p-0 !text-base !font-medium !bg-white !border-2 !border-gray-200 !text-gray-100 focus:!outline-none placeholder:!text-base"
@@ -156,7 +190,6 @@ const SearchInput = () => {
   };
 
   useEffect(() => {
-    if (!data.provinces) getProvinces();
     if (!data.expertises) getExpertisesData();
   }, []);
 

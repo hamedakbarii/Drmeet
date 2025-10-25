@@ -17,6 +17,7 @@ import { numberCheck } from "@/lib/numberCheck";
 import { getUserDetail } from "@/common/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DatePickerUI } from "@/common/ui/datePickerUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
@@ -24,11 +25,34 @@ import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 
 import { CenterGeneralInfoSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 const today = utils("fa").getToday();
 
-export const GeneralInfoForm = () => {
+interface GeneralInfoProps {
+  centerInfo: {
+    name: string;
+    address: string | null;
+    bio: string | null;
+    description: string | null;
+    email: string | null;
+    faxNumber: string | null;
+    phone: string | null;
+    phoneNumber: string | null;
+    webSite: string | null;
+    dateOfEstablishment: string | null;
+    mainPicture: string | null;
+  };
+  getUserInfo: () => void;
+}
+
+export const GeneralInfoForm = ({
+  centerInfo,
+  getUserInfo,
+}: GeneralInfoProps) => {
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading },
     actions: { setIsLoading },
@@ -41,7 +65,7 @@ export const GeneralInfoForm = () => {
   } = useForm<z.infer<typeof CenterGeneralInfoSchema>>({
     defaultValues: {
       address: "",
-      name:"",
+      name: "",
       bio: "",
       description: "",
       email: "",
@@ -50,6 +74,7 @@ export const GeneralInfoForm = () => {
       phoneNumber: "",
       webSite: "",
       dateOfEstablishment: null,
+      mainPicture: "",
     },
     resolver: zodResolver(CenterGeneralInfoSchema),
   });
@@ -57,13 +82,26 @@ export const GeneralInfoForm = () => {
 
   const { onSubmit } = useAbortableCall(
     async (values: z.infer<typeof CenterGeneralInfoSchema>, { signal }) => {
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
       if (!isDirty) return;
 
+      const { centerId } = workPlace;
       let dateOfEstablishment: string | undefined = undefined;
+      let mainPicture: string = "";
+
+      if (values.mainPicture) {
+        if (typeof values.mainPicture === "string")
+          mainPicture = values.mainPicture;
+        else mainPicture = values.mainPicture.base64;
+      }
       if (values.dateOfEstablishment) {
         const { year, month, day } = values.dateOfEstablishment!;
 
@@ -75,8 +113,8 @@ export const GeneralInfoForm = () => {
 
       const res = await editCenterGeneralInfo(
         {
-          centerId: userInfo.user.id,
-          name:values.name,
+          centerId,
+          name: values.name,
           address: values.address ? values.address : undefined,
           bio: values.bio ? values.bio : undefined,
           description: values.description ? values.description : undefined,
@@ -86,23 +124,19 @@ export const GeneralInfoForm = () => {
           phoneNumber: values.phoneNumber ? values.phoneNumber : undefined,
           webSite: values.webSite ? values.webSite : undefined,
           dateOfEstablishment,
+          mainPicture,
         },
         { signal }
       );
       if (!res) return null;
 
       const { message } = res;
-      const userDetail = await getUserDetail();
-      if (!userDetail) return null;
-
-      const { data } = userDetail;
-
-      dispatchUserInfo(data);
 
       return message;
     },
     (message) => {
       if (typeof message === "string") toast.success(message);
+      getUserInfo();
     },
     (error) => {
       console.log("ERROR_IN_SUBMITTING_CENTER_GENERAL_INFO_UPDATE", error);
@@ -111,22 +145,19 @@ export const GeneralInfoForm = () => {
   );
 
   useEffect(() => {
-    if (!userInfo || userInfo.userType !== User.Center) return;
+    setValue("address", centerInfo.address || "");
+    setValue("name", centerInfo.name || "");
+    setValue("bio", centerInfo.bio || "");
+    setValue("description", centerInfo.description || "");
+    setValue("email", centerInfo.email || "");
+    setValue("faxNumber", centerInfo.faxNumber || "");
+    setValue("phone", centerInfo.phone || "");
+    setValue("phoneNumber", centerInfo.phoneNumber || "");
+    setValue("webSite", centerInfo.webSite || "");
+    if (centerInfo.dateOfEstablishment) {
+      if (centerInfo.dateOfEstablishment.startsWith("0001")) return;
 
-    const { user } = userInfo;
-    setValue("address", user.address || "");
-    setValue("name", user.name || "");
-    setValue("bio", user.bio || "");
-    setValue("description", user.description || "");
-    setValue("email", user.email || "");
-    setValue("faxNumber", user.faxNumber || "");
-    setValue("phone", user.phone || "");
-    setValue("phoneNumber", user.phoneNumber || "");
-    setValue("webSite", user.webSite || "");
-    if (user.dateOfEstablishment) {
-      if (user.dateOfEstablishment.startsWith("0001")) return;
-
-      const jMoment = moment.utc(user.dateOfEstablishment).locale("fa");
+      const jMoment = moment.utc(centerInfo.dateOfEstablishment).locale("fa");
 
       if (!jMoment.isValid()) {
         return;
@@ -140,21 +171,31 @@ export const GeneralInfoForm = () => {
 
       setValue("dateOfEstablishment", jalaliDate);
     }
-  }, [userInfo]);
+    setValue("mainPicture", centerInfo.mainPicture || "");
+  }, []);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="relative h-full pb-10">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4">
+          <Controller
+            control={control}
+            name="mainPicture"
+            render={({ field }) => (
+              <ImageUploadUI
+                {...field}
+                disabled={isLoading}
+                fileUploadType={FileUploadType.Profile}
+                className="mx-auto w-sm min-h-[200px]"
+              />
+            )}
+          />
+        </div>
         <Controller
           control={control}
           name="name"
           render={({ field }) => (
-            <TextFieldUI
-              {...field}
-              disabled={isLoading}
-              label="نام مرکز"
-              onChange={(v) => numberCheck(v, field.onChange)}
-            />
+            <TextFieldUI {...field} disabled={isLoading} label="نام مرکز" />
           )}
         />
         <Controller
@@ -173,7 +214,15 @@ export const GeneralInfoForm = () => {
           control={control}
           name="phoneNumber"
           render={({ field }) => (
-            <TextFieldUI {...field} disabled={isLoading} label="موبایل" />
+            <TextFieldUI
+              {...field}
+              disabled={isLoading}
+              label="موبایل"
+              inputProps={{
+                maxLength: 11,
+              }}
+              onChange={(v) => numberCheck(v, field.onChange)}
+            />
           )}
         />
         <Controller

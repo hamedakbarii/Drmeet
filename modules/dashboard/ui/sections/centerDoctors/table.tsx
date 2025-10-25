@@ -15,15 +15,14 @@ import {
 } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useConfirm } from "@/common/ui/confirmUI";
 import MuiTable from "@/common/ui/table/muiTable";
 import { PopoverCol } from "@/common/ui/popoverCol";
 import { ToggleButton } from "@/common/ui/toggleButton";
-import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { useCenterDoctorsCtx } from "../../context/centerDoctors";
 import { DepartmentButton } from "./departmentButton";
-import { ShiftsButton } from "./shiftsButton";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
@@ -33,6 +32,7 @@ import { User } from "@/constants/enums/user";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const pathname = usePathname();
   const {
     states: { isLoading, doctorsList, pageNumber },
@@ -42,14 +42,21 @@ export const Table = () => {
   const confirm = useConfirm();
 
   const handleToggle = async (doctorId: number, signal: AbortSignal) => {
-    if (!userInfo || User.Center !== userInfo.userType)
+    if (
+      !workPlace ||
+      !workPlace.centerId ||
+      !userInfo ||
+      !userInfo.userRoles.includes(User.Center)
+    )
       return console.error(
         "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
       );
 
+    const { centerId } = workPlace;
+
     const res = await toggleCenterDoctorStatus(
       {
-        centerId: userInfo.user.id,
+        centerId,
         doctorId,
       },
       { signal }
@@ -75,14 +82,21 @@ export const Table = () => {
         { doctorId, departmanId }: { departmanId: number; doctorId: number },
         { signal }
       ) => {
-        if (!userInfo || User.Center !== userInfo.userType)
+        if (
+          !workPlace ||
+          !workPlace.centerId ||
+          !userInfo ||
+          !userInfo.userRoles.includes(User.Center)
+        )
           return console.error(
             "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
           );
 
+        const { centerId } = workPlace;
+
         const res = await deleteCenterDoctorFromDepartment(
           {
-            CenterId: userInfo.user.id,
+            CenterId: centerId,
             DepartmanId: departmanId,
             DoctorId: doctorId,
           },
@@ -105,7 +119,12 @@ export const Table = () => {
   const { isPending: isDeletingShift, onSubmit: onDeleteShift } =
     useAbortableCall(
       async ({ shiftId }: { shiftId: number }, { signal }) => {
-        if (!userInfo || User.Center !== userInfo.userType)
+        if (
+          !workPlace ||
+          !workPlace.centerId ||
+          !userInfo ||
+          !userInfo.userRoles.includes(User.Center)
+        )
           return console.error(
             "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
           );
@@ -132,12 +151,7 @@ export const Table = () => {
     await confirm({
       description: "آیا از حذف پزشک از این بخش مطمئنید؟",
     }).then(async () => {
-      if (!userInfo || User.Center !== userInfo.userType)
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
-
-      onDeleteDepartment({
+      await onDeleteDepartment({
         departmanId,
         doctorId,
       });
@@ -148,7 +162,12 @@ export const Table = () => {
     await confirm({
       description: "آیا از حذف شیفت پزشک مطمئنید؟",
     }).then(async () => {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );

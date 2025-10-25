@@ -7,11 +7,12 @@ import toast from "react-hot-toast";
 import { ErrorMessage } from "@hookform/error-message";
 
 import { timeToQueryString } from "@/lib/timeToQueryString";
-import { numberCheck } from "@/lib/numberCheck";
 import { createDoctorShift } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
 import { TimePickerUI } from "@/common/ui/timePickerUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -25,7 +26,6 @@ import { ShiftType, ShiftTypeLabel } from "@/constants/enums/shiftType";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { AddShiftSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
-import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
 
 interface AddCenterDoctorShiftProps {
   onClose: () => void;
@@ -54,8 +54,9 @@ const shiftActivityStatusOptions = [
 export const AddCenterDoctorShift = ({
   onClose,
 }: AddCenterDoctorShiftProps) => {
-  const params = useParams<{ doctorId: string; departmentId: string }>();
+  const params = useParams<{ doctorId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { selectedShift },
     handlers: { getShifts },
@@ -77,19 +78,27 @@ export const AddCenterDoctorShift = ({
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddShiftSchema>, { signal }) => {
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !workPlace.departmentId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
       if (!selectedShift) return;
 
+      const { centerId, departmentId } = workPlace;
+
       const res = await createDoctorShift(
         {
           ...values,
-          centerId: userInfo.user.id,
+          centerId,
           doctorId: +params.doctorId,
-          departmentId: +params.departmentId,
+          departmantId: departmentId,
           shiftType: selectedShift.shiftType,
           description: values.description ? values.description : undefined,
           dayOfWeek: selectedShift.dayOfWeek,

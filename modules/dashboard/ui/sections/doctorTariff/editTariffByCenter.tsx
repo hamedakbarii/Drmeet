@@ -13,8 +13,8 @@ import {
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
-import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -33,6 +33,7 @@ interface EditTariffByCenterProps {
 
 export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { doctorTariff, selectedDoctorTariff },
     handlers: { getTariffs },
@@ -67,16 +68,23 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddDoctorTariffSchema>, { signal }) => {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
       if (!doctorTariff) return;
 
+      const { centerId } = workPlace;
+
       const res = await editDoctorTariff(
         {
           id: doctorTariff.id,
-          centerId: userInfo.user.id,
+          centerId,
           doctorId: values.doctorId,
           servicesAvailableId: values.servicesAvailableId,
           percentagePayment: values.percentagePayment,

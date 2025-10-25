@@ -1,5 +1,6 @@
 "use client";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { AddServiceByAdmin } from "./addServiceByAdmin";
 import { AddServiceByCenter } from "./addServiceByCenter";
@@ -11,9 +12,13 @@ interface AddServiceProps {
 }
 
 export const AddService = ({ onClose }: AddServiceProps) => {
-  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
-  switch (userInfo?.userType) {
+  if (!workPlace || !workPlace.userType) return null;
+
+  const { userType } = workPlace;
+
+  switch (userType) {
     case User.Admin:
       return <AddServiceByAdmin onClose={onClose} />;
 

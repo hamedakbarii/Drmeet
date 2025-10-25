@@ -3,5 +3,11 @@ import { IAuthResponse } from "@/modules/auth/services/models/IAuthResponse";
 
 export type IAppCookieStoreActions = {
   dispatchToken: (token: IAuthResponse["token"] | null) => void;
-  dispatchUserType: (userType: User | null) => void;
+  dispatchWorkPlace: (
+    workPlace: {
+      userType: User | null;
+      centerId: number | null;
+      departmentId: number | null;
+    } | null
+  ) => void;
 };

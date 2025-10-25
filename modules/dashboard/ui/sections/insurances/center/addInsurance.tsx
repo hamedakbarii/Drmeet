@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import toast from "react-hot-toast";
 
@@ -8,6 +8,7 @@ import {
 } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -41,6 +42,8 @@ const StatusOptions = [
 
 export const AddInsurance = ({ onClose }: AddInsurance) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
+
   const {
     states: { selectedBaseInsurances, selectedSupplementInsurances },
     actions: { setSelectedBaseInsurances, setSelectedSupplementInsurances },
@@ -63,17 +66,23 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async ({ signal }) => {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
       let message: string | null = null;
+      const { centerId } = workPlace;
 
       if (selectedBaseInsurances.length > 0) {
         const res = await editCenterBaseInsurance(
           {
-            centerId: userInfo.user.id,
+            centerId,
             contractedBasicInsurancesId: selectedBaseInsurances,
           },
           { signal }
@@ -85,7 +94,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
       if (selectedSupplementInsurances.length > 0) {
         const res = await editCenterSupplementalInsurances(
           {
-            centerId: userInfo.user.id,
+            centerId,
             contractedSupplementalInsurancesId: selectedSupplementInsurances,
           },
           { signal }

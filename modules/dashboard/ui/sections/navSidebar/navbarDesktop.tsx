@@ -9,11 +9,14 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DashboardRoutes } from "@/constants/routes";
 
 export const SidebarDesktop = () => {
-  const userType = useAppCookieStore((s) => s.userType);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
+
   const pathname = usePathname();
 
   const routes = useMemo(() => {
-    if (!userType) return [];
+    if (!workPlace || !workPlace.userType) return [];
+
+    const { userType } = workPlace;
 
     return DashboardRoutes[userType].map((link) => ({
       ...link,

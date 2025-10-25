@@ -4,9 +4,10 @@ import { useEffect } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "next/navigation";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { toggleCenterDoctorService } from "@/modules/dashboard/services";
 import { ToggleButton } from "@/common/ui/toggleButton";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import MuiTable from "@/common/ui/table/muiTable";
 
 import { useCenterDoctorServicesCtx } from "../../context/centerDoctorServices";
@@ -17,6 +18,7 @@ import { User } from "@/constants/enums/user";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const params = useParams<{ doctorId: string }>();
   const {
     states: { isLoading, centerDoctorServicesList, pageNumber },
@@ -28,14 +30,21 @@ export const Table = () => {
     servicesAvailableId: number,
     signal: AbortSignal
   ) => {
-    if (!userInfo || User.Center !== userInfo.userType)
+    if (
+      !workPlace ||
+      !workPlace.centerId ||
+      !userInfo ||
+      !userInfo.userRoles.includes(User.Center)
+    )
       return console.error(
         "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
       );
 
+    const { centerId } = workPlace;
+
     const res = await toggleCenterDoctorService(
       {
-        centerId: userInfo.user.id,
+        centerId,
         doctorId: +params.doctorId,
         servicesAvailableId,
       },

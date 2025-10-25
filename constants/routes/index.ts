@@ -173,6 +173,7 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/available-services/*",
     "/dashboard/center-departments/*",
     "/dashboard/edit-profile/*",
+    "/receive-turn/*",
   ],
   [User.Patient]: [
     "/dashboard",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@mui/material";
 import { useRouter } from "next/navigation";
 
@@ -11,12 +11,11 @@ import { useAppCookieStore } from "../providers/cookieStoreProvider";
 import { DropdownItem } from "./dropdownItem";
 
 import { ICONS } from "@/constants/icons";
-import { User } from "@/constants/enums/user";
 
 export const UserButton = () => {
   const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
-  const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
+  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
 
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -24,7 +23,7 @@ export const UserButton = () => {
   const handleLogout = async () => {
     dispatchToken(null);
     dispatchUserInfo(null);
-    dispatchUserType(null);
+    dispatchWorkPlace(null);
 
     router.refresh();
   };
@@ -45,36 +44,10 @@ export const UserButton = () => {
     };
   });
 
-  const picture = useMemo(() => {
-    if (!userInfo) return null;
-
-    switch (userInfo.userType) {
-      case User.Doctor:
-        return userInfo.user.personalInfo.picture;
-      case User.Patient:
-        return userInfo.user.personalInfo.picture;
-      // TODO: Add mainPicture
-      case User.Center:
-        return userInfo.user.mainPicture;
-    }
-  }, [userInfo]);
-
-  const fullName = useMemo(() => {
-    if (!userInfo) return null;
-
-    switch (userInfo.userType) {
-      case User.Doctor:
-        return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
-      case User.Patient:
-        return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
-      case User.Center:
-        return `${userInfo.user.name}`;
-      case User.Admin:
-        return `${userInfo.user.personalInfo.fullName}`;
-    }
-  }, [userInfo]);
-
   if (!userInfo) return null;
+
+  const picture = userInfo?.user.personalInfo.picture;
+  const fullName = userInfo.user.personalInfo.fullName;
 
   return (
     <>

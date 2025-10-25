@@ -5,6 +5,7 @@ import { getCenterAvailableServices } from "@/modules/dashboard/services";
 import { cn } from "@/lib/cn";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import MuiTable from "@/common/ui/table/muiTable";
 import { Checkbox } from "@mui/material";
 import { BadgeUI } from "@/common/ui/badgeUI";
@@ -33,6 +34,7 @@ const StatusOptions = [
 
 export const CenterServices = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { selectedServices, status },
     actions: { setSelectedServices, setStatus },
@@ -45,7 +47,12 @@ export const CenterServices = () => {
 
   const { isPending, onSubmit: loadCenterServices } = useAbortableCall(
     async ({ reset }: { reset?: boolean }, { signal }) => {
-      if (!userInfo || User.Center !== userInfo.userType) {
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      ) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
@@ -53,12 +60,13 @@ export const CenterServices = () => {
         return;
       }
 
+      const { centerId } = workPlace;
       if (reset) {
         setTitle("");
       }
 
       const data = await getCenterAvailableServices({
-        centerId: userInfo.user.id,
+        centerId,
         Title: reset ? undefined : !!title ? title : undefined,
         Status: reset ? true : status !== null ? !!status : undefined,
         PageNumber: pageNumber,

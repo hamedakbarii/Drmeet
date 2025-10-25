@@ -2,7 +2,6 @@
 
 import _ from "lodash";
 import { useEffect, useState } from "react";
-import moment from "jalali-moment";
 import {
   Calendar,
   CalendarProps,
@@ -19,9 +18,8 @@ import "@hassanmojab/react-modern-calendar-datepicker/lib/DatePicker.css";
 import styles from "./styles/calendar.module.css";
 
 interface CalendarUIProps extends CalendarProps<DayValue> {
-  highLightedDays?: {
-    date: string;
-  }[];
+  /** Date format: YYYY-MM-DD(in Jalali) */
+  highLightedDays?: string[];
 }
 
 const locale = "fa";
@@ -38,18 +36,14 @@ export const CalendarUI = ({ highLightedDays, ...props }: CalendarUIProps) => {
   };
 
   const customDaysClassName: (Day & { className: string })[] =
-    highLightedDays?.map((d) => {
-      const normalizedDate = moment
-        .from(d.date, "fa", "YYYY/MM/DD")
-        .format("YYYY-MM-DD");
-
-      const [year, month, day] = normalizedDate.split("-").map((item) => +item);
+    highLightedDays?.map((date) => {
+      const [year, month, day] = date.split("-").map((item) => +item);
 
       return {
         year,
         month,
         day,
-        className: "!border !border-rose-500",
+        className: "!border !border-secondary !bg-secondary/10 !mx-[1px]",
       };
     }) || [];
 

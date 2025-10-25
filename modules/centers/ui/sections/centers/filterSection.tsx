@@ -1,29 +1,39 @@
 "use client";
 
 import qs from "query-string";
-import { useLayoutEffect, useReducer } from "react";
+import { useLayoutEffect, useReducer, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { InputAdornment } from "@mui/material";
 
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
+import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { ICONS } from "@/constants/icons";
-import { InputAdornment } from "@mui/material";
+import { ISelectListParams } from "@/constants/types";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 const initialState = {
   q: "",
+  provinceId: "",
+  cityId: "",
+  centerType: "",
 };
 
 enum ActionKind {
   Q = "q",
+  Province = "provinceId",
+  City = "cityId",
+  CenterType = "centerType",
   Reset = "reset",
 }
 
 interface actionType {
   type: ActionKind;
-  payload: string | string[] | boolean;
+  payload: string;
 }
 
 const dispatchFunction = (state: typeof initialState, action: actionType) => {
@@ -32,6 +42,12 @@ const dispatchFunction = (state: typeof initialState, action: actionType) => {
   switch (type) {
     case ActionKind.Q:
       return { ...state, q: payload as string };
+    case ActionKind.Province:
+      return { ...state, provinceId: payload as string };
+    case ActionKind.City:
+      return { ...state, cityId: payload as string };
+    case ActionKind.CenterType:
+      return { ...state, centerType: payload as string };
 
     case ActionKind.Reset:
       return { ...initialState };
@@ -45,8 +61,79 @@ export const FilterSection = () => {
   const router = useRouter();
   const pathname = usePathname();
   const allSearchParams = useGetAllSearchParams();
+  const { getCitiesList, getProvincesList, getCenterTypeList } =
+    useStoreStaticData();
 
   const [state, dispatch] = useReducer(dispatchFunction, initialState);
+  const [provinceOptions, setProvinceOptions] = useState<
+    ICustomAutoCompleteOptions<string, string>[]
+  >([]);
+  const [cityOptions, setCityOptions] = useState<
+    ICustomAutoCompleteOptions<string, string>[]
+  >([]);
+  const [centerTypeOptions, setCenterTypeOptions] = useState<
+    ICustomAutoCompleteOptions<string, string>[]
+  >([]);
+
+  const loadProvinceOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getProvincesList(params, signal);
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id.toString(),
+    }));
+
+    setProvinceOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
+  const loadCityOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCitiesList(params, signal);
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id.toString(),
+    }));
+
+    setCityOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
+  const loadCenterTypeOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCenterTypeList(params, signal);
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id.toString(),
+    }));
+
+    setCenterTypeOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
 
   const syncStateWithSearchParams = () => {
     for (const key in allSearchParams) {
@@ -61,7 +148,10 @@ export const FilterSection = () => {
     }
   };
 
-  const handleSearchQuery = () => {
+  const handleSearchQuery = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
     const url = qs.stringifyUrl(
       {
         url: pathname,
@@ -101,7 +191,10 @@ export const FilterSection = () => {
   }, []);
 
   return (
-    <div className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden py-2">
+    <form
+      onSubmit={handleSearchQuery}
+      className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden py-2"
+    >
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">نام مرکز</span>
         <TextFieldUI
@@ -119,13 +212,60 @@ export const FilterSection = () => {
           size="small"
         />
       </div>
+      <div className="flex items-center justify-between px-2 text-slate-600">
+        <span className="font-semibold text-sm">استان</span>
+        <AutocompleteCustom
+          onLoadMore={loadProvinceOptions}
+          selectOption={provinceOptions}
+          className="w-3/4"
+          placeholder="استان"
+          value={
+            provinceOptions.find((p) => p.value === state.provinceId) ?? null
+          }
+          onChange={(o) =>
+            dispatch({ type: ActionKind.Province, payload: o ? o.value : "" })
+          }
+          size="small"
+        />
+      </div>
+
+      <div className="flex items-center justify-between px-2 text-slate-600">
+        <span className="font-semibold text-sm">شهر</span>
+        <AutocompleteCustom
+          onLoadMore={loadCityOptions}
+          selectOption={cityOptions}
+          className="w-3/4"
+          placeholder="شهر"
+          value={cityOptions.find((p) => p.value === state.cityId) ?? null}
+          onChange={(o) =>
+            dispatch({ type: ActionKind.City, payload: o ? o.value : "" })
+          }
+          size="small"
+        />
+      </div>
+
+      <div className="flex items-center justify-between px-2 text-slate-600">
+        <span className="font-semibold text-sm">نوع مرکز</span>
+        <AutocompleteCustom
+          onLoadMore={loadCenterTypeOptions}
+          selectOption={centerTypeOptions}
+          className="w-3/4"
+          placeholder="نوع مرکز"
+          value={
+            centerTypeOptions.find((p) => p.value === state.centerType) ?? null
+          }
+          onChange={(o) =>
+            dispatch({ type: ActionKind.CenterType, payload: o ? o.value : "" })
+          }
+          size="small"
+        />
+      </div>
 
       <div className="w-full flex items-center justify-center px-4 gap-3">
         <ButtonUI
-          type="button"
+          type="submit"
           endIcon={<ICONS.Search className="size-5" />}
           className="!bg-primary-dark hover:!bg-primary-dark/80 w-full max-w-xs !text-base"
-          onClick={handleSearchQuery}
         >
           جستجو
         </ButtonUI>
@@ -138,6 +278,6 @@ export const FilterSection = () => {
           بازنشانی
         </ButtonUI>
       </div>
-    </div>
+    </form>
   );
 };

@@ -3,7 +3,6 @@
 import Link from "next/link";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-
 import { UserButton } from "@/common/ui/userButton";
 
 export const AuthButtons = () => {

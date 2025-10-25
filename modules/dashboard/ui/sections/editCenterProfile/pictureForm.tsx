@@ -8,7 +8,9 @@ import {
   getCenterPictures,
 } from "@/modules/dashboard/services";
 
+import { getUserDetail } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useConfirm } from "@/common/ui/confirmUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
@@ -18,7 +20,6 @@ import { PictureItem, PictureItemSkeleton } from "../../components/pictureItem";
 
 import { User } from "@/constants/enums/user";
 import { IGetCenterPicturesResponse } from "@/modules/dashboard/services/models/IGetCenterPicturesResponse";
-import { getUserDetail } from "@/common/services";
 
 type ICenterPicture = IGetCenterPicturesResponse["user"]["picture"][number] & {
   id: number;
@@ -27,6 +28,7 @@ type ICenterPicture = IGetCenterPicturesResponse["user"]["picture"][number] & {
 export const PictureForm = () => {
   const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading },
     actions: { setIsLoading },
@@ -89,12 +91,20 @@ export const PictureForm = () => {
   const { isPending: isLoadingPictures, onSubmit: loadCenterPictures } =
     useAbortableCall(
       async ({ signal }) => {
-        if (!userInfo || userInfo.userType !== User.Center) return;
+        if (
+          !workPlace ||
+          !workPlace.centerId ||
+          !userInfo ||
+          !userInfo.userRoles.includes(User.Center)
+        ) {
+          console.error(
+            "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+          );
+          return;
+        }
 
-        const data = await getCenterPictures(
-          { centerId: userInfo.user.id },
-          { signal }
-        );
+        const { centerId } = workPlace;
+        const data = await getCenterPictures({ centerId }, { signal });
         if (!data) return;
 
         const { user } = data;
@@ -112,14 +122,20 @@ export const PictureForm = () => {
 
   const { onSubmit } = useAbortableCall(
     async ({ signal }) => {
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
+      const { centerId } = workPlace;
       const res = await editCenterPicture(
         {
-          centerId: userInfo.user.id,
+          centerId,
           mainPicture: profilePicture ?? centerPictures[0].picture,
           picture: centerPictures.map((c) => ({
             picture: c.picture,
@@ -152,7 +168,7 @@ export const PictureForm = () => {
     loadCenterPictures();
   }, [userInfo]);
 
-  if (userInfo?.userType !== User.Center) return;
+  if (!userInfo?.userRoles.includes(User.Center)) return;
 
   return (
     <div className="p-2 h-full relative">

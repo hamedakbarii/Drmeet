@@ -62,16 +62,15 @@ export function useAbortableCall<TValues, TResult>(
         });
       }
 
-      if (result) {
-        await onSuccess?.(result);
-      }
+      if (result) await onSuccess?.(result);
     } catch (err) {
-      if (
+      const aborted =
         (err as any)?.name === "AbortError" ||
-        (err as any)?.code === "ERR_CANCELED"
-      ) {
-        return;
-      }
+        ((err as any)?.code === "ERR_CANCELED" &&
+          abortControllerRef.current?.signal.aborted);
+
+      if (aborted) return;
+
       onError?.(err);
       console.error("Abortable submit error:", err);
     } finally {
@@ -85,5 +84,6 @@ export function useAbortableCall<TValues, TResult>(
     return () => abortControllerRef.current?.abort();
   }, []);
 
+  // TODO: Return an Array for better renaming
   return { onSubmit, isPending };
 }

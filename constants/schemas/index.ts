@@ -720,6 +720,21 @@ const CenterGeneralInfoSchema = z.object({
   description: z.string().optional(),
   bio: z.string().optional(),
   dateOfEstablishment: z.custom<DayValue>().optional(),
+  mainPicture: z
+    .instanceof(File, {
+      message: "تصویر الزامیست",
+    })
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+      })
+    )
+    .or(
+      z.string({
+        message: "تصویر الزامیست",
+      })
+    ),
 });
 
 const CenterPictureSchema = z.object({
@@ -851,11 +866,6 @@ const AddDoctorToCenterSchema = z.object({
       message: "پزشک مورد نظر راانتخاب کنید",
     })
     .min(1, "پزشک مورد نظر راانتخاب کنید"),
-  departmentId: z
-    .number({
-      message: "بخش مورد نظر راانتخاب کنید",
-    })
-    .min(1, "بخش مورد نظر راانتخاب کنید"),
 });
 
 const EditDoctorToCenterSchema = z.object({
@@ -864,6 +874,23 @@ const EditDoctorToCenterSchema = z.object({
       message: "بخش مورد نظر راانتخاب کنید",
     })
     .min(1, "بخش مورد نظر راانتخاب کنید"),
+});
+
+const WorkPlaceSchema = z.object({
+  userType: z.nativeEnum(User, {
+    message: "نوع کاربر را انتخاب کنید",
+  }),
+  center: z
+    .number({
+      message: "مرکز مورد نظر را انتخاب کنید",
+    })
+    .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  department: z
+    .number({
+      message: "بخش مورد نظر را انتخاب کنید",
+    })
+    .min(1, "بخش مورد نظر را انتخاب کنید")
+    .nullish(),
 });
 
 export {
@@ -899,4 +926,5 @@ export {
   EditCitySchema,
   AddDoctorToCenterSchema,
   EditDoctorToCenterSchema,
+  WorkPlaceSchema,
 };

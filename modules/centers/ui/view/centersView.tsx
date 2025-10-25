@@ -2,12 +2,10 @@ import { CentersList } from "../sections/centers/centersList";
 import { Filter } from "../sections/centers/filter";
 import { FilterSection } from "../sections/centers/filterSection";
 
+import { ICenterPageSearchParams } from "@/app/(pages)/centers/page";
+
 interface CentersViewProps {
-  searchParams: {
-    q?: string;
-    page?: string;
-    pageSize?: string;
-  };
+  searchParams: ICenterPageSearchParams;
 }
 
 export const CentersView = ({ searchParams }: CentersViewProps) => {

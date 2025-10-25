@@ -10,6 +10,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
 import { AddService } from "./addService";
@@ -20,6 +21,7 @@ import { User } from "@/constants/enums/user";
 
 export const Actions = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: {
       isLoading,
@@ -38,9 +40,11 @@ export const Actions = () => {
   const confirm = useConfirm();
 
   const handleReset = async () => {
-    if (!userInfo) return;
+    if (!workPlace || !workPlace.userType) return;
 
-    switch (userInfo.userType) {
+    const { userType } = workPlace;
+
+    switch (userType) {
       case User.Admin:
         return await getServicesByAdmin(true);
       case User.Center:
@@ -49,19 +53,26 @@ export const Actions = () => {
   };
 
   const onDelete = async () => {
-    if (!userInfo || User.Center !== userInfo.userType)
+    if (
+      !workPlace ||
+      !workPlace.centerId ||
+      !userInfo ||
+      !userInfo.userRoles.includes(User.Center)
+    )
       return console.error(
         "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
       );
 
     if (!selectedAvailableService || !centerServicesList) return;
 
+    const { centerId } = workPlace;
+
     const newList = centerServicesList.list
       .filter((item) => item.id !== selectedAvailableService.id)
       .map((s) => ({ servicesAvailableId: s.id }));
 
     const res = await editCenterServices({
-      centerId: userInfo.user.id,
+      centerId,
       services: newList,
     });
     if (!res) return;
@@ -103,7 +114,7 @@ export const Actions = () => {
     },
   ];
 
-  if (userInfo && userInfo.userType === User.Center)
+  if (userInfo && userInfo.userRoles.includes(User.Center))
     actionButtons.splice(1, 0, {
       label: "حذف",
       icon: (
@@ -117,7 +128,7 @@ export const Actions = () => {
       onClick: handleRemove,
       disabled: !selectedAvailableService || isLoading,
     });
-  if (userInfo && userInfo.userType === User.Admin)
+  if (userInfo && userInfo.userRoles.includes(User.Admin))
     actionButtons.splice(1, 0, {
       label: "ویرایش",
       icon: (

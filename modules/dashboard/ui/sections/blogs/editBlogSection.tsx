@@ -12,6 +12,7 @@ import { Skeleton } from "@mui/material";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { editBlog } from "../../../services";
 
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ImageUploadUI } from "@/common/ui/imageUploadUI";
@@ -33,6 +34,7 @@ interface EditBlogSectionProps {
 const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
   const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     control,
     formState: { errors },
@@ -57,12 +59,18 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof EditBlogSchema>, { signal }) => {
-      if (!userInfo || ![User.Doctor, User.Center].includes(userInfo.userType))
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.some((r) => [User.Doctor, User.Center].includes(r))
+      )
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center/Doctor.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
       if (!blog) return;
 
+      const { centerId } = workPlace;
       let imagePath: string = "";
       if (values.imagePath) {
         if (typeof values.imagePath === "string") imagePath = values.imagePath;
@@ -72,6 +80,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
       const res = await editBlog(
         {
           id: blog.id,
+          centerId,
           summaryText: values.summaryText,
           title: values.title,
           text: values.text,

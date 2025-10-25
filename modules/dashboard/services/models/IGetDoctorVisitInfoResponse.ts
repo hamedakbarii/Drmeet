@@ -1,0 +1,23 @@
+export interface IGetDoctorVisitInfoResponse {
+  appointment: IAppointment;
+  textConsulation: ITextConsulation;
+  callConsulation: ICallConsulation;
+  shifts: IShift[];
+}
+
+interface IAppointment {
+  isAppointmentAvailable: boolean;
+  nextAppointment: string;
+}
+interface ITextConsulation {
+  isAvailable: boolean;
+  price: number;
+}
+interface ICallConsulation {
+  isAvailable: boolean;
+  price: number;
+}
+interface IShift {
+  shiftId: number;
+  date: string;
+}

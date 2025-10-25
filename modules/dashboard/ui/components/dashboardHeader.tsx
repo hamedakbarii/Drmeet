@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@mui/material";
 
 import { cn } from "@/lib/cn";
@@ -12,12 +12,17 @@ import { UserSettings } from "@/common/ui/userSettings";
 import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
 
 import { ICONS } from "@/constants/icons";
-import { User } from "@/constants/enums/user";
+import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 export const DashboardHeader = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
+  const [menuItemsState, setMenuItemsState] = useState({
+    workPlace: false,
+    settings: false,
+  });
   const [open, setOpen] = useState(false);
-  const [openSettings, setOpenSettings] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -36,35 +41,8 @@ export const DashboardHeader = () => {
     };
   });
 
-  const picture = useMemo(() => {
-    if (!userInfo) return null;
-
-    switch (userInfo.userType) {
-      case User.Doctor:
-        return userInfo.user.personalInfo.picture;
-      case User.Patient:
-        return userInfo.user.personalInfo.picture;
-      case User.Center:
-        return userInfo.user.mainPicture;
-      case User.Admin:
-        return userInfo.user.personalInfo.picture;
-    }
-  }, [userInfo]);
-
-  const fullName = useMemo(() => {
-    if (!userInfo) return null;
-
-    switch (userInfo.userType) {
-      case User.Doctor:
-        return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
-      case User.Patient:
-        return `${userInfo.user.personalInfo.firstName} ${userInfo.user.personalInfo.lastName}`;
-      case User.Center:
-        return userInfo.user.adminName;
-      case User.Admin:
-        return userInfo.user.personalInfo.fullName;
-    }
-  }, [userInfo]);
+  const picture = userInfo ? userInfo.user.personalInfo.picture : null;
+  const fullName = userInfo ? userInfo.user.personalInfo.fullName : null;
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
@@ -110,7 +88,7 @@ export const DashboardHeader = () => {
 
         <div
           className={cn(
-            "absolute top-10 -left-10 border border-gray-50 shadow-md z-30 bg-white rounded-lg py-1.5 min-w-36 transition-all duration-500 ease-in-out before:content-none before:absolute before:-top-[5px] before:right-5 before:h-5 before:w-5 before:bg-white before:rotate-45",
+            "absolute top-10 -left-10 border border-gray-50 shadow-md z-30 bg-white rounded-lg py-1.5 min-w-[180px] transition-all duration-500 ease-in-out before:content-none before:absolute before:-top-[5px] before:right-5 before:h-5 before:w-5 before:bg-white before:rotate-45",
             open
               ? "opacity-100 visible translate-y-0"
               : "opacity-0 invisible -translate-y-[20px]"
@@ -118,16 +96,25 @@ export const DashboardHeader = () => {
         >
           <ul className="space-y-2">
             <DropdownItem
+              icon={ICONS.WorkPlace}
+              label="تغییر نقش/محل کار"
+              onClick={() => {
+                setMenuItemsState((prev) => ({ ...prev, workPlace: true }));
+                setOpen(false);
+              }}
+            />
+            <DropdownItem
               icon={ICONS.Settings}
               label="تنظیمات"
               onClick={() => {
-                setOpenSettings(true);
+                setMenuItemsState((prev) => ({ ...prev, settings: true }));
                 setOpen(false);
               }}
             />
           </ul>
         </div>
       </div>
+      {/* TODO: UnComment Notification when the backend is ready */}
       {/* <div>
         <ButtonUI
           className="!shadow-none !p-2 !rounded-lg !m-0 !min-w-auto !bg-transparent hover:!bg-gray-100 !text-black/80 hover:!text-black !border !border-gray-400"
@@ -197,7 +184,23 @@ export const DashboardHeader = () => {
         </Popper>
       </div> */}
 
-      {openSettings && <UserSettings onClose={() => setOpenSettings(false)} />}
+      {menuItemsState.settings && (
+        <UserSettings
+          onClose={() =>
+            setMenuItemsState((prev) => ({ ...prev, settings: false }))
+          }
+        />
+      )}
+      {menuItemsState.workPlace && (
+        <WorkPlaceModal
+          centerId={workPlace?.centerId}
+          departmentId={workPlace?.departmentId}
+          userType={workPlace?.userType}
+          onClose={() =>
+            setMenuItemsState((prev) => ({ ...prev, workPlace: false }))
+          }
+        />
+      )}
     </div>
   );
 };

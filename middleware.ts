@@ -3,9 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { isPrivateRoute } from "./lib/isPrivateRoute";
 import { isAuthOnlyPublicRoute, isPublicRoute } from "./lib/isPublicRoute";
 
-import { IAuthResponse } from "./modules/auth/services/models/IAuthResponse";
 import { AppStoreKey } from "./constants/queryKeys";
-import { User } from "./constants/enums/user";
+import { IAppCookieStoreState } from "./store/cookieStore/models/IAppCookieStoreState";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -26,14 +25,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
-  const store: {
-    state: {
-      token: IAuthResponse["token"] | null;
-      userType: User | null;
-    };
-    version: number;
-  } = JSON.parse(appStore.value);
-  const userType = store.state.userType;
+  const store: { state: IAppCookieStoreState; version: number } = JSON.parse(
+    appStore.value
+  );
+  const userType = store.state.workPlace?.userType;
   const token = store.state.token;
 
   if (!token && isAuthOnlyPublicRoute(pathname)) {

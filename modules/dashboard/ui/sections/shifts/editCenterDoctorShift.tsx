@@ -3,6 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import moment from "moment";
 import toast from "react-hot-toast";
+import { useParams } from "next/navigation";
 import { ErrorMessage } from "@hookform/error-message";
 
 import { timeToQueryString } from "@/lib/timeToQueryString";
@@ -11,6 +12,7 @@ import { editDoctorShift } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { TimePickerUI } from "@/common/ui/timePickerUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -24,7 +26,6 @@ import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { AddShiftSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 import { ShiftTypeLabel } from "@/constants/enums/shiftType";
-import { useParams } from "next/navigation";
 
 interface EditCenterDoctorShiftProps {
   onClose: () => void;
@@ -46,6 +47,7 @@ export const EditCenterDoctorShift = ({
 }: EditCenterDoctorShiftProps) => {
   const params = useParams<{ doctorId: string; departmentId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { selectedShift },
     handlers: { getShifts },
@@ -76,17 +78,23 @@ export const EditCenterDoctorShift = ({
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddShiftSchema>, { signal }) => {
       {
-        if (!userInfo || userInfo.userType !== User.Center)
+        if (
+          !workPlace ||
+          !workPlace.centerId ||
+          !userInfo ||
+          !userInfo.userRoles.includes(User.Center)
+        )
           return console.error(
             "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
           );
 
         if (!selectedShift) return;
 
+        const { centerId } = workPlace;
         const res = await editDoctorShift(
           {
             ...values,
-            centerId: userInfo.user.id,
+            centerId,
             doctorId: +params.doctorId,
             departmentId: +params.departmentId,
             shiftId: selectedShift.shiftId,

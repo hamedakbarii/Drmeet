@@ -6,6 +6,7 @@ import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
 import { AvailableServices } from "./availableServices";
@@ -18,6 +19,7 @@ interface AddServiceByCenterProps {
 
 export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading, selectedServices },
     handlers: { getServicesByCenter },
@@ -29,14 +31,21 @@ export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async ({ signal }) => {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
+      const { centerId } = workPlace;
+
       const res = await editCenterServices(
         {
-          centerId: userInfo.user.id,
+          centerId,
           services: selectedServices.map((s) => ({
             servicesAvailableId: s,
           })),

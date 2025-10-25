@@ -8,11 +8,13 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { ICtxValue } from "./interface";
 import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
 import { User } from "@/constants/enums/user";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 const BlogsCtx = createContext<ICtxValue | null>(null);
 
 const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
   const [isLoading, setIsLoading] = useState(false);
   const [doctorBlogsList, setDoctorBlogsList] =
@@ -24,7 +26,7 @@ const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getBlogsByDoctor = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Doctor)
+      if (!userInfo || !userInfo.userRoles.includes(User.Doctor))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -33,7 +35,7 @@ const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedDoctorBlog(null);
 
       const data = await getDoctorBlogs({
-        DoctorId: userInfo.user.personalInfo.id,
+        DoctorId: userInfo.user.personalInfo.userId,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -49,16 +51,23 @@ const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getBlogsByCenter = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Center)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
+
+      const { centerId } = workPlace;
 
       setIsLoading(true);
       setSelectedDoctorBlog(null);
 
       const data = await getCenterBlogs({
-        CenterId: userInfo.user.id,
+        CenterId: centerId,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -73,9 +82,11 @@ const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const getBlogs = async () => {
-    if (!userInfo) return;
+    if (!workPlace || !workPlace.userType) return;
 
-    switch (userInfo.userType) {
+    const { userType } = workPlace;
+
+    switch (userType) {
       case User.Center:
         return await getBlogsByCenter();
       case User.Doctor:

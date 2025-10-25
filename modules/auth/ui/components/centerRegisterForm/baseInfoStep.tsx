@@ -18,6 +18,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { CenterRegisterSchema } from "@/constants/schemas";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { ISelectListParams } from "@/constants/types";
 
 export const BaseInfoStep = () => {
   const { provinces } = useAppLocalStorageStore((s) => s.data);
@@ -30,30 +31,77 @@ export const BaseInfoStep = () => {
     getFieldState,
     watch,
   } = useFormContext<z.infer<typeof CenterRegisterSchema>>();
-  const { getProvinces } = useStoreStaticData();
+  const { getCitiesList, getProvincesList, getCenterTypeList } =
+    useStoreStaticData();
 
-  const [centerTypeOptions, setCenterTypesOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
+  const [provinceOptions, setProvinceOptions] = useState<
+    ICustomAutoCompleteOptions<string, string>[]
+  >([]);
+  const [cityOptions, setCityOptions] = useState<
+    ICustomAutoCompleteOptions<string, string>[]
+  >([]);
+  const [centerTypeOptions, setCenterTypeOptions] = useState<
+    ICustomAutoCompleteOptions<string, string>[]
   >([]);
 
-  const getCenterTypesOptions = async () => {
-    try {
-      const data = await getCenterTypes({
-        Status: false,
-        PageNumber: 1,
-        PageSize: 50,
-      });
-      if (!data) return;
+  const loadProvinceOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getProvincesList(params, signal);
 
-      const options = data.list.map((d) => ({
-        label: d.name,
-        value: d.id,
-      }));
+    if (!data) return;
 
-      setCenterTypesOptions(options);
-    } catch (error) {
-      console.log("ERROR_IN_GETTING_CENTER_TYPES", error);
-    }
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id.toString(),
+    }));
+
+    setProvinceOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
+  const loadCityOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCitiesList(params, signal);
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id.toString(),
+    }));
+
+    setCityOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
+  const loadCenterTypeOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCenterTypeList(params, signal);
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id.toString(),
+    }));
+
+    setCenterTypeOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
   };
 
   const handleNext = async (
@@ -76,30 +124,7 @@ export const BaseInfoStep = () => {
     }
   };
 
-  useEffect(() => {
-    getCenterTypesOptions();
-    if (!provinces) getProvinces();
-  }, []);
-
   const selectedProvince = watch("baseInfo.province") as string;
-  const provinceOptions = useMemo(() => {
-    if (!provinces) return [];
-
-    return provinces.map((p) => ({ label: p.name, value: p.id.toString() }));
-  }, [provinces]);
-  const citiesOptions = useMemo(() => {
-    if (!provinces || !selectedProvince) return [];
-
-    const targetProvince = provinces.find(
-      (p) => p.id.toString() === selectedProvince
-    );
-    if (!targetProvince) return [];
-
-    return targetProvince.cities.map((c) => ({
-      label: c.name,
-      value: c.id.toString(),
-    }));
-  }, [provinces, selectedProvince]);
 
   return (
     <div className="flex flex-col gap-3 w-full max-w-lg">
@@ -134,9 +159,10 @@ export const BaseInfoStep = () => {
           render={({ field }) => (
             <AutocompleteCustom
               {...field}
+              onLoadMore={loadCenterTypeOptions}
               selectOption={centerTypeOptions}
               value={
-                centerTypeOptions.find((o) => o.value === +field.value) || null
+                centerTypeOptions.find((o) => o.value === field.value) || null
               }
               onChange={(o) => field.onChange(o ? o.value : "")}
               id="centerType"
@@ -161,6 +187,7 @@ export const BaseInfoStep = () => {
           render={({ field }) => (
             <AutocompleteCustom
               {...field}
+              onLoadMore={loadProvinceOptions}
               selectOption={provinceOptions}
               value={
                 provinceOptions.find((p) => p.value === field.value) || null
@@ -189,9 +216,10 @@ export const BaseInfoStep = () => {
           render={({ field }) => (
             <AutocompleteCustom
               {...field}
+              onLoadMore={loadCityOptions}
               disabled={!selectedProvince}
-              selectOption={citiesOptions}
-              value={citiesOptions.find((c) => c.value === field.value) || null}
+              selectOption={cityOptions}
+              value={cityOptions.find((c) => c.value === field.value) || null}
               onChange={(o) => field.onChange(o ? o.value : "")}
               id="city"
               autoComplete="city"

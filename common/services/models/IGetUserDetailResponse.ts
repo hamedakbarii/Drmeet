@@ -1,99 +1,31 @@
 import { User } from "@/constants/enums/user";
 
-export type IPatientPersonalInfo = {
-  lastName: string;
-  nationalCode: string;
-  firstName: string;
-  id: number;
-  mobile: string | null;
-  fatherName: string | null;
-  birthDay: string | null;
-  userName: string;
-  email: string | null;
-  centerId: string | null;
-  picture: string | null;
-};
-
-export type IDoctorPersonalInfo = {
-  id: number;
-  lastName: string;
-  nationalCode: string;
-  firstName: string;
-  mobile: string;
-  fatherName: string | null;
-  birthDay: string | null;
-  userName: string;
-  picture: string | null;
-  email: string | null;
-};
-
-export type ICenterInfo = {
-  id: number;
-  name: string;
-  type: string | null;
-  centerId: string | null;
-  cityId: string;
-  cityName: string;
-  provinceName: string;
-  provinceId: string;
-  region: string | null;
-  bio: string | null;
-  dateOfEstablishment: string | null;
-  adminName: string;
-  phoneNumber: string | null;
-  phone: string | null;
-  faxNumber: string | null;
-  email: string | null;
-  webSite: string | null;
-  address: string | null;
-  licenses: string | null;
-  description: string | null;
-  location: ILocation;
-  mainPicture: string | null;
-  centerIds: number[];
-};
-
-export type IAdminInfo = {
-  userName: string;
+export type IPersonalInfo = {
+  userId: number;
   fullName: string;
+  email: string | null;
+  mobileNumber: string | null;
+  userName: string;
   picture: string | null;
 };
+
 interface ICenter {
   id: number;
   name: string;
+  departmentsInfo: IDepartment[];
 }
 
-type ILocation = {
-  latitude: number;
-  longitude: number;
-};
-
-export type IServiceAvailable = {
+interface IDepartment {
   id: number;
   name: string;
-  status: boolean;
-  order: number;
-};
-
-export interface IUserInfo<T> {
-  personalInfo: T;
-  centers: ICenter[];
 }
 
-export type IGetUserDetailResponse =
-  | {
-      userType: User.Patient;
-      user: IUserInfo<IPatientPersonalInfo>;
-    }
-  | {
-      userType: User.Doctor;
-      user: IUserInfo<IDoctorPersonalInfo>;
-    }
-  | {
-      userType: User.Center;
-      user: ICenterInfo;
-    }
-  | {
-      userType: User.Admin;
-      user: Omit<IUserInfo<IAdminInfo>, "centers">;
-    };
+export interface IUserInfoBase {
+  personalInfo: IPersonalInfo;
+  centersInfo?: ICenter[];
+}
+
+export type IGetUserDetailResponse = {
+  userRoles: User[];
+  user: IUserInfoBase;
+};

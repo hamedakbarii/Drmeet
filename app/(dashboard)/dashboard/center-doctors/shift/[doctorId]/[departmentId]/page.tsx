@@ -9,10 +9,7 @@ import { ShiftsView } from "@/modules/dashboard/ui/view/shiftsView";
 import { User } from "@/constants/enums/user";
 
 interface CenterDoctorShiftPageProps {
-  params: Promise<{
-    doctorId: string;
-    departmentId: string;
-  }>;
+  params: Promise<{ doctorId: string; departmentId: string }>;
 }
 
 export const metadata: Metadata = {

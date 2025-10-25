@@ -12,6 +12,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { useCenterDoctorServicesCtx } from "../../context/centerDoctorServices";
 
@@ -22,6 +23,7 @@ import { User } from "@/constants/enums/user";
 export const Actions = () => {
   const params = useParams<{ doctorId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading, selectedService, centerDoctorServicesList },
     actions: { setSelectedService },
@@ -42,20 +44,26 @@ export const Actions = () => {
 
   const { isPending: isDeleting, onSubmit: onDelete } = useAbortableCall(
     async ({ serviceId }: { serviceId: number }, { signal }) => {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
       if (!centerDoctorServicesList) return;
 
+      const { centerId } = workPlace;
       const newList = centerDoctorServicesList.list
         .filter((s) => s.id !== serviceId)
         .map((s) => s.id);
 
       const res = await updateDoctorAvailableServices(
         {
-          centerId: userInfo.user.id,
+          centerId,
           doctorId: +params.doctorId,
           servicesAvailableId: newList,
         },

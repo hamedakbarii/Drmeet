@@ -17,9 +17,10 @@ import { BaseInfoStep } from "./baseInfoStep";
 import { UserInfoStep } from "./userInfoStep";
 
 import { RegisterSchema } from "@/constants/schemas";
+import { User } from "@/constants/enums/user";
 
 export const DoctorRegisterForm = () => {
-  const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
+  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const form = useForm<z.infer<typeof RegisterSchema>>({
     defaultValues: {
@@ -89,9 +90,14 @@ export const DoctorRegisterForm = () => {
       if (!userInfoRes || !userInfoRes.data) return;
 
       const userInfo = userInfoRes.data;
+      const workPlace = {
+        centerId: 1,
+        departmentId: 1,
+        userType: User.Doctor,
+      };
 
+      dispatchWorkPlace(workPlace);
       dispatchUserInfo(userInfo);
-      dispatchUserType(userInfo.userType);
 
       setTimeout(() => {
         router.replace("/dashboard");

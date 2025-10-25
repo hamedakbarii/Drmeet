@@ -32,7 +32,7 @@ export const NewSidebar = ({
   }[];
 }) => {
   const dispatchUserInfo = useAppLocalStorageStore((s) => s.dispatchUserInfo);
-  const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
+  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const router = useRouter();
 
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -40,7 +40,7 @@ export const NewSidebar = ({
   const handleLogout = async () => {
     dispatchToken(null);
     dispatchUserInfo(null);
-    dispatchUserType(null);
+    dispatchWorkPlace(null);
 
     router.push("/");
   };

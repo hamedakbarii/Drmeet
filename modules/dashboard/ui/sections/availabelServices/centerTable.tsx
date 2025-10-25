@@ -7,6 +7,7 @@ import { toggleAvailabeService } from "@/modules/dashboard/services";
 import { ToggleButton } from "@/common/ui/toggleButton";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import MuiTable from "@/common/ui/table/muiTable";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
 
@@ -16,6 +17,7 @@ import { User } from "@/constants/enums/user";
 
 export const CenterTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading, centerServicesList, pageNumber },
     actions: { setSelectedAvailableService, setPageNumber },
@@ -26,14 +28,21 @@ export const CenterTable = () => {
     servicesAvailableId: number,
     signal: AbortSignal
   ) => {
-    if (!userInfo || User.Center !== userInfo.userType)
+    if (
+      !workPlace ||
+      !workPlace.centerId ||
+      !userInfo ||
+      !userInfo.userRoles.includes(User.Center)
+    )
       return console.error(
         "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
       );
 
+    const { centerId } = workPlace;
+
     const res = await toggleAvailabeService(
       {
-        centerId: userInfo.user.id,
+        centerId,
         servicesAvailableId,
       },
       { signal }

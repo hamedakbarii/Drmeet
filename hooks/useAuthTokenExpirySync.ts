@@ -26,7 +26,7 @@ export function useAuthTokenExpirySync({
   clearIfCookieMissing?: boolean;
 }) {
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
-  const { dispatchToken, dispatchUserType } = useAppCookieStore((s) => s);
+  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const timerRef = useRef<number | null>(null);
 
   const clearUserInfo = () => {
@@ -40,7 +40,7 @@ export function useAuthTokenExpirySync({
       }
 
       dispatchToken(null);
-      dispatchUserType(null);
+      dispatchWorkPlace(null);
       cookiesStorage.removeItem(cookieName);
     } catch (err) {
       console.warn("Failed to clear userInfo", err);

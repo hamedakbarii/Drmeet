@@ -33,9 +33,12 @@ const ProvincesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getProvinces = async (reset?: boolean) => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (
+        !userInfo ||
+        !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
+      )
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
 
       setIsLoading(true);
@@ -61,7 +64,7 @@ const ProvincesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getProvinceById = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Admin)
+      if (!userInfo || !userInfo.userRoles.includes(User.Admin))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );

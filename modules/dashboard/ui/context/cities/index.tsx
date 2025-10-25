@@ -29,7 +29,7 @@ const CitiesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getCities = async (reset?: boolean) => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (!userInfo || !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );
@@ -57,7 +57,7 @@ const CitiesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getCityById = async () => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (!userInfo || !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );

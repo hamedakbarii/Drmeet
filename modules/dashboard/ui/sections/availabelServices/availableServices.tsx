@@ -32,7 +32,7 @@ export const AvailableServices = () => {
 
   const { isPending, onSubmit: loadCenterServices } = useAbortableCall(
     async ({ reset }: { reset?: boolean }, { signal }) => {
-      if (!userInfo || User.Center !== userInfo.userType) {
+      if (!userInfo || !userInfo.userRoles.includes(User.Center)) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
@@ -119,7 +119,7 @@ export const AvailableServices = () => {
     },
   ];
 
-  const handleSelect = (id:number, checked: boolean) => {
+  const handleSelect = (id: number, checked: boolean) => {
     if (checked) {
       const newList = [...selectedServices, id];
 

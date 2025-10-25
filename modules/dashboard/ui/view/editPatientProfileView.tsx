@@ -88,19 +88,19 @@ export const EditPatientProfileView = () => {
   );
 
   const handleDefaultValues = () => {
-    if (!userInfo || userInfo.userType !== User.Patient) return;
+    if (!userInfo || !userInfo.userRoles.includes(User.Patient)) return;
 
     const {
       user: { personalInfo },
     } = userInfo;
     const { setValue } = form;
 
-    setValue("firstName", personalInfo.firstName);
-    setValue("lastName", personalInfo.lastName);
-    setValue("mobile", personalInfo.mobile || '');
-    setValue("nationalCode", personalInfo.nationalCode);
-    setValue("picture", personalInfo.picture);
-    setValue("userName", personalInfo.nationalCode);
+    // setValue("firstName", personalInfo.firstName);
+    // setValue("lastName", personalInfo.lastName);
+    // setValue("mobile", personalInfo.mobile || "");
+    // setValue("nationalCode", personalInfo.nationalCode);
+    // setValue("picture", personalInfo.picture);
+    // setValue("userName", personalInfo.nationalCode);
   };
 
   useEffect(() => {

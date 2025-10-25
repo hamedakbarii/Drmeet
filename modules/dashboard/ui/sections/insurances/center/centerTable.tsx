@@ -30,8 +30,11 @@ export const CenterTable = () => {
   } = useCenterInsurancesCtx();
 
   const { onSubmit: handleToggle } = useAbortableCall(
-    async (id:number, { signal }) => {
-      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType))
+    async (id: number, { signal }) => {
+      if (
+        !userInfo ||
+        !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );

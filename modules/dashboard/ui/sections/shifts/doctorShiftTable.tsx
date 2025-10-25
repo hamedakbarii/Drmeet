@@ -140,7 +140,7 @@ export const DoctorShiftTable = () => {
     {
       key: "meetTime",
       dataIndex: "meetTime",
-      title: "زمان ویزیت",
+      title: "زمان ویزیت (دقیقه)",
       render: (v: string | null) => (v ? toPersianDigits(v) : "-"),
     },
     {

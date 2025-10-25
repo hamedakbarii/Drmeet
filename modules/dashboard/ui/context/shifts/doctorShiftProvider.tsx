@@ -60,7 +60,7 @@ const DoctorShiftsProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getShifts = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Doctor)
+      if (!userInfo || !userInfo.userRoles.includes(User.Doctor))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -69,7 +69,7 @@ const DoctorShiftsProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedShift(null);
 
       const data = await getDoctorsShifts({
-        DoctorId: userInfo.user.personalInfo.id,
+        DoctorId: userInfo.user.personalInfo.userId,
       });
       if (!data) return;
 

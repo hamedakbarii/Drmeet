@@ -14,6 +14,7 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 import { ICONS } from "@/constants/icons";
 import { Status } from "@/constants/enums/status";
 import { User } from "@/constants/enums/user";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 interface FilterProps {
   showStatus?: boolean;
@@ -33,6 +34,7 @@ const StatusOptions = [
 
 export const Filter = ({ className, showStatus = true }: FilterProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading, title, status },
     actions: { setTitle, setStatus },
@@ -40,12 +42,13 @@ export const Filter = ({ className, showStatus = true }: FilterProps) => {
   } = useAvailableServicesCtx();
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
-    if (!userInfo) return;
+    if (!workPlace || !workPlace.userType) return;
 
     e.preventDefault();
     e.stopPropagation();
 
-    switch (userInfo.userType) {
+    const { userType } = workPlace;
+    switch (userType) {
       case User.Admin:
         return await getServicesByAdmin();
       case User.Center:
@@ -77,9 +80,7 @@ export const Filter = ({ className, showStatus = true }: FilterProps) => {
           disabled={isLoading}
           fullWidth
           selectOption={StatusOptions}
-          value={
-            StatusOptions.find((o) => o.value === status) || null
-          }
+          value={StatusOptions.find((o) => o.value === status) || null}
           onChange={(o) => {
             if (!o) return setStatus(null);
 

@@ -1,7 +1,10 @@
 "use client";
 
+import toast from "react-hot-toast";
+
 import { cn } from "@/lib/cn";
 
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 
@@ -12,6 +15,7 @@ import { AddDoctorToDepartment } from "./addDoctorToDepartment";
 import { ICONS } from "@/constants/icons";
 
 export const Actions = () => {
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading, selectedDoctor, actions },
     actions: { setSelectedDoctor, setActions },
@@ -24,7 +28,14 @@ export const Actions = () => {
       icon: (
         <ICONS.Add className={cn("size-5", !isLoading && "text-green-600")} />
       ),
-      onClick: () => setActions((prev) => ({ ...prev, add: true })),
+      onClick: () => {
+        if (!workPlace || !workPlace.departmentId) {
+          return toast.custom(
+            "بخش نامشخص! ابتدا از قسمت «تغییر نقش/محل کار» بخش مورد نظر را انتخاب کنید"
+          );
+        }
+        setActions((prev) => ({ ...prev, add: true }));
+      },
       disabled: isLoading,
     },
     {

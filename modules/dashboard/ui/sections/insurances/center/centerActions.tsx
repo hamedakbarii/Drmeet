@@ -12,18 +12,20 @@ import { cn } from "@/lib/cn";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useCenterInsurancesCtx } from "../../../context/insurances/centerInsurancesCtx";
+import { AdminInsurancesProvider } from "../../../context/insurances";
 import { AddInsurance } from "./addInsurance";
 
 import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums/user";
 import { Status } from "@/constants/enums/status";
-import { AdminInsurancesProvider } from "../../../context/insurances";
 
 export const CenterActions = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: {
       isLoading,
@@ -41,20 +43,26 @@ export const CenterActions = () => {
   const confirm = useConfirm();
 
   const onDelete = async () => {
-    if (!userInfo || User.Center !== userInfo.userType)
+    if (
+      !workPlace ||
+      !workPlace.centerId ||
+      !userInfo ||
+      !userInfo.userRoles.includes(User.Center)
+    )
       return console.error(
-        "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
+        "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
       );
 
     if (!selectedCenterInsurance || !centerInsurancesList) return;
 
+    const { centerId } = workPlace;
     const newList = centerInsurancesList.list
       .filter((item) => item.id !== selectedCenterInsurance.id)
       .map((s) => s.id);
 
     if (isBaseInsurance === Status.Active) {
       const res = await editCenterBaseInsurance({
-        centerId: userInfo.user.id,
+        centerId,
         contractedBasicInsurancesId: newList,
       });
       if (!res) return;
@@ -64,7 +72,7 @@ export const CenterActions = () => {
     }
     if (isBaseInsurance === Status.DeActive) {
       const res = await editCenterSupplementalInsurances({
-        centerId: userInfo.user.id,
+        centerId,
         contractedSupplementalInsurancesId: newList,
       });
       if (!res) return;

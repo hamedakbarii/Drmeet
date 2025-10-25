@@ -12,9 +12,11 @@ interface UserSettingsProps {
 }
 
 export const UserSettings = ({ onClose }: UserSettingsProps) => {
-  const userType = useAppCookieStore((s) => s.userType);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
-  if (!userType) return null;
+  if (!workPlace || !workPlace.userType) return null;
+
+  const { userType } = workPlace;
 
   switch (userType) {
     case User.Doctor:

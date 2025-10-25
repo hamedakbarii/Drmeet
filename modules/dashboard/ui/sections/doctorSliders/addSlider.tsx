@@ -50,7 +50,7 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddSliderSchema>, { signal }) => {
-      if (!userInfo || userInfo.userType !== User.Doctor)
+      if (!userInfo || !userInfo.userRoles.includes(User.Doctor))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );

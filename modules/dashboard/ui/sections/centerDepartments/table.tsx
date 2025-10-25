@@ -9,6 +9,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import MuiTable from "@/common/ui/table/muiTable";
 import { PopoverCol } from "@/common/ui/popoverCol";
 import { ToggleButton } from "@/common/ui/toggleButton";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { useCenterDepartmentsCtx } from "../../context/centerDepartments";
 
@@ -18,6 +19,7 @@ import { User } from "@/constants/enums/user";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading, departmentsList, pageNumber },
     actions: { setPageNumber, setSelectedDepartment },
@@ -25,14 +27,16 @@ export const Table = () => {
   } = useCenterDepartmentsCtx();
 
   const handleToggle = async (departmentId: number, signal: AbortSignal) => {
-    if (!userInfo || User.Center !== userInfo.userType)
+    if (!workPlace || !workPlace.centerId || !userInfo ||  !userInfo.userRoles.includes(User.Center))
       return console.error(
         "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
       );
 
+      const {centerId} = workPlace
+
     const res = await toggleCenterDepartmentStatus(
       {
-        centerId: userInfo.user.id,
+        centerId,
         departmentId,
       },
       { signal }

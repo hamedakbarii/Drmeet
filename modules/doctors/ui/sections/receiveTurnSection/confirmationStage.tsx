@@ -45,13 +45,13 @@ export const ConfirmationStage = ({
 
   const onSubmit = async (values: z.infer<typeof ReceiveTurnSchema>) => {
     try {
-      if (!userInfo || User.Patient !== userInfo.userType) return;
+      if (!userInfo || !userInfo.userRoles.includes(User.Patient)) return;
 
       const res = await createReserveTime({
         doctorShiftId: values.shiftId,
         centerId: values.centerId,
         doctorTimeId: values.timeId,
-        patientId: userInfo.user.personalInfo.id,
+        patientId: userInfo.user.personalInfo.userId,
         date: values.date,
         description: values.description ?? undefined,
       });

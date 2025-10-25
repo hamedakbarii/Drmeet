@@ -67,7 +67,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
       values: Omit<z.infer<typeof AddDoctorTariffSchema>, "doctorId">,
       { signal }
     ) => {
-      if (!userInfo || User.Doctor !== userInfo.userType)
+      if (!userInfo ||  !userInfo.userRoles.includes(User.Doctor))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -77,7 +77,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
       const res = await editDoctorTariff(
         {
           id: doctorTariff.id,
-          doctorId: userInfo.user.personalInfo.id,
+          doctorId: userInfo.user.personalInfo.userId,
           servicesAvailableId: values.servicesAvailableId,
           percentagePayment: values.percentagePayment,
           price: +values.price,

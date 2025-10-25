@@ -45,8 +45,11 @@ export const AdminTable = (props: AdminTableProps) => {
   const haveSelect = props.haveSelect === true;
 
   const { onSubmit: handleToggle } = useAbortableCall(
-    async (id:number, { signal }) => {
-      if (!userInfo || ![User.Center, User.Admin].includes(userInfo.userType))
+    async (id: number, { signal }) => {
+      if (
+        !userInfo ||
+        !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
@@ -65,7 +68,7 @@ export const AdminTable = (props: AdminTableProps) => {
     }
   );
 
-  const handleSelect = (id:number, checked: boolean) => {
+  const handleSelect = (id: number, checked: boolean) => {
     if (!haveSelect) return;
 
     if (checked) {
@@ -157,7 +160,7 @@ export const AdminTable = (props: AdminTableProps) => {
   }, [insurancesList, props]);
 
   const isSelected = useCallback(
-    (id:number) => {
+    (id: number) => {
       if (!haveSelect) return false;
 
       if (!!isBaseInsurance)

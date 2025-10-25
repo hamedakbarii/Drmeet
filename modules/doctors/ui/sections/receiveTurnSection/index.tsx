@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 import { createReserveTime } from "@/modules/doctors/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { CenterStage } from "./centerStage";
 import { DateTimeStage } from "./dateTimeStage";
@@ -33,11 +34,12 @@ interface ReceiveTurnSectionProps {
 export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const form = useForm<z.infer<typeof ReceiveTurnSchema>>({
     defaultValues: {
       shiftId: 0,
       centerId: 0,
-      date: '',
+      date: "",
       patientId: undefined,
       description: null,
     },
@@ -49,26 +51,30 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   );
   const [finished, setFinished] = useState(false);
 
-  const renderStep = () => {
-    if (!userInfo) return null;
+  console.log(doctor);
 
-    if (!stage) {
-      switch (userInfo?.userType) {
-        case User.Center:
-          return (
-            <PatientSelectionStage
-              handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
-            />
-          );
-        case User.Patient:
-          return (
-            <CenterStage
-              doctor={doctor}
-              handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
-            />
-          );
-      }
-    }
+  const renderStep = () => {
+    // if (!workPlace || !workPlace.userType) return null;
+
+    // const { userType } = workPlace;
+
+    // if (!stage) {
+    //   switch (userType) {
+    //     case User.Center:
+    //       return (
+    //         <PatientSelectionStage
+    //           handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
+    //         />
+    //       );
+    //     case User.Patient:
+    //       return (
+    //         <CenterStage
+    //           doctor={doctor}
+    //           handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
+    //         />
+    //       );
+    //   }
+    // }
 
     switch (+stage) {
       case ReceiveTurnStage.Center_Stage:
@@ -101,15 +107,18 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
 
   const { onSubmit } = useAbortableCall(
     async (values: z.infer<typeof ReceiveTurnSchema>, { signal }) => {
-      if (!userInfo) return;
+      if (!workPlace || !workPlace.userType || !workPlace.centerId || !userInfo)
+        return;
 
       let body: ICreateReserveTimeBody | null = null;
+      const { userType, centerId } = workPlace;
+      const { personalInfo } = userInfo.user;
 
-      switch (userInfo.userType) {
+      switch (userType) {
         case User.Center: {
           body = {
             doctorShiftId: +values.shiftId,
-            centerId: userInfo.user.id,
+            centerId,
             doctorTimeId: +values.timeId,
             patientId: +values.patientId!,
             date: values.date,
@@ -122,7 +131,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
             doctorShiftId: +values.shiftId,
             centerId: +values.centerId,
             doctorTimeId: +values.timeId,
-            patientId: userInfo.user.personalInfo.id,
+            patientId: personalInfo.userId,
             date: values.date,
             description: values.description ?? undefined,
           };

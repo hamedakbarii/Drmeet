@@ -64,14 +64,14 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
       values: Omit<z.infer<typeof AddDoctorTariffSchema>, "doctorId">,
       { signal }
     ) => {
-      if (!userInfo || User.Doctor !== userInfo.userType)
+      if (!userInfo || !userInfo.userRoles.includes(User.Doctor))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
 
       const res = await createDoctorTariff(
         {
-          doctorId: userInfo.user.personalInfo.id,
+          doctorId: userInfo.user.personalInfo.userId,
           servicesAvailableId: values.servicesAvailableId,
           percentagePayment: +values.percentagePayment,
           price: +values.price,

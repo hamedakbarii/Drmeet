@@ -9,6 +9,7 @@ import {
 } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { User } from "@/constants/enums/user";
 import { Status } from "@/constants/enums/status";
@@ -28,6 +29,7 @@ const AvailableServicesProvider = ({
   children: React.ReactNode;
 }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
   const [isLoading, setIsLoading] = useState(false);
   const [availableServicesList, setAvailableServicesList] =
@@ -48,10 +50,17 @@ const AvailableServicesProvider = ({
 
   const getServicesByAdmin = async (reset?: boolean) => {
     try {
-      if (!userInfo || ![User.Admin, User.Center].includes(userInfo.userType))
+      if (
+        !workPlace ||
+        !workPlace.userType ||
+        !userInfo ||
+        !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
+
+      const { userType } = workPlace;
 
       setIsLoading(true);
       setSelectedAvailableService(null);
@@ -64,7 +73,7 @@ const AvailableServicesProvider = ({
         Title: reset ? undefined : !!title ? title : undefined,
         Status: reset
           ? true
-          : userInfo.userType === User.Center
+          : userType === User.Center
           ? true
           : status !== null
           ? !!status
@@ -84,10 +93,17 @@ const AvailableServicesProvider = ({
 
   const getServicesByCenter = async (reset?: boolean) => {
     try {
-      if (!userInfo || User.Center !== userInfo.userType)
+      if (
+        !workPlace ||
+        !workPlace.centerId ||
+        !userInfo ||
+        !userInfo.userRoles.includes(User.Center)
+      )
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
+
+      const { centerId } = workPlace;
 
       setIsLoading(true);
       setSelectedAvailableService(null);
@@ -97,7 +113,7 @@ const AvailableServicesProvider = ({
       }
 
       const data = await getCenterAvailableServices({
-        centerId:userInfo.user.id,
+        centerId,
         Title: reset ? undefined : !!title ? title : undefined,
         Status: reset ? true : status !== null ? !!status : undefined,
         PageNumber: pageNumber,
@@ -117,7 +133,7 @@ const AvailableServicesProvider = ({
 
   const getServiceById = async () => {
     try {
-      if (!userInfo || userInfo.userType !== User.Admin)
+      if (!workPlace || !userInfo || !userInfo.userRoles.includes(User.Admin))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );
