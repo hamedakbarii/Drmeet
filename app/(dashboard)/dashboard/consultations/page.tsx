@@ -1,11 +1,21 @@
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 
-import { ConsultationView } from "@/modules/dashboard/ui/view/consultationView";
+import { getUserType } from "@/app/_actions/getUserType";
+
+import { ConsultationsView } from "@/modules/dashboard/ui/view/consultationsView";
+
+import { User } from "@/constants/enums/user";
+
+interface CenterDoctorShiftPageProps {
+  params: Promise<{ doctorId: string }>;
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
-  title: "پروفایل - داشبورد",
-  description: "صفحه داشبورد پروفایل کاربر",
+  title: "پزشکان مرکز - خدمات",
+  description: "پروفایل کاربر - صفحه تعریف خدمات پزشکان مرکز",
   applicationName: "drMeet",
   openGraph: {
     images: ["/images/logo.png"],
@@ -15,9 +25,24 @@ export const metadata: Metadata = {
   },
 };
 
+const CenterDoctorShiftPage = async ({
+  params,
+}: CenterDoctorShiftPageProps) => {
+  const userType = await getUserType();
 
-const ConsultaionsPage = () => {
-  return <ConsultationView />
+  if (!userType) {
+    const referer = (await headers()).get("referer") || "/";
+    redirect(referer);
+  }
+
+  if (userType !== User.Center)
+    return (
+      <p className="flex justify-center items-center w-full h-11/12">
+        شما به این بخش دسترسی ندارید
+      </p>
+    );
+
+  return <ConsultationsView />;
 };
 
-export default ConsultaionsPage;
+export default CenterDoctorShiftPage;

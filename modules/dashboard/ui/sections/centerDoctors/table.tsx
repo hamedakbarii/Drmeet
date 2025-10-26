@@ -246,20 +246,6 @@ export const Table = () => {
         />
       ),
     },
-    // {
-    //   key: "shifts",
-    //   dataIndex: "shifts",
-    //   title: "شیفت",
-    //   width: 80,
-    //   render: (v, r) => (
-    //     <ShiftsButton
-    //       doctorId={r.id}
-    //       disabled={isDeletingShift}
-    //       shifts={v}
-    //       handleRemove={handleRemoveShift}
-    //     />
-    //   ),
-    // },
     {
       key: "services",
       dataIndex: "services",

@@ -86,6 +86,12 @@ import { IGetCenterGeneralInfosResponse } from "./models/IGetCenterGeneralInfosR
 import { IEditCenterDepartmentNameBody } from "./models/IEditCenterDepartmentNameBody";
 import { IGetDoctorVisitInfoParams } from "./models/IGetDoctorVisitInfoParams";
 import { IGetDoctorVisitInfoResponse } from "./models/IGetDoctorVisitInfoResponse";
+import { IGetDoctorConsultationsResponse } from "./models/IGetDoctorConsultationsResponse";
+import { IGetDoctorConsultationsParams } from "./models/IGetDoctorConsultationsParams";
+import { IGetDoctorConsultationsByIdResponse } from "./models/IGetDoctorConsultationsByIdResponse";
+import { ICreateDoctorConsultationBody } from "./models/ICreateDoctorConsultationBody";
+import { IEditDoctorConsultationBody } from "./models/IEditDoctorConsultationBody";
+import { IToggleDoctorConsulationBody } from "./models/IToggleDoctorConsulationBody";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -1705,6 +1711,144 @@ const getDoctorVisitInfo = async (
   }
 };
 
+const getDoctorConsulations = async (
+  params: IGetDoctorConsultationsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetDoctorConsultationsResponse>
+    >("DoctorOnlineConsultations/GetDoctorOnlineConsultations", {
+      ...config,
+      params,
+      headers: {
+        requiresAuth: true,
+      },
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_CONSULTATIONS", error);
+  }
+};
+
+const getDoctorConsulationById = async (
+  id: number,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetDoctorConsultationsByIdResponse>
+    >(`DoctorOnlineConsultations/GetDoctorOnlineConsultation/${id}`, {
+      ...config,
+      headers: {
+        requiresAuth: true,
+      },
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_CONSULTATION_BY_ID", error);
+  }
+};
+
+const createDoctorConsultation = async (
+  body: ICreateDoctorConsultationBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorOnlineConsultations/CreateDoctorOnlineConsultation",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_CONSULTATION_BY_ID", error);
+  }
+};
+
+const editDoctorConsultation = async (
+  body: IEditDoctorConsultationBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorOnlineConsultations/EditDoctorOnlineConsultation",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_CONSULTATION_BY_ID", error);
+  }
+};
+
+const deleteDoctorConsultation = async (
+  id: number,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `DoctorOnlineConsultations/DeleteDoctorOnlineConsultation/${id}`,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_CONSULTATION_BY_ID", error);
+  }
+};
+
+const toggleDoctorConsulation = async (
+  body: IToggleDoctorConsulationBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorOnlineConsultations/EditDoctorOnlineConsultation",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_CONSULTATION_BY_ID", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -1784,4 +1928,10 @@ export {
   getCenterGeneralInfos,
   getPatientGeneralInfos,
   getDoctorVisitInfo,
+  getDoctorConsulations,
+  getDoctorConsulationById,
+  createDoctorConsultation,
+  editDoctorConsultation,
+  deleteDoctorConsultation,
+  toggleDoctorConsulation,
 };

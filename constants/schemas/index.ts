@@ -12,6 +12,7 @@ import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { PictureTypes } from "../enums/pictureTypes";
 import { User } from "../enums/user";
 import { PatientTypes } from "../enums/patientTypes";
+import { ConsultationType } from "../enums/consulationType";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -893,6 +894,39 @@ const WorkPlaceSchema = z.object({
     .nullish(),
 });
 
+const AddConsultationSchema = z.object({
+  doctor: z
+    .number({
+      message: "پزشک را انتخاب کنید",
+    })
+    .min(1, "پزشک را انتخاب کنید")
+    .default(0),
+  servicesAvailable: z
+    .number({
+      message: "خدمت را انتخاب کنید",
+    })
+    .min(1, "خدمت را انتخاب کنید")
+    .default(0),
+  price: z
+    .number({
+      message: "مبلغ را وارد کنید",
+    })
+    .min(1, "مبلغ را وارد کنید")
+    .default(0),
+  percentagePayment: z
+    .number({
+      message: "درصد پرداخت را وارد کنید",
+    })
+    .min(1, "درصد پرداخت را وارد کنید")
+    .max(100, "حداکثر درصد پرداخت صد می‌باشد")
+    .default(0),
+  consultationType: z
+    .nativeEnum(ConsultationType, {
+      message: "نوع مشاوره را مشخص کنید",
+    })
+    .default(ConsultationType.Text),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -927,4 +961,5 @@ export {
   AddDoctorToCenterSchema,
   EditDoctorToCenterSchema,
   WorkPlaceSchema,
+  AddConsultationSchema,
 };

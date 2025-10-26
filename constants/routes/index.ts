@@ -133,6 +133,11 @@ const DashboardRoutes: Record<User, SidebarItemProps[]> = {
       icon: ICONS.Departments,
     },
     {
+      href: "/dashboard/consultations",
+      label: "مشاوره",
+      icon: ICONS.Consultation,
+    },
+    {
       href: "/dashboard/edit-profile",
       label: "پروفایل",
       icon: ICONS.User,
@@ -174,6 +179,7 @@ const privateRoutes: Record<User, string[]> = {
     "/dashboard/center-departments/*",
     "/dashboard/edit-profile/*",
     "/receive-turn/*",
+    "/dashboard/consultations/*",
   ],
   [User.Patient]: [
     "/dashboard",
