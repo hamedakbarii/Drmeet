@@ -30,7 +30,8 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     {
       id: 3,
       label: "مدرک تحصیلی",
-      value: doctor.degree || "مشخص نشده",
+      // value: doctor.degree || "مشخص نشده",
+      value: "مشخص نشده",
       icon: ICONS.Knowledge,
     },
     {
@@ -153,7 +154,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               <p>{s.title}</p>
               <p>{s.score.toLocaleString("fa-IR")}%</p>
             </div>
-            <Bar value={s.score} />
+            <Bar value={s.score} variant="success" />
           </div>
         ))}
       </div>

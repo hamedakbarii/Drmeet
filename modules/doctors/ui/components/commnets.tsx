@@ -1,15 +1,14 @@
-import Link from "next/link";
-import Image from "next/image";
+"use client";
 
-import { getLoggedInUserServer } from "@/app/_actions/getLoggedInUserServer";
+import { useEffect, useState } from "react";
 
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { useInView } from "@/hooks/useInView";
+import { getDoctorComments } from "@/common/services";
 
-import { CommentAction } from "./commentAction";
 import { AddDoctorComment } from "./addDoctorComment";
 
-import { doctorComments } from "@/constants/fakeData";
-import { ICONS } from "@/constants/icons";
+import { IGetDoctorCommentsResponse } from "@/common/services/models/IGetDoctorCommentsResponse";
+import CommentItem from "./commentItem";
 
 interface CommnetsProps {
   doctorId: number;
@@ -17,16 +16,42 @@ interface CommnetsProps {
   headerSubtitle?: string;
 }
 
-export const Commnets = async ({
+export const Commnets = ({
   doctorId,
   headerTitle,
   headerSubtitle,
 }: CommnetsProps) => {
-  const userToken = await getLoggedInUserServer();
-  const commnets = doctorComments.filter((c) => c.doctorId === +doctorId);
+  const [comments, setComments] = useState<IGetDoctorCommentsResponse | null>(
+    null
+  );
+  const [pageNumber, setPageNumber] = useState(1);
+  const [ref, inView] = useInView<HTMLDivElement>({
+    threshold: 0.1,
+  });
+
+  const getComments = async () => {
+    try {
+      const data = await getDoctorComments({
+        DoctorId: doctorId,
+        PageNumber: pageNumber,
+        PageSize: 10,
+      });
+      if (!data) return;
+
+      setComments(data);
+    } catch (error) {
+      console.log("ERROR_IN_GETTING_DOCTORS_COMMENTS", error);
+    }
+  };
+
+  useEffect(() => {
+    if (inView && !comments) {
+      getComments();
+    }
+  }, [inView, comments]);
 
   return (
-    <div className="space-y-4">
+    <div ref={ref} className="space-y-4">
       <div className="relative space-y-1 z-0">
         {/* {!userToken && (
           <div className="absolute size-full z-10 bg-white/30 backdrop-blur-xs flex flex-col items-center justify-center gap-10">
@@ -51,48 +76,14 @@ export const Commnets = async ({
         {headerTitle && <p className="text-gray-400 pr-2">{headerSubtitle}</p>}
 
         <div className="px-2">
-          <AddDoctorComment doctorId={doctorId} />
+          <AddDoctorComment doctorId={doctorId} revalidateFn={getComments} />
         </div>
       </div>
 
       <div className="space-y-4">
-        {commnets.map((c) => (
-          <div
-            key={c.id}
-            className="rounded-xl bg-gray-100 text-gray-600 text-justify px-7 py-5 space-y-4"
-          >
-            <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0">
-              <div className="flex gap-2">
-                <Image
-                  src={c.user.picture}
-                  alt="userPic"
-                  width={40}
-                  height={40}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
-                />
-                <div className="text-sm">
-                  <p className="text-slate-700">{`${c.user.firstName} ${c.user.lastName}`}</p>
-                  <p className="text-gray-400">
-                    {new Date(c.createDate).toLocaleDateString("fa-IR")}
-                  </p>
-                </div>
-              </div>
-
-              {c.isPositive ? (
-                <p className="text-base text-green-600">
-                  <ICONS.ThumbsUp className="size-4 inline-block ml-1" />
-                  پزشک را توضیه میکنم
-                </p>
-              ) : (
-                <p className="text-base text-rose-600">
-                  <ICONS.ThumbsDown className="size-4 inline-block ml-1" />
-                  پزشک را توصیه نمیکنم
-                </p>
-              )}
-            </div>
-            <p className="text-justify text-slate-700">{c.comment}</p>
-            <CommentAction commentId={c.id} isLiked={c.isLiked} user={c.user} />
-          </div>
+        <p className="font-semibold text-slate-700">نظرات</p>
+        {comments?.list.map((c) => (
+          <CommentItem item={c} key={c.comment.id} />
         ))}
       </div>
     </div>

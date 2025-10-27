@@ -14,20 +14,22 @@ import { IGetDoctorNearestReserveTimeResponse } from "./models/IGetDoctorNearest
 import { IGetDoctorAvailableReserveTimesParams } from "./models/IGetDoctorAvailableReserveTimesParams";
 import { IGetDoctorAvailableReserveTimesResponse } from "./models/IGetDoctorAvailableReserveTimesResponse";
 import { ICreateReserveTimeBody } from "./models/ICreateReserveTimeBody";
-import { ICreateDoctorCommentBody } from "./models/ICreateDoctorCommentBody";
 
 const getDoctors = async (
   params: IGetDoctorsParams,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
-    const res = await customAxios.get<IResBase<IGetDoctorsResponse>>("doctor", {
-      ...config,
-      params,
-      paramsSerializer: {
-        indexes: null,
-      },
-    });
+    const res = await customAxios.get<IResBase<IGetDoctorsResponse>>(
+      "doctor/GetByCenterType",
+      {
+        ...config,
+        params,
+        paramsSerializer: {
+          indexes: null,
+        },
+      }
+    );
 
     return res.data;
   } catch (error) {
@@ -63,7 +65,7 @@ const getDoctorsSelectList = async (
   }
 };
 
-const getDoctorById = async (id:number) => {
+const getDoctorById = async (id: number) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorByIdResponse>>(
       `doctor/${id}/Profile`
@@ -181,29 +183,6 @@ const createReserveTime = async (
   }
 };
 
-const createDoctorComment = async (
-  body: ICreateDoctorCommentBody,
-  config?: AxiosRequestConfig<any>
-) => {
-  try {
-    const res = await customAxios.post<IResBase<null>>(
-      "DoctorsComment/CreateCommentDoctor",
-      body,
-      {
-        ...config,
-        headers: {
-          requiresAuth: true,
-        },
-      }
-    );
-    if (!res || !res.data) return;
-
-    return res.data;
-  } catch (error) {
-    console.log("ERROR_IN_CREATING_DOCTOR_COMMENT", error);
-  }
-};
-
 export {
   getDoctors,
   getDoctorFilters,
@@ -215,5 +194,4 @@ export {
   getDoctorNearestReserveTime,
   getDoctorAvailableReserveTimes,
   createReserveTime,
-  createDoctorComment,
 };

@@ -5,9 +5,11 @@ import { getDoctorFilters } from "@/modules/doctors/services";
 
 import { DoctorsView } from "@/modules/doctors/ui/view/doctorsView";
 import { FilterSectionSkeleton } from "@/modules/doctors/ui/sections/doctorsSections/filterSection";
+import { CenterTypes } from "@/constants/enums/centerTypes";
 
 interface DoctorPageProps {
   searchParams: Promise<{
+    centerType?: string;
     name?: string;
     expertiseId?: string;
     workDays?: string;
@@ -39,8 +41,6 @@ const DoctorsPage = async ({ searchParams }: DoctorPageProps) => {
   const params = await searchParams;
 
   const filtersPromise = getDoctorFilters();
-
-  if (!filtersPromise) return null;
 
   return (
     <Suspense key="doctor-filters-loading" fallback={<FilterSectionSkeleton />}>

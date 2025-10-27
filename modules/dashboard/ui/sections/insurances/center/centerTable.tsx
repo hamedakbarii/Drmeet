@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
 
-import { toggleInsuranceStatus } from "@/modules/dashboard/services";
+import { toggleCenterInsuranceStatus } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -12,16 +12,16 @@ import { ToggleButton } from "@/common/ui/toggleButton";
 import { BadgeUI } from "@/common/ui/badgeUI";
 import MuiTable from "@/common/ui/table/muiTable";
 
-import {
-  ICenterInsuranceContracts,
-  useCenterInsurancesCtx,
-} from "../../../context/insurances";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { useCenterInsurancesCtx } from "../../../context/insurances";
 
+import { ICenterInsuranceContracts } from "../../../context/insurances";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums/user";
 
 export const CenterTable = () => {
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { isLoading, centerInsurancesList, pageNumber },
@@ -32,6 +32,8 @@ export const CenterTable = () => {
   const { onSubmit: handleToggle } = useAbortableCall(
     async (id: number, { signal }) => {
       if (
+        !workPlace ||
+        !workPlace.centerId ||
         !userInfo ||
         !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
       )
@@ -39,7 +41,14 @@ export const CenterTable = () => {
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
         );
 
-      const res = await toggleInsuranceStatus(id, { signal });
+      const { centerId } = workPlace;
+      const res = await toggleCenterInsuranceStatus(
+        {
+          centerId,
+          insurancesId: id,
+        },
+        { signal }
+      );
       if (!res) return;
 
       const { message } = res;

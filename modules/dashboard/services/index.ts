@@ -92,6 +92,8 @@ import { IGetDoctorConsultationsByIdResponse } from "./models/IGetDoctorConsulta
 import { ICreateDoctorConsultationBody } from "./models/ICreateDoctorConsultationBody";
 import { IEditDoctorConsultationBody } from "./models/IEditDoctorConsultationBody";
 import { IToggleDoctorConsulationBody } from "./models/IToggleDoctorConsulationBody";
+import { IToggleBlogCommentStatusBody } from "./models/IToggleBlogCommentStatusBody";
+import { IToggleCenterInsuranceStatusBody } from "./models/IToggleCenterInsuranceStatusBody";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -931,6 +933,29 @@ const toggleInsuranceStatus = async (
   try {
     const res = await customAxios.get<IResBase<null>>(
       `Insurances/InsuranceToggle/${id}`,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_TOGGLING_INSURANCE_STATUS");
+  }
+};
+
+const toggleCenterInsuranceStatus = async (
+  body: IToggleCenterInsuranceStatusBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      `Center/Update/ToggleCenterInsurances`,
+      body,
       {
         ...config,
         headers: {
@@ -1849,6 +1874,29 @@ const toggleDoctorConsulation = async (
   }
 };
 
+const toggleBlogCommentStatus = async (
+  body: IToggleBlogCommentStatusBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "BlogsComment/UpdateStatusCommentBlog",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_BLOG_COMMENT", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -1890,6 +1938,7 @@ export {
   editInsurance,
   deleteInsurance,
   toggleInsuranceStatus,
+  toggleCenterInsuranceStatus,
   getExpertises,
   getExpertiseById,
   createExpertise,
@@ -1934,4 +1983,5 @@ export {
   editDoctorConsultation,
   deleteDoctorConsultation,
   toggleDoctorConsulation,
+  toggleBlogCommentStatus,
 };

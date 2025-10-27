@@ -10,6 +10,7 @@ import { IResBase } from "@/config/interceptor";
 interface DoctorsViewProps {
   filtersPromise: Promise<IResBase<IGetDoctorsFiltersResponse> | undefined>;
   searchParams: {
+    centerType?: string;
     name?: string;
     expertiseId?: string;
     workDays?: string;
@@ -33,7 +34,6 @@ export const DoctorsView = ({
 
   const { data: filters } = filterResponse;
 
-  console.log({ filters });
   return (
     <div className="h-full flex items-start justify-start gap-3 z-10 px-4">
       {/* Filter Section */}

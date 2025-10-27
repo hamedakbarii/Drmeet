@@ -13,6 +13,7 @@ import { PictureTypes } from "../enums/pictureTypes";
 import { User } from "../enums/user";
 import { PatientTypes } from "../enums/patientTypes";
 import { ConsultationType } from "../enums/consulationType";
+import { min } from "lodash";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -41,6 +42,26 @@ const CreateCommentSchema = z.object({
     })
     .max(100, `موضوع شما نباید بیشتر از ${toPersianDigits(100)} حرف باشد`),
   score: z
+    .number({
+      message: "امتیاز خود را وارد ثبت کنید",
+    })
+    .max(5, `امتیاز نمی‌‌تواند بیشتر از ${toPersianDigits(5)} باشد`),
+  behaviorScore: z
+    .number({
+      message: "امتیاز خود را وارد ثبت کنید",
+    })
+    .max(5, `امتیاز نمی‌‌تواند بیشتر از ${toPersianDigits(5)} باشد`),
+  economicEfficiencyScore: z
+    .number({
+      message: "امتیاز خود را وارد ثبت کنید",
+    })
+    .max(5, `امتیاز نمی‌‌تواند بیشتر از ${toPersianDigits(5)} باشد`),
+  recoveryScore: z
+    .number({
+      message: "امتیاز خود را وارد ثبت کنید",
+    })
+    .max(5, `امتیاز نمی‌‌تواند بیشتر از ${toPersianDigits(5)} باشد`),
+  treatmentQualityScore: z
     .number({
       message: "امتیاز خود را وارد ثبت کنید",
     })
@@ -927,6 +948,27 @@ const AddConsultationSchema = z.object({
     .default(ConsultationType.Text),
 });
 
+const CreateBlogCommentSchema = z.object({
+  subject: z
+    .string({
+      message: "عوضوع را وارد کنید",
+    })
+    .min(1, "عوضوع را وارد کنید")
+    .default(""),
+  text: z
+    .string({
+      message: "متن را وارد کنید",
+    })
+    .min(1, "متن را وارد کنید")
+    .default(""),
+  score: z
+    .number({
+      message: "امتیاز را وارد کنید",
+    })
+    .min(1, "امتیاز را وارد کنید")
+    .default(0),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -962,4 +1004,5 @@ export {
   EditDoctorToCenterSchema,
   WorkPlaceSchema,
   AddConsultationSchema,
+  CreateBlogCommentSchema,
 };

@@ -12,9 +12,11 @@ import { Doctors } from "./listSection";
 
 import { IGender } from "@/constants/enums/gender";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
+import { CenterTypes } from "@/constants/enums/centerTypes";
 
 interface DoctorsListProps {
   searchParams: {
+    centerType?: string;
     name?: string;
     expertiseId?: string;
     workDays?: string;
@@ -30,6 +32,7 @@ interface DoctorsListProps {
 
 export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
   const {
+    centerType,
     name,
     cityId,
     expertiseId,
@@ -47,10 +50,11 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
     async ({ signal }) => {
       const res = await getDoctors(
         {
+          CenterType: centerType ? (+centerType as CenterTypes) : undefined,
           Name: name,
-          ProvinceId: provinceId,
-          CityId: cityId,
-          ExpertiseId: expertiseId,
+          ProvinceId: provinceId ? +provinceId : undefined,
+          CityId: cityId ? +cityId : undefined,
+          ExpertiseId: expertiseId ? +expertiseId : undefined,
           Gender: gender ? (+gender as IGender) : undefined,
           Score: score ? +score : undefined,
           ServiceId: serviceId ? +serviceId : undefined,

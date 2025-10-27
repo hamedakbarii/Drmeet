@@ -21,6 +21,14 @@ import { IGetCenterBlogsParams } from "./models/IGetCenterBlogsParams";
 import { IGetCenterBlogsResponse } from "./models/IGetCenterBlogsResponse";
 import { IGetPatientSelectListParams } from "./models/IGetPatientSelectListParams";
 import { IGetPatientSelectListResponse } from "./models/IGetPatientSelectListResponse";
+import { ICreateBlogCommentBody } from "./models/ICreateBlogCommentBody";
+import { IEditBlogCommentBody } from "./models/IEditBlogCommentBody";
+import { IDeleteBlogCommentBody } from "./models/IDeleteBlogCommentBody";
+import { ICreateDoctorCommentBody } from "./models/ICreateDoctorCommentBody";
+import { IEditDoctorCommentBody } from "./models/IEditDoctorCommentBody";
+import { IDeleteDoctorCommentBody } from "./models/IDeleteDoctorCommentBody";
+import { IGetDoctorCommentsParams } from "./models/IGetDoctorCommentsParams";
+import { IGetDoctorCommentsResponse } from "./models/IGetDoctorCommentsResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -253,6 +261,169 @@ const getPatientSelectList = async (
   }
 };
 
+const createBlogComment = async (
+  body: ICreateBlogCommentBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "BlogsComment/CreateCommentBlog",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_BLOG_COMMENT", error);
+  }
+};
+
+const editBlogComment = async (
+  body: IEditBlogCommentBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "BlogsComment/UpdateCommentBlog",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_BLOG_COMMENT", error);
+  }
+};
+
+const deleteBlogComment = async (
+  body: IDeleteBlogCommentBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "BlogsComment/DeleteCommentBlog",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_BLOG_COMMENT", error);
+  }
+};
+
+const getDoctorComments = async (
+  params: IGetDoctorCommentsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetDoctorCommentsResponse>>(
+      "DoctorsComment/GetCommentsDoctorId",
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_COMMENTS", error);
+  }
+};
+
+const createDoctorComment = async (
+  body: ICreateDoctorCommentBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorsComment/CreateCommentDoctor",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_COMMENT", error);
+  }
+};
+
+const editDoctorComment = async (
+  body: IEditDoctorCommentBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorsComment/UpdateCommentDoctor",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_COMMENT", error);
+  }
+};
+
+const deleteDoctorComment = async (
+  body: IDeleteDoctorCommentBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorsComment/DeleteCommentDoctor",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_DOCTOR_COMMENT", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -267,4 +438,11 @@ export {
   updateDoctorRate,
   getCenterDoctors,
   getPatientSelectList,
+  createBlogComment,
+  editBlogComment,
+  deleteBlogComment,
+  getDoctorComments,
+  createDoctorComment,
+  editDoctorComment,
+  deleteDoctorComment,
 };
