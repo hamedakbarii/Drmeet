@@ -36,5 +36,11 @@ export const AddCenterComment = ({ centerId }: AddCenterCommentProps) => {
     return true;
   };
 
-  return <AddComment submitLabel="ثبت نظر" apiCall={handleAddCenterComment} />;
+  return (
+    <AddComment<typeof CreateCommentSchema>
+      commentSchema={CreateCommentSchema}
+      submitLabel="ثبت نظر"
+      apiCall={handleAddCenterComment}
+    />
+  );
 };

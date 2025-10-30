@@ -8,72 +8,81 @@ import { FormLabel } from "@mui/material";
 import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-
 import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
 import { Stars } from "@/common/ui/stars";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
-import { CreateCommentSchema } from "@/constants/schemas";
 
-interface AddCommentProps {
+interface AddCommentProps<T extends z.ZodTypeAny> {
+  commentSchema: T;
+  defaultValues?: Partial<z.infer<T>>;
   submitLabel?: string;
   cancelLabel?: string;
-  apiCall: (
-    comment: z.infer<typeof CreateCommentSchema>,
-    signal: AbortSignal
-  ) => Promise<boolean>;
+  apiCall: (comment: z.infer<T>, signal: AbortSignal) => Promise<boolean>;
   handleClose?: () => void;
 }
 
-export const AddComment = ({
+export const AddComment = <T extends z.ZodTypeAny>({
+  commentSchema,
+  defaultValues,
   submitLabel,
   cancelLabel,
   apiCall,
   handleClose,
-}: AddCommentProps) => {
+}: AddCommentProps<T>) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+
+  const form = useForm<z.infer<T>>({
+    resolver: zodResolver(commentSchema),
+    defaultValues: (() => {
+      // provide a strongly typed fallback for known fields
+      const baseDefaults: Record<string, unknown> = {
+        subject: "",
+        text: "",
+        score: 0,
+      };
+
+      return {
+        ...baseDefaults,
+        ...defaultValues,
+      } as z.infer<T>;
+    })(),
+  });
+
   const {
     control,
     formState: { errors },
     handleSubmit,
     reset,
-  } = useForm<z.infer<typeof CreateCommentSchema>>({
-    defaultValues: {
-      subject: "",
-      text: "",
-      score: 0,
-    },
-    resolver: zodResolver(CreateCommentSchema),
-  });
+  } = form;
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof CreateCommentSchema>, { signal }) => {
+    async (values: z.infer<T>, { signal }) => {
       if (!userInfo) {
         toast.error("برای ثبت نظر ابتدا باید وارد شوید");
-
         return;
       }
 
       const isSuccess = await apiCall(values, signal);
-
       return isSuccess;
     },
     () => {
       reset();
-      if (handleClose) handleClose();
+      handleClose?.();
     },
     (error) => console.log("ERROR_IN_SUBMITTING_COMMENT", error)
   );
 
+  // TODO: Remove any and put actual type
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full my-2">
       <div className="w-full space-y-4">
         <div className="w-full flex flex-col md:flex-row items-center justify-between">
           <div className="space-y-1 w-4/6">
             <Controller
-              name="subject"
+              name={"subject" as any}
               control={control}
               render={({ field }) => (
                 <TextFieldUI
@@ -85,7 +94,7 @@ export const AddComment = ({
               )}
             />
             <ErrorMessage
-              name="subject"
+              name={"subject" as any}
               errors={errors}
               render={({ message }) => (
                 <p className="text-rose-500 text-sm">{message}</p>
@@ -95,14 +104,14 @@ export const AddComment = ({
           <div className="space-y-1 w-2/6 flex flex-col items-center">
             <FormLabel>میزان رضایت</FormLabel>
             <Controller
-              name="score"
+              name={"score" as any}
               control={control}
               render={({ field }) => (
                 <Stars {...field} disabled={isPending} className="space-x-3" />
               )}
             />
             <ErrorMessage
-              name="score"
+              name={"score" as any}
               errors={errors}
               render={({ message }) => (
                 <p className="text-rose-500 text-sm">{message}</p>
@@ -110,9 +119,10 @@ export const AddComment = ({
             />
           </div>
         </div>
+
         <div className="space-y-1">
           <Controller
-            name="text"
+            name={"text" as any}
             control={control}
             render={({ field }) => (
               <TextFieldUI
@@ -126,13 +136,14 @@ export const AddComment = ({
             )}
           />
           <ErrorMessage
-            name="text"
+            name={"text" as any}
             errors={errors}
             render={({ message }) => (
               <p className="text-rose-500 text-sm">{message}</p>
             )}
           />
         </div>
+
         <div className="flex items-center justify-end gap-2 mt-7">
           <ButtonUI
             disabled={isPending}
@@ -142,6 +153,7 @@ export const AddComment = ({
             <ICONS.Send className="size-5.5 ml-2" />
             {submitLabel ?? "ثبت"}
           </ButtonUI>
+
           {handleClose && (
             <ButtonUI
               disabled={isPending}

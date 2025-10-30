@@ -95,10 +95,12 @@ export const CenterRegisterForm = () => {
       if (!userInfoRes || !userInfoRes.data) return;
 
       const userInfo = userInfoRes.data;
+      const centerInfo = userInfo.user.centersInfo || [];
 
       const workPlace = {
-        centerId: 1,
-        departmentId: 1,
+        centerId: centerInfo[0].id,
+        departmentId: null,
+        centerType: centerInfo[0].type,
         userType: User.Center,
       };
 

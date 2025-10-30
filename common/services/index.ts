@@ -29,6 +29,8 @@ import { IEditDoctorCommentBody } from "./models/IEditDoctorCommentBody";
 import { IDeleteDoctorCommentBody } from "./models/IDeleteDoctorCommentBody";
 import { IGetDoctorCommentsParams } from "./models/IGetDoctorCommentsParams";
 import { IGetDoctorCommentsResponse } from "./models/IGetDoctorCommentsResponse";
+import { IGetBlogCommentsParams } from "./models/IGetBlogCommentsParams";
+import { IGetBlogCommentsResponse } from "./models/IGetBlogCommentsResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -65,8 +67,10 @@ const getCenters = async (
       ...config,
       params,
     });
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+    return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_CENTERS", error);
   }
@@ -261,6 +265,28 @@ const getPatientSelectList = async (
   }
 };
 
+const getBlogComments = async (
+  params: IGetBlogCommentsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetBlogCommentsResponse>>(
+      "BlogsComment/GetBlogComment",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BLOG_COMMENTS", error);
+  }
+};
+
 const createBlogComment = async (
   body: ICreateBlogCommentBody,
   config?: AxiosRequestConfig<any>
@@ -340,9 +366,6 @@ const getDoctorComments = async (
       {
         ...config,
         params,
-        headers: {
-          requiresAuth: true,
-        },
       }
     );
     if (!res || !res.data) return;
@@ -438,6 +461,7 @@ export {
   updateDoctorRate,
   getCenterDoctors,
   getPatientSelectList,
+  getBlogComments,
   createBlogComment,
   editBlogComment,
   deleteBlogComment,

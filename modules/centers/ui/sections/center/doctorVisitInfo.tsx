@@ -1,21 +1,20 @@
-import moment from "jalali-moment";
 import { Link } from "@mui/material";
 
 import { toJalaliDate } from "@/lib/toJalaliDate";
 import { getDoctorVisitInfo } from "@/modules/dashboard/services";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { CalendarUI } from "@/common/ui/calendarUI";
 
+import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
 import DoctorDepartmentsButton from "./doctorDepartmentsButton";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
-import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
+import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
+import Image from "next/image";
 
 interface DoctorVisitInfoProps {
   centerId: number;
-  doctorId: string;
-  departments: IGetCenterByIdResponse["centerDoctors"][number]["departmentsInfo"];
+  selectedDoctor?: NonNullable<IGetCenterByIdResponse["centerDoctors"]>[number];
   departmentId?: string;
 }
 
@@ -23,26 +22,50 @@ const VISIT_INFO_DAYS_COUNT = 30;
 
 export const DoctorVisitInfo = async ({
   centerId,
-  doctorId,
-  departments,
+  selectedDoctor,
   departmentId,
 }: DoctorVisitInfoProps) => {
+  if (!selectedDoctor) return null;
+
+  const { id: doctorId, fullName, picture, departmentsInfo } = selectedDoctor;
+
   if (!departmentId)
     return (
       <div className="space-y-5">
-        <h3 className="text-lg text-slate-700 font-semibold text-center">
-          بخش
-        </h3>
-        <DoctorDepartmentsButton
-          activeDepartment={departmentId}
-          departments={departments}
-        />
+        <div className="space-y-5">
+          <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
+            بخش
+          </h3>
+          <DoctorDepartmentsButton
+            activeDepartment={departmentId}
+            departments={departmentsInfo}
+          />
+        </div>
+        <div className="relative w-full flex flex-1 justify-center items-center gap-3 border border-gray-200 rounded-sm p-2">
+          <p className="text-sm absolute -right-12 top-1/2 -translate-1/2">
+            پزشک انتخاب شده :
+          </p>
+          <div className="flex items-center justify-center gap-2">
+            <div className="relative size-10">
+              <Image
+                src={
+                  picture
+                    ? "data:image/png;base64," + picture
+                    : "/images/noProfile.png"
+                }
+                alt={fullName}
+                fill
+              />
+            </div>
+            <p>{`دکتر ${fullName}`}</p>
+          </div>
+        </div>
       </div>
     );
 
   const visitInfo = await getDoctorVisitInfo({
     CenterId: centerId,
-    DoctorId: +doctorId,
+    DoctorId: doctorId,
     DepartmentId: +departmentId,
     NextDay: VISIT_INFO_DAYS_COUNT,
   });
@@ -54,47 +77,58 @@ export const DoctorVisitInfo = async ({
   return (
     <div className="space-y-5">
       <div className="space-y-5">
-        <h3 className="text-lg text-slate-700 font-semibold text-center">
+        <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
           بخش
         </h3>
         <DoctorDepartmentsButton
           activeDepartment={departmentId}
-          departments={departments}
+          departments={departmentsInfo}
         />
       </div>
 
-      <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
-        <p className="text-lg text-gray-500">نزدیک ترین نوبت برای مراجعه</p>
-        {appointmentDate && (
-          <h1 className="text-2xl font-semibold">{`${
-            appointmentDate.dayName
-          } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
-            appointmentDate.monthName
-          } ${appointmentDate.year} - ${appointmentDate.hour}:${
-            appointmentDate.minute
-          }`}</h1>
-        )}
-        <p className="text-lg text-gray-700">
-          {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
-            "fa-IR"
-          )} دقیقه`}
+      <div className="relative w-full flex flex-1 justify-center items-center gap-3 border border-gray-200 rounded-sm p-2">
+        <p className="text-sm absolute -right-12 top-1/2 -translate-1/2">
+          پزشک انتخاب شده :
         </p>
+        <div className="flex items-center justify-center gap-2">
+          <div className="relative size-10">
+            <Image
+              src={
+                picture
+                  ? "data:image/png;base64," + picture
+                  : "/images/noProfile.png"
+              }
+              alt={fullName}
+              fill
+            />
+          </div>
+          <p>{`دکتر ${fullName}`}</p>
+        </div>
+      </div>
+
+      <div className="rounded-xl bg-gray-100 text-center flex items-center justify-between py-3 px-6">
+        <div className="space-y-2">
+          <p className="text-sm text-gray-500">نزدیک ترین نوبت برای مراجعه</p>
+          {appointmentDate && (
+            <h1 className="text-lg font-semibold">{`${
+              appointmentDate.dayName
+            } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
+              appointmentDate.monthName
+            } ${appointmentDate.year} - ${appointmentDate.hour}:${
+              appointmentDate.minute
+            }`}</h1>
+          )}
+          <p className="text-sm text-gray-700">
+            {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
+              "fa-IR"
+            )} دقیقه`}
+          </p>
+        </div>
 
         <ReserveTime doctorId={+doctorId} />
       </div>
-      <div className="flex flex-col items-center justify-center">
-        <h3 className="text-lg text-slate-700 font-semibold text-center">
-          شیفت های پزشک
-        </h3>
-        <CalendarUI
-          value={null}
-          highLightedDays={visitInfo?.shifts.map((s) =>
-            moment(s.date, "YYYY-MM-DD").locale("fa").format("YYYY-MM-DD")
-          )}
-        />
-      </div>
-      <div className="rounded-xl px-14 py-10 bg-gray-100 text-center space-y-2">
-        <div className="text-lg text-gray-500 flex items-center justify-between">
+      <div className="rounded-xl bg-gray-100 text-center space-y-2 flex items-center justify-between py-3 px-6">
+        <div className="text-base text-gray-500 flex items-center justify-between gap-2">
           <h3>مبلغ مشاوره متنی</h3>
           <p className="font-semibold text-slate-700">
             {`${visitInfo?.textConsulation.price.toLocaleString("fa")} ريال`}
@@ -102,22 +136,22 @@ export const DoctorVisitInfo = async ({
         </div>
         {visitInfo?.textConsulation?.isAvailable ? (
           <Link href={`/chat/${doctorId}`}>
-            <ButtonUI className="!bg-sky-600 hover:!bg-sky-500 !text-sm !p-3 !rounded-xl !mt-5">
+            <ButtonUI className="!bg-sky-600 hover:!bg-sky-500 !text-sm !p-2.5 !rounded-xl">
               مشاوره متنی
             </ButtonUI>
           </Link>
         ) : (
-          <ButtonUI
+          <button
             disabled
-            className="!bg-sky-600 hover:!bg-sky-500 disabled:!bg-sky-600/30 !cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
+            className="!bg-sky-600 hover:!bg-sky-500 disabled:text-gray-100/70 disabled:!bg-sky-600/30 !cursor-not-allowed !text-sm !p-2.5 !rounded-xl"
           >
             مشاوره متنی
-          </ButtonUI>
+          </button>
         )}
       </div>
       {visitInfo?.callConsulation && (
-        <div className="rounded-xl px-14 py-10 bg-gray-100 text-center space-y-2">
-          <div className="text-lg text-gray-500 flex items-center justify-between">
+        <div className="rounded-xl bg-gray-100 text-center space-y-2 flex items-center justify-between py-3 px-6">
+          <div className="text-base text-gray-500 flex items-center justify-between gap-2">
             <h3>مبلغ مشاوره تلفنی</h3>
             <p className="font-semibold text-slate-700">
               {visitInfo.callConsulation
@@ -129,17 +163,17 @@ export const DoctorVisitInfo = async ({
           </div>
           {visitInfo.callConsulation?.isAvailable ? (
             <Link href={`/chat/${doctorId}`}>
-              <ButtonUI className="!bg-pink-600 hover:!bg-pink-500 !text-sm !p-3 !rounded-xl !mt-5">
+              <ButtonUI className="!bg-pink-600 hover:!bg-pink-500 !text-sm !p-2.5 !rounded-xl">
                 مشاوره تلفنی
               </ButtonUI>
             </Link>
           ) : (
-            <ButtonUI
+            <button
               disabled
-              className="!bg-pink-600 hover:!bg-pink-500 disabled:!bg-pink-600/30 disabled:!cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
+              className="!bg-pink-600 hover:!bg-pink-500 disabled:text-gray-100/70 disabled:!bg-pink-600/30 disabled:!cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
             >
               مشاوره تلفنی
-            </ButtonUI>
+            </button>
           )}
         </div>
       )}

@@ -196,6 +196,7 @@ export const DashboardHeader = () => {
           centerId={workPlace?.centerId}
           departmentId={workPlace?.departmentId}
           userType={workPlace?.userType}
+          centerType={workPlace?.centerType}
           onClose={() =>
             setMenuItemsState((prev) => ({ ...prev, workPlace: false }))
           }

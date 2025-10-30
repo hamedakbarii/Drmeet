@@ -21,11 +21,13 @@ import { IUserLabel, User, UserLabel } from "@/constants/enums/user";
 import { WorkPlaceSchema } from "@/constants/schemas";
 import { IGetUserDetailResponse } from "../services/models/IGetUserDetailResponse";
 import { ICONS } from "@/constants/icons";
+import { CenterTypes } from "@/constants/enums/centerTypes";
 
 interface WorkPlaceModalProps {
   redirect?: boolean;
   userType?: User | null;
   centerId?: number | null;
+  centerType?: CenterTypes | null;
   departmentId?: number | null;
   onClose: () => void;
 }
@@ -34,6 +36,7 @@ export const WorkPlaceModal = ({
   redirect,
   userType,
   centerId,
+  centerType,
   departmentId,
   onClose,
 }: WorkPlaceModalProps) => {
@@ -59,7 +62,7 @@ export const WorkPlaceModal = ({
     ICustomAutoCompleteOptions<IUserLabel, User>[]
   >([]);
   const [centerOptions, setCenterOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
+    ICustomAutoCompleteOptions<string, number, CenterTypes>[]
   >([]);
   const [departmentOptions, setDepartmentOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
@@ -69,14 +72,12 @@ export const WorkPlaceModal = ({
     onClose();
   };
 
-  console.log(decodeURIComponent(searchParams.get("redirectUrl") ?? ""));
   const handleRedirect = () => {
     if (!redirect) return handleClose();
 
     const redirectUrl = decodeURIComponent(
       searchParams.get("redirectUrl") ?? ""
     );
-    console.log({ redirectUrl });
 
     if (!redirectUrl) return router.replace("/dashboard");
     else return router.replace(redirectUrl);
@@ -114,9 +115,14 @@ export const WorkPlaceModal = ({
           user.centersInfo.map((c) => ({
             label: c.name,
             value: c.id,
+            extraData: c.type,
           })) || [];
 
         setValue("center", centerId ?? centerOptions[0]?.value ?? undefined);
+        setValue(
+          "centerType",
+          centerType ?? centerOptions[0]?.extraData ?? undefined
+        );
         setCenterOptions(centerOptions);
 
         const departmentOptions =
@@ -138,6 +144,7 @@ export const WorkPlaceModal = ({
     const workPlace = {
       userType: values.userType,
       centerId: values.center,
+      centerType: values.centerType,
       departmentId: values.department ?? null,
     };
     dispatchWorkPlace(workPlace);
@@ -154,6 +161,7 @@ export const WorkPlaceModal = ({
       const workPlace = {
         userType: userInfo.userRoles[0],
         centerId: null,
+        centerType: null,
         departmentId: null,
       };
 
@@ -210,7 +218,15 @@ export const WorkPlaceModal = ({
                     value={
                       centerOptions.find((o) => o.value === field.value) ?? null
                     }
-                    onChange={(o) => field.onChange(o ? o.value : 0)}
+                    onChange={(o) => {
+                      if (!o) {
+                        field.onChange(0);
+                        setValue("centerType", null);
+                      } else {
+                        field.onChange(o.value);
+                        setValue("centerType", o.extraData ?? null);
+                      }
+                    }}
                   />
                 )}
               />

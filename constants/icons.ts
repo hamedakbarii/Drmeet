@@ -97,6 +97,9 @@ import {
   Stethoscope,
   Building,
   IdCardLanyard,
+  File,
+  Minus,
+  Plus,
 } from "lucide-react";
 
 export const ICONS = {
@@ -198,4 +201,7 @@ export const ICONS = {
   Doctor: Stethoscope,
   Departments: Building,
   WorkPlace: IdCardLanyard,
+  File,
+  Minus,
+  Plus,
 };

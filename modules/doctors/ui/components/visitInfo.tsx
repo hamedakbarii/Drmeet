@@ -8,7 +8,7 @@ import { MapUI } from "@/common/ui/map";
 
 import { ReserveTime } from "./reserveTime";
 import { SuggestDoctor } from "./suggestDoctor";
-import { Commnets } from "./commnets";
+import { DoctorResumeSection } from "../sections/doctorSections/doctorResumeSection";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
@@ -58,8 +58,8 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
         </ButtonUI>
       </Link>
 
-      <div className="rounded-xl px-14 py-10 bg-gray-100 text-center space-y-2">
-        <div className="text-lg text-gray-500 flex items-center justify-between">
+      <div className="rounded-xl bg-gray-100 text-center space-y-2 flex items-center justify-between py-3 px-6">
+        <div className="text-base text-gray-500 flex items-center justify-between gap-2">
           <h3>مبلغ مشاوره متنی</h3>
           <p className="font-semibold text-slate-700">
             {doctor.textConsultation
@@ -74,17 +74,17 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
             </ButtonUI>
           </Link>
         ) : (
-          <ButtonUI
+          <button
             disabled
-            className="!bg-sky-600 hover:!bg-sky-500 disabled:!bg-sky-600/30 !cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
+            className="!bg-sky-600 hover:!bg-sky-500 disabled:text-gray-100/70 disabled:!bg-sky-600/30 !cursor-not-allowed !text-sm !p-2.5 !rounded-xl"
           >
             مشاوره متنی
-          </ButtonUI>
+          </button>
         )}
       </div>
       {doctor.onlineVisit && (
-        <div className="rounded-xl px-14 py-10 bg-gray-100 text-center space-y-2">
-          <div className="text-lg text-gray-500 flex items-center justify-between">
+        <div className="rounded-xl bg-gray-100 text-center space-y-2 flex items-center justify-between py-3 px-6">
+          <div className="text-base text-gray-500 flex items-center justify-between gap-2">
             <h3>مبلغ مشاوره تلفنی</h3>
             <p className="font-semibold text-slate-700">
               {doctor.telephoneConsultation
@@ -101,53 +101,49 @@ export const VisitInfo = async ({ doctor }: VisitInfoProps) => {
               </ButtonUI>
             </Link>
           ) : (
-            <ButtonUI
+            <button
               disabled
-              className="!bg-pink-600 hover:!bg-pink-500 disabled:!bg-pink-600/30 disabled:!cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
+              className="!bg-pink-600 hover:!bg-pink-500 disabled:text-gray-100/70 disabled:!bg-pink-600/30 disabled:!cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
             >
               مشاوره تلفنی
-            </ButtonUI>
+            </button>
           )}
         </div>
       )}
 
-      <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-0 rounded-xl p-3 bg-[#ffa8a8] space-x-2">
-        <span className="inline-block w-fit rounded-full bg-gray-100/80 p-2">
-          <ICONS.Location className="size-7" />
-        </span>
-        <h4 className="text-slate-700 text-ellipsis">
-          {doctor.address &&
-          doctor.address.province &&
-          doctor.address.city &&
-          doctor.address.addressLine
-            ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
-            : "مشخص نشده"}
-        </h4>
-      </div>
+      {(doctor.address &&
+        doctor.address.province &&
+        doctor.address.city &&
+        doctor.address.addressLine && (
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-0 rounded-xl p-3 bg-[#ffa8a8] space-x-2">
+            <span className="inline-block w-fit rounded-full bg-gray-100/80 p-2">
+              <ICONS.Location className="size-7" />
+            </span>
+            <h4 className="text-slate-700 text-ellipsis">
+              {`${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`}
+            </h4>
+          </div>
+        )) ||
+        null}
 
-      <div className="flex items-center justify-center h-[300px] z-0 border border-gray-300 rounded-sm">
-        {doctor.address &&
+      {(doctor.address &&
         doctor.address.longitude &&
-        doctor.address.latitude ? (
-          <MapUI
-            coordination={{
-              lat: doctor.address.latitude || 1,
-              lng: doctor.address.longitude || 2,
-            }}
-          />
-        ) : (
-          <p>موقعیت مکانی مشخص نشده</p>
-        )}
-      </div>
+        doctor.address.latitude && (
+          <div className="flex items-center justify-center h-[300px] z-0 border border-gray-300 rounded-sm">
+            <MapUI
+              coordination={{
+                lat: doctor.address.latitude || 1,
+                lng: doctor.address.longitude || 2,
+              }}
+            />
+          </div>
+        )) ||
+        null}
       <AuthCheck>
         <SuggestDoctor />
       </AuthCheck>
 
-      <Commnets
-        doctorId={doctor.id}
-        headerTitle="لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:"
-        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک"
-      />
+      <DoctorResumeSection doctor={doctor} />
     </section>
   );
 };

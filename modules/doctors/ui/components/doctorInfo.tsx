@@ -7,11 +7,12 @@ import { Services } from "@/common/ui/services";
 import { Stars } from "@/common/ui/stars";
 
 import { DoctorBlogsSlider } from "./doctorBlogsSlider";
-import { Bar } from "./bar";
+import { Bar } from "../../../../common/ui/bar";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { doctors } from "@/constants/fakeData";
+import { Commnets } from "./commnets";
 
 interface DoctorInfoProps {
   doctor: IGetDoctorByIdResponse;
@@ -158,6 +159,11 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           </div>
         ))}
       </div>
+      <Commnets
+        doctorId={doctor.id}
+        headerTitle="لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:"
+        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک"
+      />
     </section>
   );
 };

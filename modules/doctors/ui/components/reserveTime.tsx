@@ -21,25 +21,32 @@ export const ReserveTime = ({ doctorId }: ReserveTimeProps) => {
   };
 
   return (
-    <>
+    <div className="flex flex-col gap-4">
       {userInfo ? (
         <Link href={`/receive-turn/${doctorId}`}>
-          <ButtonUI className="!bg-green-600 hover:!bg-green-500 !text-base !px-4 !py-2 !rounded-xl !mt-5">
+          <ButtonUI className="!bg-green-600 hover:!bg-green-500 !text-base !px-4 !py-2 !rounded-xl">
             دریافت نوبت
           </ButtonUI>
         </Link>
       ) : (
         <ButtonUI
           onClick={handleReserveTime}
-          className="!bg-green-600 hover:!bg-green-500 !text-base !px-4 !py-2 !rounded-xl !mt-5"
+          className="!bg-green-600 hover:!bg-green-500 !text-base !px-4 !py-2 !rounded-xl"
         >
           دریافت نوبت
         </ButtonUI>
       )}
 
+      <Link
+        href={`/receive-turn/${doctorId}`}
+        className="text-sm hover:text-sky-600 hover:underline"
+      >
+        نوبت‌های دیگر
+      </Link>
+
       {showLogInModal && (
         <UnAuthorized onClose={() => setShowLogInModal(false)} />
       )}
-    </>
+    </div>
   );
 };

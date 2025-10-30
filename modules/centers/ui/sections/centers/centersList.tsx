@@ -25,7 +25,7 @@ export const CentersList = ({ searchParams }: CentersListProps) => {
 
   const { onSubmit: getCentersData, isPending } = useAbortableCall(
     async ({ signal }) => {
-      const res = await getCenters(
+      const data = await getCenters(
         {
           Q: q,
           ProvinceId: provinceId ? +provinceId : undefined,
@@ -36,9 +36,9 @@ export const CentersList = ({ searchParams }: CentersListProps) => {
         },
         { signal }
       );
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      setCentersList(res.data);
+      setCentersList(data);
     }
   );
 

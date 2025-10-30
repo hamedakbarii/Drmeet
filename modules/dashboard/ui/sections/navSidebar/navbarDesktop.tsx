@@ -1,34 +1,32 @@
 "use client";
 
-import { useMemo } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import { NewSidebar } from "@/common/ui/newSidebar";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import Authorization from "@/constants/routes";
 
-import { DashboardRoutes } from "@/constants/routes";
+import { SidebarItemProps } from "@/common/ui/sidebar";
 
 export const SidebarDesktop = () => {
-  const workPlace = useAppCookieStore((s) => s.workPlace);
+  const { generateDashBoardRoutes } = new Authorization();
 
-  const pathname = usePathname();
+  const [routes, setRoutes] = useState<SidebarItemProps[]>([]);
 
-  const routes = useMemo(() => {
-    if (!workPlace || !workPlace.userType) return [];
+  useEffect(() => {
+    const loadRoutes = async () => {
+      const data = await generateDashBoardRoutes();
+      setRoutes(
+        data.map((link) => ({
+          ...link,
+          children: link.children?.map((c) => ({
+            ...c,
+          })),
+        }))
+      );
+    };
 
-    const { userType } = workPlace;
-
-    return DashboardRoutes[userType].map((link) => ({
-      ...link,
-      active: pathname === link.href,
-      children: link.children?.map((c) => ({
-        ...c,
-        active: pathname === c.href,
-      })),
-    }));
-
-    // return routes;
-  }, [pathname]);
+    loadRoutes();
+  }, []);
 
   return <NewSidebar routes={routes} />;
 };

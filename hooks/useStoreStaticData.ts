@@ -10,25 +10,30 @@ import {
 import { ISelectListParams } from "@/constants/types";
 
 const useStoreStaticData = () => {
-  const { dispatchCenters, dispatchExpertises } = useAppLocalStorageStore(
-    (s) => s
-  );
+  const { dispatchExpertises } = useAppLocalStorageStore((s) => s);
 
-  const { onSubmit: getCentersData } = useAbortableCall(async ({ signal }) => {
-    const res = await getCenters(
-      {
-        PageNumber: 1,
-        PageSize: 50,
-      },
-      { signal }
-    );
+  const getCenterList = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    try {
+      const data = await getCenters(
+        {
+          Q: params.searchedValue,
+          PageNumber: params.PageNumber,
+          PageSize: params.PageSize,
+        },
+        {
+          signal,
+        }
+      );
+      if (!data) return;
 
-    if (!res || !res.data) return;
-
-    const { list } = res.data;
-
-    dispatchCenters(list);
-  });
+      return data;
+    } catch (error) {
+      console.log("ERROR_IN_GETTING_CITIES", error);
+    }
+  };
 
   const getProvincesList = async (
     params: ISelectListParams,
@@ -113,7 +118,7 @@ const useStoreStaticData = () => {
   );
 
   return {
-    getCentersData,
+    getCenterList,
     getProvincesList,
     getCitiesList,
     getCenterTypeList,

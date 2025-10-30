@@ -1,8 +1,11 @@
 "use client";
 
-import { ButtonUI } from "@/common/ui/buttonUI";
-import { ICONS } from "@/constants/icons";
+import Link from "next/link";
 import { useEffect } from "react";
+
+import { ButtonUI } from "@/common/ui/buttonUI";
+
+import { ICONS } from "@/constants/icons";
 
 export default function Error({
   error,
@@ -23,9 +26,9 @@ export default function Error({
         <ICONS.ServerCrash className="size-10 text-rose-600" />
       </div>
 
-      <ButtonUI color="primary" onClick={reset}>
-        برگشت
-      </ButtonUI>
+      <Link href="/" prefetch={false}>
+        <ButtonUI color="primary">برگشت</ButtonUI>
+      </Link>
     </div>
   );
 }

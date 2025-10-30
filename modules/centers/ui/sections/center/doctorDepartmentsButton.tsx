@@ -45,13 +45,13 @@ const DoctorDepartmentsButton = ({
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2.5">
       {departments.map((d) => (
         <button
           key={d.id}
           type="button"
           className={cn(
-            "border border-gray-300 p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-secondary/30 transition-colors duration-300",
+            "border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-secondary/30 transition-colors duration-300",
             d.id.toString() === activeDepartment &&
               "bg-secondary/90 text-gray-50 hover:bg-secondary/90"
           )}

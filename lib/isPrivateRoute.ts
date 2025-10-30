@@ -1,13 +1,17 @@
 import { User } from "@/constants/enums/user";
-import { privateRoutes } from "@/constants/routes";
+import Authorization from "@/constants/routes";
 
-export function isPrivateRoute(userRole: User, pathname: string): boolean {
+export async function isPrivateRoute(
+  userRole: User,
+  pathname: string
+): Promise<boolean> {
   if (!Object.values(User).includes(userRole)) return false;
 
-  const routesForRole = privateRoutes[userRole] || [];
-  if (routesForRole.length === 0) return false;
+  const { generatePrivateRoutes } = new Authorization();
 
-  return routesForRole.some((route) => {
+  const privateRoutes = await generatePrivateRoutes();
+
+  return privateRoutes.some((route) => {
     if (route.endsWith("/*")) {
       const baseRoute = route.slice(0, -2);
       return pathname.startsWith(baseRoute);

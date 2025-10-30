@@ -19,13 +19,15 @@ export const CenterFeatures = ({
   doctorId,
   departmentId,
 }: CenterFeaturesProps) => {
-  const findDoctorDepartments = () => {
-    if (!doctorId) return [];
+  const findDoctor = () => {
+    if (!doctorId) return;
 
-    return (
-      centerData.centerDoctors?.find((d) => d.id.toString() === doctorId)
-        ?.departmentsInfo || []
+    const selectedDoctor = centerData.centerDoctors?.find(
+      (d) => d.id.toString() === doctorId
     );
+    if (!selectedDoctor) return;
+
+    return selectedDoctor;
   };
 
   return (
@@ -113,8 +115,7 @@ export const CenterFeatures = ({
         <Suspense fallback={<p>Loading...</p>}>
           <DoctorVisitInfo
             centerId={centerData.center.id}
-            doctorId={doctorId}
-            departments={findDoctorDepartments()}
+            selectedDoctor={findDoctor()}
             departmentId={departmentId}
           />
         </Suspense>

@@ -19,7 +19,7 @@ interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];
 }
 
-const DoctorItem = ({ doctor }: DoctorItemProps) => {
+export const DoctorItem = ({ doctor }: DoctorItemProps) => {
   return (
     <div className="border border-gray-200 rounded-xl py-3">
       {/* DoctorInfo */}
@@ -249,5 +249,3 @@ export const DoctorItemSkeleton = () => (
     </div>
   </div>
 );
-
-export default DoctorItem;

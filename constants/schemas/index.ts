@@ -14,6 +14,7 @@ import { User } from "../enums/user";
 import { PatientTypes } from "../enums/patientTypes";
 import { ConsultationType } from "../enums/consulationType";
 import { min } from "lodash";
+import { CenterTypes } from "../enums/centerTypes";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -907,12 +908,44 @@ const WorkPlaceSchema = z.object({
       message: "مرکز مورد نظر را انتخاب کنید",
     })
     .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  centerType: z
+    .nativeEnum(CenterTypes, {
+      message: "نوع مرکز مورد نظر را انتخاب کنید",
+    })
+    .nullable(),
   department: z
     .number({
       message: "بخش مورد نظر را انتخاب کنید",
     })
     .min(1, "بخش مورد نظر را انتخاب کنید")
     .nullish(),
+});
+
+const AddQASchema = z.object({
+  text: z
+    .string({
+      message: "مرکز مورد نظر را انتخاب کنید",
+    })
+    .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  type: z
+    .string({
+      message: "مرکز مورد نظر را انتخاب کنید",
+    })
+    .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  points: z
+    .array(
+      z.object({
+        type: z.nativeEnum(Status, {
+          message: "نوع کاربر را انتخاب کنید",
+        }),
+        message: z
+          .string({
+            message: "نوع کاربر را انتخاب کنید",
+          })
+          .min(1, "نوع کاربر را انتخاب کنید"),
+      })
+    )
+    .min(1, "نکته الزامیست"),
 });
 
 const AddConsultationSchema = z.object({
@@ -1005,4 +1038,5 @@ export {
   WorkPlaceSchema,
   AddConsultationSchema,
   CreateBlogCommentSchema,
+  AddQASchema,
 };

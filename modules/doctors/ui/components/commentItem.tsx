@@ -1,8 +1,11 @@
-import { IGetDoctorCommentsResponse } from "@/common/services/models/IGetDoctorCommentsResponse";
-import { Stars } from "@/common/ui/stars";
-import { ToShamsiDate } from "@/lib/dateTimeHelper";
 import Image from "next/image";
-import { Bar } from "./bar";
+
+import { ToShamsiDate } from "@/lib/dateTimeHelper";
+
+import { Bar } from "@/common/ui/bar";
+import { Stars } from "@/common/ui/stars";
+
+import { IGetDoctorCommentsResponse } from "@/common/services/models/IGetDoctorCommentsResponse";
 
 interface CommentItemProps {
   item: IGetDoctorCommentsResponse["list"][number];

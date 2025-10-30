@@ -1,23 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { getCenters } from "@/common/services";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";
+import { ISelectListParams } from "@/constants/types";
 
 export const Filter = () => {
-  const { data, dispatchCenters } = useAppLocalStorageStore((s) => s);
   const {
     states: { center, isLoading },
-    actions: { setCenter, setIsLoading },
+    actions: { setCenter },
     handlers: { getMedicalFiles },
   } = useMedicalFilesCtx();
 
@@ -25,37 +24,30 @@ export const Filter = () => {
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
-  const getCentersOptions = async () => {
-    try {
-      setIsLoading(true);
+  const loadCenterOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCenters(
+      {
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal }
+    );
+    if (!data) return;
 
-      // TODO: Add infinite loading
-      if (!data.centers) {
-        const res = await getCenters({
-          PageNumber: 1,
-          PageSize: 50,
-        });
-        if (!res || !res.data) return;
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id,
+    }));
 
-        const { data } = res;
-        const options = data.list.map((item) => ({
-          label: item.name,
-          value: item.id,
-        }));
+    setCenterOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
 
-        dispatchCenters(data.list);
-        return setCenterOptions(options);
-      } else {
-        const options = data.centers.map((c) => ({
-          label: c.name,
-          value: c.id,
-        }));
-
-        return setCenterOptions(options);
-      }
-    } finally {
-      setIsLoading(false);
-    }
+    return data;
   };
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -64,10 +56,6 @@ export const Filter = () => {
 
     await getMedicalFiles();
   };
-
-  useEffect(() => {
-    getCentersOptions();
-  }, []);
 
   return (
     <form
@@ -82,6 +70,7 @@ export const Filter = () => {
         selectOption={centerOptions}
         value={center}
         onChange={(o) => setCenter(o)}
+        onLoadMore={loadCenterOptions}
       />
       <ButtonUI
         disabled={isLoading}

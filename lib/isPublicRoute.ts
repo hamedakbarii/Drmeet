@@ -1,6 +1,8 @@
-import { authRoutes, publicRoutes } from "@/constants/routes";
+import Authorization from "@/constants/routes";
 
 function isPublicRoute(pathname: string) {
+  const { publicRoutes } = new Authorization();
+
   return publicRoutes.some((route) => {
     if (route.endsWith("/*")) {
       const baseRoute = route.replace("/*", "");
@@ -12,6 +14,8 @@ function isPublicRoute(pathname: string) {
 }
 
 function isAuthOnlyPublicRoute(pathname: string) {
+  const { authRoutes } = new Authorization();
+
   return authRoutes.some((route) => {
     if (route.endsWith("/*")) {
       const baseRoute = route.replace("/*", "");
