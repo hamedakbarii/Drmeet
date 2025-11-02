@@ -80,14 +80,14 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
           {doctor.centers.length > 0 ? (
             doctor.centers.map((c, index) => (
               <button
-                key={c.centerId}
+                key={c.id}
                 type="button"
                 className={cn(
                   "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
-                  centerId === c.centerId &&
+                  centerId === c.id &&
                     "bg-secondary hover:bg-secondary text-gray-50"
                 )}
-                onClick={() => handleClick(c.centerId)}
+                onClick={() => handleClick(c.id)}
               >
                 {c.name}
               </button>

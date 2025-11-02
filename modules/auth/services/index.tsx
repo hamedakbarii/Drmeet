@@ -16,8 +16,11 @@ const Login = async (body: ILoginBody, config?: AxiosRequestConfig<any>) => {
       body,
       config
     );
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+
+    return data;
   } catch (error) {
     console.log(error);
   }

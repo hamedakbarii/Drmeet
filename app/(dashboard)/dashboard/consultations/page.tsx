@@ -14,8 +14,8 @@ interface CenterDoctorShiftPageProps {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
-  title: "پزشکان مرکز - خدمات",
-  description: "پروفایل کاربر - صفحه تعریف خدمات پزشکان مرکز",
+  title: "پزشکان مرکز - مشاوره",
+  description: "پروفایل کاربر - صفحه تعریف مشاوره مرکز",
   applicationName: "drMeet",
   openGraph: {
     images: ["/images/logo.png"],

@@ -12,6 +12,7 @@ interface StarsProps {
   readOnly?: boolean;
   value: number;
   className?: string;
+  iconSize?: string | number;
   onChange?: (rate: number, signal: AbortSignal) => Promise<void> | void;
 }
 
@@ -20,6 +21,7 @@ export const Stars = ({
   disabled,
   readOnly,
   className,
+  iconSize = 18,
   onChange,
 }: StarsProps) => {
   const [currentRate, updateRate] = useOptimistic(
@@ -75,7 +77,7 @@ export const Stars = ({
             />
 
             <ICONS.Star
-              size={18}
+              size={iconSize}
               fill={rate <= currentRate ? "#fff700" : "#FFFFFF"}
             />
           </button>

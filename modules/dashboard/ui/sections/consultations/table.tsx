@@ -40,22 +40,19 @@ export const Table = () => {
 
     const { centerId } = workPlace;
 
-    toast.error("درحال توسعه است...");
-    return;
+    const res = await toggleDoctorConsulation(
+      {
+        centerId,
+        doctorId,
+      },
+      { signal }
+    );
+    if (!res) return;
 
-    // const res = await toggleDoctorConsulation(
-    //   {
-    //     centerId,
-    //     doctorId,
-    //   },
-    //   { signal }
-    // );
-    // if (!res) return;
+    const { message } = res;
 
-    // const { message } = res;
-
-    // toast.success(message);
-    // getConsultationList();
+    toast.success(message);
+    getConsultationList();
   };
 
   useEffect(() => {
@@ -69,8 +66,8 @@ export const Table = () => {
       title: "پزشک",
     },
     {
-      key: "serviceAvailable",
-      dataIndex: "serviceAvailable",
+      key: "serviceName",
+      dataIndex: "serviceName",
       title: "خدمت",
     },
     {

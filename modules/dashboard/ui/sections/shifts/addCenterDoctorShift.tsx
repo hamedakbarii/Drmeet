@@ -54,7 +54,7 @@ const shiftActivityStatusOptions = [
 export const AddCenterDoctorShift = ({
   onClose,
 }: AddCenterDoctorShiftProps) => {
-  const params = useParams<{ doctorId: string }>();
+  const params = useParams<{ doctorId: string; departmentId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
@@ -81,7 +81,6 @@ export const AddCenterDoctorShift = ({
       if (
         !workPlace ||
         !workPlace.centerId ||
-        !workPlace.departmentId ||
         !userInfo ||
         !userInfo.userRoles.includes(User.Center)
       )
@@ -91,14 +90,14 @@ export const AddCenterDoctorShift = ({
 
       if (!selectedShift) return;
 
-      const { centerId, departmentId } = workPlace;
+      const { centerId } = workPlace;
 
       const res = await createDoctorShift(
         {
           ...values,
           centerId,
           doctorId: +params.doctorId,
-          departmantId: departmentId,
+          departmantId: +params.departmentId,
           shiftType: selectedShift.shiftType,
           description: values.description ? values.description : undefined,
           dayOfWeek: selectedShift.dayOfWeek,

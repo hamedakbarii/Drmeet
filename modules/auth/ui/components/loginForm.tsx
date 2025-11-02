@@ -58,7 +58,7 @@ export const LoginForm = () => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof LoginSchema>, { signal }) => {
-      const res = await Login(
+      const data = await Login(
         {
           username: values.username,
           password: values.password,
@@ -69,11 +69,9 @@ export const LoginForm = () => {
         }
       );
 
-      if (!res || !res.data) throw new Error("No token returned");
+      if (!data) throw new Error("No token returned");
 
-      const {
-        data: { token: tokenObj },
-      } = res;
+      const { token: tokenObj } = data;
 
       return tokenObj;
     },

@@ -171,27 +171,6 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
             />
           </div>
         </div>
-
-        <div className="bg-white flex items-center justify-center gap-2 py-2">
-          <ButtonUI
-            type="button"
-            loading={isPending || isLoading}
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={() => onSubmit()}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
-            type="button"
-            disabled={isPending || isLoading}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
-        </div>
       </div>
     </DialogUI>
   );

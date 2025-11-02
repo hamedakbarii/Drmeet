@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormLabel } from "@mui/material";
 import toast from "react-hot-toast";
 
+import { createDoctorComment } from "@/common/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -16,7 +17,6 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
 import { CreateCommentSchema } from "@/constants/schemas";
-import { createDoctorComment } from "@/common/services";
 
 interface AddDoctorCommentProps {
   doctorId: number;
@@ -85,14 +85,19 @@ export const AddDoctorComment = ({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full my-2">
       <div className="w-full space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5">
           <div className="space-y-1 mx-auto sm:mx-0">
-            <FormLabel>میزان رضایت کلی</FormLabel>
+            <FormLabel className="!text-sm">میزان رضایت کلی</FormLabel>
             <Controller
               name="score"
               control={control}
               render={({ field }) => (
-                <Stars {...field} disabled={isPending} className="space-x-3" />
+                <Stars
+                  {...field}
+                  disabled={isPending}
+                  className="space-x-1"
+                  iconSize={16}
+                />
               )}
             />
             <ErrorMessage
@@ -104,12 +109,17 @@ export const AddDoctorComment = ({
             />
           </div>
           <div className="space-y-1 mx-auto sm:mx-0">
-            <FormLabel>نحوه برخورد</FormLabel>
+            <FormLabel className="!text-sm">نحوه برخورد</FormLabel>
             <Controller
               name="behaviorScore"
               control={control}
               render={({ field }) => (
-                <Stars {...field} disabled={isPending} className="space-x-3" />
+                <Stars
+                  {...field}
+                  disabled={isPending}
+                  className="space-x-1"
+                  iconSize={16}
+                />
               )}
             />
             <ErrorMessage
@@ -121,12 +131,17 @@ export const AddDoctorComment = ({
             />
           </div>
           <div className="space-y-1 mx-auto sm:mx-0">
-            <FormLabel>اقتصادی بودن</FormLabel>
+            <FormLabel className="!text-sm">اقتصادی بودن</FormLabel>
             <Controller
               name="economicEfficiencyScore"
               control={control}
               render={({ field }) => (
-                <Stars {...field} disabled={isPending} className="space-x-3" />
+                <Stars
+                  {...field}
+                  disabled={isPending}
+                  className="space-x-1"
+                  iconSize={16}
+                />
               )}
             />
             <ErrorMessage
@@ -138,12 +153,17 @@ export const AddDoctorComment = ({
             />
           </div>
           <div className="space-y-1 mx-auto sm:mx-0">
-            <FormLabel>رضایت از درمان</FormLabel>
+            <FormLabel className="!text-sm">رضایت از درمان</FormLabel>
             <Controller
               name="recoveryScore"
               control={control}
               render={({ field }) => (
-                <Stars {...field} disabled={isPending} className="space-x-3" />
+                <Stars
+                  {...field}
+                  disabled={isPending}
+                  className="space-x-1"
+                  iconSize={16}
+                />
               )}
             />
             <ErrorMessage
@@ -155,12 +175,17 @@ export const AddDoctorComment = ({
             />
           </div>
           <div className="space-y-1 mx-auto sm:mx-0">
-            <FormLabel>کیفیت درمان</FormLabel>
+            <FormLabel className="!text-sm">کیفیت درمان</FormLabel>
             <Controller
               name="treatmentQualityScore"
               control={control}
               render={({ field }) => (
-                <Stars {...field} disabled={isPending} className="space-x-3" />
+                <Stars
+                  {...field}
+                  disabled={isPending}
+                  className="space-x-1"
+                  iconSize={16}
+                />
               )}
             />
             <ErrorMessage

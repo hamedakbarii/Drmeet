@@ -42,6 +42,10 @@ export const AddCenterDepartment = ({ onClose }: AddCenterDepartmentProps) => {
         !userInfo ||
         !userInfo.userRoles.includes(User.Center)
       ) {
+        console.log({
+          workPlace,
+          roles: userInfo?.userRoles,
+        });
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );

@@ -26,10 +26,12 @@ import { ICONS } from "@/constants/icons";
 
 export interface ICustomAutoCompleteOptions<
   L extends string,
-  V extends number | string | boolean
+  V extends number | string | boolean,
+  E extends number | string = never
 > {
   label: L;
   value: V;
+  extraData?: E;
 }
 
 interface IApiResponse<TApi> {
@@ -77,7 +79,11 @@ export interface ICustomAutoCompleteProps<TApi, TOption>
 
 export const AutocompleteCustom = <
   TApi,
-  TOption extends ICustomAutoCompleteOptions<string, string | number | boolean>
+  TOption extends ICustomAutoCompleteOptions<
+    string,
+    string | number | boolean,
+    string | number
+  >
 >(
   props: ICustomAutoCompleteProps<TApi, TOption>
 ) => {
@@ -185,6 +191,10 @@ export const AutocompleteCustom = <
       PageSize: pageSize,
     });
   }, []);
+
+  useEffect(() => {
+    setInputValue(value?.label ?? "");
+  }, [value]);
 
   useEffect(() => {
     return () => {

@@ -25,6 +25,7 @@ import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IG
 
 const initialState = {
   name: "",
+  centerType: "",
   provinceId: "",
   cityId: "",
   expertiseId: "",
@@ -36,6 +37,7 @@ const initialState = {
 
 enum ActionKind {
   Name = "name",
+  CenterType = "centerType",
   ProvinceId = "provinceId",
   CityId = "cityId",
   ExpertiseId = "expertiseId",
@@ -61,6 +63,9 @@ const dispatchFunction = (state: typeof initialState, action: actionType) => {
   switch (type) {
     case ActionKind.Name:
       return { ...state, name: payload as string };
+
+    case ActionKind.CenterType:
+      return { ...state, centerType: payload as string };
 
     case ActionKind.ProvinceId: {
       if (!!!payload)
@@ -107,6 +112,15 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
     if (!filters) return [];
 
     return filters.expertises.map((p) => ({
+      label: p.name,
+      value: p.id.toString(),
+    }));
+  }, [filters]);
+
+  const centerTypesOptions = useMemo(() => {
+    if (!filters) return [];
+
+    return filters.centerTypes.map((p) => ({
       label: p.name,
       value: p.id.toString(),
     }));
@@ -294,6 +308,25 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           onChange={(option) =>
             dispatch({
               type: ActionKind.ExpertiseId,
+              payload: option ? option.value : "",
+            })
+          }
+          size="small"
+        />
+      </div>
+
+      <div className="flex items-center justify-between px-2 text-slate-600">
+        <span className="font-semibold text-sm">نوع مرکز</span>
+        <AutocompleteCustom
+          className="w-3/4"
+          selectOption={centerTypesOptions}
+          placeholder="تخصص مورد نظر خود را انتخاب کنید"
+          value={
+            centerTypesOptions.find((e) => e.value === state.centerType) ?? null
+          }
+          onChange={(option) =>
+            dispatch({
+              type: ActionKind.CenterType,
               payload: option ? option.value : "",
             })
           }

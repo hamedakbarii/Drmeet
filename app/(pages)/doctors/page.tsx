@@ -5,7 +5,6 @@ import { getDoctorFilters } from "@/modules/doctors/services";
 
 import { DoctorsView } from "@/modules/doctors/ui/view/doctorsView";
 import { FilterSectionSkeleton } from "@/modules/doctors/ui/sections/doctorsSections/filterSection";
-import { CenterTypes } from "@/constants/enums/centerTypes";
 
 interface DoctorPageProps {
   searchParams: Promise<{

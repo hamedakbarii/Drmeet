@@ -1,11 +1,16 @@
 import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
-import { DoctorView } from "@/modules/doctors/ui/view/doctorView";
 import { getDoctorById } from "@/modules/doctors/services";
+
+import { DoctorView } from "@/modules/doctors/ui/view/doctorView";
 
 interface DoctorPageProps {
   params: Promise<{
     doctorId: string;
+  }>;
+  searchParams: Promise<{
+    centerId?: string;
+    departmentId?: string;
   }>;
 }
 
@@ -52,8 +57,9 @@ export async function generateMetadata(
   };
 }
 
-const DoctorPage = async ({ params }: DoctorPageProps) => {
+const DoctorPage = async ({ params, searchParams }: DoctorPageProps) => {
   const { doctorId } = await params;
+  const { centerId, departmentId } = await searchParams;
 
   const data = await getDoctorById(+doctorId);
 
@@ -64,7 +70,9 @@ const DoctorPage = async ({ params }: DoctorPageProps) => {
       </div>
     );
 
-  return <DoctorView doctor={data} />;
+  return (
+    <DoctorView doctor={data} centerId={centerId} departmentId={departmentId} />
+  );
 };
 
 export default DoctorPage;

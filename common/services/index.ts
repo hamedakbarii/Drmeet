@@ -29,6 +29,11 @@ import { IEditDoctorCommentBody } from "./models/IEditDoctorCommentBody";
 import { IDeleteDoctorCommentBody } from "./models/IDeleteDoctorCommentBody";
 import { IGetDoctorCommentsParams } from "./models/IGetDoctorCommentsParams";
 import { IGetDoctorCommentsResponse } from "./models/IGetDoctorCommentsResponse";
+import { IGetBlogCommentsParams } from "./models/IGetBlogCommentsParams";
+import { IGetBlogCommentsResponse } from "./models/IGetBlogCommentsResponse";
+import { ICreateCenterCommentBody } from "./models/ICreateCenterCommentBody";
+import { IGetCenterCommentsParams } from "./models/IGetCenterCommentsParams";
+import { IGetCenterCommentsResponse } from "./models/IGetCenterCommentsResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -65,8 +70,10 @@ const getCenters = async (
       ...config,
       params,
     });
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+    return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_CENTERS", error);
   }
@@ -261,6 +268,28 @@ const getPatientSelectList = async (
   }
 };
 
+const getBlogComments = async (
+  params: IGetBlogCommentsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetBlogCommentsResponse>>(
+      "BlogsComment/GetBlogComment",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BLOG_COMMENTS", error);
+  }
+};
+
 const createBlogComment = async (
   body: ICreateBlogCommentBody,
   config?: AxiosRequestConfig<any>
@@ -340,9 +369,6 @@ const getDoctorComments = async (
       {
         ...config,
         params,
-        headers: {
-          requiresAuth: true,
-        },
       }
     );
     if (!res || !res.data) return;
@@ -424,6 +450,50 @@ const deleteDoctorComment = async (
   }
 };
 
+const getCenterComments = async (
+  params: IGetCenterCommentsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterCommentsResponse>>(
+      "CentersComment/GetCommentsCenterId",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_CENTER_COMMENT", error);
+  }
+};
+
+const createCenterComment = async (
+  body: ICreateCenterCommentBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "CentersComment/CreateCommentCenter",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_CENTER_COMMENT", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -438,6 +508,7 @@ export {
   updateDoctorRate,
   getCenterDoctors,
   getPatientSelectList,
+  getBlogComments,
   createBlogComment,
   editBlogComment,
   deleteBlogComment,
@@ -445,4 +516,6 @@ export {
   createDoctorComment,
   editDoctorComment,
   deleteDoctorComment,
+  getCenterComments,
+  createCenterComment,
 };

@@ -3,7 +3,7 @@
 import toast from "react-hot-toast";
 import { z } from "zod";
 
-import { createCenterComment } from "../../../services/index";
+import { createCenterComment } from "@/common/services";
 
 import { AddComment } from "@/common/ui/addComment";
 
@@ -11,9 +11,13 @@ import { CreateCommentSchema } from "@/constants/schemas";
 
 interface AddCenterCommentProps {
   centerId: number;
+  revalidateFn: () => Promise<void>;
 }
 
-export const AddCenterComment = ({ centerId }: AddCenterCommentProps) => {
+export const AddCenterComment = ({
+  centerId,
+  revalidateFn,
+}: AddCenterCommentProps) => {
   const handleAddCenterComment = async (
     comment: z.infer<typeof CreateCommentSchema>,
     signal: AbortSignal
@@ -31,10 +35,15 @@ export const AddCenterComment = ({ centerId }: AddCenterCommentProps) => {
     const { message } = res;
 
     toast.success(message);
-    // TODO: Revalidate the doctorComments
-
+    await revalidateFn();
     return true;
   };
 
-  return <AddComment submitLabel="ثبت نظر" apiCall={handleAddCenterComment} />;
+  return (
+    <AddComment<typeof CreateCommentSchema>
+      commentSchema={CreateCommentSchema}
+      submitLabel="ثبت نظر"
+      apiCall={handleAddCenterComment}
+    />
+  );
 };

@@ -20,6 +20,7 @@ import { MAX_DESCRIPTION_LENGTH, ReceiveTurnSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 
 interface ConfirmationStageProps {
+  doctorId: number;
   handlePrevious: () => void;
   onComplete: () => void;
 }
@@ -31,6 +32,7 @@ enum PaymentMethod {
 }
 
 export const ConfirmationStage = ({
+  doctorId,
   onComplete,
   handlePrevious,
 }: ConfirmationStageProps) => {
@@ -51,9 +53,12 @@ export const ConfirmationStage = ({
         doctorShiftId: values.shiftId,
         centerId: values.centerId,
         doctorTimeId: values.timeId,
+        doctorId,
         patientId: userInfo.user.personalInfo.userId,
         date: values.date,
         description: values.description ?? undefined,
+        // TODO: Put real serviceId value
+        serviceId: 1,
       });
       if (!res) return;
 

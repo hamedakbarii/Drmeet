@@ -18,7 +18,7 @@ export const PreviewContent = () => {
 
   return (
     <DialogUI
-      open={!!selectedRecord}
+      open
       onClose={() => setSelectedRecord(null)}
       maxWidth={isPDF ? "md" : "sm"}
     >

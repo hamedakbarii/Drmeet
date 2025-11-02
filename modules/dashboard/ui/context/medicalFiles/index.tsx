@@ -22,6 +22,7 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
     string,
     number
   > | null>(null);
+  const [preview, setPreview] = useState(false);
 
   const getMedicalFiles = async () => {
     try {
@@ -59,12 +60,14 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
       selectedRecord,
       pageNumber,
       center,
+      preview,
     },
     actions: {
       setIsLoading,
       setCenter,
       setPageNumber,
       setSelectedRecord,
+      setPreview,
     },
     handlers: { getMedicalFiles },
   };

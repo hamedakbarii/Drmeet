@@ -15,9 +15,13 @@ import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 
 import { ICONS } from "@/constants/icons";
 import { IPagination } from "@/constants/types";
+import { cn } from "@/lib/cn";
 
 interface PaginationProps {
   pagination?: IPagination;
+  searchParams?: boolean;
+  className?: string;
+  onChange?: (pn: number, ps: number) => void;
 }
 
 function TablePaginationActions(props: TablePaginationActionsProps) {
@@ -106,7 +110,12 @@ function defaultLabelDisplayedRows({
   }`;
 }
 
-export const IPaginationUI = ({ pagination }: PaginationProps) => {
+export const IPaginationUI = ({
+  pagination,
+  className,
+  searchParams = true,
+  onChange,
+}: PaginationProps) => {
   const allParams = useGetAllSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -117,6 +126,10 @@ export const IPaginationUI = ({ pagination }: PaginationProps) => {
     event: React.MouseEvent<HTMLButtonElement> | null,
     page: number
   ) => {
+    if (!searchParams) {
+      if (onChange) return onChange(page, pagination.pageSize);
+      return;
+    }
     const url = qs.stringifyUrl(
       {
         url: pathname,
@@ -137,6 +150,10 @@ export const IPaginationUI = ({ pagination }: PaginationProps) => {
   const handleChangeRowsPerPage = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    if (!searchParams) {
+      if (onChange) return onChange(pagination.pageNumber, +event.target.value);
+      return;
+    }
     const url = qs.stringifyUrl(
       {
         url: pathname,
@@ -157,7 +174,12 @@ export const IPaginationUI = ({ pagination }: PaginationProps) => {
   };
 
   return (
-    <div className="w-full sticky bottom-0 z-10 bg-white flex items-center justify-center">
+    <div
+      className={cn(
+        "w-full sticky bottom-0 z-10 bg-white flex items-center justify-center",
+        className
+      )}
+    >
       <TablePagination
         component="div"
         labelDisplayedRows={defaultLabelDisplayedRows}

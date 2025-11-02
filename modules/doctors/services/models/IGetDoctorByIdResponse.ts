@@ -20,7 +20,6 @@ export interface IGetDoctorByIdResponse {
   centers: ICenter[];
   score: IScore | null;
   address: IAddress | null;
-  // appointment: IAppointment | null;
   availableServices: IAvailableService[] | null;
   onlineVisit: IOnlineVisit[] | null;
   textConsultation: IConsultation | null;
@@ -29,18 +28,14 @@ export interface IGetDoctorByIdResponse {
 }
 
 interface ICenter {
-  centerId: number;
+  id: number;
   name: string;
   departments: IDepartment[];
-  doctorAppointment: {
-    isAppointmentAvailable: boolean;
-    nextAvailableAppointment: string | null;
-  };
 }
 
 interface IDepartment {
   id: number;
-  name: string | null;
+  name: string;
 }
 
 interface IScore {

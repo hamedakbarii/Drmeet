@@ -1,3 +1,4 @@
+import { Dispatch, SetStateAction } from "react";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { IGetPatientMedicalFilesResponse } from "@/modules/dashboard/services/models/IGetPatientMedicalFilesResponse";
 
@@ -8,18 +9,18 @@ export type ICtxValue = {
     pageNumber: number;
     center: ICustomAutoCompleteOptions<string, number> | null;
     selectedRecord: IGetPatientMedicalFilesResponse["list"][number] | null;
+    preview: boolean;
   };
   actions: {
-    setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
-    setCenter: React.Dispatch<
-      React.SetStateAction<ICustomAutoCompleteOptions<string, number> | null>
+    setIsLoading: Dispatch<SetStateAction<boolean>>;
+    setCenter: Dispatch<
+      SetStateAction<ICustomAutoCompleteOptions<string, number> | null>
     >;
-    setPageNumber: React.Dispatch<React.SetStateAction<number>>;
-    setSelectedRecord: React.Dispatch<
-      React.SetStateAction<
-        IGetPatientMedicalFilesResponse["list"][number] | null
-      >
+    setPageNumber: Dispatch<SetStateAction<number>>;
+    setSelectedRecord: Dispatch<
+      SetStateAction<IGetPatientMedicalFilesResponse["list"][number] | null>
     >;
+    setPreview: Dispatch<SetStateAction<boolean>>;
   };
   handlers: {
     getMedicalFiles: () => Promise<void>;

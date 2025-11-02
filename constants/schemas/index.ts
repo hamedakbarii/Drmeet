@@ -14,6 +14,7 @@ import { User } from "../enums/user";
 import { PatientTypes } from "../enums/patientTypes";
 import { ConsultationType } from "../enums/consulationType";
 import { min } from "lodash";
+import { CenterTypes } from "../enums/centerTypes";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -888,6 +889,11 @@ const AddDoctorToCenterSchema = z.object({
       message: "پزشک مورد نظر راانتخاب کنید",
     })
     .min(1, "پزشک مورد نظر راانتخاب کنید"),
+  departmentId: z
+    .number({
+      message: "بخش مورد نظر راانتخاب کنید",
+    })
+    .min(1, "بخش مورد نظر راانتخاب کنید"),
 });
 
 const EditDoctorToCenterSchema = z.object({
@@ -907,12 +913,44 @@ const WorkPlaceSchema = z.object({
       message: "مرکز مورد نظر را انتخاب کنید",
     })
     .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  centerType: z
+    .nativeEnum(CenterTypes, {
+      message: "نوع مرکز مورد نظر را انتخاب کنید",
+    })
+    .nullable(),
   department: z
     .number({
       message: "بخش مورد نظر را انتخاب کنید",
     })
     .min(1, "بخش مورد نظر را انتخاب کنید")
     .nullish(),
+});
+
+const AddQASchema = z.object({
+  text: z
+    .string({
+      message: "مرکز مورد نظر را انتخاب کنید",
+    })
+    .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  type: z
+    .string({
+      message: "مرکز مورد نظر را انتخاب کنید",
+    })
+    .min(1, "مرکز مورد نظر را انتخاب کنید"),
+  points: z
+    .array(
+      z.object({
+        type: z.nativeEnum(Status, {
+          message: "نوع کاربر را انتخاب کنید",
+        }),
+        message: z
+          .string({
+            message: "نوع کاربر را انتخاب کنید",
+          })
+          .min(0),
+      })
+    )
+    .min(0),
 });
 
 const AddConsultationSchema = z.object({
@@ -969,6 +1007,25 @@ const CreateBlogCommentSchema = z.object({
     .default(0),
 });
 
+const AddMedicalFileSchema = z.object({
+  file: z
+    .instanceof(File, {
+      message: "تصویر الزامیست",
+    })
+    .and(
+      z.object(
+        {
+          preview: z.string(),
+          base64: z.string(),
+          path: z.string(),
+        },
+        {
+          message: "تصویر الزامیست",
+        }
+      )
+    ),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1005,4 +1062,6 @@ export {
   WorkPlaceSchema,
   AddConsultationSchema,
   CreateBlogCommentSchema,
+  AddQASchema,
+  AddMedicalFileSchema,
 };

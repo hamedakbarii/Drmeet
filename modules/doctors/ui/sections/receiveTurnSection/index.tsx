@@ -51,8 +51,6 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   );
   const [finished, setFinished] = useState(false);
 
-  console.log(doctor);
-
   const renderStep = () => {
     // if (!workPlace || !workPlace.userType) return null;
 
@@ -98,6 +96,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
       case ReceiveTurnStage.Confirmation_Stage:
         return (
           <ConfirmationStage
+            doctorId={doctor.id}
             onComplete={() => setFinished(true)}
             handlePrevious={() => setStage(ReceiveTurnStage.DateTime_Stage)}
           />
@@ -122,7 +121,11 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
             doctorTimeId: +values.timeId,
             patientId: +values.patientId!,
             date: values.date,
+            // TODO: Put real doctorId value
+            doctorId: 8,
             description: values.description ?? undefined,
+            // TODO: Put real serviceId value
+            serviceId: 1,
           };
           break;
         }
@@ -133,7 +136,11 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
             doctorTimeId: +values.timeId,
             patientId: personalInfo.userId,
             date: values.date,
+            // TODO: Put real doctorId value
+            doctorId: 8,
             description: values.description ?? undefined,
+            // TODO: Put real serviceId value
+            serviceId: 1,
           };
           break;
         }

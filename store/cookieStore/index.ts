@@ -24,7 +24,7 @@ export const cookiesStorage: StateStorage = {
 
 const defaultInitState: IAppCookieStoreState = {
   token: null,
-  workPlace:null
+  workPlace: null,
 };
 
 export const initAppStore = (): IAppCookieStoreState => {

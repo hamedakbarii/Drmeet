@@ -44,13 +44,13 @@ export const CenterSelection = ({ centers, goNext }: CenterSelectionProps) => {
 
   const selectedCenter = watch("center");
   const centerOptions = useMemo(() => {
-    return centers.map((c) => ({ label: c.name, value: c.centerId }));
+    return centers.map((c) => ({ label: c.name, value: c.id }));
   }, [centers]);
   const departmentOptions = useMemo(() => {
     if (!selectedCenter) return [];
 
     const selectedCenterObj = centers.find(
-      (c) => c.centerId === selectedCenter.value
+      (c) => c.id === selectedCenter.value
     );
     if (!selectedCenterObj) return [];
 

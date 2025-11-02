@@ -1,0 +1,59 @@
+import { toJalaliDate } from "@/lib/toJalaliDate";
+
+import { getDoctorVisitInfo } from "@/modules/dashboard/services";
+
+import { ReserveTime } from "./reserveTime";
+
+interface AppointmentInfoProps {
+  doctorId: number;
+  centerId: string;
+  departmentId: string;
+}
+
+const VISIT_INFO_DAYS_COUNT = 30;
+
+const AppointmentInfo = async ({
+  doctorId,
+  centerId,
+  departmentId,
+}: AppointmentInfoProps) => {
+  const visitInfo = await getDoctorVisitInfo({
+    CenterId: +centerId,
+    DoctorId: doctorId,
+    DepartmentId: +departmentId,
+    NextDay: VISIT_INFO_DAYS_COUNT,
+  });
+
+  if (!visitInfo) return null;
+
+  const appointmentDate = toJalaliDate(visitInfo.appointment.nextAppointment);
+  return (
+    <div className="rounded-xl bg-gray-100 text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6">
+      <div className="space-y-2">
+        <p className="text-sm text-gray-500">نزدیک ترین نوبت برای مراجعه</p>
+        <h1 className="text-lg font-semibold">{`${
+          appointmentDate.dayName
+        } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
+          appointmentDate.monthName
+        } ${appointmentDate.year} - ${appointmentDate.hour}:${
+          appointmentDate.minute
+        }`}</h1>
+        <p className="text-sm text-gray-700">
+          {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
+            "fa-IR"
+          )} دقیقه`}
+        </p>
+      </div>
+      {/* TODO: Put real serviceId value */}
+      <ReserveTime
+        doctorId={+doctorId}
+        centerId={+centerId}
+        date={visitInfo.appointment.nextAppointment}
+        timeId={visitInfo.appointment.timeId}
+        shiftId={visitInfo.appointment.shiftId}
+        serviceId={1}
+      />
+    </div>
+  );
+};
+export default AppointmentInfo;

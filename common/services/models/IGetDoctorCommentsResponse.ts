@@ -15,7 +15,7 @@ type IList = {
     text: string;
     score: number;
     status: boolean;
-    createDate: string;
+    createAt: string;
   };
   behaviorScore: number;
   treatmentQualityScore: number;

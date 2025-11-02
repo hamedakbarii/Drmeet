@@ -93,6 +93,7 @@ export const PatientRegisterForm = () => {
       const workPlace = {
         centerId: 1,
         departmentId: 1,
+        centerType: null,
         userType: User.Patient,
       };
 

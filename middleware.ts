@@ -6,7 +6,7 @@ import { isAuthOnlyPublicRoute, isPublicRoute } from "./lib/isPublicRoute";
 import { AppStoreKey } from "./constants/queryKeys";
 import { IAppCookieStoreState } from "./store/cookieStore/models/IAppCookieStoreState";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const referer = request.headers.get("referer");
   const appStore = request.cookies.get(AppStoreKey);
@@ -47,7 +47,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
-  const hasAccess = isPrivateRoute(userType, pathname);
+  const hasAccess = await isPrivateRoute(userType, pathname);
   if (!hasAccess) {
     if (referer) return NextResponse.redirect(referer);
 

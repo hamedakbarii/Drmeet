@@ -8,6 +8,8 @@ export interface IGetDoctorVisitInfoResponse {
 interface IAppointment {
   isAppointmentAvailable: boolean;
   nextAppointment: string;
+  shiftId: number;
+  timeId: number;
 }
 interface ITextConsulation {
   isAvailable: boolean;

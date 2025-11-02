@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 import { ToShamsiDate } from "@/lib/dateTimeHelper";
 
@@ -19,16 +19,12 @@ import { FileExtention } from "@/constants/enums/fileExtention";
 export const Table = () => {
   const {
     states: { isLoading, medicalFiles, pageNumber },
-    actions: { setPageNumber, setSelectedRecord },
+    actions: { setPageNumber, setSelectedRecord, setPreview },
     handlers: { getMedicalFiles },
   } = useMedicalFilesCtx();
-  const initialRender = useRef(true);
 
   useEffect(() => {
-    if (initialRender.current) return;
     getMedicalFiles();
-
-    initialRender.current = false;
   }, [pageNumber]);
 
   const columns: IColumn<IGetPatientMedicalFilesResponse["list"][number]>[] = [
@@ -64,6 +60,7 @@ export const Table = () => {
               e.stopPropagation();
 
               setSelectedRecord(row);
+              setPreview(true);
             }}
           >
             <TooltipUI title="مشاهده" placement="top">

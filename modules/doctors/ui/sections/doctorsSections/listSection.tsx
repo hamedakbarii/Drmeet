@@ -1,4 +1,4 @@
-import DoctorItem, { DoctorItemSkeleton } from "./doctorItem";
+import { DoctorItem } from "./doctorItem";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";

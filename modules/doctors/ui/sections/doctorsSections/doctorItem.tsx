@@ -19,7 +19,7 @@ interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];
 }
 
-const DoctorItem = ({ doctor }: DoctorItemProps) => {
+export const DoctorItem = ({ doctor }: DoctorItemProps) => {
   return (
     <div className="border border-gray-200 rounded-xl py-3">
       {/* DoctorInfo */}
@@ -138,12 +138,8 @@ const DoctorItem = ({ doctor }: DoctorItemProps) => {
               name: doctor.fullName,
               centers: [
                 {
-                  centerId: 1,
+                  id: 1,
                   name: "مرکز درمانگاهی تسکین",
-                  doctorAppointment: {
-                    isAppointmentAvailable: false,
-                    nextAvailableAppointment: "",
-                  },
                   departments: [
                     {
                       id: 3,
@@ -249,5 +245,3 @@ export const DoctorItemSkeleton = () => (
     </div>
   </div>
 );
-
-export default DoctorItem;

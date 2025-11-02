@@ -16,6 +16,7 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { getCenters } from "@/common/services";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { ISelectListParams } from "@/constants/types";
 
 export const DoctorEditProfileSection = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -70,20 +71,21 @@ export const DoctorEditProfileSection = () => {
     }
   };
 
-  const handleLoadMore = async (params: {
-    searchedValue?: string;
-    PageNumber: number;
-    PageSize: number;
-  }) => {
-    const res = await getCenters({
-      Q: params.searchedValue,
-      PageNumber: params.PageNumber,
-      PageSize: params.PageSize,
-    });
+  const loadExpertiseOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCenters(
+      {
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal }
+    );
 
-    if (!res || !res.data) return;
+    if (!data) return;
 
-    const { data } = res;
     dispatchCenters(data.list);
 
     return data;
@@ -164,7 +166,7 @@ export const DoctorEditProfileSection = () => {
               value={
                 expertisesOptions.find((o) => o.value === field.value) || null
               }
-              onLoadMore={handleLoadMore}
+              onLoadMore={loadExpertiseOptions}
               onChange={(o) => field.onChange(o ? o.value : "")}
             />
           )}

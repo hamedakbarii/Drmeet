@@ -1,19 +1,27 @@
 import { DoctorInfoSection } from "../sections/doctorSections/doctorInfoSection";
-import { DoctorResumeSection } from "../sections/doctorSections/doctorResumeSection";
 import { DoctorSliderSection } from "../sections/doctorSections/doctorSlider";
 
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 
 interface DoctorViewProps {
   doctor: IGetDoctorByIdResponse;
+  centerId?: string;
+  departmentId?: string;
 }
 
-export const DoctorView = ({ doctor }: DoctorViewProps) => {
+export const DoctorView = ({
+  doctor,
+  centerId,
+  departmentId,
+}: DoctorViewProps) => {
   return (
     <div className="px-5 md:px-10 space-y-7 pb-5">
       <DoctorSliderSection doctor={doctor} />
-      <DoctorInfoSection doctor={doctor} />
-      <DoctorResumeSection doctor={doctor} />
+      <DoctorInfoSection
+        doctor={doctor}
+        centerId={centerId}
+        departmentId={departmentId}
+      />
     </div>
   );
 };

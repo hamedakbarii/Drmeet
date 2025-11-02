@@ -86,6 +86,11 @@ import { IGetCenterGeneralInfosResponse } from "./models/IGetCenterGeneralInfosR
 import { IEditCenterDepartmentNameBody } from "./models/IEditCenterDepartmentNameBody";
 import { IGetDoctorVisitInfoParams } from "./models/IGetDoctorVisitInfoParams";
 import { IGetDoctorVisitInfoResponse } from "./models/IGetDoctorVisitInfoResponse";
+import { IGetQAParams } from "./models/IGetQAParams";
+import { IGetQAResponse } from "./models/IGetQAResponse";
+import { IDeleteQABody } from "./models/IDeleteQABody";
+import { ICreateQABody } from "./models/ICreateQABody";
+import { IToggleQAStatusBody } from "./models/IToggleQAStatusBody";
 import { IGetDoctorConsultationsResponse } from "./models/IGetDoctorConsultationsResponse";
 import { IGetDoctorConsultationsParams } from "./models/IGetDoctorConsultationsParams";
 import { IGetDoctorConsultationsByIdResponse } from "./models/IGetDoctorConsultationsByIdResponse";
@@ -94,6 +99,8 @@ import { IEditDoctorConsultationBody } from "./models/IEditDoctorConsultationBod
 import { IToggleDoctorConsulationBody } from "./models/IToggleDoctorConsulationBody";
 import { IToggleBlogCommentStatusBody } from "./models/IToggleBlogCommentStatusBody";
 import { IToggleCenterInsuranceStatusBody } from "./models/IToggleCenterInsuranceStatusBody";
+import { ICreateMedicalFileBody } from "./models/ICreateMedicalFileBody";
+import { IDeleteMedicalFileParams } from "./models/IDeleteMedicalFileParams";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -1897,6 +1904,143 @@ const toggleBlogCommentStatus = async (
   }
 };
 
+const getQA = async (
+  params: IGetQAParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetQAResponse>>(
+      "Center/QuestionAnswer/GetCenterQuestionAnswer",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_QA", error);
+  }
+};
+
+const createQA = async (
+  body: ICreateQABody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/QuestionAnswer/CreateQuestionAnswerCenter",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_QA", error);
+  }
+};
+
+const toggleQAStatus = async (
+  body: IToggleQAStatusBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/QuestionAnswer/CreateQuestionAnswerCenter",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_QA", error);
+  }
+};
+
+const deleteQA = async (
+  body: IDeleteQABody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/QuestionAnswer/DeleteCenterQuestionAnswer",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_QA", error);
+  }
+};
+
+const createMedicalFile = async (
+  body: ICreateMedicalFileBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "patient/CreateMedicalFile",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_MEDICAL_FILE", error);
+  }
+};
+
+const deleteMedicalFile = async (
+  params: IDeleteMedicalFileParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      "patient/CreateMedicalFile",
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_MEDICAL_FILE", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -1984,4 +2128,10 @@ export {
   deleteDoctorConsultation,
   toggleDoctorConsulation,
   toggleBlogCommentStatus,
+  getQA,
+  createQA,
+  toggleQAStatus,
+  deleteQA,
+  createMedicalFile,
+  deleteMedicalFile,
 };

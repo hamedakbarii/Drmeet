@@ -4,6 +4,7 @@ import Script from "next/script";
 import { ForwardRefExoticComponent, RefAttributes, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LucideProps } from "lucide-react";
 
 import { cn } from "@/lib/cn";
@@ -26,7 +27,6 @@ export const NewSidebar = ({
       Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
     >;
     label: string;
-    active?: boolean;
     alert?: boolean;
     children?: SidebarItemProps[];
   }[];
@@ -95,7 +95,11 @@ export const NewSidebar = ({
             </a>
           </li>
           <li className="nav-item">
-            <button type="button" onClick={handleLogout} className="w-full cursor-pointer nav-link">
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full cursor-pointer nav-link"
+            >
               <span>
                 <ICONS.LogOut className="size-5" />
               </span>
@@ -117,11 +121,16 @@ const SidebarItem = ({
       Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
     >;
     label: string;
-    active?: boolean;
     alert?: boolean;
     children?: SidebarItemProps[];
   };
 }) => {
+  const pathname = usePathname();
+  const isActive =
+    route.href === "/dashboard"
+      ? pathname === "/dashboard" // only exact match
+      : pathname === route.href || pathname.startsWith(`${route.href}/`);
+
   if (route.children)
     return (
       <li className="nav-item dropdown-container">
@@ -135,13 +144,17 @@ const SidebarItem = ({
 
         {/* Dropdown Menu */}
         <ul className="dropdown-menu">
-          <li className={cn("nav-item", route.active && "active")}>
+          <li className={cn("nav-item", isActive && "active")}>
             <button className="nav-link dropdown-title">{route.label}</button>
           </li>
           {route.children.map((child) => (
             <li
               key={child.label}
-              className={cn("nav-item", child.active && "active")}
+              className={cn(
+                "nav-item",
+                (pathname === child.href || pathname.includes(child.href)) &&
+                  "active"
+              )}
             >
               <Link href={child.href ?? ""} className="nav-link dropdown-link">
                 {child.label}
@@ -153,7 +166,7 @@ const SidebarItem = ({
     );
 
   return (
-    <li className={cn("nav-item", route.active && "active")}>
+    <li className={cn("nav-item", isActive && "active")}>
       <Link href={route.href ?? ""} className="nav-link">
         <span>{route.icon && <route.icon className="size-5" />}</span>
         <span className="nav-label">{route.label}</span>

@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 import { useInView } from "@/hooks/useInView";
 import { getDoctorComments } from "@/common/services";
 
+import { IPaginationUI } from "@/common/ui/IPaginationUI";
+
 import { AddDoctorComment } from "./addDoctorComment";
+import CommentItem from "./commentItem";
 
 import { IGetDoctorCommentsResponse } from "@/common/services/models/IGetDoctorCommentsResponse";
-import CommentItem from "./commentItem";
 
 interface CommnetsProps {
   doctorId: number;
@@ -24,17 +26,16 @@ export const Commnets = ({
   const [comments, setComments] = useState<IGetDoctorCommentsResponse | null>(
     null
   );
-  const [pageNumber, setPageNumber] = useState(1);
   const [ref, inView] = useInView<HTMLDivElement>({
     threshold: 0.1,
   });
 
-  const getComments = async () => {
+  const getComments = async (pn?: number, ps?: number) => {
     try {
       const data = await getDoctorComments({
         DoctorId: doctorId,
-        PageNumber: pageNumber,
-        PageSize: 10,
+        PageNumber: pn ?? 1,
+        PageSize: ps ?? 10,
       });
       if (!data) return;
 
@@ -82,9 +83,16 @@ export const Commnets = ({
 
       <div className="space-y-4">
         <p className="font-semibold text-slate-700">نظرات</p>
-        {comments?.list.map((c) => (
-          <CommentItem item={c} key={c.comment.id} />
+        {comments?.list.map((c, index) => (
+          <CommentItem item={c} key={index} />
         ))}
+
+        <IPaginationUI
+          className="relative"
+          searchParams={false}
+          onChange={(pn, ps) => getComments(pn, ps)}
+          pagination={comments?.pagination}
+        />
       </div>
     </div>
   );
