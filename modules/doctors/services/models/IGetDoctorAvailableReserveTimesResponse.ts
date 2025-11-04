@@ -11,6 +11,7 @@ type ITurnTime = {
 export type IGetDoctorAvailableReserveTimesResponse = Record<
   ShiftType,
   {
+    date: string;
     shiftId: number;
     activityStatus: ShiftActivityStatus;
     turnTimes: ITurnTime[];

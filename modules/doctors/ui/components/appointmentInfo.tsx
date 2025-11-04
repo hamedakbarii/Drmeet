@@ -24,6 +24,8 @@ const AppointmentInfo = async ({
     NextDay: VISIT_INFO_DAYS_COUNT,
   });
 
+  console.log(visitInfo);
+
   if (!visitInfo) return null;
 
   const appointmentDate = toJalaliDate(visitInfo.appointment.nextAppointment);
@@ -46,6 +48,7 @@ const AppointmentInfo = async ({
       </div>
       {/* TODO: Put real serviceId value */}
       <ReserveTime
+        isAppointmentAvailable={visitInfo.appointment.isAppointmentAvailable}
         doctorId={+doctorId}
         centerId={+centerId}
         date={visitInfo.appointment.nextAppointment}

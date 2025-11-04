@@ -1,4 +1,5 @@
 export interface IToggleDoctorConsulationBody {
+  id: number;
   centerId: number;
-  doctorId: number;
+  status: boolean;
 }

@@ -27,7 +27,10 @@ export const Table = () => {
     handlers: { getConsultationList },
   } = useConsultationsCtx();
 
-  const handleToggle = async (doctorId: number, signal: AbortSignal) => {
+  const handleToggle = async (
+    values: { id: number; status: boolean },
+    signal: AbortSignal
+  ) => {
     if (
       !workPlace ||
       !workPlace.centerId ||
@@ -39,11 +42,10 @@ export const Table = () => {
       );
 
     const { centerId } = workPlace;
-
     const res = await toggleDoctorConsulation(
       {
         centerId,
-        doctorId,
+        ...values,
       },
       { signal }
     );
@@ -90,7 +92,15 @@ export const Table = () => {
         <div className="flex justify-center">
           <ToggleButton
             currentStatus={v}
-            onToggle={(_, signal) => handleToggle(r.doctorId, signal)}
+            onToggle={(_, signal) =>
+              handleToggle(
+                {
+                  id: r.id,
+                  status: !v,
+                },
+                signal
+              )
+            }
           />
         </div>
       ),

@@ -84,10 +84,12 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
         );
       case ReceiveTurnStage.DateTime_Stage: {
         const centerId = form.watch("centerId");
+        const departmentId = form.watch("departmentId");
         return (
           <DateTimeStage
             doctorId={doctor.id}
             centerId={centerId}
+            departmentId={departmentId}
             handleNext={() => setStage(ReceiveTurnStage.Confirmation_Stage)}
             handlePrevious={() => setStage(ReceiveTurnStage.Center_Stage)}
           />

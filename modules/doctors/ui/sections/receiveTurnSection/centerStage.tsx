@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useMemo } from "react";
 import { Divider } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
@@ -22,16 +23,31 @@ interface CenterStageProps {
 export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
   const router = useRouter();
   const { setValue, watch } =
-    useFormContext<Pick<z.infer<typeof ReceiveTurnSchema>, "centerId">>();
+    useFormContext<
+      Pick<z.infer<typeof ReceiveTurnSchema>, "centerId" | "departmentId">
+    >();
 
   const centerId = watch("centerId");
-  const handleClick = (id: number) => {
+  const departmentId = watch("departmentId");
+
+  const handleClickCenter = (id: number) => {
     if (id === centerId) return setValue("centerId", 0);
 
     return setValue("centerId", id);
   };
+  const handleClickDepartment = (id: number) => {
+    if (id === departmentId) return setValue("departmentId", 0);
 
-  const isDisabled = !centerId;
+    return setValue("departmentId", id);
+  };
+
+  const isDisabled = !centerId || !departmentId;
+
+  const departments = useMemo(() => {
+    if (!centerId) return [];
+
+    return doctor.centers.find((c) => c.id === centerId)?.departments || [];
+  }, [centerId]);
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
@@ -78,7 +94,7 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
 
         <div className="space-y-2 h-44 overflow-y-auto p-2">
           {doctor.centers.length > 0 ? (
-            doctor.centers.map((c, index) => (
+            doctor.centers.map((c) => (
               <button
                 key={c.id}
                 type="button"
@@ -87,7 +103,7 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
                   centerId === c.id &&
                     "bg-secondary hover:bg-secondary text-gray-50"
                 )}
-                onClick={() => handleClick(c.id)}
+                onClick={() => handleClickCenter(c.id)}
               >
                 {c.name}
               </button>
@@ -95,6 +111,33 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
           ) : (
             <p className="w-full text-center p-2 text-gray-600">
               پزشک مرکزی ندارد
+            </p>
+          )}
+        </div>
+
+        <Divider className="text-gray-600">
+          <p>بخش</p>
+        </Divider>
+
+        <div className="space-y-2 h-44 overflow-y-auto p-2">
+          {departments.length > 0 ? (
+            departments.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                className={cn(
+                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
+                  departmentId === d.id &&
+                    "bg-secondary hover:bg-secondary text-gray-50"
+                )}
+                onClick={() => handleClickDepartment(d.id)}
+              >
+                {d.name}
+              </button>
+            ))
+          ) : (
+            <p className="w-full text-center p-2 text-gray-600">
+              {centerId ? "مرکز بخش ندارد" : "ابتدا مرکز را انتخاب کنید"}
             </p>
           )}
         </div>

@@ -93,7 +93,7 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
         {
           ...values,
           doctorId: userInfo.user.personalInfo.userId,
-          departmantId: departmentId,
+          departmentId: departmentId,
           centerId,
           shiftType: selectedShift.shiftType,
           description: values.description ? values.description : undefined,

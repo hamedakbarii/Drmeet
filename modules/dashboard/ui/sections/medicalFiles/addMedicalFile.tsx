@@ -56,7 +56,7 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
         extension:
           `.${values.file.path.split(".").pop()?.toLocaleLowerCase()}` ||
           ".png",
-        centerId: 26,
+        centerId: 1,
       });
       if (!res) return null;
 
@@ -82,6 +82,7 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
             render={({ field }) => (
               <ImageUploadUI
                 {...field}
+                disabled={isPending}
                 fileUploadType={FileUploadType.Documents}
               />
             )}

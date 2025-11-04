@@ -26,6 +26,7 @@ import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 interface DateTimeStageProps {
   doctorId: number;
   centerId: number;
+  departmentId: number;
   handlePrevious: () => void;
   handleNext: () => void;
 }
@@ -40,6 +41,7 @@ const today = utils("fa").getToday();
 export const DateTimeStage = ({
   doctorId,
   centerId,
+  departmentId,
   handleNext,
   handlePrevious,
 }: DateTimeStageProps) => {
@@ -80,7 +82,9 @@ export const DateTimeStage = ({
       });
       if (!data || Object.keys(data).length === 0) return setDoctorShifts(null);
 
+      console.log(data[currentTab].shiftId);
       setValue("shiftId", data[currentTab].shiftId);
+      setValue("date", data[currentTab].date);
       setValue("timeId", 0);
       setDoctorShifts(data);
     } catch (error) {
@@ -97,6 +101,7 @@ export const DateTimeStage = ({
       const data = await getDoctorNearestReserveTime({
         DoctorId: doctorId,
         CenterId: centerId,
+        DepartmentId: departmentId,
       });
       if (!data) return;
 

@@ -97,7 +97,7 @@ export const AddCenterDoctorShift = ({
           ...values,
           centerId,
           doctorId: +params.doctorId,
-          departmantId: +params.departmentId,
+          departmentId: +params.departmentId,
           shiftType: selectedShift.shiftType,
           description: values.description ? values.description : undefined,
           dayOfWeek: selectedShift.dayOfWeek,

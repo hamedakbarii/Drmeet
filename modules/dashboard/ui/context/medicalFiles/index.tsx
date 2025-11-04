@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState } from "react";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { getPatientMedicalFiles } from "@/modules/dashboard/services";
 
 import { ICtxValue } from "./models";
@@ -11,6 +12,8 @@ import { IGetPatientMedicalFilesResponse } from "@/modules/dashboard/services/mo
 const MedicalFilesCtx = createContext<ICtxValue | null>(null);
 
 const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+
   const [isLoading, setIsLoading] = useState(false);
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [medicalFiles, setMedicalFiles] =
@@ -30,6 +33,7 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
 
       const res = await getPatientMedicalFiles({
         CenterId: center ? center.value : undefined,
+        PatientId: userInfo?.user.personalInfo.userId,
         PageNumber: pageNumber,
         PageSize: 10,
       });

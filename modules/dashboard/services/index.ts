@@ -1864,7 +1864,7 @@ const toggleDoctorConsulation = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "DoctorOnlineConsultations/EditDoctorOnlineConsultation",
+      "DoctorOnlineConsultations/ToggleDoctorOnlineConsultation",
       body,
       {
         ...config,

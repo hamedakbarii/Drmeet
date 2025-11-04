@@ -687,6 +687,11 @@ const ReceiveTurnSchema = z
         message: "مرکز مورد نظر را انتخاب کنید",
       })
       .min(1, "مرکز مورد نظر را انتخاب کنید"),
+    departmentId: z
+      .number({
+        message: "بخش مورد نظر را انتخاب کنید",
+      })
+      .min(1, "بخش مورد نظر را انتخاب کنید"),
     patientId: z.number().optional(),
     date: z
       .string({
