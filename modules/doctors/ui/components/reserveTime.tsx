@@ -16,7 +16,7 @@ interface ReserveTimeProps {
   timeId: number;
   shiftId: number;
   centerId: number;
-  serviceId: number;
+  serviceId?: string;
   date: string;
 }
 
@@ -41,13 +41,15 @@ export const ReserveTime = ({
         return null;
       }
 
+      if (!serviceId) return null;
+
       const res = await createReserveTime({
         doctorShiftId: shiftId,
         doctorTimeId: timeId,
         patientId: 11,
         centerId,
         doctorId,
-        serviceId,
+        serviceId: +serviceId,
         date,
       });
       if (!res) return null;
@@ -65,7 +67,7 @@ export const ReserveTime = ({
     <div className="flex flex-col gap-4">
       <button
         type="button"
-        disabled={isPending || !isAppointmentAvailable}
+        disabled={isPending || !isAppointmentAvailable || !serviceId}
         onClick={handleReserveTime}
         className="!bg-green-600 hover:!bg-green-500 disabled:!bg-green-600/20 disabled:!cursor-not-allowed text-gray-50 !text-base !px-4 !py-2 !rounded-xl"
       >

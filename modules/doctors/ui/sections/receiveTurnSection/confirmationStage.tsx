@@ -57,8 +57,7 @@ export const ConfirmationStage = ({
         patientId: userInfo.user.personalInfo.userId,
         date: values.date,
         description: values.description ?? undefined,
-        // TODO: Put real serviceId value
-        serviceId: 1,
+        serviceId: values.serviceId,
       });
       if (!res) return;
 

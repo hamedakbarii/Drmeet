@@ -39,6 +39,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
     defaultValues: {
       shiftId: 0,
       centerId: 0,
+      serviceId: 0,
       date: "",
       patientId: undefined,
       description: null,
@@ -123,11 +124,9 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
             doctorTimeId: +values.timeId,
             patientId: +values.patientId!,
             date: values.date,
-            // TODO: Put real doctorId value
-            doctorId: 8,
+            doctorId: doctor.id,
             description: values.description ?? undefined,
-            // TODO: Put real serviceId value
-            serviceId: 1,
+            serviceId: values.serviceId,
           };
           break;
         }
@@ -138,11 +137,9 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
             doctorTimeId: +values.timeId,
             patientId: personalInfo.userId,
             date: values.date,
-            // TODO: Put real doctorId value
-            doctorId: 8,
+            doctorId: doctor.id,
             description: values.description ?? undefined,
-            // TODO: Put real serviceId value
-            serviceId: 1,
+            serviceId: values.serviceId,
           };
           break;
         }

@@ -17,6 +17,7 @@ interface VisitInfoProps {
   doctor: IGetDoctorByIdResponse;
   centerId?: string;
   departmentId?: string;
+  serviceId?: string;
 }
 
 export const VisitInfo = async ({

@@ -7,6 +7,7 @@ import { ReserveTime } from "./reserveTime";
 interface AppointmentInfoProps {
   doctorId: number;
   centerId: string;
+  serviceId?: string;
   departmentId: string;
 }
 
@@ -15,6 +16,7 @@ const VISIT_INFO_DAYS_COUNT = 30;
 const AppointmentInfo = async ({
   doctorId,
   centerId,
+  serviceId,
   departmentId,
 }: AppointmentInfoProps) => {
   const visitInfo = await getDoctorVisitInfo({
@@ -23,8 +25,6 @@ const AppointmentInfo = async ({
     DepartmentId: +departmentId,
     NextDay: VISIT_INFO_DAYS_COUNT,
   });
-
-  console.log(visitInfo);
 
   if (!visitInfo) return null;
 
@@ -54,7 +54,7 @@ const AppointmentInfo = async ({
         date={visitInfo.appointment.nextAppointment}
         timeId={visitInfo.appointment.timeId}
         shiftId={visitInfo.appointment.shiftId}
-        serviceId={1}
+        serviceId={serviceId}
       />
     </div>
   );

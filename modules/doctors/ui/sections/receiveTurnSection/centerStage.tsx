@@ -24,24 +24,35 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
   const router = useRouter();
   const { setValue, watch } =
     useFormContext<
-      Pick<z.infer<typeof ReceiveTurnSchema>, "centerId" | "departmentId">
+      Pick<
+        z.infer<typeof ReceiveTurnSchema>,
+        "centerId" | "departmentId" | "serviceId"
+      >
     >();
 
   const centerId = watch("centerId");
   const departmentId = watch("departmentId");
+  const serviceId = watch("serviceId");
 
   const handleClickCenter = (id: number) => {
     if (id === centerId) return setValue("centerId", 0);
 
     return setValue("centerId", id);
   };
+
   const handleClickDepartment = (id: number) => {
     if (id === departmentId) return setValue("departmentId", 0);
 
     return setValue("departmentId", id);
   };
 
-  const isDisabled = !centerId || !departmentId;
+  const handleClickService = (id: number) => {
+    if (id === serviceId) return setValue("serviceId", 0);
+
+    return setValue("serviceId", id);
+  };
+
+  const isDisabled = !centerId || !departmentId || !serviceId;
 
   const departments = useMemo(() => {
     if (!centerId) return [];
@@ -119,7 +130,7 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
           <p>بخش</p>
         </Divider>
 
-        <div className="space-y-2 h-44 overflow-y-auto p-2">
+        <div className="space-y-2 h-36 overflow-y-auto p-2">
           {departments.length > 0 ? (
             departments.map((d) => (
               <button
@@ -138,6 +149,32 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
           ) : (
             <p className="w-full text-center p-2 text-gray-600">
               {centerId ? "مرکز بخش ندارد" : "ابتدا مرکز را انتخاب کنید"}
+            </p>
+          )}
+        </div>
+        <Divider className="text-gray-600">
+          <p>خدمت</p>
+        </Divider>
+
+        <div className="space-y-2 h-28 overflow-y-auto p-2">
+          {doctor.availableServices && doctor.availableServices?.length > 0 ? (
+            doctor.availableServices.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={cn(
+                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
+                  serviceId === s.id &&
+                    "bg-secondary hover:bg-secondary text-gray-50"
+                )}
+                onClick={() => handleClickService(s.id)}
+              >
+                {s.name}
+              </button>
+            ))
+          ) : (
+            <p className="w-full text-center p-2 text-gray-600">
+              پزشک خدمتی ندارد
             </p>
           )}
         </div>
