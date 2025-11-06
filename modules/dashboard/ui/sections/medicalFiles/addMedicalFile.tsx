@@ -10,7 +10,7 @@ import { createMedicalFile } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
@@ -74,16 +74,18 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
 
   return (
     <DialogUI open title="افزودن سند" onClose={handleClose}>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-1">
-        <div className="space-y-1">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 h-full">
+        <div className="space-y-1 h-11/12">
           <Controller
             control={control}
             name="file"
             render={({ field }) => (
-              <ImageUploadUI
+              <FileUploadUI
                 {...field}
                 disabled={isPending}
                 fileUploadType={FileUploadType.Documents}
+                inputLabel='میتونی فایل را مورد نظر را اینجا بندازی یا روی "انتخاب فایل" کلیک کنی'
+                className="h-full"
               />
             )}
           />

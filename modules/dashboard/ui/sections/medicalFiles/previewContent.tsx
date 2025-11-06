@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import { DialogUI } from "@/common/ui/dialogUI";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
@@ -15,29 +13,25 @@ export const PreviewContent = () => {
   if (!selectedRecord) return null;
 
   const isPDF = selectedRecord.fileExtension === FileExtention.PDF;
+  const url =
+    process.env.NEXT_PUBLIC_BASE_URL_DRMEET!.replace(/\/api\/?$/, "") +
+    selectedRecord.file;
 
   return (
     <DialogUI
       open
       onClose={() => setSelectedRecord(null)}
       maxWidth={isPDF ? "md" : "sm"}
+      title="پیش نمایش"
     >
-      <div className="w-full">
+      <div className="size-full">
         {isPDF ? (
-          <div className="w-full h-full flex flex-col justify-center items-center gap-2">
-            <iframe
-              className="w-full h-full"
-              title="نمایش"
-              src={`data:application/pdf;base64,` + selectedRecord.file}
-            />
+          <div className="size-full flex flex-col justify-center items-center gap-2">
+            <iframe className="size-full" title="نمایش" src={url} />
           </div>
         ) : (
-          <div className="relative w-full h-96 rounded-sm overflow-hidden">
-            <Image
-              fill
-              src={"data:image/png;base64," + selectedRecord.file}
-              alt="Medical_File_Image"
-            />
+          <div className="relative size-full rounded-sm overflow-hidden">
+            <img className="size-full" src={url} alt="Medical_File_Image" />
           </div>
         )}
       </div>

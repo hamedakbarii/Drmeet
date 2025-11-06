@@ -13,7 +13,7 @@ import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 
 import { useAdminInsurancesCtx } from "../../../context/insurances/adminInsurancesCtx";
 
@@ -90,7 +90,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
             control={control}
             name="picture"
             render={({ field }) => (
-              <ImageUploadUI
+              <FileUploadUI
                 {...field}
                 className="text-sm min-h-[170px]"
                 fileUploadType={FileUploadType.Insurance}

@@ -1955,7 +1955,7 @@ const toggleQAStatus = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "Center/QuestionAnswer/CreateQuestionAnswerCenter",
+      "Center/QuestionAnswer/UpdateStatusCenterQuestionAnswer",
       body,
       {
         ...config,

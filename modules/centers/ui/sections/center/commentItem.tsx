@@ -18,7 +18,7 @@ const CommentItem = ({ item }: CommentItemProps) => {
         <div className="bg-gray-100 p-4 space-y-2 rounded-sm w-full">
           <div className="flex flex-col sm:flex-row justify-between items-center">
             <div className="flex flex-col sm:flex-row gap-3">
-              {/* <div className="relative size-10">
+              <div className="relative size-10">
                 <Image
                   fill
                   src={
@@ -28,10 +28,10 @@ const CommentItem = ({ item }: CommentItemProps) => {
                   }
                   alt={item.authorName}
                 />
-              </div> */}
+              </div>
 
               <div className="space-y-1">
-                {/* <p>{item.authorName}</p> */}
+                <p>{item.authorName}</p>
                 <small>{item.email}</small>
               </div>
             </div>

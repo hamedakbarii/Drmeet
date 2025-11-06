@@ -3,7 +3,7 @@ import { MedicalFilesSection } from "../sections/medicalFiles";
 
 export const MedicalFilesView = () => {
   return (
-    <main className="h-[700px] space-y-3 py-2">
+    <main className="h-5/6">
       <MedicalFilesProvider>
         <MedicalFilesSection />
       </MedicalFilesProvider>

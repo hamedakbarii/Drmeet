@@ -9,7 +9,7 @@ import { editSlider } from "../../../services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useDoctorSlidersCtx } from "../../context/doctorSliders";
@@ -124,7 +124,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
               control={control}
               name="imagePath"
               render={({ field }) => (
-                <ImageUploadUI
+                <FileUploadUI
                   {...field}
                   disabled={isPending}
                   fullWidth

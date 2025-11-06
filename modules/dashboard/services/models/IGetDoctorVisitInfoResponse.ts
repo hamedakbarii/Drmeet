@@ -3,6 +3,7 @@ export interface IGetDoctorVisitInfoResponse {
   textConsulation: ITextConsulation;
   callConsulation: ICallConsulation;
   shifts: IShift[];
+  services: IService[];
 }
 
 interface IAppointment {
@@ -22,4 +23,9 @@ interface ICallConsulation {
 interface IShift {
   shiftId: number;
   date: string;
+}
+
+interface IService {
+  id: number;
+  name: string;
 }

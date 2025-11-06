@@ -25,7 +25,7 @@ import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 
 import { CenterGeneralInfoSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
-import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 const today = utils("fa").getToday();
@@ -182,7 +182,7 @@ export const GeneralInfoForm = ({
             control={control}
             name="mainPicture"
             render={({ field }) => (
-              <ImageUploadUI
+              <FileUploadUI
                 {...field}
                 disabled={isLoading}
                 fileUploadType={FileUploadType.Profile}

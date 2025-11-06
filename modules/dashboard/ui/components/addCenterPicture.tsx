@@ -5,7 +5,7 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
-import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import {
@@ -67,7 +67,7 @@ export const AddCenterPicture = ({
   return (
     <div className="space-y-1 w-[280px] border border-gray-300 rounded-sm overflow-hidden pb-1">
       <div className={cn("relative h-40 w-full", picture && "pt-2.5")}>
-        <ImageUploadUI
+        <FileUploadUI
           disabled={disabled}
           value={picture}
           onChange={setPicture}

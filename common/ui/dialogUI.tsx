@@ -38,7 +38,7 @@ export const DialogUI = ({
     <Dialog
       {...rest}
       fullWidth
-      fullScreen={fullScreen}
+      fullScreen={rest.fullScreen || fullScreen}
       onClose={onClose}
       // onClick={preventDefaultBehavior}
     >

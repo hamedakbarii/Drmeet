@@ -15,9 +15,11 @@ import { ICONS } from "@/constants/icons";
 import { ICustomFile } from "@/constants/types";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
 
-interface ImageUploadUIProps {
+// TODO: Rename the component name to FileUploadUI
+interface FileUploadUIProps {
   value: ICustomFile | string | null;
   onChange: (image: ICustomFile | null) => void;
+  inputLabel?: string;
   className?: string;
   fullWidth?: boolean;
   disabled?: boolean;
@@ -26,7 +28,7 @@ interface ImageUploadUIProps {
   showFileName?: boolean;
 }
 
-export const ImageUploadUI = ({
+export const FileUploadUI = ({
   value,
   onChange,
   className,
@@ -35,7 +37,8 @@ export const ImageUploadUI = ({
   fileUploadType,
   imageClassName,
   showFileName = true,
-}: ImageUploadUIProps) => {
+  inputLabel = 'میتونی عکس را مورد نظر را اینجا بندازی یا روی "انتخاب فایل" کلیک کنی',
+}: FileUploadUIProps) => {
   const isValueFile = typeof value !== "string";
   const fileUploadSetting = useAppLocalStorageStore((s) => s.appSetting)
     ?.fileUploadSetting[fileUploadType];
@@ -49,7 +52,8 @@ export const ImageUploadUI = ({
 
         const base64 = ((await fileHelper().toBase64(acceptedFile)) as string)
           .replace("data:image/jpeg;base64,", "")
-          .replace("data:image/png;base64,", "");
+          .replace("data:image/png;base64,", "")
+          .replace("data:application/pdf;base64,", "");
 
         return onChange(
           Object.assign(acceptedFile, {
@@ -68,6 +72,7 @@ export const ImageUploadUI = ({
         "image/*": fileUploadSetting.validExtensions.map(
           (ext) => `.${ext}`
         ) || [".jpg"],
+        "application/pdf": [".pdf"],
       },
       maxSize: fileUploadSetting.maximumSize,
       validator: (file) => {
@@ -98,38 +103,46 @@ export const ImageUploadUI = ({
     onChange(null);
   };
 
+  const isPdf = isValueFile && value?.type === "application/pdf";
+
   return (
-    <div className="flex justify-center items-center w-full min-h-fit">
+    <div className="flex justify-center items-center w-full min-h-fit h-full">
       {value ? (
-        <div className={cn("relative", fullWidth && "w-full")}>
-          <div
-            className={cn(
-              "relative w-36 h-36 rounded-full border-2 border-dashed border-gray-500 shadow-lg overflow-hidden",
-              imageClassName
-            )}
-          >
-            {disabled && (
-              <div className="w-full h-full absolute inset-0 bg-gray-200/80 z-10" />
-            )}
-            {isValueFile ? (
-              <Image
-                src={value.preview}
-                alt={value.name}
-                fill
-                onLoad={() => {
-                  URL.revokeObjectURL(value.preview);
-                }}
-                className="object-fill"
-              />
-            ) : (
-              <Image
-                src={"data:image/png;base64," + value}
-                alt={"BlogPicture"}
-                fill
-                className="object-fill"
-              />
-            )}
-          </div>
+        <div className={cn("relative w-full h-full", fullWidth && "w-full")}>
+          {isPdf ? (
+            <iframe
+              src={value.preview}
+              title={value.name}
+              className="w-full h-full rounded-md"
+            />
+          ) : (
+            <div
+              className={cn(
+                "relative w-36 h-36 rounded-full border-2 border-dashed border-gray-500 shadow-lg overflow-hidden",
+                imageClassName
+              )}
+            >
+              {disabled && (
+                <div className="w-full h-full absolute inset-0 bg-gray-200/80 z-10" />
+              )}
+              {isValueFile ? (
+                <Image
+                  src={value.preview}
+                  alt={value.name}
+                  fill
+                  onLoad={() => URL.revokeObjectURL(value.preview)}
+                  className="object-fill"
+                />
+              ) : (
+                <Image
+                  src={"data:image/png;base64," + value}
+                  alt="BlogPicture"
+                  fill
+                  className="object-fill"
+                />
+              )}
+            </div>
+          )}
           <button
             disabled={disabled}
             type="button"
@@ -156,14 +169,7 @@ export const ImageUploadUI = ({
           })}
         >
           <input {...getInputProps()} disabled={disabled} />
-          {isDragActive ? (
-            <p>عکس را اینجا بنداز</p>
-          ) : (
-            <p>
-              میتونی عکس را مورد نظر را اینجا بندازی یا روی "انتخاب فایل" کلیک
-              کنی
-            </p>
-          )}
+          {isDragActive ? <p>عکس را اینجا بنداز</p> : <p>{inputLabel}</p>}
         </div>
       )}
     </div>

@@ -7,12 +7,13 @@ import { TreeItem } from "@mui/x-tree-view/TreeItem";
 import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { deleteQA } from "@/modules/dashboard/services";
+import { deleteQA, toggleQAStatus } from "@/modules/dashboard/services";
 
 import { useConfirm } from "@/common/ui/confirmUI";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
+import { ToggleButton } from "@/common/ui/toggleButton";
 
 import { useQACtx } from "../../context/qa";
 
@@ -81,11 +82,49 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
       },
       (error) => console.log("ERROR_IN_SUBMITTING_DELETE_QA", error)
     );
+  const { onSubmit: onToggleStatus } = useAbortableCall(
+    async (values: { id: number; status: boolean }, { signal }) => {
+      if (!workPlace || !workPlace.centerId) {
+        console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        );
+        return null;
+      }
+
+      const { centerId } = workPlace;
+
+      const res = await toggleQAStatus(
+        {
+          centerId,
+          questionAnswerId: values.id,
+          status: values.status,
+        },
+        { signal }
+      );
+      if (!res) return null;
+
+      const { message } = res;
+
+      return message;
+    },
+    async (message) => {
+      toast.success(message);
+      await getQAList();
+    },
+    (error) => console.log("ERROR_IN_SUBMITTING_DELETE_QA", error)
+  );
 
   const handleDeleteQuestion = async (qId: number) => {
     await confirm({
       description: "آیا از حذف این سوال مطمئنید؟",
     }).then(() => onDeleteQuestion(qId));
+  };
+
+  const handleToggle = async (qaId: number, status: boolean) => {
+    await onToggleStatus({
+      id: qaId,
+      status,
+    });
   };
 
   return (
@@ -97,24 +136,6 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
           <p className="text-gray-600">{item.text}</p>
 
           <div className="flex items-center gap-2">
-            <TooltipUI title="افزودن">
-              <ButtonUI
-                disabled={IsDeletingQuestion}
-                className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-
-                  setSelectedQA(item);
-                  setActions((prev) => ({
-                    ...prev,
-                    add: true,
-                  }));
-                }}
-              >
-                <ICONS.Add className="text-green-600 size-5 cursor-pointer" />
-              </ButtonUI>
-            </TooltipUI>
             <TooltipUI title="افزودن">
               <ButtonUI
                 disabled={IsDeletingQuestion}
@@ -147,6 +168,11 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
                 <ICONS.Remove className="text-rose-600 size-5 cursor-pointer" />
               </ButtonUI>
             </TooltipUI>
+
+            <ToggleButton
+              currentStatus={item.status}
+              onToggle={() => handleToggle(item.id, !item.status)}
+            />
           </div>
         </div>
       }
@@ -164,7 +190,7 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
 
               <TooltipUI title="حذف">
                 <ButtonUI
-                  // loading={isTarget ? isSubmitting : false}
+                  loading={IsDeletingQuestion}
                   className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
                   onClick={(e) => {
                     e.preventDefault();

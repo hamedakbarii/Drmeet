@@ -11,7 +11,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { EditDoctorProfileSchema } from "@/constants/schemas";
 import { ErrorMessage } from "@hookform/error-message";
-import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { getCenters } from "@/common/services";
@@ -107,7 +107,7 @@ export const DoctorEditProfileSection = () => {
           control={control}
           name="picture"
           render={({ field }) => (
-            <ImageUploadUI
+            <FileUploadUI
               {...field}
               disabled={isPending}
               fileUploadType={FileUploadType.Profile}
