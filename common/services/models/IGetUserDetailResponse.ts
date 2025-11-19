@@ -1,4 +1,4 @@
-import { CenterTypes } from "@/constants/enums/centerTypes";
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 import { User } from "@/constants/enums/user";
 
 export type IPersonalInfo = {
@@ -13,7 +13,7 @@ export type IPersonalInfo = {
 interface ICenter {
   id: number;
   name: string;
-  type: CenterTypes;
+  type: CenterOwnershipTypes;
   departmentsInfo: IDepartment[];
 }
 

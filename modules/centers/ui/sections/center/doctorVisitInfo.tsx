@@ -134,8 +134,6 @@ export const DoctorVisitInfo = async ({
             doctorId={+doctorId}
             centerId={centerId}
             date={visitInfo.appointment.nextAppointment}
-            // TODO: Put the real value of serviceId
-            serviceId={"1"}
             shiftId={visitInfo.appointment.shiftId}
             timeId={visitInfo.appointment.timeId}
           />

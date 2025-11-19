@@ -15,7 +15,7 @@ import { editBlog } from "../../../services";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
   ssr: false,
@@ -114,7 +114,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
               control={control}
               name="imagePath"
               render={({ field }) => (
-                <ImageUploadUI
+                <FileUploadUI
                   {...field}
                   disabled={isPending}
                   fullWidth

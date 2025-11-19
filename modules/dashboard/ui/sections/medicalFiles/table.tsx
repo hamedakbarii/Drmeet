@@ -40,6 +40,12 @@ export const Table = () => {
       ),
     },
     {
+      title: "نام مرکز",
+      key: "centerName",
+      dataIndex: "centerName",
+      width: 140,
+    },
+    {
       title: "تاریخ ثبت",
       key: "createDate",
       dataIndex: "createDate",

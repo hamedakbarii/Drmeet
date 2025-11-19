@@ -29,7 +29,7 @@ export const Actions = () => {
         <ICONS.Add className={cn("size-5", !isLoading && "text-green-600")} />
       ),
       onClick: () => {
-        if (!workPlace || !workPlace.departmentId) {
+        if (!workPlace) {
           return toast.custom(
             "بخش نامشخص! ابتدا از قسمت «تغییر نقش/محل کار» بخش مورد نظر را انتخاب کنید"
           );

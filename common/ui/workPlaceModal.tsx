@@ -21,14 +21,13 @@ import { IUserLabel, User, UserLabel } from "@/constants/enums/user";
 import { WorkPlaceSchema } from "@/constants/schemas";
 import { IGetUserDetailResponse } from "../services/models/IGetUserDetailResponse";
 import { ICONS } from "@/constants/icons";
-import { CenterTypes } from "@/constants/enums/centerTypes";
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 interface WorkPlaceModalProps {
   redirect?: boolean;
   userType?: User | null;
   centerId?: number | null;
-  centerType?: CenterTypes | null;
-  departmentId?: number | null;
+  centerType?: CenterOwnershipTypes | null;
   onClose: () => void;
 }
 
@@ -37,7 +36,6 @@ export const WorkPlaceModal = ({
   userType,
   centerId,
   centerType,
-  departmentId,
   onClose,
 }: WorkPlaceModalProps) => {
   const router = useRouter();
@@ -53,7 +51,6 @@ export const WorkPlaceModal = ({
     defaultValues: {
       userType: userType ?? User.Center,
       center: centerId ?? 0,
-      department: departmentId ?? null,
     },
     resolver: zodResolver(WorkPlaceSchema),
   });
@@ -62,10 +59,7 @@ export const WorkPlaceModal = ({
     ICustomAutoCompleteOptions<IUserLabel, User>[]
   >([]);
   const [centerOptions, setCenterOptions] = useState<
-    ICustomAutoCompleteOptions<string, number, CenterTypes>[]
-  >([]);
-  const [departmentOptions, setDepartmentOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
+    ICustomAutoCompleteOptions<string, number, CenterOwnershipTypes>[]
   >([]);
 
   const handleClose = () => {
@@ -124,19 +118,6 @@ export const WorkPlaceModal = ({
           centerType ?? centerOptions[0]?.extraData ?? undefined
         );
         setCenterOptions(centerOptions);
-
-        const departmentOptions =
-          user.centersInfo
-            .flatMap((c) => c.departmentsInfo)
-            .map((d) => ({
-              label: d?.name || "",
-              value: d?.id || 0,
-            })) || [];
-        setDepartmentOptions(departmentOptions);
-        setValue(
-          "department",
-          departmentId ?? departmentOptions[0]?.value ?? undefined
-        );
       }
     );
 
@@ -145,7 +126,6 @@ export const WorkPlaceModal = ({
       userType: values.userType,
       centerId: values.center,
       centerType: values.centerType,
-      departmentId: values.department ?? null,
     };
     dispatchWorkPlace(workPlace);
 
@@ -162,7 +142,6 @@ export const WorkPlaceModal = ({
         userType: userInfo.userRoles[0],
         centerId: null,
         centerType: null,
-        departmentId: null,
       };
 
       dispatchWorkPlace(workPlace);
@@ -232,34 +211,6 @@ export const WorkPlaceModal = ({
               />
               <ErrorMessage
                 name="center"
-                errors={errors}
-                render={({ message }) => (
-                  <p className="text-rose-500 text-sm">{message}</p>
-                )}
-              />
-            </div>
-          )}
-
-          {departmentOptions.length > 0 && (
-            <div className="space-y-1">
-              <Controller
-                control={control}
-                name="department"
-                render={({ field }) => (
-                  <AutocompleteCustom
-                    {...field}
-                    label="بخش"
-                    selectOption={departmentOptions}
-                    value={
-                      departmentOptions.find((o) => o.value === field.value) ??
-                      null
-                    }
-                    onChange={(o) => field.onChange(o ? o.value : 0)}
-                  />
-                )}
-              />
-              <ErrorMessage
-                name="department"
                 errors={errors}
                 render={({ message }) => (
                   <p className="text-rose-500 text-sm">{message}</p>

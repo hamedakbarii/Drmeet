@@ -100,6 +100,7 @@ import {
   File,
   Minus,
   Plus,
+  ClipboardPlus,
 } from "lucide-react";
 
 export const ICONS = {
@@ -204,4 +205,5 @@ export const ICONS = {
   File,
   Minus,
   Plus,
+  MedicalHistory: ClipboardPlus,
 };

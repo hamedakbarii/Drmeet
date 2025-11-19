@@ -42,9 +42,7 @@ import { IGetExpertisesResponse } from "./models/IGetExpertisesResponse";
 import { IGetExpertiseByIdResponse } from "./models/IGetExpertiseByIdResponse";
 import { ICreateExpertiseBody } from "./models/ICreateExpertiseBody";
 import { IEditExpertiseBody } from "./models/IEditExpertiseBody";
-import { IGetCenterTypesResponse } from "@/common/services/models/IGetCenterTypesResponse";
 import { IGetCenterTypesParams } from "./models/IGetCenterTypesParams";
-import { IGetCenterTypeByIdResponse } from "./models/IGetCenterTypeByIdResponse";
 import { ICreateCenterTypeBody } from "./models/ICreateCenterTypeBody";
 import { IEditCenterTypeBody } from "./models/IEditCenterTypeBody";
 import { IGetIranProvincesResponse } from "./models/IGetIranProvincesResponse";
@@ -101,6 +99,12 @@ import { IToggleBlogCommentStatusBody } from "./models/IToggleBlogCommentStatusB
 import { IToggleCenterInsuranceStatusBody } from "./models/IToggleCenterInsuranceStatusBody";
 import { ICreateMedicalFileBody } from "./models/ICreateMedicalFileBody";
 import { IDeleteMedicalFileParams } from "./models/IDeleteMedicalFileParams";
+import { IGetCenterActivityTypesResponse } from "./models/IGetCenterActivityTypesResponse";
+import { IGetCenterActivityTypeByIdResponse } from "./models/IGetCenterActivityTypeByIdResponse";
+import { IGetPatientDiseasesParams } from "./models/IGetPatientDiseasesParams";
+import { IGetPatientDiseasesResponse } from "./models/IGetPatientDiseasesResponse";
+import { IGetPatientVitalSignsParams } from "./models/IGetPatientVitalSignsParams";
+import { IGetPatientVitalSignsResponse } from "./models/IGetPatientVitalSignsResponse";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -1074,10 +1078,9 @@ const getCenterTypes = async (
   config?: AxiosRequestConfig<any>
 ) => {
   try {
-    const res = await customAxios.get<IResBase<IGetCenterTypesResponse>>(
-      "CenterTypes/GetCenterTypes",
-      { ...config, params }
-    );
+    const res = await customAxios.get<
+      IResBase<IGetCenterActivityTypesResponse>
+    >("CenterTypes/GetCenterTypes", { ...config, params });
     if (!res || !res.data) return;
 
     const { data } = res.data;
@@ -1093,10 +1096,9 @@ const getCenterTypeById = async (
   config?: AxiosRequestConfig<any>
 ) => {
   try {
-    const res = await customAxios.get<IResBase<IGetCenterTypeByIdResponse>>(
-      `CenterTypes/GetCenterType/${id}`,
-      config
-    );
+    const res = await customAxios.get<
+      IResBase<IGetCenterActivityTypeByIdResponse>
+    >(`CenterTypes/GetCenterType/${id}`, config);
     if (!res || !res.data) return;
 
     const { data } = res.data;
@@ -1115,7 +1117,12 @@ const createCenterType = async (
     const res = await customAxios.post<IResBase<null>>(
       "CenterTypes/CreateCenterType",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1133,7 +1140,12 @@ const editCenterType = async (
     const res = await customAxios.post<IResBase<null>>(
       "CenterTypes/EditCenterType",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1150,7 +1162,12 @@ const deleteCenterType = async (
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `CenterTypes/DeleteCenterType/${id}`,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1955,7 +1972,7 @@ const toggleQAStatus = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "Center/QuestionAnswer/CreateQuestionAnswerCenter",
+      "Center/QuestionAnswer/UpdateStatusCenterQuestionAnswer",
       body,
       {
         ...config,
@@ -2038,6 +2055,56 @@ const deleteMedicalFile = async (
     return res.data;
   } catch (error) {
     console.log("ERROR_IN_CREATING_MEDICAL_FILE", error);
+  }
+};
+
+const getPatientDiseases = async (
+  params: IGetPatientDiseasesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetPatientDiseasesResponse>>(
+      "patient/PatientDisease",
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_PATIENT_DISEASES", error);
+  }
+};
+
+const getPatientVitalSigns = async (
+  params: IGetPatientVitalSignsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetPatientVitalSignsResponse>>(
+      "patient/PatientVitalSigns",
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_PATIENT_DISEASES", error);
   }
 };
 
@@ -2134,4 +2201,6 @@ export {
   deleteQA,
   createMedicalFile,
   deleteMedicalFile,
+  getPatientDiseases,
+  getPatientVitalSigns,
 };

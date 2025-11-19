@@ -2,7 +2,7 @@ import { getWorkPlace } from "@/app/_actions/getWorkPlace";
 
 import { SidebarItemProps } from "@/common/ui/sidebar";
 
-import { CenterTypes } from "../enums/centerTypes";
+import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
 import { User } from "../enums/user";
 import { ICONS } from "../icons";
 
@@ -163,7 +163,7 @@ class Authorization implements IAuthorization {
           },
         ];
 
-        if (centerType === CenterTypes.PrivateOffice)
+        if (centerType === CenterOwnershipTypes.PrivateOffice)
           centerRoutes.splice(centerRoutes.length - 3, 0, {
             href: "/dashboard/consultations",
             label: "مشاوره",
@@ -184,6 +184,16 @@ class Authorization implements IAuthorization {
             href: "/dashboard/reception-records",
             label: "سوابق مراجعه",
             icon: ICONS.History,
+          },
+          {
+            href: "/dashboard/patient-diseases",
+            label: "سوابق پزشکی",
+            icon: ICONS.MedicalHistory,
+          },
+          {
+            href: "/dashboard/patient-vitalSigns",
+            label: "سوابق سلامتی",
+            icon: ICONS.HeartPulse,
           },
           {
             href: "/dashboard/reserved-times",
@@ -246,7 +256,7 @@ class Authorization implements IAuthorization {
           "/dashboard/qa/*",
         ];
 
-        if (centerType === CenterTypes.PrivateOffice)
+        if (centerType === CenterOwnershipTypes.PrivateOffice)
           centerRoutes.push("/dashboard/consultations/*");
 
         privateRoutes.push(...centerRoutes);
@@ -260,6 +270,8 @@ class Authorization implements IAuthorization {
           "/dashboard/medical-files/*",
           "/dashboard/reception-records/*",
           "/dashboard/reserved-times/*",
+          "/dashboard/patient-diseases/*",
+          "/dashboard/patient-vitalSigns/*",
           "/receive-turn/*",
         ];
         privateRoutes.push(...patientRoutes);

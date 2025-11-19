@@ -11,6 +11,7 @@ interface IList {
   parentId: number;
   text: string;
   type: string;
+  status: boolean;
   positivePoints: IPoint[];
   negativePoints: IPoint[];
   createDate: string;

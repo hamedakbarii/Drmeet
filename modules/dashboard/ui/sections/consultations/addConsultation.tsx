@@ -80,7 +80,6 @@ const AddConsultation = ({ onClose }: AddConsultationProps) => {
       if (
         !workPlace ||
         !workPlace.centerId ||
-        !workPlace.departmentId ||
         !userInfo ||
         !userInfo.userRoles.includes(User.Center)
       ) {

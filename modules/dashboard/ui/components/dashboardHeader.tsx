@@ -194,7 +194,6 @@ export const DashboardHeader = () => {
       {menuItemsState.workPlace && (
         <WorkPlaceModal
           centerId={workPlace?.centerId}
-          departmentId={workPlace?.departmentId}
           userType={workPlace?.userType}
           centerType={workPlace?.centerType}
           onClose={() =>

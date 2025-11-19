@@ -21,7 +21,10 @@ export const ToggleButton = ({
     <ButtonUI
       loading={isPending}
       color={currentStatus ? "success" : "error"}
-      onClick={handleToggle}
+      onClick={(e) => {
+        e.stopPropagation();
+        handleToggle();
+      }}
     >
       {currentStatus ? "فعال" : "غیرفعال"}
     </ButtonUI>

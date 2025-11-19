@@ -11,11 +11,16 @@ import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useCenterTypesCtx } from "../../context/centerType";
 
 import { AddCenterTypeSchema } from "@/constants/schemas";
 import { Status } from "@/constants/enums/status";
+import {
+  centerOwnershipTypeOptions,
+  CenterOwnershipTypes,
+} from "@/constants/enums/centerOwnershipTypes";
 
 interface EditCenterTypeProps {
   onClose: () => void;
@@ -23,8 +28,8 @@ interface EditCenterTypeProps {
 
 export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
   const {
-    states: { centerType },
-    handlers: { getCenterTypeList },
+    states: { centerActivityType },
+    handlers: { getCenterAcitivyTypeList },
   } = useCenterTypesCtx();
   const {
     control,
@@ -33,8 +38,9 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
     reset,
   } = useForm<z.infer<typeof AddCenterTypeSchema>>({
     defaultValues: {
-      name: centerType?.name || "",
-      status: centerType?.status ? Status.Active : Status.DeActive,
+      name: centerActivityType?.name || "",
+      centerType: centerActivityType?.centerType || CenterOwnershipTypes.Clinic,
+      status: centerActivityType?.status ? Status.Active : Status.DeActive,
     },
     resolver: zodResolver(AddCenterTypeSchema),
   });
@@ -46,12 +52,13 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddCenterTypeSchema>, { signal }) => {
-      if (!centerType) return;
+      if (!centerActivityType) return;
 
       const res = await editCenterType(
         {
-          id: centerType.id,
+          id: centerActivityType.id,
           name: values.name,
+          centerType: values.centerType,
           status: !!values.status,
         },
         { signal }
@@ -61,7 +68,7 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
       const { message } = res;
 
       toast.success(message);
-      getCenterTypeList();
+      getCenterAcitivyTypeList();
       handleClose();
     },
     (message) => {
@@ -72,7 +79,10 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
 
   return (
     <DialogUI open title="ویرایش نوع مرکز" onClose={handleClose} maxWidth="xs">
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+      >
         <div className="space-y-1">
           <Controller
             control={control}
@@ -82,6 +92,38 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
           <ErrorMessage
             errors={errors}
             name="name"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
+        <div className="space-y-1">
+          <Controller
+            control={control}
+            name="centerType"
+            render={({ field }) => (
+              <AutocompleteCustom
+                {...field}
+                disabled={isPending}
+                fullWidth
+                selectOption={centerOwnershipTypeOptions}
+                value={
+                  centerOwnershipTypeOptions.find(
+                    (o) => o.value === field.value
+                  ) || null
+                }
+                onChange={(o) => {
+                  if (!o) return field.onChange(CenterOwnershipTypes.Clinic);
+
+                  return field.onChange(o.value);
+                }}
+                label="نوع مالکیت"
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="centerType"
             render={({ message }) => (
               <p className="text-rose-500 text-sm">{message}</p>
             )}
@@ -113,7 +155,7 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
             )}
           />
         </div>
-        <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
+        <div className="col-span-2 sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
           <ButtonUI
             loading={isPending}
             type="submit"

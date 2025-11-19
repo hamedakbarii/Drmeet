@@ -10,6 +10,8 @@ interface IList {
   name: string;
   subject: string;
   email: string;
+  authorName: string;
+  picture: string | null;
   text: string;
   score: number;
   status: boolean;

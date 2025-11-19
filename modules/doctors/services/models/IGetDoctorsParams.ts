@@ -1,8 +1,8 @@
-import { CenterTypes } from "@/constants/enums/centerTypes";
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 import { IGender } from "@/constants/enums/gender";
 
 export interface IGetDoctorsParams {
-  CenterType?: CenterTypes;
+  CenterType?: CenterOwnershipTypes;
   Name?: string;
   WorkDays?: number[];
   ProvinceId?: number;

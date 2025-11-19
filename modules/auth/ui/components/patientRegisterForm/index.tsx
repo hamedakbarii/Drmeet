@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 
 import { RegisterPatient } from "@/modules/auth/services";
+import { getUserDetail } from "@/common/services";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -16,7 +17,6 @@ import { BaseInfoStep } from "./baseInfoStep";
 import { UserInfoStep } from "./userInfoStep";
 
 import { RegisterSchema } from "@/constants/schemas";
-import { getUserDetail } from "@/common/services";
 import { User } from "@/constants/enums/user";
 
 export const PatientRegisterForm = () => {

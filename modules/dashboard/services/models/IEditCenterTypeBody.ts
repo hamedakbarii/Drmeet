@@ -1,5 +1,8 @@
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
+
 export interface IEditCenterTypeBody {
-  id:number;
+  id: number;
   name: string;
+  centerType: CenterOwnershipTypes;
   status: boolean;
 }

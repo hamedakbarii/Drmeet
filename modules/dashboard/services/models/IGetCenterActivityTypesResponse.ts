@@ -1,6 +1,6 @@
 import { IPagination } from "@/constants/types";
 
-export interface IGetCenterTypesResponse {
+export interface IGetCenterActivityTypesResponse {
   list: IList[];
   pagination: IPagination;
 }

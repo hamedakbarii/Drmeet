@@ -11,9 +11,10 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { User } from "@/constants/enums/user";
 import { ICtxValue } from "./interface";
-import { IGetCenterTypesResponse } from "@/modules/dashboard/services/models/IGetCenterTypesResponse";
-import { IGetCenterTypeByIdResponse } from "@/modules/dashboard/services/models/IGetCenterTypeByIdResponse";
+import { IGetCenterActivityTypesResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypesResponse";
+import { IGetCenterActivityTypeByIdResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypeByIdResponse";
 import { Status } from "@/constants/enums/status";
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 const CenterTypesCtx = createContext<ICtxValue | null>(null);
 
@@ -21,26 +22,29 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [isLoading, setIsLoading] = useState(false);
-  const [centerTypeList, setCenterTypeList] =
-    useState<IGetCenterTypesResponse | null>(null);
-  const [centerType, setCenterType] =
-    useState<IGetCenterTypeByIdResponse | null>(null);
-  const [selectedCenterType, setSelectedCenterType] = useState<
-    IGetCenterTypesResponse["list"][number] | null
+  const [centerActivityTypeList, setCenterActivityTypeList] =
+    useState<IGetCenterActivityTypesResponse | null>(null);
+  const [centerActivityType, setCenterActivityType] =
+    useState<IGetCenterActivityTypeByIdResponse | null>(null);
+  const [selectedCenterActivityType, setSelectedCenterActivityType] = useState<
+    IGetCenterActivityTypesResponse["list"][number] | null
   >(null);
   const [status, setStatus] = useState<Status>(Status.Active);
+  const [centerType, setCenterType] = useState<CenterOwnershipTypes>(
+    CenterOwnershipTypes.PrivateOffice
+  );
   const [title, setTitle] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
 
-  const getCenterTypeList = async (reset?: boolean) => {
+  const getCenterAcitivyTypeList = async (reset?: boolean) => {
     try {
-      if (!userInfo || !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
+      if (!userInfo || !userInfo.userRoles.includes(User.Admin))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );
 
       setIsLoading(true);
-      setCenterType(null);
+      setCenterActivityType(null);
       if (reset) {
         setTitle("");
         setStatus(Status.Active);
@@ -49,12 +53,13 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await getCenterTypes({
         Title: reset ? undefined : !!title ? title : undefined,
         Status: reset ? true : !!status,
+        CenterType: centerType,
         PageNumber: pageNumber,
         PageSize: 15,
       });
       if (!data) return;
 
-      setCenterTypeList(data);
+      setCenterActivityTypeList(data);
     } catch (error) {
       console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
     } finally {
@@ -62,22 +67,22 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const getCenterType = async () => {
+  const getCenterActivityType = async () => {
     try {
-      if (!userInfo || userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r)))
+      if (!userInfo || !userInfo.userRoles.includes(User.Admin))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
         );
 
-      if (!selectedCenterType)
+      if (!selectedCenterActivityType)
         return console.error("Center ServiceId is not passed!");
 
       setIsLoading(true);
 
-      const data = await getCenterTypeById(selectedCenterType.id);
+      const data = await getCenterTypeById(selectedCenterActivityType.id);
       if (!data) return;
 
-      setCenterType(data);
+      setCenterActivityType(data);
     } catch (error) {
       console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
     } finally {
@@ -89,23 +94,25 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
     states: {
       isLoading,
       pageNumber,
-      centerTypeList,
-      centerType,
-      selectedCenterType,
+      centerActivityTypeList,
+      centerActivityType,
+      selectedCenterActivityType,
       status,
       title,
+      centerType,
     },
     actions: {
       setIsLoading,
       setPageNumber,
-      setCenterType,
-      setSelectedCenterType,
+      setCenterActivityType,
+      setSelectedCenterActivityType,
       setStatus,
       setTitle,
+      setCenterType,
     },
     handlers: {
-      getCenterTypeList,
-      getCenterType,
+      getCenterAcitivyTypeList,
+      getCenterActivityType,
     },
   };
 

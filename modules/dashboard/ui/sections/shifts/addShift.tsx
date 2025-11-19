@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import moment from "moment";
 import toast from "react-hot-toast";
 import { ErrorMessage } from "@hookform/error-message";
+import { useParams } from "next/navigation";
 
 import { timeToQueryString } from "@/lib/timeToQueryString";
 import { numberCheck } from "@/lib/numberCheck";
@@ -51,6 +52,7 @@ const shiftActivityStatusOptions = [
 ];
 
 export const AddShift = ({ onClose }: AddShiftProps) => {
+  const params = useParams<{ departmentId: string }>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
@@ -77,7 +79,6 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
       if (
         !workPlace ||
         !workPlace.centerId ||
-        !workPlace.departmentId ||
         !userInfo ||
         !userInfo.userRoles.includes(User.Center)
       )
@@ -87,13 +88,13 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
 
       if (!selectedShift) return;
 
-      const { centerId, departmentId } = workPlace;
+      const { centerId } = workPlace;
 
       const res = await createDoctorShift(
         {
           ...values,
           doctorId: userInfo.user.personalInfo.userId,
-          departmentId: departmentId,
+          departmentId: +params.departmentId,
           centerId,
           shiftType: selectedShift.shiftType,
           description: values.description ? values.description : undefined,

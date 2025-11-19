@@ -4,7 +4,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
 import * as z from "zod";
 
-import { ImageUploadUI } from "@/common/ui/imageUploadUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 
 import { EditProfileSchema } from "@/constants/schemas";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
@@ -25,7 +25,7 @@ export const ImageUploadSection = ({ isPending }: ImageUploadSectionProps) => {
         control={control}
         name="picture"
         render={({ field }) => (
-          <ImageUploadUI
+          <FileUploadUI
             {...field}
             disabled={isPending}
             fileUploadType={FileUploadType.Profile}

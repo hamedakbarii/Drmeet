@@ -8,6 +8,7 @@ import {
   getIranProvinces,
 } from "@/modules/dashboard/services";
 import { ISelectListParams } from "@/constants/types";
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 const useStoreStaticData = () => {
   const { dispatchExpertises } = useAppLocalStorageStore((s) => s);
@@ -90,6 +91,7 @@ const useStoreStaticData = () => {
         {
           Title: params.searchedValue,
           Status: true,
+          CenterType: CenterOwnershipTypes.Clinic,
           PageNumber: params.PageNumber,
           PageSize: params.PageSize,
         },

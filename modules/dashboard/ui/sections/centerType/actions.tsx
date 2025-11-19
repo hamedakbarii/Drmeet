@@ -18,9 +18,9 @@ import { ICONS } from "@/constants/icons";
 
 export const Actions = () => {
   const {
-    states: { isLoading, selectedCenterType, centerType },
-    actions: { setSelectedCenterType, setCenterType },
-    handlers: { getCenterTypeList, getCenterType },
+    states: { isLoading, selectedCenterActivityType, centerActivityType },
+    actions: { setSelectedCenterActivityType, setCenterActivityType },
+    handlers: { getCenterAcitivyTypeList, getCenterActivityType },
   } = useCenterTypesCtx();
 
   const [actions, setActions] = useState({
@@ -30,18 +30,18 @@ export const Actions = () => {
   const confirm = useConfirm();
 
   const handleRemove = async () => {
-    if (!selectedCenterType) return;
+    if (!selectedCenterActivityType) return;
 
     await confirm({
-      description: "آیا از حذف این نوع مرکز مطمئنید؟",
+      description: "آیا از حذف این نوع مطمئنید؟",
     }).then(async () => {
-      const res = await deleteCenterType(selectedCenterType.id);
+      const res = await deleteCenterType(selectedCenterActivityType.id);
       if (!res) return;
 
       const { message } = res;
       toast.success(message);
-      getCenterTypeList();
-      setSelectedCenterType(null);
+      getCenterAcitivyTypeList();
+      setSelectedCenterActivityType(null);
     });
   };
 
@@ -60,15 +60,15 @@ export const Actions = () => {
         <ICONS.Edit
           className={cn(
             "size-5",
-            selectedCenterType && !isLoading && "text-sky-600"
+            selectedCenterActivityType && !isLoading && "text-sky-600"
           )}
         />
       ),
       onClick: () => {
         setActions((prev) => ({ ...prev, edit: true }));
-        getCenterType();
+        getCenterActivityType();
       },
-      disabled: !selectedCenterType || isLoading,
+      disabled: !selectedCenterActivityType || isLoading,
     },
     {
       label: "حذف",
@@ -76,12 +76,12 @@ export const Actions = () => {
         <ICONS.Remove
           className={cn(
             "size-5",
-            selectedCenterType && !isLoading && "text-rose-600 "
+            selectedCenterActivityType && !isLoading && "text-rose-600 "
           )}
         />
       ),
       onClick: handleRemove,
-      disabled: !selectedCenterType || isLoading,
+      disabled: !selectedCenterActivityType || isLoading,
     },
     {
       label: "بازنشانی",
@@ -90,7 +90,7 @@ export const Actions = () => {
           className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
         />
       ),
-      onClick: () => getCenterTypeList(true),
+      onClick: () => getCenterAcitivyTypeList(true),
       disabled: isLoading,
     },
   ];
@@ -117,20 +117,20 @@ export const Actions = () => {
               ...prev,
               add: false,
             }));
-            setSelectedCenterType(null);
+            setSelectedCenterActivityType(null);
           }}
         />
       )}
 
-      {actions.edit && centerType && (
+      {actions.edit && centerActivityType && (
         <EditCenterType
           onClose={() => {
             setActions((prev) => ({
               ...prev,
               edit: false,
             }));
-            setSelectedCenterType(null);
-            setCenterType(null);
+            setSelectedCenterActivityType(null);
+            setCenterActivityType(null);
           }}
         />
       )}

@@ -8,20 +8,30 @@ import { BadgeUI } from "@/common/ui/badgeUI";
 import { useCenterTypesCtx } from "../../context/centerType";
 
 import { IColumn } from "@/common/ui/table/muiTable";
-import { IGetCenterTypesResponse } from "@/modules/dashboard/services/models/IGetCenterTypesResponse";
+import { IGetCenterActivityTypesResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypesResponse";
+import {
+  CenterOwnershipTypes,
+  CenterOwnershipTypesLabel,
+} from "@/constants/enums/centerOwnershipTypes";
 
 export const Table = () => {
   const {
-    states: { isLoading, centerTypeList, pageNumber },
-    actions: { setPageNumber, setSelectedCenterType },
-    handlers: { getCenterTypeList },
+    states: { isLoading, centerActivityTypeList, pageNumber },
+    actions: { setPageNumber, setSelectedCenterActivityType },
+    handlers: { getCenterAcitivyTypeList },
   } = useCenterTypesCtx();
 
-  const columns: IColumn<IGetCenterTypesResponse["list"][number]>[] = [
+  const columns: IColumn<IGetCenterActivityTypesResponse["list"][number]>[] = [
     {
       key: "name",
       dataIndex: "name",
       title: "عنوان",
+    },
+    {
+      key: "centerType",
+      dataIndex: "centerType",
+      title: "نوع مالکیت",
+      render: (v: CenterOwnershipTypes) => CenterOwnershipTypesLabel[v],
     },
     {
       key: "status",
@@ -39,7 +49,7 @@ export const Table = () => {
   ];
 
   useEffect(() => {
-    getCenterTypeList();
+    getCenterAcitivyTypeList();
   }, [pageNumber]);
 
   return (
@@ -47,13 +57,13 @@ export const Table = () => {
       loading={isLoading}
       rowKey="id"
       columns={columns}
-      data={centerTypeList?.list || []}
-      pageNumber={centerTypeList?.pagination.pageNumber}
-      totalPages={centerTypeList?.pagination.totalPages}
-      totalCount={centerTypeList?.pagination.totalCount}
-      pageSize={centerTypeList?.pagination.pageSize}
+      data={centerActivityTypeList?.list || []}
+      pageNumber={centerActivityTypeList?.pagination.pageNumber}
+      totalPages={centerActivityTypeList?.pagination.totalPages}
+      totalCount={centerActivityTypeList?.pagination.totalCount}
+      pageSize={centerActivityTypeList?.pagination.pageSize}
       onPaginationLoad={(pn) => setPageNumber(pn)}
-      onClick={(r) => setSelectedCenterType(r)}
+      onClick={(r) => setSelectedCenterActivityType(r)}
     />
   );
 };

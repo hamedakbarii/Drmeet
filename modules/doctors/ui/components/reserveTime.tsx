@@ -16,7 +16,6 @@ interface ReserveTimeProps {
   timeId: number;
   shiftId: number;
   centerId: number;
-  serviceId?: string;
   date: string;
 }
 
@@ -27,7 +26,6 @@ export const ReserveTime = ({
   timeId,
   centerId,
   date,
-  serviceId,
 }: ReserveTimeProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
@@ -41,15 +39,13 @@ export const ReserveTime = ({
         return null;
       }
 
-      if (!serviceId) return null;
-
       const res = await createReserveTime({
         doctorShiftId: shiftId,
         doctorTimeId: timeId,
-        patientId: 11,
+        patientId: userInfo.user.personalInfo.userId,
         centerId,
         doctorId,
-        serviceId: +serviceId,
+        serviceId: 1,
         date,
       });
       if (!res) return null;
@@ -67,9 +63,9 @@ export const ReserveTime = ({
     <div className="flex flex-col gap-4">
       <button
         type="button"
-        disabled={isPending || !isAppointmentAvailable || !serviceId}
+        disabled={isPending || !isAppointmentAvailable}
         onClick={handleReserveTime}
-        className="!bg-green-600 hover:!bg-green-500 disabled:!bg-green-600/20 disabled:!cursor-not-allowed text-gray-50 !text-base !px-4 !py-2 !rounded-xl"
+        className="!bg-green-600 hover:!bg-green-500 cursor-pointer disabled:!bg-green-600/20 disabled:!cursor-not-allowed text-gray-50 !text-base !px-4 !py-2 !rounded-xl transition-colors duration-300"
       >
         دریافت نوبت
       </button>

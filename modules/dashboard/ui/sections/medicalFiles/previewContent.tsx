@@ -1,10 +1,16 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
 import { FileExtention } from "@/constants/enums/fileExtention";
+import { ICONS } from "@/constants/icons";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 export const PreviewContent = () => {
   const {
@@ -12,33 +18,51 @@ export const PreviewContent = () => {
     actions: { setSelectedRecord },
   } = useMedicalFilesCtx();
 
+  const [isLoading, setIsLoading] = useState(true);
+
   if (!selectedRecord) return null;
 
+  const handleClose = () => {
+    setIsLoading(true);
+    setSelectedRecord(null);
+  };
+
   const isPDF = selectedRecord.fileExtension === FileExtention.PDF;
+  const url = BASE_URL + selectedRecord.file;
+  const viewerUrl = isPDF
+    ? `https://docs.google.com/gview?url=${encodeURIComponent(
+        url
+      )}&embedded=true`
+    : url;
 
   return (
-    <DialogUI
-      open
-      onClose={() => setSelectedRecord(null)}
-      maxWidth={isPDF ? "md" : "sm"}
-    >
-      <div className="w-full">
+    <DialogUI open onClose={handleClose} maxWidth="sm" title="پیش نمایش">
+      <div className="relative size-full flex items-center justify-center bg-gray-50">
+        {isLoading && (
+          <div className="absolute inset-0 flex items-center justify-center gap-2 bg-white/80 z-10">
+            <p className="text-gray-600">در حال بارگذاری...</p>
+            <ICONS.Loader className="size-6 animate-spin text-gray-600" />
+          </div>
+        )}
+
         {isPDF ? (
-          <div className="w-full h-full flex flex-col justify-center items-center gap-2">
-            <iframe
-              className="w-full h-full"
-              title="نمایش"
-              src={`data:application/pdf;base64,` + selectedRecord.file}
-            />
-          </div>
+          <iframe
+            className="size-full rounded-md border border-gray-200"
+            title="PDF Preview"
+            src={viewerUrl}
+            onLoad={() => setIsLoading(false)}
+          />
         ) : (
-          <div className="relative w-full h-96 rounded-sm overflow-hidden">
-            <Image
-              fill
-              src={"data:image/png;base64," + selectedRecord.file}
-              alt="Medical_File_Image"
-            />
-          </div>
+          <img
+            className="size-full object-contain rounded-md"
+            src={url}
+            alt="Medical_File_Image"
+            onLoad={() => setIsLoading(false)}
+            onError={(e) => {
+              setIsLoading(false);
+              e.currentTarget.src = "/images/noImage.png";
+            }}
+          />
         )}
       </div>
     </DialogUI>

@@ -172,7 +172,12 @@ const createReserveTime = async (
     const res = await customAxios.post<IResBase<null>>(
       "DoctorReserveTimes/CreateDoctorReserveTime",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
 
     if (!res || !res.data) return;

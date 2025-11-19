@@ -11,11 +11,16 @@ import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useCenterTypesCtx } from "../../context/centerType";
 
 import { AddCenterTypeSchema } from "@/constants/schemas";
 import { Status } from "@/constants/enums/status";
+import {
+  centerOwnershipTypeOptions,
+  CenterOwnershipTypes,
+} from "@/constants/enums/centerOwnershipTypes";
 
 interface AddCenterTypeProps {
   onClose: () => void;
@@ -23,7 +28,7 @@ interface AddCenterTypeProps {
 
 export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
   const {
-    handlers: { getCenterTypeList },
+    handlers: { getCenterAcitivyTypeList },
   } = useCenterTypesCtx();
   const {
     control,
@@ -33,6 +38,7 @@ export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
   } = useForm<z.infer<typeof AddCenterTypeSchema>>({
     defaultValues: {
       name: "",
+      centerType: CenterOwnershipTypes.Clinic,
       status: Status.Active,
     },
     resolver: zodResolver(AddCenterTypeSchema),
@@ -44,13 +50,11 @@ export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof AddCenterTypeSchema>,
-      { signal }
-    ) => {
+    async (values: z.infer<typeof AddCenterTypeSchema>, { signal }) => {
       const res = await createCenterType(
         {
           name: values.name,
+          centerType: values.centerType,
           status: !!values.status,
         },
         { signal }
@@ -59,7 +63,7 @@ export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
 
       const { message } = res;
 
-      getCenterTypeList();
+      getCenterAcitivyTypeList();
       handleClose();
 
       return message;
@@ -72,7 +76,10 @@ export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
 
   return (
     <DialogUI open title="افزودن نوع مرکز" onClose={handleClose} maxWidth="xs">
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+      >
         <div className="space-y-1">
           <Controller
             control={control}
@@ -82,6 +89,38 @@ export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
           <ErrorMessage
             errors={errors}
             name="name"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
+        <div className="space-y-1">
+          <Controller
+            control={control}
+            name="centerType"
+            render={({ field }) => (
+              <AutocompleteCustom
+                {...field}
+                disabled={isPending}
+                fullWidth
+                selectOption={centerOwnershipTypeOptions}
+                value={
+                  centerOwnershipTypeOptions.find(
+                    (o) => o.value === field.value
+                  ) || null
+                }
+                onChange={(o) => {
+                  if (!o) return field.onChange(CenterOwnershipTypes.Clinic);
+
+                  return field.onChange(o.value);
+                }}
+                label="نوع مالکیت"
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="centerType"
             render={({ message }) => (
               <p className="text-rose-500 text-sm">{message}</p>
             )}
@@ -113,7 +152,7 @@ export const AddCenterType = ({ onClose }: AddCenterTypeProps) => {
             )}
           />
         </div>
-        <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
+        <div className="col-span-2 sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
           <ButtonUI
             loading={isPending}
             type="submit"

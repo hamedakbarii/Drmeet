@@ -81,7 +81,6 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
       if (
         !workPlace ||
         !workPlace.centerId ||
-        !workPlace.departmentId ||
         !userInfo ||
         !userInfo.userRoles.includes(User.Center)
       ) {

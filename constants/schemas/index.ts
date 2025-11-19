@@ -13,8 +13,7 @@ import { PictureTypes } from "../enums/pictureTypes";
 import { User } from "../enums/user";
 import { PatientTypes } from "../enums/patientTypes";
 import { ConsultationType } from "../enums/consulationType";
-import { min } from "lodash";
-import { CenterTypes } from "../enums/centerTypes";
+import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -216,12 +215,12 @@ const RegisterSchema = z
     userInfo: z.object({
       password: z
         .string()
-        .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
-        .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+        .min(3, `رمز عبور باید حداقل ${toPersianDigits(3)} رقمی باشد`)
+        .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`),
       confirmPassword: z
         .string()
-        .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
-        .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+        .min(3, `رمز عبور باید حداقل ${toPersianDigits(3)} رقمی باشد`)
+        .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`),
     }),
     step: z.number(),
   })
@@ -265,7 +264,7 @@ const CenterRegisterSchema = z
         .min(1, "نام ادمین را وارد کنید"),
       password: z
         .string()
-        .min(6, `رمز عبور باید حداقل ${(6).toLocaleString("fa-IR")} رقمی باشد`)
+        .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
         .max(
           400,
           `رمز عبور باید کمتر از ${(400).toLocaleString("fa-IR")} حروف باشد`
@@ -333,12 +332,12 @@ const EditProfileSchema = z
       .max(200, "نام کاربری باید کمتر از 200 کلمه باشد"),
     password: z
       .string()
-      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
-      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+      .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
+      .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`),
     confirmPassword: z
       .string()
-      .min(6, "رمز عبور باید حداقل 6 رقمی باشد")
-      .max(400, "رمز عبور باید کمتر از 400 حروف باشد"),
+      .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
+      .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`),
     insurance: z
       .string({ message: "بیمه الزامیست" })
       .min(1, "بیمه الزامیست")
@@ -861,6 +860,9 @@ const AddCenterTypeSchema = z.object({
       message: "نام الزامیست",
     })
     .min(1, "نام الزامیست"),
+  centerType: z.nativeEnum(CenterOwnershipTypes, {
+    message: "نام الزامیست",
+  }),
   status: z.nativeEnum(Status),
 });
 
@@ -924,16 +926,10 @@ const WorkPlaceSchema = z.object({
     })
     .min(1, "مرکز مورد نظر را انتخاب کنید"),
   centerType: z
-    .nativeEnum(CenterTypes, {
+    .nativeEnum(CenterOwnershipTypes, {
       message: "نوع مرکز مورد نظر را انتخاب کنید",
     })
     .nullable(),
-  department: z
-    .number({
-      message: "بخش مورد نظر را انتخاب کنید",
-    })
-    .min(1, "بخش مورد نظر را انتخاب کنید")
-    .nullish(),
 });
 
 const AddQASchema = z.object({
