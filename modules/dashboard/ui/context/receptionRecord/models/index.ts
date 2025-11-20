@@ -32,7 +32,7 @@ export type ICtxValue = {
   handlers: {
     getReceptionRecords: () => Promise<void>;
     getReceptionRecordByReceptionId: (
-      params: IGetPatientReceptionRecordByReceptionIdParams
+      params: Omit<IGetPatientReceptionRecordByReceptionIdParams, "PatientId">
     ) => Promise<void>;
   };
 };

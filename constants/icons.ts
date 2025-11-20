@@ -101,6 +101,8 @@ import {
   Minus,
   Plus,
   ClipboardPlus,
+  Biohazard,
+  FileArchive,
 } from "lucide-react";
 
 export const ICONS = {
@@ -206,4 +208,6 @@ export const ICONS = {
   Minus,
   Plus,
   MedicalHistory: ClipboardPlus,
+  Allergy: Biohazard,
+  ElectronicRecord: FileArchive,
 };

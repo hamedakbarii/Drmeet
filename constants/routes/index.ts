@@ -186,14 +186,9 @@ class Authorization implements IAuthorization {
             icon: ICONS.History,
           },
           {
-            href: "/dashboard/patient-diseases",
-            label: "سوابق پزشکی",
-            icon: ICONS.MedicalHistory,
-          },
-          {
-            href: "/dashboard/patient-vitalSigns",
-            label: "سوابق سلامتی",
-            icon: ICONS.HeartPulse,
+            href: "/dashboard/electronic-record",
+            label: "پرونده الکترونیک",
+            icon: ICONS.ElectronicRecord,
           },
           {
             href: "/dashboard/reserved-times",
@@ -270,8 +265,7 @@ class Authorization implements IAuthorization {
           "/dashboard/medical-files/*",
           "/dashboard/reception-records/*",
           "/dashboard/reserved-times/*",
-          "/dashboard/patient-diseases/*",
-          "/dashboard/patient-vitalSigns/*",
+          "/dashboard/electronic-record/*",
           "/receive-turn/*",
         ];
         privateRoutes.push(...patientRoutes);

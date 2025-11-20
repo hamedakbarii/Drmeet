@@ -1,4 +1,5 @@
 export interface IGetPatientReceptionRecordByReceptionIdParams {
   receptionId: number;
-  centerId: number;
+  PatientId: number;
+  CenterRemoteId?: number;
 }

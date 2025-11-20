@@ -7,7 +7,7 @@ import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
-import { usePatientDiseasesCtx } from "../../context/patientDiseases";
+import { useElectronicRecordCtx } from "../../context/electronic-record";
 
 import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
@@ -15,10 +15,9 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 export const Filter = () => {
   const {
-    states: { isLoading, centerId },
-    actions: { setCenterId },
-    handlers: { getDiseaseList },
-  } = usePatientDiseasesCtx();
+    states: { centerId, isSearching },
+    actions: { setCenterId, setIsSearching },
+  } = useElectronicRecordCtx();
   const { getCenterList } = useStoreStaticData();
 
   const [centerOptions, setCenterOptions] = useState<
@@ -29,7 +28,7 @@ export const Filter = () => {
     e.preventDefault();
     e.stopPropagation();
 
-    await getDiseaseList();
+    setIsSearching(true);
   };
 
   const loadCenterOptions = async (
@@ -57,7 +56,7 @@ export const Filter = () => {
       className="w-full flex items-center gap-2 lg:max-w-xs"
     >
       <AutocompleteCustom
-        disabled={isLoading}
+        disabled={isSearching}
         label="مرکز"
         fullWidth
         selectOption={centerOptions}
@@ -66,11 +65,11 @@ export const Filter = () => {
         onLoadMore={loadCenterOptions}
       />
       <ButtonUI
-        disabled={isLoading}
+        disabled={isSearching}
         type="submit"
         className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
       >
-        {isLoading ? (
+        {isSearching ? (
           <ICONS.Loader className="size-5 animate-spin" />
         ) : (
           <ICONS.Search className="size-5" />

@@ -35,6 +35,7 @@ export const Table = () => {
       key: "centerName",
       dataIndex: "centerName",
       width: 180,
+      render: (v) => v ?? "-",
     },
     {
       title: "تاریخ",

@@ -20,11 +20,11 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { Captcha } from "@/common/ui/captcha";
 import { PasswordField } from "@/common/ui/passwordField";
+import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 
 import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 import { PatientTypes } from "@/constants/enums/patientTypes";
-import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 
 export const LoginForm = () => {
   const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);

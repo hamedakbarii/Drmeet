@@ -12,6 +12,8 @@ import { IGetPatientReceptionRecordResponse } from "@/modules/dashboard/services
 import { IGetPatientReceptionRecordByReceptionIdResponse } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordByReceptionIdResponse";
 import { IGetPatientReceptionRecordByReceptionIdParams } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordByReceptionIdParams";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { User } from "@/constants/enums/user";
 
 const ReceptionRecordsCtx = createContext<ICtxValue | null>(null);
 
@@ -20,6 +22,8 @@ const ReceptionRecordsProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+
   const [isLoading, setIsLoading] = useState(false);
   const [isSecondaryLoading, setIsSecondaryLoading] = useState(false);
   const [pageNumber, setPageNumber] = useState<number>(1);
@@ -30,7 +34,10 @@ const ReceptionRecordsProvider = ({
   const [selectedRecord, setSelectedRecord] = useState<
     IGetPatientReceptionRecordResponse["list"][number] | null
   >(null);
-  const [center, setCenter] = useState<ICustomAutoCompleteOptions<string, number> | null>(null);
+  const [center, setCenter] = useState<ICustomAutoCompleteOptions<
+    string,
+    number
+  > | null>(null);
 
   const getReceptionRecords = async () => {
     try {
@@ -43,7 +50,6 @@ const ReceptionRecordsProvider = ({
       });
       if (!data) return;
 
-
       setReceptionRecords(data);
     } catch (error) {
       console.log(error);
@@ -53,12 +59,20 @@ const ReceptionRecordsProvider = ({
   };
 
   const getReceptionRecordByReceptionId = async (
-    params: IGetPatientReceptionRecordByReceptionIdParams
+    params: Omit<IGetPatientReceptionRecordByReceptionIdParams, "PatientId">
   ) => {
     try {
+      if (!userInfo || !userInfo.userRoles.includes(User.Patient))
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)"
+        );
+
       setIsSecondaryLoading(true);
 
-      const res = await getPatientReceptionRecordByReceptionId(params);
+      const res = await getPatientReceptionRecordByReceptionId({
+        ...params,
+        PatientId: userInfo.user.personalInfo.userId,
+      });
 
       if (!res || !res.data) return;
 

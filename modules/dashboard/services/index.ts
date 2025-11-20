@@ -105,6 +105,8 @@ import { IGetPatientDiseasesParams } from "./models/IGetPatientDiseasesParams";
 import { IGetPatientDiseasesResponse } from "./models/IGetPatientDiseasesResponse";
 import { IGetPatientVitalSignsParams } from "./models/IGetPatientVitalSignsParams";
 import { IGetPatientVitalSignsResponse } from "./models/IGetPatientVitalSignsResponse";
+import { IGetPatientAllergiesResponse } from "./models/IGetPatientAllergiesResponse";
+import { IGetPatientAllergiesParams } from "./models/IGetPatientAllergiesParams";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -2108,6 +2110,31 @@ const getPatientVitalSigns = async (
   }
 };
 
+const getPatientAllergies = async (
+  params: IGetPatientAllergiesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetPatientAllergiesResponse>>(
+      "patient/PatientAllergies",
+      {
+        ...config,
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_PATIENT_DISEASES", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -2203,4 +2230,5 @@ export {
   deleteMedicalFile,
   getPatientDiseases,
   getPatientVitalSigns,
+  getPatientAllergies,
 };

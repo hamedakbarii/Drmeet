@@ -32,7 +32,7 @@ export const Table = () => {
         title: "کد پذیرش",
         key: "receptionCustomId",
         dataIndex: "receptionCustomId",
-        width: 90,
+        width: 60,
         render: (v) => toPersianDigits(v),
       },
       {
@@ -71,7 +71,7 @@ export const Table = () => {
                 <ICONS.Prescribe className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
               </TooltipUI>
             </Link>
-            <ButtonUI
+            {/* <ButtonUI
               className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
               onClick={(e) => {
                 e.preventDefault();
@@ -80,14 +80,14 @@ export const Table = () => {
                 setSelectedRecord(row);
                 getReceptionRecordByReceptionId({
                   receptionId: row.receptionId,
-                  centerId: row.centerId,
+                  CenterRemoteId: row.centerId,
                 });
               }}
             >
               <TooltipUI title="مشاهده" placement="top">
                 <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
               </TooltipUI>
-            </ButtonUI>
+            </ButtonUI> */}
           </div>
         ),
       },

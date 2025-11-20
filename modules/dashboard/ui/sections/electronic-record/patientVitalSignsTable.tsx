@@ -1,34 +1,62 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { toPersianDigits, ToShamsiDate } from "@/lib/dateTimeHelper";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { getPatientVitalSigns } from "@/modules/dashboard/services";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import MuiTable from "@/common/ui/table/muiTable";
 
-import { usePatientVitalSignsCtx } from "../../context/patientVitalSigns";
+import { useElectronicRecordCtx } from "../../context/electronic-record";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientVitalSignsResponse } from "@/modules/dashboard/services/models/IGetPatientVitalSignsResponse";
+import { User } from "@/constants/enums/user";
 
-export const Table = () => {
+export const PatientVitalSignsTable = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, vitalSignsList, pageNumber },
-    actions: { setPageNumber, setSelectedVitalSign },
-    handlers: { getVitalSignsList },
-  } = usePatientVitalSignsCtx();
+    states: { centerId, isSearching },
+    actions: { setIsSearching },
+  } = useElectronicRecordCtx();
+
+  const [vitalSignsList, setVitalSignsList] =
+    useState<IGetPatientVitalSignsResponse | null>(null);
+  const [pageNumber, setPageNumber] = useState(1);
+
+  const { isPending: isLoading, onSubmit: getVitalSignsList } =
+    useAbortableCall<void>(async ({ signal }) => {
+      if (!userInfo || !userInfo.userRoles.includes(User.Patient)) {
+        console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)"
+        );
+        return;
+      }
+
+      const data = await getPatientVitalSigns(
+        {
+          PatientId: userInfo.user.personalInfo.userId,
+          CenterRemoteId: centerId || undefined,
+          PageNumber: isSearching ? 1 : pageNumber,
+          PageSize: 10,
+        },
+        {
+          signal,
+        }
+      );
+      if (!data) return;
+
+      setVitalSignsList(data);
+      setIsSearching(false);
+    });
 
   useEffect(() => {
     getVitalSignsList();
-  }, [pageNumber]);
+  }, [pageNumber, isSearching]);
 
   const columns: IColumn<IGetPatientVitalSignsResponse["list"][number]>[] = [
-    {
-      key: "patientId",
-      dataIndex: "patientId",
-      title: "کد بیمار",
-      render: (v: number) => toPersianDigits(v),
-    },
     {
       key: "vitalSignDate",
       dataIndex: "vitalSignDate",
@@ -131,7 +159,6 @@ export const Table = () => {
       totalCount={vitalSignsList?.pagination.totalCount}
       pageSize={vitalSignsList?.pagination.pageSize}
       onPaginationLoad={(pn) => setPageNumber(pn)}
-      onClick={(r) => setSelectedVitalSign(r)}
     />
   );
 };

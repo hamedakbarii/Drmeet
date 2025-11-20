@@ -42,67 +42,80 @@ function getColumns<K extends ITabKeys>(key: K): IColumn<TabColumnsTypes[K]>[] {
 const columns: { [K in ITabKeys]: IColumn<TabColumnsTypes[K]>[] } = {
   [TabTypes.VitalSign]: [
     {
-      title: "قد",
+      key: "vitalSignDate",
+      dataIndex: "vitalSignDate",
+      title: "تاریخ مراجعه",
+      width: 110,
+      render: (v: string) => ToShamsiDate(v),
+    },
+    {
+      key: "createDate",
+      dataIndex: "createDate",
+      title: "تاریخ ثبت",
+      width: 100,
+      render: (v: string) => ToShamsiDate(v),
+    },
+    {
+      title: "قد(cm)",
       key: "height",
       dataIndex: "height",
-      width: 60,
+      width: 80,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
-      title: "وزن",
+      title: "وزن(kg)",
       key: "weight",
       dataIndex: "weight",
-      width: 60,
+      width: 80,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
-      title: "قند خون",
+      title: "قند خون(mg/dL)",
       key: "bloodGlucose",
       dataIndex: "bloodGlucose",
-      width: 80,
+      width: 140,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
-      title: "فشار خون",
+      title: "فشار خون(mmHg)",
       key: "bodyTemperature",
       dataIndex: "bodyTemperature",
-      width: 100,
+      width: 140,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
-      title: "ضربان قلب",
+      title: "ضربان قلب(bpm)",
       key: "pulse",
       dataIndex: "pulse",
-      width: 100,
+      width: 150,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
-      title: "تریگلیسرید",
+      title: "تری‌گلیسیرید(mg/dL)",
       key: "triglyceride",
       dataIndex: "triglyceride",
-      width: 80,
+      width: 120,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
-      title: "نرخ تنفس",
+      title: "نرخ تنفس(bpm)",
       key: "breathingRate",
       dataIndex: "breathingRate",
-      width: 100,
-
+      width: 150,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
-      title: "دور سر",
+      title: "دور سر(cm)",
       key: "aroundTheHead",
       dataIndex: "aroundTheHead",
-      width: 80,
+      width: 100,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
-      title: "دور کمر",
+      title: "دور کمر(cm)",
       key: "waist",
       dataIndex: "waist",
-      width: 80,
+      width: 110,
       render: (v: number | null) => (v ? toPersianDigits(v) : "-"),
     },
     {
@@ -211,6 +224,11 @@ export const ReceptionRecordDetail = () => {
             data={
               receptionDetails.vitalSign ? [receptionDetails.vitalSign] : []
             }
+            tableProps={{
+              style: {
+                tableLayout: "fixed",
+              },
+            }}
           />
         );
       }
