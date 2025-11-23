@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 import { isPrivateRoute } from "./lib/isPrivateRoute";
@@ -9,50 +10,46 @@ import { IAppCookieStoreState } from "./store/cookieStore/models/IAppCookieStore
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const referer = request.headers.get("referer");
-  const appStore = request.cookies.get(AppStoreKey);
 
-  if (isPublicRoute(pathname)) {
-    return NextResponse.next();
+  const storage = await cookies();
+  const appStoreCookie = storage.get(AppStoreKey);
+
+  const redirectTo = (url: string | URL) =>
+    NextResponse.redirect(
+      typeof url === "string" ? new URL(url, request.url) : url
+    );
+
+  const redirectBackOrHome = () =>
+    referer ? NextResponse.redirect(referer) : redirectTo("/");
+
+  if (isPublicRoute(pathname)) return NextResponse.next();
+
+  if (!appStoreCookie) {
+    if (isAuthOnlyPublicRoute(pathname)) return NextResponse.next();
+    return redirectBackOrHome();
   }
 
-  if (!appStore && isAuthOnlyPublicRoute(pathname)) {
-    return NextResponse.next();
+  let store: { state: IAppCookieStoreState; version: number };
+
+  try {
+    store = JSON.parse(appStoreCookie.value);
+  } catch {
+    return redirectBackOrHome();
   }
 
-  if (!appStore) {
-    if (referer) return NextResponse.redirect(referer);
+  const { token, workPlace } = store.state;
 
-    return NextResponse.redirect(new URL("/", request.url));
+  const userType = workPlace?.userType;
+
+  if (isAuthOnlyPublicRoute(pathname)) {
+    if (!token) return NextResponse.next();
+    return redirectBackOrHome();
   }
 
-  const store: { state: IAppCookieStoreState; version: number } = JSON.parse(
-    appStore.value
-  );
-  const userType = store.state.workPlace?.userType;
-  const token = store.state.token;
-
-  if (!token && isAuthOnlyPublicRoute(pathname)) {
-    return NextResponse.next();
-  }
-
-  if (token && isAuthOnlyPublicRoute(pathname)) {
-    if (referer) return NextResponse.redirect(referer);
-
-    return NextResponse.redirect(new URL("/", request.url));
-  }
-
-  if (!userType) {
-    if (referer) return NextResponse.redirect(referer);
-
-    return NextResponse.redirect(new URL("/", request.url));
-  }
+  if (!userType) return redirectBackOrHome();
 
   const hasAccess = await isPrivateRoute(userType, pathname);
-  if (!hasAccess) {
-    if (referer) return NextResponse.redirect(referer);
-
-    return NextResponse.redirect(new URL("/", request.url));
-  }
+  if (!hasAccess) return redirectBackOrHome();
 
   return NextResponse.next();
 }
