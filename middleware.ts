@@ -10,7 +10,6 @@ import { IAppCookieStoreState } from "./store/cookieStore/models/IAppCookieStore
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const referer = request.headers.get("referer");
-
   const storage = await cookies();
   const appStoreCookie = storage.get(AppStoreKey);
 
