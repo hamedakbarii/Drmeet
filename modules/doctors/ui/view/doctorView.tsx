@@ -7,12 +7,14 @@ interface DoctorViewProps {
   doctor: IGetDoctorByIdResponse;
   centerId?: string;
   departmentId?: string;
+  serviceId?: string;
 }
 
 export const DoctorView = ({
   doctor,
   centerId,
   departmentId,
+  serviceId,
 }: DoctorViewProps) => {
   return (
     <div className="px-5 md:px-10 space-y-7 pb-5">
@@ -21,6 +23,7 @@ export const DoctorView = ({
         doctor={doctor}
         centerId={centerId}
         departmentId={departmentId}
+        serviceId={serviceId}
       />
     </div>
   );

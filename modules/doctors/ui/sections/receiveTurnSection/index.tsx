@@ -41,6 +41,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
       centerId: 0,
       serviceId: 0,
       date: "",
+      departmentId: 0,
       patientId: undefined,
       description: null,
     },

@@ -87,14 +87,6 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
               {center.name}
             </p>
             <p className="text-gray-500">{center.email}</p>
-            <TooltipUI title="تعداد بخش مرکز">
-              <span className="flex items-center justify-start gap-1">
-                <ICONS.User className="size-5" />
-                <p className="text-lg">
-                  {(centerDepartment?.length || 0).toLocaleString("fa")}
-                </p>
-              </span>
-            </TooltipUI>
           </div>
         </div>
 

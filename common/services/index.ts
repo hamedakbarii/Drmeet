@@ -34,6 +34,8 @@ import { IGetBlogCommentsResponse } from "./models/IGetBlogCommentsResponse";
 import { ICreateCenterCommentBody } from "./models/ICreateCenterCommentBody";
 import { IGetCenterCommentsParams } from "./models/IGetCenterCommentsParams";
 import { IGetCenterCommentsResponse } from "./models/IGetCenterCommentsResponse";
+import { IGetInsurnacesSelectListParams } from "./models/IGetInsurnacesSelectListParams";
+import { IGetInsurnacesSelectListResponse } from "./models/IGetInsurnacesSelectListResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -494,6 +496,27 @@ const createCenterComment = async (
   }
 };
 
+const getInsurnacesSelectList = async (
+  params: IGetInsurnacesSelectListParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetInsurnacesSelectListResponse>
+    >("Insurances/GetInsurancesSelectedList", {
+      ...config,
+      params,
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_INSURANCES_SELECT_LIST", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -518,4 +541,5 @@ export {
   deleteDoctorComment,
   getCenterComments,
   createCenterComment,
+  getInsurnacesSelectList,
 };

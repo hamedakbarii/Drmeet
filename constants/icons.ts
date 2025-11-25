@@ -103,6 +103,7 @@ import {
   ClipboardPlus,
   Biohazard,
   FileArchive,
+  Thermometer,
 } from "lucide-react";
 
 export const ICONS = {
@@ -210,4 +211,5 @@ export const ICONS = {
   MedicalHistory: ClipboardPlus,
   Allergy: Biohazard,
   ElectronicRecord: FileArchive,
+  Disease: Thermometer,
 };

@@ -18,6 +18,7 @@ const AppointmentInfo = async ({
   doctorId,
   centerId,
   departmentId,
+  serviceId,
 }: AppointmentInfoProps) => {
   const visitInfo = await getDoctorVisitInfo({
     CenterId: +centerId,
@@ -32,7 +33,7 @@ const AppointmentInfo = async ({
 
   return (
     <div className="space-y-2">
-      {/* <div className="space-y-5">
+      <div className="space-y-5">
         <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
           خدمات
         </h3>
@@ -40,7 +41,7 @@ const AppointmentInfo = async ({
           activeService={serviceId}
           services={visitInfo.services}
         />
-      </div> */}
+      </div>
       <div className="rounded-xl bg-gray-100 text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6">
         <div className="space-y-2">
           <p className="text-sm text-gray-500">نزدیک ترین نوبت برای مراجعه</p>

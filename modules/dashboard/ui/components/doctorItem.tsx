@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { Stars } from "@/common/ui/stars";
+import { PopoverCol } from "@/common/ui/popoverCol";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
-import { PopoverCol } from "@/common/ui/popoverCol";
 
 interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];
@@ -36,7 +36,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
         <div className="space-y-1">
           <p className="font-semibold">{doctor.fullName}</p>
           <PopoverCol
-            title={doctor.expertise || "دندان پزشک"}
+            title={doctor.expertise || "نا مشخص"}
             className="text-sm text-gray-400"
             maxLengthValue={20}
           />

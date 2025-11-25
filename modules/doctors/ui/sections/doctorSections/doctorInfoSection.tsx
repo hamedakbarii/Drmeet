@@ -9,12 +9,14 @@ interface DoctorInfoSectionProps {
   doctor: IGetDoctorByIdResponse;
   centerId?: string;
   departmentId?: string;
+  serviceId?: string;
 }
 
 export const DoctorInfoSection = ({
   doctor,
   centerId,
   departmentId,
+  serviceId,
 }: DoctorInfoSectionProps) => {
   return (
     <Grid className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -23,6 +25,7 @@ export const DoctorInfoSection = ({
         doctor={doctor}
         centerId={centerId}
         departmentId={departmentId}
+        serviceId={serviceId}
       />
     </Grid>
   );

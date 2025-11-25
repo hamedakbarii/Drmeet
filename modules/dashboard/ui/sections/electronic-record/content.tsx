@@ -18,8 +18,8 @@ export const Content = () => {
 
       <div className="space-y-1.5">
         <div className="flex items-center gap-2 w-full pr-2">
-          <ICONS.MedicalHistory className="size-4" />
-          <p className="text-sm">سوابق پزشکی</p>
+          <ICONS.Disease className="size-4" />
+          <p className="text-sm">بیماری‌های خاص</p>
         </div>
         <PatientDiseasesTable />
       </div>
@@ -27,7 +27,7 @@ export const Content = () => {
       <div className="col-span-1 md:col-span-2 space-y-1.5">
         <div className="flex items-center gap-2 w-full pr-2">
           <ICONS.HeartPulse className="size-4" />
-          <p className="text-sm">سوابق سلامت</p>
+          <p className="text-sm">علائم حیاتی</p>
         </div>
         <PatientVitalSignsTable />
       </div>

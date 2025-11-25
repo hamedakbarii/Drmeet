@@ -155,74 +155,71 @@ const AddQA = ({ onClose }: AddQAProps) => {
   return (
     <DialogUI open title="افزودن سوال" onClose={handleClose} maxWidth="xs">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="flex items-center gap-2">
-          <div className="space-y-2">
-            <Controller
-              control={control}
-              name="text"
-              render={({ field }) => (
-                <TextFieldUI {...field} disabled={isPending} label="سوال" />
-              )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="text"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
-              )}
-            />
-          </div>
-          <div className="space-y-2">
-            <Controller
-              control={control}
-              name="type"
-              render={({ field }) => (
-                <TextFieldUI {...field} disabled={isPending} label="نوع سوال" />
-              )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="type"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
-              )}
-            />
-          </div>
+        <div className="space-y-2">
+          <Controller
+            control={control}
+            name="text"
+            render={({ field }) => (
+              <TextFieldUI {...field} disabled={isPending} label="سوال" />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="text"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
+        <div className="space-y-2">
+          <Controller
+            control={control}
+            name="type"
+            render={({ field }) => (
+              <TextFieldUI {...field} disabled={isPending} label="نوع سوال" />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="type"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
         </div>
 
         <Divider>نکات</Divider>
 
         <div className="space-y-4">
-          <div className="flex items-start gap-2 w-full">
-            <div className="w-full">
-              <TextFieldUI
-                disabled={isPending}
-                label="نکته"
-                value={point}
-                onChange={(v) => {
-                  setPoint(v);
-                  setPointErrors((prev) => ({ ...prev, point: undefined }));
-                }}
-              />
-              {pointErrors.point && (
-                <p className="text-rose-500 text-sm">{pointErrors.point}</p>
-              )}
-            </div>
-            <div className="w-full">
-              <AutocompleteCustom
-                disabled={isPending}
-                selectOption={pointTypeOptions}
-                label="نوع نکته"
-                value={pointType}
-                onChange={(o) => {
-                  setPointType(o);
-                  setPointErrors((prev) => ({ ...prev, pointType: undefined }));
-                }}
-              />
-              {pointErrors.pointType && (
-                <p className="text-rose-500 text-sm">{pointErrors.pointType}</p>
-              )}
-            </div>
+          <div className="w-full">
+            <TextFieldUI
+              disabled={isPending}
+              label="نکته"
+              value={point}
+              onChange={(v) => {
+                setPoint(v);
+                setPointErrors((prev) => ({ ...prev, point: undefined }));
+              }}
+            />
+            {pointErrors.point && (
+              <p className="text-rose-500 text-sm">{pointErrors.point}</p>
+            )}
+          </div>
+          <div className="flex flex-1 items-center gap-2">
+            <AutocompleteCustom
+              disabled={isPending}
+              fullWidth
+              selectOption={pointTypeOptions}
+              label="نوع نکته"
+              value={pointType}
+              onChange={(o) => {
+                setPointType(o);
+                setPointErrors((prev) => ({ ...prev, pointType: undefined }));
+              }}
+            />
+            {pointErrors.pointType && (
+              <p className="text-rose-500 text-sm">{pointErrors.pointType}</p>
+            )}
             <TooltipUI title="افزودن نکته">
               <ButtonUI
                 color="success"
@@ -234,11 +231,11 @@ const AddQA = ({ onClose }: AddQAProps) => {
             </TooltipUI>
           </div>
 
-          <div className="grid grid-col-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-2">
             {points.map((p, index) => (
               <div
                 key={index}
-                className="flex justify-between items-center border border-gray-200 rounded-sm p-2"
+                className="w-full flex justify-between items-center border border-gray-200 rounded-sm p-2"
               >
                 <div className="flex items-start gap-2">
                   {p.type === Status.Active && (
@@ -247,7 +244,7 @@ const AddQA = ({ onClose }: AddQAProps) => {
                   {p.type === Status.DeActive && (
                     <ICONS.Minus className="size-5 text-rose-600" />
                   )}
-                  <p>{p.message}</p>
+                  <p className="w-[150px] md:w-[250px] truncate">{p.message}</p>
                 </div>
 
                 <ButtonUI

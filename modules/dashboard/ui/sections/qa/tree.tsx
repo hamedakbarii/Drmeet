@@ -182,27 +182,9 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
           key={p.id}
           itemId={p.message + p.id}
           label={
-            <div className="flex justify-between">
-              <div className="flex items-center gap-2">
-                <ICONS.Plus className="size-5 text-green-600" />
-                <p>{p.message}</p>
-              </div>
-
-              <TooltipUI title="حذف">
-                <ButtonUI
-                  loading={IsDeletingQuestion}
-                  className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-
-                    // setSelectedShift(r);
-                    // handleDelete(r);
-                  }}
-                >
-                  <ICONS.Remove className="text-rose-600 size-5 cursor-pointer" />
-                </ButtonUI>
-              </TooltipUI>
+            <div className="flex items-center gap-2">
+              <ICONS.Plus className="size-5 text-green-600" />
+              <p>{p.message}</p>
             </div>
           }
         />
@@ -212,27 +194,9 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
           key={p.id}
           itemId={p.message + p.id}
           label={
-            <div className="flex justify-between">
-              <div className="flex items-center gap-2">
-                <ICONS.Minus className="size-5 text-rose-600" />
-                <p>{p.message}</p>
-              </div>
-
-              <TooltipUI title="حذف">
-                <ButtonUI
-                  // loading={isTarget ? isSubmitting : false}
-                  className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-
-                    // setSelectedShift(r);
-                    // handleDelete(r);
-                  }}
-                >
-                  <ICONS.Remove className="text-rose-600 size-5 cursor-pointer" />
-                </ButtonUI>
-              </TooltipUI>
+            <div className="flex items-center gap-2">
+              <ICONS.Minus className="size-5 text-rose-600" />
+              <p>{p.message}</p>
             </div>
           }
         />

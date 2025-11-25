@@ -1,4 +1,5 @@
-import { Link } from "@mui/material";
+import Image from "next/image";
+import Link from "next/link";
 
 import { toJalaliDate } from "@/lib/toJalaliDate";
 import { getDoctorVisitInfo } from "@/modules/dashboard/services";
@@ -9,8 +10,6 @@ import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
 import DoctorDepartmentsButton from "./doctorDepartmentsButton";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
-import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
-import Image from "next/image";
 
 interface DoctorVisitInfoProps {
   centerId: number;
@@ -45,7 +44,11 @@ export const DoctorVisitInfo = async ({
           <p className="text-sm absolute -right-12 top-1/2 -translate-1/2">
             پزشک انتخاب شده :
           </p>
-          <div className="flex items-center justify-center gap-2">
+          <Link
+            prefetch={false}
+            href={`/doctors/${doctorId}`}
+            className="flex items-center justify-center gap-2 group"
+          >
             <div className="relative size-10">
               <Image
                 src={
@@ -57,8 +60,8 @@ export const DoctorVisitInfo = async ({
                 fill
               />
             </div>
-            <p>{`دکتر ${fullName}`}</p>
-          </div>
+            <p className="group-hover:underline">{`دکتر ${fullName}`}</p>
+          </Link>
         </div>
       </div>
     );
@@ -90,7 +93,11 @@ export const DoctorVisitInfo = async ({
         <p className="text-sm absolute -right-12 top-1/2 -translate-1/2">
           پزشک انتخاب شده :
         </p>
-        <div className="flex items-center justify-center gap-2">
+        <Link
+          prefetch={false}
+          href={`/doctors/${doctorId}`}
+          className="flex items-center justify-center gap-2"
+        >
           <div className="relative size-10">
             <Image
               src={
@@ -102,8 +109,8 @@ export const DoctorVisitInfo = async ({
               fill
             />
           </div>
-          <p>{`دکتر ${fullName}`}</p>
-        </div>
+          <p className="group-hover:underline">{`دکتر ${fullName}`}</p>
+        </Link>
       </div>
 
       <div className="rounded-xl bg-gray-100 text-center flex items-center justify-between py-3 px-6">

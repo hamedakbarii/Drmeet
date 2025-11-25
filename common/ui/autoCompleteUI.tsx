@@ -16,22 +16,27 @@ import {
   BaseTextFieldProps,
   FilterOptionsState,
 } from "@mui/material";
+import Image from "next/image";
 
+import { cn } from "@/lib/cn";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import useDebounce from "@/hooks/useDebounce";
 
 import { TextFieldUI } from "./textFieldUI";
+
 import { IPagination, IReactFormHookProps } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
 
 export interface ICustomAutoCompleteOptions<
   L extends string,
   V extends number | string | boolean,
-  E extends number | string = never
+  E extends number | string = never,
+  P extends string | null = never
 > {
   label: L;
   value: V;
   extraData?: E;
+  picture?: P;
 }
 
 interface IApiResponse<TApi> {
@@ -82,7 +87,8 @@ export const AutocompleteCustom = <
   TOption extends ICustomAutoCompleteOptions<
     string,
     string | number | boolean,
-    string | number
+    string | number,
+    string | null
   >
 >(
   props: ICustomAutoCompleteProps<TApi, TOption>
@@ -105,13 +111,13 @@ export const AutocompleteCustom = <
     popupIcon,
     requierd,
     noOptionsText = "انتخابی وجود ندارد",
+    pageSize = 10,
+    autoFocus,
     register,
     onChange,
     filterOptions,
     onLoadMore,
-    pageSize = 10,
     onTextFieldKeyDown,
-    autoFocus,
   } = props;
   const lastScrollTop = useRef(0);
 
@@ -244,21 +250,31 @@ export const AutocompleteCustom = <
         },
       }}
       renderOption={(props, option, { index }) => {
+        const { key, ...rest } = props;
+
         const isLastOption = index === selectOption.length - 1;
 
         return (
-          <Fragment key={index}>
-            <li {...props} key={index}>
+          <Fragment key={`frag-${option.value}-${index}`}>
+            <li
+              key={key}
+              {...rest}
+              className={cn(
+                "",
+                props.className,
+                option.picture && "flex items-center gap-3"
+              )}
+            >
+              {option.picture && (
+                <div className="relative size-10 rounded-full">
+                  <Image fill src={option.picture} alt={option.label} />
+                </div>
+              )}
               {option.label}
             </li>
+
             {isLastOption && isFetchingMore && (
-              <li
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  padding: "8px 0",
-                }}
-              >
+              <li key={`loader-${index}`} className="flex justify-center py-2">
                 <ICONS.Loader className="size-7 text-gray-500 animate-spin" />
               </li>
             )}

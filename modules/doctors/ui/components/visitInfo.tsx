@@ -24,6 +24,7 @@ export const VisitInfo = async ({
   doctor,
   centerId,
   departmentId,
+  serviceId,
 }: VisitInfoProps) => {
   const departments = doctor.centers.find(
     (c) => c.id.toString() === centerId
@@ -61,6 +62,7 @@ export const VisitInfo = async ({
           doctorId={doctor.id}
           centerId={centerId}
           departmentId={departmentId}
+          serviceId={serviceId}
         />
       )}
 

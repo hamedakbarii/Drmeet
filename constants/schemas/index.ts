@@ -287,78 +287,67 @@ const CenterRegisterSchema = z
         message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
       });
   });
-const EditProfileSchema = z
-  .object({
-    picture: z
-      .instanceof(File, {
+const EditProfileSchema = z.object({
+  patientId: z
+    .number({ message: "آیدی بیمار الزامیست" })
+    .min(1, "آیدی بیمار الزامیست"),
+  picture: z
+    .instanceof(File, {
+      message: "تصویر الزامیست",
+    })
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+      })
+    )
+    .or(
+      z.string({
         message: "تصویر الزامیست",
       })
-      .and(
-        z.object({
-          preview: z.string(),
-          base64: z.string(),
-        })
-      )
-      .or(
-        z.string({
-          message: "تصویر الزامیست",
-        })
-      )
-      .nullable(),
-    firstName: z
-      .string()
-      .min(1, "نام الزامیست")
-      .max(200, "نام باید کمتر از 200 کلمه باشد"),
-    lastName: z
-      .string()
-      .min(1, "نام الزامیست")
-      .max(200, "نام باید کمتر از 200 کلمه باشد"),
-    nationalCode: z
-      .string()
-      .min(1, "کد ملی خود را وارد کنید")
-      .max(10, "کد ملی باید ده رقمی باشد")
-      .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
-    mobile: z
-      .string({ message: "تلفن همراه الزامیست" })
-      .min(11, "تلفن همراه باید 11 رقمی باشد")
-      .max(11, "تلفن همراه باید 11 رقمی باشد")
-      .refine(
-        (v) => phoneNumberValidator(v),
-        "شماره تلفن همراه وارد شده معتبر نیست"
-      ),
-    userName: z
-      .string()
-      .min(1, "نام کاربری الزامیست")
-      .max(200, "نام کاربری باید کمتر از 200 کلمه باشد"),
-    password: z
-      .string()
-      .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
-      .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`),
-    confirmPassword: z
-      .string()
-      .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
-      .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`),
-    insurance: z
-      .string({ message: "بیمه الزامیست" })
-      .min(1, "بیمه الزامیست")
-      .nullable(),
-    email: z
-      .string({ message: "بیمه الزامیست" })
-      .min(1, "بیمه الزامیست")
-      .nullable(),
-    supplementInsuranceId: z
-      .string({ message: "بیمه الزامیست" })
-      .min(1, "بیمه الزامیست"),
-    birthDay: z.custom<DayValue>().nullable(),
-  })
-  .superRefine(({ password, confirmPassword }, ctx) => {
-    if (password !== confirmPassword)
-      return ctx.addIssue({
-        code: "custom",
-        path: ["confirmPassword"],
-        message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
-      });
-  });
+    )
+    .nullable(),
+  firstName: z
+    .string()
+    .min(1, "نام الزامیست")
+    .max(200, "نام باید کمتر از 200 کلمه باشد"),
+  lastName: z
+    .string()
+    .min(1, "نام الزامیست")
+    .max(200, "نام باید کمتر از 200 کلمه باشد"),
+  nationalCode: z
+    .string()
+    .min(1, "کد ملی خود را وارد کنید")
+    .max(10, "کد ملی باید ده رقمی باشد"),
+  mobile: z
+    .string({ message: "تلفن همراه الزامیست" })
+    .min(11, "تلفن همراه باید 11 رقمی باشد")
+    .max(11, "تلفن همراه باید 11 رقمی باشد")
+    .refine(
+      (v) => phoneNumberValidator(v),
+      "شماره تلفن همراه وارد شده معتبر نیست"
+    ),
+  userName: z
+    .string()
+    .min(1, "نام کاربری الزامیست")
+    .max(200, "نام کاربری باید کمتر از 200 کلمه باشد"),
+  password: z
+    .string()
+    .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
+    .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`),
+  insurance: z
+    .number({ message: "بیمه الزامیست" })
+    .min(1, "بیمه الزامیست")
+    .nullable(),
+  email: z
+    .string({ message: "بیمه الزامیست" })
+    .min(1, "بیمه الزامیست")
+    .nullable(),
+  supplementInsurance: z
+    .number({ message: "بیمه تکمیلی الزامیست" })
+    .min(1, "بیمه الزامیست"),
+  birthDay: z.custom<DayValue>().nullable(),
+});
 
 const EditDoctorProfileSchema = z.object({
   firstName: z

@@ -55,7 +55,7 @@ export const NewSidebar = ({
       <Script src="/script.js" strategy="beforeInteractive" />
       {/* Sidebar Header */}
       <header className="sidebar-header">
-        <a href="#" className="header-logo">
+        <Link href="/dashboard" className="header-logo">
           <Image
             priority
             src="/images/logo.png"
@@ -65,7 +65,7 @@ export const NewSidebar = ({
             alt="logo"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />
-        </a>
+        </Link>
         <button
           className="sidebar-toggler"
           onClick={() => setIsCollapsed((prev) => !prev)}

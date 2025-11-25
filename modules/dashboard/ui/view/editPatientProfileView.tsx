@@ -7,10 +7,9 @@ import { FormProvider, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 
 import { getUserDetail } from "@/common/services";
-import { editPatientProfile } from "../../services";
+import { editPatientProfile, getPatientGeneralInfos } from "../../services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { dateObjectToISOString } from "@/lib/dateTimeHelper";
-import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 
@@ -21,12 +20,14 @@ import { ICONS } from "@/constants/icons";
 import { EditProfileSchema } from "@/constants/schemas";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { User } from "@/constants/enums/user";
+import { IGetPaitnetGeneralInfosResponse } from "../../services/models/IGetPaitnetGeneralInfosResponse";
 
 export const EditPatientProfileView = () => {
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   // TODO: Receive User data and fill the defaultValues
   const form = useForm<z.infer<typeof EditProfileSchema>>({
     defaultValues: {
+      patientId: 0,
       picture: "",
       firstName: "",
       lastName: "",
@@ -34,10 +35,9 @@ export const EditPatientProfileView = () => {
       mobile: "",
       userName: "",
       password: "",
-      confirmPassword: "",
-      insurance: "",
+      insurance: 0,
       email: "",
-      supplementInsuranceId: "",
+      supplementInsurance: 0,
       birthDay: null,
     },
     resolver: zodResolver(EditProfileSchema),
@@ -45,6 +45,14 @@ export const EditPatientProfileView = () => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof EditProfileSchema>, { signal }) => {
+      if (!userInfo || !userInfo.userRoles.includes(User.Patient)) {
+        console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)"
+        );
+
+        return null;
+      }
+
       let picture: string = "";
       if (values.picture) {
         if (typeof values.picture === "string") picture = values.picture;
@@ -53,25 +61,28 @@ export const EditPatientProfileView = () => {
 
       const res = await editPatientProfile(
         {
+          id: values.patientId,
           firstName: values.firstName,
           lastName: values.lastName,
           mobile: values.mobile,
           nationalCode: values.nationalCode,
           password: values.password,
-          confirmPassword: values.confirmPassword,
+          confirmPassword: values.password,
           picture,
-          insuranceId: values.insurance ?? undefined,
+          insuranceId: !!values.insurance ? values.insurance : undefined,
           email: values.email ?? undefined,
-          supplementInsuranceId: values.supplementInsuranceId ?? undefined,
+          supplementInsuranceId: !!values.supplementInsurance
+            ? values.supplementInsurance
+            : undefined,
           birthDay: values.birthDay
             ? dateObjectToISOString(values.birthDay)
             : undefined,
         },
         { signal }
       );
-      if (!res || !res.data) return;
+      if (!res) return;
 
-      const { message } = res.data;
+      const { message } = res;
       const detailRes = await getUserDetail();
       if (!detailRes) return;
 
@@ -87,21 +98,33 @@ export const EditPatientProfileView = () => {
     (error) => console.log(error)
   );
 
-  const handleDefaultValues = () => {
-    if (!userInfo || !userInfo.userRoles.includes(User.Patient)) return;
+  const { isPending: isLoadingData, onSubmit: handleDefaultValues } =
+    useAbortableCall<IGetPaitnetGeneralInfosResponse | null>(
+      async ({ signal }) => {
+        if (!userInfo || !userInfo.userRoles.includes(User.Patient))
+          return null;
 
-    const {
-      user: { personalInfo },
-    } = userInfo;
-    const { setValue } = form;
+        const data = await getPatientGeneralInfos({
+          signal,
+        });
+        if (!data) return null;
 
-    // setValue("firstName", personalInfo.firstName);
-    // setValue("lastName", personalInfo.lastName);
-    // setValue("mobile", personalInfo.mobile || "");
-    // setValue("nationalCode", personalInfo.nationalCode);
-    // setValue("picture", personalInfo.picture);
-    // setValue("userName", personalInfo.nationalCode);
-  };
+        return data;
+      },
+      (result) => {
+        if (!result) return;
+
+        const personalInfo = result.user.personalInfo;
+
+        form.setValue("patientId", personalInfo.id);
+        form.setValue("firstName", personalInfo.firstName);
+        form.setValue("lastName", personalInfo.lastName);
+        form.setValue("mobile", personalInfo.mobile || "");
+        form.setValue("nationalCode", personalInfo.nationalCode);
+        form.setValue("picture", personalInfo.picture);
+        form.setValue("userName", personalInfo.nationalCode);
+      }
+    );
 
   useEffect(() => {
     handleDefaultValues();
@@ -114,19 +137,19 @@ export const EditPatientProfileView = () => {
           onSubmit={form.handleSubmit(onSubmit)}
           className="flex flex-col items-center justify-center space-y-5 w-full max-w-5xl p-3 px-5 border border-gray-300 rounded-md shadow-sm"
         >
-          <ImageUploadSection isPending={isPending} />
-          <UserInfoSecton isPending={isPending} />
+          <ImageUploadSection isPending={isLoadingData || isPending} />
+          <UserInfoSecton isPending={isLoadingData || isPending} />
           <ButtonUI
-            disabled={isPending}
+            disabled={isLoadingData || isPending}
             type="submit"
-            className="!text-base !shadow-none !bg-primary hover:!bg-primary-dark disabled:!bg-gray-200 disabled:!text-gray-500 !p-2 !px-4 !rounded-md"
+            className="!shadow-none !bg-primary hover:!bg-primary-dark disabled:!bg-gray-200 disabled:!text-gray-500 !p-2 !px-4 !rounded-md !text-sm"
           >
             {isPending ? (
               <ICONS.Loader className="animate-spin" />
             ) : (
               <>
                 ذخیره
-                <ICONS.Save className="mr-2" />
+                <ICONS.Save className="mr-2 size-5" />
               </>
             )}
           </ButtonUI>

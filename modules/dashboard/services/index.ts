@@ -107,6 +107,7 @@ import { IGetPatientVitalSignsParams } from "./models/IGetPatientVitalSignsParam
 import { IGetPatientVitalSignsResponse } from "./models/IGetPatientVitalSignsResponse";
 import { IGetPatientAllergiesResponse } from "./models/IGetPatientAllergiesResponse";
 import { IGetPatientAllergiesParams } from "./models/IGetPatientAllergiesParams";
+import { IGetPaitnetGeneralInfosResponse } from "./models/IGetPaitnetGeneralInfosResponse";
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -202,7 +203,6 @@ const editPatientProfile = async (
         },
       }
     );
-    if (!res || !res.data) return;
 
     return res.data;
   } catch (error) {
@@ -1715,18 +1715,16 @@ const getCenterGeneralInfos = async (config: AxiosRequestConfig<any>) => {
     console.log("ERROR_IN_GETTING_CENTER_GENERAL_INFOS", error);
   }
 };
-
 const getPatientGeneralInfos = async (config: AxiosRequestConfig<any>) => {
   try {
-    const res = await customAxios.get<IResBase<IGetCenterGeneralInfosResponse>>(
-      "Account/GetPatientGeneralDetailsUser",
-      {
-        ...config,
-        headers: {
-          requiresAuth: true,
-        },
-      }
-    );
+    const res = await customAxios.get<
+      IResBase<IGetPaitnetGeneralInfosResponse>
+    >("Account/GetPatientGeneralDetailsUser", {
+      ...config,
+      headers: {
+        requiresAuth: true,
+      },
+    });
     if (!res || !res.data) return;
 
     const { data } = res.data;

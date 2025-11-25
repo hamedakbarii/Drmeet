@@ -18,16 +18,14 @@ const ServicesButton = ({ activeService, services }: ServicesButtonProps) => {
   const pathname = usePathname();
   const searchParams = useGetAllSearchParams();
 
-  const handleClick = (departmentId: number) => {
+  const handleClick = (serviceId: number) => {
     const url = qs.stringifyUrl(
       {
         url: pathname,
         query: {
           ...searchParams,
-          departmentId:
-            searchParams.departmentId === departmentId.toString()
-              ? null
-              : departmentId,
+          serviceId:
+            searchParams.serviceId === serviceId.toString() ? null : serviceId,
         },
       },
       {
@@ -43,18 +41,18 @@ const ServicesButton = ({ activeService, services }: ServicesButtonProps) => {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2.5">
-      {services.map((d) => (
+      {services.map((s) => (
         <button
-          key={d.id}
+          key={s.id}
           type="button"
           className={cn(
             "border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-secondary/30 transition-colors duration-300",
-            d.id.toString() === activeService &&
+            s.id.toString() === activeService &&
               "bg-secondary/90 text-gray-50 hover:bg-secondary/90"
           )}
-          onClick={() => handleClick(d.id)}
+          onClick={() => handleClick(s.id)}
         >
-          {d.name}
+          {s.name}
         </button>
       ))}
     </div>
