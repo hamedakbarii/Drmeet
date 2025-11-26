@@ -684,7 +684,7 @@ const ReceiveTurnSchema = z
       .number({
         message: "بخش مورد نظر را انتخاب کنید",
       })
-      .min(1, "بخش مورد نظر را انتخاب کنید"),
+      .optional(),
     patientId: z.number().optional(),
     date: z
       .string({

@@ -12,6 +12,7 @@ import AppointmentInfo from "./appointmentInfo";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 interface VisitInfoProps {
   doctor: IGetDoctorByIdResponse;
@@ -41,6 +42,7 @@ export const VisitInfo = async ({
           centers={doctor.centers.map((c) => ({
             id: c.id,
             name: c.name,
+            centerType: CenterOwnershipTypes.PrivateOffice,
           }))}
         />
       </div>

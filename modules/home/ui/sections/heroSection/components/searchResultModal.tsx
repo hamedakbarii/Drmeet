@@ -59,20 +59,18 @@ export const SearchResultModal = ({
 }: SearchResultModalProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState<IGetDoctorsSelectListResponse | null>(null);
-  console.log(categoryType)
+  console.log(categoryType);
 
   const getDoctorsList = async () => {
     try {
       setIsLoading(true);
 
-      const res = await getDoctorsSelectList({
+      const data = await getDoctorsSelectList({
         Q: params?.q,
         CityId: params?.cityId,
-        ExpertiseId:params?.expertiseId
+        ExpertiseId: params?.expertiseId,
       });
-      if (!res) return;
-
-      const { data } = res;
+      if (!data) return;
 
       return setData(data);
     } catch (error) {

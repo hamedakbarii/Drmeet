@@ -113,7 +113,7 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
   ) => {
     try {
       setIsFetching(true);
-      const res = await getDoctorsSelectList(
+      const data = await getDoctorsSelectList(
         {
           Q: params.searchedValue,
           PageNumber: params.PageNumber,
@@ -121,17 +121,15 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
         },
         { signal }
       );
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      const { list } = res.data;
-
-      const options = list.map((item) => ({
+      const options = data.list.map((item) => ({
         label: item.fullName,
         value: item.id,
       }));
       setDoctorsListOptions(options);
 
-      return res.data;
+      return data;
     } catch (error) {
       console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
     } finally {

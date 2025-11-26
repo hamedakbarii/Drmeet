@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Divider } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
@@ -14,6 +14,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { ICONS } from "@/constants/icons";
 import { ReceiveTurnSchema } from "@/constants/schemas";
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
@@ -30,11 +31,13 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
       >
     >();
 
+  const [isPrivateClinic, setIsPrivateClinic] = useState(false);
   const centerId = watch("centerId");
   const departmentId = watch("departmentId");
   const serviceId = watch("serviceId");
 
   const handleClickCenter = (id: number) => {
+    setValue("departmentId", 0);
     if (id === centerId) return setValue("centerId", 0);
 
     return setValue("centerId", id);
@@ -52,12 +55,19 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
     return setValue("serviceId", id);
   };
 
-  const isDisabled = !centerId || !departmentId || !serviceId;
+  const isDisabled =
+    !centerId || (!isPrivateClinic && !departmentId) || !serviceId;
 
   const departments = useMemo(() => {
     if (!centerId) return [];
 
-    return doctor.centers.find((c) => c.id === centerId)?.departments || [];
+    const selectedCenter = doctor.centers.find((c) => c.id === centerId);
+    if (!selectedCenter) return [];
+
+    setIsPrivateClinic(
+      selectedCenter.centerType === CenterOwnershipTypes.PrivateOffice
+    );
+    return selectedCenter.departments || [];
   }, [centerId]);
 
   return (

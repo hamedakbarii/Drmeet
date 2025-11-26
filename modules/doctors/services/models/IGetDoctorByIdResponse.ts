@@ -1,3 +1,4 @@
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 import { IGender } from "@/constants/enums/gender";
 
 export interface IGetDoctorByIdResponse {
@@ -30,6 +31,7 @@ export interface IGetDoctorByIdResponse {
 interface ICenter {
   id: number;
   name: string;
+  centerType: CenterOwnershipTypes;
   departments: IDepartment[];
 }
 

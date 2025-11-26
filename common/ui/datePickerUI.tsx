@@ -52,7 +52,7 @@ export const DatePickerUI = memo(
     queryKeys,
     mode,
     fullWidth,
-    placeholder = "تاریخ مورد نظر را انتخاب کنید",
+    placeholder = "تاریخ",
     disabled,
   }: DateRangePickerUIProps) => {
     const isComponentUsedInCorrectWay =
@@ -184,28 +184,32 @@ export const DatePickerUI = memo(
             wrapperClassName="relative !z-10"
             inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
             shouldHighlightWeekends
-            renderInput={(props) => (
-              // @ts-ignore
-              <TextFieldUI
-                {...props}
-                disabled={disabled}
-                label={placeholder}
-                value={
-                  selectedValue
-                    ? `${toPersianDigits(
-                        (selectedValue as DayValue)!.year
-                      ).toString()}/${toPersianDigits(
-                        (selectedValue as DayValue)!.month
-                      ).toString()}/${toPersianDigits(
-                        (selectedValue as DayValue)!.day
-                      ).toString()}`
-                    : ""
-                }
-                inputProps={{
-                  autoComplete: "off",
-                }}
-              />
-            )}
+            renderInput={(props) => {
+              const range = selectedValue as DayValue;
+              const formattedValue = range
+                ? `${toPersianDigits(range.year).toString()}/${toPersianDigits(
+                    range.month
+                  ).toString()}/${toPersianDigits(range.day).toString()}`
+                : "";
+
+              return (
+                <TextFieldUI
+                  {...props}
+                  disabled={disabled}
+                  label={placeholder || ""}
+                  value={formattedValue}
+                  // @ts-ignore
+                  slotProps={{
+                    input: {
+                      autoComplete: "off",
+                    },
+                    inputLabel: {
+                      shrink: !!range,
+                    },
+                  }}
+                />
+              );
+            }}
             renderFooter={() => (
               <div className="flex items-center justify-center !pb-4 !-mt-5">
                 <ButtonUI onClick={handleToday} className="!bg-secondary">
@@ -225,31 +229,40 @@ export const DatePickerUI = memo(
             inputPlaceholder={placeholder || ""}
             colorPrimary="#5b61fa"
             colorPrimaryLight="#e7f3ff"
-            wrapperClassName="relative !z-10"
-            inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
+            wrapperClassName="relative !z-20"
+            inputClassName="!w-full !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
             shouldHighlightWeekends
-            renderInput={(props) => (
-              // @ts-ignore
-              <TextFieldUI
-                {...props}
-                disabled={disabled}
-                label={placeholder}
-                value={
-                  selectedValue
-                    ? `${toPersianDigits(
-                        (selectedValue as DayValue)!.year
-                      ).toString()}-${toPersianDigits(
-                        (selectedValue as DayValue)!.month
-                      ).toString()}-${toPersianDigits(
-                        (selectedValue as DayValue)!.day
-                      ).toString()}`
-                    : ""
-                }
-                inputProps={{
-                  autoComplete: "off",
-                }}
-              />
-            )}
+            renderInput={(props) => {
+              const range = selectedValue as DayRange;
+              const formattedValue =
+                range?.from && range?.to
+                  ? `${toPersianDigits(range.from.year)}/${toPersianDigits(
+                      range.from.month
+                    )}/${toPersianDigits(range.from.day)} - ${toPersianDigits(
+                      range.to.year
+                    )}/${toPersianDigits(range.to.month)}/${toPersianDigits(
+                      range.to.day
+                    )}`
+                  : "";
+
+              return (
+                <TextFieldUI
+                  {...props}
+                  disabled={disabled}
+                  label={placeholder || ""}
+                  value={formattedValue}
+                  // @ts-ignore
+                  slotProps={{
+                    input: {
+                      autoComplete: "off",
+                    },
+                    inputLabel: {
+                      shrink: range.from && range.to,
+                    },
+                  }}
+                />
+              );
+            }}
             renderFooter={() => (
               <div className="flex items-center justify-center !pb-4 !-mt-5">
                 <ButtonUI onClick={handleToday} className="!bg-secondary">
@@ -272,28 +285,32 @@ export const DatePickerUI = memo(
             wrapperClassName="relative !z-10"
             inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus"
             shouldHighlightWeekends
-            renderInput={(props) => (
-              // @ts-ignore
-              <TextFieldUI
-                {...props}
-                disabled={disabled}
-                label={placeholder}
-                value={
-                  selectedValue
-                    ? `${toPersianDigits(
-                        (selectedValue as DayValue)!.year
-                      ).toString()}-${toPersianDigits(
-                        (selectedValue as DayValue)!.month
-                      ).toString()}-${toPersianDigits(
-                        (selectedValue as DayValue)!.day
-                      ).toString()}`
-                    : ""
-                }
-                inputProps={{
-                  autoComplete: "off",
-                }}
-              />
-            )}
+            renderInput={(props) => {
+              const range = selectedValue as DayValue;
+              const formattedValue = range
+                ? `${toPersianDigits(range.year).toString()}-${toPersianDigits(
+                    range.month
+                  ).toString()}-${toPersianDigits(range.day).toString()}`
+                : "";
+
+              return (
+                <TextFieldUI
+                  {...props}
+                  disabled={disabled}
+                  label={placeholder || ""}
+                  value={formattedValue}
+                  // @ts-ignore
+                  slotProps={{
+                    input: {
+                      autoComplete: "off",
+                    },
+                    inputLabel: {
+                      shrink: !!range,
+                    },
+                  }}
+                />
+              );
+            }}
           />
         )}
         {showClear && (

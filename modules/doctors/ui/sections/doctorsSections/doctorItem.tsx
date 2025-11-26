@@ -14,6 +14,7 @@ import { ReserveTime } from "./reserveTime";
 import { ICONS } from "@/constants/icons";
 import { IWorkTypeICONS, WorkTypeICONS } from "@/constants/enums/workTypes";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
+import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];
@@ -140,6 +141,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
                 {
                   id: 1,
                   name: "مرکز درمانگاهی تسکین",
+                  centerType: CenterOwnershipTypes.PrivateOffice,
                   departments: [
                     {
                       id: 3,

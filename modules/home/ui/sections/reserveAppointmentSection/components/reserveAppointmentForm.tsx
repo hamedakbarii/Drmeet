@@ -51,10 +51,8 @@ export const ReserveAppointmentForm = () => {
     try {
       setIsLoading(true);
 
-      const res = await getDoctorsSelectList({});
-      if (!res || !res.data) return;
-
-      const { data } = res;
+      const data = await getDoctorsSelectList({});
+      if (!data) return;
 
       const options = data.list.map((d) => ({
         label: d.fullName,

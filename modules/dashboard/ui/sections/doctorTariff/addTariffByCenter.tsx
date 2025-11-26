@@ -107,7 +107,7 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
   ) => {
     try {
       setIsFetching(true);
-      const res = await getDoctorsSelectList(
+      const data = await getDoctorsSelectList(
         {
           Q: params.searchedValue,
           PageNumber: params.PageNumber,
@@ -117,18 +117,16 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
           signal,
         }
       );
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      const { list } = res.data;
-
-      const newOptions = list.map((item) => ({
+      const newOptions = data.list.map((item) => ({
         label: item.fullName,
         value: +item.id,
       }));
       setDoctorsListOptions((prev) =>
         params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
       );
-      return res.data;
+      return data;
     } catch (error) {
       console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
     } finally {

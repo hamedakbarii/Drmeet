@@ -12,16 +12,22 @@ import { useReservedTimesCtx } from "../../context/reservedTimes";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
+import { DatePickerUI } from "@/common/ui/datePickerUI";
+import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
+import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 export const Filter = () => {
   const {
-    states: { center, isLoading },
-    actions: { setCenter },
+    states: { isLoading, center, doctorId, date },
+    actions: { setCenter, setDoctorId, setDate },
     handlers: { getReservedTimes },
   } = useReservedTimesCtx();
 
   const [centerOptions, setCenterOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
+  >([]);
+  const [doctorOptions, setDoctorOptions] = useState<
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
   >([]);
 
   const loadCenterOptions = async (
@@ -50,6 +56,33 @@ export const Filter = () => {
     return data;
   };
 
+  const loadDoctorOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getDoctorsSelectList(
+      {
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal }
+    );
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.fullName,
+      value: d.id,
+      picture: d.picture,
+    }));
+
+    setDoctorOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     e.stopPropagation();
@@ -60,16 +93,32 @@ export const Filter = () => {
   return (
     <form
       onSubmit={handleSearch}
-      className="w-full flex items-start gap-2 lg:max-w-xs"
+      className="w-full flex flex-wrap md:flex-nowrap items-start gap-2 md:max-w-full lg:max-w-5/6 xl:max-w-1/2"
     >
+      <DatePickerUI
+        fullWidth
+        mode="range"
+        value={date}
+        onChange={(v) => setDate(v as DayRange)}
+      />
       <AutocompleteCustom
+        fullWidth
         disabled={isLoading}
         loading={isLoading}
+        label="پزشک"
+        selectOption={doctorOptions}
+        value={doctorOptions.find((d) => d.value === doctorId) || null}
+        onChange={(o) => setDoctorId(o ? o.value : null)}
+        onLoadMore={loadDoctorOptions}
+      />
+      <AutocompleteCustom
         fullWidth
+        disabled={isLoading}
+        loading={isLoading}
         label="مرکز"
         selectOption={centerOptions}
-        value={center}
-        onChange={(o) => setCenter(o)}
+        value={centerOptions.find((c) => c.value === center) || null}
+        onChange={(o) => setCenter(o ? o.value : null)}
         onLoadMore={loadCenterOptions}
       />
       <ButtonUI

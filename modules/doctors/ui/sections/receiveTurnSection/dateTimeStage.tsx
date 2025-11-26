@@ -26,7 +26,7 @@ import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 interface DateTimeStageProps {
   doctorId: number;
   centerId: number;
-  departmentId: number;
+  departmentId?: number;
   handlePrevious: () => void;
   handleNext: () => void;
 }
@@ -80,9 +80,15 @@ export const DateTimeStage = ({
         DoctorId: doctorId,
         Date: date,
       });
-      if (!data || Object.keys(data).length === 0) return setDoctorShifts(null);
 
-      console.log(data[currentTab].shiftId);
+      if (!data) return setDoctorShifts(null);
+
+      const tabs = Object.keys(data);
+
+      if (tabs.length === 0) return;
+
+      const currentTab = +tabs[0] as ShiftType;
+      setCurrentTab(currentTab);
       setValue("shiftId", data[currentTab].shiftId);
       setValue("date", data[currentTab].date);
       setValue("timeId", 0);
@@ -97,6 +103,7 @@ export const DateTimeStage = ({
   const getNearestReserveTime = async () => {
     try {
       setIsLoading(true);
+      if (!departmentId) return;
 
       const data = await getDoctorNearestReserveTime({
         DoctorId: doctorId,
@@ -123,6 +130,12 @@ export const DateTimeStage = ({
       case DateTimePickKind.Custom:
         return getDoctorReserveTimes();
     }
+  };
+
+  const handleTimeClick = (tId: number) => {
+    if (tId === timeId) return setValue("timeId", 0);
+
+    return setValue("timeId", tId);
   };
 
   useEffect(() => {
@@ -292,7 +305,7 @@ export const DateTimeStage = ({
                           "py-1 px-3 h-fit disabled:bg-secondary/10 disabled:text-gray-600 disabled:hover:bg-secondary/20 disabled:cursor-default rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
                           t.timeId === timeId && "bg-secondary text-gray-50"
                         )}
-                        onClick={() => setValue("timeId", t.timeId)}
+                        onClick={() => handleTimeClick(t.timeId)}
                       >
                         {toPersianTimes(t.startTime)}
                       </button>
@@ -301,7 +314,6 @@ export const DateTimeStage = ({
                 </>
               ) : (
                 selectedDay && (
-                  // <p className="h-full text-center">{`در روز ${WeekDaysLabel[selectedDay]} پزشک شیفت ندارد`}</p>
                   <p className="h-full text-center">پزشک شیفت ندارد</p>
                 )
               )}

@@ -102,7 +102,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
     signal?: AbortSignal
   ) => {
     try {
-      const res = await getDoctorsSelectList(
+      const data = await getDoctorsSelectList(
         {
           Q: params.searchedValue,
           PageNumber: params.PageNumber,
@@ -112,9 +112,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
           signal,
         }
       );
-      if (!res || !res.data) return;
-
-      const { data } = res;
+      if (!data) return;
 
       const options = data.list.map((d) => ({
         label: d.fullName,
