@@ -48,8 +48,8 @@ const defaultValue = {
 };
 
 const pictureTypesOptions = Object.entries(PictureTypes)
-  .filter(([key, value]) => typeof value === "number")
-  .map(([key, value]) => ({
+  .filter(([, value]) => typeof value === "number")
+  .map(([, value]) => ({
     label: PictureTypesLabel[value as PictureTypes],
     value,
   })) as {

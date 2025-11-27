@@ -77,6 +77,7 @@ export const DoctorVisitInfo = async ({
     ? toJalaliDate(visitInfo.appointment.nextAppointment || new Date())
     : null;
 
+  console.log({ visitInfo });
   return (
     <div className="space-y-5">
       <div className="space-y-5">
@@ -135,6 +136,7 @@ export const DoctorVisitInfo = async ({
         {/* TODO: Put real serviceId value */}
         {visitInfo && (
           <ReserveTime
+            serviceId={1}
             isAppointmentAvailable={
               visitInfo.appointment.isAppointmentAvailable
             }

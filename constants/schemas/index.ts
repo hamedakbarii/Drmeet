@@ -68,63 +68,28 @@ const CreateCommentSchema = z.object({
     .max(5, `امتیاز نمی‌‌تواند بیشتر از ${toPersianDigits(5)} باشد`),
 });
 
-const LoginSchema = z
-  .object({
-    username: z.string().min(1, "نام کاربری خود را وارد کنید"),
-    password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
-    patientType: z.nativeEnum(PatientTypes),
-    captchaCode: z.string(),
-    captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
-  })
-  .superRefine(({ captcha, captchaCode }, ctx) => {
-    if (captcha === captchaCode) return;
+const LoginSchema = (showCaptcha: boolean) =>
+  z
+    .object({
+      username: z.string().min(1, "نام کاربری خود را وارد کنید"),
+      password: z.string().min(1, "رمز عبور را وارد کنید"),
+      patientType: z.nativeEnum(PatientTypes),
+      captchaCode: z.string(),
+      captcha: showCaptcha
+        ? z.string().min(1, "عدد در تصویر را وارد کنید")
+        : z.string().optional(),
+    })
+    .superRefine(({ captcha, captchaCode }, ctx) => {
+      if (!captcha) return;
 
-    return ctx.addIssue({
-      code: "custom",
-      path: ["captcha"],
-      message: "مقدار وارد شده با عدد تصویر برابر نیست",
+      if (captcha !== captchaCode) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["captcha"],
+          message: "مقدار وارد شده با عدد تصویر برابر نیست",
+        });
+      }
     });
-  });
-
-const LoginDoctorSchema = z
-  .object({
-    username: z.string().min(1, "نام کاربری خود را وارد کنید"),
-    // .max(10, "نام کاربری باید ده رقمی باشد"),
-    // .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
-
-    password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
-    captchaCode: z.string(),
-    captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
-  })
-  .superRefine(({ captcha, captchaCode }, ctx) => {
-    if (captcha === captchaCode) return;
-
-    return ctx.addIssue({
-      code: "custom",
-      path: ["captcha"],
-      message: "مقدار وارد شده با عدد تصویر برابر نیست",
-    });
-  });
-
-const LoginCenterSchema = z
-  .object({
-    username: z.string().min(1, "نام کاربری خود را وارد کنید"),
-    // .max(10, "نام کاربری باید ده رقمی باشد"),
-    // .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
-
-    password: z.string().min(1, "رمز عبور باید حداقل 6 رقمی باشد"),
-    captchaCode: z.string(),
-    captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
-  })
-  .superRefine(({ captcha, captchaCode }, ctx) => {
-    if (captcha === captchaCode) return;
-
-    return ctx.addIssue({
-      code: "custom",
-      path: ["captcha"],
-      message: "مقدار وارد شده با عدد تصویر برابر نیست",
-    });
-  });
 
 const ForgotPasswordSchema = z.object({
   smsVerificationCode: z.string(),
@@ -1024,8 +989,6 @@ const AddMedicalFileSchema = z.object({
 export {
   CreateCommentSchema,
   LoginSchema,
-  LoginDoctorSchema,
-  LoginCenterSchema,
   ForgotPasswordSchema,
   ForgotPasswordAuthenticationSchema,
   ForgotPasswordSmsVerificationSchema,

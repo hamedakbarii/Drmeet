@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useFormContext } from "react-hook-form";
-import { Radio, Tab, Tabs } from "@mui/material";
+import { Radio } from "@mui/material";
 import moment from "jalali-moment";
 
 import {
@@ -16,12 +16,17 @@ import { CalendarUI } from "@/common/ui/calendarUI";
 
 import { ReceiveTurnSchema } from "@/constants/schemas";
 import { WeekDaysLabel } from "@/constants/enums/weekDays";
-import { ShiftType } from "@/constants/enums/shiftType";
+import {
+  IShiftTypeLabel,
+  ShiftType,
+  ShiftTypeLabel,
+} from "@/constants/enums/shiftType";
 import { IGetDoctorAvailableReserveTimesResponse } from "@/modules/doctors/services/models/IGetDoctorAvailableReserveTimesResponse";
 import { IGetDoctorNearestReserveTimeResponse } from "@/modules/doctors/services/models/IGetDoctorNearestReserveTimeResponse";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { ICONS } from "@/constants/icons";
 import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
+import { ITabChildren, TabUI } from "@/common/ui/tabUI";
 
 interface DateTimeStageProps {
   doctorId: number;
@@ -150,6 +155,37 @@ export const DateTimeStage = ({
   const startYear = today.year;
   const endYear = today.year + 2;
 
+  const tabs: ITabChildren<IShiftTypeLabel, ShiftType>[] = useMemo(() => {
+    const result: ITabChildren<IShiftTypeLabel, ShiftType>[] = [];
+
+    if (!doctorShifts) return result;
+
+    if (doctorShifts[ShiftType.Morning]) {
+      result.push({
+        label: ShiftTypeLabel[ShiftType.Morning],
+        value: ShiftType.Morning,
+        disabled:
+          dateTimePickKind !== DateTimePickKind.Custom ||
+          doctorShifts[ShiftType.Morning].activityStatus ===
+            ShiftActivityStatus.NotActive,
+        className: "!w-1/2",
+      });
+    }
+    if (doctorShifts[ShiftType.Afternoon]) {
+      result.push({
+        label: ShiftTypeLabel[ShiftType.Afternoon],
+        value: ShiftType.Afternoon,
+        disabled:
+          dateTimePickKind !== DateTimePickKind.Custom ||
+          doctorShifts[ShiftType.Afternoon].activityStatus ===
+            ShiftActivityStatus.NotActive,
+        className: "!w-1/2",
+      });
+    }
+
+    return result;
+  }, [doctorShifts]);
+
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
       {/* Closest Available Appointment */}
@@ -243,7 +279,8 @@ export const DateTimeStage = ({
                 </div>
               ) : doctorShifts ? (
                 <>
-                  <Tabs
+                  <TabUI
+                    tabs={tabs}
                     value={currentTab}
                     onChange={(e, value) => {
                       if (dateTimePickKind !== DateTimePickKind.Custom) return;
@@ -253,48 +290,7 @@ export const DateTimeStage = ({
                         doctorShifts[+value as ShiftType].shiftId
                       );
                     }}
-                    sx={{
-                      "& .MuiTabs-indicator": {
-                        display: "flex",
-                        justifyContent: "center",
-                        backgroundColor: "transparent",
-                      },
-                      "& .MuiTabs-indicatorSpan": {
-                        maxWidth: 130,
-                        width: "100%",
-                        backgroundColor: "#5b61fa",
-                      },
-                    }}
-                    TabIndicatorProps={{
-                      children: <span className="MuiTabs-indicatorSpan" />,
-                    }}
-                    textColor="secondary"
-                  >
-                    {doctorShifts[ShiftType.Morning] && (
-                      <Tab
-                        label="صبح"
-                        disabled={
-                          dateTimePickKind !== DateTimePickKind.Custom ||
-                          doctorShifts[ShiftType.Morning].activityStatus ===
-                            ShiftActivityStatus.NotActive
-                        }
-                        value={ShiftType.Morning}
-                        className="!w-1/2"
-                      />
-                    )}
-                    {doctorShifts[ShiftType.Afternoon] && (
-                      <Tab
-                        label="عصر"
-                        disabled={
-                          dateTimePickKind !== DateTimePickKind.Custom ||
-                          doctorShifts[ShiftType.Afternoon].activityStatus ===
-                            ShiftActivityStatus.NotActive
-                        }
-                        value={ShiftType.Afternoon}
-                        className="!w-1/2"
-                      />
-                    )}
-                  </Tabs>
+                  />
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
                     {doctorShifts[currentTab].turnTimes.map((t) => (
                       <button

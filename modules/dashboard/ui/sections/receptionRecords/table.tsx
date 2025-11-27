@@ -55,23 +55,13 @@ export const Table = () => {
         render: (v) => ToShamsiDate(v, "date-time"),
       },
       {
-        title: "عملیات",
-        key: "actions",
-        dataIndex: "actions",
+        title: "جزئیات پذیرش",
+        key: "receptionDetails",
+        dataIndex: "receptionDetails",
         width: 60,
         render: (_, row) => (
           <div className="flex items-center justify-center gap-3">
-            <Link
-              href={`https://api.parsizteb.ir/p/${row.receptionId}`}
-              replace
-              target="_blank"
-              className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
-            >
-              <TooltipUI title="مشاهده نسخه" placement="top">
-                <ICONS.Prescribe className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
-              </TooltipUI>
-            </Link>
-            {/* <ButtonUI
+            <ButtonUI
               className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
               onClick={(e) => {
                 e.preventDefault();
@@ -84,10 +74,30 @@ export const Table = () => {
                 });
               }}
             >
-              <TooltipUI title="مشاهده" placement="top">
+              <TooltipUI title="مشاهده جزئیات پذیرش" placement="top">
                 <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
               </TooltipUI>
-            </ButtonUI> */}
+            </ButtonUI>
+          </div>
+        ),
+      },
+      {
+        title: "نمایش نسخه",
+        key: "receptionId",
+        dataIndex: "receptionId",
+        width: 60,
+        render: (v: number) => (
+          <div className="flex items-center justify-center gap-3">
+            <Link
+              href={`https://api.parsizteb.ir/p/${v}`}
+              replace
+              target="_blank"
+              className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
+            >
+              <TooltipUI title="مشاهده نسخه" placement="top">
+                <ICONS.Prescribe className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
+              </TooltipUI>
+            </Link>
           </div>
         ),
       },

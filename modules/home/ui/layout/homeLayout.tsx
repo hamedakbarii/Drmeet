@@ -11,7 +11,7 @@ import { PatientsOpinion } from "../sections/patientsOpinion";
 
 export const HomeLayout = () => {
   return (
-    <div>
+    <main>
       <HeroSection />
       <InfoSection />
       <CategorySection />
@@ -21,6 +21,6 @@ export const HomeLayout = () => {
       <QuestionAnswer />
       <PatientsOpinion />
       <Footer />
-    </div>
+    </main>
   );
 };

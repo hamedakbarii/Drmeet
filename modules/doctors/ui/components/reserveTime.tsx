@@ -17,6 +17,7 @@ interface ReserveTimeProps {
   shiftId: number;
   centerId: number;
   date: string;
+  serviceId: number;
 }
 
 export const ReserveTime = ({
@@ -25,6 +26,7 @@ export const ReserveTime = ({
   shiftId,
   timeId,
   centerId,
+  serviceId,
   date,
 }: ReserveTimeProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -45,7 +47,7 @@ export const ReserveTime = ({
         patientId: userInfo.user.personalInfo.userId,
         centerId,
         doctorId,
-        serviceId: 1,
+        serviceId,
         date,
       });
       if (!res) return null;

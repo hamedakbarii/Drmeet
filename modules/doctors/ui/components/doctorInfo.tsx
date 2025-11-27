@@ -63,7 +63,9 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     {
       id: 2,
       label: "سابقه طبابت",
-      value: doctor.experienceYears.toLocaleString("fa-IR") || (4).toLocaleString("fa-IR"),
+      value:
+        doctor.experienceYears.toLocaleString("fa-IR") ||
+        (4).toLocaleString("fa-IR"),
       icon: ICONS.Clock,
     },
   ];

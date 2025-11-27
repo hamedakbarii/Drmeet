@@ -26,9 +26,16 @@ import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 import { PatientTypes } from "@/constants/enums/patientTypes";
 
+type LoginSchemaType = z.infer<ReturnType<typeof LoginSchema>>;
+
 export const LoginForm = () => {
   const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
+
+  const [openWorkPlace, setOpenWorkPlace] = useState(false);
+  const [check, setCheck] = useState<boolean | null>(null);
+  const [showCaptcha, setShowCaptcha] = useState(false);
+
   const {
     control,
     formState: { errors },
@@ -36,7 +43,7 @@ export const LoginForm = () => {
     getValues,
     setValue,
     resetField,
-  } = useForm<z.infer<typeof LoginSchema>>({
+  } = useForm<LoginSchemaType>({
     defaultValues: {
       username: "",
       password: "",
@@ -44,11 +51,8 @@ export const LoginForm = () => {
       patientType: PatientTypes.DrMeet,
       captchaCode: randomNumberGenerator(),
     },
-    resolver: zodResolver(LoginSchema),
+    resolver: zodResolver(LoginSchema(showCaptcha)),
   });
-
-  const [openWorkPlace, setOpenWorkPlace] = useState(false);
-  const [check, setCheck] = useState<boolean | null>(null);
 
   const handleRefresh = () => {
     setCheck(null);
@@ -57,7 +61,7 @@ export const LoginForm = () => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof LoginSchema>, { signal }) => {
+    async (values: LoginSchemaType, { signal }) => {
       const data = await Login(
         {
           username: values.username,
@@ -83,8 +87,10 @@ export const LoginForm = () => {
       toast.success("عملیات با موفقیت انجام شد");
 
       setOpenWorkPlace(true);
+      if (showCaptcha) setShowCaptcha(false);
     },
     () => {
+      setShowCaptcha(true);
       handleRefresh();
     }
   );
@@ -149,30 +155,32 @@ export const LoginForm = () => {
           />
         </Grid>
 
-        <Grid>
-          <Controller
-            name="captcha"
-            control={control}
-            render={({ field }) => (
-              <Captcha
-                disabled={isPending}
-                captcha={field.value}
-                setCaptcha={field.onChange}
-                check={check}
-                setCheck={setCheck}
-                refreshCaptcha={handleRefresh}
-                randomString={getValues("captchaCode")}
-              />
-            )}
-          />
-          <ErrorMessage
-            errors={errors}
-            name="captcha"
-            render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
-            )}
-          />
-        </Grid>
+        {showCaptcha && (
+          <Grid>
+            <Controller
+              name="captcha"
+              control={control}
+              render={({ field }) => (
+                <Captcha
+                  disabled={isPending}
+                  captcha={field.value!}
+                  setCaptcha={field.onChange}
+                  check={check}
+                  setCheck={setCheck}
+                  refreshCaptcha={handleRefresh}
+                  randomString={getValues("captchaCode")}
+                />
+              )}
+            />
+            <ErrorMessage
+              errors={errors}
+              name="captcha"
+              render={({ message }) => (
+                <p className="text-rose-500 text-sm">{message}</p>
+              )}
+            />
+          </Grid>
+        )}
 
         <Grid className="flex flex-col sm:flex-row justify-between sm:items-center !p-0">
           <Controller

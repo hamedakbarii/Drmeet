@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
+import qs from "query-string";
 
 import { getUserDetail } from "../services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
@@ -22,6 +23,7 @@ import { WorkPlaceSchema } from "@/constants/schemas";
 import { IGetUserDetailResponse } from "../services/models/IGetUserDetailResponse";
 import { ICONS } from "@/constants/icons";
 import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
+import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 
 interface WorkPlaceModalProps {
   redirect?: boolean;
@@ -39,7 +41,7 @@ export const WorkPlaceModal = ({
   onClose,
 }: WorkPlaceModalProps) => {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = useGetAllSearchParams();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const { dispatchWorkPlace } = useAppCookieStore((s) => s);
   const {
@@ -69,14 +71,21 @@ export const WorkPlaceModal = ({
   const handleRedirect = () => {
     if (!redirect) return handleClose();
 
-    const redirectUrl = decodeURIComponent(
-      searchParams.get("redirectUrl") ?? ""
-    );
+    let redirectUrl = searchParams.redirectUrl ?? "/dashboard";
 
-    if (!redirectUrl) return router.replace("/dashboard");
-    else return router.replace(redirectUrl);
+    const { redirectUrl: _, ...restParams } = searchParams;
+
+    const parsed = qs.parseUrl(redirectUrl);
+
+    const mergedParams = { ...parsed.query, ...restParams };
+
+    const fullUrl = qs.stringifyUrl({
+      url: parsed.url,
+      query: mergedParams,
+    });
+
+    router.replace(fullUrl);
   };
-
   const { isPending, onSubmit: loadUserData } =
     useAbortableCall<IGetUserDetailResponse | null>(
       async ({ signal }) => {

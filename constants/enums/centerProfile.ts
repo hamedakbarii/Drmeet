@@ -1,12 +1,17 @@
 enum CenterProfile {
   GeneralInfo,
   Location,
-  Department,
-  Insurances,
   Licences,
   Picture,
-  Services,
-  SupplementInsurances,
 }
 
-export { CenterProfile };
+const CenterProfileLabel = {
+  [CenterProfile.GeneralInfo]: "اطلاعات پایه",
+  [CenterProfile.Location]: "آدرس",
+  [CenterProfile.Licences]: "لایسنس",
+  [CenterProfile.Picture]: "تصویر",
+} as const;
+
+type ICenterProfileLabel = (typeof CenterProfileLabel)[CenterProfile];
+
+export { CenterProfile, CenterProfileLabel, type ICenterProfileLabel };

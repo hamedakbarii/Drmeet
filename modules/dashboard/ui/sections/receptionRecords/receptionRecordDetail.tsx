@@ -18,15 +18,24 @@ import {
   IVitalSign,
 } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordByReceptionIdResponse";
 import { IColumn } from "@/common/ui/table/muiTable";
+import { ITabChildren, TabUI } from "@/common/ui/tabUI";
 
-const TabTypes = {
-  VitalSign: "vitalSign",
-  TextLaboratories: "textLaboratories",
-  PrescribeDrugs: "prescribeDrugs",
-  PrescribeLabs: "prescribeLabs",
+enum TabTypes {
+  VitalSign = "vitalSign",
+  TextLaboratories = "textLaboratories",
+  PrescribeDrugs = "prescribeDrugs",
+  PrescribeLabs = "prescribeLabs",
+}
+
+const TabTypesLabel = {
+  [TabTypes.VitalSign]: "علائم حیاتی",
+  [TabTypes.TextLaboratories]: "آزمایشات",
+  [TabTypes.PrescribeDrugs]: "دارو",
+  [TabTypes.PrescribeLabs]: "پاراکلینیک",
 } as const;
 
 type ITabKeys = (typeof TabTypes)[keyof typeof TabTypes];
+type ITabTypes = (typeof TabTypesLabel)[TabTypes];
 
 type TabColumnsTypes = {
   [TabTypes.VitalSign]: IVitalSign;
@@ -268,6 +277,25 @@ export const ReceptionRecordDetail = () => {
     }
   }, [receptionDetails, currentTab]);
 
+  const tabs: ITabChildren<ITabTypes, TabTypes>[] = [
+    {
+      label: TabTypesLabel[TabTypes.VitalSign],
+      value: TabTypes.VitalSign,
+    },
+    {
+      label: TabTypesLabel[TabTypes.TextLaboratories],
+      value: TabTypes.TextLaboratories,
+    },
+    {
+      label: TabTypesLabel[TabTypes.PrescribeDrugs],
+      value: TabTypes.PrescribeDrugs,
+    },
+    {
+      label: TabTypesLabel[TabTypes.PrescribeLabs],
+      value: TabTypes.PrescribeLabs,
+    },
+  ];
+
   return (
     <DialogUI
       open={!!selectedRecord}
@@ -278,31 +306,11 @@ export const ReceptionRecordDetail = () => {
       maxWidth="lg"
     >
       <div className="space-y-3">
-        <Tabs
+        <TabUI
           value={currentTab}
           onChange={(e, value) => setCurrentTab(value)}
-          sx={{
-            "& .MuiTabs-indicator": {
-              display: "flex",
-              justifyContent: "center",
-              backgroundColor: "transparent",
-            },
-            "& .MuiTabs-indicatorSpan": {
-              maxWidth: 40,
-              width: "100%",
-              backgroundColor: "#635ee7",
-            },
-          }}
-          TabIndicatorProps={{
-            children: <span className="MuiTabs-indicatorSpan" />,
-          }}
-          textColor="secondary"
-        >
-          <Tab label="علائم حیاتی" value={TabTypes.VitalSign} />
-          <Tab label="آزمایشات" value={TabTypes.TextLaboratories} />
-          <Tab label="دارو" value={TabTypes.PrescribeDrugs} />
-          <Tab label="پاراکلینیک" value={TabTypes.PrescribeLabs} />
-        </Tabs>
+          tabs={tabs}
+        />
 
         <div className="w-full">{renderTable()}</div>
       </div>

@@ -11,8 +11,13 @@ import { GeneralInfoForm } from "./generalInfoForm";
 import { PictureForm } from "./pictureForm";
 import { LocationForm } from "./locationForm";
 
-import { CenterProfile } from "@/constants/enums/centerProfile";
+import {
+  CenterProfile,
+  CenterProfileLabel,
+  ICenterProfileLabel,
+} from "@/constants/enums/centerProfile";
 import { IGetCenterGeneralInfosResponse } from "@/modules/dashboard/services/models/IGetCenterGeneralInfosResponse";
+import { ITabChildren, TabUI } from "@/common/ui/tabUI";
 
 export const EditCenterProfileSection = () => {
   const {
@@ -83,43 +88,36 @@ export const EditCenterProfileSection = () => {
     loadUserInfos();
   }, []);
 
+  const tabs: ITabChildren<ICenterProfileLabel, CenterProfile>[] = [
+    {
+      label: CenterProfileLabel[CenterProfile.GeneralInfo],
+      value: CenterProfile.GeneralInfo,
+      disabled: isLoading,
+    },
+    {
+      label: CenterProfileLabel[CenterProfile.Picture],
+      value: CenterProfile.Picture,
+      disabled: isLoading,
+    },
+    {
+      label: CenterProfileLabel[CenterProfile.Location],
+      value: CenterProfile.Location,
+      disabled: isLoading,
+    },
+    {
+      label: CenterProfileLabel[CenterProfile.Licences],
+      value: CenterProfile.Licences,
+      disabled: isLoading,
+    },
+  ];
+
   return (
     <section className="p-2 h-full w-full space-y-4">
-      <Tabs
+      <TabUI
+        tabs={tabs}
         value={tab}
         onChange={(e, v: CenterProfile) => setTab(v)}
-        sx={{
-          "& .MuiTabs-indicator": {
-            display: "flex",
-            justifyContent: "center",
-            backgroundColor: "transparent",
-          },
-          "& .MuiTabs-indicatorSpan": {
-            maxWidth: 40,
-            width: "100%",
-            backgroundColor: "#635ee7",
-          },
-        }}
-        TabIndicatorProps={{
-          children: <span className="MuiTabs-indicatorSpan" />,
-        }}
-        textColor="secondary"
-        variant="scrollable"
-        scrollButtons="auto"
-      >
-        <Tab
-          disabled={isLoading}
-          label="اطلاعات پایه"
-          value={CenterProfile.GeneralInfo}
-        />
-        <Tab disabled={isLoading} label="تصویر" value={CenterProfile.Picture} />
-        <Tab disabled={isLoading} label="آدرس" value={CenterProfile.Location} />
-        <Tab
-          disabled={isLoading}
-          label="لایسنس"
-          value={CenterProfile.Licences}
-        />
-      </Tabs>
+      />
 
       {renderContent()}
     </section>

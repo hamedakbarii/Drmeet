@@ -42,32 +42,37 @@ const AppointmentInfo = async ({
           services={visitInfo.services}
         />
       </div>
-      <div className="rounded-xl bg-gray-100 text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6">
-        <div className="space-y-2">
-          <p className="text-sm text-gray-500">نزدیک ترین نوبت برای مراجعه</p>
-          <h1 className="text-lg font-semibold">{`${
-            appointmentDate.dayName
-          } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
-            appointmentDate.monthName
-          } ${appointmentDate.year} - ${appointmentDate.hour}:${
-            appointmentDate.minute
-          }`}</h1>
-          <p className="text-sm text-gray-700">
-            {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
-              "fa-IR"
-            )} دقیقه`}
-          </p>
+      {serviceId && (
+        <div className="rounded-xl bg-gray-100 text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6">
+          <div className="space-y-2">
+            <p className="text-sm text-gray-500">نزدیک ترین نوبت برای مراجعه</p>
+            <h1 className="text-lg font-semibold">{`${
+              appointmentDate.dayName
+            } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
+              appointmentDate.monthName
+            } ${appointmentDate.year} - ${appointmentDate.hour}:${
+              appointmentDate.minute
+            }`}</h1>
+            <p className="text-sm text-gray-700">
+              {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
+                "fa-IR"
+              )} دقیقه`}
+            </p>
+          </div>
+          {/* TODO: Put real serviceId value */}
+          <ReserveTime
+            isAppointmentAvailable={
+              visitInfo.appointment.isAppointmentAvailable
+            }
+            doctorId={+doctorId}
+            centerId={+centerId}
+            serviceId={+serviceId}
+            date={visitInfo.appointment.nextAppointment}
+            timeId={visitInfo.appointment.timeId}
+            shiftId={visitInfo.appointment.shiftId}
+          />
         </div>
-        {/* TODO: Put real serviceId value */}
-        <ReserveTime
-          isAppointmentAvailable={visitInfo.appointment.isAppointmentAvailable}
-          doctorId={+doctorId}
-          centerId={+centerId}
-          date={visitInfo.appointment.nextAppointment}
-          timeId={visitInfo.appointment.timeId}
-          shiftId={visitInfo.appointment.shiftId}
-        />
-      </div>
+      )}
     </div>
   );
 };

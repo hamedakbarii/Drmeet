@@ -26,7 +26,6 @@ export const SearchDesktop = ({ closeFunction }: SearchDesktopProps) => {
 
     startTransition(async () => {
       await wait(2000);
-      console.log(searchParams);
       if (closeFunction) closeFunction();
     });
   };

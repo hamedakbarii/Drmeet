@@ -52,7 +52,7 @@ export const PicturePreviewUI = ({
   };
 
   return (
-    <div className="w-full h-full fixed inset-0 z-10 bg-black/80 p-2">
+    <div className="w-full h-full fixed inset-0 z-20 bg-black/80 p-2">
       <ButtonUI
         color="error"
         className="!min-w-fit !rounded-full !p-1.5 !absolute left-2"
