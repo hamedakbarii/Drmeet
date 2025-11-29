@@ -986,6 +986,19 @@ const AddMedicalFileSchema = z.object({
     ),
 });
 
+const LocationSchema = z.object({
+  city: z
+    .number({
+      message: "شهر الزامیست",
+    })
+    .min(1, "شهر الزامیست"),
+  region: z
+    .string({
+      message: "منطقه الزامیست",
+    })
+    .min(1, "منطقه الزامیست"),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1022,4 +1035,5 @@ export {
   CreateBlogCommentSchema,
   AddQASchema,
   AddMedicalFileSchema,
+  LocationSchema,
 };

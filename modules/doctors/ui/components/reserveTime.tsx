@@ -44,7 +44,7 @@ export const ReserveTime = ({
       const res = await createReserveTime({
         doctorShiftId: shiftId,
         doctorTimeId: timeId,
-        patientId: userInfo.user.personalInfo.userId,
+        patientId: userInfo.user.personalInfo.customId,
         centerId,
         doctorId,
         serviceId,

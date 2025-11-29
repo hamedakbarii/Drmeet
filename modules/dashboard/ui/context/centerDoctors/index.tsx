@@ -6,7 +6,7 @@ import { getCenterDoctors } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { User } from "@/constants/enums/user";
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 

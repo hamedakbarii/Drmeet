@@ -77,7 +77,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
       const res = await editDoctorTariff(
         {
           id: doctorTariff.id,
-          doctorId: userInfo.user.personalInfo.userId,
+          doctorId: userInfo.user.personalInfo.customId,
           servicesAvailableId: values.servicesAvailableId,
           percentagePayment: values.percentagePayment,
           price: +values.price,

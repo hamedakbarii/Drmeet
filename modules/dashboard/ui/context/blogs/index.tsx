@@ -5,7 +5,7 @@ import { createContext, useContext, useState } from "react";
 import { getDoctorBlogs, getCenterBlogs } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
 import { User } from "@/constants/enums/user";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
@@ -35,7 +35,7 @@ const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedDoctorBlog(null);
 
       const data = await getDoctorBlogs({
-        DoctorId: userInfo.user.personalInfo.userId,
+        DoctorId: userInfo.user.personalInfo.customId,
         PageNumber: pageNumber,
         PageSize: 10,
       });

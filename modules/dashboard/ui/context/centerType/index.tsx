@@ -10,7 +10,7 @@ import {
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { User } from "@/constants/enums/user";
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetCenterActivityTypesResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypesResponse";
 import { IGetCenterActivityTypeByIdResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypeByIdResponse";
 import { Status } from "@/constants/enums/status";

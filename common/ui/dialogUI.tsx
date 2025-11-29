@@ -70,7 +70,9 @@ export const DialogUI = ({
           </div>
         </DialogTitle>
       ) : null}
-      <DialogContent className={cn("!py-2", contentClassName)}>
+      <DialogContent
+        className={cn("!py-2", contentClassName, fullScreen && "!h-full")}
+      >
         {children}
       </DialogContent>
     </Dialog>

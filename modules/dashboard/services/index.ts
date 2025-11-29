@@ -108,6 +108,10 @@ import { IGetPatientVitalSignsResponse } from "./models/IGetPatientVitalSignsRes
 import { IGetPatientAllergiesResponse } from "./models/IGetPatientAllergiesResponse";
 import { IGetPatientAllergiesParams } from "./models/IGetPatientAllergiesParams";
 import { IGetPaitnetGeneralInfosResponse } from "./models/IGetPaitnetGeneralInfosResponse";
+import { IGetLayoutItemsListParams } from "./models/IGetLayoutItemsListParams";
+import { IGetLayoutItemsListResponse } from "./models/IGetLayoutItemsListResponse";
+
+// TODO: Spread default config?.headers
 
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
@@ -1030,7 +1034,12 @@ const createExpertise = async (
     const res = await customAxios.post<IResBase<null>>(
       "Expertises/CreateExpertise",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1048,7 +1057,12 @@ const editExpertise = async (
     const res = await customAxios.post<IResBase<null>>(
       "Expertises/EditExpertise",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1065,7 +1079,12 @@ const deleteExpertise = async (
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `Expertises/DeleteExpertise/${id}`,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1225,7 +1244,12 @@ const createIranProvince = async (
     const res = await customAxios.post<IResBase<null>>(
       "IranProvinces/CreateIranProvince",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1243,7 +1267,12 @@ const editIranProvince = async (
     const res = await customAxios.post<IResBase<null>>(
       "IranProvinces/EditIranProvince",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1260,7 +1289,12 @@ const deleteIranProvince = async (
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `IranProvinces/DeleteIranProvince/${id}`,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1316,7 +1350,12 @@ const createIranCity = async (
     const res = await customAxios.post<IResBase<null>>(
       "IranCity/CreateIranCity",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1334,7 +1373,12 @@ const editIranCity = async (
     const res = await customAxios.post<IResBase<null>>(
       "IranCity/EditIranCity",
       body,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -1348,7 +1392,12 @@ const deleteIranCity = async (id: number, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
       `IranCity/DeleteIranCity/${id}`,
-      config
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
     );
     if (!res || !res.data) return;
 
@@ -2133,6 +2182,32 @@ const getPatientAllergies = async (
   }
 };
 
+const getLayoutItemsList = async (
+  params: IGetLayoutItemsListParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetLayoutItemsListResponse>>(
+      "LayoutItemSelecteds/GetLayoutItemSelecteds",
+      {
+        ...config,
+        params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_LAYOUT_ITEMS_LIST", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -2229,4 +2304,5 @@ export {
   getPatientDiseases,
   getPatientVitalSigns,
   getPatientAllergies,
+  getLayoutItemsList,
 };

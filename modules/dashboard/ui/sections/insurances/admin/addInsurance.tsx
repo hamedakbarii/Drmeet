@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
@@ -80,19 +80,18 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
   );
 
   return (
-    <DialogUI open title="ویرایش بیمه" onClose={handleClose} maxWidth="sm">
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="grid grid-cols-1 md:grid-cols-2 gap-2"
-      >
-        <div className="space-y-1 col-span-2">
+    <DialogUI open title="افزودن بیمه" onClose={handleClose} maxWidth="sm">
+      <form onSubmit={handleSubmit(onSubmit)} className="h-full space-y-7">
+        <div className="space-y-1 h-3/4">
           <Controller
             control={control}
             name="picture"
             render={({ field }) => (
               <FileUploadUI
                 {...field}
-                className="text-sm min-h-[170px]"
+                className="text-sm h-full min-h-[180px]"
+                fileWrapperClassName="w-full"
+                imageClassName="w-full h-full min-h-[170px] rounded-none"
                 fileUploadType={FileUploadType.Insurance}
               />
             )}
@@ -105,7 +104,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
             )}
           />
         </div>
-        <div className="space-y-1 col-span-2">
+        <div className="space-y-1">
           <Controller
             control={control}
             name="name"
@@ -171,7 +170,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
             />
           </div>
         </div>
-        <div className="col-span-2 sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
+        <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
           <ButtonUI
             loading={isPending}
             type="submit"

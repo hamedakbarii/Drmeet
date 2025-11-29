@@ -71,7 +71,7 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
 
       const res = await createDoctorTariff(
         {
-          doctorId: userInfo.user.personalInfo.userId,
+          doctorId: userInfo.user.personalInfo.customId,
           servicesAvailableId: values.servicesAvailableId,
           percentagePayment: +values.percentagePayment,
           price: +values.price,

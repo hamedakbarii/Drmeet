@@ -10,7 +10,7 @@ import {
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { User } from "@/constants/enums/user";
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetIranProvincesResponse } from "@/modules/dashboard/services/models/IGetIranProvincesResponse";
 import { IGetIranProvinceByIdResponse } from "@/modules/dashboard/services/models/IGetIranProvinceByIdResponse";
 

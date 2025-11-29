@@ -71,7 +71,7 @@ const ReceptionRecordsProvider = ({
 
       const res = await getPatientReceptionRecordByReceptionId({
         ...params,
-        PatientId: userInfo.user.personalInfo.userId,
+        PatientId: userInfo.user.personalInfo.customId,
       });
 
       if (!res || !res.data) return;

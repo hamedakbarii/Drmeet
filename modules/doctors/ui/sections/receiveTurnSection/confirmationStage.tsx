@@ -54,7 +54,7 @@ export const ConfirmationStage = ({
         centerId: values.centerId,
         doctorTimeId: values.timeId,
         doctorId,
-        patientId: userInfo.user.personalInfo.userId,
+        patientId: userInfo.user.personalInfo.customId,
         date: values.date,
         description: values.description ?? undefined,
         serviceId: values.serviceId,

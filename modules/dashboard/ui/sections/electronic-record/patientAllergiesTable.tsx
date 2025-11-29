@@ -36,7 +36,7 @@ export const PatientAllergiesTable = () => {
 
       const data = await getPatientAllergies(
         {
-          PatientId: userInfo.user.personalInfo.userId,
+          PatientId: userInfo.user.personalInfo.customId,
           CenterRemoteId: centerId || undefined,
           PageNumber: isSearching ? 1 : pageNumber,
           PageSize: 10,

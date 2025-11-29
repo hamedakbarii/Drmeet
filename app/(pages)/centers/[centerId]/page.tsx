@@ -11,6 +11,7 @@ interface CenterPageProps {
   searchParams: Promise<{
     doctorId?: string;
     departmentId?: string;
+    serviceId?: string;
   }>;
 }
 
@@ -65,7 +66,7 @@ export async function generateMetadata(
 
 const CenterPage = async ({ params, searchParams }: CenterPageProps) => {
   const { centerId } = await params;
-  const { doctorId, departmentId } = await searchParams;
+  const { doctorId, departmentId, serviceId } = await searchParams;
 
   const data = await getCenterById(+centerId);
 
@@ -81,6 +82,7 @@ const CenterPage = async ({ params, searchParams }: CenterPageProps) => {
       centerData={data}
       doctorId={doctorId}
       departmentId={departmentId}
+      serviceId={serviceId}
     />
   );
 };

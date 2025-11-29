@@ -1,11 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { Controller, useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { editCenterLocation } from "@/modules/dashboard/services";
+import {
+  editCenterLocation,
+  getIranCities,
+} from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
@@ -16,12 +22,22 @@ import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
 
 import { User } from "@/constants/enums/user";
 import { LatLngExpression } from "leaflet";
+import { LocationSchema } from "@/constants/schemas";
+import {
+  AutocompleteCustom,
+  ICustomAutoCompleteOptions,
+} from "@/common/ui/autoCompleteUI";
+import { ISelectListParams } from "@/constants/types";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { ErrorMessage } from "@hookform/error-message";
 
 interface LocationFormProps {
   coordination: {
     lat: number;
     lng: number;
   };
+  cityId: number | null;
+  region: string | null;
   getUserInfo: () => void;
 }
 
@@ -36,10 +52,25 @@ export const LocationForm = ({
     states: { isLoading },
     actions: { setIsLoading },
   } = useEditCenterProfileCtx();
+  const {
+    control,
+    formState: { errors },
+    handleSubmit,
+  } = useForm<z.infer<typeof LocationSchema>>({
+    defaultValues: {
+      city: 0,
+      region: "",
+    },
+    resolver: zodResolver(LocationSchema),
+  });
+
   const location = useRef<LatLngExpression | null>(null);
+  const [cityOptions, setCityOptions] = useState<
+    ICustomAutoCompleteOptions<string, number>[]
+  >([]);
 
   const { onSubmit } = useAbortableCall(
-    async ({ signal }) => {
+    async (values: z.infer<typeof LocationSchema>, { signal }) => {
       if (
         !workPlace ||
         !workPlace.centerId ||
@@ -62,6 +93,8 @@ export const LocationForm = ({
             latitude: location.current.lat,
             longitude: location.current.lng,
           },
+          cityId: values.city,
+          region: values.region,
         },
         {
           signal,
@@ -82,10 +115,42 @@ export const LocationForm = ({
     (isPending) => setIsLoading(isPending)
   );
 
+  const loadCities = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getIranCities(
+      {
+        Title: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      {
+        signal,
+      }
+    );
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id,
+    }));
+
+    setCityOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
   if (!userInfo || !userInfo.userRoles.includes(User.Center)) return;
 
   return (
-    <div className="flex flex-col h-[780px] gap-5 relative">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col h-[780px] gap-5 relative"
+    >
       <MapUI
         coordination={coordination}
         onChange={(cords) => {
@@ -95,13 +160,53 @@ export const LocationForm = ({
         showLocationControlButton
       />
 
+      <div className="w-full max-w-lg flex flex-wrap sm:flex-nowrap justify-center sm:justify-start items-center gap-3">
+        <div className="space-y-1 w-full sm:w-1/3">
+          <Controller
+            control={control}
+            name="city"
+            render={({ field }) => (
+              <AutocompleteCustom
+                {...field}
+                fullWidth
+                label="شهر"
+                selectOption={cityOptions}
+                value={cityOptions.find((o) => o.value === field.value) || null}
+                onChange={(o) => field.onChange(o ? o.value : null)}
+                onLoadMore={loadCities}
+              />
+            )}
+          />
+          <ErrorMessage
+            name="city"
+            errors={errors}
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
+        <div className="space-y-1 w-full sm:w-2/3">
+          <Controller
+            control={control}
+            name="region"
+            render={({ field }) => <TextFieldUI {...field} label="منطقه" />}
+          />
+          <ErrorMessage
+            name="region"
+            errors={errors}
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
+      </div>
+
       <div className="flex justify-center items-center gap-2">
         <ButtonUI
           loading={isLoading}
-          type="button"
+          type="submit"
           color="secondary"
           className="!text-base !px-7 !py-1"
-          onClick={() => onSubmit()}
         >
           ثبت
         </ButtonUI>
@@ -114,6 +219,6 @@ export const LocationForm = ({
           برگشت
         </ButtonUI>
       </div>
-    </div>
+    </form>
   );
 };

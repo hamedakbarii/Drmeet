@@ -13,7 +13,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { User } from "@/constants/enums/user";
 import { Status } from "@/constants/enums/status";
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
 import { IGetAvailableServiceByIdResponse } from "@/modules/dashboard/services/models/IGetAvailableServiceByIdResponse";
 import { IGetCenterAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetCenterAvailableServicesResponse";

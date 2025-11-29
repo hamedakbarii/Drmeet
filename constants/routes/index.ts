@@ -79,6 +79,11 @@ class Authorization implements IAuthorization {
             label: "نوع مراکز",
             icon: ICONS.Type,
           },
+          {
+            href: "/dashboard/customization",
+            label: "شخصی سازی",
+            icon: ICONS.Customization,
+          },
         ];
         routes.push(...adminRoutes);
         break;
@@ -157,6 +162,11 @@ class Authorization implements IAuthorization {
             icon: ICONS.QuestionMark,
           },
           {
+            href: "/dashboard/customization",
+            label: "شخصی سازی",
+            icon: ICONS.Customization,
+          },
+          {
             href: "/dashboard/edit-profile",
             label: "پروفایل",
             icon: ICONS.User,
@@ -232,6 +242,7 @@ class Authorization implements IAuthorization {
           "/dashboard/center-types/*",
           "/dashboard/provinces/*",
           "/dashboard/cities/*",
+          "/dashboard/customization/*",
           "/receive-turn/*",
         ];
         privateRoutes.push(...adminRoutes);
@@ -247,6 +258,7 @@ class Authorization implements IAuthorization {
           "/dashboard/available-services/*",
           "/dashboard/center-departments/*",
           "/dashboard/edit-profile/*",
+          "/dashboard/customization/*",
           "/receive-turn/*",
           "/dashboard/qa/*",
         ];

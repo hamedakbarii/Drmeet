@@ -2,7 +2,7 @@ import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 import { User } from "@/constants/enums/user";
 
 export type IPersonalInfo = {
-  userId: number;
+  customId: number;
   fullName: string;
   email: string | null;
   mobileNumber: string | null;

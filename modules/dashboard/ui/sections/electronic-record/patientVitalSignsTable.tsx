@@ -37,7 +37,7 @@ export const PatientVitalSignsTable = () => {
 
       const data = await getPatientVitalSigns(
         {
-          PatientId: userInfo.user.personalInfo.userId,
+          PatientId: userInfo.user.personalInfo.customId,
           CenterRemoteId: centerId || undefined,
           PageNumber: isSearching ? 1 : pageNumber,
           PageSize: 10,

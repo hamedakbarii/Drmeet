@@ -14,8 +14,6 @@ import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider"
 import { ICONS } from "@/constants/icons";
 import { ICustomFile } from "@/constants/types";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
-
-// TODO: Rename the component name to FileUploadUI
 interface FileUploadUIProps {
   value: ICustomFile | string | null;
   onChange: (image: ICustomFile | null) => void;
@@ -25,6 +23,7 @@ interface FileUploadUIProps {
   disabled?: boolean;
   fileUploadType: FileUploadType;
   imageClassName?: string;
+  fileWrapperClassName?: string;
   showFileName?: boolean;
 }
 
@@ -36,6 +35,7 @@ export const FileUploadUI = ({
   disabled,
   fileUploadType,
   imageClassName,
+  fileWrapperClassName,
   showFileName = true,
   inputLabel = 'میتونی عکس را مورد نظر را اینجا بندازی یا روی "انتخاب فایل" کلیک کنی',
 }: FileUploadUIProps) => {
@@ -108,12 +108,18 @@ export const FileUploadUI = ({
   return (
     <div className="flex justify-center items-center w-full min-h-fit h-full">
       {value ? (
-        <div className={cn("relative w-full h-full", fullWidth && "w-full")}>
+        <div
+          className={cn(
+            "relative w-full h-full",
+            fileWrapperClassName,
+            fullWidth && "w-full"
+          )}
+        >
           {isPdf ? (
             <iframe
               src={value.preview}
               title={value.name}
-              className="w-full h-full rounded-md"
+              className={cn("w-full h-full rounded-md", imageClassName)}
             />
           ) : (
             <div

@@ -136,7 +136,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
             doctorShiftId: +values.shiftId,
             centerId: +values.centerId,
             doctorTimeId: +values.timeId,
-            patientId: personalInfo.userId,
+            patientId: personalInfo.customId,
             date: values.date,
             doctorId: doctor.id,
             description: values.description ?? undefined,

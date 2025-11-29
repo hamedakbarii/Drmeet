@@ -10,11 +10,13 @@ import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
 import DoctorDepartmentsButton from "./doctorDepartmentsButton";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
+import ServicesButton from "@/modules/doctors/ui/components/serviceButton";
 
 interface DoctorVisitInfoProps {
   centerId: number;
   selectedDoctor?: NonNullable<IGetCenterByIdResponse["centerDoctors"]>[number];
   departmentId?: string;
+  serviceId?: string;
 }
 
 const VISIT_INFO_DAYS_COUNT = 30;
@@ -23,6 +25,7 @@ export const DoctorVisitInfo = async ({
   centerId,
   selectedDoctor,
   departmentId,
+  serviceId,
 }: DoctorVisitInfoProps) => {
   if (!selectedDoctor) return null;
 
@@ -77,7 +80,6 @@ export const DoctorVisitInfo = async ({
     ? toJalaliDate(visitInfo.appointment.nextAppointment || new Date())
     : null;
 
-  console.log({ visitInfo });
   return (
     <div className="space-y-5">
       <div className="space-y-5">
@@ -89,6 +91,18 @@ export const DoctorVisitInfo = async ({
           departments={departmentsInfo}
         />
       </div>
+
+      {visitInfo && (
+        <div className="space-y-5">
+          <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
+            خدمات
+          </h3>
+          <ServicesButton
+            activeService={serviceId}
+            services={visitInfo.services}
+          />
+        </div>
+      )}
 
       <div className="relative w-full flex flex-1 justify-center items-center gap-3 border border-gray-200 rounded-sm p-2">
         <p className="text-sm absolute -right-12 top-1/2 -translate-1/2">
@@ -133,10 +147,9 @@ export const DoctorVisitInfo = async ({
           </p>
         </div>
 
-        {/* TODO: Put real serviceId value */}
-        {visitInfo && (
+        {visitInfo && serviceId && (
           <ReserveTime
-            serviceId={1}
+            serviceId={+serviceId}
             isAppointmentAvailable={
               visitInfo.appointment.isAppointmentAvailable
             }

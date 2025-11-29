@@ -8,7 +8,7 @@ import { getCenterDoctorShifts } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
-import { ICenterDoctorShiftCtx } from "./interface";
+import { ICenterDoctorShiftCtx } from "./models";
 import { WeekDays } from "@/constants/enums/weekDays";
 import { ShiftType } from "@/constants/enums/shiftType";
 import { User } from "@/constants/enums/user";

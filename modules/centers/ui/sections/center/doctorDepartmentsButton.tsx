@@ -8,6 +8,8 @@ import { cn } from "@/lib/cn";
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 
+// TODO: Refactor this component into common
+
 interface DoctorDepartmentsButtonProps {
   departments: IGetCenterByIdResponse["centerDoctors"][number]["departmentsInfo"];
   activeDepartment?: string;

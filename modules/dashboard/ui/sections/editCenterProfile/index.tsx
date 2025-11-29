@@ -71,6 +71,8 @@ export const EditCenterProfileSection = () => {
               lat: centerInfo.user.location.latitude,
               lng: centerInfo.user.location.longitude,
             }}
+            cityId={centerInfo.user.cityId}
+            region={centerInfo.user.region}
             getUserInfo={loadUserInfos}
           />
         );

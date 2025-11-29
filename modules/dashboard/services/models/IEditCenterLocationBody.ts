@@ -4,4 +4,6 @@ export interface IEditCenterLocationBody {
     latitude: number;
     longitude: number;
   };
+  cityId: number;
+  region: string;
 }

@@ -28,4 +28,5 @@ interface IShift {
 interface IService {
   id: number;
   name: string;
+  price: number;
 }

@@ -93,7 +93,7 @@ export const AddShift = ({ onClose }: AddShiftProps) => {
       const res = await createDoctorShift(
         {
           ...values,
-          doctorId: userInfo.user.personalInfo.userId,
+          doctorId: userInfo.user.personalInfo.customId,
           departmentId: +params.departmentId,
           centerId,
           shiftType: selectedShift.shiftType,

@@ -7,7 +7,7 @@ import {
   getDoctorConsulations,
 } from "@/modules/dashboard/services";
 
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetDoctorConsultationsResponse } from "@/modules/dashboard/services/models/IGetDoctorConsultationsResponse";
 import { IGetDoctorConsultationsByIdResponse } from "@/modules/dashboard/services/models/IGetDoctorConsultationsByIdResponse";
 

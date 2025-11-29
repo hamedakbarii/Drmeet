@@ -52,7 +52,8 @@ const ServicesButton = ({ activeService, services }: ServicesButtonProps) => {
           )}
           onClick={() => handleClick(s.id)}
         >
-          {s.name}
+          <p>{s.name}</p>
+          <span>{`مبلغ: ${s.price.toLocaleString("fa-IR")} ريال`}</span>
         </button>
       ))}
     </div>

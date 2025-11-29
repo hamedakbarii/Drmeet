@@ -12,12 +12,14 @@ interface CenterFeaturesProps {
   centerData: IGetCenterByIdResponse;
   doctorId?: string;
   departmentId?: string;
+  serviceId?: string;
 }
 
 export const CenterFeatures = ({
   centerData,
   doctorId,
   departmentId,
+  serviceId,
 }: CenterFeaturesProps) => {
   const findDoctor = () => {
     if (!doctorId) return;
@@ -117,6 +119,7 @@ export const CenterFeatures = ({
             centerId={centerData.center.id}
             selectedDoctor={findDoctor()}
             departmentId={departmentId}
+            serviceId={serviceId}
           />
         </Suspense>
       )}

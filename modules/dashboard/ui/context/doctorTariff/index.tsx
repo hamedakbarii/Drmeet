@@ -10,7 +10,7 @@ import {
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { User } from "@/constants/enums/user";
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetDoctorTariffsResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsResponse";
 import { IGetDoctorTariffsByIdResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsByIdResponse";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";

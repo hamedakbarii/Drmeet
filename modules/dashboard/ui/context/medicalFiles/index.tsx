@@ -33,7 +33,7 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
 
       const res = await getPatientMedicalFiles({
         CenterId: center ? center.value : undefined,
-        PatientId: userInfo?.user.personalInfo.userId,
+        PatientId: userInfo?.user.personalInfo.customId,
         PageNumber: pageNumber,
         PageSize: 10,
       });

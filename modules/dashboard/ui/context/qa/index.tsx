@@ -5,7 +5,7 @@ import { createContext, useContext, useState } from "react";
 import { getQA } from "@/modules/dashboard/services";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetQAResponse } from "@/modules/dashboard/services/models/IGetQAResponse";
 
 const QAContext = createContext<ICtxValue | null>(null);

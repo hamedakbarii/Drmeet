@@ -9,12 +9,14 @@ interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
   doctorId?: string;
   departmentId?: string;
+  serviceId?: string;
 }
 
 export const CenterView = ({
   centerData,
   doctorId,
   departmentId,
+  serviceId,
 }: CenterViewProps) => {
   return (
     <div className="px-5 md:px-10 space-y-7 pb-5">
@@ -35,6 +37,7 @@ export const CenterView = ({
             centerData={centerData}
             doctorId={doctorId}
             departmentId={departmentId}
+            serviceId={serviceId}
           />
         </section>
       </div>

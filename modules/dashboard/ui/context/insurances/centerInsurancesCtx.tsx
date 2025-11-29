@@ -12,7 +12,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { User } from "@/constants/enums/user";
 import { Status } from "@/constants/enums/status";
-import { ICenterInsuranceValue } from "./interface";
+import { ICenterInsuranceValue } from "./models";
 import { IGetCenterInsuranceContractsResponse } from "@/modules/dashboard/services/models/IGetCenterInsuranceContractsResponse";
 
 type ICenterInsuranceContracts = IGetCenterInsuranceContractsResponse["user"];

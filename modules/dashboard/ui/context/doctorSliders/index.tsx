@@ -5,7 +5,7 @@ import { createContext, useContext, useState } from "react";
 import { getDoctorSliders } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetDoctorSlidersResponse } from "@/common/services/models/IGetDoctorSlidersResponse";
 import { User } from "@/constants/enums/user";
 
@@ -33,7 +33,7 @@ const DoctorSlidersProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedDoctorSlider(null);
 
       const data = await getDoctorSliders({
-        DoctorId: userInfo.user.personalInfo.userId,
+        DoctorId: userInfo.user.personalInfo.customId,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -66,6 +66,14 @@ const DoctorSlidersProvider = ({ children }: { children: React.ReactNode }) => {
   return <DoctorSlidersCtx value={value}> {children}</DoctorSlidersCtx>;
 };
 
-const useDoctorSlidersCtx = () => useContext(DoctorSlidersCtx)!;
+const useDoctorSlidersCtx = () => {
+  const ctx = useContext(DoctorSlidersCtx);
+  if (!ctx) {
+    throw new Error(
+      "DoctorSlidersCtx must be used within a ReceptionRecordsProvider"
+    );
+  }
+  return ctx;
+};
 
 export { DoctorSlidersProvider, useDoctorSlidersCtx };

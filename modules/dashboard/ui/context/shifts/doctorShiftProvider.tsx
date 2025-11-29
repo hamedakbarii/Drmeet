@@ -6,7 +6,7 @@ import _ from "lodash";
 import { getDoctorsShifts } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { IDoctorShiftCtx } from "./interface/IDoctorShiftCtx";
+import { IDoctorShiftCtx } from "./models/IDoctorShiftCtx";
 import { WeekDays } from "@/constants/enums/weekDays";
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { ShiftType } from "@/constants/enums/shiftType";
@@ -69,7 +69,7 @@ const DoctorShiftsProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedShift(null);
 
       const data = await getDoctorsShifts({
-        DoctorId: userInfo.user.personalInfo.userId,
+        DoctorId: userInfo.user.personalInfo.customId,
       });
       if (!data) return;
 

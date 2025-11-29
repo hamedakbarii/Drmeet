@@ -38,7 +38,7 @@ export const PatientDiseasesTable = () => {
 
       const data = await getPatientDiseases(
         {
-          PatientId: userInfo.user.personalInfo.userId,
+          PatientId: userInfo.user.personalInfo.customId,
           CenterRemoteId: centerId || undefined,
           PageNumber: isSearching ? 1 : pageNumber,
           PageSize: 10,

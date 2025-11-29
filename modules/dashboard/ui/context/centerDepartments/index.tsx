@@ -6,7 +6,7 @@ import { getCenterDepartments } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { User } from "@/constants/enums/user";
-import { ICtxValue } from "./interface";
+import { ICtxValue } from "./models";
 import { IGetCenterDepartmentsResponse } from "@/modules/dashboard/services/models/IGetCenterDepartmentsResponse";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 

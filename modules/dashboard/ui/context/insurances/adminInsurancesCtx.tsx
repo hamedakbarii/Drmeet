@@ -9,7 +9,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { User } from "@/constants/enums/user";
 import { Status } from "@/constants/enums/status";
-import { IAdminInsuranceValue } from "./interface";
+import { IAdminInsuranceValue } from "./models";
 import { IGetInsuranceByIdResponse } from "@/modules/dashboard/services/models/IGetInsuranceByIdResponse";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
 

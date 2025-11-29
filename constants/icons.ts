@@ -104,6 +104,7 @@ import {
   Biohazard,
   FileArchive,
   Thermometer,
+  Blocks,
 } from "lucide-react";
 
 export const ICONS = {
@@ -212,4 +213,5 @@ export const ICONS = {
   Allergy: Biohazard,
   ElectronicRecord: FileArchive,
   Disease: Thermometer,
+  Customization: Blocks,
 };
