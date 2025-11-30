@@ -1,7 +1,7 @@
 import { IGetLayoutItemsListResponse } from "@/modules/dashboard/services/models/IGetLayoutItemsListResponse";
 import { Dispatch, SetStateAction } from "react";
 
-export interface ICtxValue {
+export interface ICenterCustomizationCtx {
   states: IStates;
   actions: IActions;
   handlers: IHandlers;

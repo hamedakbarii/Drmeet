@@ -193,15 +193,15 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
     const ps = pageSize;
     const total = totalCount;
 
-    if (!pn || !ps || !total) return toPersianDigits(0);
+    if (pn == null || ps == null || total == null || total === 0)
+      return toPersianDigits(0);
 
-    if (pn * ps > total)
-      return `${toPersianDigits((pn - 1) * ps + 1)}-${toPersianDigits(total)}`;
+    if (pn > Math.ceil(total / ps)) return toPersianDigits(0);
 
-    if (pn === 1)
-      return `${toPersianDigits(1)}-${toPersianDigits(pn * ps + 1)}`;
+    const start = (pn - 1) * ps + 1;
+    const end = Math.min(pn * ps, total);
 
-    return `${toPersianDigits((pn - 1) * ps + 1)}-${toPersianDigits(pn * ps)}`;
+    return `${toPersianDigits(start)}-${toPersianDigits(end)}`;
   };
 
   const classValue = onPaginationLoad
@@ -369,36 +369,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
           )}
         </Table>
       </TableContainer>
-      {onPaginationLoad && pageSize && pageNumber && totalCount && totalPages ? (
-        <div className="absolute bottom-1 z-10 bg-gray-50 border-t border-t-gray-200 pt-1 w-full flex flex-col sm:flex-row justify-between items-center sm:px-4 gap-2 sm:gap-0">
-          <p className="text-sm text-gray-700">
-            {`نمایش ${calculateRenderedRows()} از ${(
-              totalCount ?? 100
-            ).toLocaleString("fa-IR")} نتیجه`}
-          </p>
-
-          <Pagination
-            dir="ltr"
-            disabled={loading}
-            defaultPage={pageNumber || 1}
-            page={pageNumber}
-            shape="rounded"
-            count={totalPages}
-            onChange={(e, pn) => onPaginationLoad(pn, pageSize ?? 10)}
-            color="secondary"
-            renderItem={(params) => (
-              <PaginationItem
-                {...params}
-                slots={{
-                  previous: ICONS.ChevronRight,
-                  next: ICONS.ChevronLeft,
-                }}
-                page={params.page?.toLocaleString("fa-IR")}
-              />
-            )}
-          />
-        </div>
-      ) : loading ? (
+      {loading ? (
         <div className="absolute bottom-1 z-10 bg-gray-50 border-t border-t-gray-200 pt-1 w-full flex flex-col sm:flex-row justify-between items-center sm:px-4 gap-2 sm:gap-0">
           <Skeleton
             variant="rectangular"
@@ -413,6 +384,38 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
               />
             ))}
           </div>
+        </div>
+      ) : onPaginationLoad &&
+        pageSize != null &&
+        pageNumber != null &&
+        totalCount != null &&
+        totalPages != null ? (
+        <div className="absolute bottom-1 z-10 bg-gray-50 border-t border-t-gray-200 pt-1 w-full flex flex-col sm:flex-row justify-between items-center sm:px-4 gap-2 sm:gap-0">
+          <p className="text-sm text-gray-700">
+            {`نمایش ${calculateRenderedRows()} از ${toPersianDigits(
+              totalCount.toLocaleString("fa-IR")
+            )} نتیجه`}
+          </p>
+
+          <Pagination
+            dir="ltr"
+            disabled={loading}
+            page={pageNumber}
+            shape="rounded"
+            count={totalPages}
+            onChange={(e, pn) => onPaginationLoad(pn, pageSize)}
+            color="secondary"
+            renderItem={(params) => (
+              <PaginationItem
+                {...params}
+                slots={{
+                  previous: ICONS.ChevronRight,
+                  next: ICONS.ChevronLeft,
+                }}
+                page={params.page?.toLocaleString("fa-IR")}
+              />
+            )}
+          />
         </div>
       ) : null}
     </Box>

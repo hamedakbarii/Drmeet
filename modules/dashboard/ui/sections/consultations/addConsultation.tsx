@@ -41,7 +41,7 @@ const consultationOptions = Object.entries(ConsultationType)
     value: value as ConsultationType,
   }));
 
-const AddConsultation = ({ onClose }: AddConsultationProps) => {
+export const AddConsultation = ({ onClose }: AddConsultationProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
@@ -340,4 +340,3 @@ const AddConsultation = ({ onClose }: AddConsultationProps) => {
     </DialogUI>
   );
 };
-export default AddConsultation;

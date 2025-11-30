@@ -12,7 +12,7 @@ import { useConfirm } from "@/common/ui/confirmUI";
 
 import { useConsultationsCtx } from "../../context/consultations";
 import { EditConsultation } from "./editConsultation";
-import AddConsultation from "./addConsultation";
+import { AddConsultation } from "./addConsultation";
 
 import { ICONS } from "@/constants/icons";
 

@@ -6,7 +6,7 @@ enum User {
   Admin,
 }
 
-const UserLabel = {
+const UserLabelFa = {
   [User.None]: "نامشخص",
   [User.Center]: "مرکز",
   [User.Admin]: "ادمین",
@@ -14,6 +14,21 @@ const UserLabel = {
   [User.Patient]: "بیمار",
 } as const;
 
-type IUserLabel = (typeof UserLabel)[User];
+const UserLabelEng = {
+  [User.None]: "None",
+  [User.Center]: "Center",
+  [User.Admin]: "Admin",
+  [User.Doctor]: "Doctor",
+  [User.Patient]: "Patient",
+} as const;
 
-export { User, UserLabel, type IUserLabel };
+type IUserLabelFa = (typeof UserLabelFa)[User];
+type IUserLabelEng = (typeof UserLabelEng)[User];
+
+export {
+  User,
+  UserLabelFa,
+  UserLabelEng,
+  type IUserLabelFa,
+  type IUserLabelEng,
+};

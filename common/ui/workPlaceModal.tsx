@@ -18,7 +18,7 @@ import { AutocompleteCustom } from "./autoCompleteUI";
 import { ButtonUI } from "./buttonUI";
 
 import { ICustomAutoCompleteOptions } from "./autoCompleteUI";
-import { IUserLabel, User, UserLabel } from "@/constants/enums/user";
+import { IUserLabelFa, User, UserLabelFa } from "@/constants/enums/user";
 import { WorkPlaceSchema } from "@/constants/schemas";
 import { IGetUserDetailResponse } from "../services/models/IGetUserDetailResponse";
 import { ICONS } from "@/constants/icons";
@@ -58,7 +58,7 @@ export const WorkPlaceModal = ({
   });
 
   const [userRolesOptions, setUserRolesOptions] = useState<
-    ICustomAutoCompleteOptions<IUserLabel, User>[]
+    ICustomAutoCompleteOptions<IUserLabelFa, User>[]
   >([]);
   const [centerOptions, setCenterOptions] = useState<
     ICustomAutoCompleteOptions<string, number, CenterOwnershipTypes>[]
@@ -105,7 +105,7 @@ export const WorkPlaceModal = ({
         const { user, userRoles } = data;
         const userRolesOptions =
           userRoles.map((r) => ({
-            label: UserLabel[r],
+            label: UserLabelFa[r],
             value: r,
           })) || [];
 

@@ -9,7 +9,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { useCenterCustomizationCtx } from "../../context/centerCustomization";
+import { useCenterCustomizationCtx } from "../../../context/customization";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";

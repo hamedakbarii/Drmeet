@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import MuiTable from "@/common/ui/table/muiTable";
 
-import { useCenterCustomizationCtx } from "../../context/centerCustomization";
+import { useCenterCustomizationCtx } from "../../../context/customization";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetLayoutItemsListResponse } from "@/modules/dashboard/services/models/IGetLayoutItemsListResponse";

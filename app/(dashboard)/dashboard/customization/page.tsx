@@ -4,8 +4,7 @@ import { headers } from "next/headers";
 
 import { getUserType } from "@/app/_actions/getUserType";
 
-import { CenterCustomizationView } from "@/modules/dashboard/ui/view/centerCustomizationView";
-
+import { CustomizationView } from "@/modules/dashboard/ui/view/customizationView";
 
 import { User } from "@/constants/enums/user";
 
@@ -22,22 +21,8 @@ export const metadata: Metadata = {
   },
 };
 
-const EditProfilePage = async () => {
-  const userType = await getUserType();
-
-  if (!userType) {
-    const referer = (await headers()).get("referer") || "/";
-    redirect(referer);
-  }
-
-  switch (userType) {
-    case User.Center:
-      return <CenterCustomizationView />;
-    // case User.Admin:
-    //   return <EditPatientProfileView />;
-    default:
-      return <CenterCustomizationView />;
-  }
+const CustomizationPage = async () => {
+  return <CustomizationView />;
 };
 
-export default EditProfilePage;
+export default CustomizationPage;

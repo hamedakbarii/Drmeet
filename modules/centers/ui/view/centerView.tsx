@@ -12,12 +12,54 @@ interface CenterViewProps {
   serviceId?: string;
 }
 
+type LayoutItemRegistry<
+  TEnum extends number,
+  TData extends object = any
+> = Record<
+  TEnum,
+  {
+    component: React.ComponentType<any>;
+    resolveProps?: (data: TData) => Record<string, any>;
+    visible?: (data: TData) => boolean; // optional
+  }
+>;
+
 export const CenterView = ({
   centerData,
   doctorId,
   departmentId,
   serviceId,
 }: CenterViewProps) => {
+  const CenterLayoutRegistry = {
+    [CenterLayoutItems.Banner]: {
+      // default fallback component (not used when overridden)
+      component: CenterBanner,
+
+      resolveProps: (data: IGetCenterByIdResponse) => {
+        const pictures = data.picture || [];
+
+        // CASE 1: Slider
+        if (pictures.length > 0) {
+          return {
+            component: CenterSliderSection,
+            props: {
+              pictures,
+            },
+          };
+        }
+
+        // CASE 2: Fallback Banner
+        return {
+          component: CenterBanner,
+          props: {
+            name: data.center.name,
+            picture: data.center.mainPicture,
+          },
+        };
+      },
+    },
+  };
+
   return (
     <div className="px-5 md:px-10 space-y-7 pb-5">
       {(centerData.picture || []).length > 0 ? (

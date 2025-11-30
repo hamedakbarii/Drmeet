@@ -7,11 +7,13 @@ import { getLayoutItemsList } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
-import { ICtxValue } from "./models";
+import { ICenterCustomizationCtx } from "./models/ICenterCustomizationCtx";
 import { User } from "@/constants/enums/user";
 import { IGetLayoutItemsListResponse } from "@/modules/dashboard/services/models/IGetLayoutItemsListResponse";
 
-const CenterCustomizationCtx = createContext<ICtxValue | null>(null);
+const CenterCustomizationCtx = createContext<ICenterCustomizationCtx | null>(null);
+
+/** @internal */
 
 const CenterCustomizationProvider = ({
   children,
@@ -62,7 +64,7 @@ const CenterCustomizationProvider = ({
     }
   };
 
-  const value: ICtxValue = {
+  const value: ICenterCustomizationCtx = {
     states: {
       isLoading,
       layoutItemsList,

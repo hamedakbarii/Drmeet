@@ -14,6 +14,7 @@ import { User } from "../enums/user";
 import { PatientTypes } from "../enums/patientTypes";
 import { ConsultationType } from "../enums/consulationType";
 import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
+import { LayoutPageType } from "../enums/layoutPageType";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -999,6 +1000,30 @@ const LocationSchema = z.object({
     .min(1, "منطقه الزامیست"),
 });
 
+const AddLayoutItemSchema = z.object({
+  title: z
+    .string({
+      message: "عنوان الزامیست",
+    })
+    .min(1, "عنوان الزامیست")
+    .default(""),
+  pageType: z.nativeEnum(LayoutPageType).default(LayoutPageType.Center),
+  priority: z
+    .number({
+      message: "اولویت الزامیست",
+    })
+    .min(1, `حداقل اولویت ${(1).toLocaleString("fa-IR")}`)
+    .max(100, `حداکثر اولویت ${(100).toLocaleString("fa-IR")}`)
+    .default(0),
+  indexFromUI: z
+    .number({
+      message: "اولویت نمایش الزامیست",
+    })
+    .min(1, `حداقل اولویت نمایش ${(1).toLocaleString("fa-IR")}`)
+    .max(100, `حداکثر اولویت نمایش ${(100).toLocaleString("fa-IR")}`)
+    .default(0),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1036,4 +1061,5 @@ export {
   AddQASchema,
   AddMedicalFileSchema,
   LocationSchema,
+  AddLayoutItemSchema,
 };

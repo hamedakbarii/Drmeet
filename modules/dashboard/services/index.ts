@@ -110,6 +110,10 @@ import { IGetPatientAllergiesParams } from "./models/IGetPatientAllergiesParams"
 import { IGetPaitnetGeneralInfosResponse } from "./models/IGetPaitnetGeneralInfosResponse";
 import { IGetLayoutItemsListParams } from "./models/IGetLayoutItemsListParams";
 import { IGetLayoutItemsListResponse } from "./models/IGetLayoutItemsListResponse";
+import { IGetLayoutItemsParams } from "./models/IGetLayoutItemsParams";
+import { IGetLayoutItemsResponse } from "./models/IGetLayoutItemsResponse";
+import { ICreateLayoutItemsBody } from "./models/ICreateLayoutItemsBody";
+import { IEditLayoutItemsBody } from "./models/IEditLayoutItemsBody";
 
 // TODO: Spread default config?.headers
 
@@ -2182,6 +2186,102 @@ const getPatientAllergies = async (
   }
 };
 
+const getLayoutItems = async (
+  params: IGetLayoutItemsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetLayoutItemsResponse>>(
+      "LayoutItems/GetLayoutItems",
+      {
+        ...config,
+        params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_LAYOUT_ITEMS", error);
+  }
+};
+
+const createLayoutItems = async (
+  body: ICreateLayoutItemsBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "LayoutItems/CreateLayoutItem",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CRAETING_LAYOUT_ITEM", error);
+  }
+};
+
+const editLayoutItems = async (
+  body: IEditLayoutItemsBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "LayoutItems/EditLayoutItem",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log(`ERROR_IN_EDITING_LAYOUT_ITEM_(Id = ${body.id})`, error);
+  }
+};
+
+const deleteLayoutItems = async (
+  id: number,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `LayoutItems/DeleteLayoutItem/${id}`,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log(`ERROR_IN_DELETING_LAYOUT_ITEM_(Id = ${id})`, error);
+  }
+};
+
 const getLayoutItemsList = async (
   params: IGetLayoutItemsListParams,
   config?: AxiosRequestConfig<any>
@@ -2304,5 +2404,9 @@ export {
   getPatientDiseases,
   getPatientVitalSigns,
   getPatientAllergies,
+  getLayoutItems,
+  createLayoutItems,
+  editLayoutItems,
+  deleteLayoutItems,
   getLayoutItemsList,
 };
