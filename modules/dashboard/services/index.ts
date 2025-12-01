@@ -107,7 +107,7 @@ import { IGetPatientVitalSignsParams } from "./models/IGetPatientVitalSignsParam
 import { IGetPatientVitalSignsResponse } from "./models/IGetPatientVitalSignsResponse";
 import { IGetPatientAllergiesResponse } from "./models/IGetPatientAllergiesResponse";
 import { IGetPatientAllergiesParams } from "./models/IGetPatientAllergiesParams";
-import { IGetPaitnetGeneralInfosResponse } from "./models/IGetPaitnetGeneralInfosResponse";
+import { IGetPatientGeneralInfosResponse } from "./models/IGetPatientGeneralInfosResponse";
 import { IGetLayoutItemsListParams } from "./models/IGetLayoutItemsListParams";
 import { IGetLayoutItemsListResponse } from "./models/IGetLayoutItemsListResponse";
 import { IGetLayoutItemsParams } from "./models/IGetLayoutItemsParams";
@@ -1771,7 +1771,7 @@ const getCenterGeneralInfos = async (config: AxiosRequestConfig<any>) => {
 const getPatientGeneralInfos = async (config: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<
-      IResBase<IGetPaitnetGeneralInfosResponse>
+      IResBase<IGetPatientGeneralInfosResponse>
     >("Account/GetPatientGeneralDetailsUser", {
       ...config,
       headers: {

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { createContext, useContext, useState } from "react";
 
@@ -7,11 +7,7 @@ import { CenterProfile } from "@/constants/enums/centerProfile";
 
 const EditCenterProfileCtx = createContext<ICtxValue | null>(null);
 
-const EditCenterProfileProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
+const EditProfileProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [tab, setTab] = useState(CenterProfile.GeneralInfo);
 
@@ -30,6 +26,14 @@ const EditCenterProfileProvider = ({
   return <EditCenterProfileCtx value={value}>{children}</EditCenterProfileCtx>;
 };
 
-const useEditCenterProfileCtx = () => useContext(EditCenterProfileCtx)!;
+const useEditProfileCtx = () => {
+  const ctx = useContext(EditCenterProfileCtx);
+  if (!ctx) {
+    throw new Error(
+      "EditCenterProfileCtx must be used within a ReceptionRecordsProvider"
+    );
+  }
+  return ctx;
+};
 
-export { EditCenterProfileProvider, useEditCenterProfileCtx };
+export { EditProfileProvider, useEditProfileCtx };

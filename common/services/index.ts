@@ -36,6 +36,7 @@ import { IGetCenterCommentsParams } from "./models/IGetCenterCommentsParams";
 import { IGetCenterCommentsResponse } from "./models/IGetCenterCommentsResponse";
 import { IGetInsurnacesSelectListParams } from "./models/IGetInsurnacesSelectListParams";
 import { IGetInsurnacesSelectListResponse } from "./models/IGetInsurnacesSelectListResponse";
+import { IEditPasswordBody } from "./models/IEditPasswordBody";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -517,6 +518,30 @@ const getInsurnacesSelectList = async (
   }
 };
 
+const editPassword = async (
+  body: IEditPasswordBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Account/EditPassword",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_PASSWORD", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -542,4 +567,5 @@ export {
   getCenterComments,
   createCenterComment,
   getInsurnacesSelectList,
+  editPassword,
 };

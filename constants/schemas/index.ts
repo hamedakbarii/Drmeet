@@ -253,10 +253,7 @@ const CenterRegisterSchema = z
         message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
       });
   });
-const EditProfileSchema = z.object({
-  patientId: z
-    .number({ message: "آیدی بیمار الزامیست" })
-    .min(1, "آیدی بیمار الزامیست"),
+const EditPatientProfileSchema = z.object({
   picture: z
     .instanceof(File, {
       message: "تصویر الزامیست",
@@ -297,17 +294,13 @@ const EditProfileSchema = z.object({
     .string()
     .min(1, "نام کاربری الزامیست")
     .max(200, "نام کاربری باید کمتر از 200 کلمه باشد"),
-  password: z
-    .string()
-    .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
-    .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`),
   insurance: z
     .number({ message: "بیمه الزامیست" })
     .min(1, "بیمه الزامیست")
     .nullable(),
   email: z
-    .string({ message: "بیمه الزامیست" })
-    .min(1, "بیمه الزامیست")
+    .string({ message: "ایمیل الزامیست" })
+    .min(1, "ایمیل الزامیست")
     .nullable(),
   supplementInsurance: z
     .number({ message: "بیمه تکمیلی الزامیست" })
@@ -1024,6 +1017,36 @@ const AddLayoutItemSchema = z.object({
     .default(0),
 });
 
+const PasswordManagementSchema = z
+  .object({
+    password: z
+      .string({
+        message: "رمز عبور الزامیست",
+      })
+      .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
+      .max(400, `رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`)
+      .default("111"),
+    confirmPassword: z
+      .string({
+        message: "تائید رمز عبور الزامیست",
+      })
+      .min(
+        3,
+        `تائید رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`
+      )
+      .max(400, `تائید رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`)
+      .default("111"),
+  })
+  .superRefine(({ password, confirmPassword }, ctx) => {
+    if (password === confirmPassword) return;
+
+    return ctx.addIssue({
+      code: "custom",
+      path: ["confirmPassword"],
+      message: "رمز عبور و تائید رمز عبور باهم برابر نیست",
+    });
+  });
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1032,7 +1055,7 @@ export {
   ForgotPasswordSmsVerificationSchema,
   ForgotPasswordResetPasswordSchema,
   RegisterSchema,
-  EditProfileSchema,
+  EditPatientProfileSchema,
   ReserveAppointmentSchema,
   ReserveTimeSchema,
   AddShiftSchema,
@@ -1062,4 +1085,5 @@ export {
   AddMedicalFileSchema,
   LocationSchema,
   AddLayoutItemSchema,
+  PasswordManagementSchema,
 };

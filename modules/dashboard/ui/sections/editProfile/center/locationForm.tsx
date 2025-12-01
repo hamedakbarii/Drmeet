@@ -18,7 +18,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { MapUI } from "@/common/ui/map";
 
-import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
+import { useEditProfileCtx } from "../../../context/editProfile";
 
 import { User } from "@/constants/enums/user";
 import { LatLngExpression } from "leaflet";
@@ -51,7 +51,7 @@ export const LocationForm = ({
   const {
     states: { isLoading },
     actions: { setIsLoading },
-  } = useEditCenterProfileCtx();
+  } = useEditProfileCtx();
   const {
     control,
     formState: { errors },

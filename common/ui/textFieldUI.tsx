@@ -20,6 +20,7 @@ export interface ITextFieldUiKitProps
   queryKey?: string;
   debounced?: boolean;
   delay?: number;
+  slotProps?: any;
   InputProps?:
     | Partial<FilledInputProps>
     | Partial<OutlinedInputProps>
@@ -37,6 +38,7 @@ export const TextFieldUI: FC<ITextFieldUiKitProps> = ({
   label,
   queryKey,
   debounced,
+  slotProps,
   delay = 700,
   ...props
 }) => {
@@ -88,7 +90,7 @@ export const TextFieldUI: FC<ITextFieldUiKitProps> = ({
       defaultValue={defaultValue}
       size="small"
       className="w-full"
-      slotProps={{ input: InputProps }}
+      slotProps={{ input: InputProps, ...slotProps }}
       onChange={onChangeHandler}
       label={
         required ? (
@@ -107,7 +109,7 @@ export const TextFieldUI: FC<ITextFieldUiKitProps> = ({
     <TextField
       size="small"
       className="w-full"
-      slotProps={{ input: InputProps }}
+      slotProps={{ input: InputProps, ...slotProps }}
       onChange={onChangeHandler}
       label={
         required ? (

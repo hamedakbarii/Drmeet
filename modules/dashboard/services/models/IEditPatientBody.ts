@@ -4,8 +4,6 @@ export interface IEditPatientBody {
   lastName: string;
   nationalCode: string;
   mobile: string;
-  password?: string;
-  confirmPassword?: string;
   insuranceId?: number;
   supplementInsuranceId?: number;
   birthDay?: string;

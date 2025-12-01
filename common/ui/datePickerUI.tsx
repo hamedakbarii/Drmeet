@@ -193,12 +193,12 @@ export const DatePickerUI = memo(
                 : "";
 
               return (
+                // @ts-ignore
                 <TextFieldUI
                   {...props}
                   disabled={disabled}
                   label={placeholder || ""}
                   value={formattedValue}
-                  // @ts-ignore
                   slotProps={{
                     input: {
                       autoComplete: "off",
@@ -246,12 +246,12 @@ export const DatePickerUI = memo(
                   : "";
 
               return (
+                // @ts-ignore
                 <TextFieldUI
                   {...props}
                   disabled={disabled}
                   label={placeholder || ""}
                   value={formattedValue}
-                  // @ts-ignore
                   slotProps={{
                     input: {
                       autoComplete: "off",
@@ -294,12 +294,12 @@ export const DatePickerUI = memo(
                 : "";
 
               return (
+                // @ts-ignore
                 <TextFieldUI
                   {...props}
                   disabled={disabled}
                   label={placeholder || ""}
                   value={formattedValue}
-                  // @ts-ignore
                   slotProps={{
                     input: {
                       autoComplete: "off",

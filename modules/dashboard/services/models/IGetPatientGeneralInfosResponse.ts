@@ -1,6 +1,6 @@
 import { User } from "@/constants/enums/user";
 
-export interface IGetPaitnetGeneralInfosResponse {
+export interface IGetPatientGeneralInfosResponse {
   userRoles: User[];
   user: {
     personalInfo: IPersonalInfo;

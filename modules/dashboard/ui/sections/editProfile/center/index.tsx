@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Tab, Tabs } from "@mui/material";
 
 import { getCenterGeneralInfos } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
-import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
+import { useEditProfileCtx } from "../../../context/editProfile";
 import { GeneralInfoForm } from "./generalInfoForm";
 import { PictureForm } from "./pictureForm";
 import { LocationForm } from "./locationForm";
@@ -18,12 +17,13 @@ import {
 } from "@/constants/enums/centerProfile";
 import { IGetCenterGeneralInfosResponse } from "@/modules/dashboard/services/models/IGetCenterGeneralInfosResponse";
 import { ITabChildren, TabUI } from "@/common/ui/tabUI";
+import { PasswordManagement } from "./passwordManagement";
 
 export const EditCenterProfileSection = () => {
   const {
     states: { tab, isLoading },
     actions: { setTab, setIsLoading },
-  } = useEditCenterProfileCtx();
+  } = useEditProfileCtx();
 
   const [centerInfo, setCenterInfo] =
     useState<IGetCenterGeneralInfosResponse | null>(null);
@@ -61,6 +61,9 @@ export const EditCenterProfileSection = () => {
           />
         );
 
+      case CenterProfile.Password:
+        return <PasswordManagement />;
+
       case CenterProfile.Picture:
         return <PictureForm />;
 
@@ -94,6 +97,11 @@ export const EditCenterProfileSection = () => {
     {
       label: CenterProfileLabel[CenterProfile.GeneralInfo],
       value: CenterProfile.GeneralInfo,
+      disabled: isLoading,
+    },
+    {
+      label: CenterProfileLabel[CenterProfile.Password],
+      value: CenterProfile.Password,
       disabled: isLoading,
     },
     {

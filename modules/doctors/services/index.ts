@@ -14,6 +14,11 @@ import { IGetDoctorNearestReserveTimeResponse } from "./models/IGetDoctorNearest
 import { IGetDoctorAvailableReserveTimesParams } from "./models/IGetDoctorAvailableReserveTimesParams";
 import { IGetDoctorAvailableReserveTimesResponse } from "./models/IGetDoctorAvailableReserveTimesResponse";
 import { ICreateReserveTimeBody } from "./models/ICreateReserveTimeBody";
+import { IGetParsizTebCenterDepartmentsParams } from "./models/IGetParsizTebCenterDepartmentsParams";
+import { IGetParsizTebCenterDepartmentsResponse } from "./models/IGetParsizTebCenterDepartmentsResponse";
+import { IGetParsizTebDoctorShiftTimesParams } from "./models/IGetParsizTebDoctorShiftTimesParams";
+import { IGetParsizTebDoctorShiftTimesResponse } from "./models/IGetParsizTebDoctorShiftTimesResponse";
+import { ICreateReserveTimeBasedOnParsizTebShiftTimesBody } from "./models/ICreateReserveTimeBasedOnParsizTebShiftTimesBody";
 
 const getDoctors = async (
   params: IGetDoctorsParams,
@@ -191,6 +196,72 @@ const createReserveTime = async (
   }
 };
 
+const getParsizTebCenterDepartments = async (
+  params: IGetParsizTebCenterDepartmentsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetParsizTebCenterDepartmentsResponse[]>
+    >("Appointment/GetDepartment", {
+      ...config,
+      params,
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_PARSIZ_TEB_CENTER_DEPARTMENTS", error);
+  }
+};
+
+const getParsizTebDoctorShiftTimes = async (
+  params: IGetParsizTebDoctorShiftTimesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetParsizTebDoctorShiftTimesResponse>
+    >("Appointment/GetDoctorShiftTimes", {
+      ...config,
+      params,
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_PARSIZ_TEB_DOCTOR_SHIFTS_TIMES", error);
+  }
+};
+
+const createReserveTimeBasedOnParsizTebShiftTimes = async (
+  body: ICreateReserveTimeBasedOnParsizTebShiftTimesBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Appointment/CreateReserveTime",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log(
+      "ERROR_IN_CREATING_RESERVE_TIME_BASED_ON_PARSIZ_TEB_SHIFT_TIMES"
+    );
+  }
+};
+
 export {
   getDoctors,
   getDoctorFilters,
@@ -202,4 +273,7 @@ export {
   getDoctorNearestReserveTime,
   getDoctorAvailableReserveTimes,
   createReserveTime,
+  getParsizTebCenterDepartments,
+  getParsizTebDoctorShiftTimes,
+  createReserveTimeBasedOnParsizTebShiftTimes,
 };

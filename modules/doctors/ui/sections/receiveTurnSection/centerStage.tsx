@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Divider } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
@@ -15,13 +15,19 @@ import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDo
 import { ICONS } from "@/constants/icons";
 import { ReceiveTurnSchema } from "@/constants/schemas";
 import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
+import { getParsizTebCenterDepartments } from "@/modules/doctors/services";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
+  useParsizTebShifts: boolean;
   handleNext: () => void;
 }
 
-export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
+export const CenterStage = ({
+  doctor,
+  useParsizTebShifts,
+  handleNext,
+}: CenterStageProps) => {
   const router = useRouter();
   const { setValue, watch } =
     useFormContext<
@@ -32,6 +38,9 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
     >();
 
   const [isPrivateClinic, setIsPrivateClinic] = useState(false);
+  const [departments, setDepartments] = useState<
+    IGetDoctorByIdResponse["centers"][number]["departments"]
+  >([]);
   const centerId = watch("centerId");
   const departmentId = watch("departmentId");
   const serviceId = watch("serviceId");
@@ -55,10 +64,7 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
     return setValue("serviceId", id);
   };
 
-  const isDisabled =
-    !centerId || (!isPrivateClinic && !departmentId) || !serviceId;
-
-  const departments = useMemo(() => {
+  const loadDepartments = async () => {
     if (!centerId) return [];
 
     const selectedCenter = doctor.centers.find((c) => c.id === centerId);
@@ -67,8 +73,23 @@ export const CenterStage = ({ doctor, handleNext }: CenterStageProps) => {
     setIsPrivateClinic(
       selectedCenter.centerType === CenterOwnershipTypes.PrivateOffice
     );
-    return selectedCenter.departments || [];
+
+    if (!useParsizTebShifts) setDepartments(selectedCenter.departments || []);
+
+    const data = await getParsizTebCenterDepartments({
+      CenterId: centerId,
+    });
+    if (!data) return;
+
+    setDepartments(data);
+  };
+
+  useEffect(() => {
+    loadDepartments();
   }, [centerId]);
+
+  const isDisabled =
+    !centerId || (!isPrivateClinic && !departmentId) || !serviceId;
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">

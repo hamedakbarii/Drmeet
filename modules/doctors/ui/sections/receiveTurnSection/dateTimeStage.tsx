@@ -32,6 +32,7 @@ interface DateTimeStageProps {
   doctorId: number;
   centerId: number;
   departmentId?: number;
+  useParsizTebShifts: boolean;
   handlePrevious: () => void;
   handleNext: () => void;
 }
@@ -47,6 +48,7 @@ export const DateTimeStage = ({
   doctorId,
   centerId,
   departmentId,
+  useParsizTebShifts,
   handleNext,
   handlePrevious,
 }: DateTimeStageProps) => {
@@ -66,7 +68,7 @@ export const DateTimeStage = ({
   const [selectedDay, setSelectedDay] = useState<DayValue | null>(today);
   const [currentTab, setCurrentTab] = useState<ShiftType>(ShiftType.Morning);
   const [dateTimePickKind, setDateTimePickKind] = useState<DateTimePickKind>(
-    DateTimePickKind.Closest
+    useParsizTebShifts ? DateTimePickKind.Custom : DateTimePickKind.Closest
   );
 
   const getDoctorReserveTimes = async () => {
@@ -189,64 +191,68 @@ export const DateTimeStage = ({
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
       {/* Closest Available Appointment */}
-      <div className="flex items-center gap-2 w-full lg:w-11/12">
-        <Radio
-          color="secondary"
-          checked={dateTimePickKind === DateTimePickKind.Closest}
-          onChange={() => {
-            setValue("shiftId", 0);
-            setValue("timeId", 0);
-            setSelectedDay(null);
-            setDoctorShifts(null);
-            setDateTimePickKind(DateTimePickKind.Closest);
-          }}
-          size="small"
-        />
+      {!useParsizTebShifts && (
+        <div className="flex items-center gap-2 w-full lg:w-11/12">
+          <Radio
+            color="secondary"
+            checked={dateTimePickKind === DateTimePickKind.Closest}
+            onChange={() => {
+              setValue("shiftId", 0);
+              setValue("timeId", 0);
+              setSelectedDay(null);
+              setDoctorShifts(null);
+              setDateTimePickKind(DateTimePickKind.Closest);
+            }}
+            size="small"
+          />
 
-        <div
-          className={cn(
-            "p-4 min-h-[82px] border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
-            dateTimePickKind !== DateTimePickKind.Closest &&
-              "opacity-50 cursor-default"
-          )}
-        >
-          <p className="text-sm text-gray-500">زودترین زمان نوبت خالی:</p>
-          {isLoading && dateTimePickKind === DateTimePickKind.Closest ? (
-            <div className="w-full h-full flex items-center justify-center ">
-              <ICONS.Loader className="size-5 animate-spin" />
-            </div>
-          ) : doctorClosestShift ? (
-            <p className="font-semibold text-gray-700">
-              {doctorClosestShift.isToday
-                ? `امروز (${
-                    WeekDaysLabel[doctorClosestShift.dayOfWeek]
-                  } ${ToShamsiDate(
-                    doctorClosestShift.date
-                  )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
-                : `${
-                    WeekDaysLabel[doctorClosestShift.dayOfWeek]
-                  } : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
-            </p>
-          ) : (
-            dateTimePickKind === DateTimePickKind.Closest && (
-              <p className="w-full text-center">پزشک شیفتی ندارد</p>
-            )
-          )}
+          <div
+            className={cn(
+              "p-4 min-h-[82px] border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
+              dateTimePickKind !== DateTimePickKind.Closest &&
+                "opacity-50 cursor-default"
+            )}
+          >
+            <p className="text-sm text-gray-500">زودترین زمان نوبت خالی:</p>
+            {isLoading && dateTimePickKind === DateTimePickKind.Closest ? (
+              <div className="w-full h-full flex items-center justify-center ">
+                <ICONS.Loader className="size-5 animate-spin" />
+              </div>
+            ) : doctorClosestShift ? (
+              <p className="font-semibold text-gray-700">
+                {doctorClosestShift.isToday
+                  ? `امروز (${
+                      WeekDaysLabel[doctorClosestShift.dayOfWeek]
+                    } ${ToShamsiDate(
+                      doctorClosestShift.date
+                    )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
+                  : `${
+                      WeekDaysLabel[doctorClosestShift.dayOfWeek]
+                    } : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
+              </p>
+            ) : (
+              dateTimePickKind === DateTimePickKind.Closest && (
+                <p className="w-full text-center">پزشک شیفتی ندارد</p>
+              )
+            )}
+          </div>
         </div>
-      </div>
+      )}
       {/* Custom Appointment Choosal */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
-        <Radio
-          color="secondary"
-          checked={dateTimePickKind === DateTimePickKind.Custom}
-          onChange={() => {
-            setValue("shiftId", 0);
-            setValue("timeId", 0);
-            setDoctorClosestShift(null);
-            setDateTimePickKind(DateTimePickKind.Custom);
-          }}
-          size="small"
-        />
+        {!useParsizTebShifts && (
+          <Radio
+            color="secondary"
+            checked={dateTimePickKind === DateTimePickKind.Custom}
+            onChange={() => {
+              setValue("shiftId", 0);
+              setValue("timeId", 0);
+              setDoctorClosestShift(null);
+              setDateTimePickKind(DateTimePickKind.Custom);
+            }}
+            size="small"
+          />
+        )}
 
         <div
           className={cn(
@@ -292,25 +298,31 @@ export const DateTimeStage = ({
                     }}
                   />
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
-                    {doctorShifts[currentTab].turnTimes.map((t) => (
-                      <button
-                        key={t.timeId}
-                        disabled={!t.isShiftAvailable}
-                        type="button"
-                        className={cn(
-                          "py-1 px-3 h-fit disabled:bg-secondary/10 disabled:text-gray-600 disabled:hover:bg-secondary/20 disabled:cursor-default rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
-                          t.timeId === timeId && "bg-secondary text-gray-50"
-                        )}
-                        onClick={() => handleTimeClick(t.timeId)}
-                      >
-                        {toPersianTimes(t.startTime)}
-                      </button>
-                    ))}
+                    {doctorShifts[currentTab].turnTimes.length > 0 ? (
+                      doctorShifts[currentTab].turnTimes.map((t) => (
+                        <button
+                          key={t.timeId}
+                          disabled={!t.isShiftAvailable}
+                          type="button"
+                          className={cn(
+                            "py-1 px-3 h-fit disabled:bg-secondary/10 disabled:text-gray-600 disabled:hover:bg-secondary/20 disabled:cursor-default rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
+                            t.timeId === timeId && "bg-secondary text-gray-50"
+                          )}
+                          onClick={() => handleTimeClick(t.timeId)}
+                        >
+                          {toPersianTimes(t.startTime)}
+                        </button>
+                      ))
+                    ) : (
+                      <p className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-3 size-full text-center">
+                        پزشک شیفت ندارد
+                      </p>
+                    )}
                   </div>
                 </>
               ) : (
                 selectedDay && (
-                  <p className="h-full text-center">پزشک شیفت ندارد</p>
+                  <p className="size-full text-center">پزشک شیفت ندارد</p>
                 )
               )}
             </div>

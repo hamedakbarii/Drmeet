@@ -9,7 +9,10 @@ import { Controller, useFormContext } from "react-hook-form";
 import toast from "react-hot-toast";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { createReserveTime } from "@/modules/doctors/services";
+import {
+  createReserveTime,
+  createReserveTimeBasedOnParsizTebShiftTimes,
+} from "@/modules/doctors/services";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -18,9 +21,12 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ICONS } from "@/constants/icons";
 import { MAX_DESCRIPTION_LENGTH, ReceiveTurnSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { AccessControl } from "@/lib/accessControl";
 
 interface ConfirmationStageProps {
   doctorId: number;
+  useParsizTebShifts: boolean;
   handlePrevious: () => void;
   onComplete: () => void;
 }
@@ -33,6 +39,7 @@ enum PaymentMethod {
 
 export const ConfirmationStage = ({
   doctorId,
+  useParsizTebShifts,
   onComplete,
   handlePrevious,
 }: ConfirmationStageProps) => {
@@ -45,31 +52,60 @@ export const ConfirmationStage = ({
     PaymentMethod.Cash
   );
 
-  const onSubmit = async (values: z.infer<typeof ReceiveTurnSchema>) => {
-    try {
-      if (!userInfo || !userInfo.userRoles.includes(User.Patient)) return;
+  const { onSubmit } = useAbortableCall(
+    async (values: z.infer<typeof ReceiveTurnSchema>, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Patient],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+      if (!userInfo) return null;
 
-      const res = await createReserveTime({
-        doctorShiftId: values.shiftId,
-        centerId: values.centerId,
-        doctorTimeId: values.timeId,
-        doctorId,
-        patientId: userInfo.user.personalInfo.customId,
-        date: values.date,
-        description: values.description ?? undefined,
-        serviceId: values.serviceId,
-      });
+      if (useParsizTebShifts) {
+        const res = await createReserveTimeBasedOnParsizTebShiftTimes(
+          {
+            centerId: values.centerId,
+            doctorId,
+            patientId: userInfo.user.personalInfo.customId,
+            centerDoctorShiftRangeId: values.shiftId,
+            departmentId: values.departmentId ?? undefined,
+            requestDate: values.date,
+            requestTimes: [values.date],
+            comment: values.description ?? undefined,
+          },
+          { signal }
+        );
+        if (!res) return null;
+
+        return res.message;
+      }
+      const res = await createReserveTime(
+        {
+          doctorShiftId: values.shiftId,
+          centerId: values.centerId,
+          doctorTimeId: values.timeId,
+          doctorId,
+          patientId: userInfo.user.personalInfo.customId,
+          date: values.date,
+          description: values.description ?? undefined,
+          serviceId: values.serviceId,
+        },
+        { signal }
+      );
       if (!res) return;
 
-      const { message } = res;
-
+      return res.message;
+    },
+    (message) => {
       toast.success(message);
       onComplete();
       router.back();
-    } catch (error) {
-      console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error);
-    }
-  };
+    },
+    (error) => console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error)
+  );
 
   // TODO: Get the user Wallet Balance
   const walletBalance = 1_524_340;

@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { Tab, Tabs } from "@mui/material";
 
 import { toPersianDigits, ToShamsiDate } from "@/lib/dateTimeHelper";
 

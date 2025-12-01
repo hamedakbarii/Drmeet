@@ -21,7 +21,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DatePickerUI } from "@/common/ui/datePickerUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
+import { useEditProfileCtx } from "../../../context/editProfile";
 
 import { CenterGeneralInfoSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
@@ -56,7 +56,7 @@ export const GeneralInfoForm = ({
   const {
     states: { isLoading },
     actions: { setIsLoading },
-  } = useEditCenterProfileCtx();
+  } = useEditProfileCtx();
   const {
     control,
     formState: { isDirty },
@@ -187,6 +187,7 @@ export const GeneralInfoForm = ({
                 disabled={isLoading}
                 fileUploadType={FileUploadType.Profile}
                 className="mx-auto w-sm min-h-[200px]"
+                fileWrapperClassName="w-fit flex justify-center"
               />
             )}
           />

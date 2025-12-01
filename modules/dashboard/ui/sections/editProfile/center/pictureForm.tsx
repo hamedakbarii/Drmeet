@@ -14,9 +14,9 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useConfirm } from "@/common/ui/confirmUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { useEditCenterProfileCtx } from "../../context/editCenterProfile";
-import { AddCenterPicture } from "../../components/addCenterPicture";
-import { PictureItem, PictureItemSkeleton } from "../../components/pictureItem";
+import { useEditProfileCtx } from "../../../context/editProfile";
+import { AddCenterPicture } from "../../../components/addCenterPicture";
+import { PictureItem, PictureItemSkeleton } from "../../../components/pictureItem";
 
 import { User } from "@/constants/enums/user";
 import { IGetCenterPicturesResponse } from "@/modules/dashboard/services/models/IGetCenterPicturesResponse";
@@ -32,7 +32,7 @@ export const PictureForm = () => {
   const {
     states: { isLoading },
     actions: { setIsLoading },
-  } = useEditCenterProfileCtx();
+  } = useEditProfileCtx();
   const confirm = useConfirm();
 
   const [centerPictures, setCenterPictures] = useState<ICenterPicture[]>([]);
