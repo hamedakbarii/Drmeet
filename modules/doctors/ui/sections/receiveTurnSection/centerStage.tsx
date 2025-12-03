@@ -28,14 +28,12 @@ export const CenterStage = ({
   useParsizTebShifts,
   handleNext,
 }: CenterStageProps) => {
+  type ParsizFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<true>>>;
+  type DefaultFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<false>>>;
   const router = useRouter();
-  const { setValue, watch } =
-    useFormContext<
-      Pick<
-        z.infer<typeof ReceiveTurnSchema>,
-        "centerId" | "departmentId" | "serviceId"
-      >
-    >();
+  const { setValue, watch } = useFormContext<
+    ParsizFormSchema | DefaultFormSchema
+  >();
 
   const [isPrivateClinic, setIsPrivateClinic] = useState(false);
   const [departments, setDepartments] = useState<
@@ -47,6 +45,7 @@ export const CenterStage = ({
 
   const handleClickCenter = (id: number) => {
     setValue("departmentId", 0);
+    setDepartments([]);
     if (id === centerId) return setValue("centerId", 0);
 
     return setValue("centerId", id);
@@ -81,7 +80,12 @@ export const CenterStage = ({
     });
     if (!data) return;
 
-    setDepartments(data);
+    const departments = data.map((d) => ({
+      id: d.id,
+      name: d.title,
+    }));
+
+    setDepartments(departments);
   };
 
   useEffect(() => {

@@ -21,27 +21,43 @@ interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
 }
 
-export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
-  const form = useForm<z.infer<typeof ReceiveTurnSchema>>({
-    defaultValues: {
-      shiftId: 0,
-      centerId: 0,
-      serviceId: 0,
-      date: "",
+function getDefaultValues(useParsizTebShifts: boolean) {
+  if (useParsizTebShifts) {
+    return {
+      centerDoctorShiftRangeId: 0,
       departmentId: 0,
-      patientId: undefined,
-      description: null,
-    },
-    resolver: zodResolver(ReceiveTurnSchema),
+      centerId: 0,
+      requestTimes: [],
+      requestDate: "",
+      comment: "",
+    };
+  }
+
+  return {
+    shiftId: 0,
+    timeId: 0,
+    centerId: 0,
+    serviceId: 0,
+    departmentId: 0,
+    date: "",
+    description: "",
+  };
+}
+
+export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
+  // TODO: Should read from centerSettings
+  const useParsizTebShifts = true;
+  const schema = ReceiveTurnSchema(useParsizTebShifts);
+  type FormSchemaType = z.infer<typeof schema>;
+  const form = useForm<FormSchemaType>({
+    defaultValues: getDefaultValues(useParsizTebShifts),
+    resolver: zodResolver(schema),
   });
 
   const [stage, setStage] = useState<ReceiveTurnStage>(
     ReceiveTurnStage.Center_Stage
   );
   const [finished, setFinished] = useState(false);
-
-  // TODO: Should read from centerSettings
-  const useParsizTebShifts = true;
 
   const renderStep = () => {
     // if (!workPlace || !workPlace.userType) return null;

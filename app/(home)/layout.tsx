@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 
+import { HomeLayout } from "@/modules/home/ui/layout/homeLayout";
 interface HomeLayoutProps {
   children: React.ReactNode;
 }
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
   },
 };
 
-const HomeLayout = ({ children }: HomeLayoutProps) => {
-  return <main>{children}</main>;
+const Layout = ({ children }: HomeLayoutProps) => {
+  return <HomeLayout>{children}</HomeLayout>;
 };
 
-export default HomeLayout;
+export default Layout;

@@ -75,6 +75,7 @@ export const GeneralInfoForm = ({
       webSite: "",
       dateOfEstablishment: null,
       mainPicture: "",
+      adminDisplayName: ''
     },
     resolver: zodResolver(CenterGeneralInfoSchema),
   });
@@ -125,6 +126,9 @@ export const GeneralInfoForm = ({
           webSite: values.webSite ? values.webSite : undefined,
           dateOfEstablishment,
           mainPicture,
+          adminDisplayName: !!values.adminDisplayName
+            ? values.adminDisplayName
+            : undefined,
         },
         { signal }
       );
@@ -197,6 +201,13 @@ export const GeneralInfoForm = ({
           name="name"
           render={({ field }) => (
             <TextFieldUI {...field} disabled={isLoading} label="نام مرکز" />
+          )}
+        />
+        <Controller
+          control={control}
+          name="adminDisplayName"
+          render={({ field }) => (
+            <TextFieldUI {...field} disabled={isLoading} label="نام مدیر" />
           )}
         />
         <Controller

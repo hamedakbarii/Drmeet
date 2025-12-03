@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { HomeLayout } from "@/modules/home/ui/layout/homeLayout";
+import { HomeView } from "@/modules/home/ui/view/homeView";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   },
 };
 
-const Home = () => {
-  return <HomeLayout />;
+const Page = () => {
+  return <HomeView />;
 };
 
-export default Home;
+export default Page;

@@ -6,9 +6,12 @@ export interface IEditCenterGeneralInfoBody {
   webSite?: string;
   address?: string;
   phone?: string[];
+  adminDisplayName?:string
   phoneNumber?: string;
+  mainPicture?:string
+  secureKey?:string
+  appointmentType?:number
   description?: string;
   bio?: string;
   dateOfEstablishment?: string;
-  mainPicture?: string;
 }

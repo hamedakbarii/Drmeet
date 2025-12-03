@@ -89,7 +89,7 @@ export const Table = () => {
         render: (v: number) => (
           <div className="flex items-center justify-center gap-3">
             <Link
-              href={`https://api.parsizteb.ir/p/${v}`}
+              href={`https://api.parsizteb.ir/Reception/${v}`}
               replace
               target="_blank"
               className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"

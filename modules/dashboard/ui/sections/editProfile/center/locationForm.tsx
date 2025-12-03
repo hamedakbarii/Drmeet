@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ErrorMessage } from "@hookform/error-message";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import {
@@ -17,25 +18,23 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { MapUI } from "@/common/ui/map";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useEditProfileCtx } from "../../../context/editProfile";
 
 import { User } from "@/constants/enums/user";
 import { LatLngExpression } from "leaflet";
 import { LocationSchema } from "@/constants/schemas";
-import {
-  AutocompleteCustom,
-  ICustomAutoCompleteOptions,
-} from "@/common/ui/autoCompleteUI";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
-import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { ErrorMessage } from "@hookform/error-message";
 
 interface LocationFormProps {
   coordination: {
     lat: number;
     lng: number;
   };
+  cityName: string | null;
   cityId: number | null;
   region: string | null;
   getUserInfo: () => void;
@@ -43,10 +42,13 @@ interface LocationFormProps {
 
 export const LocationForm = ({
   coordination,
+  cityName,
+  cityId,
+  region,
   getUserInfo,
 }: LocationFormProps) => {
   const router = useRouter();
-  const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
+  const { userInfo } = useAppLocalStorageStore((s) => s);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading },
@@ -58,8 +60,8 @@ export const LocationForm = ({
     handleSubmit,
   } = useForm<z.infer<typeof LocationSchema>>({
     defaultValues: {
-      city: 0,
-      region: "",
+      city: cityId || 0,
+      region: region || "",
     },
     resolver: zodResolver(LocationSchema),
   });
@@ -67,7 +69,7 @@ export const LocationForm = ({
   const location = useRef<LatLngExpression | null>(null);
   const [cityOptions, setCityOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
-  >([]);
+  >(cityId ? [{ label: cityName || "", value: cityId || 0 }] : []);
 
   const { onSubmit } = useAbortableCall(
     async (values: z.infer<typeof LocationSchema>, { signal }) => {
@@ -125,9 +127,7 @@ export const LocationForm = ({
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      {
-        signal,
-      }
+      { signal }
     );
 
     if (!data) return;
@@ -137,9 +137,15 @@ export const LocationForm = ({
       value: d.id,
     }));
 
-    setCityOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
-    );
+    setCityOptions((prev) => {
+      const map = new Map<number, ICustomAutoCompleteOptions<string, number>>();
+
+      prev.forEach((opt) => map.set(opt.value, opt));
+
+      newOptions.forEach((opt) => map.set(opt.value, opt));
+
+      return Array.from(map.values());
+    });
 
     return data;
   };
@@ -171,7 +177,11 @@ export const LocationForm = ({
                 fullWidth
                 label="شهر"
                 selectOption={cityOptions}
-                value={cityOptions.find((o) => o.value === field.value) || null}
+                value={
+                  (field.value
+                    ? cityOptions.find((o) => o.value === field.value)
+                    : null) || null
+                }
                 onChange={(o) => field.onChange(o ? o.value : null)}
                 onLoadMore={loadCities}
               />

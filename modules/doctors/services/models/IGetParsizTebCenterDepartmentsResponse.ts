@@ -1,4 +1,6 @@
 export interface IGetParsizTebCenterDepartmentsResponse {
   id: number;
-  name: string;
+  title: string;
+  type: number;
+  typeName: string;
 }

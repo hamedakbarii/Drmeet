@@ -222,7 +222,7 @@ const getParsizTebDoctorShiftTimes = async (
 ) => {
   try {
     const res = await customAxios.get<
-      IResBase<IGetParsizTebDoctorShiftTimesResponse>
+      IResBase<IGetParsizTebDoctorShiftTimesResponse[]>
     >("Appointment/GetDoctorShiftTimes", {
       ...config,
       params,

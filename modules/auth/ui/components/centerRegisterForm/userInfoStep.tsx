@@ -30,7 +30,7 @@ export const UserInfoStep = () => {
   return (
     <div className="flex flex-col gap-3 w-full max-w-lg">
       <Grid className="w-full">
-        <FormLabel htmlFor="adminName">ادمین</FormLabel>
+        <FormLabel htmlFor="adminName">مدیر</FormLabel>
         <Controller
           control={control}
           name="userInfo.adminName"
@@ -38,9 +38,8 @@ export const UserInfoStep = () => {
             <TextFieldUI
               {...field}
               disabled={isSubmitting}
-              autoComplete="current-password"
               id="adminName"
-              placeholder="رمز عبور جدید را وارد کنید"
+              placeholder="نام مدیر را وارد کنید"
             />
           )}
         />

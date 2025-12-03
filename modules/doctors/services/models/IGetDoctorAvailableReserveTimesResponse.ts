@@ -1,12 +1,12 @@
 import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
 import { ShiftType } from "@/constants/enums/shiftType";
 
-type ITurnTime = {
+interface ITurnTime {
   timeId: number;
   startTime: string;
   endTime: string;
   isShiftAvailable: boolean;
-};
+}
 
 export type IGetDoctorAvailableReserveTimesResponse = Record<
   ShiftType,

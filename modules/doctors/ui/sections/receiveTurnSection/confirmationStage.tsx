@@ -14,6 +14,8 @@ import {
   createReserveTimeBasedOnParsizTebShiftTimes,
 } from "@/modules/doctors/services";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { AccessControl } from "@/lib/accessControl";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -21,8 +23,6 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { ICONS } from "@/constants/icons";
 import { MAX_DESCRIPTION_LENGTH, ReceiveTurnSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { AccessControl } from "@/lib/accessControl";
 
 interface ConfirmationStageProps {
   doctorId: number;
@@ -43,17 +43,20 @@ export const ConfirmationStage = ({
   onComplete,
   handlePrevious,
 }: ConfirmationStageProps) => {
+  type ParsizFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<true>>>;
+  type DefaultFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<false>>>;
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
-  const { control, handleSubmit } =
-    useFormContext<z.infer<typeof ReceiveTurnSchema>>();
+  const { control, handleSubmit } = useFormContext<
+    ParsizFormSchema | DefaultFormSchema
+  >();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
     PaymentMethod.Cash
   );
 
   const { onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof ReceiveTurnSchema>, { signal }) => {
+    async (values: ParsizFormSchema | DefaultFormSchema, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Patient],
         userInfo?.userRoles
@@ -64,17 +67,17 @@ export const ConfirmationStage = ({
       }
       if (!userInfo) return null;
 
-      if (useParsizTebShifts) {
+      if (useParsizTebShifts && "centerDoctorShiftRangeId" in values) {
         const res = await createReserveTimeBasedOnParsizTebShiftTimes(
           {
             centerId: values.centerId,
             doctorId,
             patientId: userInfo.user.personalInfo.customId,
-            centerDoctorShiftRangeId: values.shiftId,
+            centerDoctorShiftRangeId: values.centerDoctorShiftRangeId,
             departmentId: values.departmentId ?? undefined,
-            requestDate: values.date,
-            requestTimes: [values.date],
-            comment: values.description ?? undefined,
+            requestDate: values.requestDate,
+            requestTimes: values.requestTimes,
+            comment: !!values.comment ? values.comment : undefined,
           },
           { signal }
         );
@@ -82,22 +85,24 @@ export const ConfirmationStage = ({
 
         return res.message;
       }
-      const res = await createReserveTime(
-        {
-          doctorShiftId: values.shiftId,
-          centerId: values.centerId,
-          doctorTimeId: values.timeId,
-          doctorId,
-          patientId: userInfo.user.personalInfo.customId,
-          date: values.date,
-          description: values.description ?? undefined,
-          serviceId: values.serviceId,
-        },
-        { signal }
-      );
-      if (!res) return;
+      if ("shiftId" in values) {
+        const res = await createReserveTime(
+          {
+            doctorShiftId: values.shiftId,
+            centerId: values.centerId,
+            doctorTimeId: values.timeId,
+            doctorId,
+            patientId: userInfo.user.personalInfo.customId,
+            date: values.date,
+            description: values.description ?? undefined,
+            serviceId: values.serviceId,
+          },
+          { signal }
+        );
+        if (!res) return;
 
-      return res.message;
+        return res.message;
+      }
     },
     (message) => {
       toast.success(message);

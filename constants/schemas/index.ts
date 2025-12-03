@@ -237,7 +237,7 @@ const CenterRegisterSchema = z
         ),
       confirmPassword: z
         .string()
-        .min(6, `رمز عبور باید حداقل ${(6).toLocaleString("fa-IR")} رقمی باشد`)
+        .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
         .max(
           400,
           `رمز عبور باید کمتر از ${(400).toLocaleString("fa-IR")} حروف باشد`
@@ -617,64 +617,47 @@ const EditSliderSchema = z.object({
     ),
 });
 
-const ReceiveTurnSchema = z
-  .object({
-    shiftId: z
-      .number({
-        message: "زمان مراجعه را انتخاب کنید",
-      })
-      .min(1, "زمان مراجعه را انتخاب کنید"),
-    timeId: z
-      .number({
-        message: "زمان مراجعه را انتخاب کنید",
-      })
-      .min(1, "زمان مراجعه را انتخاب کنید"),
-    centerId: z
-      .number({
-        message: "مرکز مورد نظر را انتخاب کنید",
-      })
-      .min(1, "مرکز مورد نظر را انتخاب کنید"),
-    serviceId: z
-      .number({
-        message: "مرکز مورد نظر را انتخاب کنید",
-      })
-      .min(1, "مرکز مورد نظر را انتخاب کنید"),
-    departmentId: z
-      .number({
-        message: "بخش مورد نظر را انتخاب کنید",
-      })
-      .optional(),
-    patientId: z.number().optional(),
-    date: z
-      .string({
-        message: "تاریخ مورد نظر را انتخاب کنید",
-      })
-      .min(1, "تاریخ مورد نظر را انتخاب کنید"),
-    description: z
-      .string()
-      .max(
-        200,
-        `توضیحات نباید بیشتر از ${(200).toLocaleString("fa-IR")} کارکتر باشد`
-      )
-      .nullable(),
-  })
-  .superRefine(async (data, ctx) => {
-    const stringStore = await cookiesStorage.getItem("appStore");
-    if (!stringStore) return null;
+function ReceiveTurnSchema<T extends boolean>(
+  useParsizTebShifts: T
+): T extends true
+  ? z.ZodObject<{
+      centerDoctorShiftRangeId: z.ZodNumber;
+      departmentId: z.ZodNumber;
+      centerId: z.ZodNumber;
+      requestTimes: z.ZodArray<z.ZodString>;
+      requestDate: z.ZodString;
+      comment: z.ZodNullable<z.ZodString>;
+    }>
+  : z.ZodObject<{
+      shiftId: z.ZodNumber;
+      timeId: z.ZodNumber;
+      centerId: z.ZodNumber;
+      serviceId: z.ZodNumber;
+      departmentId: z.ZodOptional<z.ZodNumber>;
+      date: z.ZodString;
+      description: z.ZodNullable<z.ZodString>;
+    }> {
+  if (useParsizTebShifts) {
+    return z.object({
+      centerDoctorShiftRangeId: z.number().min(1, "شیفت را انتخاب کنید"),
+      departmentId: z.number().min(1, "بخش را انتخاب کنید"),
+      centerId: z.number().min(1, "آیدی مرکز الزامیست"),
+      requestTimes: z.array(z.string()).min(1, "زمان مراجعه را انتخاب کنید"),
+      requestDate: z.string().min(1, "تاریخ مراجعه را انتخاب کنید"),
+      comment: z.string().max(200).nullable(),
+    }) as any;
+  }
 
-    const parsedStore = JSON.parse(stringStore) as {
-      state: { token: { token: string; expireDate: string }; userType: User };
-      version: number;
-    };
-    const userType = parsedStore.state.userType;
-
-    if (userType && userType === User.Center && !data.patientId)
-      ctx.addIssue({
-        path: ["patientId"],
-        code: z.ZodIssueCode.custom,
-        message: "انتخاب بیمار الزامی است",
-      });
-  });
+  return z.object({
+    shiftId: z.number().min(1, "زمان مراجعه را انتخاب کنید"),
+    timeId: z.number().min(1, "زمان مراجعه را انتخاب کنید"),
+    centerId: z.number().min(1, "مرکز مورد نظر را انتخاب کنید"),
+    serviceId: z.number().min(1, "مرکز مورد نظر را انتخاب کنید"),
+    departmentId: z.number().optional(),
+    date: z.string().min(1, "تاریخ مورد نظر را انتخاب کنید"),
+    description: z.string().max(200).nullable(),
+  }) as any;
+}
 
 const AddCenterServiceByAdminSchema = z.object({
   name: z
@@ -687,6 +670,11 @@ const AddCenterServiceByAdminSchema = z.object({
 
 const CenterGeneralInfoSchema = z.object({
   faxNumber: z.string().optional(),
+  adminDisplayName: z
+    .string({
+      message: "نام مدیر الزامیست",
+    })
+    .min(4, `نام مدیر باید حداقل ${(4).toLocaleString("fa-IR")} حرف باشد`),
   name: z
     .string({
       message: "نام الزامیست",
@@ -1057,6 +1045,7 @@ export {
   RegisterSchema,
   EditPatientProfileSchema,
   ReserveAppointmentSchema,
+  ReceiveTurnSchema,
   ReserveTimeSchema,
   AddShiftSchema,
   AddBlogSchema,
@@ -1064,7 +1053,6 @@ export {
   AddSliderSchema,
   EditSliderSchema,
   EditDoctorProfileSchema,
-  ReceiveTurnSchema,
   CenterRegisterSchema,
   AddCenterServiceByAdminSchema,
   CenterGeneralInfoSchema,
