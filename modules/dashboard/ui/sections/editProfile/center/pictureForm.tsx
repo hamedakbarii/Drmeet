@@ -16,7 +16,10 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useEditProfileCtx } from "../../../context/editProfile";
 import { AddCenterPicture } from "../../../components/addCenterPicture";
-import { PictureItem, PictureItemSkeleton } from "../../../components/pictureItem";
+import {
+  PictureItem,
+  PictureItemSkeleton,
+} from "../../../components/pictureItem";
 
 import { User } from "@/constants/enums/user";
 import { IGetCenterPicturesResponse } from "@/modules/dashboard/services/models/IGetCenterPicturesResponse";
@@ -155,7 +158,7 @@ export const PictureForm = () => {
     async (message) => {
       if (typeof message === "string") toast.success(message);
 
-      const res = await getUserDetail();
+      const res = await getUserDetail({});
       if (!res || !res.data) return;
 
       dispatchUserInfo(res.data);

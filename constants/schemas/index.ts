@@ -297,15 +297,16 @@ const EditPatientProfileSchema = z.object({
   insurance: z
     .number({ message: "بیمه الزامیست" })
     .min(1, "بیمه الزامیست")
-    .nullable(),
+    .nullish(),
   email: z
     .string({ message: "ایمیل الزامیست" })
     .min(1, "ایمیل الزامیست")
-    .nullable(),
+    .nullish(),
   supplementInsurance: z
     .number({ message: "بیمه تکمیلی الزامیست" })
-    .min(1, "بیمه الزامیست"),
-  birthDay: z.custom<DayValue>().nullable(),
+    .min(1, "بیمه الزامیست")
+    .nullish(),
+  birthDay: z.custom<DayValue>().nullish(),
 });
 
 const EditDoctorProfileSchema = z.object({

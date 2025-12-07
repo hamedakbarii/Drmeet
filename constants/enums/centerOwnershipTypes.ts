@@ -1,15 +1,17 @@
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 enum CenterOwnershipTypes {
-  PrivateOffice,
+  All = 4,
+  PrivateOffice = 0,
   Clinic,
   Polyclinic,
 }
 
 const CenterOwnershipTypesLabel = {
-  [CenterOwnershipTypes.PrivateOffice]: "مطب شخصی",
+  [CenterOwnershipTypes.PrivateOffice]: "مطب",
   [CenterOwnershipTypes.Clinic]: "کلینیک",
   [CenterOwnershipTypes.Polyclinic]: "درمانگاه",
+  [CenterOwnershipTypes.All]: "همه",
 } as const;
 
 type ICenterTypes = (typeof CenterOwnershipTypesLabel)[CenterOwnershipTypes];

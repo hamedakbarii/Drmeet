@@ -1,5 +1,6 @@
 import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 import { IGender } from "@/constants/enums/gender";
+import { OrderByType } from "@/constants/enums/orderByType";
 
 export interface IGetDoctorsParams {
   CenterType?: CenterOwnershipTypes;
@@ -11,6 +12,7 @@ export interface IGetDoctorsParams {
   Gender?: IGender;
   ExpertiseId?: number;
   Score?: number;
+  OrderByType?: OrderByType;
   PageNumber?: number;
   PageSize?: number;
 }

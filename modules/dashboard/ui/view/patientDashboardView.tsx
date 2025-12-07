@@ -21,20 +21,20 @@ export const PatientDashboardView = async ({
   name,
   pageNumber,
 }: PatientDashboardViewProps) => {
-  const res = await getDoctors({
+  const data = await getDoctors({
     Name: name,
     PageNumber: +(pageNumber || 1),
     PageSize: 15,
   });
 
-  if (!res || !res.data)
+  if (!data)
     return (
       <main className="space-y-5 h-5/6 flex items-center justify-center">
         مشکلی پیش آمده بعداً تلاش کنید
       </main>
     );
 
-  const doctors = res.data;
+  const doctors = data;
 
   return (
     <main className="h-full lg:h-5/6 space-y-5">

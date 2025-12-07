@@ -10,6 +10,7 @@ import qs from "query-string";
 
 import { getUserDetail } from "../services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 
 import { useAppCookieStore } from "../providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
@@ -23,7 +24,6 @@ import { WorkPlaceSchema } from "@/constants/schemas";
 import { IGetUserDetailResponse } from "../services/models/IGetUserDetailResponse";
 import { ICONS } from "@/constants/icons";
 import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
-import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 
 interface WorkPlaceModalProps {
   redirect?: boolean;
@@ -63,6 +63,7 @@ export const WorkPlaceModal = ({
   const [centerOptions, setCenterOptions] = useState<
     ICustomAutoCompleteOptions<string, number, CenterOwnershipTypes>[]
   >([]);
+  const [showModal, setShowModal] = useState<boolean>(false);
 
   const handleClose = () => {
     onClose();
@@ -86,49 +87,65 @@ export const WorkPlaceModal = ({
 
     router.replace(fullUrl);
   };
+
   const { isPending, onSubmit: loadUserData } =
     useAbortableCall<IGetUserDetailResponse | null>(
       async ({ signal }) => {
-        const res = await getUserDetail({
-          signal,
-        });
-
+        const res = await getUserDetail({}, { signal });
         if (!res || !res.data) return null;
-
-        const { data } = res;
-        return data;
+        return res.data;
       },
       (data) => {
         if (!data) return;
 
         dispatchUserInfo(data);
+
         const { user, userRoles } = data;
+        const hasMultipleRoles = userRoles.length > 1;
+        const hasCenters = (user.centersInfo ?? []).length > 0;
+
+        // If only 1 role and no centers, skip modal and redirect
+        if (!hasMultipleRoles && !hasCenters) {
+          dispatchWorkPlace({
+            userType: userRoles[0],
+            centerId: null,
+            centerType: null,
+          });
+          handleRedirect();
+          return;
+        }
+
+        // Otherwise, show modal
+        setShowModal(true);
+
+        // Populate form
         const userRolesOptions =
           userRoles.map((r) => ({
             label: UserLabelFa[r],
             value: r,
           })) || [];
 
-        setValue("userType", userType ?? userRoles[0]);
+        setValue("userType", userRoles[0]);
         setUserRolesOptions(userRolesOptions);
 
-        if (!user.centersInfo) return;
-
-        const centerOptions =
-          user.centersInfo.map((c) => ({
+        if (hasCenters) {
+          const centerOptions = user.centersInfo?.map((c) => ({
             label: c.name,
             value: c.id,
             extraData: c.type,
-          })) || [];
+          }));
+          if (!centerOptions) return;
 
-        setValue("center", centerId ?? centerOptions[0]?.value ?? undefined);
-        setValue(
-          "centerType",
-          centerType ?? centerOptions[0]?.extraData ?? undefined
-        );
-        setCenterOptions(centerOptions);
+          setValue("center", centerOptions[0]?.value ?? undefined);
+          setValue("centerType", centerOptions[0]?.extraData ?? undefined);
+          setCenterOptions(centerOptions);
+        }
       }
     );
+
+  useEffect(() => {
+    loadUserData();
+  }, []);
 
   const onSubmit = async (values: z.infer<typeof WorkPlaceSchema>) => {
     const workPlace = {
@@ -141,22 +158,7 @@ export const WorkPlaceModal = ({
     handleRedirect();
   };
 
-  useEffect(() => {
-    loadUserData();
-  }, []);
-
-  useEffect(() => {
-    if (userInfo && userInfo.user.centersInfo?.length === 0 && redirect) {
-      const workPlace = {
-        userType: userInfo.userRoles[0],
-        centerId: null,
-        centerType: null,
-      };
-
-      dispatchWorkPlace(workPlace);
-      handleRedirect();
-    }
-  }, [userInfo]);
+  if (!showModal) return null;
 
   return (
     <DialogUI open title="انتخاب محل کار" onClose={handleClose} maxWidth="xs">

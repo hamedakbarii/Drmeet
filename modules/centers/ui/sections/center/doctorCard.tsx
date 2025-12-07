@@ -48,7 +48,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
   };
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-center justify-center gap-2 relative">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-center justify-center gap-2 relative">
       {doctors
         .slice(0, showMore ? doctors.length : MAX_DISPLAY_SERVICES)
         .map((d, index) => (

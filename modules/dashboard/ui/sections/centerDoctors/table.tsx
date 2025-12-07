@@ -23,6 +23,7 @@ import { ToggleButton } from "@/common/ui/toggleButton";
 
 import { useCenterDoctorsCtx } from "../../context/centerDoctors";
 import { DepartmentButton } from "./departmentButton";
+import { ShiftButton } from "./shiftButton";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
@@ -228,6 +229,20 @@ export const Table = () => {
       title: "تلفن",
       width: 80,
       render: (v) => toPersianDigits(v),
+    },
+    {
+      key: "shifts",
+      dataIndex: "shifts",
+      title: "بخش",
+      width: 80,
+      render: (v, r) => (
+        <ShiftButton
+          disabled={isDeletingShift}
+          shifts={v}
+          doctorId={r.id}
+          handleRemove={handleRemoveShift}
+        />
+      ),
     },
     {
       key: "departments",

@@ -17,9 +17,9 @@ interface DoctorPageProps {
     serviceId?: string;
     gender?: string;
     score?: string;
+    orderByType?: string;
     page?: string;
     pageSize?: string;
-    // sortBy?: string;
   }>;
 }
 

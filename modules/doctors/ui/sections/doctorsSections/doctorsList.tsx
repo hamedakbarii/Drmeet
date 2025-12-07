@@ -13,6 +13,7 @@ import { Doctors } from "./listSection";
 import { IGender } from "@/constants/enums/gender";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
 import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
+import { OrderByType } from "@/constants/enums/orderByType";
 
 interface DoctorsListProps {
   searchParams: {
@@ -25,6 +26,7 @@ interface DoctorsListProps {
     serviceId?: string;
     gender?: string;
     score?: string;
+    orderByType?: string;
     page?: string;
     pageSize?: string;
   };
@@ -41,6 +43,7 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
     score,
     serviceId,
     workDays,
+    orderByType,
     page,
     pageSize,
   } = searchParams;
@@ -48,7 +51,7 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
 
   const { onSubmit: getDoctorsData, isPending } = useAbortableCall(
     async ({ signal }) => {
-      const res = await getDoctors(
+      const data = await getDoctors(
         {
           CenterType: centerType
             ? (+centerType as CenterOwnershipTypes)
@@ -61,14 +64,15 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
           Score: score ? +score : undefined,
           ServiceId: serviceId ? +serviceId : undefined,
           WorkDays: workDays ? workDays.split(",").map((d) => +d) : undefined,
+          OrderByType: orderByType ? (+orderByType as OrderByType) : undefined,
           PageNumber: page ? +page : 1,
           PageSize: pageSize ? +pageSize : 10,
         },
         { signal }
       );
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      setDoctors(res.data);
+      setDoctors(data);
     }
   );
 

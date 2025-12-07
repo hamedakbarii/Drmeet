@@ -2,24 +2,23 @@ import Image from "next/image";
 
 import { ToShamsiDate } from "@/lib/dateTimeHelper";
 
-import { TooltipUI } from "@/common/ui/tooltipUI";
 import { Services } from "@/common/ui/services";
+import { PictureGallery } from "@/common/ui/pictureGallery";
 
 import { DoctorCard } from "./doctorCard";
 import { CenterBlogsSlider } from "./centerBlogsSlider";
-import { PictureGallery } from "@/common/ui/pictureGallery";
+import { CenterQA } from "./centerQA";
 
 import { ICONS } from "@/constants/icons";
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 import { PictureTypesLabel } from "@/constants/enums/pictureTypes";
-import { CenterQA } from "./centerQA";
 
 interface CenterInfoProps {
   centerData: IGetCenterByIdResponse;
 }
 
 export const CenterInfo = ({ centerData }: CenterInfoProps) => {
-  const { center, centerDepartment, servicesAvailable } = centerData;
+  const { center, servicesAvailable } = centerData;
 
   const centerInfos = [
     {
@@ -29,7 +28,7 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
     },
     {
       label: "مدیر مرکز",
-      value: center.adminName,
+      value: center.adminName || center.adminDisplayName,
       icon: ICONS.Admin,
     },
     {

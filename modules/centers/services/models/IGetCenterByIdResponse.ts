@@ -22,6 +22,7 @@ type ICenter = {
   region: string | null;
   bio: string | null;
   dateOfEstablishment: string | null;
+  adminDisplayName: string | null;
   adminName: string | null;
   phoneNumber: string | null;
   phone: string | null;

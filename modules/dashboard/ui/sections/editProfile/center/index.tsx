@@ -21,8 +21,8 @@ import { PasswordManagement } from "./passwordManagement";
 
 export const EditCenterProfileSection = () => {
   const {
-    states: { tab, isLoading },
-    actions: { setTab, setIsLoading },
+    states: { currentTab, isLoading },
+    actions: { setCurrentTab, setIsLoading },
   } = useEditProfileCtx();
 
   const [centerInfo, setCenterInfo] =
@@ -40,7 +40,7 @@ export const EditCenterProfileSection = () => {
   const renderContent = () => {
     if (!centerInfo) return null;
 
-    switch (tab) {
+    switch (currentTab) {
       case CenterProfile.GeneralInfo:
         return (
           <GeneralInfoForm
@@ -126,8 +126,8 @@ export const EditCenterProfileSection = () => {
     <section className="p-2 h-full w-full space-y-4">
       <TabUI
         tabs={tabs}
-        value={tab}
-        onChange={(e, v: CenterProfile) => setTab(v)}
+        value={currentTab}
+        onChange={(e, v: CenterProfile) => setCurrentTab(v)}
       />
 
       {renderContent()}

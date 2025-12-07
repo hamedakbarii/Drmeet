@@ -73,7 +73,7 @@ export const Filter = () => {
     const newOptions = data.list.map((d) => ({
       label: d.fullName,
       value: d.id,
-      picture: d.picture,
+      picture: d.picture?.startsWith("/") ? d.picture : null,
     }));
 
     setDoctorOptions((prev) =>
@@ -93,7 +93,7 @@ export const Filter = () => {
   return (
     <form
       onSubmit={handleSearch}
-      className="w-full flex flex-wrap md:flex-nowrap items-start gap-2 md:max-w-full lg:max-w-5/6 xl:max-w-1/2"
+      className="w-full flex flex-wrap md:flex-nowrap items-start gap-2 md:max-w-full lg:max-w-5/6 2xl:max-w-1/2"
     >
       <DatePickerUI
         fullWidth

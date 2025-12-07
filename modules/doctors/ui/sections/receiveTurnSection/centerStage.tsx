@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Divider } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
@@ -93,7 +93,10 @@ export const CenterStage = ({
   }, [centerId]);
 
   const isDisabled =
-    !centerId || (!isPrivateClinic && !departmentId) || !serviceId;
+    !centerId ||
+    (useParsizTebShifts && !departmentId) ||
+    (!isPrivateClinic && !departmentId) ||
+    (!useParsizTebShifts && !serviceId);
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
@@ -187,32 +190,37 @@ export const CenterStage = ({
             </p>
           )}
         </div>
-        <Divider className="text-gray-600">
-          <p>خدمت</p>
-        </Divider>
+        {!useParsizTebShifts && (
+          <>
+            <Divider className="text-gray-600">
+              <p>خدمت</p>
+            </Divider>
 
-        <div className="space-y-2 h-28 overflow-y-auto p-2">
-          {doctor.availableServices && doctor.availableServices?.length > 0 ? (
-            doctor.availableServices.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                className={cn(
-                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
-                  serviceId === s.id &&
-                    "bg-secondary hover:bg-secondary text-gray-50"
-                )}
-                onClick={() => handleClickService(s.id)}
-              >
-                {s.name}
-              </button>
-            ))
-          ) : (
-            <p className="w-full text-center p-2 text-gray-600">
-              پزشک خدمتی ندارد
-            </p>
-          )}
-        </div>
+            <div className="space-y-2 h-28 overflow-y-auto p-2">
+              {doctor.availableServices &&
+              doctor.availableServices?.length > 0 ? (
+                doctor.availableServices.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={cn(
+                      "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
+                      serviceId === s.id &&
+                        "bg-secondary hover:bg-secondary text-gray-50"
+                    )}
+                    onClick={() => handleClickService(s.id)}
+                  >
+                    {s.name}
+                  </button>
+                ))
+              ) : (
+                <p className="w-full text-center p-2 text-gray-600">
+                  پزشک خدمتی ندارد
+                </p>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
       <ButtonUI

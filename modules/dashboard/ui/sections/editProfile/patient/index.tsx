@@ -21,8 +21,8 @@ import { IGetPatientGeneralInfosResponse } from "@/modules/dashboard/services/mo
 
 export const EditPatientProfileView = () => {
   const {
-    states: { tab, isLoading },
-    actions: { setTab, setIsLoading },
+    states: { currentTab, isLoading },
+    actions: { setCurrentTab, setIsLoading },
   } = useEditProfileCtx();
 
   const [patientInfo, setPatientInfo] =
@@ -40,7 +40,7 @@ export const EditPatientProfileView = () => {
   const renderContent = () => {
     if (!patientInfo) return null;
 
-    switch (tab) {
+    switch (currentTab) {
       case CenterProfile.GeneralInfo:
         return (
           <GeneralInfoForm
@@ -91,8 +91,8 @@ export const EditPatientProfileView = () => {
     <section className="p-2 h-full w-full space-y-4">
       <TabUI
         tabs={tabs}
-        value={tab}
-        onChange={(e, v: CenterProfile) => setTab(v)}
+        value={currentTab}
+        onChange={(e, v: CenterProfile) => setCurrentTab(v)}
       />
 
       {renderContent()}

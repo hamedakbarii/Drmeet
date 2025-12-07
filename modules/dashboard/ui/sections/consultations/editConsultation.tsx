@@ -7,7 +7,7 @@ import { ErrorMessage } from "@hookform/error-message";
 
 import {
   getAvailableServicesSelectList,
-  getCenterDoctors,
+  getCenterDoctorsSelectList,
 } from "@/common/services";
 import { editDoctorConsultation } from "@/modules/dashboard/services";
 
@@ -35,8 +35,8 @@ interface EditConsultationProps {
 }
 
 const consultationOptions = Object.entries(ConsultationType)
-  .filter(([key, value]) => typeof value === "number")
-  .map(([key, value]) => ({
+  .filter(([, value]) => typeof value === "number")
+  .map(([, value]) => ({
     label: ConsultationTypeLabel[value as ConsultationType],
     value: value as ConsultationType,
   }));
@@ -134,10 +134,10 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
 
       const { centerId } = workPlace;
 
-      const data = await getCenterDoctors(
+      const data = await getCenterDoctorsSelectList(
         {
           CenterId: centerId,
-          Title: params.searchedValue,
+          Q: params.searchedValue,
           PageNumber: params.PageNumber,
           PageSize: params.PageSize,
         },

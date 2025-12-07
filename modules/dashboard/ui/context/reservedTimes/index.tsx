@@ -29,19 +29,22 @@ const ReservedTimesProvider = ({ children }: { children: React.ReactNode }) => {
       setIsLoading(true);
 
       const { from, to } = date;
-      const From = moment(
-        `${from?.year}/${from?.month}/${from?.day}`,
-        "jYYYY/jMM/jDD"
-      ).format("YYYY-M-D");
-      const UpTo = moment(
-        `${to?.year}/${to?.month}/${to?.day}`,
-        "jYYYY/jMM/jDD"
-      ).format("YYYY-M-D");
+      const From = from
+        ? moment(
+            `${from.year}/${from.month}/${from.day}`,
+            "jYYYY/jMM/jDD"
+          ).format("YYYY-M-D")
+        : null;
+      const UpTo = to
+        ? moment(`${to.year}/${to.month}/${to.day}`, "jYYYY/jMM/jDD").format(
+            "YYYY-M-D"
+          )
+        : null;
       const res = await getPatientReservedTimes({
         CenterId: center ?? undefined,
         DoctorId: doctorId ?? undefined,
-        From,
-        UpTo,
+        From: From ?? undefined,
+        UpTo: UpTo ?? undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });

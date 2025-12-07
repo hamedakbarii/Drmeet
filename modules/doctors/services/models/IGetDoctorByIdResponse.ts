@@ -43,6 +43,10 @@ interface IDepartment {
 interface IScore {
   count: number;
   average: number;
+  behaviorScoreAverage: number;
+  treatmentQualityScoreAverage: number;
+  economicEfficiencyScoreAverage: number;
+  recoveryScoreAverage: number;
 }
 
 interface IAddress {

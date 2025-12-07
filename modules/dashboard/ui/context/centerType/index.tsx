@@ -31,7 +31,7 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
   >(null);
   const [status, setStatus] = useState<Status>(Status.Active);
   const [centerType, setCenterType] = useState<CenterOwnershipTypes>(
-    CenterOwnershipTypes.PrivateOffice
+    CenterOwnershipTypes.All
   );
   const [title, setTitle] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
@@ -48,14 +48,16 @@ const CenterTypesProvider = ({ children }: { children: React.ReactNode }) => {
       if (reset) {
         setTitle("");
         setStatus(Status.Active);
+        setCenterType(CenterOwnershipTypes.All);
       }
 
       const data = await getCenterTypes({
         Title: reset ? undefined : !!title ? title : undefined,
         Status: reset ? true : !!status,
-        CenterType: centerType,
+        CenterType:
+          centerType === CenterOwnershipTypes.All ? undefined : centerType,
         PageNumber: pageNumber,
-        PageSize: 15,
+        PageSize: 20,
       });
       if (!data) return;
 

@@ -6,9 +6,9 @@ interface CenterBannerProps {
 }
 export const CenterBanner = ({ name, picture }: CenterBannerProps) => {
   return (
-    <section className="py-10 px-5 md:py-20 md:px-20 rounded-sm bg-secondary">
+    <section className="size-full py-10 px-5 sm:py-20 sm:px-20 rounded-sm bg-secondary">
       <div className="flex items-center gap-6">
-        <div className="relative size-20 md:size-44 rounded-sm overflow-hidden">
+        <div className="relative size-20 sm:size-44 rounded-sm overflow-hidden">
           <Image
             priority
             loading="eager"
@@ -23,7 +23,7 @@ export const CenterBanner = ({ name, picture }: CenterBannerProps) => {
           />
         </div>
 
-        <h1 className="text-gray-50 text-xl md:text-3xl">{name}</h1>
+        <h1 className="text-gray-50 text-xl sm:text-3xl">{name}</h1>
       </div>
     </section>
   );

@@ -128,7 +128,6 @@ export const DateTimeStage = ({
   const getNearestReserveTime = async () => {
     try {
       setIsLoading(true);
-      if (!departmentId) return;
 
       const data = await getDoctorNearestReserveTime({
         DoctorId: doctorId,
@@ -157,20 +156,20 @@ export const DateTimeStage = ({
     }
   };
 
-  const handleTimeClick = (tId: number | string) => {
-    if (typeof tId === "string") {
+  const handleTimeClick = (time: number | string) => {
+    if (typeof time === "string") {
       const requestTimes = getValues("requestTimes");
-      if (requestTimes.includes(tId)) {
-        const newTimes = requestTimes.filter((t) => t !== tId);
+      if (requestTimes.includes(time)) {
+        const newTimes = requestTimes.filter((t) => t !== time);
         setValue("requestTimes", newTimes);
       } else {
-        const newTimes = [...requestTimes, tId];
+        const newTimes = [...requestTimes, time];
         setValue("requestTimes", newTimes);
       }
     } else {
-      if (tId === timeId) return setValue("timeId", 0);
+      if (time === timeId) return setValue("timeId", 0);
 
-      return setValue("timeId", tId);
+      return setValue("timeId", time);
     }
   };
 
@@ -182,8 +181,12 @@ export const DateTimeStage = ({
   const timeId = watch("timeId");
   const date = watch("date");
   const requestTimes = watch("requestTimes");
+  const centerDoctorShiftRangeId = watch("centerDoctorShiftRangeId");
+  const requestDate = watch("requestDate");
 
-  const isDisabled = !!!shiftId || !!!timeId || !!!date;
+  const isDisabled = useParsizTebShifts
+    ? requestTimes.length === 0 || !centerDoctorShiftRangeId || !requestDate
+    : !!!shiftId || !!!timeId || !!!date;
   const startYear = today.year;
   const endYear = today.year + 2;
 
@@ -301,6 +304,7 @@ export const DateTimeStage = ({
           >
             <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3">
               <CalendarUI
+                minimumDate={today}
                 selectorStartingYear={startYear}
                 selectorEndingYear={endYear}
                 value={selectedDay}
@@ -317,9 +321,9 @@ export const DateTimeStage = ({
                 parsizTebShifts ? (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
                     {parsizTebShifts.freeTimes.length > 0 ? (
-                      parsizTebShifts.freeTimes.map((t) => (
+                      parsizTebShifts.freeTimes.map((t, index) => (
                         <button
-                          key={t.shiftId}
+                          key={index}
                           disabled={t.reservedBefore}
                           type="button"
                           className={cn(
@@ -355,7 +359,7 @@ export const DateTimeStage = ({
                   />
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
                     {doctorShifts[currentTab].turnTimes.length > 0 ? (
-                      doctorShifts[currentTab].turnTimes.map((t) => (
+                      doctorShifts[currentTab].turnTimes.map((t, index) => (
                         <button
                           key={t.timeId}
                           disabled={!t.isShiftAvailable}

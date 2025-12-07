@@ -43,7 +43,7 @@ const CitiesProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await getIranCities({
         Title: reset ? undefined : !!title ? title : undefined,
         PageNumber: pageNumber,
-        PageSize: 15,
+        PageSize: 20,
       });
       if (!data) return;
 

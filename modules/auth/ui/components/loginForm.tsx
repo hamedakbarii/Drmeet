@@ -25,6 +25,7 @@ import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 import { PatientTypes } from "@/constants/enums/patientTypes";
+import { User } from "@/constants/enums/user";
 
 type LoginSchemaType = z.infer<ReturnType<typeof LoginSchema>>;
 
@@ -67,6 +68,7 @@ export const LoginForm = () => {
           username: values.username,
           password: values.password,
           typeOrigin: values.patientType,
+          userType: User.Center
         },
         {
           signal,

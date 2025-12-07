@@ -9,16 +9,16 @@ const EditCenterProfileCtx = createContext<ICtxValue | null>(null);
 
 const EditProfileProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [tab, setTab] = useState(CenterProfile.GeneralInfo);
+  const [currentTab, setCurrentTab] = useState(CenterProfile.GeneralInfo);
 
   const value: ICtxValue = {
     states: {
       isLoading,
-      tab,
+      currentTab,
     },
     actions: {
       setIsLoading,
-      setTab,
+      setCurrentTab,
     },
     handlers: {},
   };

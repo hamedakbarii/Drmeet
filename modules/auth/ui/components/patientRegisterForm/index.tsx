@@ -85,7 +85,7 @@ export const PatientRegisterForm = () => {
 
       dispatchToken(tokenObj);
 
-      const userInfoRes = await getUserDetail();
+      const userInfoRes = await getUserDetail({});
 
       if (!userInfoRes || !userInfoRes.data) return;
 

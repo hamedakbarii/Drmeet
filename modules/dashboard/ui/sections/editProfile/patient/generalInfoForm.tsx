@@ -13,9 +13,10 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { editPatientProfile } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { AccessControl } from "@/lib/accessControl";
 import { getInsurnacesSelectList } from "@/common/services";
 
+import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { DatePickerUI } from "@/common/ui/datePickerUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { ErrorMessage } from "@hookform/error-message";
@@ -29,7 +30,6 @@ import { User } from "@/constants/enums/user";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
-import { AccessControl } from "@/lib/accessControl";
 
 const today = utils("fa").getToday();
 
@@ -61,6 +61,7 @@ export const GeneralInfoForm = ({
     formState: { errors, isDirty },
     handleSubmit,
     setValue,
+    watch,
   } = useForm<z.infer<typeof EditPatientProfileSchema>>({
     defaultValues: {
       firstName: "",
@@ -237,7 +238,7 @@ export const GeneralInfoForm = ({
                   disabled={isLoading}
                   fileUploadType={FileUploadType.Profile}
                   className="p-6 text-center w-full max-w-xs lg:max-w-sm cursor-pointer min-h-[200px] flex items-center justify-center border-2 border-dashed animate- border-gray-400 text-gray-400 hover:text-blue-500 hover:border-blue-500 transition-colors duration-200 rounded-md"
-                  fileWrapperClassName="w-fit flex justify-center"
+                  fileWrapperClassName="w-fit flex flex-col justify-center"
                 />
               )}
             />

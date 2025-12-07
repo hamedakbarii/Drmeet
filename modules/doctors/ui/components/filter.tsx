@@ -3,34 +3,42 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import qs from "query-string";
 
+import { cn } from "@/lib/cn";
+
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { DoctorFilterMobile } from "../sections/doctorsSections/doctorFilterMobile";
 
-import { cn } from "@/lib/cn";
-
-import { doctorsFilters } from "@/constants/fakeData";
 import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IGetDoctorsFiltersResponse";
+import { OrderByType, OrderByTypeLabel } from "@/constants/enums/orderByType";
 
-export const queryKey = "sortBy";
+export const queryKey = "orderByType";
 
 interface FilterProps {
-  filters: IGetDoctorsFiltersResponse | null
+  filters: IGetDoctorsFiltersResponse | null;
 }
+
+const OrderByTypeOptions = Object.entries(OrderByType)
+  .filter(([, value]) => typeof value === "number")
+  .map(([, value]) => ({
+    label: OrderByTypeLabel[value as OrderByType],
+    value: value as OrderByType,
+  }));
 
 export const Filter = ({ filters }: FilterProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  console.log({ OrderByTypeOptions });
 
   const sortBy = searchParams.get(queryKey);
 
-  const handleSortClick = (title: string) => {
+  const handleSortClick = (type: string) => {
     const url = qs.stringifyUrl(
       {
         url: pathname,
         query: {
-          [queryKey]: sortBy === title ? null : title,
+          [queryKey]: sortBy === type ? null : type,
         },
       },
       {
@@ -48,16 +56,16 @@ export const Filter = ({ filters }: FilterProps) => {
         {/* <span className="font-thin text-gray-400 hover:cursor-default">
           ترتیب نمایش
         </span> */}
-        {doctorsFilters.map((f) => (
+        {OrderByTypeOptions.map((f) => (
           <ButtonUI
             className={cn(
               "!bg-transparent !shadow-none !text-gray-500 !text-sm",
-              sortBy === f.label && "!bg-white"
+              sortBy !== null && +sortBy === f.value && "!bg-white"
             )}
-            key={f.id}
-            onClick={() => handleSortClick(f.label)}
+            key={f.value}
+            onClick={() => handleSortClick(f.value.toString())}
           >
-            {f.title}
+            {f.label}
           </ButtonUI>
         ))}
       </span>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { getCenterDoctors } from "@/common/services";
+import { getCenterDoctorsSelectList } from "@/common/services";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -47,10 +47,10 @@ export const Filter = () => {
 
       const { centerId } = workPlace;
 
-      const data = await getCenterDoctors(
+      const data = await getCenterDoctorsSelectList(
         {
           CenterId: centerId,
-          Title: params.searchedValue,
+          Q: params.searchedValue,
           PageNumber: params.PageNumber,
           PageSize: params.PageSize,
         },

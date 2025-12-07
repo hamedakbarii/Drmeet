@@ -1,29 +1,31 @@
-import { doctors } from "@/constants/fakeData";
-import { ICONS } from "@/constants/icons";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+
+import { ICONS } from "@/constants/icons";
+import { IGetDoctorsSelectListResponse } from "@/modules/doctors/services/models/IGetDoctorsSelectListResponse";
 
 interface DoctorCardProps {
-  doctor: (typeof doctors)[number];
+  doctor: IGetDoctorsSelectListResponse["list"][number];
 }
 
 export const DoctorCard = ({ doctor }: DoctorCardProps) => {
-  const fullName = `${doctor.firstName} ${doctor.lastName}`;
-
   return (
     <div className="p-3 rounded-xl bg-gray-100 flex items-center gap-3">
       <div className="relative size-14 rounded-full">
         <Image
           fill
           className="object-cover"
-          src={doctor.picture ?? "/images/doctorAvatar/men.png"}
-          alt={fullName}
+          src={
+            doctor.picture
+              ? "data:image/png;base64," + doctor.picture
+              : "/images/doctorAvatar/men.png"
+          }
+          alt={doctor.fullName}
         />
       </div>
 
-      <div className="">
-        <p className="text-primary">{`دکتر ${fullName}`}</p>
+      <div className="space-y-0.5">
+        <p className="text-primary">{`دکتر ${doctor.fullName}`}</p>
         <p className="text-sm text-gray-400">{doctor.expertise}</p>
       </div>
 

@@ -2,10 +2,7 @@
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import {
-  AutocompleteCustom,
-  ICustomAutoCompleteOptions,
-} from "@/common/ui/autoCompleteUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useCenterTypesCtx } from "../../context/centerType";
 
@@ -78,7 +75,7 @@ export const Filter = () => {
             null
           }
           onChange={(o) => {
-            if (!o) return setCenterType(CenterOwnershipTypes.Clinic);
+            if (!o) return setCenterType(CenterOwnershipTypes.All);
 
             return setCenterType(o.value);
           }}

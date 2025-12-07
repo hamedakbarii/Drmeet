@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-import { DoctorCard } from "./components/doctorCard";
-
-import { doctors } from "@/constants/fakeData";
+import { DoctorsList, DoctorsListSkeleton } from "./components/doctorsList";
+import { OrderByType } from "@/constants/enums/orderByType";
+import { Suspense } from "react";
 
 export const DoctorsListSection = () => {
   return (
@@ -14,14 +14,12 @@ export const DoctorsListSection = () => {
         <div className="space-y-5 w-full max-w-3xl mx-auto">
           <h3 className=" text-gray-500 text-center">فعال‌ترین پزشکان</h3>
 
-          <div className="space-y-2">
-            {doctors.slice(0, 5).map((d) => (
-              <DoctorCard key={d.id} doctor={d} />
-            ))}
-          </div>
+          <Suspense fallback={<DoctorsListSkeleton />}>
+            <DoctorsList OrderByType={OrderByType.Active} />
+          </Suspense>
 
           <Link
-            href="/doctors?activeDoctor=true"
+            href={`/doctors?orderByType=${OrderByType.Active}`}
             className="block mx-auto w-fit p-2 px-4 text-white bg-secondary hover:bg-secondary/70 rounded-xl transition duration-200"
           >
             لیست فعال‌ترین پزشکان
@@ -31,14 +29,12 @@ export const DoctorsListSection = () => {
         <div className="space-y-5 w-full max-w-3xl mx-auto">
           <h3 className=" text-gray-500 text-center">جدیدترین پزشکان</h3>
 
-          <div className="space-y-2">
-            {doctors.slice(0, 5).map((d) => (
-              <DoctorCard key={d.id} doctor={d} />
-            ))}
-          </div>
+          <Suspense fallback={<DoctorsListSkeleton />}>
+            <DoctorsList OrderByType={OrderByType.Newest} />
+          </Suspense>
 
           <Link
-            href="/doctors?newAddedDoctor=true"
+            href={`/doctors?orderByType=${OrderByType.Newest}`}
             className="block mx-auto w-fit p-2 px-4 text-white bg-secondary hover:bg-secondary/70 rounded-xl transition duration-200"
           >
             لیست جدیدترین پزشکان

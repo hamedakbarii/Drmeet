@@ -36,7 +36,10 @@ const getDoctors = async (
       }
     );
 
-    return res.data;
+    if (!res || !res.data) return;
+    const { data } = res.data;
+
+    return data;
   } catch (error) {
     console.log("ERROR_IN_FETCHING_DOCTORS", error);
   }

@@ -13,19 +13,27 @@ import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDo
 import { ShiftTypeLabel } from "@/constants/enums/shiftType";
 import { WeekDaysLabel } from "@/constants/enums/weekDays";
 
-interface ShiftsButtonProps {
+type IShift = IGetCenterDoctorsResponse["list"][number]["shifts"][number];
+
+interface ShiftButtonProps {
   disabled?: boolean;
   doctorId: number;
-  shifts: IGetCenterDoctorsResponse["list"][number]["shifts"];
+  shifts: IShift[];
   handleRemove: (shiftId: number) => Promise<void>;
 }
 
-export const ShiftsButton = ({
+const formatShift = (shift: IShift) => {
+  return `${WeekDaysLabel[shift.dayOfWeek]} (${
+    ShiftTypeLabel[shift.shiftType]
+  }) از ${toPersianTimes(shift.startTime)} تا ${toPersianTimes(shift.endTime)}`;
+};
+
+export const ShiftButton = ({
   doctorId,
   shifts,
   disabled,
   handleRemove,
-}: ShiftsButtonProps) => {
+}: ShiftButtonProps) => {
   const pathname = usePathname();
 
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
@@ -72,11 +80,7 @@ export const ShiftsButton = ({
           {shifts.map((s, index) => (
             <Fragment key={s.shiftId}>
               <div className="flex items-center justify-between gap-2">
-                <p className="text-gray-500">{`${
-                  WeekDaysLabel[s.dayOfWeek]
-                } ${toPersianTimes(s.startTime)} - ${toPersianTimes(
-                  s.endTime
-                )} (${ShiftTypeLabel[s.shiftType]})`}</p>
+                <p className="text-gray-500">{formatShift(s)}</p>
                 <TooltipUI title="حذف شیفت پزشک">
                   <ButtonUI
                     loading={disabled}

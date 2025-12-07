@@ -6,8 +6,9 @@ export interface IGetDoctorsSelectListResponse {
 }
 
 type IDoctorItem = {
-  id:number;
+  id: number;
   remoteDoctorId: number;
   picture: string;
+  expertise: string | null;
   fullName: string;
 };

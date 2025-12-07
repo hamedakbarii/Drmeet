@@ -7,7 +7,7 @@ import { ErrorMessage } from "@hookform/error-message";
 
 import {
   getAvailableServicesSelectList,
-  getCenterDoctors,
+  getCenterDoctorsSelectList,
 } from "@/common/services";
 import { createDoctorConsultation } from "@/modules/dashboard/services";
 
@@ -130,10 +130,10 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
 
       const { centerId } = workPlace;
 
-      const data = await getCenterDoctors(
+      const data = await getCenterDoctorsSelectList(
         {
           CenterId: centerId,
-          Title: params.searchedValue,
+          Q: params.searchedValue,
           PageNumber: params.PageNumber,
           PageSize: params.PageSize,
         },

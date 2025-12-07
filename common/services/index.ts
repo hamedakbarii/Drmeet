@@ -37,6 +37,9 @@ import { IGetCenterCommentsResponse } from "./models/IGetCenterCommentsResponse"
 import { IGetInsurnacesSelectListParams } from "./models/IGetInsurnacesSelectListParams";
 import { IGetInsurnacesSelectListResponse } from "./models/IGetInsurnacesSelectListResponse";
 import { IEditPasswordBody } from "./models/IEditPasswordBody";
+import { IGetCenterDoctorsSelectListParams } from "./models/IGetCenterDoctorsSelectListParams";
+import { IGetCenterDoctorsSelectListResponse } from "./models/IGetCenterDoctorsSelectListResponse";
+import { IGetUserDetailParams } from "./models/IGetUserDetailParams";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -82,13 +85,18 @@ const getCenters = async (
   }
 };
 
-const getUserDetail = async (config?: AxiosRequestConfig<any>) => {
+const getUserDetail = async (
+  params: IGetUserDetailParams,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.get<IResBase<IGetUserDetailResponse>>(
       "Account/GetDetailsUser",
       {
         ...config,
+        params,
         headers: {
+          ...config?.headers,
           requiresAuth: true,
         },
       }
@@ -542,6 +550,31 @@ const editPassword = async (
   }
 };
 
+const getCenterDoctorsSelectList = async (
+  params: IGetCenterDoctorsSelectListParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetCenterDoctorsSelectListResponse>
+    >("doctor/CenterDoctorSelectList", {
+      ...config,
+      ...params,
+      headers: {
+        ...config?.headers,
+        requiresAuth: true,
+      },
+    });
+    if (!res) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_DOCTORS_SELECT_LIST", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -568,4 +601,5 @@ export {
   createCenterComment,
   getInsurnacesSelectList,
   editPassword,
+  getCenterDoctorsSelectList,
 };

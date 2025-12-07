@@ -4,6 +4,7 @@ import Image from "next/image";
 import { CategoryCard } from "./components/categoryCard";
 
 import { categoriesList } from "@/constants/fakeData";
+import { CategoryList } from "./components/categoryList";
 
 export const CategorySection = () => {
   return (
@@ -42,14 +43,7 @@ export const CategorySection = () => {
         </div>
       </div>
       <div className="w-full max-w-6xl mx-auto space-y-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-start gap-10 px-3">
-        {categoriesList.map((item) => (
-          <CategoryCard
-            key={item.id}
-            title={item.title}
-            imageSrc={item.imageSrc}
-            alt={item.alt}
-          />
-        ))}
+        <CategoryList />
       </div>
 
       <div className="absolute -bottom-10 right-1/2 translate-x-1/2 w-full max-w-full lg:max-w-3/4 mx-auto flex flex-col lg:flex-row justify-evenly items-center gap-4 px-2">

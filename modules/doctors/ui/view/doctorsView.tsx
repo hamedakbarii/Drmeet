@@ -19,6 +19,7 @@ interface DoctorsViewProps {
     serviceId?: string;
     gender?: string;
     score?: string;
+    orderByType?: string;
     page?: string;
     pageSize?: string;
   };

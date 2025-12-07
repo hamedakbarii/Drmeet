@@ -142,7 +142,7 @@ export const FileUploadUI = ({
               ) : (
                 <Image
                   src={"data:image/png;base64," + value}
-                  alt="BlogPicture"
+                  alt="image"
                   fill
                   className="object-fill"
                 />

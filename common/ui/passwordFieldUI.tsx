@@ -44,7 +44,7 @@ export const PasswordFieldUI: FC<IPasswordFieldUIProps> = ({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const defaultValue = queryKey ? searchParams.get(queryKey) || "" : "";
+  const defaultValue = queryKey ? searchParams.get(queryKey) || "" : undefined;
 
   const onChangeHandler = (value: string) => {
     if (debounced && queryKey) {

@@ -8,11 +8,10 @@ import { Stars } from "@/common/ui/stars";
 
 import { DoctorBlogsSlider } from "./doctorBlogsSlider";
 import { Bar } from "../../../../common/ui/bar";
+import { Commnets } from "./commnets";
 
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
-import { doctors } from "@/constants/fakeData";
-import { Commnets } from "./commnets";
 
 interface DoctorInfoProps {
   doctor: IGetDoctorByIdResponse;
@@ -70,7 +69,25 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     },
   ];
 
-  const fakeDoctor = doctors[0];
+  const survey = [
+    {
+      title: "برخورد مناسب",
+      score: doctor.score?.behaviorScoreAverage ?? 0,
+    },
+    {
+      title: "کیفیت درمان",
+      score: doctor.score?.treatmentQualityScoreAverage ?? 0,
+    },
+    {
+      title: "صرفه اقتصادی",
+      score: doctor.score?.economicEfficiencyScoreAverage ?? 0,
+    },
+    {
+      title: "بهبودی بیمار",
+      score: doctor.score?.recoveryScoreAverage ?? 0,
+    },
+  ];
+
   return (
     <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-10">
       <div className="bg-gray-100 rounded-xl p-2 space-y-3">
@@ -150,9 +167,8 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       <div className="border border-gray-200 rounded-xl p-5 space-y-4">
         <h2 className="font-semibold text-slate-700">{`نظرات در مورد دکتر ${doctor.fullName}`}</h2>
 
-        {/* TODO: Add Survey for doctor */}
-        {fakeDoctor.survey.map((s) => (
-          <div key={s.id}>
+        {survey.map((s, index) => (
+          <div key={index}>
             <div className="flex items-center justify-between text-base px-2 space-y-1">
               <p>{s.title}</p>
               <p>{s.score.toLocaleString("fa-IR")}%</p>

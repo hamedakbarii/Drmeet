@@ -44,7 +44,7 @@ const ExpertisesProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await getExpertises({
         Title: reset ? undefined : !!title ? title : undefined,
         PageNumber: pageNumber,
-        PageSize: 10,
+        PageSize: 20,
       });
       if (!data) return;
 
