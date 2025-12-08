@@ -37,26 +37,24 @@ enum PaymentMethod {
   Cash,
 }
 
+type FromType = z.infer<typeof ReceiveTurnSchema>;
+
 export const ConfirmationStage = ({
   doctorId,
   useParsizTebShifts,
   onComplete,
   handlePrevious,
 }: ConfirmationStageProps) => {
-  type ParsizFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<true>>>;
-  type DefaultFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<false>>>;
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
-  const { control, handleSubmit } = useFormContext<
-    ParsizFormSchema | DefaultFormSchema
-  >();
+  const { control, handleSubmit } = useFormContext<FromType>();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
     PaymentMethod.Cash
   );
 
   const { onSubmit } = useAbortableCall(
-    async (values: ParsizFormSchema | DefaultFormSchema, { signal }) => {
+    async (values: FromType, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Patient],
         userInfo?.userRoles

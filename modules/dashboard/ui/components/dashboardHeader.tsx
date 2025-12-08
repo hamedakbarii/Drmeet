@@ -7,13 +7,13 @@ import { cn } from "@/lib/cn";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DropdownItem } from "@/common/ui/dropdownItem";
-import { UserSettings } from "@/common/ui/userSettings";
 
 import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
 
 import { ICONS } from "@/constants/icons";
 import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { UserSettings } from "./userSettings";
 
 export const DashboardHeader = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -195,7 +195,6 @@ export const DashboardHeader = () => {
         <WorkPlaceModal
           centerId={workPlace?.centerId}
           userType={workPlace?.userType}
-          centerType={workPlace?.centerType}
           onClose={() =>
             setMenuItemsState((prev) => ({ ...prev, workPlace: false }))
           }

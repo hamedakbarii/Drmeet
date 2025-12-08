@@ -15,6 +15,7 @@ import { PatientTypes } from "../enums/patientTypes";
 import { ConsultationType } from "../enums/consulationType";
 import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
 import { LayoutPageType } from "../enums/layoutPageType";
+import { AppointmentType } from "../enums/appointmentType";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -618,47 +619,30 @@ const EditSliderSchema = z.object({
     ),
 });
 
-function ReceiveTurnSchema<T extends boolean>(
-  useParsizTebShifts: T
-): T extends true
-  ? z.ZodObject<{
-      centerDoctorShiftRangeId: z.ZodNumber;
-      departmentId: z.ZodNumber;
-      centerId: z.ZodNumber;
-      requestTimes: z.ZodArray<z.ZodString>;
-      requestDate: z.ZodString;
-      comment: z.ZodNullable<z.ZodString>;
-    }>
-  : z.ZodObject<{
-      shiftId: z.ZodNumber;
-      timeId: z.ZodNumber;
-      centerId: z.ZodNumber;
-      serviceId: z.ZodNumber;
-      departmentId: z.ZodOptional<z.ZodNumber>;
-      date: z.ZodString;
-      description: z.ZodNullable<z.ZodString>;
-    }> {
-  if (useParsizTebShifts) {
-    return z.object({
-      centerDoctorShiftRangeId: z.number().min(1, "شیفت را انتخاب کنید"),
-      departmentId: z.number().min(1, "بخش را انتخاب کنید"),
-      centerId: z.number().min(1, "آیدی مرکز الزامیست"),
-      requestTimes: z.array(z.string()).min(1, "زمان مراجعه را انتخاب کنید"),
-      requestDate: z.string().min(1, "تاریخ مراجعه را انتخاب کنید"),
-      comment: z.string().max(200).nullable(),
-    }) as any;
-  }
+const BaseFormSchema = z.object({
+  centerId: z.number().min(1),
+  departmentId: z.number().optional(),
+});
 
-  return z.object({
-    shiftId: z.number().min(1, "زمان مراجعه را انتخاب کنید"),
-    timeId: z.number().min(1, "زمان مراجعه را انتخاب کنید"),
-    centerId: z.number().min(1, "مرکز مورد نظر را انتخاب کنید"),
-    serviceId: z.number().min(1, "مرکز مورد نظر را انتخاب کنید"),
-    departmentId: z.number().optional(),
-    date: z.string().min(1, "تاریخ مورد نظر را انتخاب کنید"),
-    description: z.string().max(200).nullable(),
-  }) as any;
-}
+const ParsizReserveTimeSchema = BaseFormSchema.extend({
+  centerDoctorShiftRangeId: z.number().min(1),
+  requestTimes: z.array(z.string()).min(1),
+  requestDate: z.string().min(1),
+  comment: z.string().max(200).nullable(),
+});
+
+const DrMeetReserveTimeSchema = BaseFormSchema.extend({
+  shiftId: z.number().min(1),
+  timeId: z.number().min(1),
+  serviceId: z.number().min(1),
+  date: z.string().min(1),
+  description: z.string().max(200).nullable(),
+});
+
+const ReceiveTurnSchema = z.union([
+  ParsizReserveTimeSchema,
+  DrMeetReserveTimeSchema,
+]);
 
 const AddCenterServiceByAdminSchema = z.object({
   name: z
@@ -1036,6 +1020,12 @@ const PasswordManagementSchema = z
     });
   });
 
+const CenterSettingsSchema = z.object({
+  appointmentType: z.nativeEnum(AppointmentType, {
+    message: "شیوه رزرو وقت را انتخاب کنید",
+  }),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1046,6 +1036,8 @@ export {
   RegisterSchema,
   EditPatientProfileSchema,
   ReserveAppointmentSchema,
+  ParsizReserveTimeSchema,
+  DrMeetReserveTimeSchema,
   ReceiveTurnSchema,
   ReserveTimeSchema,
   AddShiftSchema,
@@ -1075,4 +1067,5 @@ export {
   LocationSchema,
   AddLayoutItemSchema,
   PasswordManagementSchema,
+  CenterSettingsSchema,
 };

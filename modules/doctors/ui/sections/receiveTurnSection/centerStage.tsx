@@ -8,32 +8,34 @@ import { z } from "zod";
 import { useFormContext } from "react-hook-form";
 
 import { cn } from "@/lib/cn";
+import { getParsizTebCenterDepartments } from "@/modules/doctors/services";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { ICONS } from "@/constants/icons";
 import { ReceiveTurnSchema } from "@/constants/schemas";
 import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
-import { getParsizTebCenterDepartments } from "@/modules/doctors/services";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
   useParsizTebShifts: boolean;
-  handleNext: () => void;
+  onNext: () => void;
 }
+
+type FromType = z.infer<typeof ReceiveTurnSchema>;
 
 export const CenterStage = ({
   doctor,
   useParsizTebShifts,
-  handleNext,
+  onNext,
 }: CenterStageProps) => {
-  type ParsizFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<true>>>;
-  type DefaultFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<false>>>;
   const router = useRouter();
-  const { setValue, watch } = useFormContext<
-    ParsizFormSchema | DefaultFormSchema
-  >();
+  const { setValue, watch } = useFormContext<FromType>();
+  const revalidateCenterSetttings = useAppLocalStorageStore(
+    (s) => s.revalidateCenterSettings
+  );
 
   const [isPrivateClinic, setIsPrivateClinic] = useState(false);
   const [departments, setDepartments] = useState<
@@ -43,11 +45,12 @@ export const CenterStage = ({
   const departmentId = watch("departmentId");
   const serviceId = watch("serviceId");
 
-  const handleClickCenter = (id: number) => {
+  const handleClickCenter = async (id: number) => {
     setValue("departmentId", 0);
     setDepartments([]);
     if (id === centerId) return setValue("centerId", 0);
 
+    await revalidateCenterSetttings(id);
     return setValue("centerId", id);
   };
 
@@ -61,6 +64,10 @@ export const CenterStage = ({
     if (id === serviceId) return setValue("serviceId", 0);
 
     return setValue("serviceId", id);
+  };
+
+  const handleNext = async () => {
+    await onNext();
   };
 
   const loadDepartments = async () => {

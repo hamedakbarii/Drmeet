@@ -1,7 +1,8 @@
 "use client";
 
-import { useAppCookieStore } from "../providers/cookieStoreProvider";
+import { useAppCookieStore } from "../../../../common/providers/cookieStoreProvider";
 
+import { CenterSettings } from "./centerSettings";
 import { DoctorSettings } from "./doctorSettings";
 import { PatientSettings } from "./patientSettings";
 
@@ -23,5 +24,7 @@ export const UserSettings = ({ onClose }: UserSettingsProps) => {
       return <DoctorSettings onClose={onClose} />;
     case User.Patient:
       return <PatientSettings onClose={onClose} />;
+    case User.Center:
+      return <CenterSettings onClose={onClose} />;
   }
 };

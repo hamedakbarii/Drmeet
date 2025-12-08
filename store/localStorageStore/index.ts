@@ -6,6 +6,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { AppStoreKey } from "@/constants/queryKeys";
 import { IAppLocalStorageStoreState } from "./models/IAppLocalStorageStoreState";
 import { IAppLocalStorageStoreActions } from "./models/IAppLocalStorageStoreActions";
+import { getCenterSettings } from "@/modules/dashboard/services";
 
 export type IAppLocalStorageStore = IAppLocalStorageStoreState &
   IAppLocalStorageStoreActions;
@@ -13,6 +14,7 @@ export type IAppLocalStorageStore = IAppLocalStorageStoreState &
 const defaultInitState: IAppLocalStorageStoreState = {
   userInfo: null,
   appSetting: null,
+  centerSettings: null,
   data: {
     centers: null,
     expertises: null,
@@ -48,6 +50,20 @@ export const createAppLocalStorageStore = (
           })),
         dispatchUserInfo: (userInfo) =>
           set((state) => ({ ...state, userInfo })),
+
+        dispatchCenterSettings: (centerSettings) =>
+          set((state) => ({ ...state, centerSettings })),
+
+        revalidateCenterSettings: async (centerId) => {
+          const data = await getCenterSettings({
+            CenterId: centerId,
+          });
+
+          set((state) => ({
+            ...state,
+            centerSettings: data,
+          }));
+        },
       }),
 
       {

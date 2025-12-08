@@ -1,6 +1,6 @@
 "use client";
 
-import { DialogUI } from "./dialogUI";
+import { DialogUI } from "@/common/ui/dialogUI";
 
 interface PatientSettingsProps {
   onClose: () => void;

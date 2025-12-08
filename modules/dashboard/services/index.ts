@@ -114,6 +114,9 @@ import { IGetLayoutItemsParams } from "./models/IGetLayoutItemsParams";
 import { IGetLayoutItemsResponse } from "./models/IGetLayoutItemsResponse";
 import { ICreateLayoutItemsBody } from "./models/ICreateLayoutItemsBody";
 import { IEditLayoutItemsBody } from "./models/IEditLayoutItemsBody";
+import { IGetCenterSettingsParams } from "./models/IGetCenterSettingsParams";
+import { IGetCenterSettingsResponse } from "./models/IGetCenterSettingsResponse";
+import { IEditCenterSettingsBody } from "./models/IEditCenterSettingsBody";
 
 // TODO: Spread default config?.headers
 
@@ -2308,6 +2311,55 @@ const getLayoutItemsList = async (
   }
 };
 
+const getCenterSettings = async (
+  params: IGetCenterSettingsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterSettingsResponse>>(
+      "Center/Update/GetSetting",
+      {
+        ...config,
+        params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_SETTINGS", error);
+  }
+};
+
+const editCenterSettings = async (
+  body: IEditCenterSettingsBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/UpdateSetting",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_SETTINGS", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -2409,4 +2461,6 @@ export {
   editLayoutItems,
   deleteLayoutItems,
   getLayoutItemsList,
+  getCenterSettings,
+  editCenterSettings,
 };

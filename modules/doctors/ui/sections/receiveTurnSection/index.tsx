@@ -5,6 +5,8 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+
 import { CenterStage } from "./centerStage";
 import { DateTimeStage } from "./dateTimeStage";
 import { ConfirmationStage } from "./confirmationStage";
@@ -16,6 +18,7 @@ import {
 import { StageSelection } from "../../components/stageSelection";
 import { ReceiveTurnSchema } from "@/constants/schemas";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
+import { AppointmentType } from "@/constants/enums/appointmentType";
 
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
@@ -44,14 +47,16 @@ function getDefaultValues(useParsizTebShifts: boolean) {
   };
 }
 
+type FromType = z.infer<typeof ReceiveTurnSchema>;
+
 export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
-  // TODO: Should read from centerSettings
-  const useParsizTebShifts = true;
-  const schema = ReceiveTurnSchema(useParsizTebShifts);
-  type FormSchemaType = z.infer<typeof schema>;
-  const form = useForm<FormSchemaType>({
+  const centerSettings = useAppLocalStorageStore((s) => s.centerSettings);
+  const useParsizTebShifts =
+    centerSettings?.appointmentType === AppointmentType.ParsizTeb || true;
+
+  const form = useForm<FromType>({
     defaultValues: getDefaultValues(useParsizTebShifts),
-    resolver: zodResolver(schema),
+    resolver: zodResolver(ReceiveTurnSchema),
   });
 
   const [stage, setStage] = useState<ReceiveTurnStage>(
@@ -89,7 +94,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
             // TODO: Should read from centerSettings
             useParsizTebShifts={useParsizTebShifts}
             doctor={doctor}
-            handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
+            onNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
           />
         );
       case ReceiveTurnStage.DateTime_Stage: {

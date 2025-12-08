@@ -29,7 +29,6 @@ interface WorkPlaceModalProps {
   redirect?: boolean;
   userType?: User | null;
   centerId?: number | null;
-  centerType?: CenterOwnershipTypes | null;
   onClose: () => void;
 }
 
@@ -37,12 +36,12 @@ export const WorkPlaceModal = ({
   redirect,
   userType,
   centerId,
-  centerType,
   onClose,
 }: WorkPlaceModalProps) => {
   const router = useRouter();
   const searchParams = useGetAllSearchParams();
-  const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
+  const { dispatchUserInfo, revalidateCenterSettings } =
+    useAppLocalStorageStore((s) => s);
   const { dispatchWorkPlace } = useAppCookieStore((s) => s);
   const {
     control,
@@ -147,18 +146,23 @@ export const WorkPlaceModal = ({
     loadUserData();
   }, []);
 
-  const onSubmit = async (values: z.infer<typeof WorkPlaceSchema>) => {
-    const workPlace = {
-      userType: values.userType,
-      centerId: values.center,
-      centerType: values.centerType,
-    };
-    dispatchWorkPlace(workPlace);
+  const { isPending: isLoading, onSubmit } = useAbortableCall(
+    async (values: z.infer<typeof WorkPlaceSchema>) => {
+      const workPlace = {
+        userType: values.userType,
+        centerId: values.center,
+        centerType: values.centerType,
+      };
+      dispatchWorkPlace(workPlace);
+      await revalidateCenterSettings(values.center);
 
-    handleRedirect();
-  };
+      handleRedirect();
+    }
+  );
 
   if (!showModal) return null;
+
+  const disabled = isLoading || isPending;
 
   return (
     <DialogUI open title="انتخاب محل کار" onClose={handleClose} maxWidth="xs">
@@ -176,6 +180,7 @@ export const WorkPlaceModal = ({
                 render={({ field }) => (
                   <AutocompleteCustom
                     {...field}
+                    disabled={disabled}
                     label="نقش"
                     selectOption={userRolesOptions}
                     value={
@@ -203,6 +208,7 @@ export const WorkPlaceModal = ({
                 render={({ field }) => (
                   <AutocompleteCustom
                     {...field}
+                    disabled={disabled}
                     label="مرکز"
                     selectOption={centerOptions}
                     value={
@@ -232,7 +238,7 @@ export const WorkPlaceModal = ({
 
           <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
             <ButtonUI
-              loading={isPending}
+              disabled={disabled}
               type="submit"
               color="secondary"
               className="!text-base !px-7 !py-1"
@@ -241,7 +247,7 @@ export const WorkPlaceModal = ({
               ثبت
             </ButtonUI>
             <ButtonUI
-              disabled={isPending}
+              disabled={disabled}
               color="error"
               onClick={handleClose}
               className="!text-base !px-7 !py-1"

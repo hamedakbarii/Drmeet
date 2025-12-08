@@ -46,6 +46,8 @@ enum DateTimePickKind {
 
 const today = utils("fa").getToday();
 
+type FromType = z.infer<typeof ReceiveTurnSchema>;
+
 export const DateTimeStage = ({
   doctorId,
   centerId,
@@ -54,11 +56,12 @@ export const DateTimeStage = ({
   handleNext,
   handlePrevious,
 }: DateTimeStageProps) => {
-  type ParsizFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<true>>>;
-  type DefaultFormSchema = z.infer<ReturnType<typeof ReceiveTurnSchema<false>>>;
-  const { setValue, getValues, watch } = useFormContext<
-    ParsizFormSchema | DefaultFormSchema
-  >();
+  const {
+    formState: { errors },
+    setValue,
+    getValues,
+    watch,
+  } = useFormContext<FromType>();
 
   const [isLoading, setIsLoading] = useState(false);
   const [doctorShifts, setDoctorShifts] =
