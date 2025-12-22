@@ -1,0 +1,113 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+
+import { ToShamsiDate } from "@/lib/dateTimeHelper";
+
+import MuiTable from "@/common/ui/table/muiTable";
+import { PopoverCol } from "@/common/ui/popoverCol";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { DialogUI } from "@/common/ui/dialogUI";
+
+import { useCenterSlidersCtx } from "../../../context/sliders";
+
+import { ICONS } from "@/constants/icons";
+import { IColumn } from "@/common/ui/table/muiTable";
+import { IGetCenterSlidersResponse } from "@/common/services/models/IGetCenterSlidersResponse";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
+export const Table = () => {
+  const {
+    states: { isLoading, pageNumber, centerSlidersList, selectedCenterSlider },
+    actions: { setPageNumber, setSelectedCenterSlider },
+    handlers: { getSliders },
+  } = useCenterSlidersCtx();
+
+  const [openPreview, setOpenPreview] = useState(false);
+
+  useEffect(() => {
+    getSliders();
+  }, [pageNumber]);
+
+  const columns: IColumn<IGetCenterSlidersResponse["list"][number]>[] = [
+    {
+      title: "عنوان",
+      key: "title",
+      dataIndex: "title",
+      width: 100,
+      render: (v: string) => <PopoverCol title={v} maxLengthValue={30} />,
+    },
+    {
+      title: "تاریخ انقضا",
+      key: "expireDate",
+      dataIndex: "expireDate",
+      width: 100,
+      render: (v: string) => (v ? ToShamsiDate(v) : "-"),
+    },
+    {
+      title: "عملیات",
+      key: "imagePath",
+      dataIndex: "imagePath",
+      width: 100,
+      render: (_, r) => (
+        <div className="flex justify-center">
+          <TooltipUI title="مشاهده" placement="top">
+            <ButtonUI
+              className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                setSelectedCenterSlider(r);
+                setOpenPreview(true);
+              }}
+            >
+              <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
+            </ButtonUI>
+          </TooltipUI>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <MuiTable
+        rowKey="id"
+        selectedRow={selectedCenterSlider}
+        columns={columns}
+        loading={isLoading}
+        data={centerSlidersList?.list || []}
+        pageNumber={centerSlidersList?.pagination.pageNumber}
+        totalPages={centerSlidersList?.pagination.totalPages}
+        totalCount={centerSlidersList?.pagination.totalCount}
+        pageSize={centerSlidersList?.pagination.pageSize}
+        onPaginationLoad={(pn) => setPageNumber(pn)}
+        onClick={(r) => setSelectedCenterSlider(r)}
+      />
+
+      {openPreview && selectedCenterSlider && (
+        <DialogUI
+          open
+          fullScreen
+          title={`تصویر بنر ${selectedCenterSlider.title}`}
+          onClose={() => setOpenPreview(false)}
+          maxWidth="md"
+        >
+          <div className="relative w-full min-h-[400px] h-full">
+            <Image
+              src={BASE_URL + selectedCenterSlider.imagePath}
+              alt={selectedCenterSlider.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+            />
+          </div>
+        </DialogUI>
+      )}
+    </>
+  );
+};

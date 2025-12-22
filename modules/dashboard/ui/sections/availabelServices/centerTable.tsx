@@ -19,7 +19,12 @@ export const CenterTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
-    states: { isLoading, centerServicesList, pageNumber },
+    states: {
+      isLoading,
+      centerServicesList,
+      pageNumber,
+      selectedAvailableService,
+    },
     actions: { setSelectedAvailableService, setPageNumber },
     handlers: { getServicesByCenter },
   } = useAvailableServicesCtx();
@@ -84,6 +89,9 @@ export const CenterTable = () => {
     <MuiTable
       loading={isLoading}
       rowKey="id"
+      selectedRow={
+        selectedAvailableService as IGetCenterAvailableService["list"][number]
+      }
       columns={columns}
       data={centerServicesList?.list || []}
       pageNumber={centerServicesList?.pagination.pageNumber}

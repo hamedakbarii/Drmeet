@@ -29,7 +29,7 @@ const defaultValues = {
   title: "",
   text: "",
   summaryText: "",
-  imagePath: null,
+  picture: undefined,
   tags: [] as string[],
 };
 
@@ -65,10 +65,11 @@ export const AddBlogSection = () => {
         );
 
       const { centerId } = workPlace;
-      let imagePath: string = "";
-      if (values.imagePath) {
-        imagePath = values.imagePath.base64;
-      }
+
+      const picture = values.picture.base64;
+      const pictureExtension =
+        `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
+        ".png";
 
       const res = await createBlog(
         {
@@ -76,7 +77,8 @@ export const AddBlogSection = () => {
           title: values.title,
           summaryText: values.summaryText,
           text: values.text,
-          imagePath: !!imagePath ? imagePath : undefined,
+          picture,
+          pictureExtension,
           tags: values.tags,
         },
         { signal }
@@ -102,7 +104,7 @@ export const AddBlogSection = () => {
           <div className="space-y-2 w-full md:w-3/5">
             <Controller
               control={control}
-              name="imagePath"
+              name="picture"
               render={({ field }) => (
                 <FileUploadUI
                   {...field}
@@ -144,7 +146,13 @@ export const AddBlogSection = () => {
                 control={control}
                 name="tags"
                 render={({ field }) => (
-                  <TagInputUI {...field} label="برچسب" required limitTags={4} />
+                  <TagInputUI
+                    {...field}
+                    disabled={isPending}
+                    label="برچسب"
+                    required
+                    limitTags={4}
+                  />
                 )}
               />
               <ErrorMessage
@@ -184,7 +192,9 @@ export const AddBlogSection = () => {
           <Controller
             control={control}
             name="text"
-            render={({ field }) => <RichTextEditor {...field} />}
+            render={({ field }) => (
+              <RichTextEditor {...field} disabled={isPending} />
+            )}
           />
           <ErrorMessage
             errors={errors}

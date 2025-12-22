@@ -11,7 +11,7 @@ import { IGetLayoutItemsListResponse } from "@/modules/dashboard/services/models
 
 export const Table = () => {
   const {
-    states: { isLoading, layoutItemsList, pageNumber },
+    states: { isLoading, layoutItemsList, pageNumber, selectedlayoutItem },
     actions: { setPageNumber, setSelectedlayoutItem },
     handlers: { getLayoutItems },
   } = useCenterCustomizationCtx();
@@ -30,16 +30,17 @@ export const Table = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedlayoutItem}
       columns={columns}
+      loading={isLoading}
       data={layoutItemsList?.list || []}
       pageNumber={layoutItemsList?.pagination.pageNumber}
       totalPages={layoutItemsList?.pagination.totalPages}
       totalCount={layoutItemsList?.pagination.totalCount}
       pageSize={layoutItemsList?.pagination.pageSize}
-      onClick={(r) => setSelectedlayoutItem(r)}
       onPaginationLoad={(pn) => setPageNumber(pn)}
+      onClick={(r) => setSelectedlayoutItem(r)}
     />
   );
 };

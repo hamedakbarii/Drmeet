@@ -3,7 +3,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { deleteSlider } from "../../../services";
+import { deleteSlider } from "../../../../services";
 import { cn } from "@/lib/cn";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
@@ -11,7 +11,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 
-import { useDoctorSlidersCtx } from "../../context/doctorSliders";
+import { useCenterSlidersCtx } from "../../../context/sliders";
 import { AddSlider } from "./addSlider";
 import { EditSlider } from "./editSlider";
 
@@ -19,10 +19,10 @@ import { ICONS } from "@/constants/icons";
 
 export const Actions = () => {
   const {
-    states: { isLoading, selectedDoctorSlider },
-    actions: { setSelectedDoctorSlider },
+    states: { isLoading, selectedCenterSlider },
+    actions: { setSelectedCenterSlider },
     handlers: { getSliders },
-  } = useDoctorSlidersCtx();
+  } = useCenterSlidersCtx();
 
   const [actions, setActions] = useState({
     add: false,
@@ -31,7 +31,7 @@ export const Actions = () => {
   const confirm = useConfirm();
 
   const { isPending, onSubmit: onDelete } = useAbortableCall(
-    async (id:number, { signal }) => {
+    async (id: number, { signal }) => {
       const res = await deleteSlider(id, { signal });
       if (!res) return;
 
@@ -41,17 +41,17 @@ export const Actions = () => {
     (message) => {
       if (typeof message === "string") toast.success(message);
       getSliders();
-      setSelectedDoctorSlider(null);
+      setSelectedCenterSlider(null);
     },
     (error) => console.log("ERROR_IN_DELETING_SLIDER", error)
   );
 
   const handleRemove = async () => {
-    if (!selectedDoctorSlider) return;
+    if (!selectedCenterSlider) return;
 
     await confirm({
       description: "آیا از حذف این بنر مطمئنید؟",
-    }).then(() => onDelete(selectedDoctorSlider.id));
+    }).then(() => onDelete(selectedCenterSlider.id));
   };
 
   const actionButtons = [
@@ -71,12 +71,12 @@ export const Actions = () => {
         <ICONS.Edit
           className={cn(
             "size-5",
-            selectedDoctorSlider && !isLoading && !isPending && "text-sky-600"
+            selectedCenterSlider && !isLoading && !isPending && "text-sky-600"
           )}
         />
       ),
       onClick: () => setActions((prev) => ({ ...prev, edit: true })),
-      disabled: !selectedDoctorSlider || isLoading || isPending,
+      disabled: !selectedCenterSlider || isLoading || isPending,
     },
     {
       label: "حذف",
@@ -84,12 +84,12 @@ export const Actions = () => {
         <ICONS.Remove
           className={cn(
             "size-5",
-            selectedDoctorSlider && !isLoading && !isPending && "text-rose-600 "
+            selectedCenterSlider && !isLoading && !isPending && "text-rose-600 "
           )}
         />
       ),
       onClick: handleRemove,
-      disabled: !selectedDoctorSlider || isLoading || isPending,
+      disabled: !selectedCenterSlider || isLoading || isPending,
     },
     {
       label: "بازنشانی",
@@ -128,19 +128,19 @@ export const Actions = () => {
               ...prev,
               add: false,
             }));
-            setSelectedDoctorSlider(null);
+            setSelectedCenterSlider(null);
           }}
         />
       )}
 
-      {actions.edit && selectedDoctorSlider && (
+      {actions.edit && selectedCenterSlider && (
         <EditSlider
           onClose={() => {
             setActions((prev) => ({
               ...prev,
               edit: false,
             }));
-            setSelectedDoctorSlider(null);
+            setSelectedCenterSlider(null);
           }}
         />
       )}

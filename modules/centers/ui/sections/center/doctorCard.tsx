@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import qs from "query-string";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 import { cn } from "@/lib/cn";
 
@@ -22,28 +22,29 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-
-  const selectedDoctorId = searchParams.get(SELECTED_DOCTOR_QUERY_KEY);
+  const [isPending, startTransition] = useTransition();
 
   const [showMore, setShowMore] = useState(false);
 
+  const selectedDoctorId = searchParams.get(SELECTED_DOCTOR_QUERY_KEY);
   const handleClick = (doctorId: string) => {
-    const url = qs.stringifyUrl(
-      {
-        url: pathname,
-        query: {
-          [SELECTED_DOCTOR_QUERY_KEY]:
-            selectedDoctorId === doctorId ? null : doctorId,
+    startTransition(() => {
+      const url = qs.stringifyUrl(
+        {
+          url: pathname,
+          query: {
+            [SELECTED_DOCTOR_QUERY_KEY]:
+              selectedDoctorId === doctorId ? null : doctorId,
+          },
         },
-      },
-      {
-        skipNull: true,
-        skipEmptyString: true,
-      }
-    );
-
-    router.push(url, {
-      scroll: false,
+        {
+          skipNull: true,
+          skipEmptyString: true,
+        }
+      );
+      router.push(url, {
+        scroll: false,
+      });
     });
   };
 
@@ -55,10 +56,13 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
           <button
             key={index}
             type="button"
+            disabled={isPending}
             className={cn(
-              "cursor-pointer border border-gray-200 rounded-lg min-w-[100px] px-4 py-2 flex items-center gap-2 hover:bg-gray-100 transition-colors duration-300 hover:shadow-md",
+              "cursor-pointer border border-gray-200 rounded-lg min-w-[100px] px-4 py-2 flex items-center gap-2 hover:bg-gray-100 transition-colors duration-300 hover:shadow-md disabled:cursor-not-allowed",
               selectedDoctorId === d.id.toString() &&
-                "bg-secondary border-0 text-white hover:bg-secondary hover:shadow-none"
+                "bg-secondary border-0 text-white hover:bg-secondary hover:shadow-none",
+              isPending && "opacity-50",
+              isPending && selectedDoctorId !== d.id.toString() && "bg-transparent"
             )}
             onClick={() => handleClick(d.id.toString())}
           >

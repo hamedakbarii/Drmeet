@@ -52,13 +52,22 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddInsuranceSchema>, { signal }) => {
       let picture: string = "";
-      if (typeof values.picture === "string") picture = values.picture;
-      else picture = values.picture.base64;
+      let extension: string = "";
+      if (typeof values.picture === "string") {
+        picture = values.picture;
+        extension = values.picture.substring(values.picture.lastIndexOf("."));
+      } else {
+        picture = values.picture.base64;
+        extension =
+          `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
+          ".png";
+      }
 
       const res = await createInsurance(
         {
           name: values.name,
           picture,
+          pictureExtension: extension,
           isBaseInsurance: !!values.isBaseInsurance,
           status: !!values.status,
         },
@@ -89,6 +98,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
             render={({ field }) => (
               <FileUploadUI
                 {...field}
+                disabled={isPending}
                 className="text-sm h-full min-h-[180px]"
                 fileWrapperClassName="w-full"
                 imageClassName="w-full h-full min-h-[170px] rounded-none"
@@ -108,7 +118,9 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
           <Controller
             control={control}
             name="name"
-            render={({ field }) => <TextFieldUI {...field} label="عنوان" />}
+            render={({ field }) => (
+              <TextFieldUI {...field} disabled={isPending} label="عنوان" />
+            )}
           />
           <ErrorMessage
             errors={errors}
@@ -131,6 +143,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
                   control={
                     <Checkbox
                       {...field}
+                      disabled={isPending}
                       size="small"
                       color="secondary"
                       checked={field.value === Status.Active}
@@ -155,6 +168,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
                   control={
                     <Checkbox
                       {...field}
+                      disabled={isPending}
                       size="small"
                       color="secondary"
                       checked={field.value === Status.Active}

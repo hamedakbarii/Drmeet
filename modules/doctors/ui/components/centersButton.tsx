@@ -1,5 +1,6 @@
 "use client";
 
+import { useTransition } from "react";
 import qs from "query-string";
 import { useRouter, usePathname } from "next/navigation";
 
@@ -17,24 +18,27 @@ const CentersButton = ({ activeCenter, centers }: CentersButtonProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useGetAllSearchParams();
+  const [isPending, startTransition] = useTransition();
 
   const handleClick = (centerId: number) => {
-    const url = qs.stringifyUrl(
-      {
-        url: pathname,
-        query: {
-          centerId:
-            searchParams.centerId === centerId.toString() ? null : centerId,
+    startTransition(() => {
+      const url = qs.stringifyUrl(
+        {
+          url: pathname,
+          query: {
+            centerId:
+              searchParams.centerId === centerId.toString() ? null : centerId,
+          },
         },
-      },
-      {
-        skipNull: true,
-        skipEmptyString: true,
-      }
-    );
+        {
+          skipNull: true,
+          skipEmptyString: true,
+        }
+      );
 
-    router.push(url, {
-      scroll: false,
+      router.push(url, {
+        scroll: false,
+      });
     });
   };
 
@@ -47,7 +51,9 @@ const CentersButton = ({ activeCenter, centers }: CentersButtonProps) => {
           className={cn(
             "border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-secondary/30 transition-colors duration-300",
             d.id.toString() === activeCenter &&
-              "bg-secondary/90 text-gray-50 hover:bg-secondary/90"
+              "bg-secondary/90 text-gray-50 hover:bg-secondary/90",
+            isPending && "opacity-50",
+            isPending && activeCenter !== d.id.toString() && "bg-transparent"
           )}
           onClick={() => handleClick(d.id)}
         >

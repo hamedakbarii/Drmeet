@@ -3,6 +3,7 @@ export interface IAddBlogBody {
   title: string;
   text: string;
   summaryText: string;
-  imagePath?: string;
+  picture: string;
+  pictureExtension: string;
   tags: string[];
 }

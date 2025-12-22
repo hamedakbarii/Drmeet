@@ -28,6 +28,7 @@ export type PickerValue = {
 };
 export type PickerMode = keyof PickerValue;
 
+// TODO: extend the defaultProps
 export interface DateRangePickerUIProps {
   value?: PickerValue[PickerMode];
   mode: PickerMode;
@@ -38,6 +39,7 @@ export interface DateRangePickerUIProps {
     from: string;
     upTo: string;
   };
+  minimummDate?: Day;
   fullWidth?: boolean;
   placeholder?: string | null;
   disabled?: boolean;
@@ -48,6 +50,7 @@ export const DatePickerUI = memo(
     value,
     onChange,
     maximumDate,
+    minimummDate,
     updateUrl,
     queryKeys,
     mode,
@@ -183,6 +186,7 @@ export const DatePickerUI = memo(
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-10"
             inputClassName="!w-full !text-start !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
+            minimumDate={minimummDate}
             shouldHighlightWeekends
             renderInput={(props) => {
               const range = selectedValue as DayValue;
@@ -231,6 +235,7 @@ export const DatePickerUI = memo(
             colorPrimaryLight="#e7f3ff"
             wrapperClassName="relative !z-20"
             inputClassName="!w-full !bg-transparent !text-base disabled:cursor-not-allowed outline-none !text-gray-600 rounded !py-2 !border-gray-400/70 placeholder:!text-gray-500 hover:!border-black focus:!border-gray-400"
+            minimumDate={minimummDate}
             shouldHighlightWeekends
             renderInput={(props) => {
               const range = selectedValue as DayRange;
@@ -278,6 +283,7 @@ export const DatePickerUI = memo(
             value={selectedValue as Day[]}
             onChange={(val) => setSelectedValue(val)}
             locale="fa"
+            minimumDate={minimummDate}
             maximumDate={maximumDate}
             inputPlaceholder={placeholder || ""}
             colorPrimary="#5b61fa"

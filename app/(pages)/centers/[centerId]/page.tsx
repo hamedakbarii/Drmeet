@@ -19,7 +19,6 @@ export async function generateMetadata(
   { params }: CenterPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata | ResolvedMetadata> {
-  // read route params
   const { centerId } = await params;
 
   const data = await getCenterById(+centerId);

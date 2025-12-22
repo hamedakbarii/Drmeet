@@ -28,7 +28,6 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
     control,
     formState: { errors },
     handleSubmit,
-    watch,
   } = useForm<z.infer<typeof AddMedicalFileSchema>>({
     defaultValues: {},
     resolver: zodResolver(AddMedicalFileSchema),

@@ -21,7 +21,12 @@ export const Table = () => {
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const params = useParams<{ doctorId: string }>();
   const {
-    states: { isLoading, centerDoctorServicesList, pageNumber },
+    states: {
+      isLoading,
+      centerDoctorServicesList,
+      pageNumber,
+      selectedService,
+    },
     actions: { setSelectedService, setPageNumber },
     handlers: { getServices },
   } = useCenterDoctorServicesCtx();
@@ -85,9 +90,10 @@ export const Table = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedService}
       columns={columns}
+      loading={isLoading}
       data={centerDoctorServicesList?.list || []}
       pageNumber={centerDoctorServicesList?.pagination.pageNumber}
       totalPages={centerDoctorServicesList?.pagination.totalPages}

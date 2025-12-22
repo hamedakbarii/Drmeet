@@ -21,18 +21,23 @@ export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
-    states: { isLoading, departmentsList, pageNumber },
+    states: { isLoading, departmentsList, pageNumber, selectedDepartment },
     actions: { setPageNumber, setSelectedDepartment },
     handlers: { getCenterDepartmentsList },
   } = useCenterDepartmentsCtx();
 
   const handleToggle = async (departmentId: number, signal: AbortSignal) => {
-    if (!workPlace || !workPlace.centerId || !userInfo ||  !userInfo.userRoles.includes(User.Center))
+    if (
+      !workPlace ||
+      !workPlace.centerId ||
+      !userInfo ||
+      !userInfo.userRoles.includes(User.Center)
+    )
       return console.error(
         "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
       );
 
-      const {centerId} = workPlace
+    const { centerId } = workPlace;
 
     const res = await toggleCenterDepartmentStatus(
       {
@@ -80,6 +85,7 @@ export const Table = () => {
   return (
     <MuiTable
       rowKey="id"
+      selectedRow={selectedDepartment}
       loading={isLoading}
       columns={columns}
       data={departmentsList?.list || []}

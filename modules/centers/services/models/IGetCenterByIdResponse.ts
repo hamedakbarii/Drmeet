@@ -6,11 +6,12 @@ export interface IGetCenterByIdResponse {
   contractedBasicInsurances: IContractedBasicInsurances[] | null;
   contractedSupplementalInsurances: IContractedSupplementalInsurances[] | null;
   picture: IPicture[];
+  centerSliders: ICenterSlider[];
   servicesAvailable: IServicesAvailable[] | null;
   centerDoctors: ICenterDoctor[];
 }
 
-type ICenter = {
+interface ICenter {
   id: number;
   name: string;
   type: string | null;
@@ -34,56 +35,63 @@ type ICenter = {
   description: string | null;
   mainPicture: string | null;
   location: ILocation | null;
-};
+}
 
-type IPicture = {
+interface IPicture {
   picture: string;
   pictureType: PictureTypes;
-};
+}
 
-type IServicesAvailable = {
+interface IServicesAvailable {
   id: number;
   name: string;
   status: boolean;
-};
+}
 
-type ILocation = {
+interface ILocation {
   latitude: number;
   longitude: number;
-};
+}
 
-type ICenterDepartment = {
+interface ICenterDepartment {
   departmentId: number;
   departmentName: string;
   centerId: number;
-};
+}
 
-type IContractedBasicInsurances = {
+interface IContractedBasicInsurances {
   id: number;
   name: string;
   picture: string;
   status: boolean;
   order: number;
   isBaseInsurance: boolean;
-};
+}
 
-type IContractedSupplementalInsurances = {
+interface IContractedSupplementalInsurances {
   id: number;
   name: string;
   picture: string;
   status: boolean;
   order: number;
   isBaseInsurance: boolean;
-};
+}
 
-type ICenterDoctor = {
+interface ICenterDoctor {
   id: number;
   fullName: string;
   picture: string | null;
   departmentsInfo: IDepartment[];
-};
+}
 
-type IDepartment = {
+interface IDepartment {
   id: number;
   name: string;
-};
+}
+
+interface ICenterSlider {
+  id: number;
+  title: string;
+  imagePath: string;
+  expireDate: string;
+}

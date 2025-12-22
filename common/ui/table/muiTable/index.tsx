@@ -60,6 +60,7 @@ interface Iprops<T> {
   pageSize?: number;
   caption?: ReactNode;
   tableFooter?: ReactNode;
+  selectedRow?: T | null;
   onClick?: (record: T) => void;
   onDoubleClick?: (record: T) => void;
   onPaginationLoad?: (page: number, size: number) => void;
@@ -95,15 +96,16 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
     pageSize,
     tableContainerProps,
     boxProps,
+    caption,
+    tableFooter,
+    selectedRow,
     onPaginationLoad,
     onClick,
     onDoubleClick,
     onAddClick,
-    caption,
-    tableFooter,
   } = props;
 
-  const [selectedRow, setSelectedRow] = useState<any>();
+  // const [selectedRow, setSelectedRow] = useState<T | null>(null);
   const [searchedData, setSearchedData] = useState<any[]>([]);
   const [order, setOrder] = useState<Order>({
     orderBy: "",
@@ -115,9 +117,9 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
     setSearchedData(data);
   }, [data]);
 
-  useEffect(() => {
-    setSelectedRow(null);
-  }, [loading]);
+  // useEffect(() => {
+  //   setSelectedRow(null);
+  // }, [loading]);
 
   const calcRightValue = (key: string) => {
     const index = columns.findIndex((x) => x.key === key);
@@ -132,12 +134,12 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
   };
 
   const handleClick = (row: any) => {
-    setSelectedRow(row);
+    // setSelectedRow(row);
     onClick && onClick(row);
   };
 
   const handleDoubleClick = (row: any) => {
-    setSelectedRow(row);
+    // setSelectedRow(row);
     onDoubleClick && onDoubleClick(row);
   };
 

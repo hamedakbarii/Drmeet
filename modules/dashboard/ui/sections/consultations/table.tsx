@@ -22,7 +22,7 @@ export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
-    states: { isLoading, consultationsList, pageNumber },
+    states: { isLoading, consultationsList, pageNumber, selectedConsultation },
     actions: { setPageNumber, setSelectedConsulation },
     handlers: { getConsultationList },
   } = useConsultationsCtx();
@@ -109,9 +109,10 @@ export const Table = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedConsultation}
       columns={columns}
+      loading={isLoading}
       data={consultationsList?.list || []}
       pageNumber={consultationsList?.pagination.pageNumber}
       totalPages={consultationsList?.pagination.totalPages}

@@ -1,12 +1,13 @@
 // TODO: Add proper type
 
 export interface IGetBlogByIdResponse {
-  id:number;
+  id: number;
   summaryText: string;
   title: string;
   text: string;
   readTime: string;
-  imagePath?: string;
+  picture: string;
+  pictureExtension: string;
   author: IAuthor;
   tags: string;
   createDate: string;
@@ -20,7 +21,7 @@ type IAuthor = {
 };
 
 type IComment = {
-  id:number;
+  id: number;
   comment: string;
   author: IAuthor;
   createDate: Date;

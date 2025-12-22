@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
@@ -55,6 +55,7 @@ export const WorkPlaceModal = ({
     },
     resolver: zodResolver(WorkPlaceSchema),
   });
+  const [isNavigating, startTransition] = useTransition();
 
   const [userRolesOptions, setUserRolesOptions] = useState<
     ICustomAutoCompleteOptions<IUserLabelFa, User>[]
@@ -69,22 +70,24 @@ export const WorkPlaceModal = ({
   };
 
   const handleRedirect = () => {
-    if (!redirect) return handleClose();
+    startTransition(() => {
+      if (!redirect) return handleClose();
 
-    let redirectUrl = searchParams.redirectUrl ?? "/dashboard";
+      let redirectUrl = searchParams.redirectUrl ?? "/dashboard";
 
-    const { redirectUrl: _, ...restParams } = searchParams;
+      const { redirectUrl: _, ...restParams } = searchParams;
 
-    const parsed = qs.parseUrl(redirectUrl);
+      const parsed = qs.parseUrl(redirectUrl);
 
-    const mergedParams = { ...parsed.query, ...restParams };
+      const mergedParams = { ...parsed.query, ...restParams };
 
-    const fullUrl = qs.stringifyUrl({
-      url: parsed.url,
-      query: mergedParams,
+      const fullUrl = qs.stringifyUrl({
+        url: parsed.url,
+        query: mergedParams,
+      });
+
+      router.replace(fullUrl);
     });
-
-    router.replace(fullUrl);
   };
 
   const { isPending, onSubmit: loadUserData } =
@@ -162,7 +165,7 @@ export const WorkPlaceModal = ({
 
   if (!showModal) return null;
 
-  const disabled = isLoading || isPending;
+  const disabled = isLoading || isPending || isNavigating;
 
   return (
     <DialogUI open title="انتخاب محل کار" onClose={handleClose} maxWidth="xs">

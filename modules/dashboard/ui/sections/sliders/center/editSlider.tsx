@@ -3,21 +3,28 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
+import moment from "jalali-moment";
 
-import { editSlider } from "../../../services";
+import { AccessControl } from "@/lib/accessControl";
+import { editSlider } from "../../../../services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { isoToJalali } from "@/lib/dateTimeHelper";
+import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { DatePickerUI } from "@/common/ui/datePickerUI";
 
-import { useDoctorSlidersCtx } from "../../context/doctorSliders";
+import { useCenterSlidersCtx } from "../../../context/sliders";
 
 import { EditSliderSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
+
+const today = utils("fa").getToday();
 
 interface AddSliderProps {
   onClose: () => void;
@@ -26,9 +33,9 @@ interface AddSliderProps {
 export const EditSlider = ({ onClose }: AddSliderProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { selectedDoctorSlider },
+    states: { selectedCenterSlider },
     handlers: { getSliders },
-  } = useDoctorSlidersCtx();
+  } = useCenterSlidersCtx();
   const {
     control,
     formState: { errors },
@@ -36,8 +43,11 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
     reset,
   } = useForm<z.infer<typeof EditSliderSchema>>({
     defaultValues: {
-      title: selectedDoctorSlider?.title,
-      imagePath: selectedDoctorSlider?.imagePath,
+      title: selectedCenterSlider?.title,
+      picture: selectedCenterSlider?.imagePath,
+      expireDate: selectedCenterSlider?.expireDate
+        ? isoToJalali(selectedCenterSlider.expireDate)
+        : undefined,
     },
     resolver: zodResolver(EditSliderSchema),
   });
@@ -49,32 +59,55 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof EditSliderSchema>, { signal }) => {
-      if (!userInfo || !userInfo.userRoles.includes(User.Doctor))
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!selectedCenterSlider) return;
+
+      let expireDate: string | null = null;
+
+      if (values.expireDate) {
+        const { year, month, day } = values.expireDate;
+        expireDate = moment
+          .from(`${year}/${month}/${day}`, "fa", "YYYY/M/D")
+          .locale("en")
+          .format("YYYY-MM-DDTHH:mm:ss.SSSZ");
+      }
+
+      let picture: string = "";
+      let pictureExtension: string = "";
+      if (typeof values.picture === "string") {
+        picture = values.picture;
+        pictureExtension = values.picture.substring(
+          values.picture.lastIndexOf(".")
         );
-
-      if (!selectedDoctorSlider) return;
-
-      let imagePath: string = "";
-      if (values.imagePath) {
-        if (typeof values.imagePath === "string") imagePath = values.imagePath;
-        else imagePath = values.imagePath.base64;
+      } else {
+        picture = values.picture.base64;
+        pictureExtension =
+          `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
+          ".png";
       }
 
       const res = await editSlider(
         {
-          id: selectedDoctorSlider.id,
+          id: selectedCenterSlider.id,
           title: values.title,
-          imagePath,
+          picture,
+          pictureExtension,
+          centerId: userInfo!.user.personalInfo.customId,
+          expireDate: expireDate ?? undefined,
         },
         { signal }
       );
       if (!res) return;
 
-      const { message } = res;
-
-      toast.success(message);
+      return res.message;
     },
     (message) => {
       if (typeof message === "string") toast.success(message);
@@ -84,7 +117,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
     (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG_MODAL", error)
   );
 
-  const title = `ویرایش بنر ${selectedDoctorSlider?.title}`;
+  const title = `ویرایش بنر ${selectedCenterSlider?.title}`;
 
   return (
     <DialogUI
@@ -95,7 +128,10 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
       contentClassName="!px-0"
     >
       <div className="pt-2 overflow-y-auto">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-3">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-5 px-3"
+        >
           <div className="space-y-2 w-full">
             <Controller
               control={control}
@@ -118,11 +154,34 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
               )}
             />
           </div>
-
-          <div className="space-y-2">
+          <div className="space-y-2 w-full">
             <Controller
               control={control}
-              name="imagePath"
+              name="expireDate"
+              render={({ field }) => (
+                <DatePickerUI
+                  {...field}
+                  minimummDate={today}
+                  mode="single"
+                  disabled={isPending}
+                  fullWidth
+                  placeholder="تاریخ انقضا"
+                />
+              )}
+            />
+            <ErrorMessage
+              errors={errors}
+              name="expireDate"
+              render={({ message }) => (
+                <p className="text-rose-500 text-sm">{message}</p>
+              )}
+            />
+          </div>
+
+          <div className="col-span-2 space-y-2">
+            <Controller
+              control={control}
+              name="picture"
               render={({ field }) => (
                 <FileUploadUI
                   {...field}
@@ -142,7 +201,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
             />
           </div>
 
-          <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-1">
+          <div className="col-span-2 sticky bottom-0 bg-white flex items-center justify-center gap-2 py-1">
             <ButtonUI
               loading={isPending}
               type="submit"

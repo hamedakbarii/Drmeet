@@ -3,13 +3,15 @@
 import { createContext, useContext, useState } from "react";
 
 import { getDoctorSliders } from "@/common/services";
+import { AccessControl } from "@/lib/accessControl";
+
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { ICtxValue } from "./models";
+import { IDoctorSlidersCtx } from "./models/IDoctorSlidersCtx";
 import { IGetDoctorSlidersResponse } from "@/common/services/models/IGetDoctorSlidersResponse";
 import { User } from "@/constants/enums/user";
 
-const DoctorSlidersCtx = createContext<ICtxValue | null>(null);
+const DoctorSlidersCtx = createContext<IDoctorSlidersCtx | null>(null);
 
 const DoctorSlidersProvider = ({ children }: { children: React.ReactNode }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -24,16 +26,21 @@ const DoctorSlidersProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getSliders = async () => {
     try {
-      if (!userInfo || !userInfo.userRoles.includes(User.Doctor))
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Doctor],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return;
+      }
 
       setIsLoading(true);
       setSelectedDoctorSlider(null);
 
       const data = await getDoctorSliders({
-        DoctorId: userInfo.user.personalInfo.customId,
+        DoctorId: userInfo!.user.personalInfo.customId,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -47,7 +54,7 @@ const DoctorSlidersProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const value: ICtxValue = {
+  const value: IDoctorSlidersCtx = {
     states: {
       isLoading,
       pageNumber,

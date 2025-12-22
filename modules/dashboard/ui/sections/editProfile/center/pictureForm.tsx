@@ -1,4 +1,3 @@
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
@@ -12,7 +11,6 @@ import { getUserDetail } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useConfirm } from "@/common/ui/confirmUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useEditProfileCtx } from "../../../context/editProfile";
 import { AddCenterPicture } from "../../../components/addCenterPicture";
@@ -29,7 +27,6 @@ type ICenterPicture = IGetCenterPicturesResponse["user"]["picture"][number] & {
 };
 
 export const PictureForm = () => {
-  const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
@@ -40,56 +37,6 @@ export const PictureForm = () => {
 
   const [centerPictures, setCenterPictures] = useState<ICenterPicture[]>([]);
   const [profilePicture, setProfilePicture] = useState<string | null>(null);
-
-  const onAdd = ({
-    pictureType,
-    picture,
-  }: {
-    pictureType: string;
-    picture: string;
-  }) => {
-    const newCenterPictures =
-      centerPictures.length > 0
-        ? [
-            ...centerPictures,
-            {
-              id: centerPictures[centerPictures.length - 1].id + 1,
-              pictureType,
-              picture,
-            },
-          ]
-        : [{ id: 1, pictureType, picture }];
-
-    setCenterPictures(newCenterPictures);
-  };
-
-  const onEdit = ({ id, pictureType }: { id: number; pictureType: string }) => {
-    const index = centerPictures.findIndex((p) => p.id === id);
-    if (index === -1) return;
-
-    const newPicture = {
-      ...centerPictures[index],
-      pictureType,
-    };
-
-    const newList = centerPictures.toSpliced(index, 1, newPicture);
-
-    setCenterPictures(newList);
-  };
-
-  const onSetAsProfile = (picture: string | null) => {
-    setProfilePicture(picture);
-  };
-
-  const onDelete = async (id: number) => {
-    await confirm({
-      description: "آیا از حذف این عکس مطمئنید؟",
-    }).then(() => {
-      const newList = centerPictures.filter((p) => p.id !== id);
-
-      setCenterPictures(newList);
-    });
-  };
 
   const { isPending: isLoadingPictures, onSubmit: loadCenterPictures } =
     useAbortableCall(
@@ -108,6 +55,7 @@ export const PictureForm = () => {
 
         const { centerId } = workPlace;
         const data = await getCenterPictures({ centerId }, { signal });
+
         if (!data) return;
 
         const { user } = data;
@@ -124,7 +72,7 @@ export const PictureForm = () => {
     );
 
   const { onSubmit } = useAbortableCall(
-    async ({ signal }) => {
+    async (pictures: ICenterPicture[], { signal }) => {
       if (
         !workPlace ||
         !workPlace.centerId ||
@@ -136,12 +84,18 @@ export const PictureForm = () => {
         );
 
       const { centerId } = workPlace;
+      const mainPictureExtension = profilePicture
+        ? profilePicture.substring(profilePicture.lastIndexOf("."))
+        : pictures[0].pictureExtension;
+
       const res = await editCenterPicture(
         {
           centerId,
-          mainPicture: profilePicture ?? centerPictures[0].picture,
-          picture: centerPictures.map((c) => ({
+          mainPicture: profilePicture ?? pictures[0].picture,
+          mainPictureExtension,
+          picture: pictures.map((c) => ({
             picture: c.picture,
+            pictureExtension: c.pictureExtension,
             pictureType: c.pictureType,
           })),
         },
@@ -166,6 +120,59 @@ export const PictureForm = () => {
     (error) => console.log(error),
     (isPending) => setIsLoading(isPending)
   );
+
+  const onAdd = ({
+    pictureType,
+    picture,
+    extension,
+  }: {
+    pictureType: string;
+    picture: string;
+    extension: string;
+  }) => {
+    const newCenterPictures: ICenterPicture[] =
+      centerPictures.length > 0
+        ? [
+            ...centerPictures,
+            {
+              id: centerPictures[centerPictures.length - 1].id + 1,
+              pictureType,
+              picture,
+              pictureExtension: extension,
+            },
+          ]
+        : [{ id: 1, pictureType, picture, pictureExtension: extension }];
+
+    onSubmit(newCenterPictures);
+  };
+
+  const onEdit = ({ id, pictureType }: { id: number; pictureType: string }) => {
+    const index = centerPictures.findIndex((p) => p.id === id);
+    if (index === -1) return;
+
+    const newPicture = {
+      ...centerPictures[index],
+      pictureType,
+    };
+
+    const newList = centerPictures.toSpliced(index, 1, newPicture);
+
+    onSubmit(newList);
+  };
+
+  const onSetAsProfile = (picture: string | null) => {
+    setProfilePicture(picture);
+  };
+
+  const onDelete = async (id: number) => {
+    await confirm({
+      description: "آیا از حذف این عکس مطمئنید؟",
+    }).then(() => {
+      const newList = centerPictures.filter((p) => p.id !== id);
+
+      onSubmit(newList);
+    });
+  };
 
   useEffect(() => {
     loadCenterPictures();
@@ -195,7 +202,7 @@ export const PictureForm = () => {
             ))}
       </div>
 
-      <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
+      {/* <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
         <ButtonUI
           loading={isLoading}
           type="submit"
@@ -213,7 +220,7 @@ export const PictureForm = () => {
         >
           برگشت
         </ButtonUI>
-      </div>
+      </div> */}
     </div>
   );
 };

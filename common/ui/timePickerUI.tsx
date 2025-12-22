@@ -29,6 +29,7 @@ export const TimePickerUI = ({
         {...props}
         ampm={false}
         className="!p-0 !m-0"
+        closeOnSelect
         slotProps={{
           textField: {
             className: fullWidth ? "!w-full" : "!w-fit",

@@ -11,7 +11,7 @@ import { IGetExpertisesResponse } from "@/modules/dashboard/services/models/IGet
 
 export const Table = () => {
   const {
-    states: { isLoading, expertiseList, pageNumber },
+    states: { isLoading, expertiseList, pageNumber, selectedExpertise },
     actions: { setPageNumber, setSelectedExpertise },
     handlers: { getExpertiseList },
   } = useExpertisesCtx();
@@ -30,9 +30,10 @@ export const Table = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedExpertise}
       columns={columns}
+      loading={isLoading}
       data={expertiseList?.list || []}
       pageNumber={expertiseList?.pagination.pageNumber}
       totalPages={expertiseList?.pagination.totalPages}

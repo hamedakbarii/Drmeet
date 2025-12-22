@@ -40,6 +40,8 @@ import { IEditPasswordBody } from "./models/IEditPasswordBody";
 import { IGetCenterDoctorsSelectListParams } from "./models/IGetCenterDoctorsSelectListParams";
 import { IGetCenterDoctorsSelectListResponse } from "./models/IGetCenterDoctorsSelectListResponse";
 import { IGetUserDetailParams } from "./models/IGetUserDetailParams";
+import { IGetCenterSlidersParams } from "./models/IGetCenterSlidersParams";
+import { IGetCenterSlidersResponse } from "./models/IGetCenterSlidersResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -575,6 +577,27 @@ const getCenterDoctorsSelectList = async (
   }
 };
 
+const getCenterSliders = async (
+  params: IGetCenterSlidersParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterSlidersResponse>>(
+      "Sliders/GetSlidersByCenterId",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_SLIDERS", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -583,6 +606,7 @@ export {
   getDoctorBlogs,
   getCenterBlogs,
   getDoctorSliders,
+  getCenterSliders,
   getCenterTypes,
   getAppSettings,
   getAvailableServicesSelectList,

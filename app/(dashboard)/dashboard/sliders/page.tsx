@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { DoctorSlidersView } from "@/modules/dashboard/ui/view/doctorSlidersView";
+import { SlidersView } from "@/modules/dashboard/ui/view/slidersView";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const BlogsPage = () => {
-  return <DoctorSlidersView />;
+  return <SlidersView />;
 };
 
 export default BlogsPage;

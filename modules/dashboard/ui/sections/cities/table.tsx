@@ -11,7 +11,7 @@ import { IGetIranProvincesResponse } from "@/modules/dashboard/services/models/I
 
 export const Table = () => {
   const {
-    states: { isLoading, citiesList, pageNumber },
+    states: { isLoading, citiesList, pageNumber, selectedCity },
     actions: { setPageNumber, setSelectedCity },
     handlers: { getCities },
   } = useCitiesCtx();
@@ -30,9 +30,10 @@ export const Table = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedCity}
       columns={columns}
+      loading={isLoading}
       data={citiesList?.list || []}
       pageNumber={citiesList?.pagination.pageNumber}
       totalPages={citiesList?.pagination.totalPages}

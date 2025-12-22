@@ -20,6 +20,8 @@ interface DoctorVisitInfoProps {
 }
 
 const VISIT_INFO_DAYS_COUNT = 30;
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 export const DoctorVisitInfo = async ({
   centerId,
@@ -54,11 +56,7 @@ export const DoctorVisitInfo = async ({
           >
             <div className="relative size-10">
               <Image
-                src={
-                  picture
-                    ? "data:image/png;base64," + picture
-                    : "/images/noProfile.png"
-                }
+                src={picture ? BASE_URL + picture : "/images/noProfile.png"}
                 alt={fullName}
                 fill
               />
@@ -115,11 +113,7 @@ export const DoctorVisitInfo = async ({
         >
           <div className="relative size-10">
             <Image
-              src={
-                picture
-                  ? "data:image/png;base64," + picture
-                  : "/images/noProfile.png"
-              }
+              src={picture ? BASE_URL + picture : "/images/noProfile.png"}
               alt={fullName}
               fill
             />

@@ -20,11 +20,19 @@ import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums/user";
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const CenterTable = () => {
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, centerInsurancesList, pageNumber },
+    states: {
+      isLoading,
+      centerInsurancesList,
+      pageNumber,
+      selectedCenterInsurance,
+    },
     actions: { setSelectedCenterInsurance, setPageNumber },
     handlers: { getInsurancesList },
   } = useCenterInsurancesCtx();
@@ -76,7 +84,7 @@ export const CenterTable = () => {
         <div className="flex justify-center">
           {v ? (
             <div className="relative size-10 rounded-full overflow-hidden">
-              <Image fill src={"data:image/png;base64," + v} alt={row.name} />
+              <Image fill src={BASE_URL + v} alt={row.name} />
             </div>
           ) : (
             <ICONS.NoImage className="text-gray-500" />
@@ -127,9 +135,10 @@ export const CenterTable = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedCenterInsurance}
       columns={columns}
+      loading={isLoading}
       data={centerInsurancesList?.list || []}
       pageNumber={centerInsurancesList?.pagination.pageNumber}
       totalPages={centerInsurancesList?.pagination.totalPages}

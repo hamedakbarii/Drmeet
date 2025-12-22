@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Autocomplete, TextField } from "@mui/material";
+import { Autocomplete } from "@mui/material";
 import { TextFieldUI } from "./textFieldUI";
 
+// TODO: Extend the default props
 interface TagInputProps {
   label?: string;
   placeholder?: string;
   value: string[];
   required?: boolean;
   limitTags?: number;
+  disabled?: boolean;
   onChange?: (tags: string[]) => void;
 }
 
@@ -19,6 +21,7 @@ export function TagInputUI({
   placeholder = "علمی...",
   required,
   limitTags = 3,
+  disabled,
   onChange,
 }: TagInputProps) {
   const [tags, setTags] = useState<string[]>(value);
@@ -31,6 +34,7 @@ export function TagInputUI({
 
   return (
     <Autocomplete
+      disabled={disabled}
       style={{ margin: "10px 0" }}
       multiple
       size="small"

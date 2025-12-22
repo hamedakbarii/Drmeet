@@ -1,5 +1,8 @@
 export interface IEditSliderBody {
-  id:number;
+  id: number;
   title: string;
-  imagePath: string;
+  picture: string;
+  pictureExtension: string;
+  centerId?: number;
+  expireDate?: string;
 }

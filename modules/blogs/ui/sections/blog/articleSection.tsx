@@ -17,6 +17,9 @@ interface ArticleSectionProps {
   blog: IGetBlogByIdResponse;
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const ArticleSection = ({ blog }: ArticleSectionProps) => {
   return (
     <article className="space-y-3">
@@ -61,8 +64,8 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
         <Image
           fill
           src={
-            blog?.imagePath
-              ? "data:image/png;base64," + blog.imagePath
+            blog?.picture
+              ? "data:image/png;base64," + blog.picture
               : "/images/noImage.png"
           }
           alt={blog.title}

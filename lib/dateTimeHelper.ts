@@ -245,3 +245,13 @@ export const dateObjectToISOString = (date: {
 
   return moment(gregorianDate, "YYYY-MM-DD").toISOString();
 };
+
+export function isoToJalali(isoString: string) {
+  const m = moment(isoString).locale("fa");
+
+  return {
+    year: Number(m.format("YYYY")),
+    month: Number(m.format("M")),
+    day: Number(m.format("D")),
+  };
+}

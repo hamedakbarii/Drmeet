@@ -19,6 +19,7 @@ import { FileUploadType } from "@/constants/enums/fileUploadType";
 type Item = {
   picture: string;
   pictureType: string;
+  extension: string;
 };
 
 interface AddCenterPictureProps {
@@ -59,6 +60,8 @@ export const AddCenterPicture = ({
     onAdd({
       pictureType,
       picture: picture.base64,
+      extension:
+        `.${picture.path.split(".").pop()?.toLocaleLowerCase()}` || ".png",
     });
 
     handleReset();

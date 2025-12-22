@@ -9,4 +9,5 @@ type IList = {
   id: number;
   title: string;
   imagePath: string;
+  expireDate: string | null;
 };

@@ -10,11 +10,13 @@ import "../../app/globals.css";
 interface RichTextEditorProps {
   value: string;
   onChange: (v: string) => void;
+  disabled?: boolean;
 }
 
 export default function RichTextEditor({
   value,
   onChange,
+  disabled,
 }: RichTextEditorProps) {
   const [isLoading, setIsLoading] = useState(true);
   const editorRef = useRef(null);
@@ -30,6 +32,7 @@ export default function RichTextEditor({
         </div>
       )}
       <Editor
+        disabled={disabled}
         scriptLoading={{
           async: true,
         }}

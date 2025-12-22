@@ -34,10 +34,19 @@ interface SelectableAdminTableProps {
 
 type AdminTableProps = BaseAdminTableProps | SelectableAdminTableProps;
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const AdminTable = (props: AdminTableProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, insurancesList, pageNumber, isBaseInsurance },
+    states: {
+      isLoading,
+      insurancesList,
+      pageNumber,
+      isBaseInsurance,
+      selectedInsurance,
+    },
     actions: { setPageNumber, setSelectedInsurance },
     handlers: { getInsurancesList },
   } = useAdminInsurancesCtx();
@@ -180,7 +189,7 @@ export const AdminTable = (props: AdminTableProps) => {
         <div className="flex justify-center">
           {v ? (
             <div className="relative size-10 rounded-full overflow-hidden">
-              <Image fill src={"data:image/png;base64," + v} alt={row.name} />
+              <Image fill src={BASE_URL + v} alt={row.name} />
             </div>
           ) : (
             <ICONS.NoImage className="text-gray-500" />
@@ -252,9 +261,10 @@ export const AdminTable = (props: AdminTableProps) => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedInsurance}
       columns={columns}
+      loading={isLoading}
       data={insurancesList?.list || []}
       pageNumber={insurancesList?.pagination.pageNumber}
       totalPages={insurancesList?.pagination.totalPages}

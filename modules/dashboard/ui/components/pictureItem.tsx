@@ -45,6 +45,9 @@ const PictureTypeOptions = [
   },
 ];
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 const PictureItem = ({
   item,
   profilePicture,
@@ -158,7 +161,7 @@ const PictureItem = ({
           </div>
         </div>
         <Image
-          src={"data:image/png;base64," + item.picture}
+          src={BASE_URL + item.picture}
           alt="centerImage"
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"

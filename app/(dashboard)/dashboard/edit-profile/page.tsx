@@ -1,5 +1,6 @@
-import { EditProfileView } from "@/modules/dashboard/ui/view/editProfileView";
 import { Metadata } from "next";
+
+import { EditProfileView } from "@/modules/dashboard/ui/view/editProfileView";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),

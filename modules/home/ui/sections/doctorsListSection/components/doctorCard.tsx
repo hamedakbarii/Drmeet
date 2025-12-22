@@ -8,6 +8,9 @@ interface DoctorCardProps {
   doctor: IGetDoctorsSelectListResponse["list"][number];
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const DoctorCard = ({ doctor }: DoctorCardProps) => {
   return (
     <div className="p-3 rounded-xl bg-gray-100 flex items-center gap-3">
@@ -17,7 +20,7 @@ export const DoctorCard = ({ doctor }: DoctorCardProps) => {
           className="object-cover"
           src={
             doctor.picture
-              ? "data:image/png;base64," + doctor.picture
+              ? BASE_URL + doctor.picture
               : "/images/doctorAvatar/men.png"
           }
           alt={doctor.fullName}

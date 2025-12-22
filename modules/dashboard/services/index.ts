@@ -119,7 +119,6 @@ import { IGetCenterSettingsResponse } from "./models/IGetCenterSettingsResponse"
 import { IEditCenterSettingsBody } from "./models/IEditCenterSettingsBody";
 
 // TODO: Spread default config?.headers
-
 const getPatientReceptionRecord = async (
   params: IGetPatientReceptionRecordParams
 ) => {
@@ -399,7 +398,7 @@ const createSlider = async (
 
     return res.data;
   } catch (error) {
-    console.log("ERROR_IN_GETTING_DOCTOR_SLIDERS", error);
+    console.log("ERROR_IN_CREATING_SLIDER", error);
   }
 };
 
@@ -424,7 +423,7 @@ const editSlider = async (
 
     return data;
   } catch (error) {
-    console.log("ERROR_IN_GETTING_DOCTOR_SLIDERS", error);
+    console.log("ERROR_IN_EDITING_SLIDER", error);
   }
 };
 

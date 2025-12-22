@@ -167,6 +167,11 @@ class Authorization implements IAuthorization {
             icon: ICONS.Customization,
           },
           {
+            href: "/dashboard/sliders",
+            label: "بنر",
+            icon: ICONS.Images,
+          },
+          {
             href: "/dashboard/edit-profile",
             label: "پروفایل",
             icon: ICONS.User,
@@ -259,6 +264,7 @@ class Authorization implements IAuthorization {
           "/dashboard/center-departments/*",
           "/dashboard/edit-profile/*",
           "/dashboard/customization/*",
+          "/dashboard/sliders/*",
           "/receive-turn/*",
           "/dashboard/qa/*",
         ];

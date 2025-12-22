@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+
+import { ToShamsiDate } from "@/lib/dateTimeHelper";
 
 import MuiTable from "@/common/ui/table/muiTable";
 import { PopoverCol } from "@/common/ui/popoverCol";
@@ -8,12 +11,14 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 
-import { useDoctorSlidersCtx } from "../../context/doctorSliders";
+import { useDoctorSlidersCtx } from "../../../context/sliders";
 
 import { ICONS } from "@/constants/icons";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetDoctorSlidersResponse } from "@/common/services/models/IGetDoctorSlidersResponse";
-import Image from "next/image";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 export const Table = () => {
   const {
@@ -35,6 +40,13 @@ export const Table = () => {
       dataIndex: "title",
       width: 100,
       render: (v: string) => <PopoverCol title={v} maxLengthValue={30} />,
+    },
+    {
+      title: "تاریخ انقضا",
+      key: "expireDate",
+      dataIndex: "expireDate",
+      width: 100,
+      render: (v: string) => (v ? ToShamsiDate(v) : "-"),
     },
     {
       title: "عملیات",
@@ -66,6 +78,7 @@ export const Table = () => {
     <>
       <MuiTable
         rowKey="id"
+        selectedRow={selectedDoctorSlider}
         columns={columns}
         loading={isLoading}
         data={doctorSlidersList?.list || []}
@@ -87,7 +100,7 @@ export const Table = () => {
         >
           <div className="relative w-full min-h-[400px] h-full">
             <Image
-              src={"data:image/png;base64," + selectedDoctorSlider.imagePath}
+              src={BASE_URL + selectedDoctorSlider.imagePath}
               alt="logo"
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"

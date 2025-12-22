@@ -36,7 +36,7 @@ export const Table = () => {
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const pathname = usePathname();
   const {
-    states: { isLoading, doctorsList, pageNumber },
+    states: { isLoading, doctorsList, pageNumber, selectedDoctor },
     actions: { setPageNumber, setSelectedDoctor, setActions },
     handlers: { getCenterDoctorsList },
   } = useCenterDoctorsCtx();
@@ -233,7 +233,7 @@ export const Table = () => {
     {
       key: "shifts",
       dataIndex: "shifts",
-      title: "بخش",
+      title: "شیفت",
       width: 80,
       render: (v, r) => (
         <ShiftButton
@@ -298,6 +298,7 @@ export const Table = () => {
   return (
     <MuiTable
       rowKey="id"
+      selectedRow={selectedDoctor}
       loading={isLoading}
       columns={columns}
       data={doctorsList?.list || []}

@@ -263,6 +263,7 @@ const EditPatientProfileSchema = z.object({
       z.object({
         preview: z.string(),
         base64: z.string(),
+        path: z.string(),
       })
     )
     .or(
@@ -521,15 +522,13 @@ const AddBlogSchema = z.object({
       message: "برچسب الزامیست",
     })
     .min(1, "برچسب الزامیست"),
-  imagePath: z
-    .instanceof(File)
-    .and(
-      z.object({
-        preview: z.string(),
-        base64: z.string(),
-      })
-    )
-    .nullable(),
+  picture: z.instanceof(File).and(
+    z.object({
+      preview: z.string(),
+      base64: z.string(),
+      path: z.string(),
+    })
+  ),
 });
 
 const EditBlogSchema = z.object({
@@ -559,16 +558,16 @@ const EditBlogSchema = z.object({
       message: "برچسب الزامیست",
     })
     .min(1, "برچسب الزامیست"),
-  imagePath: z
+  picture: z
     .instanceof(File)
     .and(
       z.object({
         preview: z.string(),
         base64: z.string(),
+        path: z.string(),
       })
     )
-    .or(z.string())
-    .nullable(),
+    .or(z.string()),
 });
 
 const AddSliderSchema = z.object({
@@ -578,7 +577,7 @@ const AddSliderSchema = z.object({
     })
     .min(1, "عنوان الزامیست")
     .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
-  imagePath: z
+  picture: z
     .instanceof(File, {
       message: "تصویر الزامیست",
     })
@@ -587,12 +586,14 @@ const AddSliderSchema = z.object({
         {
           preview: z.string(),
           base64: z.string(),
+          path: z.string(),
         },
         {
           message: "تصویر الزامیست",
         }
       )
     ),
+  expireDate: z.custom<DayValue>().optional(),
 });
 
 const EditSliderSchema = z.object({
@@ -602,7 +603,7 @@ const EditSliderSchema = z.object({
     })
     .min(1, "عنوان الزامیست")
     .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
-  imagePath: z
+  picture: z
     .instanceof(File, {
       message: "تصویر الزامیست",
     })
@@ -610,6 +611,7 @@ const EditSliderSchema = z.object({
       z.object({
         preview: z.string(),
         base64: z.string(),
+        path: z.string(),
       })
     )
     .or(
@@ -617,6 +619,7 @@ const EditSliderSchema = z.object({
         message: "تصویر الزامیست",
       })
     ),
+  expireDate: z.custom<DayValue>().optional(),
 });
 
 const BaseFormSchema = z.object({
@@ -681,6 +684,7 @@ const CenterGeneralInfoSchema = z.object({
       z.object({
         preview: z.string(),
         base64: z.string(),
+        path: z.string(),
       })
     )
     .or(
@@ -750,6 +754,7 @@ const AddInsuranceSchema = z.object({
         {
           preview: z.string(),
           base64: z.string(),
+          path: z.string(),
         },
         {
           message: "تصویر الزامیست",

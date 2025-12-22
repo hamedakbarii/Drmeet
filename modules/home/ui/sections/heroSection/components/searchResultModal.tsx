@@ -17,6 +17,9 @@ interface SearchResultModalProps {
   params?: SearchParamsTypes;
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 const SearchResultLoading = () => {
   return (
     <div className="mr-auto w-full max-h-[400px] overflow-y-auto bg-white rounded-xl space-y-4 shadow-sm absolute z-10">
@@ -115,7 +118,7 @@ export const SearchResultModal = ({
               <div className="relative size-10">
                 <Image
                   fetchPriority="low"
-                  src={"data:image/png;base64," + item.picture}
+                  src={BASE_URL + item.picture}
                   alt="doctorPicture"
                   fill
                 />

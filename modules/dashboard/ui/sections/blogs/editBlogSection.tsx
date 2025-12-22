@@ -40,13 +40,12 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
     formState: { errors },
     handleSubmit,
     reset,
-    watch,
   } = useForm<z.infer<typeof EditBlogSchema>>({
     defaultValues: {
       title: blog.title,
       text: blog.text,
       summaryText: blog.summaryText,
-      imagePath: blog.imagePath,
+      picture: blog.picture,
       tags: blog.tags.split(","),
     },
     resolver: zodResolver(EditBlogSchema),
@@ -71,10 +70,18 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
       if (!blog) return;
 
       const { centerId } = workPlace;
-      let imagePath: string = "";
-      if (values.imagePath) {
-        if (typeof values.imagePath === "string") imagePath = values.imagePath;
-        else imagePath = values.imagePath.base64;
+      let picture: string = "";
+      let pictureExtension: string = "";
+      if (typeof values.picture === "string") {
+        picture = values.picture;
+        pictureExtension = values.picture.substring(
+          values.picture.lastIndexOf(".")
+        );
+      } else {
+        picture = values.picture.base64;
+        pictureExtension =
+          `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
+          ".png";
       }
 
       const res = await editBlog(
@@ -84,7 +91,8 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
           summaryText: values.summaryText,
           title: values.title,
           text: values.text,
-          imagePath: !!imagePath ? imagePath : undefined,
+          picture,
+          pictureExtension,
           tags: values.tags,
         },
         {
@@ -112,7 +120,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
           <div className="space-y-2 w-full md:w-3/5">
             <Controller
               control={control}
-              name="imagePath"
+              name="picture"
               render={({ field }) => (
                 <FileUploadUI
                   {...field}

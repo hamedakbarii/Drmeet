@@ -26,6 +26,9 @@ interface CenterStageProps {
 
 type FromType = z.infer<typeof ReceiveTurnSchema>;
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const CenterStage = ({
   doctor,
   useParsizTebShifts,
@@ -113,7 +116,7 @@ export const CenterStage = ({
           <Image
             src={
               doctor.picture
-                ? "data:image/png;base64," + doctor.picture
+                ? BASE_URL + doctor.picture
                 : "/images/noProfile.png"
             }
             fill

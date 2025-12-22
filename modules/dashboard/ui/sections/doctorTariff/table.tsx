@@ -13,7 +13,7 @@ import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 export const Table = () => {
   const {
-    states: { isLoading, doctorTariffsList, pageNumber },
+    states: { isLoading, doctorTariffsList, pageNumber, selectedDoctorTariff },
     actions: { setPageNumber, setSelectedDoctorTariff },
     handlers: { getTariffs },
   } = useDoctorTariffsCtx();
@@ -50,8 +50,9 @@ export const Table = () => {
   return (
     <MuiTable
       rowKey="id"
-      loading={isLoading}
+      selectedRow={selectedDoctorTariff}
       columns={columns}
+      loading={isLoading}
       data={doctorTariffsList?.list || []}
       pageNumber={doctorTariffsList?.pagination.pageNumber}
       totalPages={doctorTariffsList?.pagination.totalPages}

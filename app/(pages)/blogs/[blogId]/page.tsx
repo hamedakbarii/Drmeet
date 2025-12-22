@@ -41,14 +41,14 @@ export async function generateMetadata(
     openGraph: {
       title: `مقاله ${data.title}`,
       images: [
-        data?.imagePath ? "data:image/png;base64," + data?.imagePath : "",
+        data?.picture ? "data:image/png;base64," + data?.picture : "",
         ...previousImages,
       ],
     },
     twitter: {
       title: `مقاله ${data.title}`,
       images: [
-        data?.imagePath ? "data:image/png;base64," + data?.imagePath : "",
+        data?.picture ? "data:image/png;base64," + data?.picture : "",
         ...previousImages,
       ],
     },

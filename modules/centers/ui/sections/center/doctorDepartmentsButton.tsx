@@ -1,5 +1,6 @@
 "use client";
 
+import { useTransition } from "react";
 import qs from "query-string";
 import { useRouter, usePathname } from "next/navigation";
 
@@ -9,7 +10,6 @@ import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCe
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 
 // TODO: Refactor this component into common
-
 interface DoctorDepartmentsButtonProps {
   departments: IGetCenterByIdResponse["centerDoctors"][number]["departmentsInfo"];
   activeDepartment?: string;
@@ -22,27 +22,30 @@ const DoctorDepartmentsButton = ({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useGetAllSearchParams();
+  const [isPending, startTransition] = useTransition();
 
   const handleClick = (departmentId: number) => {
-    const url = qs.stringifyUrl(
-      {
-        url: pathname,
-        query: {
-          ...searchParams,
-          departmentId:
-            searchParams.departmentId === departmentId.toString()
-              ? null
-              : departmentId,
+    startTransition(() => {
+      const url = qs.stringifyUrl(
+        {
+          url: pathname,
+          query: {
+            ...searchParams,
+            departmentId:
+              searchParams.departmentId === departmentId.toString()
+                ? null
+                : departmentId,
+          },
         },
-      },
-      {
-        skipNull: true,
-        skipEmptyString: true,
-      }
-    );
+        {
+          skipNull: true,
+          skipEmptyString: true,
+        }
+      );
 
-    router.push(url, {
-      scroll: false,
+      router.push(url, {
+        scroll: false,
+      });
     });
   };
 
@@ -52,10 +55,15 @@ const DoctorDepartmentsButton = ({
         <button
           key={d.id}
           type="button"
+          disabled={isPending}
           className={cn(
-            "border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-secondary/30 transition-colors duration-300",
+            "border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-secondary/30 transition-colors duration-300 disabled:cursor-not-allowed",
             d.id.toString() === activeDepartment &&
-              "bg-secondary/90 text-gray-50 hover:bg-secondary/90"
+              "bg-secondary/90 text-gray-50 hover:bg-secondary/90",
+            isPending && "opacity-50",
+            isPending &&
+              d.id.toString() !== activeDepartment &&
+              "bg-transparent"
           )}
           onClick={() => handleClick(d.id)}
         >

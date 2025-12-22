@@ -3,22 +3,16 @@ import { Paper } from "@mui/material";
 
 import { CarouselProvider } from "@/common/providers/carouselProvider";
 
-import "react-multi-carousel/lib/styles.css";
-import {
-  PictureTypes,
-  PictureTypesLabel,
-} from "@/constants/enums/pictureTypes";
 import { CenterBanner } from "./centerBanner";
 
-type IPicture = {
-  picture: string;
-  pictureType: PictureTypes;
-};
+import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
+
+import "react-multi-carousel/lib/styles.css";
 
 interface CenterSliderSectionProps {
   name: string;
   mainPicture: string | null;
-  pictures: IPicture[] | null;
+  sliders: IGetCenterByIdResponse["centerSliders"] | null;
 }
 
 const responsive = {
@@ -43,14 +37,14 @@ const responsive = {
 export const CenterSliderSection = ({
   name,
   mainPicture,
-  pictures,
+  sliders,
 }: CenterSliderSectionProps) => {
-  if (!pictures) return null;
+  if (!sliders) return null;
 
-  const doctorSlidesArray = pictures.map((item, index) => ({
+  const centerSliders = sliders.map((item, index) => ({
     id: index,
-    src: "data:image/png;base64," + item.picture,
-    alt: PictureTypesLabel[item.pictureType],
+    src: "data:image/png;base64," + item.imagePath,
+    alt: item.title,
   }));
   return (
     <section>
@@ -67,8 +61,11 @@ export const CenterSliderSection = ({
         <Paper className="relative w-full h-80 sm:h-[400px] !shadow-none !drop-shadow-none !border-none">
           <CenterBanner name={name} picture={mainPicture} />
         </Paper>
-        {doctorSlidesArray.map((s) => (
-          <Paper key={s.id} className="relative w-full h-80 sm:h-[400px] !shadow-none !drop-shadow-none !border-none">
+        {centerSliders.map((s) => (
+          <Paper
+            key={s.id}
+            className="relative w-full h-80 sm:h-[400px] !shadow-none !drop-shadow-none !border-none"
+          >
             <Image
               loading="eager"
               priority

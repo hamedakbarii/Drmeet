@@ -1,7 +1,7 @@
 import { IGetDoctorSlidersResponse } from "@/common/services/models/IGetDoctorSlidersResponse";
 import { Dispatch, SetStateAction } from "react";
 
-export interface ICtxValue {
+export interface IDoctorSlidersCtx {
   states: IStates;
   actions: IActions;
   handlers: IHandlers;

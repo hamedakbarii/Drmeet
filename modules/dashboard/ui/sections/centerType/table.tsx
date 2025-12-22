@@ -16,7 +16,12 @@ import {
 
 export const Table = () => {
   const {
-    states: { isLoading, centerActivityTypeList, pageNumber },
+    states: {
+      isLoading,
+      centerActivityTypeList,
+      pageNumber,
+      selectedCenterActivityType,
+    },
     actions: { setPageNumber, setSelectedCenterActivityType },
     handlers: { getCenterAcitivyTypeList },
   } = useCenterTypesCtx();
@@ -54,9 +59,10 @@ export const Table = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedCenterActivityType}
       columns={columns}
+      loading={isLoading}
       data={centerActivityTypeList?.list || []}
       pageNumber={centerActivityTypeList?.pagination.pageNumber}
       totalPages={centerActivityTypeList?.pagination.totalPages}

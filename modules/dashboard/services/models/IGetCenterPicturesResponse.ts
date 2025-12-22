@@ -10,5 +10,6 @@ export interface IGetCenterPicturesResponse {
 
 type IPicture = {
   picture: string;
+  pictureExtension: string;
   pictureType: string;
 };

@@ -17,7 +17,13 @@ interface AdminTableProps {
 
 export const AdminTable = ({ haveSelect }: AdminTableProps) => {
   const {
-    states: { isLoading, availableServicesList, pageNumber, selectedServices },
+    states: {
+      isLoading,
+      availableServicesList,
+      pageNumber,
+      selectedServices,
+      selectedAvailableService,
+    },
     actions: {
       setPageNumber,
       setSelectedAvailableService,
@@ -47,7 +53,7 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
     },
   ];
 
-  const handleSelect = (id:number, checked: boolean) => {
+  const handleSelect = (id: number, checked: boolean) => {
     if (!haveSelect) return;
 
     if (checked) {
@@ -120,6 +126,9 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
     <MuiTable
       loading={isLoading}
       rowKey="id"
+      selectedRow={
+        selectedAvailableService as IGetAvailableServicesResponse["list"][number]
+      }
       columns={columns}
       data={availableServicesList?.list || []}
       pageNumber={availableServicesList?.pagination.pageNumber}

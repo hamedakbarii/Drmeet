@@ -64,7 +64,7 @@ export const CenterView = ({
       <CenterSliderSection
         name={centerData.center.name}
         mainPicture={centerData.center.mainPicture}
-        pictures={centerData.picture}
+        sliders={centerData.centerSliders}
       />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-16 lg:space-y-24">

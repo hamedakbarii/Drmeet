@@ -27,6 +27,9 @@ interface FileUploadUIProps {
   showFileName?: boolean;
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const FileUploadUI = ({
   value,
   onChange,
@@ -59,6 +62,7 @@ export const FileUploadUI = ({
           Object.assign(acceptedFile, {
             preview: URL.createObjectURL(acceptedFile),
             base64,
+            path: acceptedFile.name,
           })
         );
       }
@@ -104,6 +108,7 @@ export const FileUploadUI = ({
   };
 
   const isPdf = isValueFile && value?.type === "application/pdf";
+  const url = !isValueFile ? BASE_URL + value : null;
 
   return (
     <div className="flex justify-center items-center w-full min-h-fit h-full">
@@ -139,14 +144,9 @@ export const FileUploadUI = ({
                   onLoad={() => URL.revokeObjectURL(value.preview)}
                   className="object-fill"
                 />
-              ) : (
-                <Image
-                  src={"data:image/png;base64," + value}
-                  alt="image"
-                  fill
-                  className="object-fill"
-                />
-              )}
+              ) : url ? (
+                <Image src={url} alt="image" fill className="object-fill" />
+              ) : null}
             </div>
           )}
           <button

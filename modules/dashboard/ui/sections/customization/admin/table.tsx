@@ -16,7 +16,7 @@ import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 export const Table = () => {
   const {
-    states: { isLoading, layoutItemsList, pageNumber },
+    states: { isLoading, layoutItemsList, pageNumber, selectedLayoutItem },
     actions: { setPageNumber, setSelectedLayoutItem },
     handlers: { getLayoutItemsList },
   } = useAdminCustomizationCtx();
@@ -59,16 +59,17 @@ export const Table = () => {
 
   return (
     <MuiTable
-      loading={isLoading}
       rowKey="id"
+      selectedRow={selectedLayoutItem}
       columns={columns}
+      loading={isLoading}
       data={layoutItemsList?.list || []}
       pageNumber={layoutItemsList?.pagination.pageNumber}
       totalPages={layoutItemsList?.pagination.totalPages}
       totalCount={layoutItemsList?.pagination.totalCount}
       pageSize={layoutItemsList?.pagination.pageSize}
-      onClick={(r) => setSelectedLayoutItem(r)}
       onPaginationLoad={(pn) => setPageNumber(pn)}
+      onClick={(r) => setSelectedLayoutItem(r)}
     />
   );
 };

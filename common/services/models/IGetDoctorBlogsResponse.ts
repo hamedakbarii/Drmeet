@@ -5,8 +5,8 @@ export interface IGetDoctorBlogsResponse {
   pagination: IPagination;
 }
 
-type IList = {
-  id:number;
+interface IList {
+  id: number;
   title: string;
   summaryText: string;
   text: string;
@@ -14,10 +14,10 @@ type IList = {
   author: IAuthor;
   tags: string;
   createDate: string;
-};
+}
 
-type IAuthor = {
+interface IAuthor {
   name: string;
   countOfBlog: number;
   imagePath: string | null;
-};
+}

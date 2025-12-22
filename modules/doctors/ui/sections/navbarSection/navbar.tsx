@@ -19,7 +19,7 @@ export const Navbar = () => {
         />
       </Link>
 
-      <div className="space-x-2">
+      <div className="flex items-center gap-1.5">
         <AuthButtons />
       </div>
     </nav>

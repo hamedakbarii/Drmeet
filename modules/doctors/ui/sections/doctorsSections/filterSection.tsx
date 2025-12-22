@@ -1,6 +1,12 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useReducer, useState } from "react";
+import {
+  useLayoutEffect,
+  useMemo,
+  useReducer,
+  useState,
+  useTransition,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import qs from "query-string";
 import {
@@ -107,6 +113,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
 
   const [state, dispatch] = useReducer(dispatchFunction, initialState);
   const [showContactType, setShowContactType] = useState<boolean>(false);
+  const [isPending, startTransition] = useTransition();
 
   const expertiseOptions = useMemo(() => {
     if (!filters) return [];
@@ -166,25 +173,30 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
   }, [filters]);
 
   const handleSearchQuery = () => {
-    const clearProvince = !!!state.provinceId;
-    const url = qs.stringifyUrl(
-      {
-        url: pathname,
-        query: {
-          ...state,
-          [clearProvince ? ActionKind.CityId : ""]: null,
+    startTransition(() => {
+      const clearProvince = !!!state.provinceId;
+      const url = qs.stringifyUrl(
+        {
+          url: pathname,
+          query: {
+            ...state,
+            [clearProvince ? ActionKind.CityId : ""]: null,
+          },
         },
-      },
-      {
-        skipEmptyString: true,
-        skipNull: true,
-        arrayFormat: "comma",
-      }
-    );
+        {
+          skipEmptyString: true,
+          skipNull: true,
+          arrayFormat: "comma",
+        }
+      );
 
-    sessionStorageUtils.setItem("persistentScroll", window.scrollY.toString());
-    router.push(url);
-    router.refresh();
+      sessionStorageUtils.setItem(
+        "persistentScroll",
+        window.scrollY.toString()
+      );
+      router.push(url);
+      router.refresh();
+    });
   };
 
   const syncStateWithSearchParams = () => {
@@ -222,42 +234,48 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
   };
 
   const handleReset = () => {
-    const url = qs.stringifyUrl(
-      {
-        url: pathname,
-      },
-      {
-        skipEmptyString: true,
-        skipNull: true,
-        arrayFormat: "comma",
-      }
-    );
+    startTransition(() => {
+      const url = qs.stringifyUrl(
+        {
+          url: pathname,
+        },
+        {
+          skipEmptyString: true,
+          skipNull: true,
+          arrayFormat: "comma",
+        }
+      );
 
-    dispatch({ type: ActionKind.Reset, payload: "" });
-    sessionStorageUtils.removeItem("persistentScroll");
-    router.push(url);
+      dispatch({ type: ActionKind.Reset, payload: "" });
+      sessionStorageUtils.removeItem("persistentScroll");
+      router.push(url);
+    });
   };
 
   useLayoutEffect(() => {
     syncStateWithSearchParams();
   }, []);
 
+  const disabled = isPending;
+
   return (
     <div className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden pb-2 lg:pb-0">
       <div className="flex items-center justify-between">
         <ButtonUI
+          disabled={disabled}
           onClick={() => setShowContactType(false)}
           className={cn(
-            "!flex-1/2 text-gray-50 !bg-green-600/60 hover:!bg-green-600 !rounded-none !text-[15px] !shadow-none",
+            "!flex-1/2 text-gray-50 !bg-green-600/60 hover:!bg-green-600 disabled:!bg-gray-200 !rounded-none !text-[15px] !shadow-none",
             !showContactType && "!bg-green-600"
           )}
         >
           نوبت دهی
         </ButtonUI>
         <ButtonUI
+          disabled={disabled}
           onClick={() => setShowContactType(true)}
           className={cn(
-            "!flex-1/2 text-gray-50 !bg-primary/60 hover:!bg-primary !rounded-none !text-[15px] !shadow-none",
+            "!flex-1/2 text-gray-50 !bg-primary/60 hover:!bg-primary disabled:!bg-gray-200 !rounded-none !text-[15px] !shadow-none",
             showContactType && "!bg-primary"
           )}
         >
@@ -268,9 +286,10 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
         <div className="flex items-center justify-center gap-5 my-2">
           {contactType.slice(1).map((c) => (
             <ButtonUI
+              disabled={disabled}
               key={c.label}
               onClick={() => {}}
-              className="!bg-gray-50 !text-slate-700 "
+              className="!bg-gray-50 !text-slate-700 disabled:!bg-gray-200"
             >
               {c.label}
             </ButtonUI>
@@ -281,6 +300,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">نام پزشک</span>
         <TextFieldUI
+          disabled={disabled}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
@@ -299,6 +319,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">تخصص</span>
         <AutocompleteCustom
+          disabled={disabled}
           className="w-3/4"
           selectOption={expertiseOptions}
           placeholder="تخصص مورد نظر خود را انتخاب کنید"
@@ -318,6 +339,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">نوع مرکز</span>
         <AutocompleteCustom
+          disabled={disabled}
           className="w-3/4"
           selectOption={centerTypesOptions}
           placeholder="تخصص مورد نظر خود را انتخاب کنید"
@@ -340,11 +362,14 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
         <div className="w-3/4 flex flex-wrap items-center justify-start gap-2">
           {workDaysOptions.map((g) => (
             <ButtonUI
+              disabled={disabled}
               key={g.value}
               onClick={() => handleWorkDayClick(g.value)}
               className={cn(
                 "!bg-white !text-slate-600 hover:!bg-primary hover:!text-gray-50  !text-sm",
-                state.workDays?.includes(g.value) && "!bg-primary !text-gray-50"
+                state.workDays?.includes(g.value) &&
+                  "!bg-primary !text-gray-50",
+                isPending && "opacity-50"
               )}
             >
               {g.label}
@@ -356,6 +381,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">استان</span>
         <AutocompleteCustom
+          disabled={disabled}
           placeholder="استان مورد نظر خود را انتخاب کنید"
           className="w-3/4"
           selectOption={provinceOptions}
@@ -375,7 +401,9 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">شهر</span>
         <AutocompleteCustom
-          disabled={!!!state.provinceId && !!!allSearchParams["city"]}
+          disabled={
+            disabled || (!!!state.provinceId && !!!allSearchParams["city"])
+          }
           className="w-3/4"
           selectOption={citiesOptions}
           placeholder="شهر مورد نظر خود را انتخاب کنید"
@@ -393,6 +421,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">خدمت</span>
         <AutocompleteCustom
+          disabled={disabled}
           className="w-3/4"
           selectOption={servicesOptions}
           placeholder="خدمت مورد نظر خود را انتخاب کنید"
@@ -415,6 +444,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
         <div className="w-3/4">
           {genders.map((g) => (
             <FormControlLabel
+              disabled={disabled}
               key={g.label}
               label={g.label}
               control={
@@ -438,6 +468,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
         <span className="font-semibold text-sm">میزان محبوبیت</span>
         <div className="w-3/4 pr-2">
           <Slider
+            disabled={disabled}
             valueLabelDisplay="auto"
             value={+state.score}
             onChange={
@@ -454,17 +485,19 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
 
       <div className="w-full flex items-center justify-center px-4 gap-3">
         <ButtonUI
+          disabled={disabled}
           type="button"
           endIcon={<ICONS.Search className="size-5" />}
-          className="!bg-primary-dark hover:!bg-primary-dark/80 w-full max-w-xs !text-base"
+          className="!bg-primary-dark hover:!bg-primary-dark/80 disabled:!bg-gray-200 w-full max-w-xs !text-base"
           onClick={handleSearchQuery}
         >
           جستجو
         </ButtonUI>
         <ButtonUI
+          disabled={disabled}
           type="button"
           endIcon={<ICONS.Refresh className="size-5" />}
-          className="!bg-secondary-dark hover:!bg-secondary-dark/80 w-full max-w-xs !text-base"
+          className="!bg-secondary-dark hover:!bg-secondary-dark/80 disabled:!bg-gray-200 w-full max-w-xs !text-base"
           onClick={handleReset}
         >
           بازنشانی

@@ -3,10 +3,11 @@
 import { createStore } from "zustand/vanilla";
 import { persist, createJSONStorage } from "zustand/middleware";
 
+import { getCenterSettings } from "@/modules/dashboard/services";
+
 import { AppStoreKey } from "@/constants/queryKeys";
 import { IAppLocalStorageStoreState } from "./models/IAppLocalStorageStoreState";
 import { IAppLocalStorageStoreActions } from "./models/IAppLocalStorageStoreActions";
-import { getCenterSettings } from "@/modules/dashboard/services";
 
 export type IAppLocalStorageStore = IAppLocalStorageStoreState &
   IAppLocalStorageStoreActions;
