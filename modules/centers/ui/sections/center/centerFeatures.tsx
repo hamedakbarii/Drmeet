@@ -15,6 +15,9 @@ interface CenterFeaturesProps {
   serviceId?: string;
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const CenterFeatures = ({
   centerData,
   doctorId,
@@ -59,7 +62,7 @@ export const CenterFeatures = ({
                 <div className="relative size-7 rounded-full border border-gray-300 overflow-hidden">
                   <Image
                     fill
-                    src={"data:image/png;base64," + c.picture}
+                    src={BASE_URL + c.picture}
                     alt={c.name}
                     className="object-cover"
                   />
@@ -84,7 +87,7 @@ export const CenterFeatures = ({
                 <div className="relative size-7 rounded-full border border-gray-300 overflow-hidden">
                   <Image
                     fill
-                    src={"data:image/png;base64," + c.picture}
+                    src={BASE_URL + c.picture}
                     alt={c.name}
                     className="object-cover"
                   />
@@ -108,7 +111,7 @@ export const CenterFeatures = ({
               }}
             />
           ) : (
-            <p>موقعیت مکانی مشخص نشده</p>
+            <p>موقعیت مکانی ثبت نشده</p>
           )}
         </div>
       </div>

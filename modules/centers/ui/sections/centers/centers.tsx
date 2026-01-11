@@ -1,3 +1,5 @@
+"use client";
+
 import { CenterItem } from "./centerItem";
 
 import { ICONS } from "@/constants/icons";

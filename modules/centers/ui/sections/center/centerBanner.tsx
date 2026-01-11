@@ -4,6 +4,10 @@ interface CenterBannerProps {
   name: string;
   picture: string | null;
 }
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const CenterBanner = ({ name, picture }: CenterBannerProps) => {
   return (
     <section className="size-full py-10 px-5 sm:py-20 sm:px-20 rounded-sm bg-secondary">
@@ -13,11 +17,7 @@ export const CenterBanner = ({ name, picture }: CenterBannerProps) => {
             priority
             loading="eager"
             fill
-            src={
-              picture
-                ? "data:image/png;base64," + picture
-                : "/images/noProfile.png"
-            }
+            src={picture ? BASE_URL + picture : "/images/noProfile.png"}
             alt="docPic"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />

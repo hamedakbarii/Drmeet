@@ -33,7 +33,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
               fill
               src={
                 blog.author.imagePath
-                  ? "data:image/png;base64," + blog.author.imagePath
+                  ? BASE_URL + blog.author.imagePath
                   : "/images/noProfile.png"
               }
               alt="AuthorProfile"
@@ -64,9 +64,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
         <Image
           fill
           src={
-            blog?.imagePath
-              ? "data:image/png;base64," + blog.imagePath
-              : "/images/noImage.png"
+            blog?.imagePath ? BASE_URL + blog.imagePath : "/images/noImage.png"
           }
           alt={blog.title}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"

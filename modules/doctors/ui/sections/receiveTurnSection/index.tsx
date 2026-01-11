@@ -52,7 +52,7 @@ type FromType = z.infer<typeof ReceiveTurnSchema>;
 export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const centerSettings = useAppLocalStorageStore((s) => s.centerSettings);
   const useParsizTebShifts =
-    centerSettings?.appointmentType === AppointmentType.ParsizTeb || true;
+    centerSettings?.appointmentType === AppointmentType.ParsizTeb || false;
 
   const form = useForm<FromType>({
     defaultValues: getDefaultValues(useParsizTebShifts),
@@ -91,7 +91,6 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
       case ReceiveTurnStage.Center_Stage:
         return (
           <CenterStage
-            // TODO: Should read from centerSettings
             useParsizTebShifts={useParsizTebShifts}
             doctor={doctor}
             onNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
@@ -102,7 +101,6 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
         const departmentId = form.watch("departmentId");
         return (
           <DateTimeStage
-            // TODO: Should read from centerSettings
             useParsizTebShifts={useParsizTebShifts}
             doctorId={doctor.id}
             centerId={centerId}
@@ -115,7 +113,6 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
       case ReceiveTurnStage.Confirmation_Stage:
         return (
           <ConfirmationStage
-            // TODO: Should read from centerSettings
             useParsizTebShifts={useParsizTebShifts}
             doctorId={doctor.id}
             onComplete={() => setFinished(true)}

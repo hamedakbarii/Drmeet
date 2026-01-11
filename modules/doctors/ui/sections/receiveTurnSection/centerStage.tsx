@@ -69,8 +69,8 @@ export const CenterStage = ({
     return setValue("serviceId", id);
   };
 
-  const handleNext = async () => {
-    await onNext();
+  const handleNext = () => {
+    onNext();
   };
 
   const loadDepartments = async () => {
@@ -83,7 +83,8 @@ export const CenterStage = ({
       selectedCenter.centerType === CenterOwnershipTypes.PrivateOffice
     );
 
-    if (!useParsizTebShifts) setDepartments(selectedCenter.departments || []);
+    if (!useParsizTebShifts)
+      return setDepartments(selectedCenter.departments || []);
 
     const data = await getParsizTebCenterDepartments({
       CenterId: centerId,

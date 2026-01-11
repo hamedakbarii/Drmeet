@@ -32,7 +32,7 @@ interface DoctorsListProps {
   };
 }
 
-export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
+const DoctorsList = ({ searchParams }: DoctorsListProps) => {
   const {
     centerType,
     name,
@@ -49,7 +49,7 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
   } = searchParams;
   const [doctors, setDoctors] = useState<IGetDoctorsResponse | null>(null);
 
-  const { onSubmit: getDoctorsData, isPending } = useAbortableCall(
+  const { isPending, onSubmit: getDoctorsData } = useAbortableCall<void>(
     async ({ signal }) => {
       const data = await getDoctors(
         {
@@ -80,15 +80,7 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
     getDoctorsData();
   }, [searchParams]);
 
-  if (isPending)
-    return (
-      <div className="w-full space-y-2">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <DoctorItemSkeleton key={index} />
-        ))}
-        <IPagiationUISkeleton />
-      </div>
-    );
+  if (isPending) return <DoctorsListSkeleton />;
 
   return (
     <>
@@ -97,3 +89,14 @@ export const DoctorsList = ({ searchParams }: DoctorsListProps) => {
     </>
   );
 };
+
+const DoctorsListSkeleton = () => (
+  <div className="w-full space-y-2">
+    {Array.from({ length: 5 }).map((_, index) => (
+      <DoctorItemSkeleton key={index} />
+    ))}
+    <IPagiationUISkeleton />
+  </div>
+);
+
+export { DoctorsList, DoctorsListSkeleton };

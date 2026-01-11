@@ -19,7 +19,6 @@ export async function generateMetadata(
   { params }: DoctorPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata | ResolvedMetadata> {
-  // read route params
   const { doctorId } = await params;
 
   const data = await getDoctorById(+doctorId);

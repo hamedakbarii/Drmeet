@@ -12,6 +12,7 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 import { AvailableServices } from "./availableServices";
 
 import { User } from "@/constants/enums/user";
+import { AccessControl } from "@/lib/accessControl";
 
 interface AddServiceByCenterProps {
   onClose: () => void;
@@ -29,17 +30,19 @@ export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
     onClose();
   };
 
-  const { isPending, onSubmit } = useAbortableCall(
+  const { isPending, onSubmit } = useAbortableCall<string | null>(
     async ({ signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!workPlace || !workPlace.centerId) return null;
 
       const { centerId } = workPlace;
 
@@ -54,9 +57,7 @@ export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
       );
       if (!res) return;
 
-      const { message } = res;
-
-      return message;
+      return res.message;
     },
     (message) => {
       if (typeof message === "string") toast.success(message);

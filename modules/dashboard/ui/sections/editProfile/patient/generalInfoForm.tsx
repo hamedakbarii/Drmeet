@@ -14,7 +14,7 @@ import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { editPatientProfile } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
-import { getInsurnacesSelectList } from "@/common/services";
+import { getInsurnacesSelectList, getUserDetail } from "@/common/services";
 
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { DatePickerUI } from "@/common/ui/datePickerUI";
@@ -51,7 +51,7 @@ export const GeneralInfoForm = ({
   patientInfo,
   getUserInfo,
 }: GeneralInfoProps) => {
-  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const {
     states: { isLoading },
     actions: { setIsLoading },
@@ -61,7 +61,6 @@ export const GeneralInfoForm = ({
     formState: { errors, isDirty },
     handleSubmit,
     setValue,
-    watch,
   } = useForm<z.infer<typeof EditPatientProfileSchema>>({
     defaultValues: {
       firstName: "",
@@ -155,10 +154,20 @@ export const GeneralInfoForm = ({
 
       let birthDay: string | undefined = undefined;
       let picture: string = "";
+      let pictureExtension: string = "";
 
       if (values.picture) {
-        if (typeof values.picture === "string") picture = values.picture;
-        else picture = values.picture.base64;
+        if (typeof values.picture === "string") {
+          picture = values.picture;
+          pictureExtension = values.picture.substring(
+            values.picture.lastIndexOf(".")
+          );
+        } else {
+          picture = values.picture.base64;
+          pictureExtension =
+            `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
+            ".png";
+        }
       }
       if (values.birthDay) {
         const { year, month, day } = values.birthDay!;
@@ -180,6 +189,7 @@ export const GeneralInfoForm = ({
           supplementInsuranceId: values.supplementInsurance ?? undefined,
           birthDay,
           picture,
+          pictureExtension,
         },
         { signal }
       );
@@ -187,9 +197,14 @@ export const GeneralInfoForm = ({
 
       return res.message;
     },
-    (message) => {
+    async (message) => {
       if (typeof message === "string") toast.success(message);
       getUserInfo();
+
+      const res = await getUserDetail({});
+      if (!res) return;
+
+      dispatchUserInfo(res.data);
     },
     (error) => {
       console.log("ERROR_IN_SUBMITTING_CENTER_GENERAL_INFO_UPDATE", error);

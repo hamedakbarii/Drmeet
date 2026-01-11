@@ -32,7 +32,7 @@ export const VisitInfo = async ({
   )?.departments;
 
   return (
-    <section className="col-span-1 h-full max-h-fit space-y-5">
+    <section className="col-span-1 h-full max-h-fit space-y-5 lg:space-y-10">
       <div className="space-y-5">
         <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
           مراکز
@@ -158,6 +158,7 @@ export const VisitInfo = async ({
           </div>
         )) ||
         null}
+        
       <AuthCheck>
         <SuggestDoctor />
       </AuthCheck>

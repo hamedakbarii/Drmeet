@@ -33,23 +33,30 @@ export const ReserveTime = ({
 
   const [showLogInModal, setShowLogInModal] = useState(false);
 
-  const { isPending, onSubmit: handleReserveTime } = useAbortableCall(
-    async () => {
+  const { isPending, onSubmit: handleReserveTime } = useAbortableCall<
+    string | null
+  >(
+    async ({ signal }) => {
       if (!userInfo) {
         setShowLogInModal(true);
 
         return null;
       }
 
-      const res = await createReserveTime({
-        doctorShiftId: shiftId,
-        doctorTimeId: timeId,
-        patientId: userInfo.user.personalInfo.customId,
-        centerId,
-        doctorId,
-        serviceId,
-        date,
-      });
+      const res = await createReserveTime(
+        {
+          doctorShiftId: shiftId,
+          doctorTimeId: timeId,
+          patientId: userInfo.user.personalInfo.customId,
+          centerId,
+          doctorId,
+          serviceId,
+          date,
+        },
+        {
+          signal,
+        }
+      );
       if (!res) return null;
 
       const { message } = res;
@@ -70,6 +77,8 @@ export const ReserveTime = ({
         className="!bg-green-600 hover:!bg-green-500 cursor-pointer disabled:!bg-green-600/20 disabled:!cursor-not-allowed text-gray-50 !text-base !px-4 !py-2 !rounded-xl transition-colors duration-300"
       >
         دریافت نوبت
+
+
       </button>
 
       <Link

@@ -5,6 +5,10 @@ interface DoctorBannerProps {
   picture: string | null;
   expertise: string | null;
 }
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const DoctorBanner = ({
   fullName,
   picture,
@@ -18,7 +22,7 @@ export const DoctorBanner = ({
             priority
             loading="eager"
             fill
-            src={picture ? "data:image/png;base64," + picture : "/images/noProfile.png"}
+            src={picture ? BASE_URL + picture : "/images/noProfile.png"}
             alt="docPic"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />

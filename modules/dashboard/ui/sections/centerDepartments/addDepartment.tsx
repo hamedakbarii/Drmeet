@@ -15,6 +15,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { useCenterDepartmentsCtx } from "../../context/centerDepartments";
 
 import { User } from "@/constants/enums/user";
+import { AccessControl } from "@/lib/accessControl";
 
 interface AddCenterDepartmentProps {
   onClose: () => void;
@@ -34,25 +35,19 @@ export const AddCenterDepartment = ({ onClose }: AddCenterDepartmentProps) => {
     onClose();
   };
 
-  const { isPending, onSubmit: handleAdd } = useAbortableCall(
+  const { isPending, onSubmit: handleAdd } = useAbortableCall<string | null>(
     async ({ signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      ) {
-        console.log({
-          workPlace,
-          roles: userInfo?.userRoles,
-        });
-        console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
-        return;
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return null;
       }
 
-      if (!departmentsList) return null;
+      if (!workPlace || !workPlace.centerId || !departmentsList) return null;
 
       const { centerId } = workPlace;
       const newList = [...departmentsList.list.map((d) => d.name), title];
@@ -66,9 +61,7 @@ export const AddCenterDepartment = ({ onClose }: AddCenterDepartmentProps) => {
       );
       if (!res) return null;
 
-      const { message } = res;
-
-      return message;
+      return res.message;
     },
     async (message) => {
       toast.success(message);

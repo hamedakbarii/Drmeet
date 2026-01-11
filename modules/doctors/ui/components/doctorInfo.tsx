@@ -17,6 +17,9 @@ interface DoctorInfoProps {
   doctor: IGetDoctorByIdResponse;
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
   const doctorInfos = [
     {
@@ -24,14 +27,14 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       label: "شماره نظام پزشکی",
       value: doctor.numberMedicalSystem
         ? toPersianDigits(doctor.numberMedicalSystem)
-        : "مشخص نشده",
+        : "ثبت نشده",
       icon: ICONS.IdCard,
     },
     {
       id: 3,
       label: "مدرک تحصیلی",
-      // value: doctor.degree || "مشخص نشده",
-      value: "مشخص نشده",
+      // value: doctor.degree || "ثبت نشده",
+      value: "ثبت نشده",
       icon: ICONS.Knowledge,
     },
     {
@@ -49,7 +52,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
         doctor.address.city &&
         doctor.address.addressLine
           ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
-          : "مشخص نشده",
+          : "ثبت نشده",
       icon: ICONS.Location,
     },
     {
@@ -89,7 +92,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
   ];
 
   return (
-    <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-10">
+    <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-10 lg:space-y-20">
       <div className="bg-gray-100 rounded-xl p-2 space-y-3">
         <div className="flex justify-between sm:justify-start sm:px-0 sm:gap-5 px-10">
           <div className="!space-y-2 w-fit">
@@ -97,7 +100,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
               <Image
                 src={
                   doctor.picture
-                    ? "data:image/png;base64," + doctor.picture
+                    ? BASE_URL + doctor.picture
                     : "/images/doctorAvatar/men.png"
                 }
                 alt="doctor-img"
@@ -111,7 +114,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
           </div>
           <div className="space-y-2">
             <p className="w-fit text-gray-50 text-sm bg-[#0095de] rounded-full px-3 py-1.5">
-              {doctor.expertiseName || "مشخص نشده"}
+              {doctor.expertiseName || "ثبت نشده"}
             </p>
             <p className="font-semibold">{doctor.fullName}</p>
             <p className="text-gray-500">{doctor.expertiseName}</p>

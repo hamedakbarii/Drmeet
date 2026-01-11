@@ -9,6 +9,9 @@ interface BlogItemProps {
   blog: IGetCenterBlogsResponse["list"][number];
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <Link
@@ -20,9 +23,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           loading="eager"
           priority
           src={
-            blog.imagePath
-              ? "data:image/png;base64," + blog.imagePath
-              : "/images/noPhoto.png"
+            blog.imagePath ? BASE_URL + blog.imagePath : "/images/noPhoto.png"
           }
           alt={blog.title}
           fill
@@ -38,7 +39,9 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
             {ToShamsiDate(blog.createDate)}
           </span>
         </span>
-        <p className="text-gray-500 text-ellipsis line-clamp-2">{blog.summaryText}</p>
+        <p className="text-gray-500 text-ellipsis line-clamp-2">
+          {blog.summaryText}
+        </p>
       </div>
     </Link>
   );

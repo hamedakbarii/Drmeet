@@ -627,18 +627,19 @@ const BaseFormSchema = z.object({
   departmentId: z.number().optional(),
 });
 
+// TODO: Return schema based of useParsizTebShift attr
 const ParsizReserveTimeSchema = BaseFormSchema.extend({
-  centerDoctorShiftRangeId: z.number().min(1),
-  requestTimes: z.array(z.string()).min(1),
-  requestDate: z.string().min(1),
+  centerDoctorShiftRangeId: z.number().min(1).nullish(),
+  requestTimes: z.array(z.string()).min(1).nullish(),
+  requestDate: z.string().min(1).nullish(),
   comment: z.string().max(200).nullable(),
 });
 
 const DrMeetReserveTimeSchema = BaseFormSchema.extend({
-  shiftId: z.number().min(1),
-  timeId: z.number().min(1),
-  serviceId: z.number().min(1),
-  date: z.string().min(1),
+  shiftId: z.number().min(1).nullish(),
+  timeId: z.number().min(1).nullish(),
+  serviceId: z.number().min(1).nullish(),
+  date: z.string().min(1).nullish(),
   description: z.string().max(200).nullable(),
 });
 

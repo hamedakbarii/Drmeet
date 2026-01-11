@@ -17,6 +17,8 @@ interface DoctorCardProps {
 
 const MAX_DISPLAY_SERVICES = 5;
 const SELECTED_DOCTOR_QUERY_KEY = "doctorId";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 export function DoctorCard({ doctors }: DoctorCardProps) {
   const router = useRouter();
@@ -62,17 +64,15 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
               selectedDoctorId === d.id.toString() &&
                 "bg-secondary border-0 text-white hover:bg-secondary hover:shadow-none",
               isPending && "opacity-50",
-              isPending && selectedDoctorId !== d.id.toString() && "bg-transparent"
+              isPending &&
+                selectedDoctorId !== d.id.toString() &&
+                "bg-transparent"
             )}
             onClick={() => handleClick(d.id.toString())}
           >
             <div className="size-10 relative overflow-hidden rounded-full">
               <Image
-                src={
-                  d.picture
-                    ? "data:image/png;base64," + d.picture
-                    : "/images/noProfile.png"
-                }
+                src={d.picture ? BASE_URL + d.picture : "/images/noProfile.png"}
                 alt="doctorProfile"
                 fill
               />

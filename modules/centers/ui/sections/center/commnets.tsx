@@ -51,7 +51,7 @@ export const Commnets = ({
   }, [inView, comments]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 mt-20">
       <div className="relative space-y-1 z-0">
         {headerTitle && (
           <p className="text-slate-700 font-semibold pr-2">{headerTitle}</p>

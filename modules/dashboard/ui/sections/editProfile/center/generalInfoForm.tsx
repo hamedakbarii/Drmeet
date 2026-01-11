@@ -27,6 +27,7 @@ import { CenterGeneralInfoSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums/user";
 import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { AccessControl } from "@/lib/accessControl";
 
 const today = utils("fa").getToday();
 
@@ -43,6 +44,7 @@ interface GeneralInfoProps {
     webSite: string | null;
     dateOfEstablishment: string | null;
     mainPicture: string | null;
+    adminDisplayName: string | null;
   };
   getUserInfo: () => void;
 }
@@ -75,7 +77,7 @@ export const GeneralInfoForm = ({
       webSite: "",
       dateOfEstablishment: null,
       mainPicture: "",
-      adminDisplayName: ''
+      adminDisplayName: "",
     },
     resolver: zodResolver(CenterGeneralInfoSchema),
   });
@@ -83,25 +85,36 @@ export const GeneralInfoForm = ({
 
   const { onSubmit } = useAbortableCall(
     async (values: z.infer<typeof CenterGeneralInfoSchema>, { signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
-      if (!isDirty) return;
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!isDirty || !workPlace || !workPlace.centerId) return null;
 
       const { centerId } = workPlace;
       let dateOfEstablishment: string | undefined = undefined;
       let mainPicture: string = "";
+      let pictureExtension: string = "";
 
       if (values.mainPicture) {
-        if (typeof values.mainPicture === "string")
+        if (typeof values.mainPicture === "string") {
           mainPicture = values.mainPicture;
-        else mainPicture = values.mainPicture.base64;
+          pictureExtension = values.mainPicture.substring(
+            values.mainPicture.lastIndexOf(".")
+          );
+        } else {
+          mainPicture = values.mainPicture.base64;
+          pictureExtension =
+            `.${values.mainPicture.path
+              .split(".")
+              .pop()
+              ?.toLocaleLowerCase()}` || ".png";
+        }
       }
       if (values.dateOfEstablishment) {
         const { year, month, day } = values.dateOfEstablishment!;
@@ -126,6 +139,7 @@ export const GeneralInfoForm = ({
           webSite: values.webSite ? values.webSite : undefined,
           dateOfEstablishment,
           mainPicture,
+          pictureExtension,
           adminDisplayName: !!values.adminDisplayName
             ? values.adminDisplayName
             : undefined,
@@ -134,13 +148,21 @@ export const GeneralInfoForm = ({
       );
       if (!res) return null;
 
-      const { message } = res;
-
-      return message;
+      return res.message;
     },
-    (message) => {
+    async (message) => {
       if (typeof message === "string") toast.success(message);
       getUserInfo();
+
+      if (!workPlace || !workPlace.centerId) return null;
+
+      const { centerId } = workPlace;
+      const res = await getUserDetail({
+        centerId,
+      });
+      if (!res) return;
+
+      dispatchUserInfo(res.data);
     },
     (error) => {
       console.log("ERROR_IN_SUBMITTING_CENTER_GENERAL_INFO_UPDATE", error);
@@ -158,6 +180,7 @@ export const GeneralInfoForm = ({
     setValue("phone", centerInfo.phone || "");
     setValue("phoneNumber", centerInfo.phoneNumber || "");
     setValue("webSite", centerInfo.webSite || "");
+    setValue("adminDisplayName", centerInfo.adminDisplayName || "");
     if (centerInfo.dateOfEstablishment) {
       if (centerInfo.dateOfEstablishment.startsWith("0001")) return;
 
@@ -191,7 +214,7 @@ export const GeneralInfoForm = ({
                 disabled={isLoading}
                 fileUploadType={FileUploadType.Profile}
                 className="mx-auto w-sm min-h-[200px]"
-                fileWrapperClassName="w-fit flex justify-center"
+                fileWrapperClassName="w-fit flex flex-col items-center justify-center"
               />
             )}
           />

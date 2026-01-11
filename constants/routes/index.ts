@@ -26,6 +26,7 @@ class Authorization implements IAuthorization {
     "/centers/*",
   ];
 
+  
   public get authRoutes(): string[] {
     return [...this._authRoutes];
   }
@@ -79,11 +80,12 @@ class Authorization implements IAuthorization {
             label: "نوع مراکز",
             icon: ICONS.Type,
           },
-          {
-            href: "/dashboard/customization",
-            label: "شخصی سازی",
-            icon: ICONS.Customization,
-          },
+          // TODO: Uncomment when it's done
+          // {
+          //   href: "/dashboard/customization",
+          //   label: "شخصی سازی",
+          //   icon: ICONS.Customization,
+          // },
         ];
         routes.push(...adminRoutes);
         break;
@@ -161,11 +163,12 @@ class Authorization implements IAuthorization {
             label: "سوالات متداول",
             icon: ICONS.QuestionMark,
           },
-          {
-            href: "/dashboard/customization",
-            label: "شخصی سازی",
-            icon: ICONS.Customization,
-          },
+          // TODO: Uncomment when it's done
+          // {
+          //   href: "/dashboard/customization",
+          //   label: "شخصی سازی",
+          //   icon: ICONS.Customization,
+          // },
           {
             href: "/dashboard/sliders",
             label: "بنر",

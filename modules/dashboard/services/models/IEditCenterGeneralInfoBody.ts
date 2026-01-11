@@ -9,6 +9,7 @@ export interface IEditCenterGeneralInfoBody {
   adminDisplayName?:string
   phoneNumber?: string;
   mainPicture?:string
+  pictureExtension?:string
   secureKey?:string
   appointmentType?:number
   description?: string;

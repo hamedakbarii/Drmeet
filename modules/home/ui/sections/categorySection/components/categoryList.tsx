@@ -5,6 +5,7 @@ const CategoryList = async () => {
   const data = await getTop12ExpertisesList();
 
   if (!data) return null;
+
   return data.map((c) => (
     <CategoryCard
       key={c.id}

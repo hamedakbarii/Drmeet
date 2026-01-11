@@ -17,6 +17,9 @@ interface CenterInfoProps {
   centerData: IGetCenterByIdResponse;
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const CenterInfo = ({ centerData }: CenterInfoProps) => {
   const { center, servicesAvailable } = centerData;
 
@@ -55,12 +58,12 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
     },
     {
       label: "نشانی",
-      value: center.address || "مشخص نشده",
+      value: center.address || "ثبت نشده",
       icon: ICONS.Location,
     },
     {
       label: "توضیحات",
-      value: center.description || "مشخص نشده",
+      value: center.description || "ثبت نشده",
       icon: ICONS.Description,
     },
   ];
@@ -75,7 +78,7 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
                 fill
                 src={
                   center.mainPicture
-                    ? "data:image/png;base64," + center.mainPicture
+                    ? BASE_URL + center.mainPicture
                     : "/images/noProfile.png"
                 }
                 alt="doctor-img"

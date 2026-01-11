@@ -47,7 +47,11 @@ export const ConfirmationStage = ({
 }: ConfirmationStageProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
-  const { control, handleSubmit } = useFormContext<FromType>();
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useFormContext<FromType>();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
     PaymentMethod.Cash
@@ -71,10 +75,10 @@ export const ConfirmationStage = ({
             centerId: values.centerId,
             doctorId,
             patientId: userInfo.user.personalInfo.customId,
-            centerDoctorShiftRangeId: values.centerDoctorShiftRangeId,
+            centerDoctorShiftRangeId: values.centerDoctorShiftRangeId!,
             departmentId: values.departmentId ?? undefined,
-            requestDate: values.requestDate,
-            requestTimes: values.requestTimes,
+            requestDate: values.requestDate!,
+            requestTimes: values.requestTimes!,
             comment: !!values.comment ? values.comment : undefined,
           },
           { signal }
@@ -86,14 +90,14 @@ export const ConfirmationStage = ({
       if ("shiftId" in values) {
         const res = await createReserveTime(
           {
-            doctorShiftId: values.shiftId,
-            centerId: values.centerId,
-            doctorTimeId: values.timeId,
+            doctorShiftId: values.shiftId!,
+            centerId: values.centerId!,
+            doctorTimeId: values.timeId!,
             doctorId,
             patientId: userInfo.user.personalInfo.customId,
-            date: values.date,
+            date: values.date!,
             description: values.description ?? undefined,
-            serviceId: values.serviceId,
+            serviceId: values.serviceId!,
           },
           { signal }
         );

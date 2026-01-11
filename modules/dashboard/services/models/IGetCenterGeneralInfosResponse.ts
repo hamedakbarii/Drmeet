@@ -15,6 +15,7 @@ export interface IGetCenterGeneralInfosResponse {
     bio: string | null;
     dateOfEstablishment: string | null;
     adminName: string;
+    adminDisplayName: string | null;
     phoneNumber: string | null;
     phone: string | null;
     faxNumber: null;

@@ -12,6 +12,9 @@ import { DropdownItem } from "./dropdownItem";
 
 import { ICONS } from "@/constants/icons";
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const UserButton = () => {
   const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
@@ -62,7 +65,7 @@ export const UserButton = () => {
           {picture ? (
             <Avatar
               className="!size-9"
-              src={"data:image/png;base64," + picture}
+              src={BASE_URL + picture}
               alt="UserPicture"
             />
           ) : (

@@ -8,6 +8,9 @@ interface BlogItemProps {
   blog: IGetDoctorBlogsResponse["list"][number];
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <Link
@@ -19,9 +22,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           loading="eager"
           priority
           src={
-            blog.imagePath
-              ? "data:image/png;base64," + blog.imagePath
-              : "/images/noPhoto.png"
+            blog.imagePath ? BASE_URL + blog.imagePath : "/images/noPhoto.png"
           }
           alt={blog.title}
           fill

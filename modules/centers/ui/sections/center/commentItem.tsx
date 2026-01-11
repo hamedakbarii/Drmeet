@@ -10,6 +10,9 @@ interface CommentItemProps {
   item: IGetCenterCommentsResponse["list"][number];
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 const CommentItem = ({ item }: CommentItemProps) => {
   return (
     <div className="border border-gray-200 rounded-xl p-5 space-y-4">
@@ -23,7 +26,7 @@ const CommentItem = ({ item }: CommentItemProps) => {
                   fill
                   src={
                     item.picture
-                      ? "data:image/png;base64," + item.picture
+                      ? BASE_URL + item.picture
                       : "/images/noProfile.png"
                   }
                   alt={item.authorName}

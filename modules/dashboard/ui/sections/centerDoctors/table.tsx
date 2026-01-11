@@ -31,6 +31,9 @@ import { Gender, IGender } from "@/constants/enums/gender";
 import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
 import { User } from "@/constants/enums/user";
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
@@ -189,11 +192,7 @@ export const Table = () => {
         <div className="flex justify-center">
           {v ? (
             <div className="relative size-10 rounded-full overflow-hidden">
-              <Image
-                fill
-                src={"data:image/png;base64," + v}
-                alt={row.fullName}
-              />
+              <Image fill src={BASE_URL + v} alt={row.fullName} />
             </div>
           ) : (
             <ICONS.NoImage className="text-gray-500" />

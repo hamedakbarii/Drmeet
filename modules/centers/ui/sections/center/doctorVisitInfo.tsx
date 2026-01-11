@@ -54,7 +54,7 @@ export const DoctorVisitInfo = async ({
             href={`/doctors/${doctorId}`}
             className="flex items-center justify-center gap-2 group"
           >
-            <div className="relative size-10">
+            <div className="relative size-10 rounded-full overflow-hidden">
               <Image
                 src={picture ? BASE_URL + picture : "/images/noProfile.png"}
                 alt={fullName}
@@ -111,7 +111,7 @@ export const DoctorVisitInfo = async ({
           href={`/doctors/${doctorId}`}
           className="flex items-center justify-center gap-2"
         >
-          <div className="relative size-10">
+          <div className="relative size-10 rounded-full overflow-hidden">
             <Image
               src={picture ? BASE_URL + picture : "/images/noProfile.png"}
               alt={fullName}
@@ -157,9 +157,11 @@ export const DoctorVisitInfo = async ({
       </div>
       <div className="rounded-xl bg-gray-100 text-center space-y-2 flex items-center justify-between py-3 px-6">
         <div className="text-base text-gray-500 flex items-center justify-between gap-2">
-          <h3>مبلغ مشاوره متنی</h3>
+          <h3>مبلغ مشاوره متنی:</h3>
           <p className="font-semibold text-slate-700">
-            {`${visitInfo?.textConsulation.price.toLocaleString("fa")} ريال`}
+            {`${(visitInfo?.textConsulation?.price || 0).toLocaleString(
+              "fa"
+            )} ريال`}
           </p>
         </div>
         {visitInfo?.textConsulation?.isAvailable ? (

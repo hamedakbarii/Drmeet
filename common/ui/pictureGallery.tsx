@@ -57,6 +57,9 @@ const pictureTypesOptions = Object.entries(PictureTypes)
   value: PictureTypes;
 }[];
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
   const [isMounted, setIsMounted] = useState(false);
   const [selectedFilter, setSelectedFilter] =
@@ -134,11 +137,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
               <Image
                 loading="eager"
                 priority
-                src={
-                  p.picture
-                    ? "data:image/png;base64," + p.picture
-                    : "/images/noPhoto.png"
-                }
+                src={p.picture ? BASE_URL + p.picture : "/images/noPhoto.png"}
                 alt={p.caption}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"

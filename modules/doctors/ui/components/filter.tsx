@@ -29,7 +29,6 @@ export const Filter = ({ filters }: FilterProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  console.log({ OrderByTypeOptions });
 
   const sortBy = searchParams.get(queryKey);
 

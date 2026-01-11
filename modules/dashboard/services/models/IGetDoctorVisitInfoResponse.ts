@@ -1,7 +1,7 @@
 export interface IGetDoctorVisitInfoResponse {
   appointment: IAppointment;
-  textConsulation: ITextConsulation;
-  callConsulation: ICallConsulation;
+  textConsulation: ITextConsulation | null;
+  callConsulation: ICallConsulation | null;
   shifts: IShift[];
   services: IService[];
 }

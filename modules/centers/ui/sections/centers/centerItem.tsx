@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@mui/material";
@@ -7,6 +9,9 @@ import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse"
 interface CenterItemProps {
   center: IGetCenterResponse["list"][number];
 }
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 export const CenterItem = ({ center }: CenterItemProps) => {
   return (
@@ -19,7 +24,7 @@ export const CenterItem = ({ center }: CenterItemProps) => {
           fill
           src={
             center.mainPicture
-              ? "data:image/png;base64," + center.mainPicture
+              ? BASE_URL + center.mainPicture
               : "/images/profile-banner.png"
           }
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"

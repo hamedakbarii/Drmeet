@@ -20,6 +20,9 @@ interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const DoctorItem = ({ doctor }: DoctorItemProps) => {
   return (
     <div className="border border-gray-200 rounded-xl py-3">
@@ -32,7 +35,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
               <Image
                 src={
                   doctor.picture
-                    ? "data:image/png;base64," + doctor.picture
+                    ? BASE_URL + doctor.picture
                     : "/images/doctorAvatar/men.png"
                 }
                 alt="doctor-img"
@@ -128,7 +131,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
               doctor.address.city &&
               doctor.address.addressLine
                 ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
-                : "مشخص نشده"}
+                : "ثبت نشده"}
             </span>
           </p>
         </span>

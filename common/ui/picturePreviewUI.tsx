@@ -16,6 +16,9 @@ interface PicturePreviewUIProps {
   onClose: () => void;
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const PicturePreviewUI = ({
   selectedIndex,
   pictures,
@@ -96,11 +99,7 @@ export const PicturePreviewUI = ({
             className="relative size-24 rounded-sm opacity-80 hover:opacity-100 transition-opacity duration-300 hover:shadow-sm hover:shadow-white cursor-pointer overflow-hidden"
             onClick={() => setCurrentPicture(p)}
           >
-            <Image
-              fill
-              src={"data:image/png;base64," + p.picture}
-              alt="currentPic"
-            />
+            <Image fill src={BASE_URL + p.picture} alt="currentPic" />
           </button>
         ))}
       </div>

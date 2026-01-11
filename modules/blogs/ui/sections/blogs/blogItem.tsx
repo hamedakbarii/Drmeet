@@ -10,6 +10,9 @@ interface BlogItemProps {
   blog: IGetBlogsResponse["list"][number];
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-fit max-w-xs sm:max-w-sm mx-auto sm:mx-0">
@@ -17,9 +20,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
         <Image
           fill
           src={
-            blog.imagePath
-              ? "data:image/png;base64," + blog.imagePath
-              : "/images/noImage.png"
+            blog.imagePath ? BASE_URL + blog.imagePath : "/images/noImage.png"
           }
           alt={blog.text || ""}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
@@ -55,7 +56,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
               fill
               src={
                 blog.author.imagePath
-                  ? "data:image/png;base64," + blog.author.imagePath
+                  ? BASE_URL + blog.author.imagePath
                   : "/images/noProfile.png"
               }
               alt="AuthorProfile"

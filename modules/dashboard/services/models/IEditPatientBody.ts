@@ -9,4 +9,5 @@ export interface IEditPatientBody {
   birthDay?: string;
   email?: string;
   picture?: string;
+  pictureExtension?: string;
 }

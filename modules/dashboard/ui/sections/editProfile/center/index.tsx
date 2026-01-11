@@ -56,6 +56,7 @@ export const EditCenterProfileSection = () => {
               phoneNumber: centerInfo.user.phoneNumber,
               webSite: centerInfo.user.webSite,
               mainPicture: centerInfo.user.mainPicture,
+              adminDisplayName: centerInfo.user.adminDisplayName,
             }}
             getUserInfo={loadUserInfos}
           />

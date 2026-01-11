@@ -162,6 +162,7 @@ export const DateTimeStage = ({
   const handleTimeClick = (time: number | string) => {
     if (typeof time === "string") {
       const requestTimes = getValues("requestTimes");
+      if (!requestTimes) return;
       if (requestTimes.includes(time)) {
         const newTimes = requestTimes.filter((t) => t !== time);
         setValue("requestTimes", newTimes);
@@ -188,7 +189,7 @@ export const DateTimeStage = ({
   const requestDate = watch("requestDate");
 
   const isDisabled = useParsizTebShifts
-    ? requestTimes.length === 0 || !centerDoctorShiftRangeId || !requestDate
+    ? requestTimes?.length === 0 || !centerDoctorShiftRangeId || !requestDate
     : !!!shiftId || !!!timeId || !!!date;
   const startYear = today.year;
   const endYear = today.year + 2;
@@ -331,7 +332,7 @@ export const DateTimeStage = ({
                           type="button"
                           className={cn(
                             "py-1 px-3 h-fit disabled:bg-secondary/10 disabled:text-gray-600 disabled:hover:bg-secondary/20 disabled:cursor-default rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
-                            requestTimes.includes(t.time) &&
+                            requestTimes?.includes(t.time) &&
                               "bg-secondary text-gray-50"
                           )}
                           onClick={() => handleTimeClick(t.time)}

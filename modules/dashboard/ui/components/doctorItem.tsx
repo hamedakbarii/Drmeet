@@ -12,6 +12,9 @@ interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const DoctorItem = ({ doctor }: DoctorItemProps) => {
   return (
     <div className="mx-auto lg:mx-0 space-y-1 border border-gray-200 rounded-sm shadow-sm max-h-fit w-full max-w-xs">
@@ -22,7 +25,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
               priority
               src={
                 doctor.picture
-                  ? "data:image/png;base64," + doctor.picture
+                  ? BASE_URL + doctor.picture
                   : "/images/noProfile.png"
               }
               alt="logo"

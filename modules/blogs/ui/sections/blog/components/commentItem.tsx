@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 
 import { ToShamsiDate } from "@/lib/dateTimeHelper";
@@ -9,6 +11,9 @@ import { IGetBlogCommentsResponse } from "@/common/services/models/IGetBlogComme
 interface CommentItemProps {
   item: IGetBlogCommentsResponse["list"][number];
 }
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 const CommentItem = ({ item }: CommentItemProps) => {
   return (
@@ -23,7 +28,7 @@ const CommentItem = ({ item }: CommentItemProps) => {
                   fill
                   src={
                     item.picture
-                      ? "data:image/png;base64," + item.picture
+                      ? BASE_URL + item.picture
                       : "/images/noProfile.png"
                   }
                   alt={item.authorName}
