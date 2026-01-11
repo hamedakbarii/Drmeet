@@ -6,8 +6,9 @@ export interface IGetBlogByIdResponse {
   title: string;
   text: string;
   readTime: string;
-  picture: string;
-  pictureExtension: string;
+  imagePath: string;
+  // picture: string;
+  // pictureExtension: string;
   author: IAuthor;
   tags: string;
   createDate: string;
@@ -17,7 +18,7 @@ export interface IGetBlogByIdResponse {
 type IAuthor = {
   name: string;
   countOfBlog: number;
-  imagePath?: string;
+  imagePath: string | null;
 };
 
 type IComment = {

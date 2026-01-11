@@ -228,7 +228,7 @@ export const Table = () => {
       dataIndex: "phoneNumber",
       title: "تلفن",
       width: 80,
-      render: (v) => toPersianDigits(v),
+      render: (v) => (!!v ? toPersianDigits(v) : "-"),
     },
     {
       key: "shifts",

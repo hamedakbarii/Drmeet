@@ -64,8 +64,8 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
         <Image
           fill
           src={
-            blog?.picture
-              ? "data:image/png;base64," + blog.picture
+            blog?.imagePath
+              ? "data:image/png;base64," + blog.imagePath
               : "/images/noImage.png"
           }
           alt={blog.title}

@@ -149,10 +149,11 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
               render={({ field }) => (
                 <DatePickerUI
                   {...field}
-                  minimummDate={today}
-                  mode="single"
                   disabled={isPending}
+                  mode="single"
                   fullWidth
+                  value={field.value ?? null}
+                  minimummDate={today}
                   placeholder="تاریخ انقضا"
                 />
               )}

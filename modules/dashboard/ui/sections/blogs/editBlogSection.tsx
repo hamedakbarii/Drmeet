@@ -45,7 +45,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
       title: blog.title,
       text: blog.text,
       summaryText: blog.summaryText,
-      picture: blog.picture,
+      picture: blog.imagePath,
       tags: blog.tags.split(","),
     },
     resolver: zodResolver(EditBlogSchema),

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect } from "react";
-import { FileRejection, useDropzone } from "react-dropzone";
+import { FileRejection, FileWithPath, useDropzone } from "react-dropzone";
 import Image from "next/image";
 import toast from "react-hot-toast";
 
@@ -14,6 +14,7 @@ import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider"
 import { ICONS } from "@/constants/icons";
 import { ICustomFile } from "@/constants/types";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
+
 interface FileUploadUIProps {
   value: ICustomFile | string | null;
   onChange: (image: ICustomFile | null) => void;
@@ -49,7 +50,7 @@ export const FileUploadUI = ({
   if (!fileUploadSetting) return;
 
   const onDrop = useCallback(
-    async (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
+    async (acceptedFiles: FileWithPath[], rejectedFiles: FileRejection[]) => {
       if (acceptedFiles?.length) {
         const acceptedFile = acceptedFiles[0];
 
@@ -58,42 +59,40 @@ export const FileUploadUI = ({
           .replace("data:image/png;base64,", "")
           .replace("data:application/pdf;base64,", "");
 
-        return onChange(
-          Object.assign(acceptedFile, {
-            preview: URL.createObjectURL(acceptedFile),
-            base64,
-            path: acceptedFile.name,
-          })
-        );
+        const result = Object.assign(acceptedFile, {
+          preview: URL.createObjectURL(acceptedFile),
+          base64,
+        });
+
+        return onChange(result);
       }
     },
     []
   );
 
-  const { getRootProps, getInputProps, isDragActive, acceptedFiles } =
-    useDropzone({
-      accept: {
-        "image/*": fileUploadSetting.validExtensions.map(
-          (ext) => `.${ext}`
-        ) || [".jpg"],
-        "application/pdf": [".pdf"],
-      },
-      maxSize: fileUploadSetting.maximumSize,
-      validator: (file) => {
-        const { isValid, errorMessage } = fileUploadValidator(
-          fileUploadSetting,
-          file
-        );
-        if (isValid) return null;
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    accept: {
+      "image/*": fileUploadSetting.validExtensions.map((ext) => `.${ext}`) || [
+        ".jpg",
+      ],
+      "application/pdf": [".pdf"],
+    },
+    maxSize: fileUploadSetting.maximumSize,
+    validator: (file) => {
+      const { isValid, errorMessage } = fileUploadValidator(
+        fileUploadSetting,
+        file
+      );
+      if (isValid) return null;
 
-        toast.error(errorMessage);
-        return {
-          code: "file-invalid",
-          message: errorMessage,
-        };
-      },
-      onDrop,
-    });
+      toast.error(errorMessage);
+      return {
+        code: "file-invalid",
+        message: errorMessage,
+      };
+    },
+    onDrop,
+  });
 
   useEffect(() => {
     if (!value) return;

@@ -49,8 +49,8 @@ const ProfilePage = async ({ searchParams }: ProfilePageProps) => {
       return (
         <Suspense
           fallback={
-            <div className="h-full w-full flex items-center justify-center">
-              درحال دریافت اطلاعات
+            <div className="h-full w-full flex items-center justify-center gap-2">
+              درحال دریافت لیست پزشکان
               <ICONS.Loader className="size-5 animate-spin" />
             </div>
           }

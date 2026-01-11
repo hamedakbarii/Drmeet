@@ -57,7 +57,7 @@ export type IPagination = {
 export interface ICustomFile extends File {
   preview: string;
   base64: string;
-  path: string;
+  readonly path?: string;
 }
 
 export type ISelectListParams = {

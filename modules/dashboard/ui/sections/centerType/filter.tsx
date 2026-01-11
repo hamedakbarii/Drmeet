@@ -88,7 +88,7 @@ export const Filter = () => {
           value={statusOptions.find((o) => o.value === status) || null}
           className="!max-w-[140px]"
           onChange={(o) => {
-            if (!o) return setStatus(Status.DeActive);
+            if (!o) return setStatus(Status.Active);
 
             return setStatus(o.value);
           }}

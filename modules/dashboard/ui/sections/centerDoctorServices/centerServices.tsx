@@ -36,13 +36,14 @@ export const CenterServices = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
-    states: { selectedServices, status },
-    actions: { setSelectedServices, setStatus },
+    states: { selectedServices },
+    actions: { setSelectedServices },
   } = useCenterDoctorServicesCtx();
 
   const [centerServices, setCenterServices] =
     useState<IGetCenterAvailableService | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
+  const [status, setStatus] = useState<Status | null>(null);
   const [title, setTitle] = useState("");
 
   const { isPending, onSubmit: loadCenterServices } = useAbortableCall(
@@ -65,13 +66,18 @@ export const CenterServices = () => {
         setTitle("");
       }
 
-      const data = await getCenterAvailableServices({
-        centerId,
-        Title: reset ? undefined : !!title ? title : undefined,
-        Status: reset ? true : status !== null ? !!status : undefined,
-        PageNumber: pageNumber,
-        PageSize: 10,
-      });
+      const data = await getCenterAvailableServices(
+        {
+          centerId,
+          Title: reset ? undefined : !!title ? title : undefined,
+          Status: reset ? true : status !== null ? !!status : undefined,
+          PageNumber: pageNumber,
+          PageSize: 10,
+        },
+        {
+          signal,
+        }
+      );
       if (!data) return;
 
       const services = data.user.servicesAvailable;
@@ -184,7 +190,7 @@ export const CenterServices = () => {
           selectOption={StatusOptions}
           value={StatusOptions.find((o) => o.value === status) || null}
           onChange={(o) => {
-            if (!o) return setStatus(Status.DeActive);
+            if (!o) return setStatus(Status.Active);
 
             return setStatus(o.value);
           }}

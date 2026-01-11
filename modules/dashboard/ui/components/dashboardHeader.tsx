@@ -15,6 +15,9 @@ import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { UserSettings } from "./userSettings";
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export const DashboardHeader = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
@@ -43,6 +46,7 @@ export const DashboardHeader = () => {
 
   const picture = userInfo ? userInfo.user.personalInfo.picture : null;
   const fullName = userInfo ? userInfo.user.personalInfo.fullName : null;
+  const url = BASE_URL + picture;
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
@@ -66,11 +70,7 @@ export const DashboardHeader = () => {
           }}
         >
           {picture ? (
-            <Avatar
-              className="!size-9"
-              src={"data:image/png;base64," + picture}
-              alt="UserPicture"
-            />
+            <Avatar className="!size-9" src={url} alt="UserPicture" />
           ) : (
             <Avatar className="!size-9 !bg-sky-200">
               {(fullName || "ا")[0].toUpperCase()}

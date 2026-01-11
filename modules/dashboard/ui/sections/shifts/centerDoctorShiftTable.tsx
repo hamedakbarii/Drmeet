@@ -62,7 +62,7 @@ export const CenterDoctorShiftTable = () => {
       await confirm({
         description: `آیا از حذف شیفت «${
           ShiftTypeLabel[selectedShift.shiftType]
-        }» «${WeekDaysLabel[selectedShift.dayOfWeek]}» خود مطمئنید؟`,
+        }» «${WeekDaysLabel[selectedShift.dayOfWeek]}» پزشک مطمئنید؟`,
       }).then(async () => {
         setIsSubmitting(true);
 

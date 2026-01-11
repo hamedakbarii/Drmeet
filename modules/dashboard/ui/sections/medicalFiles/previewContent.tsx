@@ -40,7 +40,7 @@ export const PreviewContent = () => {
       <div className="relative size-full flex items-center justify-center bg-gray-50">
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center gap-2 bg-white/80 z-10">
-            <p className="text-gray-600">در حال بارگذاری...</p>
+            <p className="text-gray-600">در حال آماده سازی...</p>
             <ICONS.Loader className="size-6 animate-spin text-gray-600" />
           </div>
         )}

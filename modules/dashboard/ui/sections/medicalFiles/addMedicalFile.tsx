@@ -17,6 +17,7 @@ import { useMedicalFilesCtx } from "../../context/medicalFiles";
 import { AddMedicalFileSchema } from "@/constants/schemas";
 import { FileUploadType } from "@/constants/enums/fileUploadType";
 import { User } from "@/constants/enums/user";
+import { cn } from "@/lib/cn";
 
 interface AddMedicalFileProps {
   onClose: () => void;
@@ -84,7 +85,8 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
                 disabled={isPending}
                 fileUploadType={FileUploadType.Documents}
                 inputLabel='میتونی فایل را مورد نظر را اینجا بندازی یا روی "انتخاب فایل" کلیک کنی'
-                className="h-full"
+                className="h-full border border-black mx-auto"
+                fileWrapperClassName={cn("w-fit")}
               />
             )}
           />

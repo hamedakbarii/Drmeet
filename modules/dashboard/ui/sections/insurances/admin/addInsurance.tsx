@@ -34,6 +34,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
     formState: { errors },
     handleSubmit,
     reset,
+    watch,
   } = useForm<z.infer<typeof AddInsuranceSchema>>({
     defaultValues: {
       name: "",
@@ -147,9 +148,9 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
                       size="small"
                       color="secondary"
                       checked={field.value === Status.Active}
-                      onClick={() =>
+                      onChange={(e, checked) =>
                         field.onChange(
-                          !!field.value ? Status.DeActive : Status.Active
+                          checked ? Status.Active : Status.DeActive
                         )
                       }
                     />
@@ -172,9 +173,9 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
                       size="small"
                       color="secondary"
                       checked={field.value === Status.Active}
-                      onClick={() =>
+                      onChange={(e, checked) =>
                         field.onChange(
-                          !!field.value ? Status.DeActive : Status.Active
+                          checked ? Status.Active : Status.DeActive
                         )
                       }
                     />

@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Link from "next/link";
 import { Fragment, useState } from "react";
 import { Popover } from "@mui/material";
 
@@ -86,30 +85,20 @@ export const DepartmentButton = ({
             <Fragment key={d.id}>
               <div className="flex items-center justify-between gap-2">
                 <p className="text-gray-500">{d.name}</p>
-                <div className="flex items-center gap-2">
-                  <Link
-                    href={`${pathname}/shift/${doctorId}/${d.id}`}
-                    className="block w-fit mx-auto"
+                <TooltipUI title="حذف پزشک از بخش">
+                  <ButtonUI
+                    loading={disabled}
+                    size="small"
+                    color="error"
+                    onClick={async (e) => {
+                      e.stopPropagation();
+                      await handleRemove(d.id);
+                    }}
+                    className="!min-w-[45px]"
                   >
-                    <TooltipUI title="مدیریت شیفت">
-                      <ICONS.CalendarClock className="text-secondary hover:text-secondary/50 transition-colors duration-300" />
-                    </TooltipUI>
-                  </Link>
-                  <TooltipUI title="حذف پزشک از بخش">
-                    <ButtonUI
-                      loading={disabled}
-                      size="small"
-                      color="error"
-                      onClick={async (e) => {
-                        e.stopPropagation();
-                        await handleRemove(d.id);
-                      }}
-                      className="!min-w-[45px]"
-                    >
-                      <ICONS.Remove className="size-4.5" />
-                    </ButtonUI>
-                  </TooltipUI>
-                </div>
+                    <ICONS.Remove className="size-4.5" />
+                  </ButtonUI>
+                </TooltipUI>
               </div>
               {index !== departments.length - 1 && (
                 <hr className="text-gray-300" />

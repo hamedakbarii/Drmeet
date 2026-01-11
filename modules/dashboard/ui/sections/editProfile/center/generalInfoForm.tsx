@@ -319,7 +319,7 @@ export const GeneralInfoForm = ({
           />
         </div>
       </div>
-      <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
+      <div className="sticky bottom-0 mt-4 py-2 lg:absolute lg:bottom-5 lg:right-1/2 lg:translate-1/2 flex justify-center items-center gap-2">
         <ButtonUI
           loading={isLoading}
           type="submit"

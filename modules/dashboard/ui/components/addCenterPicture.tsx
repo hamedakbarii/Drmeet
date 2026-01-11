@@ -61,7 +61,7 @@ export const AddCenterPicture = ({
       pictureType,
       picture: picture.base64,
       extension:
-        `.${picture.path.split(".").pop()?.toLocaleLowerCase()}` || ".png",
+        `.${picture.path?.split(".").pop()?.toLocaleLowerCase()}` || ".png",
     });
 
     handleReset();
