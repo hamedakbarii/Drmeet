@@ -17,7 +17,7 @@ import { BaseInfoStep } from "./baseInfoStep";
 import { UserInfoStep } from "./userInfoStep";
 
 import { RegisterSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const DoctorRegisterForm = () => {
   const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);

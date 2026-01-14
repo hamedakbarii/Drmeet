@@ -5,7 +5,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { AddServiceByAdmin } from "./addServiceByAdmin";
 import { AddServiceByCenter } from "./addServiceByCenter";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface AddServiceProps {
   onClose: () => void;

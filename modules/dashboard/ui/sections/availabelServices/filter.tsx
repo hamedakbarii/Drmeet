@@ -12,8 +12,8 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { useAvailableServicesCtx } from "../../context/availableServices";
 
 import { ICONS } from "@/constants/icons";
-import { Status } from "@/constants/enums/status";
-import { User } from "@/constants/enums/user";
+import { Status } from "@/constants/enums";
+import { User } from "@/constants/enums";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 interface FilterProps {

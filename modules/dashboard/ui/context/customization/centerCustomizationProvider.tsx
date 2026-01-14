@@ -8,7 +8,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { ICenterCustomizationCtx } from "./models/ICenterCustomizationCtx";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { IGetLayoutItemsListResponse } from "@/modules/dashboard/services/models/IGetLayoutItemsListResponse";
 
 const CenterCustomizationCtx = createContext<ICenterCustomizationCtx | null>(null);

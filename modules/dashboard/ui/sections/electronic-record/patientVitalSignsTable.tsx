@@ -13,7 +13,7 @@ import { useElectronicRecordCtx } from "../../context/electronic-record";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientVitalSignsResponse } from "@/modules/dashboard/services/models/IGetPatientVitalSignsResponse";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const PatientVitalSignsTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

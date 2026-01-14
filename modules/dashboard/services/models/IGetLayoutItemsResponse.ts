@@ -1,4 +1,4 @@
-import { LayoutPageType } from "@/constants/enums/layoutPageType";
+import { LayoutPageType } from "@/constants/enums";
 import { IPagination } from "@/constants/types";
 
 export interface IGetLayoutItemsResponse {

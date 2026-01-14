@@ -16,10 +16,10 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { useCenterDoctorServicesCtx } from "../../context/centerDoctorServices";
 
 import { IGetCenterAvailableService } from "../../context/availableServices";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
-import { Status } from "@/constants/enums/status";
+import { Status } from "@/constants/enums";
 
 const StatusOptions = [
   {

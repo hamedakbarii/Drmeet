@@ -1,5 +1,5 @@
 import { IFileUploadSetting } from "@/common/services/models/IGetAppSettingsResponse";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { FileUploadType } from "@/constants/enums";
 
 export interface IAppSetting {
   appVersion: string;

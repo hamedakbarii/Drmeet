@@ -26,8 +26,8 @@ import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { useEditProfileCtx } from "../../../context/editProfile";
 
 import { EditPatientProfileSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { User } from "@/constants/enums";
+import { FileUploadType } from "@/constants/enums";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
 

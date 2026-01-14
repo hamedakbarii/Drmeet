@@ -23,7 +23,7 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useEditProfileCtx } from "../../../context/editProfile";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { LatLngExpression } from "leaflet";
 import { LocationSchema } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";

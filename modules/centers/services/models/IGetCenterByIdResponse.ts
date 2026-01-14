@@ -1,4 +1,4 @@
-import { PictureTypes } from "@/constants/enums/pictureTypes";
+import { PictureTypes } from "@/constants/enums";
 
 export interface IGetCenterByIdResponse {
   center: ICenter;

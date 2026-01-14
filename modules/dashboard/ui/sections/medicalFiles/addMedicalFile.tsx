@@ -15,8 +15,8 @@ import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
 import { AddMedicalFileSchema } from "@/constants/schemas";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
-import { User } from "@/constants/enums/user";
+import { FileUploadType } from "@/constants/enums";
+import { User } from "@/constants/enums";
 import { cn } from "@/lib/cn";
 
 interface AddMedicalFileProps {

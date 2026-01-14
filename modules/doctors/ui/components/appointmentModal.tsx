@@ -9,7 +9,7 @@ import { reserveAppointment } from "../../services";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { StageSelection } from "./stageSelection";
+import { StageStatus } from "./stageStatus";
 import { CenterSelection } from "./centerSelection";
 import { TimeSelection } from "./timeSelection";
 
@@ -18,11 +18,11 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { IGetDoctorByIdResponse } from "../../services/models/IGetDoctorByIdResponse";
 import { ICustomAutoCompleteMultipleOptions } from "@/common/ui/autocompleteMultipleUI";
 import { ICONS } from "@/constants/icons";
-import { ReceiveTurnStage } from "@/constants/enums/receiveTurnSteps";
+import { ReceiveTurnStage } from "@/constants/enums";
 
 interface AppointmentModalProps {
   doctor: {
-    id:number;
+    id: number;
     name: string;
     centers: IGetDoctorByIdResponse["centers"];
   };
@@ -129,7 +129,7 @@ export const AppointmentModal = ({
     >
       <div className="min-h-72">
         <FormProvider {...form}>
-          <StageSelection stage={stage} />
+          <StageStatus stage={stage} />
           <form onSubmit={form.handleSubmit(onSubmit)}>{renderStage()}</form>
         </FormProvider>
       </div>

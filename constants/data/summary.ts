@@ -1,4 +1,4 @@
-import { ICONS } from "./icons";
+import { ICONS } from "../icons";
 
 const diff = [
   50, 70, 80, 85, 85, 86, 88, 89, 92, 96, 92, 92, 96, 98, 99, 111, 118, 120,

@@ -10,7 +10,7 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { useCenterInsurancesCtx } from "../../../context/insurances";
 
 import { ICONS } from "@/constants/icons";
-import { Status } from "@/constants/enums/status";
+import { Status } from "@/constants/enums";
 
 interface CenterFilterProps {
   className?: string;

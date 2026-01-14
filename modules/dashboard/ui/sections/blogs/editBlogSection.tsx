@@ -23,8 +23,8 @@ const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
 import { TagInputUI } from "@/common/ui/tagInputUI";
 
 import { EditBlogSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { User } from "@/constants/enums";
+import { FileUploadType } from "@/constants/enums";
 import { IGetBlogByIdResponse } from "@/modules/blogs/services/models/IGetBlogByIdResponse";
 
 interface EditBlogSectionProps {

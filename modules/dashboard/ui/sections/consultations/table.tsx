@@ -16,7 +16,7 @@ import { useConsultationsCtx } from "../../context/consultations";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetDoctorConsultationsResponse } from "@/modules/dashboard/services/models/IGetDoctorConsultationsResponse";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

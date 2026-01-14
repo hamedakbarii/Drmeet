@@ -17,7 +17,7 @@ import { UserInfoStep } from "./userInfoStep";
 
 import { CenterRegisterSchema } from "@/constants/schemas";
 import { getUserDetail } from "@/common/services";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const CenterRegisterForm = () => {
   const { workPlace, dispatchToken, dispatchWorkPlace } = useAppCookieStore(

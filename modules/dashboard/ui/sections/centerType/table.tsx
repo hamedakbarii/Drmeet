@@ -12,7 +12,7 @@ import { IGetCenterActivityTypesResponse } from "@/modules/dashboard/services/mo
 import {
   CenterOwnershipTypes,
   CenterOwnershipTypesLabel,
-} from "@/constants/enums/centerOwnershipTypes";
+} from "@/constants/enums";
 
 export const Table = () => {
   const {

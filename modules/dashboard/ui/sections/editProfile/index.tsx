@@ -3,7 +3,7 @@ import { getUserType } from "@/app/_actions/getUserType";
 import { EditCenterProfileSection } from "./center";
 import { EditPatientProfileView } from "./patient";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const EditProfileSection = async () => {
   const userType = await getUserType();

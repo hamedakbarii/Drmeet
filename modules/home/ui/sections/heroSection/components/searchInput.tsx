@@ -11,7 +11,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { SearchResultModal } from "./searchResultModal";
 
-import { filterOptions } from "@/constants/fakeData";
+import { filterOptions } from "@/constants/data";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
 

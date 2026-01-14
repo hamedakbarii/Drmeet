@@ -6,7 +6,7 @@ import { ThemeProvider as ThemeProviderMUI } from "@mui/material/styles";
 import { useAuthTokenExpirySync } from "@/hooks/useAuthTokenExpirySync";
 
 import { theme } from "@/config/theme";
-import { AppStoreKey } from "@/constants/queryKeys";
+import { AppStoreKey } from "@/constants/keys";
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [isMounted, setIsMounted] = useState(false);

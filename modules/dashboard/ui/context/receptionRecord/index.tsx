@@ -13,7 +13,7 @@ import { IGetPatientReceptionRecordByReceptionIdResponse } from "@/modules/dashb
 import { IGetPatientReceptionRecordByReceptionIdParams } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordByReceptionIdParams";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 const ReceptionRecordsCtx = createContext<ICtxValue | null>(null);
 

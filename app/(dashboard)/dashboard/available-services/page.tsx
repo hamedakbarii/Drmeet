@@ -6,7 +6,7 @@ import { getUserType } from "@/app/_actions/getUserType";
 
 import { AvailableServicesView } from "@/modules/dashboard/ui/view/availableServicesView";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),

@@ -7,7 +7,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { ICtxValue } from "./models";
 import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 const BlogsCtx = createContext<ICtxValue | null>(null);

@@ -13,7 +13,6 @@ import { IGetCenterTypesResponse } from "./models/IGetCenterTypesResponse";
 import { IGetAppSettingsResponse } from "./models/IGetAppSettingsResponse";
 import { AxiosRequestConfig } from "axios";
 import { IGetAvailableServicesSelectListResponse } from "./models/IGetAvailableServicesSelectListResponse";
-import { IUpdateDoctorRateBody } from "./models/IUpdateDoctorRateBody";
 import { IGetCenterDoctorsParams } from "./models/IGetCenterDoctorsParams";
 import { IGetCenterDoctorsResponse } from "./models/IGetCenterDoctorsResponse";
 import { IGetAvailableServicesSelectListParams } from "./models/IGetAvailableServicesSelectListParams";
@@ -42,6 +41,8 @@ import { IGetCenterDoctorsSelectListResponse } from "./models/IGetCenterDoctorsS
 import { IGetUserDetailParams } from "./models/IGetUserDetailParams";
 import { IGetCenterSlidersParams } from "./models/IGetCenterSlidersParams";
 import { IGetCenterSlidersResponse } from "./models/IGetCenterSlidersResponse";
+import { IGetBanksSelectListParams } from "./models/IGetBanksSelectListParams";
+import { IGetBanksSelectListResponse } from "./models/IGetBanksSelectListResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -216,26 +217,6 @@ const getAvailableServicesSelectList = async (
     return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_AVAILABLE_SERVICES_SELECT_LIST", error);
-  }
-};
-
-// TODO: Adjust this request and url
-const updateDoctorRate = async (
-  body: IUpdateDoctorRateBody,
-  config?: AxiosRequestConfig<any>
-) => {
-  try {
-    const res = await customAxios.post<IResBase<null>>("/asd", body, {
-      ...config,
-      headers: {
-        requiresAuth: true,
-      },
-    });
-    if (!res || !res.data) return;
-
-    return res.data;
-  } catch (error) {
-    console.log("ERROR_IN_UPDATING_DOCTOR'S_RATE");
   }
 };
 
@@ -598,6 +579,27 @@ const getCenterSliders = async (
   }
 };
 
+const getBanksSelectList = async (
+  params: IGetBanksSelectListParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetBanksSelectListResponse>>(
+      "Banks/SelectList",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BANKS_SELECT_LIST", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -610,7 +612,6 @@ export {
   getCenterTypes,
   getAppSettings,
   getAvailableServicesSelectList,
-  updateDoctorRate,
   getCenterDoctors,
   getPatientSelectList,
   getBlogComments,
@@ -626,4 +627,5 @@ export {
   getInsurnacesSelectList,
   editPassword,
   getCenterDoctorsSelectList,
+  getBanksSelectList,
 };

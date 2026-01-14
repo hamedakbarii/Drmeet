@@ -14,6 +14,7 @@ interface AppointmentInfoProps {
 
 const VISIT_INFO_DAYS_COUNT = 30;
 
+// TODO: Remove the departmentId
 const AppointmentInfo = async ({
   doctorId,
   centerId,
@@ -30,8 +31,6 @@ const AppointmentInfo = async ({
   if (!visitInfo) return null;
 
   const appointmentDate = toJalaliDate(visitInfo.appointment.nextAppointment);
-
-  console.log(visitInfo);
 
   return (
     <div className="space-y-2">

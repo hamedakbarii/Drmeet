@@ -25,7 +25,7 @@ import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AddDoctorTariffSchema } from "@/constants/schemas";
 import { ISelectListParams } from "@/constants/types";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface EditTariffByCenterProps {
   onClose: () => void;

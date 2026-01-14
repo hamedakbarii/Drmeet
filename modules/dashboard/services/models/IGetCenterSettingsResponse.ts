@@ -1,4 +1,4 @@
-import { AppointmentType } from "@/constants/enums/appointmentType";
+import { AppointmentType } from "@/constants/enums";
 
 export interface IGetCenterSettingsResponse {
   appointmentType: AppointmentType;

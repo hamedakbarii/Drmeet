@@ -1,6 +1,7 @@
-import { LayoutPageType } from "@/constants/enums/layoutPageType";
-import { IGetLayoutItemsResponse } from "@/modules/dashboard/services/models/IGetLayoutItemsResponse";
 import { Dispatch, SetStateAction } from "react";
+
+import { LayoutPageType } from "@/constants/enums";
+import { IGetLayoutItemsResponse } from "@/modules/dashboard/services/models/IGetLayoutItemsResponse";
 
 export interface IAdminCustomizationCtx {
   states: IStates;

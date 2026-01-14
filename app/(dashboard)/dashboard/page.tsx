@@ -10,7 +10,7 @@ import { DoctorDashboardView } from "@/modules/dashboard/ui/view/doctorDashboard
 import { CenterDashboardView } from "@/modules/dashboard/ui/view/centerDashboardView";
 import { AdminDashboardView } from "@/modules/dashboard/ui/view/adminDashboardView";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { ICONS } from "@/constants/icons";
 
 export const metadata: Metadata = {

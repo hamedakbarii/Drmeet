@@ -13,7 +13,7 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 
 import { IGetCenterAvailableService } from "../../context/availableServices";
 import { IColumn } from "@/common/ui/table/muiTable";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const CenterTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

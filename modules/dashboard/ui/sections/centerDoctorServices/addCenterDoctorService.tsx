@@ -12,7 +12,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { CenterServices } from "./centerServices";
 import { useCenterDoctorServicesCtx } from "../../context/centerDoctorServices";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface AddCenterDoctorServiceProps {
   onClose: () => void;

@@ -12,7 +12,7 @@ import { useElectronicRecordCtx } from "../../context/electronic-record";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientAllergiesResponse } from "@/modules/dashboard/services/models/IGetPatientAllergiesResponse";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const PatientAllergiesTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

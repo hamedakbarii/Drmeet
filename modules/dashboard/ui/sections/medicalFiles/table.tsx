@@ -14,7 +14,7 @@ import { useMedicalFilesCtx } from "../../context/medicalFiles";
 import { ICONS } from "@/constants/icons";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientMedicalFilesResponse } from "@/modules/dashboard/services/models/IGetPatientMedicalFilesResponse";
-import { FileExtention } from "@/constants/enums/fileExtention";
+import { FileExtention } from "@/constants/enums";
 
 export const Table = () => {
   const {

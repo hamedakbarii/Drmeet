@@ -1,6 +1,4 @@
-import { IGender } from "@/constants/enums/gender";
-import { ShiftType } from "@/constants/enums/shiftType";
-import { WeekDays } from "@/constants/enums/weekDays";
+import { IGender, ShiftType, WeekDays } from "@/constants/enums";
 import { IPagination } from "@/constants/types";
 
 export interface IGetCenterDoctorsResponse {

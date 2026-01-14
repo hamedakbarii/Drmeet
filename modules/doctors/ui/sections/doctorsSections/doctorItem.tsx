@@ -12,9 +12,12 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { ReserveTime } from "./reserveTime";
 
 import { ICONS } from "@/constants/icons";
-import { IWorkTypeICONS, WorkTypeICONS } from "@/constants/enums/workTypes";
+import {
+  IWorkTypeICONS,
+  WorkTypeICONS,
+  CenterOwnershipTypes,
+} from "@/constants/enums";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 interface DoctorItemProps {
   doctor: IGetDoctorsResponse["list"][number];

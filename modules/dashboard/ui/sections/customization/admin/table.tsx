@@ -8,10 +8,7 @@ import { useAdminCustomizationCtx } from "../../../context/customization";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetLayoutItemsResponse } from "@/modules/dashboard/services/models/IGetLayoutItemsResponse";
-import {
-  LayoutPageType,
-  LayoutPageTypeLabel,
-} from "@/constants/enums/layoutPageType";
+import { LayoutPageType, LayoutPageTypeLabel } from "@/constants/enums";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 export const Table = () => {

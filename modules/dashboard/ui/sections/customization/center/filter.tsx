@@ -14,7 +14,7 @@ import { useCenterCustomizationCtx } from "../../../context/customization";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const Filter = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

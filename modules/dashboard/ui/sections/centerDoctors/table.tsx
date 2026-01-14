@@ -27,9 +27,8 @@ import { ShiftButton } from "./shiftButton";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
-import { Gender, IGender } from "@/constants/enums/gender";
+import { Gender, IGender, User } from "@/constants/enums";
 import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
-import { User } from "@/constants/enums/user";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";

@@ -7,10 +7,10 @@ import { getDoctorsShifts } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { IDoctorShiftCtx } from "./models/IDoctorShiftCtx";
-import { WeekDays } from "@/constants/enums/weekDays";
-import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
-import { ShiftType } from "@/constants/enums/shiftType";
-import { User } from "@/constants/enums/user";
+import { WeekDays } from "@/constants/enums";
+import { ShiftActivityStatus } from "@/constants/enums";
+import { ShiftType } from "@/constants/enums";
+import { User } from "@/constants/enums";
 
 export type IShift = {
   shiftId: number;

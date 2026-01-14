@@ -17,7 +17,7 @@ import { AddService } from "./addService";
 import { EditService } from "./editService";
 
 import { ICONS } from "@/constants/icons";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const Actions = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

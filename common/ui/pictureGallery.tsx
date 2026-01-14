@@ -12,7 +12,7 @@ import {
   IPictureTypesLabel,
   PictureTypes,
   PictureTypesLabel,
-} from "@/constants/enums/pictureTypes";
+} from "@/constants/enums";
 import { ICustomAutoCompleteOptions } from "./autoCompleteUI";
 
 type IPicture = {

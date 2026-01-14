@@ -1,4 +1,4 @@
-import { questionAnswerList } from "@/constants/fakeData";
+import { questionAnswerList } from "@/constants/data";
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";

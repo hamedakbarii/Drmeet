@@ -16,7 +16,7 @@ import {
   CenterProfile,
   CenterProfileLabel,
   ICenterProfileLabel,
-} from "@/constants/enums/centerProfile";
+} from "@/constants/enums";
 import { IGetPatientGeneralInfosResponse } from "@/modules/dashboard/services/models/IGetPatientGeneralInfosResponse";
 
 export const EditPatientProfileView = () => {

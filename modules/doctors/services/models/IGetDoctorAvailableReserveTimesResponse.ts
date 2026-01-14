@@ -1,5 +1,5 @@
-import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
-import { ShiftType } from "@/constants/enums/shiftType";
+import { ShiftActivityStatus } from "@/constants/enums";
+import { ShiftType } from "@/constants/enums";
 
 interface ITurnTime {
   timeId: number;

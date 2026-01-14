@@ -15,7 +15,7 @@ import { useCenterDepartmentsCtx } from "../../context/centerDepartments";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetCenterDepartmentsResponse } from "@/modules/dashboard/services/models/IGetCenterDepartmentsResponse";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

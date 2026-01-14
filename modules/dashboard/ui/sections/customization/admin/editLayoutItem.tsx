@@ -22,9 +22,8 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { editLayoutItems } from "@/modules/dashboard/services";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
-import { User } from "@/constants/enums/user";
 import { AddLayoutItemSchema } from "@/constants/schemas";
-import { LayoutPageType } from "@/constants/enums/layoutPageType";
+import { LayoutPageType, User } from "@/constants/enums";
 
 interface EditLayoutItemProps {
   onClose: () => void;

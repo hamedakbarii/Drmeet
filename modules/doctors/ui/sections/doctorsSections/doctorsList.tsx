@@ -10,10 +10,8 @@ import { IPagiationUISkeleton, IPaginationUI } from "@/common/ui/IPaginationUI";
 import { DoctorItemSkeleton } from "./doctorItem";
 import { Doctors } from "./listSection";
 
-import { IGender } from "@/constants/enums/gender";
+import { IGender, OrderByType, CenterOwnershipTypes } from "@/constants/enums";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
-import { OrderByType } from "@/constants/enums/orderByType";
 
 interface DoctorsListProps {
   searchParams: {

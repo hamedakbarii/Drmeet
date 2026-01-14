@@ -1,9 +1,8 @@
 import { Dispatch, SetStateAction } from "react";
 
-import { Status } from "@/constants/enums/status";
+import { Status, CenterOwnershipTypes } from "@/constants/enums";
 import { IGetCenterActivityTypeByIdResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypeByIdResponse";
 import { IGetCenterActivityTypesResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypesResponse";
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 export interface ICtxValue {
   states: IStates;

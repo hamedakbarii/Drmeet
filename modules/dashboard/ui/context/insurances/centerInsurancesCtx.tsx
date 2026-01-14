@@ -10,8 +10,8 @@ import {
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
-import { User } from "@/constants/enums/user";
-import { Status } from "@/constants/enums/status";
+import { User } from "@/constants/enums";
+import { Status } from "@/constants/enums";
 import { ICenterInsuranceValue } from "./models";
 import { IGetCenterInsuranceContractsResponse } from "@/modules/dashboard/services/models/IGetCenterInsuranceContractsResponse";
 

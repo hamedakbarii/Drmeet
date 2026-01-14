@@ -9,9 +9,9 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { ICenterDoctorShiftCtx } from "./models";
-import { WeekDays } from "@/constants/enums/weekDays";
-import { ShiftType } from "@/constants/enums/shiftType";
-import { User } from "@/constants/enums/user";
+import { WeekDays } from "@/constants/enums";
+import { ShiftType } from "@/constants/enums";
+import { User } from "@/constants/enums";
 import { ICustomGetDoctorsShiftsResponse, IShift } from "./doctorShiftProvider";
 import { IGetCenterDoctorShiftsResponse } from "@/modules/dashboard/services/models/IGetCenterDoctorShiftsResponse";
 

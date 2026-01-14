@@ -18,7 +18,7 @@ import { useCenterInsurancesCtx } from "../../../context/insurances";
 import { ICenterInsuranceContracts } from "../../../context/insurances";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";

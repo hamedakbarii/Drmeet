@@ -6,7 +6,7 @@ import { getIranCities, getIranCityById } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { ICtxValue } from "./models";
 import { IGetIranCitiesResponse } from "@/modules/dashboard/services/models/IGetIranCitiesResponse";
 import { IGetIranCityByIdResponse } from "@/modules/dashboard/services/models/IGetIranCityByIdResponse";

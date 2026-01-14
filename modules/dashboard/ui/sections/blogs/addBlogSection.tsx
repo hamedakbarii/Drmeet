@@ -22,8 +22,7 @@ const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
 import { TagInputUI } from "@/common/ui/tagInputUI";
 
 import { AddBlogSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { User, FileUploadType } from "@/constants/enums";
 
 const defaultValues = {
   title: "",

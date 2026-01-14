@@ -11,10 +11,10 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import {
   PictureTypes,
   PictureTypesLabel,
-} from "@/constants/enums/pictureTypes";
+  FileUploadType,
+} from "@/constants/enums";
 import { ICustomFile } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
 
 type Item = {
   picture: string;

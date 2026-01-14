@@ -13,7 +13,7 @@ import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider"
 
 import { ICONS } from "@/constants/icons";
 import { ICustomFile } from "@/constants/types";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { FileUploadType } from "@/constants/enums";
 
 interface FileUploadUIProps {
   value: ICustomFile | string | null;

@@ -6,7 +6,7 @@ import { getUserType } from "@/app/_actions/getUserType";
 
 import { ShiftsView } from "@/modules/dashboard/ui/view/shiftsView";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface CenterDoctorShiftPageProps {
   params: Promise<{ doctorId: string }>;

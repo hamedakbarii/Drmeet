@@ -18,7 +18,7 @@ import {
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
-import { routes } from "@/constants/fakeData";
+import { routes } from "@/constants/data";
 
 export const NavbarMobile = () => {
   const [open, setOpen] = useState(false);

@@ -5,19 +5,20 @@ import { useEffect, useState } from "react";
 import { getCenterGeneralInfos } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
+import { ITabChildren, TabUI } from "@/common/ui/tabUI";
+
 import { useEditProfileCtx } from "../../../context/editProfile";
 import { GeneralInfoForm } from "./generalInfoForm";
 import { PictureForm } from "./pictureForm";
 import { LocationForm } from "./locationForm";
+import { PasswordManagement } from "./passwordManagement";
 
 import {
   CenterProfile,
   CenterProfileLabel,
   ICenterProfileLabel,
-} from "@/constants/enums/centerProfile";
+} from "@/constants/enums";
 import { IGetCenterGeneralInfosResponse } from "@/modules/dashboard/services/models/IGetCenterGeneralInfosResponse";
-import { ITabChildren, TabUI } from "@/common/ui/tabUI";
-import { PasswordManagement } from "./passwordManagement";
 
 export const EditCenterProfileSection = () => {
   const {

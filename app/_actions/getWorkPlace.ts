@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { AppStoreKey } from "@/constants/queryKeys";
+import { AppStoreKey } from "@/constants/keys";
 import { IAppCookieStoreState } from "@/store/cookieStore/models/IAppCookieStoreState";
 
 export const getWorkPlace = async () => {

@@ -14,7 +14,7 @@ import { useCenterDoctorServicesCtx } from "../../context/centerDoctorServices";
 
 import { IGetCenterAvailableService } from "../../context/availableServices";
 import { IColumn } from "@/common/ui/table/muiTable";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

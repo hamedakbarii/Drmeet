@@ -12,8 +12,7 @@ import { HealthReportCard } from "./healthCard";
 import { VisitCard } from "./visitCard";
 import { WalletCard } from "./walletCard";
 
-import { healthReportCards } from "@/constants/summary";
-import { months } from "@/constants/fakeData";
+import { healthReportCards, months } from "@/constants/data";
 
 export const Summary = () => {
   const searchParams = useSearchParams();

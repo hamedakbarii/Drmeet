@@ -1,4 +1,4 @@
-import { CenterProfile } from "@/constants/enums/centerProfile";
+import { CenterProfile } from "@/constants/enums";
 
 export type ICtxValue = {
   states: {

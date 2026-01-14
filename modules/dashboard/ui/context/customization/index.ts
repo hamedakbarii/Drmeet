@@ -3,7 +3,7 @@ import {
   ILayoutPageTypeLabel,
   LayoutPageType,
   LayoutPageTypeLabel,
-} from "@/constants/enums/layoutPageType";
+} from "@/constants/enums";
 
 export * from "./adminCustomizationProvider";
 export * from "./centerCustomizationProvider";

@@ -16,7 +16,7 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
 import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const AvailableServices = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

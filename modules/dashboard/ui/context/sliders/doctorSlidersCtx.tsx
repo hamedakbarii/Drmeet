@@ -9,7 +9,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { IDoctorSlidersCtx } from "./models/IDoctorSlidersCtx";
 import { IGetDoctorSlidersResponse } from "@/common/services/models/IGetDoctorSlidersResponse";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 const DoctorSlidersCtx = createContext<IDoctorSlidersCtx | null>(null);
 

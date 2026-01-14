@@ -8,7 +8,7 @@ import {
   getIranProvinces,
 } from "@/modules/dashboard/services";
 import { ISelectListParams } from "@/constants/types";
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
+import { CenterOwnershipTypes } from "@/constants/enums";
 
 const useStoreStaticData = () => {
   const { dispatchExpertises } = useAppLocalStorageStore((s) => s);

@@ -9,7 +9,7 @@ import {
 import { DoctorShiftTable } from "./doctorShiftTable";
 import { CenterDoctorShiftTable } from "./centerDoctorShiftTable";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const ShiftsSection = async () => {
   const userType = await getUserType();

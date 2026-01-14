@@ -33,12 +33,12 @@ import { useCenterDoctorShiftsCtx } from "../../context/shifts";
 import { ICustomGetDoctorsShiftsResponse } from "../../context/shifts";
 import { ICONS } from "@/constants/icons";
 import { IColumn } from "@/common/ui/table/muiTable";
-import { WeekDaysLabel } from "@/constants/enums/weekDays";
+import { WeekDaysLabel } from "@/constants/enums";
 import {
   ShiftActivityStatus,
   ShiftActivityStatusLabels,
-} from "@/constants/enums/shiftActivityStatus";
-import { ShiftType, ShiftTypeLabel } from "@/constants/enums/shiftType";
+} from "@/constants/enums";
+import { ShiftType, ShiftTypeLabel } from "@/constants/enums";
 import { IShift } from "../../context/shifts";
 
 export const CenterDoctorShiftTable = () => {

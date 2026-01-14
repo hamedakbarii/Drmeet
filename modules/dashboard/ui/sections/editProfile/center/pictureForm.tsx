@@ -19,7 +19,7 @@ import {
   PictureItemSkeleton,
 } from "../../../components/pictureItem";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { IGetCenterPicturesResponse } from "@/modules/dashboard/services/models/IGetCenterPicturesResponse";
 
 type ICenterPicture = IGetCenterPicturesResponse["user"]["picture"][number] & {

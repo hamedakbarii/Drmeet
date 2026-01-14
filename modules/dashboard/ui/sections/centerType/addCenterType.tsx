@@ -16,11 +16,11 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { useCenterTypesCtx } from "../../context/centerType";
 
 import { AddCenterTypeSchema } from "@/constants/schemas";
-import { Status } from "@/constants/enums/status";
+import { Status } from "@/constants/enums";
 import {
   centerOwnershipTypeOptions,
   CenterOwnershipTypes,
-} from "@/constants/enums/centerOwnershipTypes";
+} from "@/constants/enums";
 
 interface AddCenterTypeProps {
   onClose: () => void;

@@ -1,4 +1,4 @@
-import { Status } from "@/constants/enums/status";
+import { Status } from "@/constants/enums";
 import { IGetAvailableServiceByIdResponse } from "@/modules/dashboard/services/models/IGetAvailableServiceByIdResponse";
 import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
 import { Dispatch, SetStateAction } from "react";

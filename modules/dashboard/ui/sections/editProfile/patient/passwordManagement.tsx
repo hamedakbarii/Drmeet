@@ -16,7 +16,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useEditProfileCtx } from "../../../context/editProfile";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const PasswordManagement = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

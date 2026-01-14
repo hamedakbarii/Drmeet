@@ -15,7 +15,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { useAvailableServicesCtx } from "../../context/availableServices";
 
 import { AddCenterServiceByAdminSchema } from "@/constants/schemas";
-import { Status } from "@/constants/enums/status";
+import { Status } from "@/constants/enums";
 
 interface AddServiceByAdminProps {
   onClose: () => void;

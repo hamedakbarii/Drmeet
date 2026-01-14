@@ -7,7 +7,7 @@ import {
 import { CenterCustomizationSection } from "./center";
 import { AdminCustomizationSection } from "./admin";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const CustomizationSection = async () => {
   const userType = await getUserType();

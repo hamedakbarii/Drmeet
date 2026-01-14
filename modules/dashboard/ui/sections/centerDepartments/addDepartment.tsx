@@ -14,7 +14,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { useCenterDepartmentsCtx } from "../../context/centerDepartments";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { AccessControl } from "@/lib/accessControl";
 
 interface AddCenterDepartmentProps {

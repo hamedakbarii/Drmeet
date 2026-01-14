@@ -24,9 +24,9 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { useEditProfileCtx } from "../../../context/editProfile";
 
 import { CenterGeneralInfoSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { FileUploadUI } from "@/common/ui/fileUploadUI";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { FileUploadType } from "@/constants/enums";
 import { AccessControl } from "@/lib/accessControl";
 
 const today = utils("fa").getToday();

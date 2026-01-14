@@ -11,7 +11,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAvailableServicesCtx } from "../../context/availableServices";
 import { AvailableServices } from "./availableServices";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { AccessControl } from "@/lib/accessControl";
 
 interface AddServiceByCenterProps {

@@ -11,7 +11,7 @@ import { CenterQA } from "./centerQA";
 
 import { ICONS } from "@/constants/icons";
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
-import { PictureTypesLabel } from "@/constants/enums/pictureTypes";
+import { PictureTypesLabel } from "@/constants/enums";
 
 interface CenterInfoProps {
   centerData: IGetCenterByIdResponse;

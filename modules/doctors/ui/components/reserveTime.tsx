@@ -9,6 +9,7 @@ import { createReserveTime } from "../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { UnAuthorized } from "@/common/ui/unAuthorized";
+import { PayModal } from "@/common/ui/payModal";
 
 interface ReserveTimeProps {
   isAppointmentAvailable: boolean;
@@ -32,11 +33,10 @@ export const ReserveTime = ({
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [showLogInModal, setShowLogInModal] = useState(false);
+  const [showPayModal, setShowPayModal] = useState(false);
 
-  const { isPending, onSubmit: handleReserveTime } = useAbortableCall<
-    string | null
-  >(
-    async ({ signal }) => {
+  const { isPending, onSubmit: handleReserveTime } = useAbortableCall(
+    async (values: { bankId: number }, { signal }) => {
       if (!userInfo) {
         setShowLogInModal(true);
 
@@ -52,6 +52,7 @@ export const ReserveTime = ({
           doctorId,
           serviceId,
           date,
+          bankId: values.bankId,
         },
         {
           signal,
@@ -65,6 +66,7 @@ export const ReserveTime = ({
     },
     (message) => {
       toast.success(message);
+      setShowPayModal(false);
     }
   );
 
@@ -73,12 +75,10 @@ export const ReserveTime = ({
       <button
         type="button"
         disabled={isPending || !isAppointmentAvailable}
-        onClick={handleReserveTime}
+        onClick={() => setShowPayModal(true)}
         className="!bg-green-600 hover:!bg-green-500 cursor-pointer disabled:!bg-green-600/20 disabled:!cursor-not-allowed text-gray-50 !text-base !px-4 !py-2 !rounded-xl transition-colors duration-300"
       >
         دریافت نوبت
-
-
       </button>
 
       <Link
@@ -90,6 +90,13 @@ export const ReserveTime = ({
 
       {showLogInModal && (
         <UnAuthorized onClose={() => setShowLogInModal(false)} />
+      )}
+      {showPayModal && (
+        <PayModal
+          disabled={isPending}
+          onSubmit={handleReserveTime}
+          onClose={() => setShowPayModal(false)}
+        />
       )}
     </div>
   );

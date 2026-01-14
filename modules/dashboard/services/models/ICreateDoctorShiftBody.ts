@@ -1,6 +1,4 @@
-import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
-import { ShiftType } from "@/constants/enums/shiftType";
-import { WeekDays } from "@/constants/enums/weekDays";
+import { ShiftActivityStatus, ShiftType, WeekDays } from "@/constants/enums";
 
 export interface ICreateDoctorShiftBody {
   centerId?: number;

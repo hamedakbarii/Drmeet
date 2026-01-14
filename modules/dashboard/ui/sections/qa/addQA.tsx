@@ -18,7 +18,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useQACtx } from "../../context/qa";
 
-import { Status } from "@/constants/enums/status";
+import { Status } from "@/constants/enums";
 import { AddQASchema } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";

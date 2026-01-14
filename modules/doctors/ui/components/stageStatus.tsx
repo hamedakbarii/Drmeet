@@ -3,14 +3,14 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { cn } from "@/lib/cn";
 
 import { ICONS } from "@/constants/icons";
-import { ReceiveTurnStage } from "@/constants/enums/receiveTurnSteps";
+import { ReceiveTurnStage } from "@/constants/enums";
 
-interface StageSelectionProps {
+interface StageStatusProps {
   stage: ReceiveTurnStage;
   finished?: boolean;
 }
 
-export const StageSelection = ({ stage, finished }: StageSelectionProps) => {
+export const StageStatus = ({ stage, finished }: StageStatusProps) => {
   return (
     <div className="w-full relative flex items-center justify-evenly">
       <div className="absolute w-full h-3 border border-gray-300 rounded-full overflow-hidden">

@@ -1,4 +1,4 @@
-import { User, UserLabelEng } from "@/constants/enums/user";
+import { User, UserLabelEng } from "@/constants/enums";
 
 type IAccessControlResponse =
   | {

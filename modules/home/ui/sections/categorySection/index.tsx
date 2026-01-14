@@ -1,9 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { CategoryCard } from "./components/categoryCard";
-
-import { categoriesList } from "@/constants/fakeData";
 import { CategoryList } from "./components/categoryList";
 
 export const CategorySection = () => {

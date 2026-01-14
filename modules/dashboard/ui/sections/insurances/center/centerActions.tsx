@@ -20,8 +20,8 @@ import { AdminInsurancesProvider } from "../../../context/insurances";
 import { AddInsurance } from "./addInsurance";
 
 import { ICONS } from "@/constants/icons";
-import { User } from "@/constants/enums/user";
-import { Status } from "@/constants/enums/status";
+import { User } from "@/constants/enums";
+import { Status } from "@/constants/enums";
 
 export const CenterActions = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

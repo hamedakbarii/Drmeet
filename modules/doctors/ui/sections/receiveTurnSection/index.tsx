@@ -10,15 +10,24 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { CenterStage } from "./centerStage";
 import { DateTimeStage } from "./dateTimeStage";
 import { ConfirmationStage } from "./confirmationStage";
+import { StageStatus } from "../../components/stageStatus";
 
 import {
   ReceiveTurnStage,
   ReceiveTurnStageLabel,
-} from "@/constants/enums/receiveTurnSteps";
-import { StageSelection } from "../../components/stageSelection";
+  AppointmentType,
+  User,
+} from "@/constants/enums";
 import { ReceiveTurnSchema } from "@/constants/schemas";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
-import { AppointmentType } from "@/constants/enums/appointmentType";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { useRouter } from "next/navigation";
+import {
+  createReserveTime,
+  createReserveTimeBasedOnParsizTebShiftTimes,
+} from "@/modules/doctors/services";
+import { AccessControl } from "@/lib/accessControl";
+import toast from "react-hot-toast";
 
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
@@ -40,17 +49,20 @@ function getDefaultValues(useParsizTebShifts: boolean) {
     shiftId: 0,
     timeId: 0,
     centerId: 0,
-    serviceId: 0,
+    service: null,
     departmentId: 0,
+    bankId: 0,
     date: "",
     description: "",
   };
 }
 
-type FromType = z.infer<typeof ReceiveTurnSchema>;
+// TODO: Separate the Drmeet and ParsizTeb ReceiveTurn Form
+export type FromType = z.infer<typeof ReceiveTurnSchema>;
 
 export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
-  const centerSettings = useAppLocalStorageStore((s) => s.centerSettings);
+  const { centerSettings, userInfo } = useAppLocalStorageStore((s) => s);
+  const router = useRouter();
   const useParsizTebShifts =
     centerSettings?.appointmentType === AppointmentType.ParsizTeb || false;
 
@@ -65,28 +77,6 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const [finished, setFinished] = useState(false);
 
   const renderStep = () => {
-    // if (!workPlace || !workPlace.userType) return null;
-
-    // const { userType } = workPlace;
-
-    // if (!stage) {
-    //   switch (userType) {
-    //     case User.Center:
-    //       return (
-    //         <PatientSelectionStage
-    //           handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
-    //         />
-    //       );
-    //     case User.Patient:
-    //       return (
-    //         <CenterStage
-    //           doctor={doctor}
-    //           handleNext={() => setStage(ReceiveTurnStage.DateTime_Stage)}
-    //         />
-    //       );
-    //   }
-    // }
-
     switch (+stage) {
       case ReceiveTurnStage.Center_Stage:
         return (
@@ -122,60 +112,64 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
     }
   };
 
-  // const { onSubmit } = useAbortableCall(
-  //   async (values: z.infer<typeof ReceiveTurnSchema>, { signal }) => {
-  //     if (!workPlace || !workPlace.userType || !workPlace.centerId || !userInfo)
-  //       return;
+  const { onSubmit } = useAbortableCall(
+    async (values: FromType, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Patient],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+      if (!userInfo) return null;
 
-  //     let body: ICreateReserveTimeBody | null = null;
-  //     const { userType, centerId } = workPlace;
-  //     const { personalInfo } = userInfo.user;
+      const doctorId = doctor.id;
+      if (useParsizTebShifts && "centerDoctorShiftRangeId" in values) {
+        const res = await createReserveTimeBasedOnParsizTebShiftTimes(
+          {
+            centerId: values.centerId,
+            doctorId,
+            patientId: userInfo.user.personalInfo.customId,
+            centerDoctorShiftRangeId: values.centerDoctorShiftRangeId!,
+            departmentId: values.departmentId ?? undefined,
+            requestDate: values.requestDate!,
+            requestTimes: values.requestTimes!,
+            comment: !!values.comment ? values.comment : undefined,
+          },
+          { signal }
+        );
+        if (!res) return null;
 
-  //     switch (userType) {
-  //       case User.Center: {
-  //         body = {
-  //           doctorShiftId: +values.shiftId,
-  //           centerId,
-  //           doctorTimeId: +values.timeId,
-  //           patientId: +values.patientId!,
-  //           date: values.date,
-  //           doctorId: doctor.id,
-  //           description: values.description ?? undefined,
-  //           serviceId: values.serviceId,
-  //         };
-  //         break;
-  //       }
-  //       case User.Patient: {
-  //         body = {
-  //           doctorShiftId: +values.shiftId,
-  //           centerId: +values.centerId,
-  //           doctorTimeId: +values.timeId,
-  //           patientId: personalInfo.customId,
-  //           date: values.date,
-  //           doctorId: doctor.id,
-  //           description: values.description ?? undefined,
-  //           serviceId: values.serviceId,
-  //         };
-  //         break;
-  //       }
-  //     }
-  //     if (!body) return;
+        return res.message;
+      }
+      if ("shiftId" in values) {
+        const res = await createReserveTime(
+          {
+            doctorShiftId: values.shiftId!,
+            centerId: values.centerId!,
+            doctorTimeId: values.timeId!,
+            doctorId,
+            patientId: userInfo.user.personalInfo.customId,
+            date: values.date!,
+            description: !!values.description ? values.description : undefined,
+            serviceId: values.service?.id!,
+            bankId: values.bankId!,
+          },
+          { signal }
+        );
+        if (!res) return;
 
-  //     const res = await createReserveTime(body, { signal });
-  //     if (!res) return;
-
-  //     const { message } = res;
-
-  //     return message;
-  //   },
-  //   (message) => {
-  //     setFinished(true);
-  //     if (typeof message === "string") toast.success(message);
-
-  //     router.replace(`/doctor/${doctor.id}`);
-  //   },
-  //   (error) => console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error)
-  // );
+        return res.message;
+      }
+    },
+    (message) => {
+      toast.success(message);
+      setFinished(true);
+      router.back();
+    },
+    (error) => console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error)
+  );
 
   return (
     <div className="p-2 relative space-y-2">
@@ -184,13 +178,15 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
       </h1>
       <hr className="text-gray-300" />
 
-      <StageSelection
+      <StageStatus
         stage={+(stage || ReceiveTurnStage.Center_Stage)}
         finished={finished}
       />
 
       <FormProvider {...form}>
-        <form className="h-full">{renderStep()}</form>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="h-full">
+          {renderStep()}
+        </form>
       </FormProvider>
     </div>
   );

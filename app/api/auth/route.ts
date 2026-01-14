@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-import { AppStoreKey } from "@/constants/queryKeys";
+import { AppStoreKey } from "@/constants/keys";
 import { IAppCookieStoreState } from "@/store/cookieStore/models/IAppCookieStoreState";
 
 export async function GET() {

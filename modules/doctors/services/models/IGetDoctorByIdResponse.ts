@@ -1,5 +1,5 @@
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
-import { IGender } from "@/constants/enums/gender";
+import { CenterOwnershipTypes } from "@/constants/enums";
+import { IGender } from "@/constants/enums";
 
 export interface IGetDoctorByIdResponse {
   id: number;

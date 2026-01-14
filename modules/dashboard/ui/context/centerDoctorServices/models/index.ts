@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction } from "react";
 import { IGetCenterAvailableService } from "..";
-import { Status } from "@/constants/enums/status";
+import { Status } from "@/constants/enums";
 
 export interface ICtxValue {
   states: IStates;

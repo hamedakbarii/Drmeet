@@ -8,7 +8,7 @@ import { AccessControl } from "@/lib/accessControl";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { ICenterSlidersCtx } from "./models/ICenterSlidersCtx";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { IGetCenterSlidersResponse } from "@/common/services/models/IGetCenterSlidersResponse";
 
 const CenterSlidersCtx = createContext<ICenterSlidersCtx | null>(null);

@@ -18,7 +18,7 @@ import { useAdminInsurancesCtx } from "../../../context/insurances/adminInsuranc
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";
 import { ICONS } from "@/constants/icons";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface BaseAdminTableProps {
   haveSelect?: false;

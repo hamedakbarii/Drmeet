@@ -11,8 +11,7 @@ import {
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
-import { User } from "@/constants/enums/user";
-import { Status } from "@/constants/enums/status";
+import { User, Status } from "@/constants/enums";
 import { ICtxValue } from "./models";
 import { IGetAvailableServicesResponse } from "@/modules/dashboard/services/models/IGetAvailableServicesResponse";
 import { IGetAvailableServiceByIdResponse } from "@/modules/dashboard/services/models/IGetAvailableServiceByIdResponse";

@@ -1,9 +1,10 @@
+import { Skeleton } from "@mui/material";
+
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 import { DoctorCard } from "./doctorCard";
 
-import { OrderByType } from "@/constants/enums/orderByType";
-import { Skeleton } from "@mui/material";
+import { OrderByType } from "@/constants/enums";
 
 interface DoctorsListProps {
   OrderByType: OrderByType;

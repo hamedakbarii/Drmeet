@@ -1,4 +1,4 @@
-import { OrderByType } from "@/constants/enums/orderByType";
+import { OrderByType } from "@/constants/enums";
 
 export interface IGetCenterDoctorsSelectListParams {
   Q?: string;

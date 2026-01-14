@@ -1,9 +1,8 @@
-import { PatientTypes } from "@/constants/enums/patientTypes";
-import { User } from "@/constants/enums/user";
+import { PatientTypes, User } from "@/constants/enums";
 
 export interface ILoginBody {
   username: string;
   password: string;
   typeOrigin: PatientTypes;
-  userType: User
+  userType: User;
 }

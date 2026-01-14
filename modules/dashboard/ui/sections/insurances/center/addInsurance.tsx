@@ -21,8 +21,8 @@ import {
 } from "../../../context/insurances";
 import { AdminTable } from "../admin/adminTable";
 
-import { User } from "@/constants/enums/user";
-import { Status } from "@/constants/enums/status";
+import { User } from "@/constants/enums";
+import { Status } from "@/constants/enums";
 import { ICONS } from "@/constants/icons";
 
 interface AddInsurance {

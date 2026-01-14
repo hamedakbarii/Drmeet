@@ -5,6 +5,7 @@ export interface ICreateReserveTimeBody {
   patientId: number;
   centerId: number;
   serviceId: number;
+  bankId: number;
   date: string;
   description?: string;
 }

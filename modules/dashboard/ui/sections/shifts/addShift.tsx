@@ -21,11 +21,11 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { useDoctorShiftsCtx } from "../../context/shifts";
 
-import { WeekDaysLabel } from "@/constants/enums/weekDays";
-import { ShiftType, ShiftTypeLabel } from "@/constants/enums/shiftType";
-import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
+import { WeekDaysLabel } from "@/constants/enums";
+import { ShiftType, ShiftTypeLabel } from "@/constants/enums";
+import { ShiftActivityStatus } from "@/constants/enums";
 import { AddShiftSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface AddShiftProps {
   onClose: () => void;

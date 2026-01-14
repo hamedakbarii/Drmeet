@@ -22,7 +22,7 @@ import { useCenterDoctorsCtx } from "../../context/centerDoctors";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { EditDoctorToCenterSchema } from "@/constants/schemas";
 import { ISelectListParams } from "@/constants/types";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface AddDoctorToDepartmentProps {
   doctorId: number;
@@ -170,10 +170,10 @@ export const AddDoctorToDepartment = ({
                   onLoadMore={getDepartments}
                   value={
                     departmentListOptions.find(
-                      (o) => +o.value === field.value
+                      (o) => o.value === field.value
                     ) || null
                   }
-                  onChange={(o) => field.onChange(o ? +o.value : "")}
+                  onChange={(o) => field.onChange(o ? o.value : "")}
                 />
               )}
             />

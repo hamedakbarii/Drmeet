@@ -7,8 +7,8 @@ import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { User } from "@/constants/enums/user";
-import { Status } from "@/constants/enums/status";
+import { User } from "@/constants/enums";
+import { Status } from "@/constants/enums";
 import { IAdminInsuranceValue } from "./models";
 import { IGetInsuranceByIdResponse } from "@/modules/dashboard/services/models/IGetInsuranceByIdResponse";
 import { IGetInsurancesResponse } from "@/modules/dashboard/services/models/IGetInsurancesResponse";

@@ -9,12 +9,10 @@ import {
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { User } from "@/constants/enums/user";
 import { ICtxValue } from "./models";
 import { IGetCenterActivityTypesResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypesResponse";
 import { IGetCenterActivityTypeByIdResponse } from "@/modules/dashboard/services/models/IGetCenterActivityTypeByIdResponse";
-import { Status } from "@/constants/enums/status";
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
+import { Status, CenterOwnershipTypes, User } from "@/constants/enums";
 
 const CenterTypesCtx = createContext<ICtxValue | null>(null);
 

@@ -4,13 +4,14 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import qs from "query-string";
 
 import { cn } from "@/lib/cn";
+import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { DoctorFilterMobile } from "../sections/doctorsSections/doctorFilterMobile";
 
 import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IGetDoctorsFiltersResponse";
-import { OrderByType, OrderByTypeLabel } from "@/constants/enums/orderByType";
+import { OrderByType, OrderByTypeLabel } from "@/constants/enums";
 
 export const queryKey = "orderByType";
 
@@ -29,6 +30,7 @@ export const Filter = ({ filters }: FilterProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const allSearchParams = useGetAllSearchParams();
 
   const sortBy = searchParams.get(queryKey);
 
@@ -37,6 +39,7 @@ export const Filter = ({ filters }: FilterProps) => {
       {
         url: pathname,
         query: {
+          ...allSearchParams,
           [queryKey]: sortBy === type ? null : type,
         },
       },

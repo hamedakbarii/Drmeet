@@ -6,7 +6,7 @@ import { getLayoutItems } from "@/modules/dashboard/services";
 
 import { IAdminCustomizationCtx } from "./models/IAdminCustomizationCtx";
 import { IGetLayoutItemsResponse } from "@/modules/dashboard/services/models/IGetLayoutItemsResponse";
-import { LayoutPageType } from "@/constants/enums/layoutPageType";
+import { LayoutPageType } from "@/constants/enums";
 
 const AdminCustomizationCtx = createContext<IAdminCustomizationCtx | null>(
   null

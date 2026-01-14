@@ -1,4 +1,5 @@
-import { z } from "zod";
+"use client";
+
 import { useEffect, useMemo, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { Radio } from "@mui/material";
@@ -11,24 +12,25 @@ import {
 } from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
 import { toPersianTimes, ToShamsiDate } from "@/lib/dateTimeHelper";
+import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { CalendarUI } from "@/common/ui/calendarUI";
+import { ITabChildren, TabUI } from "@/common/ui/tabUI";
 
-import { ReceiveTurnSchema } from "@/constants/schemas";
-import { WeekDaysLabel } from "@/constants/enums/weekDays";
 import {
   IShiftTypeLabel,
   ShiftType,
   ShiftTypeLabel,
-} from "@/constants/enums/shiftType";
-import { IGetDoctorAvailableReserveTimesResponse } from "@/modules/doctors/services/models/IGetDoctorAvailableReserveTimesResponse";
-import { IGetDoctorNearestReserveTimeResponse } from "@/modules/doctors/services/models/IGetDoctorNearestReserveTimeResponse";
-import { ShiftActivityStatus } from "@/constants/enums/shiftActivityStatus";
+  WeekDaysLabel,
+  ShiftActivityStatus,
+} from "@/constants/enums";
 import { ICONS } from "@/constants/icons";
-import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
-import { ITabChildren, TabUI } from "@/common/ui/tabUI";
+import { IGetDoctorNearestReserveTimeResponse } from "@/modules/doctors/services/models/IGetDoctorNearestReserveTimeResponse";
 import { IGetParsizTebDoctorShiftTimesResponse } from "@/modules/doctors/services/models/IGetParsizTebDoctorShiftTimesResponse";
+import { IGetDoctorAvailableReserveTimesResponse } from "@/modules/doctors/services/models/IGetDoctorAvailableReserveTimesResponse";
+import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
+import { FromType } from ".";
 
 interface DateTimeStageProps {
   doctorId: number;
@@ -46,8 +48,6 @@ enum DateTimePickKind {
 
 const today = utils("fa").getToday();
 
-type FromType = z.infer<typeof ReceiveTurnSchema>;
-
 export const DateTimeStage = ({
   doctorId,
   centerId,
@@ -56,12 +56,7 @@ export const DateTimeStage = ({
   handleNext,
   handlePrevious,
 }: DateTimeStageProps) => {
-  const {
-    formState: { errors },
-    setValue,
-    getValues,
-    watch,
-  } = useFormContext<FromType>();
+  const { setValue, getValues, watch } = useFormContext<FromType>();
 
   const [isLoading, setIsLoading] = useState(false);
   const [doctorShifts, setDoctorShifts] =
@@ -265,7 +260,9 @@ export const DateTimeStage = ({
                     )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
                   : `${
                       WeekDaysLabel[doctorClosestShift.dayOfWeek]
-                    } : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
+                    } (${ToShamsiDate(
+                      doctorClosestShift.date
+                    )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
               </p>
             ) : (
               dateTimePickKind === DateTimePickKind.Closest && (

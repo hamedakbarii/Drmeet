@@ -26,7 +26,7 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
-import { contactType, genders } from "@/constants/fakeData";
+import { contactType, genders } from "@/constants/data";
 import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IGetDoctorsFiltersResponse";
 
 const initialState = {
@@ -172,13 +172,16 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
     }));
   }, [filters]);
 
-  const handleSearchQuery = () => {
+  const handleSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
     startTransition(() => {
       const clearProvince = !!!state.provinceId;
       const url = qs.stringifyUrl(
         {
           url: pathname,
           query: {
+            ...allSearchParams,
             ...state,
             [clearProvince ? ActionKind.CityId : ""]: null,
           },
@@ -259,7 +262,10 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
   const disabled = isPending;
 
   return (
-    <div className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden pb-2 lg:pb-0">
+    <form
+      onSubmit={handleSearch}
+      className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden pb-2 lg:pb-0"
+    >
       <div className="flex items-center justify-between">
         <ButtonUI
           disabled={disabled}
@@ -471,13 +477,11 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
             disabled={disabled}
             valueLabelDisplay="auto"
             value={+state.score}
-            onChange={
-              (_, v) =>
-                dispatch({
-                  type: ActionKind.Score,
-                  payload: !!v ? v.toString() : "",
-                })
-              // handleSearchQuery(ActionKind.Score, !!v ? v : "")
+            onChange={(_, v) =>
+              dispatch({
+                type: ActionKind.Score,
+                payload: !!v ? v.toString() : "",
+              })
             }
           />
         </div>
@@ -486,24 +490,27 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
       <div className="w-full flex items-center justify-center px-4 gap-3">
         <ButtonUI
           disabled={disabled}
-          type="button"
+          type="submit"
           endIcon={<ICONS.Search className="size-5" />}
           className="!bg-primary-dark hover:!bg-primary-dark/80 disabled:!bg-gray-200 w-full max-w-xs !text-base"
-          onClick={handleSearchQuery}
         >
           جستجو
         </ButtonUI>
         <ButtonUI
           disabled={disabled}
           type="button"
-          endIcon={<ICONS.Refresh className="size-5" />}
+          endIcon={
+            <ICONS.Refresh
+              className={cn("size-5", isPending && "animate-spin")}
+            />
+          }
           className="!bg-secondary-dark hover:!bg-secondary-dark/80 disabled:!bg-gray-200 w-full max-w-xs !text-base"
           onClick={handleReset}
         >
           بازنشانی
         </ButtonUI>
       </div>
-    </div>
+    </form>
   );
 };
 

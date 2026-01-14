@@ -6,7 +6,7 @@ import { CenterSettings } from "./centerSettings";
 import { DoctorSettings } from "./doctorSettings";
 import { PatientSettings } from "./patientSettings";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface UserSettingsProps {
   onClose: () => void;

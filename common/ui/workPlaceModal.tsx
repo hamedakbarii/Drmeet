@@ -19,11 +19,15 @@ import { AutocompleteCustom } from "./autoCompleteUI";
 import { ButtonUI } from "./buttonUI";
 
 import { ICustomAutoCompleteOptions } from "./autoCompleteUI";
-import { IUserLabelFa, User, UserLabelFa } from "@/constants/enums/user";
+import {
+  IUserLabelFa,
+  User,
+  UserLabelFa,
+  CenterOwnershipTypes,
+} from "@/constants/enums";
 import { WorkPlaceSchema } from "@/constants/schemas";
 import { IGetUserDetailResponse } from "../services/models/IGetUserDetailResponse";
 import { ICONS } from "@/constants/icons";
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
 
 interface WorkPlaceModalProps {
   redirect?: boolean;

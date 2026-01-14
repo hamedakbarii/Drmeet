@@ -1,11 +1,11 @@
 import { ForwardRefExoticComponent, RefAttributes } from "react";
-import { ICONS } from "./icons";
+import { ICONS } from "../icons";
 import {
   ExpertiseResponse,
   Gender,
   IAcademicDegree,
   IResGetDepartments,
-} from "./types";
+} from "../types";
 import { LucideProps } from "lucide-react";
 import { IGetBlogsResponse } from "@/modules/blogs/services/models/IGetBlogsResponse";
 

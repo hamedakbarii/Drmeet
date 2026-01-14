@@ -5,7 +5,7 @@ import { createContext, useContext, useState } from "react";
 import { getCenterDepartments } from "@/modules/dashboard/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { ICtxValue } from "./models";
 import { IGetCenterDepartmentsResponse } from "@/modules/dashboard/services/models/IGetCenterDepartmentsResponse";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";

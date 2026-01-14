@@ -7,7 +7,7 @@ import { LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatCurrency } from "@/lib/formatCurrency";
 
-import { DashboardQueryKeys } from "@/constants/queryKeys";
+import { DashboardQueryKeys } from "@/constants/keys";
 
 interface HealthReportCardProps {
   title: string;

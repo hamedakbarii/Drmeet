@@ -27,8 +27,8 @@ import { ISelectListParams } from "@/constants/types";
 import {
   ConsultationType,
   ConsultationTypeLabel,
-} from "@/constants/enums/consulationType";
-import { User } from "@/constants/enums/user";
+} from "@/constants/enums";
+import { User } from "@/constants/enums";
 
 interface EditConsultationProps {
   onClose: () => void;

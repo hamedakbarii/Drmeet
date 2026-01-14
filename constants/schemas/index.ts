@@ -632,13 +632,27 @@ const ParsizReserveTimeSchema = BaseFormSchema.extend({
   centerDoctorShiftRangeId: z.number().min(1).nullish(),
   requestTimes: z.array(z.string()).min(1).nullish(),
   requestDate: z.string().min(1).nullish(),
-  comment: z.string().max(200).nullable(),
+  comment: z.string().max(200).nullish(),
 });
 
 const DrMeetReserveTimeSchema = BaseFormSchema.extend({
   shiftId: z.number().min(1).nullish(),
   timeId: z.number().min(1).nullish(),
-  serviceId: z.number().min(1).nullish(),
+  service: z
+    .object({
+      id: z.number().min(1),
+      name: z.string().min(1),
+      price: z.number().min(1),
+    })
+    .nullish(),
+  bankId: z
+    .number({
+      message: "درگاه پرداخت را انتخاب کنید",
+    })
+    .min(1, {
+      message: "درگاه پرداخت را انتخاب کنید",
+    })
+    .nullish(),
   date: z.string().min(1).nullish(),
   description: z.string().max(200).nullable(),
 });
@@ -1032,6 +1046,16 @@ const CenterSettingsSchema = z.object({
   }),
 });
 
+const PaySchema = z.object({
+  bankId: z
+    .number({
+      message: "درگاه پرداخت را انتخاب کنید",
+    })
+    .min(1, {
+      message: "درگاه پرداخت را انتخاب کنید",
+    }),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1074,4 +1098,5 @@ export {
   AddLayoutItemSchema,
   PasswordManagementSchema,
   CenterSettingsSchema,
+  PaySchema,
 };

@@ -1,5 +1,4 @@
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
-import { User } from "@/constants/enums/user";
+import { CenterOwnershipTypes, User } from "@/constants/enums";
 import { IAuthResponse } from "@/modules/auth/services/models/IAuthResponse";
 
 export type IAppCookieStoreActions = {

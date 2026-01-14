@@ -6,7 +6,7 @@ import { getExpertises, getExpertiseById } from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { ICtxValue } from "./interface";
 import { IGetExpertiseByIdResponse } from "@/modules/dashboard/services/models/IGetExpertiseByIdResponse";
 import { IGetExpertisesResponse } from "@/modules/dashboard/services/models/IGetExpertisesResponse";

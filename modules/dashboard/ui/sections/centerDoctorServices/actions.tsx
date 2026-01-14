@@ -18,7 +18,7 @@ import { useCenterDoctorServicesCtx } from "../../context/centerDoctorServices";
 
 import { ICONS } from "@/constants/icons";
 import { AddCenterDoctorService } from "./addCenterDoctorService";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const Actions = () => {
   const params = useParams<{ doctorId: string }>();

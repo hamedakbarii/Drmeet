@@ -12,7 +12,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { useElectronicRecordCtx } from "../../context/electronic-record";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientDiseasesResponse } from "@/modules/dashboard/services/models/IGetPatientDiseasesResponse";
 

@@ -1,4 +1,4 @@
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import { IPagination } from "@/constants/types";
 
 export interface IGetCenterSupplementInsuranceContractsResponse {

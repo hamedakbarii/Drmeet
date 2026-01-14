@@ -5,12 +5,12 @@ import { toJalaliDate } from "@/lib/toJalaliDate";
 import { getDoctorVisitInfo } from "@/modules/dashboard/services";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
-
 import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
+
 import DoctorDepartmentsButton from "./doctorDepartmentsButton";
+import ServicesButton from "@/modules/doctors/ui/components/serviceButton";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
-import ServicesButton from "@/modules/doctors/ui/components/serviceButton";
 
 interface DoctorVisitInfoProps {
   centerId: number;

@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 
 import { DoctorsList, DoctorsListSkeleton } from "./components/doctorsList";
-import { OrderByType } from "@/constants/enums/orderByType";
-import { Suspense } from "react";
+
+import { OrderByType } from "@/constants/enums";
 
 export const DoctorsListSection = () => {
   return (

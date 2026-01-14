@@ -23,7 +23,7 @@ import { useCenterDoctorsCtx } from "../../context/centerDoctors";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AddDoctorToCenterSchema } from "@/constants/schemas";
 import { ISelectListParams } from "@/constants/types";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface AddDoctorToCenterProps {
   onClose: () => void;

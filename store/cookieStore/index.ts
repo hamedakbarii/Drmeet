@@ -4,7 +4,7 @@ import { createStore } from "zustand/vanilla";
 import { persist, createJSONStorage, StateStorage } from "zustand/middleware";
 import { getCookie, setCookie, removeCookie } from "typescript-cookie";
 
-import { AppStoreKey } from "@/constants/queryKeys";
+import { AppStoreKey } from "@/constants/keys";
 import { IAppCookieStoreState } from "./models/IAppCookieStoreState";
 import { IAppCookieStoreActions } from "./models/IAppCookieStoreActions";
 

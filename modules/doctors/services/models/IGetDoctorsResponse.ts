@@ -1,5 +1,5 @@
 import { IPagination } from "@/constants/types";
-import { IWorkTypeICONS } from "@/constants/enums/workTypes";
+import { IWorkTypeICONS } from "@/constants/enums";
 
 export interface IGetDoctorsResponse {
   list: IList[];
@@ -7,7 +7,7 @@ export interface IGetDoctorsResponse {
 }
 
 type IList = {
-  id:number;
+  id: number;
   fullName: string;
   picture?: string;
   expertise: string;

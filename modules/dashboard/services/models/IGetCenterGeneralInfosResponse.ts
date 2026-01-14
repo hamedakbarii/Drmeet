@@ -1,4 +1,4 @@
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export interface IGetCenterGeneralInfosResponse {
   userRoles: User[];

@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { formatCurrency } from "@/lib/formatCurrency";
 
 import { ICONS } from "@/constants/icons";
-import { DashboardQueryKeys } from "@/constants/queryKeys";
+import { DashboardQueryKeys } from "@/constants/keys";
 
 const queryValue = "تاریخچه ویزیت";
 

@@ -1,4 +1,4 @@
-import { ConsultationType } from "@/constants/enums/consulationType";
+import { ConsultationType } from "@/constants/enums";
 
 export interface ICreateDoctorConsultationBody {
   centerId: number;

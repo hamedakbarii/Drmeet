@@ -14,9 +14,9 @@ import { DialogUI } from "@/common/ui/dialogUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { AppointmentType } from "@/constants/enums/appointmentType";
+import { AppointmentType } from "@/constants/enums";
 import { CenterSettingsSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface CenterSettingsProps {
   onClose: () => void;

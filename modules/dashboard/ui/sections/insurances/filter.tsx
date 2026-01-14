@@ -3,7 +3,7 @@ import { getUserType } from "@/app/_actions/getUserType";
 import { CenterFilter } from "./center/centerFilter";
 import { AdminFilter } from "./admin/adminfilter";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const Filter = async () => {
   const userType = await getUserType();

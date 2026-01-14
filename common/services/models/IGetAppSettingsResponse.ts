@@ -1,4 +1,4 @@
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { FileUploadType } from "@/constants/enums";
 
 export interface IGetAppSettingsResponse {
   appVersion: string;

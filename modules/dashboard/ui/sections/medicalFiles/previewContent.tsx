@@ -6,7 +6,7 @@ import { DialogUI } from "@/common/ui/dialogUI";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
-import { FileExtention } from "@/constants/enums/fileExtention";
+import { FileExtention } from "@/constants/enums";
 import { ICONS } from "@/constants/icons";
 
 const BASE_URL =

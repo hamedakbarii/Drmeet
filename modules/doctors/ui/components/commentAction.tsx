@@ -16,7 +16,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { AddComment } from "../../../../common/ui/addComment";
 
 import { ICONS } from "@/constants/icons";
-import { doctorComments } from "@/constants/fakeData";
+import { doctorComments } from "@/constants/data";
 import { ShareButtonUI } from "@/common/ui/shareButtonUI";
 
 interface CommentActionProps {

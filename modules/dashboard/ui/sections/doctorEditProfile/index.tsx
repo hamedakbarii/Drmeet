@@ -15,7 +15,7 @@ import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { getCenters } from "@/common/services";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { FileUploadType } from "@/constants/enums";
 import { ISelectListParams } from "@/constants/types";
 
 export const DoctorEditProfileSection = () => {

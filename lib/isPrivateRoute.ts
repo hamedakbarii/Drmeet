@@ -1,4 +1,4 @@
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import Authorization from "@/constants/routes";
 
 export async function isPrivateRoute(

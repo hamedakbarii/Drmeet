@@ -1,12 +1,11 @@
 "use client";
 
 import { z } from "zod";
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FormControlLabel, Radio } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import toast from "react-hot-toast";
+import { ErrorMessage } from "@hookform/error-message";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import {
@@ -19,10 +18,13 @@ import { AccessControl } from "@/lib/accessControl";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { getBanksSelectList } from "@/common/services";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
-import { ICONS } from "@/constants/icons";
 import { MAX_DESCRIPTION_LENGTH, ReceiveTurnSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { ISelectListParams } from "@/constants/types";
 
 interface ConfirmationStageProps {
   doctorId: number;
@@ -40,92 +42,62 @@ enum PaymentMethod {
 type FromType = z.infer<typeof ReceiveTurnSchema>;
 
 export const ConfirmationStage = ({
-  doctorId,
-  useParsizTebShifts,
-  onComplete,
   handlePrevious,
 }: ConfirmationStageProps) => {
-  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
-  const router = useRouter();
   const {
     control,
-    handleSubmit,
     formState: { errors },
+    handleSubmit,
+    watch,
   } = useFormContext<FromType>();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
-    PaymentMethod.Cash
+    PaymentMethod.CreditCard
   );
+  const [bankOptions, setBankOptions] = useState<
+    ICustomAutoCompleteOptions<string, number>[]
+  >([]);
 
-  const { onSubmit } = useAbortableCall(
-    async (values: FromType, { signal }) => {
-      const { hasAccess, message } = AccessControl(
-        [User.Patient],
-        userInfo?.userRoles
-      );
-      if (!hasAccess) {
-        console.error(message);
-        return null;
+  const loadBankOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getBanksSelectList(
+      {
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      {
+        signal,
       }
-      if (!userInfo) return null;
+    );
+    if (!data) return;
 
-      if (useParsizTebShifts && "centerDoctorShiftRangeId" in values) {
-        const res = await createReserveTimeBasedOnParsizTebShiftTimes(
-          {
-            centerId: values.centerId,
-            doctorId,
-            patientId: userInfo.user.personalInfo.customId,
-            centerDoctorShiftRangeId: values.centerDoctorShiftRangeId!,
-            departmentId: values.departmentId ?? undefined,
-            requestDate: values.requestDate!,
-            requestTimes: values.requestTimes!,
-            comment: !!values.comment ? values.comment : undefined,
-          },
-          { signal }
-        );
-        if (!res) return null;
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id,
+    }));
 
-        return res.message;
-      }
-      if ("shiftId" in values) {
-        const res = await createReserveTime(
-          {
-            doctorShiftId: values.shiftId!,
-            centerId: values.centerId!,
-            doctorTimeId: values.timeId!,
-            doctorId,
-            patientId: userInfo.user.personalInfo.customId,
-            date: values.date!,
-            description: values.description ?? undefined,
-            serviceId: values.serviceId!,
-          },
-          { signal }
-        );
-        if (!res) return;
+    setBankOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
 
-        return res.message;
-      }
-    },
-    (message) => {
-      toast.success(message);
-      onComplete();
-      router.back();
-    },
-    (error) => console.log("ERROR_IN_CREATING_DOCTOR_SHIFT", error)
-  );
+    return data;
+  };
 
   // TODO: Get the user Wallet Balance
   const walletBalance = 1_524_340;
-  const admissionFee = 1_456_457;
+  const payAble = watch("service.price");
 
-  const isDisabled =
-    paymentMethod !== PaymentMethod.Cash &&
-    !(paymentMethod === PaymentMethod.Wallet && walletBalance >= admissionFee);
+  // const isDisabled = !(
+  //   paymentMethod === PaymentMethod.Wallet && walletBalance >= payAble
+  // );
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
       <div className="space-y-20 lg:w-4/6 py-5 px-3">
-        <div className="space-y-5 px-3">
+        {/* <div className="space-y-5 px-3">
           <h2 className="text-lg font-semibold">نحوه پرداخت</h2>
           <div className="flex flex-wrap justify-between">
             <FormControlLabel
@@ -164,35 +136,42 @@ export const ConfirmationStage = ({
               }
             />
           </div>
-        </div>
+        </div> */}
 
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
-          <div className="space-y-1">
-            <p>هزینه پرداختی</p>
+          <div className="space-y-1 flex gap-2">
+            <p>مبلغ قابل پرداخت:</p>
 
             <p className="font-semibold">
-              {`${admissionFee.toLocaleString("fa-IR")} ريال`}
+              {`${payAble.toLocaleString("fa-IR")} ريال`}
             </p>
           </div>
-
-          {paymentMethod === PaymentMethod.CreditCard ? (
-            <Link href={"/"}>
-              <ButtonUI
-                className="!text-base !px-4 !py-2"
-                endIcon={<ICONS.CreditCard />}
-              >
-                پرداخت اینترنتی
-              </ButtonUI>
-            </Link>
-          ) : (
-            <ButtonUI
-              disabled={true}
-              className="!text-base !px-4 !py-2"
-              endIcon={<ICONS.CreditCard />}
-            >
-              پرداخت اینترنتی
-            </ButtonUI>
-          )}
+          <div className="w-full max-w-xs space-y-1">
+            <Controller
+              control={control}
+              name="bankId"
+              render={({ field }) => (
+                <AutocompleteCustom
+                  fullWidth
+                  disabled={paymentMethod !== PaymentMethod.CreditCard}
+                  label="درگاه پرداخت"
+                  selectOption={bankOptions}
+                  value={
+                    bankOptions.find((o) => o.value === field.value) || null
+                  }
+                  onChange={(o) => field.onChange(o ? o.value : null)}
+                  onLoadMore={loadBankOptions}
+                />
+              )}
+            />
+            <ErrorMessage
+              errors={errors}
+              name="bankId"
+              render={({ message }) => (
+                <p className="text-rose-500 text-sm">{message}</p>
+              )}
+            />
+          </div>
         </div>
       </div>
 
@@ -235,13 +214,7 @@ export const ConfirmationStage = ({
         >
           برگشت
         </ButtonUI>
-        <ButtonUI
-          type="submit"
-          disabled={isDisabled}
-          className="!py-1"
-          color="secondary"
-          onClick={handleSubmit(onSubmit)}
-        >
+        <ButtonUI type="submit" className="!py-1" color="secondary">
           ثبت نوبت
         </ButtonUI>
       </div>

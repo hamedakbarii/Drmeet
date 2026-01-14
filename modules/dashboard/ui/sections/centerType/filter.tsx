@@ -7,11 +7,11 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { useCenterTypesCtx } from "../../context/centerType";
 
 import { ICONS } from "@/constants/icons";
-import { Status } from "@/constants/enums/status";
+import { Status } from "@/constants/enums";
 import {
   CenterOwnershipTypes,
   centerOwnershipTypeOptions,
-} from "@/constants/enums/centerOwnershipTypes";
+} from "@/constants/enums";
 
 const statusOptions = [
   {

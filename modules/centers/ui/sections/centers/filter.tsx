@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { doctorsFilters } from "@/constants/fakeData";
+import { doctorsFilters } from "@/constants/data";
 import { CenterFilterMobile } from "./centerFilterMobile";
 
 export const queryKey = "sortBy";

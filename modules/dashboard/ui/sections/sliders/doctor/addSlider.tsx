@@ -20,8 +20,8 @@ import { DatePickerUI } from "@/common/ui/datePickerUI";
 import { useDoctorSlidersCtx } from "../../../context/sliders";
 
 import { AddSliderSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums/user";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { User } from "@/constants/enums";
+import { FileUploadType } from "@/constants/enums";
 
 const today = utils("fa").getToday();
 

@@ -12,7 +12,7 @@ import { ICONS } from "@/constants/icons";
 import {
   PictureTypes,
   PictureTypesLabel,
-} from "@/constants/enums/pictureTypes";
+} from "@/constants/enums";
 import { Skeleton } from "@mui/material";
 
 type Item = {

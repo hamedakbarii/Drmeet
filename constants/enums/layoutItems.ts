@@ -100,3 +100,12 @@ const BlogLayoutItemLabelsFa: Record<BlogLayoutItems, string> = {
   [BlogLayoutItems.Blog]: "مقاله",
   [BlogLayoutItems.Comments]: "نظرات",
 } as const;
+
+export {
+  CenterLayoutItems,
+  DoctorLayoutItems,
+  BlogLayoutItems,
+  CenterLayoutItemLabels,
+  DoctorLayoutItemLabelsFa,
+  BlogLayoutItemLabelsFa,
+};

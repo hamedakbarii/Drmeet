@@ -5,7 +5,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { EditTariffByCenter } from "./editTariffByCenter";
 import { EditTariffByDoctor } from "./editTariffByDoctor";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 interface EditTariffProps {
   onClose: () => void;

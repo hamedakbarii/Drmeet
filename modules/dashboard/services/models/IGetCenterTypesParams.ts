@@ -1,4 +1,4 @@
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
+import { CenterOwnershipTypes } from "@/constants/enums";
 
 export interface IGetCenterTypesParams {
   Title?: string;

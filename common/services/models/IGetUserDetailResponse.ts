@@ -1,5 +1,4 @@
-import { CenterOwnershipTypes } from "@/constants/enums/centerOwnershipTypes";
-import { User } from "@/constants/enums/user";
+import { CenterOwnershipTypes, User } from "@/constants/enums";
 
 export type IPersonalInfo = {
   customId: number;

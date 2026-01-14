@@ -3,7 +3,7 @@ import { getUserType } from "@/app/_actions/getUserType";
 import { AdminTable } from "./adminTable";
 import { CenterTable } from "./centerTable";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 
 export const Table = async () => {
   const userType = await getUserType();

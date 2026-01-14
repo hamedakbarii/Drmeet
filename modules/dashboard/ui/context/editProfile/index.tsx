@@ -3,7 +3,7 @@
 import { createContext, useContext, useState } from "react";
 
 import { ICtxValue } from "./models";
-import { CenterProfile } from "@/constants/enums/centerProfile";
+import { CenterProfile } from "@/constants/enums";
 
 const EditCenterProfileCtx = createContext<ICtxValue | null>(null);
 

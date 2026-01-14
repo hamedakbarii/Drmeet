@@ -1,6 +1,6 @@
 import { ButtonUI } from "@/common/ui/buttonUI";
 
-import { fakeNotifications } from "@/constants/fakeData";
+import { fakeNotifications } from "@/constants/data";
 
 interface NotificationCardProps {
   notification: (typeof fakeNotifications)[number];

@@ -5,7 +5,7 @@ import { Actions as CenterActions } from "./center/actions";
 import { Table as DoctorTable } from "./doctor/table";
 import { Table as CenterTable } from "./center/table";
 
-import { User } from "@/constants/enums/user";
+import { User } from "@/constants/enums";
 import {
   CenterSlidersProvider,
   DoctorSlidersProvider,

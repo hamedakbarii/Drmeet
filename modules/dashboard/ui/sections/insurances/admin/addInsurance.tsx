@@ -18,8 +18,8 @@ import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { useAdminInsurancesCtx } from "../../../context/insurances/adminInsurancesCtx";
 
 import { AddInsuranceSchema } from "@/constants/schemas";
-import { Status } from "@/constants/enums/status";
-import { FileUploadType } from "@/constants/enums/fileUploadType";
+import { Status } from "@/constants/enums";
+import { FileUploadType } from "@/constants/enums";
 
 interface AddInsuranceProps {
   onClose: () => void;
