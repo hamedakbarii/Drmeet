@@ -13,6 +13,7 @@ interface CenterFeaturesProps {
   doctorId?: string;
   departmentId?: string;
   serviceId?: string;
+  reservedTimes: number[] | null;
 }
 
 const BASE_URL =
@@ -21,7 +22,7 @@ const BASE_URL =
 export const CenterFeatures = ({
   centerData,
   doctorId,
-  departmentId,
+  reservedTimes,
   serviceId,
 }: CenterFeaturesProps) => {
   const findDoctor = () => {
@@ -121,8 +122,8 @@ export const CenterFeatures = ({
           <DoctorVisitInfo
             centerId={centerData.center.id}
             selectedDoctor={findDoctor()}
-            departmentId={departmentId}
             serviceId={serviceId}
+            reservedTimes={reservedTimes}
           />
         </Suspense>
       )}

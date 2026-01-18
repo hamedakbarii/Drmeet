@@ -70,7 +70,7 @@ export const ReserveTime = ({
 
       const { message, data } = result;
       toast.success(message);
-      if (data) window.open(data.returnbUrl, "_blank", "popup");
+      if (data) window.open(data.returnUrl, "_blank", "popup");
       setShowPayModal(false);
     }
   );

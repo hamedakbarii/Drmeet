@@ -6,7 +6,7 @@ export interface IGetPatientReservedTimesResponse {
 }
 
 interface IList {
-  id: number;
+  appointmentId: number;
   centerId: number;
   centerName: string;
   doctorFullName: string;
@@ -14,5 +14,6 @@ interface IList {
   time: string;
   isVisited: boolean;
   transactionId: number | null;
+  bankId: number;
   isPaid: boolean;
 }

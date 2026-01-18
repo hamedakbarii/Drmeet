@@ -31,7 +31,10 @@ export const Table = () => {
   } = useReservedTimesCtx();
 
   const { isPending, onSubmit: handlePayment } = useAbortableCall(
-    async (values: { transactionId: number | null }, { signal }) => {
+    async (
+      values: { bankId: number; transactionId: number | null },
+      { signal }
+    ) => {
       const { hasAccess, message } = AccessControl(
         [User.Patient],
         userInfo?.userRoles
@@ -44,7 +47,13 @@ export const Table = () => {
 
       if (!values.transactionId) return;
 
-      const res = await getPaymentUrl(values.transactionId, { signal });
+      const res = await getPaymentUrl(
+        {
+          BankId: values.bankId,
+          TransactionId: values.transactionId,
+        },
+        { signal }
+      );
       if (!res) return null;
 
       return res;
@@ -71,13 +80,18 @@ export const Table = () => {
       render: (v: boolean, r) => (
         <TooltipUI title={v ? "پرداخت شده" : "پرداخت نشده"}>
           <ButtonUI
-            loading
+            loading={isPending}
             disabled={v}
             className={cn(
               "!w-fit lg:!h-fit !min-w-fit !bg-transparent !shadow-none",
               v ? "!text-green-600" : "!text-gray-600"
             )}
-            onClick={() => handlePayment({ transactionId: r.transactionId })}
+            onClick={() =>
+              handlePayment({
+                bankId: r.bankId,
+                transactionId: r.transactionId,
+              })
+            }
           >
             {isPending ? null : v ? (
               <ICONS.CircleCheck />
@@ -133,7 +147,7 @@ export const Table = () => {
 
   return (
     <MuiTable
-      rowKey="id"
+      rowKey="appointmentId"
       loading={isLoading}
       columns={columns}
       data={reservedTimes?.list || []}

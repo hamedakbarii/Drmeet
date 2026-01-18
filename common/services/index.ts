@@ -43,6 +43,8 @@ import { IGetCenterSlidersParams } from "./models/IGetCenterSlidersParams";
 import { IGetCenterSlidersResponse } from "./models/IGetCenterSlidersResponse";
 import { IGetBanksSelectListParams } from "./models/IGetBanksSelectListParams";
 import { IGetBanksSelectListResponse } from "./models/IGetBanksSelectListResponse";
+import { IGetPaymentUrlParams } from "./models/IGetPaymentUrlParams";
+import { IGetPaymentUrlResponse } from "./models/IGetPaymentUrlResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -601,13 +603,13 @@ const getBanksSelectList = async (
 };
 
 const getPaymentUrl = async (
-  paymentUrl: number,
+  params: IGetPaymentUrlParams,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetPaymentUrlResponse>>(
-      `Transactions/GetPayment/${paymentUrl}`,
-      config
+      `Payment/GetPaymentLink`,
+      { ...config, params }
     );
     if (!res) return;
 

@@ -3,18 +3,18 @@
 import { useState } from "react";
 
 import { getCenters } from "@/common/services";
+import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { DatePickerUI } from "@/common/ui/datePickerUI";
 
 import { useReservedTimesCtx } from "../../context/reservedTimes";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
-import { DatePickerUI } from "@/common/ui/datePickerUI";
 import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
-import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 export const Filter = () => {
   const {
@@ -96,6 +96,7 @@ export const Filter = () => {
       className="w-full flex flex-wrap md:flex-nowrap items-start gap-2 md:max-w-full lg:max-w-5/6 2xl:max-w-1/2"
     >
       <DatePickerUI
+        disabled={isLoading}
         fullWidth
         mode="range"
         value={date}

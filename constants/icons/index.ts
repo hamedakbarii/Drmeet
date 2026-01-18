@@ -105,6 +105,7 @@ import {
   FileArchive,
   Thermometer,
   Blocks,
+  CircleCheckBig
 } from "lucide-react";
 
 export const ICONS = {
@@ -214,4 +215,5 @@ export const ICONS = {
   ElectronicRecord: FileArchive,
   Disease: Thermometer,
   Customization: Blocks,
+  CircleCheck:CircleCheckBig
 };

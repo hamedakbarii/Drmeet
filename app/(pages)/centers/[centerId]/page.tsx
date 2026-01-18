@@ -65,7 +65,7 @@ export async function generateMetadata(
 
 const CenterPage = async ({ params, searchParams }: CenterPageProps) => {
   const { centerId } = await params;
-  const { doctorId, departmentId, serviceId } = await searchParams;
+  const { doctorId, serviceId } = await searchParams;
 
   const data = await getCenterById(+centerId);
 
@@ -77,12 +77,7 @@ const CenterPage = async ({ params, searchParams }: CenterPageProps) => {
     );
 
   return (
-    <CenterView
-      centerData={data}
-      doctorId={doctorId}
-      departmentId={departmentId}
-      serviceId={serviceId}
-    />
+    <CenterView centerData={data} doctorId={doctorId} serviceId={serviceId} />
   );
 };
 

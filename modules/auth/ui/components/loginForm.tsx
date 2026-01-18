@@ -24,7 +24,7 @@ import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 
 import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
-import { PatientTypes, User } from "@/constants/enums";
+import { PatientTypes } from "@/constants/enums";
 
 type LoginSchemaType = z.infer<ReturnType<typeof LoginSchema>>;
 
@@ -66,8 +66,6 @@ export const LoginForm = () => {
         {
           username: values.username,
           password: values.password,
-          typeOrigin: values.patientType,
-          userType: User.Center,
         },
         {
           signal,
@@ -183,32 +181,7 @@ export const LoginForm = () => {
           </Grid>
         )}
 
-        <Grid className="flex flex-col sm:flex-row justify-between sm:items-center !p-0">
-          <Controller
-            control={control}
-            name="patientType"
-            render={({ field }) => (
-              <FormControlLabel
-                className="!m-0 !p-0"
-                classes={{
-                  label: "!text-sm",
-                }}
-                control={
-                  <Checkbox
-                    size="small"
-                    checked={field.value === PatientTypes.ParsizTeb}
-                    onChange={(e, c) =>
-                      field.onChange(
-                        c ? PatientTypes.ParsizTeb : PatientTypes.DrMeet
-                      )
-                    }
-                  />
-                }
-                name="patientType"
-                label="ورود با اطلاعات پارسیزطب"
-              />
-            )}
-          />
+        <Grid className="flex flex-col sm:flex-row justify-end sm:items-center !p-0">
           <Link
             href="/forgotPassword"
             className="text-primary hover:underline inline-block text-sm"

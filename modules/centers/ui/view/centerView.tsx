@@ -7,7 +7,6 @@ import { IGetCenterByIdResponse } from "../../services/models/IGetCenterByIdResp
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
   doctorId?: string;
-  departmentId?: string;
   serviceId?: string;
 }
 
@@ -26,7 +25,6 @@ interface CenterViewProps {
 export const CenterView = ({
   centerData,
   doctorId,
-  departmentId,
   serviceId,
 }: CenterViewProps) => {
   // const CenterLayoutRegistry = {
@@ -74,7 +72,7 @@ export const CenterView = ({
           <CenterFeatures
             centerData={centerData}
             doctorId={doctorId}
-            departmentId={departmentId}
+            reservedTimes={null}
             serviceId={serviceId}
           />
         </section>

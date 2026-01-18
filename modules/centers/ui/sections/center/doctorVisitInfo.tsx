@@ -14,8 +14,8 @@ import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCe
 interface DoctorVisitInfoProps {
   centerId: number;
   selectedDoctor?: NonNullable<IGetCenterByIdResponse["centerDoctors"]>[number];
-  departmentId?: string;
   serviceId?: string;
+  reservedTimes: number[] | null;
 }
 
 const VISIT_INFO_DAYS_COUNT = 30;
@@ -26,6 +26,7 @@ export const DoctorVisitInfo = async ({
   centerId,
   selectedDoctor,
   serviceId,
+  reservedTimes,
 }: DoctorVisitInfoProps) => {
   if (!selectedDoctor) return null;
 
@@ -40,6 +41,9 @@ export const DoctorVisitInfo = async ({
   const appointmentDate = visitInfo
     ? toJalaliDate(visitInfo.appointment.nextAppointment || new Date())
     : null;
+
+  const isTimeReserved =
+    reservedTimes?.includes(visitInfo?.appointment.timeId || 0) || false;
 
   return (
     <div className="space-y-5">
@@ -98,7 +102,7 @@ export const DoctorVisitInfo = async ({
           <ReserveTime
             serviceId={+serviceId}
             isAppointmentAvailable={
-              visitInfo.appointment.isAppointmentAvailable
+              visitInfo.appointment.isAppointmentAvailable || !isTimeReserved
             }
             doctorId={+doctorId}
             centerId={centerId}
