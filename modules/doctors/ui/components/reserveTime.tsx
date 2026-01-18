@@ -10,6 +10,8 @@ import { createReserveTime } from "../../services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { UnAuthorized } from "@/common/ui/unAuthorized";
 import { PayModal } from "@/common/ui/payModal";
+import { useConfirm } from "@/common/ui/confirmUI";
+import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 
 interface ReserveTimeProps {
   isAppointmentAvailable: boolean;
@@ -31,6 +33,7 @@ export const ReserveTime = ({
   date,
 }: ReserveTimeProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const confirm = useConfirm();
 
   const [showLogInModal, setShowLogInModal] = useState(false);
   const [showPayModal, setShowPayModal] = useState(false);
@@ -60,12 +63,14 @@ export const ReserveTime = ({
       );
       if (!res) return null;
 
-      const { message } = res;
-
-      return message;
+      return res;
     },
-    (message) => {
+    (result) => {
+      if (!result) return;
+
+      const { message, data } = result;
       toast.success(message);
+      if (data) window.open(data.returnbUrl, "_blank", "popup");
       setShowPayModal(false);
     }
   );

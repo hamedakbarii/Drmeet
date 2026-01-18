@@ -600,6 +600,23 @@ const getBanksSelectList = async (
   }
 };
 
+const getPaymentUrl = async (
+  paymentUrl: number,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetPaymentUrlResponse>>(
+      `Transactions/GetPayment/${paymentUrl}`,
+      config
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BANKS_SELECT_LIST", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -628,4 +645,5 @@ export {
   editPassword,
   getCenterDoctorsSelectList,
   getBanksSelectList,
+  getPaymentUrl,
 };

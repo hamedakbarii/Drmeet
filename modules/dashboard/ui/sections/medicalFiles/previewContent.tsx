@@ -29,11 +29,11 @@ export const PreviewContent = () => {
 
   const isPDF = selectedRecord.fileExtension === FileExtention.PDF;
   const url = BASE_URL + selectedRecord.file;
-  const viewerUrl = isPDF
-    ? `https://docs.google.com/gview?url=${encodeURIComponent(
-        url
-      )}&embedded=true`
-    : url;
+  // const viewerUrl = isPDF
+  //   ? `https://docs.google.com/gview?url=${encodeURIComponent(
+  //       url
+  //     )}&embedded=true`
+  //   : url;
 
   return (
     <DialogUI open onClose={handleClose} maxWidth="sm" title="پیش نمایش">
@@ -49,7 +49,7 @@ export const PreviewContent = () => {
           <iframe
             className="size-full rounded-md border border-gray-200"
             title="PDF Preview"
-            src={viewerUrl}
+            src={url}
             onLoad={() => setIsLoading(false)}
           />
         ) : (

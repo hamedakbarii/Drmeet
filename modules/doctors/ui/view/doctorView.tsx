@@ -6,14 +6,12 @@ import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDo
 interface DoctorViewProps {
   doctor: IGetDoctorByIdResponse;
   centerId?: string;
-  departmentId?: string;
   serviceId?: string;
 }
 
 export const DoctorView = ({
   doctor,
   centerId,
-  departmentId,
   serviceId,
 }: DoctorViewProps) => {
   return (
@@ -22,7 +20,6 @@ export const DoctorView = ({
       <DoctorInfoSection
         doctor={doctor}
         centerId={centerId}
-        departmentId={departmentId}
         serviceId={serviceId}
       />
     </div>

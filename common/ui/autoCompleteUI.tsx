@@ -50,6 +50,9 @@ type ILoadMoreParams = {
   PageSize: number;
 };
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 export interface ICustomAutoCompleteProps<TApi, TOption>
   extends BaseTextFieldProps,
     IReactFormHookProps {
@@ -267,7 +270,11 @@ export const AutocompleteCustom = <
             >
               {option.picture && (
                 <div className="relative size-10 rounded-full">
-                  <Image fill src={option.picture} alt={option.label} />
+                  <Image
+                    fill
+                    src={BASE_URL + option.picture}
+                    alt={option.label}
+                  />
                 </div>
               )}
               {option.label}

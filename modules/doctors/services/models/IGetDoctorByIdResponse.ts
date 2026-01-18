@@ -25,6 +25,7 @@ export interface IGetDoctorByIdResponse {
   onlineVisit: IOnlineVisit[] | null;
   textConsultation: IConsultation | null;
   telephoneConsultation: IConsultation | null;
+  doctorReservedTimes: number[] | null;
   // degree: string | null;
 }
 
@@ -76,4 +77,9 @@ interface IOnlineVisit {
 interface IConsultation {
   isAvailable: boolean;
   price: number;
+}
+
+interface IReservedTime {
+  shiftId: number;
+  timeId: number;
 }

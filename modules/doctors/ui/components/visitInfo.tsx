@@ -6,7 +6,6 @@ import { MapUI } from "@/common/ui/map";
 
 import { SuggestDoctor } from "./suggestDoctor";
 import { DoctorResumeSection } from "../sections/doctorSections/doctorResumeSection";
-import DepartmentsButton from "./departmentsButton";
 import CentersButton from "./centersButton";
 import AppointmentInfo from "./appointmentInfo";
 
@@ -17,20 +16,14 @@ import { CenterOwnershipTypes } from "@/constants/enums";
 interface VisitInfoProps {
   doctor: IGetDoctorByIdResponse;
   centerId?: string;
-  departmentId?: string;
   serviceId?: string;
 }
 
 export const VisitInfo = async ({
   doctor,
   centerId,
-  departmentId,
   serviceId,
 }: VisitInfoProps) => {
-  const departments = doctor.centers.find(
-    (c) => c.id.toString() === centerId
-  )?.departments;
-
   return (
     <section className="col-span-1 h-full max-h-fit space-y-5 lg:space-y-10">
       <div className="space-y-5">
@@ -47,24 +40,12 @@ export const VisitInfo = async ({
         />
       </div>
 
-      {departments && departments.length > 0 && (
-        <div className="space-y-5">
-          <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
-            بخش
-          </h3>
-          <DepartmentsButton
-            activeDepartment={departmentId}
-            departments={departments}
-          />
-        </div>
-      )}
-
-      {centerId && departmentId && (
+      {centerId && (
         <AppointmentInfo
           doctorId={doctor.id}
           centerId={centerId}
-          departmentId={departmentId}
           serviceId={serviceId}
+          reservedTimes={doctor.doctorReservedTimes}
         />
       )}
 
@@ -158,7 +139,7 @@ export const VisitInfo = async ({
           </div>
         )) ||
         null}
-        
+
       <AuthCheck>
         <SuggestDoctor />
       </AuthCheck>

@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isPrivateRoute } from "./lib/isPrivateRoute";
 import { isAuthOnlyPublicRoute, isPublicRoute } from "./lib/isPublicRoute";
 
-import { AppStoreKey } from "./constants/keys/queryKeys";
+import { AppStoreKey } from "./constants/keys";
 import { IAppCookieStoreState } from "./store/cookieStore/models/IAppCookieStoreState";
 
 export async function middleware(request: NextRequest) {

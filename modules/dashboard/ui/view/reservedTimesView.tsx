@@ -1,13 +1,11 @@
 import { ReservedTimesProvider } from "../context/reservedTimes";
-import { ReservedTimes } from "../sections/reservedTimes";
-import { Filter } from "../sections/reservedTimes/filter";
+import { ReservedTimesSection } from "../sections/reservedTimes";
 
 export const ReservedTimesView = () => {
   return (
-    <main className="h-5/6 space-y-1 py-2">
+    <main className="h-5/6">
       <ReservedTimesProvider>
-        <Filter />
-        <ReservedTimes />
+        <ReservedTimesSection />
       </ReservedTimesProvider>
     </main>
   );

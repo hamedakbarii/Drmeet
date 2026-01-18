@@ -7,7 +7,6 @@ import { getDoctorVisitInfo } from "@/modules/dashboard/services";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
 
-import DoctorDepartmentsButton from "./doctorDepartmentsButton";
 import ServicesButton from "@/modules/doctors/ui/components/serviceButton";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
@@ -26,51 +25,15 @@ const BASE_URL =
 export const DoctorVisitInfo = async ({
   centerId,
   selectedDoctor,
-  departmentId,
   serviceId,
 }: DoctorVisitInfoProps) => {
   if (!selectedDoctor) return null;
 
   const { id: doctorId, fullName, picture, departmentsInfo } = selectedDoctor;
 
-  if (!departmentId)
-    return (
-      <div className="space-y-5">
-        <div className="space-y-5">
-          <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
-            بخش
-          </h3>
-          <DoctorDepartmentsButton
-            activeDepartment={departmentId}
-            departments={departmentsInfo}
-          />
-        </div>
-        <div className="relative w-full flex flex-1 justify-center items-center gap-3 border border-gray-200 rounded-sm p-2">
-          <p className="text-sm absolute -right-12 top-1/2 -translate-1/2">
-            پزشک انتخاب شده :
-          </p>
-          <Link
-            prefetch={false}
-            href={`/doctors/${doctorId}`}
-            className="flex items-center justify-center gap-2 group"
-          >
-            <div className="relative size-10 rounded-full overflow-hidden">
-              <Image
-                src={picture ? BASE_URL + picture : "/images/noProfile.png"}
-                alt={fullName}
-                fill
-              />
-            </div>
-            <p className="group-hover:underline">{`دکتر ${fullName}`}</p>
-          </Link>
-        </div>
-      </div>
-    );
-
   const visitInfo = await getDoctorVisitInfo({
     CenterId: centerId,
     DoctorId: doctorId,
-    DepartmentId: +departmentId,
     NextDay: VISIT_INFO_DAYS_COUNT,
   });
 
@@ -80,16 +43,6 @@ export const DoctorVisitInfo = async ({
 
   return (
     <div className="space-y-5">
-      <div className="space-y-5">
-        <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
-          بخش
-        </h3>
-        <DoctorDepartmentsButton
-          activeDepartment={departmentId}
-          departments={departmentsInfo}
-        />
-      </div>
-
       {visitInfo && (
         <div className="space-y-5">
           <h3 className="text-lg lg:text-base text-slate-700 font-semibold text-center">
