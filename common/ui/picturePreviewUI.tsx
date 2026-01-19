@@ -75,7 +75,7 @@ export const PicturePreviewUI = ({
         <div className="relative w-10/12 h-3/12 sm:h-5/12 md:h-7/12 lg:h-11/12">
           <Image
             fill
-            src={"data:image/png;base64," + currentPicture.picture}
+            src={BASE_URL + currentPicture.picture}
             alt="currentPic"
             className="object-contain"
           />

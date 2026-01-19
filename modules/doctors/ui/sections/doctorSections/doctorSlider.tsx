@@ -13,6 +13,9 @@ interface DoctorSliderSectionProps {
   doctor: IGetDoctorByIdResponse;
 }
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
 const responsive = {
   superLargeDesktop: {
     breakpoint: { max: 4000, min: 3000 },
@@ -52,7 +55,7 @@ export const DoctorSliderSection = async ({
 
   const doctorSlidesArray = doctorSliders.list.map((item) => ({
     id: item.id,
-    src: "data:image/png;base64," + item.imagePath,
+    src: BASE_URL + item.imagePath,
     alt: item.imagePath,
   }));
 
