@@ -15,9 +15,6 @@ interface CenterSliderSectionProps {
   sliders: IGetCenterByIdResponse["centerSliders"] | null;
 }
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
-
 const responsive = {
   superLargeDesktop: {
     breakpoint: { max: 4000, min: 3000 },
@@ -46,7 +43,7 @@ export const CenterSliderSection = ({
 
   const centerSliders = sliders.map((item, index) => ({
     id: index,
-    src: BASE_URL + item.imagePath,
+    src: "data:image/png;base64," + item.imagePath,
     alt: item.title,
   }));
   return (
