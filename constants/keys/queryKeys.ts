@@ -1,12 +1,16 @@
 const DashboardQueryKeys = {
   summaryCards: "tab",
 };
-
 const MyReservationQueryKeys = {
   from: "from",
   upTo: "upTo",
 };
+const AppStoreKey = "appStore";
+const ReceiveTurnDataKey = "receiveTurnData";
 
-const AppStoreKey = "appStore"
-
-export { DashboardQueryKeys, MyReservationQueryKeys,AppStoreKey };
+export {
+  DashboardQueryKeys,
+  MyReservationQueryKeys,
+  AppStoreKey,
+  ReceiveTurnDataKey,
+};

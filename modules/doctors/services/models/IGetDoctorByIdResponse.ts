@@ -25,7 +25,6 @@ export interface IGetDoctorByIdResponse {
   onlineVisit: IOnlineVisit[] | null;
   textConsultation: IConsultation | null;
   telephoneConsultation: IConsultation | null;
-  doctorReservedTimes: number[] | null;
   // degree: string | null;
 }
 

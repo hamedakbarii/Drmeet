@@ -609,7 +609,14 @@ const getPaymentUrl = async (
   try {
     const res = await customAxios.get<IResBase<IGetPaymentUrlResponse>>(
       `Payment/GetPaymentLink`,
-      { ...config, params }
+      {
+        ...config,
+        params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
     );
     if (!res) return;
 

@@ -622,45 +622,47 @@ const EditSliderSchema = z.object({
   expireDate: z.custom<DayValue>().optional(),
 });
 
-const BaseFormSchema = z.object({
+const ParsizTebReceiveTurnSchema = z.object({
+  centerDoctorShiftRangeId: z.number().min(1),
   centerId: z.number().min(1),
-  departmentId: z.number().optional(),
-});
-
-// TODO: Return schema based of useParsizTebShift attr
-const ParsizReserveTimeSchema = BaseFormSchema.extend({
-  centerDoctorShiftRangeId: z.number().min(1).nullish(),
-  requestTimes: z.array(z.string()).min(1).nullish(),
-  requestDate: z.string().min(1).nullish(),
-  comment: z.string().max(200).nullish(),
-});
-
-const DrMeetReserveTimeSchema = BaseFormSchema.extend({
-  shiftId: z.number().min(1).nullish(),
-  timeId: z.number().min(1).nullish(),
-  service: z
-    .object({
-      id: z.number().min(1),
-      name: z.string().min(1),
-      price: z.number().min(1),
-    })
-    .nullish(),
+  departmentId: z.number().min(1),
+  requestTimes: z.array(z.string()).min(1),
+  requestDate: z.string().min(1),
+  service: z.object({
+    id: z.number().min(1),
+    name: z.string().min(1),
+    price: z.number().min(1),
+  }),
   bankId: z
     .number({
       message: "درگاه پرداخت را انتخاب کنید",
     })
     .min(1, {
       message: "درگاه پرداخت را انتخاب کنید",
+    }),
+  comment: z.string().max(200),
+});
+
+const DrMeetReceiveTurnSchema = z.object({
+  shiftId: z.number().min(1),
+  timeId: z.number().min(1),
+  centerId: z.number().min(1),
+  service: z.object({
+    id: z.number().min(1),
+    name: z.string().min(1),
+    price: z.number().min(1),
+  }),
+  bankId: z
+    .number({
+      message: "درگاه پرداخت را انتخاب کنید",
     })
-    .nullish(),
-  date: z.string().min(1).nullish(),
+    .min(1, {
+      message: "درگاه پرداخت را انتخاب کنید",
+    }),
+  date: z.string().min(1),
   description: z.string().max(200).nullable(),
 });
 
-const ReceiveTurnSchema = z.union([
-  ParsizReserveTimeSchema,
-  DrMeetReserveTimeSchema,
-]);
 
 const AddCenterServiceByAdminSchema = z.object({
   name: z
@@ -1066,9 +1068,8 @@ export {
   RegisterSchema,
   EditPatientProfileSchema,
   ReserveAppointmentSchema,
-  ParsizReserveTimeSchema,
-  DrMeetReserveTimeSchema,
-  ReceiveTurnSchema,
+  ParsizTebReceiveTurnSchema,
+  DrMeetReceiveTurnSchema,
   ReserveTimeSchema,
   AddShiftSchema,
   AddBlogSchema,

@@ -24,6 +24,7 @@ class Authorization implements IAuthorization {
     "/doctors/*",
     "/blogs/*",
     "/centers/*",
+    "/receive-turn/*",
   ];
 
   
@@ -251,7 +252,6 @@ class Authorization implements IAuthorization {
           "/dashboard/provinces/*",
           "/dashboard/cities/*",
           "/dashboard/customization/*",
-          "/receive-turn/*",
         ];
         privateRoutes.push(...adminRoutes);
         break;
@@ -268,7 +268,6 @@ class Authorization implements IAuthorization {
           "/dashboard/edit-profile/*",
           "/dashboard/customization/*",
           "/dashboard/sliders/*",
-          "/receive-turn/*",
           "/dashboard/qa/*",
         ];
 
@@ -287,7 +286,6 @@ class Authorization implements IAuthorization {
           "/dashboard/reception-records/*",
           "/dashboard/reserved-times/*",
           "/dashboard/electronic-record/*",
-          "/receive-turn/*",
         ];
         privateRoutes.push(...patientRoutes);
         break;
@@ -299,7 +297,6 @@ class Authorization implements IAuthorization {
           "/dashboard/edit-profile/*",
           "/dashboard/blogs/*",
           "/dashboard/sliders/*",
-          "/receive-turn/*",
         ];
         privateRoutes.push(...doctorRoutes);
         break;

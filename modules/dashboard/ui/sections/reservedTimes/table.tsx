@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 import { ToShamsiDate, twoDigitTime } from "@/lib/dateTimeHelper";
 import { cn } from "@/lib/cn";
@@ -21,16 +21,21 @@ import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientReservedTimesResponse } from "@/modules/dashboard/services/models/IGetPatientReservedTimesResponse";
 import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums";
+import { useConfirm } from "@/common/ui/confirmUI";
+
+type ItemType = IGetPatientReservedTimesResponse["list"][number];
 
 export const Table = () => {
+  const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { isLoading, reservedTimes, pageNumber },
     actions: { setPageNumber },
     handlers: { getReservedTimes },
   } = useReservedTimesCtx();
+  const confirm = useConfirm();
 
-  const { isPending, onSubmit: handlePayment } = useAbortableCall(
+  const { isPending, onSubmit: onPay } = useAbortableCall(
     async (
       values: { bankId: number; transactionId: number | null },
       { signal }
@@ -56,22 +61,39 @@ export const Table = () => {
       );
       if (!res) return null;
 
-      return res;
+      return res.data;
     },
     (result) => {
       if (!result) return;
 
-      const { message, data } = result;
-      toast.success(message);
-      if (data) window.open(data.returnUrl, "_blank", "popup");
+      const { returnUrl } = result;
+      router.push(returnUrl);
     }
   );
+
+  const handlePayment = async (appointment: ItemType) => {
+    if (appointment.isPaid) return;
+
+    await confirm({
+      description: `برای ثبت نهائی رزرو مبلغ ${(100_516).toLocaleString(
+        "fa-IR"
+      )} ريال باید پرداخت شود. ادامه میدهید؟`,
+      submitLabel: "بله",
+      cancelLabel: "خیر",
+      canRollBack: true,
+    }).then(() => {
+      onPay({
+        bankId: appointment.bankId,
+        transactionId: appointment.transactionId,
+      });
+    });
+  };
 
   useEffect(() => {
     getReservedTimes();
   }, [pageNumber]);
 
-  const columns: IColumn<IGetPatientReservedTimesResponse["list"][number]>[] = [
+  const columns: IColumn<ItemType>[] = [
     {
       title: "وضعیت پرداخت",
       key: "isPaid",
@@ -81,17 +103,11 @@ export const Table = () => {
         <TooltipUI title={v ? "پرداخت شده" : "پرداخت نشده"}>
           <ButtonUI
             loading={isPending}
-            disabled={v}
             className={cn(
               "!w-fit lg:!h-fit !min-w-fit !bg-transparent !shadow-none",
               v ? "!text-green-600" : "!text-gray-600"
             )}
-            onClick={() =>
-              handlePayment({
-                bankId: r.bankId,
-                transactionId: r.transactionId,
-              })
-            }
+            onClick={() => handlePayment(r)}
           >
             {isPending ? null : v ? (
               <ICONS.CircleCheck />

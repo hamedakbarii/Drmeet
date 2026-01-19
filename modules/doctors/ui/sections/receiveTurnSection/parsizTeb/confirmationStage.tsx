@@ -1,0 +1,205 @@
+"use client";
+
+import { useState } from "react";
+import { Controller, useFormContext } from "react-hook-form";
+import { ErrorMessage } from "@hookform/error-message";
+
+import { toPersianDigits } from "@/lib/dateTimeHelper";
+
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { getBanksSelectList } from "@/common/services";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+
+import { MAX_DESCRIPTION_LENGTH } from "@/constants/schemas";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { ISelectListParams } from "@/constants/types";
+import { FromType } from ".";
+
+interface ConfirmationStageProps {
+  onPrevious: () => void;
+}
+
+enum PaymentMethod {
+  CreditCard,
+  Wallet,
+  Cash,
+}
+
+export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
+  const {
+    control,
+    formState: { errors },
+    watch,
+  } = useFormContext<FromType>();
+
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
+    PaymentMethod.CreditCard
+  );
+  const [bankOptions, setBankOptions] = useState<
+    ICustomAutoCompleteOptions<string, number>[]
+  >([]);
+
+  const loadBankOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getBanksSelectList(
+      {
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      {
+        signal,
+      }
+    );
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id,
+    }));
+
+    setBankOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
+  // TODO: Get the user Wallet Balance
+  const walletBalance = 1_524_340;
+  const payAble = watch("service.price");
+
+  // const isDisabled = !(
+  //   paymentMethod === PaymentMethod.Wallet && walletBalance >= payAble
+  // );
+
+  return (
+    <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
+      <div className="space-y-20 lg:w-4/6 py-5 px-3">
+        {/* <div className="space-y-5 px-3">
+          <h2 className="text-lg font-semibold">نحوه پرداخت</h2>
+          <div className="flex flex-wrap justify-between">
+            <FormControlLabel
+              label="کارت به کارت"
+              control={
+                <Radio
+                  color="secondary"
+                  size="small"
+                  checked={paymentMethod === PaymentMethod.CreditCard}
+                  onChange={() => setPaymentMethod(PaymentMethod.CreditCard)}
+                />
+              }
+            />
+            <FormControlLabel
+              label={`کیف پول (موجودی: ${walletBalance.toLocaleString(
+                "fa-IR"
+              )} ريال)`}
+              control={
+                <Radio
+                  color="secondary"
+                  size="small"
+                  checked={paymentMethod === PaymentMethod.Wallet}
+                  onChange={() => setPaymentMethod(PaymentMethod.Wallet)}
+                />
+              }
+            />
+            <FormControlLabel
+              label="نقد (حضوری در مطب)"
+              control={
+                <Radio
+                  color="secondary"
+                  size="small"
+                  checked={paymentMethod === PaymentMethod.Cash}
+                  onChange={() => setPaymentMethod(PaymentMethod.Cash)}
+                />
+              }
+            />
+          </div>
+        </div> */}
+
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
+          <div className="space-y-1 flex gap-2">
+            <p>مبلغ قابل پرداخت:</p>
+
+            <p className="font-semibold">
+              {`${payAble.toLocaleString("fa-IR")} ريال`}
+            </p>
+          </div>
+          <div className="w-full max-w-xs space-y-1">
+            <Controller
+              control={control}
+              name="bankId"
+              render={({ field }) => (
+                <AutocompleteCustom
+                  fullWidth
+                  disabled={paymentMethod !== PaymentMethod.CreditCard}
+                  label="درگاه پرداخت"
+                  selectOption={bankOptions}
+                  value={
+                    bankOptions.find((o) => o.value === field.value) || null
+                  }
+                  onChange={(o) => field.onChange(o ? o.value : null)}
+                  onLoadMore={loadBankOptions}
+                />
+              )}
+            />
+            <ErrorMessage
+              errors={errors}
+              name="bankId"
+              render={({ message }) => (
+                <p className="text-rose-500 text-sm">{message}</p>
+              )}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="w-full lg:w-5/6">
+        <Controller
+          control={control}
+          name="comment"
+          render={({ field }) => (
+            <div className="relative">
+              <TextFieldUI
+                {...field}
+                fullWidth
+                label="توضیحات"
+                multiline
+                minRows={5}
+                value={field.value || ""}
+                onChange={(v) => {
+                  if (v.length <= MAX_DESCRIPTION_LENGTH)
+                    return field.onChange(v);
+
+                  return field.onChange(v.slice(0, MAX_DESCRIPTION_LENGTH));
+                }}
+              />
+              <p className="absolute -bottom-2 left-1.5 cursor-default bg-white shadow-sm px-2 py-1 border border-gray-300 rounded-sm text-xs">
+                {`${toPersianDigits(
+                  MAX_DESCRIPTION_LENGTH
+                )} / ${toPersianDigits((field.value || "").length)}`}
+              </p>
+            </div>
+          )}
+        />
+      </div>
+
+      <div className="absolute bottom-0 left-2 flex items-center gap-2.5">
+        <ButtonUI
+          type="button"
+          className="!py-1"
+          color="secondary"
+          onClick={onPrevious}
+        >
+          برگشت
+        </ButtonUI>
+        <ButtonUI type="submit" className="!py-1" color="secondary">
+          ثبت نوبت
+        </ButtonUI>
+      </div>
+    </div>
+  );
+};

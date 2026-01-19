@@ -7,11 +7,15 @@ import {
   ReactNode,
   useCallback,
 } from "react";
+
 import { DialogUI } from "./dialogUI";
 import { ButtonUI } from "./buttonUI";
 
 interface ConfirmOptions {
   description: string;
+  submitLabel?: string;
+  cancelLabel?: string;
+  canRollBack?: boolean;
 }
 
 interface ConfirmContextType {
@@ -24,21 +28,29 @@ export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
   const [state, setState] = useState<{
     open: boolean;
     description: string;
+    submitLabel?: string;
+    cancelLabel?: string;
+    canRollBack?: boolean;
     resolve?: () => void;
     reject?: () => void;
   }>({
     open: false,
+    submitLabel: "تائید",
+    cancelLabel: "لغو",
     description: "",
   });
 
   const confirm = useCallback((options: ConfirmOptions) => {
     return new Promise<void>((resolve, reject) => {
-      setState({
+      setState((prev) => ({
         open: true,
+        submitLabel: options.submitLabel ?? prev.submitLabel,
+        cancelLabel: options.cancelLabel ?? prev.cancelLabel,
         description: options.description,
+        canRollBack: options.canRollBack ?? prev.canRollBack,
         resolve,
         reject,
-      });
+      }));
     });
   }, []);
 
@@ -58,22 +70,23 @@ export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
       <DialogUI open={state.open} onClose={handleClose} maxWidth="sm">
         <div className="space-y-10 px-2 py-5 pb-3">
           <p className="text-lg lg:text-base text-justify">
-            {state.description} (این عملیات غیرقابل بازگشت)
+            {state.description}{" "}
+            {!state.canRollBack ? "(این عملیات غیرقابل بازگشت)" : ""}
           </p>
-          <div className="flex flex-1 gap-2">
+          <div className="flex flex-1 gap-2 justify-center">
             <ButtonUI
               color="success"
               onClick={handleConfirm}
               className="!text-base !px-6"
             >
-              تائید
+              {state.submitLabel}
             </ButtonUI>
             <ButtonUI
               color="error"
               onClick={handleClose}
               className="!text-base !px-6"
             >
-              لغو
+              {state.cancelLabel}
             </ButtonUI>
           </div>
         </div>

@@ -45,7 +45,6 @@ export const VisitInfo = async ({
           doctorId={doctor.id}
           centerId={centerId}
           serviceId={serviceId}
-          reservedTimes={doctor.doctorReservedTimes}
         />
       )}
 

@@ -6,5 +6,6 @@ export interface ICreateReserveTimeBasedOnParsizTebShiftTimesBody {
   centerId: number;
   requestTimes: string[];
   requestDate: string;
+  serviceId: number;
   comment?: string;
 }

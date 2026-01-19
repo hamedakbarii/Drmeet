@@ -47,7 +47,7 @@ const DoctorsList = ({ searchParams }: DoctorsListProps) => {
   } = searchParams;
   const [doctors, setDoctors] = useState<IGetDoctorsResponse | null>(null);
 
-  const { isPending, onSubmit: getDoctorsData } = useAbortableCall<void>(
+  const { isPending, onSubmit: getDoctorsData } = useAbortableCall(
     async ({ signal }) => {
       const data = await getDoctors(
         {
@@ -68,9 +68,12 @@ const DoctorsList = ({ searchParams }: DoctorsListProps) => {
         },
         { signal }
       );
-      if (!data) return;
+      if (!data) return null;
 
-      setDoctors(data);
+      return data;
+    },
+    (result) => {
+      setDoctors(result);
     }
   );
 

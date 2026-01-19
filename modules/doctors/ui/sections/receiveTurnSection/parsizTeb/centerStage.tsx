@@ -17,12 +17,12 @@ import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDo
 import { ICONS } from "@/constants/icons";
 import { CenterOwnershipTypes } from "@/constants/enums";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
-import { FromType } from ".";
+import { FromType, initService } from ".";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
-  useParsizTebShifts: boolean;
   onNext: () => void;
+  onCenterChange: (centerId: number) => void;
 }
 
 const BASE_URL =
@@ -32,8 +32,8 @@ type IService = IGetDoctorVisitInfoResponse["services"][number];
 
 export const CenterStage = ({
   doctor,
-  useParsizTebShifts,
   onNext,
+  onCenterChange,
 }: CenterStageProps) => {
   const router = useRouter();
   const { setValue, watch } = useFormContext<FromType>();
@@ -53,9 +53,13 @@ export const CenterStage = ({
   const handleClickCenter = async (id: number) => {
     setValue("departmentId", 0);
     setDepartments([]);
-    if (id === centerId) return setValue("centerId", 0);
+    if (id === centerId) {
+      onCenterChange(0);
+      return setValue("centerId", 0);
+    }
 
     await revalidateCenterSetttings(id);
+    onCenterChange(id);
     return setValue("centerId", id);
   };
 
@@ -66,7 +70,7 @@ export const CenterStage = ({
   };
 
   const handleClickService = (s: IService) => {
-    if (s.id === service?.id) return setValue("service", null);
+    if (s.id === service?.id) return setValue("service", initService);
 
     return setValue("service", s);
   };
@@ -85,9 +89,6 @@ export const CenterStage = ({
       selectedCenter.centerType === CenterOwnershipTypes.PrivateOffice
     );
 
-    if (!useParsizTebShifts)
-      return setDepartments(selectedCenter.departments || []);
-
     const data = await getParsizTebCenterDepartments({
       CenterId: centerId,
     });
@@ -104,7 +105,7 @@ export const CenterStage = ({
   const loadDoctorServices = async () => {
     if (!centerId || !departmentId) {
       setServices(null);
-      setValue("service", null);
+      setValue("service", initService);
 
       return null;
     }
@@ -130,9 +131,9 @@ export const CenterStage = ({
 
   const isDisabled =
     !centerId ||
-    (useParsizTebShifts && !departmentId) ||
+    !departmentId ||
     (!isPrivateClinic && !departmentId) ||
-    (!useParsizTebShifts && !service);
+    !service;
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
@@ -226,44 +227,40 @@ export const CenterStage = ({
             </p>
           )}
         </div>
-        {!useParsizTebShifts && (
-          <>
-            <Divider className="text-gray-600">
-              <p>خدمت</p>
-            </Divider>
+        <Divider className="text-gray-600">
+          <p>خدمت</p>
+        </Divider>
 
-            <div className="space-y-2 h-28 overflow-y-auto p-2">
-              {services ? (
-                services.length > 0 ? (
-                  services.map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      className={cn(
-                        "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
-                        service?.id === s.id &&
-                          "bg-secondary hover:bg-secondary text-gray-50"
-                      )}
-                      onClick={() => handleClickService(s)}
-                    >
-                      {`${s.name} (مبلغ: ${(s.price || 0).toLocaleString(
-                        "fa-IR"
-                      )} ريال )`}
-                    </button>
-                  ))
-                ) : (
-                  <p className="w-full text-center p-2 text-gray-600">
-                    پزشک خدمتی ندارد
-                  </p>
-                )
-              ) : (
-                <p className="w-full text-center p-2 text-gray-600">
-                  ابتدا مرکز را انتخاب کنید
-                </p>
-              )}
-            </div>
-          </>
-        )}
+        <div className="space-y-2 h-28 overflow-y-auto p-2">
+          {services ? (
+            services.length > 0 ? (
+              services.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className={cn(
+                    "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
+                    service?.id === s.id &&
+                      "bg-secondary hover:bg-secondary text-gray-50"
+                  )}
+                  onClick={() => handleClickService(s)}
+                >
+                  {`${s.name} (مبلغ: ${(s.price || 0).toLocaleString(
+                    "fa-IR"
+                  )} ريال )`}
+                </button>
+              ))
+            ) : (
+              <p className="w-full text-center p-2 text-gray-600">
+                پزشک خدمتی ندارد
+              </p>
+            )
+          ) : (
+            <p className="w-full text-center p-2 text-gray-600">
+              ابتدا مرکز را انتخاب کنید
+            </p>
+          )}
+        </div>
       </div>
 
       <ButtonUI

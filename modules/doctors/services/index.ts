@@ -20,6 +20,8 @@ import { IGetParsizTebDoctorShiftTimesParams } from "./models/IGetParsizTebDocto
 import { IGetParsizTebDoctorShiftTimesResponse } from "./models/IGetParsizTebDoctorShiftTimesResponse";
 import { ICreateReserveTimeBasedOnParsizTebShiftTimesBody } from "./models/ICreateReserveTimeBasedOnParsizTebShiftTimesBody";
 import { ICreateReserveTimeResponse } from "./models/ICreateReserveTimeResponse";
+import { IGetDoctorReservedTimesParams } from "./models/IGetDoctorReservedTimesParams";
+import { ICreateReserveTimeBasedOnParsizTebShiftTimesResponse } from "./models/ICreateReserveTimeBasedOnParsizTebShiftTimesResponse";
 
 const getDoctors = async (
   params: IGetDoctorsParams,
@@ -80,7 +82,8 @@ const getDoctorsSelectList = async (
 const getDoctorById = async (id: number, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorByIdResponse>>(
-      `doctor/${id}/Profile`
+      `doctor/${id}/Profile?id=${id}`,
+      config
     );
     if (!res || !res.data) return;
 
@@ -245,17 +248,15 @@ const createReserveTimeBasedOnParsizTebShiftTimes = async (
   config?: AxiosRequestConfig<any>
 ) => {
   try {
-    const res = await customAxios.post<IResBase<null>>(
-      "Appointment/CreateReserveTime",
-      body,
-      {
-        ...config,
-        headers: {
-          ...config?.headers,
-          requiresAuth: true,
-        },
-      }
-    );
+    const res = await customAxios.post<
+      IResBase<ICreateReserveTimeBasedOnParsizTebShiftTimesResponse>
+    >("Appointment/CreateReserveTime", body, {
+      ...config,
+      headers: {
+        ...config?.headers,
+        requiresAuth: true,
+      },
+    });
     if (!res) return;
 
     return res.data;
@@ -263,6 +264,32 @@ const createReserveTimeBasedOnParsizTebShiftTimes = async (
     console.log(
       "ERROR_IN_CREATING_RESERVE_TIME_BASED_ON_PARSIZ_TEB_SHIFT_TIMES"
     );
+  }
+};
+
+const getDoctorReservedTimes = async (
+  params: IGetDoctorReservedTimesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<number[]>>(
+      "patient/GetDoctorReservedTimesByPatient",
+      {
+        ...config,
+        params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return null;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_RESERVED_TIMES", error);
   }
 };
 
@@ -280,4 +307,5 @@ export {
   getParsizTebCenterDepartments,
   getParsizTebDoctorShiftTimes,
   createReserveTimeBasedOnParsizTebShiftTimes,
+  getDoctorReservedTimes,
 };

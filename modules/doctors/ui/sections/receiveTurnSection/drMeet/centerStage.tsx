@@ -1,0 +1,204 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { Divider } from "@mui/material";
+import { useRouter } from "next/navigation";
+import { useFormContext } from "react-hook-form";
+
+import { getDoctorVisitInfo } from "@/modules/dashboard/services";
+import { localStorageUtils } from "@/lib/utils/storage";
+import { cn } from "@/lib/cn";
+
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { ButtonUI } from "@/common/ui/buttonUI";
+
+import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
+import { ICONS } from "@/constants/icons";
+import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
+import { FromType, initService } from ".";
+
+interface CenterStageProps {
+  doctor: IGetDoctorByIdResponse;
+  onNext: () => void;
+  onCenterChange: (centerId: number) => void;
+}
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
+type IService = IGetDoctorVisitInfoResponse["services"][number];
+
+export const CenterStage = ({
+  doctor,
+  onNext,
+  onCenterChange,
+}: CenterStageProps) => {
+  const router = useRouter();
+  const { setValue, watch } = useFormContext<FromType>();
+  const revalidateCenterSetttings = useAppLocalStorageStore(
+    (s) => s.revalidateCenterSettings
+  );
+
+  const [services, setServices] = useState<IService[] | null>(null);
+  const centerId = watch("centerId");
+  const service = watch("service");
+
+  const handleClickCenter = async (id: number) => {
+    if (id === centerId) {
+      onCenterChange(0);
+      return setValue("centerId", 0);
+    }
+
+    await revalidateCenterSetttings(id);
+    onCenterChange(id);
+    return setValue("centerId", id);
+  };
+
+  const handleClickService = (s: IService) => {
+    if (s.id === service?.id) return setValue("service", initService);
+
+    return setValue("service", s);
+  };
+
+  const handleNext = () => {
+    onNext();
+  };
+
+  const loadDoctorServices = async () => {
+    if (!centerId) {
+      setServices(null);
+      setValue("service", initService);
+
+      return null;
+    }
+
+    const data = await getDoctorVisitInfo({
+      CenterId: +centerId,
+      DoctorId: doctor.id,
+    });
+    if (!data) return;
+
+    const { services } = data;
+    setServices(services);
+  };
+
+  useEffect(() => {
+    loadDoctorServices();
+  }, [centerId]);
+
+  const isDisabled = !centerId || !service;
+
+  return (
+    <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
+      {/* Doctor Info Section */}
+      <div className="flex items-start gap-2">
+        <div className="relative size-24 rounded-full overflow-hidden">
+          <Image
+            src={
+              doctor.picture
+                ? BASE_URL + doctor.picture
+                : "/images/noProfile.png"
+            }
+            fill
+            alt={doctor.fullName}
+            className="object-center"
+          />
+        </div>
+
+        <div className="space-y-4 text-center">
+          <div className="space-y-1">
+            <h3 className="text-xl font-semibold">{doctor.fullName}</h3>
+            {doctor.expertiseName && (
+              <small className="text-sm text-gray-400 block">
+                {doctor.expertiseName}
+              </small>
+            )}
+          </div>
+          <ButtonUI
+            onClick={() => router.back()}
+            color="error"
+            endIcon={<ICONS.Undo className="size-5" />}
+            className="!text-center !text-sm !py-1.5 !px-4"
+          >
+            بازگشت
+          </ButtonUI>
+        </div>
+      </div>
+
+      {/* select Doctor Center */}
+      <div className="w-full max-w-lg">
+        <Divider className="text-gray-600">
+          <p>مراکز پزشک</p>
+        </Divider>
+
+        <div className="space-y-2 h-44 overflow-y-auto p-2">
+          {doctor.centers.length > 0 ? (
+            doctor.centers.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className={cn(
+                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
+                  centerId === c.id &&
+                    "bg-secondary hover:bg-secondary text-gray-50"
+                )}
+                onClick={() => handleClickCenter(c.id)}
+              >
+                {c.name}
+              </button>
+            ))
+          ) : (
+            <p className="w-full text-center p-2 text-gray-600">
+              پزشک مرکزی ندارد
+            </p>
+          )}
+        </div>
+
+        <Divider className="text-gray-600">
+          <p>خدمت</p>
+        </Divider>
+
+        <div className="space-y-2 h-48 overflow-y-auto p-2">
+          {services ? (
+            services.length > 0 ? (
+              services.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className={cn(
+                    "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
+                    service?.id === s.id &&
+                      "bg-secondary hover:bg-secondary text-gray-50"
+                  )}
+                  onClick={() => handleClickService(s)}
+                >
+                  {`${s.name} (مبلغ: ${(s.price || 0).toLocaleString(
+                    "fa-IR"
+                  )} ريال )`}
+                </button>
+              ))
+            ) : (
+              <p className="w-full text-center p-2 text-gray-600">
+                پزشک خدمتی ندارد
+              </p>
+            )
+          ) : (
+            <p className="w-full text-center p-2 text-gray-600">
+              ابتدا مرکز را انتخاب کنید
+            </p>
+          )}
+        </div>
+      </div>
+
+      <ButtonUI
+        disabled={isDisabled}
+        className="!py-1 !absolute !bottom-0 !left-2"
+        color="secondary"
+        onClick={handleNext}
+      >
+        بعدی
+      </ButtonUI>
+    </div>
+  );
+};

@@ -4,14 +4,11 @@ import { getDoctorVisitInfo } from "@/modules/dashboard/services";
 
 import { ReserveTime } from "./reserveTime";
 import ServicesButton from "./serviceButton";
-import { IGetDoctorByIdResponse } from "../../services/models/IGetDoctorByIdResponse";
 
 interface AppointmentInfoProps {
   doctorId: number;
   centerId: string;
   serviceId?: string;
-  // departmentId: string;
-  reservedTimes: IGetDoctorByIdResponse["doctorReservedTimes"];
 }
 
 const VISIT_INFO_DAYS_COUNT = 30;
@@ -22,7 +19,6 @@ const AppointmentInfo = async ({
   centerId,
   // departmentId,
   serviceId,
-  reservedTimes,
 }: AppointmentInfoProps) => {
   const visitInfo = await getDoctorVisitInfo({
     CenterId: +centerId,
@@ -34,9 +30,6 @@ const AppointmentInfo = async ({
   if (!visitInfo) return null;
 
   const appointmentDate = toJalaliDate(visitInfo.appointment.nextAppointment);
-
-  const isReserved =
-    reservedTimes?.includes(visitInfo.appointment.timeId) || false;
 
   return (
     <div className="space-y-2">
@@ -70,7 +63,7 @@ const AppointmentInfo = async ({
           </div>
           <ReserveTime
             isAppointmentAvailable={
-              visitInfo.appointment.isAppointmentAvailable || isReserved
+              visitInfo.appointment.isAppointmentAvailable
             }
             doctorId={+doctorId}
             centerId={+centerId}

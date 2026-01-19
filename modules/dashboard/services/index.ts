@@ -1800,9 +1800,6 @@ const getDoctorVisitInfo = async (
       {
         ...config,
         params,
-        headers: {
-          requiresAuth: true,
-        },
       }
     );
     if (!res || !res.data) return;
@@ -2320,10 +2317,6 @@ const getCenterSettings = async (
       {
         ...config,
         params,
-        headers: {
-          ...config?.headers,
-          requiresAuth: true,
-        },
       }
     );
     if (!res || !res.data) return;

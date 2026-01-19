@@ -1,36 +1,26 @@
 "use client";
 
 import { z } from "zod";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
-import toast from "react-hot-toast";
 import { ErrorMessage } from "@hookform/error-message";
 
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import {
-  createReserveTime,
-  createReserveTimeBasedOnParsizTebShiftTimes,
-} from "@/modules/doctors/services";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { AccessControl } from "@/lib/accessControl";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { getBanksSelectList } from "@/common/services";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
-import { MAX_DESCRIPTION_LENGTH, ReceiveTurnSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums";
+import {
+  MAX_DESCRIPTION_LENGTH,
+  DrMeetReceiveTurnSchema,
+} from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
 
 interface ConfirmationStageProps {
-  doctorId: number;
-  useParsizTebShifts: boolean;
-  handlePrevious: () => void;
-  onComplete: () => void;
+  onPrevious: () => void;
 }
 
 enum PaymentMethod {
@@ -39,15 +29,12 @@ enum PaymentMethod {
   Cash,
 }
 
-type FromType = z.infer<typeof ReceiveTurnSchema>;
+type FromType = z.infer<typeof DrMeetReceiveTurnSchema>;
 
-export const ConfirmationStage = ({
-  handlePrevious,
-}: ConfirmationStageProps) => {
+export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   const {
     control,
     formState: { errors },
-    handleSubmit,
     watch,
   } = useFormContext<FromType>();
 
@@ -210,7 +197,7 @@ export const ConfirmationStage = ({
           type="button"
           className="!py-1"
           color="secondary"
-          onClick={handlePrevious}
+          onClick={onPrevious}
         >
           برگشت
         </ButtonUI>
