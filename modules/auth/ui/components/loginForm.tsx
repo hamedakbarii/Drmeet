@@ -7,7 +7,7 @@ import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
-import { Checkbox, FormControlLabel, FormLabel } from "@mui/material";
+import { FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 
 import { Login } from "../../services";
@@ -186,7 +186,7 @@ export const LoginForm = () => {
             href="/forgotPassword"
             className="text-primary hover:underline inline-block text-sm"
           >
-            رمز ورود را فراموش کرده اید؟
+            ورود با رمز یکبار مصرف
           </Link>
         </Grid>
 

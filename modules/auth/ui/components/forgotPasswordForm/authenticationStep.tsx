@@ -1,7 +1,7 @@
 "use client";
 
 import * as z from "zod";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm, useFormContext } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
 import { FormLabel } from "@mui/material";
@@ -9,7 +9,6 @@ import Grid from "@mui/material/Grid2";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 
-import { wait } from "@/lib/wait";
 import { randomNumberGenerator } from "@/lib/randomNumberGenerator";
 
 import { Captcha } from "@/common/ui/captcha";
@@ -21,8 +20,10 @@ import {
   ForgotPasswordSchema,
 } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { sendSmsVerificationCodeByUserName } from "@/modules/auth/services";
 
-const smsVerificationCode = "1234";
+type IFormType = z.infer<typeof ForgotPasswordAuthenticationSchema>;
 
 export const AuthenticationStep = () => {
   const { setValue: contextSetValues, getValues: contextGetValues } =
@@ -34,15 +35,14 @@ export const AuthenticationStep = () => {
     getValues,
     setValue,
     handleSubmit,
-  } = useForm<z.infer<typeof ForgotPasswordAuthenticationSchema>>({
+  } = useForm<IFormType>({
     defaultValues: {
-      nationalCode: "",
+      userName: "",
       captcha: "",
       captchaCode: randomNumberGenerator(),
     },
     resolver: zodResolver(ForgotPasswordAuthenticationSchema),
   });
-  const [isPending, startTransition] = useTransition();
   const controller = new AbortController();
 
   const [check, setCheck] = useState<boolean | null>(null);
@@ -53,25 +53,29 @@ export const AuthenticationStep = () => {
     setCheck(null);
   };
 
-  const onSubmit = async (
-    values: z.infer<typeof ForgotPasswordAuthenticationSchema>
-  ) => {
-    try {
-      startTransition(async () => {
-        // TODO: Make API Call to get verificationCode and pass the controller.signal
-        console.log(values);
-        await wait(2000);
-        const step = contextGetValues("step");
+  const { isPending, onSubmit } = useAbortableCall(
+    async (values: IFormType, { signal }) => {
+      contextSetValues("userName", values.userName);
+      const res = await sendSmsVerificationCodeByUserName(
+        {
+          userName: values.userName,
+        },
+        { signal }
+      );
+      return res;
+    },
+    (result) => {
+      if (!result) return;
 
-        toast.success("کد تائید ارسال شد");
+      const { message } = result;
 
-        contextSetValues("smsVerificationCode", smsVerificationCode);
-        contextSetValues("step", step + 1);
-      });
-    } catch (error) {
-      console.log("ERROR_IN_FORGOT_PASSWORD_AUTHENTICATION_STEP", error);
+      const step = contextGetValues("step");
+
+      toast.success(message);
+
+      contextSetValues("step", step + 1);
     }
-  };
+  );
 
   useEffect(() => {
     return () => controller.abort();
@@ -83,23 +87,21 @@ export const AuthenticationStep = () => {
       className="flex flex-col gap-7 w-full max-w-lg"
     >
       <Grid>
-        <FormLabel htmlFor="nationalCode">کد ملی</FormLabel>
+        <FormLabel htmlFor="userName">نام کاربری</FormLabel>
         <Controller
           control={control}
-          name="nationalCode"
+          name="userName"
           render={({ field }) => (
             <TextFieldUI
               {...field}
               autoFocus
-              id="nationalCode"
-              type="number"
-              placeholder="کد ملی خود را وارد کنید"
+              placeholder="نام کاربری خود را وارد کنید"
             />
           )}
         />
         <ErrorMessage
           errors={errors}
-          name="nationalCode"
+          name="userName"
           render={({ message }) => (
             <p className="text-rose-500 text-sm">{message}</p>
           )}

@@ -32,9 +32,9 @@ export const ForgotPasswordSection = () => {
           />
         </div>
         <div className="space-y-1">
-          <p className="text-2xl font-bold">رمز عبور خود را فراموش کرده‌اید؟</p>
+          <p className="text-2xl font-bold">ورود با نام رمز یکبار مصرف</p>
           <small className="text-base">
-            شماره موبایلی که هنگام عضویت استفاده کردید را وارد کنید تا کد چهار
+            نام کاربری که هنگام عضویت استفاده کردید را وارد کنید تا کد چهار
             رقمی برایتان ارسال شود
           </small>
         </div>

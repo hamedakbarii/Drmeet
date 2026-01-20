@@ -8,6 +8,9 @@ import { ICenterRegisterBody } from "./models/ICenterRegisterBody";
 import { ICenterRegisterResponse } from "./models/ICenterRegisterResponse";
 import { ILoginBody } from "./models/ILoginBody";
 import { ILoginResponse } from "./models/ILoginResponse";
+import { ISendSmsVerificationCodeByUserNameBody } from "./models/ISendSmsVerificationCodeByUserNameBody,";
+import { IloginBySmsCodeBody } from "./models/IloginBySmsCodeBody";
+import { IAuthResponse } from "./models/IAuthResponse";
 
 const Login = async (body: ILoginBody, config?: AxiosRequestConfig<any>) => {
   try {
@@ -77,4 +80,48 @@ const CenterRegister = async (
   }
 };
 
-export { Login, RegisterPatient, RegisterDoctor, CenterRegister };
+const sendSmsVerificationCodeByUserName = async (
+  body: ISendSmsVerificationCodeByUserNameBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "OTP/SendOTPCodeByUserName",
+      body,
+      config
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_SENDING_SMS_VERIFICATION_CODE_BY_USER_NAME", error);
+  }
+};
+
+const loginBySmsCode = async (
+  body: IloginBySmsCodeBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<IAuthResponse>>(
+      "Account/GlobalLoginOTP",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_SENDING_SMS_VERIFICATION_CODE_BY_USER_NAME", error);
+  }
+};
+
+export {
+  Login,
+  RegisterPatient,
+  RegisterDoctor,
+  CenterRegister,
+  sendSmsVerificationCodeByUserName,
+  loginBySmsCode,
+};

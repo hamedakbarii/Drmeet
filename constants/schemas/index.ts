@@ -94,17 +94,13 @@ const LoginSchema = (showCaptcha: boolean) =>
     });
 
 const ForgotPasswordSchema = z.object({
-  smsVerificationCode: z.string(),
+  userName: z.string().min(1, "نام کاربری خود را وارد کنید"),
   step: z.number(),
 });
 
 const ForgotPasswordAuthenticationSchema = z
   .object({
-    nationalCode: z
-      .string()
-      .min(1, "کد ملی خود را وارد کنید")
-      .max(10, "کد ملی باید ده رقمی باشد")
-      .refine((value) => validateNationalCode(value), "کد ملی متعبر نمی‌باشد"),
+    userName: z.string().min(1, "نام کاربری خود را وارد کنید"),
     captchaCode: z.string(),
     captcha: z.string().min(1, "عدد در تصویر را وارد کنید"),
   })
@@ -118,25 +114,14 @@ const ForgotPasswordAuthenticationSchema = z
     });
   });
 
-const ForgotPasswordSmsVerificationSchema = z
-  .object({
-    smsVerificationCode: z.string(),
-    confirmCode: z
-      .string({
-        message: "کد تائید الزامیست",
-      })
-      .min(1, "کد تائید را وارد کنید")
-      .max(4, "کد تائید باید 4 رقمی باشد"),
-  })
-  .superRefine(({ confirmCode, smsVerificationCode }, ctx) => {
-    if (confirmCode === smsVerificationCode) return;
-
-    return ctx.addIssue({
-      code: "custom",
-      path: ["confirmCode"],
-      message: "کد تائید نادرست است",
-    });
-  });
+const ForgotPasswordSmsVerificationSchema = z.object({
+  confirmCode: z
+    .string({
+      message: "کد تائید الزامیست",
+    })
+    .min(1, "کد تائید را وارد کنید")
+    .max(4, "کد تائید باید 4 رقمی باشد"),
+});
 
 const ForgotPasswordResetPasswordSchema = z
   .object({

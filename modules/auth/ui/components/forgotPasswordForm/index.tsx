@@ -13,7 +13,7 @@ import { ForgotPasswordSchema } from "@/constants/schemas";
 export const ForgotPasswordForm = () => {
   const form = useForm<z.infer<typeof ForgotPasswordSchema>>({
     defaultValues: {
-      smsVerificationCode: "",
+      userName: "",
       step: 1,
     },
     resolver: zodResolver(ForgotPasswordSchema),

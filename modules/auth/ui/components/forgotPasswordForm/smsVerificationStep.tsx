@@ -1,11 +1,20 @@
 "use client";
 
 import * as z from "zod";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useFormContext, Controller, useForm } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Grid from "@mui/material/Grid2";
+import { OtpInput } from "reactjs-otp-input";
+import toast from "react-hot-toast";
+
+import { loginBySmsCode } from "@/modules/auth/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 
@@ -13,24 +22,65 @@ import {
   ForgotPasswordSchema,
   ForgotPasswordSmsVerificationSchema,
 } from "@/constants/schemas";
-import { OtpInput } from "reactjs-otp-input";
+
+type IFormType = z.infer<typeof ForgotPasswordSmsVerificationSchema>;
 
 export const SmsVerificationStep = () => {
+  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
+  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const { setValue: contextSetValues, getValues: contextGetValues } =
     useFormContext<z.infer<typeof ForgotPasswordSchema>>();
   const {
     control,
     formState: { errors },
-    getValues,
     watch,
-    trigger,
-  } = useForm<z.infer<typeof ForgotPasswordSmsVerificationSchema>>({
+    handleSubmit,
+  } = useForm<IFormType>({
     defaultValues: {
       confirmCode: "",
-      smsVerificationCode: contextGetValues("smsVerificationCode"),
     },
     resolver: zodResolver(ForgotPasswordSmsVerificationSchema),
   });
+
+  const [openWorkPlace, setOpenWorkPlace] = useState(false);
+
+  const { isPending, onSubmit } = useAbortableCall(
+    async (values: IFormType, { signal }) => {
+      const username = contextGetValues("userName");
+      const data = await loginBySmsCode(
+        {
+          username,
+          code: values.confirmCode,
+        },
+        {
+          signal,
+        }
+      );
+
+      if (!data) throw new Error("No token returned");
+
+      const { token: tokenObj } = data;
+
+      return tokenObj;
+    },
+    (tokenObj) => {
+      if (!tokenObj) return;
+
+      dispatchToken(tokenObj);
+
+      toast.success("عملیات با موفقیت انجام شد");
+
+      setOpenWorkPlace(true);
+    }
+  );
+
+  const handleClose = () => {
+    dispatchToken(null);
+    dispatchUserInfo(null);
+    dispatchWorkPlace(null);
+
+    setOpenWorkPlace(false);
+  };
 
   const step = contextGetValues("step");
 
@@ -39,14 +89,7 @@ export const SmsVerificationStep = () => {
 
     if (confirmCode.length < 4) return;
 
-    const smsVerificationCode = getValues("smsVerificationCode");
-
-    if (smsVerificationCode !== confirmCode) {
-      trigger("confirmCode");
-      return;
-    }
-
-    contextSetValues("step", step + 1);
+    handleSubmit(onSubmit)();
   }, [watch("confirmCode")]);
 
   return (
@@ -60,6 +103,7 @@ export const SmsVerificationStep = () => {
         render={({ field }) => (
           <OtpInput
             {...field}
+            isDisabled={isPending}
             isInputNum
             shouldAutoFocus
             numInputs={4}
@@ -104,6 +148,8 @@ export const SmsVerificationStep = () => {
           برگشت
         </ButtonUI>
       </Grid>
+
+      {openWorkPlace && <WorkPlaceModal redirect onClose={handleClose} />}
     </div>
   );
 };
