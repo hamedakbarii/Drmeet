@@ -15,7 +15,7 @@ export * from "./patientTypes";
 export * from "./pictureTypes";
 export * from "./receiveTurnSteps";
 export * from "./shiftActivityStatus";
-// export * from "./shiftOrigin";
+export * from "./shiftOrigin";
 export * from "./shiftStatus";
 export * from "./shiftType";
 export * from "./status";
