@@ -100,7 +100,7 @@ export const DoctorVisitInfo = async ({
 
         {visitInfo && serviceId && (
           <ReserveTime
-            serviceId={+serviceId}
+            service={visitInfo.services.find(s => s.id === +serviceId) || null}
             isAppointmentAvailable={
               visitInfo.appointment.isAppointmentAvailable || !isTimeReserved
             }

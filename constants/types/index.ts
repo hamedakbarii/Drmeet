@@ -62,6 +62,6 @@ export interface ICustomFile extends File {
 
 export type ISelectListParams = {
   searchedValue?: string;
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
 };

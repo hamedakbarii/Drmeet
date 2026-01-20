@@ -10,7 +10,7 @@ import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
 
@@ -115,23 +115,12 @@ export const EditService = ({ onClose }: EditServiceProps) => {
           />
         </div>
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onSubmit={handleSubmit(onSubmit)}
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

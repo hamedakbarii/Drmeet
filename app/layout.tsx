@@ -32,7 +32,7 @@ export default function RootLayout({
                   <ConfirmProvider>
                     <ToastProvider />
                     {children}
-                    <SpeedInsights />
+                    {/* <SpeedInsights /> */}
                   </ConfirmProvider>
                 </ThemeProvider>
               </AppLocalStorageStoreProvider>

@@ -1,5 +1,5 @@
 export interface IGetBlogsParams {
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
   Title: string;
 }

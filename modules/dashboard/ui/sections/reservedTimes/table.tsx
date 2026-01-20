@@ -25,6 +25,8 @@ import { useConfirm } from "@/common/ui/confirmUI";
 
 type ItemType = IGetPatientReservedTimesResponse["list"][number];
 
+const callBackUrl = "/dashboard/reserved-times";
+
 export const Table = () => {
   const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -56,6 +58,7 @@ export const Table = () => {
         {
           BankId: values.bankId,
           TransactionId: values.transactionId,
+          RedirectUrl: window.location.origin + callBackUrl,
         },
         { signal }
       );
@@ -75,9 +78,9 @@ export const Table = () => {
     if (appointment.isPaid) return;
 
     await confirm({
-      description: `برای ثبت نهائی رزرو مبلغ ${(100_516).toLocaleString(
+      description: `برای پرداخت مبلغ ${(100_516).toLocaleString(
         "fa-IR"
-      )} ريال باید پرداخت شود. ادامه میدهید؟`,
+      )} ريال به درگاه پرداخت هدایت میشوید. ادامه میدهید؟`,
       submitLabel: "بله",
       cancelLabel: "خیر",
       canRollBack: true,

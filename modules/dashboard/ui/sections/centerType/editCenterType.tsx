@@ -7,16 +7,19 @@ import toast from "react-hot-toast";
 
 import { editCenterType } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { AccessControl } from "@/lib/accessControl";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useCenterTypesCtx } from "../../context/centerType";
 
 import { AddCenterTypeSchema } from "@/constants/schemas";
-import { Status } from "@/constants/enums";
+import { Status, User } from "@/constants/enums";
 import {
   centerOwnershipTypeOptions,
   CenterOwnershipTypes,
@@ -27,6 +30,7 @@ interface EditCenterTypeProps {
 }
 
 export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { centerActivityType },
     handlers: { getCenterAcitivyTypeList },
@@ -52,6 +56,15 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddCenterTypeSchema>, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Admin],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
       if (!centerActivityType) return;
 
       const res = await editCenterType(
@@ -65,14 +78,13 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
       );
       if (!res) return;
 
-      const { message } = res;
-
-      toast.success(message);
-      getCenterAcitivyTypeList();
-      handleClose();
+      return res.message;
     },
-    (message) => {
+    async (message) => {
       if (typeof message === "string") toast.success(message);
+
+      await getCenterAcitivyTypeList();
+      handleClose();
     },
     (error) => console.log(error)
   );
@@ -156,23 +168,11 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
           />
         </div>
         <div className="col-span-2 sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

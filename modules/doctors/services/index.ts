@@ -142,12 +142,14 @@ const getPatienAppointment = async () => {
 };
 
 const getDoctorAvailableReserveTimes = async (
-  params: IGetDoctorAvailableReserveTimesParams
+  params: IGetDoctorAvailableReserveTimesParams,
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.get<
       IResBase<IGetDoctorAvailableReserveTimesResponse>
     >("DoctorReserveTimes/GetFreeTimeDoctorReserveTimes", {
+      ...config,
       params,
     });
     if (!res || !res.data) return;
@@ -161,12 +163,14 @@ const getDoctorAvailableReserveTimes = async (
 };
 
 const getDoctorNearestReserveTime = async (
-  params: IGetDoctorNearestReserveTimeParams
+  params: IGetDoctorNearestReserveTimeParams,
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.get<
       IResBase<IGetDoctorNearestReserveTimeResponse>
     >("DoctorReserveTimes/GetFreeNearestTimeDoctorReserveTimes", {
+      ...config,
       params,
     });
     if (!res || !res.data) return;

@@ -7,10 +7,9 @@ import { getPatientReservedTimes } from "@/modules/dashboard/services";
 
 import { ICtxValue } from "./models";
 import { IGetPatientReservedTimesResponse } from "@/modules/dashboard/services/models/IGetPatientReservedTimesResponse";
-import { DayRange, utils } from "@hassanmojab/react-modern-calendar-datepicker";
+import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 
 const ReservedTimesCtx = createContext<ICtxValue | null>(null);
-const today = utils("fa").getToday();
 
 const ReservedTimesProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -19,8 +18,8 @@ const ReservedTimesProvider = ({ children }: { children: React.ReactNode }) => {
     useState<IGetPatientReservedTimesResponse | null>(null);
   const [center, setCenter] = useState<number | null>(null);
   const [date, setDate] = useState<DayRange>({
-    from: today,
-    to: today,
+    from: null,
+    to: null,
   });
   const [doctorId, setDoctorId] = useState<number | null>(null);
 

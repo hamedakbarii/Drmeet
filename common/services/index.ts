@@ -241,14 +241,13 @@ const getCenterDoctors = async (
   }
 };
 
-// TODO: Adjust the url
 const getPatientSelectList = async (
   params: IGetPatientSelectListParams,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetPatientSelectListResponse>>(
-      "/example",
+      "patient/SelectList",
       {
         ...config,
         params,

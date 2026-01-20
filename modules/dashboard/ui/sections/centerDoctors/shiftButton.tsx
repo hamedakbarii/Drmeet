@@ -10,8 +10,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
 import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
-import { ShiftTypeLabel } from "@/constants/enums";
-import { WeekDaysLabel } from "@/constants/enums";
+import { ShiftTypeLabel, WeekDaysLabel } from "@/constants/enums";
 
 type IShift = IGetCenterDoctorsResponse["list"][number]["shifts"][number];
 

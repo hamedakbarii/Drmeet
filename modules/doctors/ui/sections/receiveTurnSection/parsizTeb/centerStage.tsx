@@ -15,7 +15,6 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { ICONS } from "@/constants/icons";
-import { CenterOwnershipTypes } from "@/constants/enums";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 import { FromType, initService } from ".";
 
@@ -41,7 +40,6 @@ export const CenterStage = ({
     (s) => s.revalidateCenterSettings
   );
 
-  const [isPrivateClinic, setIsPrivateClinic] = useState(false);
   const [departments, setDepartments] = useState<
     IGetDoctorByIdResponse["centers"][number]["departments"]
   >([]);
@@ -85,10 +83,6 @@ export const CenterStage = ({
     const selectedCenter = doctor.centers.find((c) => c.id === centerId);
     if (!selectedCenter) return [];
 
-    setIsPrivateClinic(
-      selectedCenter.centerType === CenterOwnershipTypes.PrivateOffice
-    );
-
     const data = await getParsizTebCenterDepartments({
       CenterId: centerId,
     });
@@ -129,11 +123,7 @@ export const CenterStage = ({
     loadDoctorServices();
   }, [departmentId]);
 
-  const isDisabled =
-    !centerId ||
-    !departmentId ||
-    (!isPrivateClinic && !departmentId) ||
-    !service;
+  const isDisabled = !centerId || !departmentId || service.id === 0;
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">

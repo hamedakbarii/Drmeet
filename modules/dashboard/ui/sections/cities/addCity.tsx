@@ -7,10 +7,12 @@ import toast from "react-hot-toast";
 
 import { createIranCity, getIranProvinces } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { AccessControl } from "@/lib/accessControl";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useCitiesCtx } from "../../context/cities";
@@ -18,12 +20,14 @@ import { useCitiesCtx } from "../../context/cities";
 import { AddCitySchema } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
+import { User } from "@/constants/enums";
 
 interface AddCityProps {
   onClose: () => void;
 }
 
 export const AddCity = ({ onClose }: AddCityProps) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     handlers: { getCities },
   } = useCitiesCtx();
@@ -49,7 +53,7 @@ export const AddCity = ({ onClose }: AddCityProps) => {
     onClose();
   };
 
-  const handleLoadMore = async (
+  const loadProvinces = async (
     params: ISelectListParams,
     signal?: AbortSignal
   ) => {
@@ -78,32 +82,18 @@ export const AddCity = ({ onClose }: AddCityProps) => {
     return data;
   };
 
-  const handleSearch = async (searchedValue?: string, signal?: AbortSignal) => {
-    // TODO: Use selectList API
-    const data = await getIranProvinces(
-      {
-        Title: searchedValue,
-        PageNumber: 1,
-        PageSize: 10,
-      },
-      {
-        signal,
-      }
-    );
-    if (!data) return;
-
-    const newOptions = data.list.map((item) => ({
-      label: item.name,
-      value: item.id,
-    }));
-
-    setProvincesOptions(newOptions);
-
-    return data;
-  };
-
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddCitySchema>, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Admin],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
       const res = await createIranCity(
         {
           provinceId: values.province,
@@ -113,15 +103,13 @@ export const AddCity = ({ onClose }: AddCityProps) => {
       );
       if (!res) return;
 
-      const { message } = res;
-
-      getCities();
-      handleClose();
-
-      return message;
+      return res.message;
     },
-    (message) => {
+    async (message) => {
       if (typeof message === "string") toast.success(message);
+
+      await getCities();
+      handleClose();
     },
     (error) => console.log(error)
   );
@@ -141,7 +129,7 @@ export const AddCity = ({ onClose }: AddCityProps) => {
                   provincesOptions.find((p) => p.value === field.value) || null
                 }
                 onChange={(o) => field.onChange(o ? o.value : "")}
-                onLoadMore={handleLoadMore}
+                onLoadMore={loadProvinces}
               />
             )}
           />
@@ -168,23 +156,11 @@ export const AddCity = ({ onClose }: AddCityProps) => {
           />
         </div>
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

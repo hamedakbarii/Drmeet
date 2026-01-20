@@ -1,5 +1,5 @@
 export interface IGetPatientSelectListParams {
-  Name?: string;
-  PageNumber: number;
-  PageSize: number;
+  Q?: string;
+  PageNumber?: number;
+  PageSize?: number;
 }

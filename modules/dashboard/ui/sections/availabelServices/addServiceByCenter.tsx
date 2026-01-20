@@ -2,9 +2,10 @@ import toast from "react-hot-toast";
 
 import { editCenterServices } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { AccessControl } from "@/lib/accessControl";
 
+import { SubmitButtons } from "@/common/ui/submitButtons";
 import { DialogUI } from "@/common/ui/dialogUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
@@ -12,7 +13,6 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 import { AvailableServices } from "./availableServices";
 
 import { User } from "@/constants/enums";
-import { AccessControl } from "@/lib/accessControl";
 
 interface AddServiceByCenterProps {
   onClose: () => void;
@@ -89,23 +89,12 @@ export const AddServiceByCenter = ({ onClose }: AddServiceByCenterProps) => {
         </div>
 
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending || isLoading}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={() => onSubmit()}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending || isLoading}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onSubmit={onSubmit}
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

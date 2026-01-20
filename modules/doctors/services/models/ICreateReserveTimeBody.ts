@@ -8,4 +8,5 @@ export interface ICreateReserveTimeBody {
   bankId: number;
   date: string;
   description?: string;
+  redirectUrl: string;
 }

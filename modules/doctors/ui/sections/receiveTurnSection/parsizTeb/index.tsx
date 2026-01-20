@@ -53,6 +53,8 @@ type IDefaultValues = typeof defaultValues;
 
 export type FromType = z.infer<typeof ParsizTebReceiveTurnSchema>;
 
+const callBackUrl = "/dashboard/reserved-times";
+
 export const ParsizTebReceiveTurn = ({
   preservedCenterId,
   stage,
@@ -129,6 +131,7 @@ export const ParsizTebReceiveTurn = ({
           requestTimes: values.requestTimes!,
           serviceId: values.service.id,
           comment: !!values.comment ? values.comment : undefined,
+          redirectUrl: window.location.origin + callBackUrl,
         },
         { signal }
       );
@@ -156,12 +159,8 @@ export const ParsizTebReceiveTurn = ({
         cancelLabel: "خیر",
         canRollBack: true,
       })
-        .then(() => {
-          router.push(returnUrl);
-        })
-        .catch(() => {
-          router.replace("/dashboard/reserved-times");
-        });
+        .then(() => router.replace(returnUrl))
+        .catch(() => router.replace(callBackUrl));
     },
     (error) =>
       console.log(
@@ -171,6 +170,7 @@ export const ParsizTebReceiveTurn = ({
   );
 
   useEffect(() => {
+    if (storedFormData) return;
     form.setValue("centerId", preservedCenterId);
   }, [preservedCenterId]);
 

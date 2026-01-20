@@ -67,7 +67,9 @@ const AppointmentInfo = async ({
             }
             doctorId={+doctorId}
             centerId={+centerId}
-            serviceId={+serviceId}
+            service={
+              visitInfo.services.find((s) => s.id === +serviceId) || null
+            }
             date={visitInfo.appointment.nextAppointment}
             timeId={visitInfo.appointment.timeId}
             shiftId={visitInfo.appointment.shiftId}

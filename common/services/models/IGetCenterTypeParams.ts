@@ -1,6 +1,6 @@
 export interface IGetCenterTypeParams {
   Title?: string;
   Status: boolean;
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
 }

@@ -6,20 +6,25 @@ import toast from "react-hot-toast";
 
 import { editIranCity } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { AccessControl } from "@/lib/accessControl";
 
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useCitiesCtx } from "../../context/cities";
 
 import { EditCitySchema } from "@/constants/schemas";
+import { User } from "@/constants/enums";
 
 interface EditCityProps {
   onClose: () => void;
 }
 
 export const EditCity = ({ onClose }: EditCityProps) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+
   const {
     states: { city },
     handlers: { getCities },
@@ -42,10 +47,17 @@ export const EditCity = ({ onClose }: EditCityProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (
-      values: z.infer<typeof EditCitySchema>,
-      { signal }
-    ) => {
+    async (values: z.infer<typeof EditCitySchema>, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Admin],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
       if (!city) return;
 
       const res = await editIranCity(
@@ -57,15 +69,13 @@ export const EditCity = ({ onClose }: EditCityProps) => {
       );
       if (!res) return;
 
-      const { message } = res;
-
-      getCities();
-      handleClose();
-
-      return message;
+      return res.message;
     },
-    (message) => {
+    async (message) => {
       if (typeof message === "string") toast.success(message);
+
+      await getCities();
+      handleClose();
     },
     (error) => console.log(error)
   );
@@ -88,23 +98,11 @@ export const EditCity = ({ onClose }: EditCityProps) => {
           />
         </div>
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

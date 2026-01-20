@@ -2,6 +2,6 @@ export interface IGetCenterAvailableServicesParams {
   centerId: number;
   Title?: string;
   Status?: boolean;
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
 }

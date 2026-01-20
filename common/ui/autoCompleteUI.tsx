@@ -46,8 +46,8 @@ interface IApiResponse<TApi> {
 
 type ILoadMoreParams = {
   searchedValue?: string;
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
 };
 
 const BASE_URL =

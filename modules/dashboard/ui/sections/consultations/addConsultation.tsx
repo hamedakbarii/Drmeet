@@ -10,8 +10,9 @@ import {
   getCenterDoctorsSelectList,
 } from "@/common/services";
 import { createDoctorConsultation } from "@/modules/dashboard/services";
+import { AccessControl } from "@/lib/accessControl";
 
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -24,10 +25,7 @@ import { useConsultationsCtx } from "../../context/consultations";
 import { AddConsultationSchema } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
-import {
-  ConsultationType,
-  ConsultationTypeLabel,
-} from "@/constants/enums";
+import { ConsultationType, ConsultationTypeLabel } from "@/constants/enums";
 import { User } from "@/constants/enums";
 
 interface AddConsultationProps {
@@ -35,8 +33,8 @@ interface AddConsultationProps {
 }
 
 const consultationOptions = Object.entries(ConsultationType)
-  .filter(([key, value]) => typeof value === "number")
-  .map(([key, value]) => ({
+  .filter(([, value]) => typeof value === "number")
+  .map(([, value]) => ({
     label: ConsultationTypeLabel[value as ConsultationType],
     value: value as ConsultationType,
   }));
@@ -77,17 +75,17 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddConsultationSchema>, { signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      ) {
-        console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
         return null;
       }
+
+      if (!workPlace || !workPlace.centerId) return null;
 
       const { centerId } = workPlace;
       const res = await createDoctorConsultation(
@@ -104,8 +102,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
 
       if (!res) return null;
 
-      const { message } = res;
-      return message;
+      return res.message;
     },
     async (message) => {
       toast.success(message);
@@ -318,23 +315,11 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
         </div>
 
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3 sm:col-span-2">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

@@ -47,7 +47,7 @@ export const FileUploadUI = ({
   const fileUploadSetting = useAppLocalStorageStore((s) => s.appSetting)
     ?.fileUploadSetting[fileUploadType];
 
-  if (!fileUploadSetting) return;
+  if (!fileUploadSetting) return null;
 
   const onDrop = useCallback(
     async (acceptedFiles: FileWithPath[], rejectedFiles: FileRejection[]) => {

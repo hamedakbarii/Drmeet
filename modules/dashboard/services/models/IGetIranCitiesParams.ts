@@ -1,5 +1,5 @@
 export interface IGetIranCitiesParams {
   Title?: string;
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
 }

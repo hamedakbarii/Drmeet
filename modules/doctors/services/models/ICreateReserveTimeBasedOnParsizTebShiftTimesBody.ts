@@ -8,4 +8,5 @@ export interface ICreateReserveTimeBasedOnParsizTebShiftTimesBody {
   requestDate: string;
   serviceId: number;
   comment?: string;
+  redirectUrl: string;
 }

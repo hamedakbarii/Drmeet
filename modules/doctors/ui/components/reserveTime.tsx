@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { createReserveTime } from "../../services";
@@ -11,7 +10,11 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { UnAuthorized } from "@/common/ui/unAuthorized";
 import { PayModal } from "@/common/ui/payModal";
 import { useConfirm } from "@/common/ui/confirmUI";
+import { useRouter } from "next/navigation";
+
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
+
+const callBackUrl = "/dashboard/reserved-times";
 
 interface ReserveTimeProps {
   isAppointmentAvailable: boolean;
@@ -20,7 +23,7 @@ interface ReserveTimeProps {
   shiftId: number;
   centerId: number;
   date: string;
-  serviceId: number;
+  service: IGetDoctorVisitInfoResponse["services"][number] | null;
 }
 
 export const ReserveTime = ({
@@ -29,9 +32,10 @@ export const ReserveTime = ({
   shiftId,
   timeId,
   centerId,
-  serviceId,
+  service,
   date,
 }: ReserveTimeProps) => {
+  const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const confirm = useConfirm();
 
@@ -46,6 +50,8 @@ export const ReserveTime = ({
         return null;
       }
 
+      if (!service) return null;
+
       const res = await createReserveTime(
         {
           doctorShiftId: shiftId,
@@ -53,9 +59,10 @@ export const ReserveTime = ({
           patientId: userInfo.user.personalInfo.customId,
           centerId,
           doctorId,
-          serviceId,
+          serviceId: service.id,
           date,
           bankId: values.bankId,
+          redirectUrl: window.location.origin + callBackUrl,
         },
         {
           signal,
@@ -63,14 +70,27 @@ export const ReserveTime = ({
       );
       if (!res) return null;
 
-      return res;
+      return { response: res.data, servicePrice: service.price };
     },
-    (result) => {
+    async (result) => {
       if (!result) return;
 
-      const { message, data } = result;
-      toast.success(message);
-      if (data) window.open(data.returnUrl, "_blank", "popup");
+      const { response, servicePrice } = result;
+
+      if (!response) return;
+
+      const { returnUrl } = response;
+
+      await confirm({
+        description: `برای ثبت نهائی رزرو مبلغ ${servicePrice.toLocaleString(
+          "fa-IR"
+        )} باید پرداخت شود. ادامه میدهید؟`,
+        submitLabel: "بله",
+        cancelLabel: "خیر",
+        canRollBack: true,
+      })
+        .then(() => router.replace(returnUrl))
+        .catch(() => router.replace(callBackUrl));
       setShowPayModal(false);
     }
   );

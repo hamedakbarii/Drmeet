@@ -10,11 +10,12 @@ import {
   getCenterDepartments,
 } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { AccessControl } from "@/lib/accessControl";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { DialogUI } from "@/common/ui/dialogUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { useCenterDoctorsCtx } from "../../context/centerDoctors";
@@ -63,16 +64,17 @@ export const AddDoctorToDepartment = ({
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof EditDoctorToCenterSchema>, { signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
 
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!workPlace || !workPlace.centerId) return null;
       const { centerId } = workPlace;
 
       const res = await addDoctorToCenter(
@@ -85,14 +87,13 @@ export const AddDoctorToDepartment = ({
       );
       if (!res) return;
 
-      const { message } = res;
-
-      getCenterDoctorsList();
-      handleClose();
-      return message;
+      return res.message;
     },
-    (message) => {
+    async (message) => {
       if (typeof message === "string") toast.success(message);
+
+      await getCenterDoctorsList();
+      handleClose();
     },
     (error) => console.log(error)
   );
@@ -103,17 +104,17 @@ export const AddDoctorToDepartment = ({
     signal?: AbortSignal
   ) => {
     try {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      ) {
-        console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
         return;
       }
+
+      if (!workPlace || !workPlace.centerId) return;
 
       const { centerId } = workPlace;
 
@@ -188,23 +189,11 @@ export const AddDoctorToDepartment = ({
         </div>
 
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

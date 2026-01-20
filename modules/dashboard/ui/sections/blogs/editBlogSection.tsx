@@ -11,12 +11,13 @@ import { Skeleton } from "@mui/material";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { editBlog } from "../../../services";
+import { AccessControl } from "@/lib/accessControl";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { FileUploadUI } from "@/common/ui/fileUploadUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
   ssr: false,
 });
@@ -58,16 +59,17 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof EditBlogSchema>, { signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.some((r) => [User.Doctor, User.Center].includes(r))
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
-      if (!blog) return;
+      const { hasAccess, message } = AccessControl(
+        [User.Center, User.Doctor],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!workPlace || !workPlace.centerId || !blog) return null;
 
       const { centerId } = workPlace;
       let picture: string = "";
@@ -101,9 +103,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
       );
       if (!res) return;
 
-      const { message } = res;
-
-      return message;
+      return res.message;
     },
     async (message) => {
       if (typeof message === "string") toast.success(message);
@@ -214,23 +214,13 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
         </div>
 
         <div className="sticky bottom-0 flex items-center justify-center gap-2">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-4 !py-1"
-          >
-            برگشت
-          </ButtonUI>
+            onSubmit={handleSubmit(onSubmit)}
+            cancelLabel="برگشت"
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </div>

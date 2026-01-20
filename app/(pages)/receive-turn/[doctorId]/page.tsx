@@ -2,7 +2,6 @@ import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
 import { getDoctorById } from "@/modules/doctors/services";
 
-// TODO: Move it to separate folder @/modules/receiveTurn/ui/view/receiveTurnView
 import { ReceiveTurnView } from "@/modules/doctors/ui/view/receiveTurnView";
 
 interface ReceiveTurnPageProps {
@@ -15,7 +14,6 @@ export async function generateMetadata(
   { params }: ReceiveTurnPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata | ResolvedMetadata> {
-  // read route params
   const { doctorId } = await params;
 
   const data = await getDoctorById(+doctorId);

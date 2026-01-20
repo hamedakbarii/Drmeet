@@ -3,6 +3,6 @@ export interface IGetCenterParams {
   ProvinceId?: number;
   CityId?: number;
   CenterType?: string;
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
 }

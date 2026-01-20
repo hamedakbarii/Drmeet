@@ -8,6 +8,7 @@ import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 import dynamic from "next/dynamic";
 
+import { AccessControl } from "@/lib/accessControl";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { createBlog } from "../../../services";
 
@@ -15,7 +16,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { FileUploadUI } from "@/common/ui/fileUploadUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
   ssr: false,
 });
@@ -53,15 +54,17 @@ export const AddBlogSection = () => {
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddBlogSchema>, { signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.some((r) => [User.Doctor, User.Center].includes(r))
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center, User.Doctor],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!workPlace || !workPlace.centerId) return null;
 
       const { centerId } = workPlace;
 
@@ -84,9 +87,7 @@ export const AddBlogSection = () => {
       );
       if (!res) return;
 
-      const { message } = res;
-
-      return message;
+      return res.message;
     },
     async (message) => {
       if (typeof message === "string") toast.success(message);
@@ -205,23 +206,13 @@ export const AddBlogSection = () => {
         </div>
 
         <div className="sticky bottom-0 flex items-center justify-center gap-2">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-4 !py-1"
-          >
-            برگشت
-          </ButtonUI>
+            onSubmit={handleSubmit(onSubmit)}
+            cancelLabel="برگشت"
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </div>

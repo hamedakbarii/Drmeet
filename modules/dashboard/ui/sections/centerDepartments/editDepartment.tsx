@@ -1,54 +1,76 @@
 "use client";
 
-import { useState } from "react";
+import { z } from "zod";
 import toast from "react-hot-toast";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ErrorMessage } from "@hookform/error-message";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { editCenterDepartmentName } from "@/modules/dashboard/services";
+import { AccessControl } from "@/lib/accessControl";
 
-import { ButtonUI } from "@/common/ui/buttonUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 
 import { useCenterDepartmentsCtx } from "../../context/centerDepartments";
+
+import { User } from "@/constants/enums";
+import { AddCenterDepartmentSchema } from "@/constants/schemas";
 
 interface EditCenterDepartmentProps {
   defaultValue: string;
   onClose: () => void;
 }
 
+type IForm = z.infer<typeof AddCenterDepartmentSchema>;
+
 export const EditCenterDepartment = ({
   defaultValue,
   onClose,
 }: EditCenterDepartmentProps) => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { selectedDepartment },
     handlers: { getCenterDepartmentsList },
   } = useCenterDepartmentsCtx();
-  const workPlace = useAppCookieStore((s) => s.workPlace);
-
-  const [title, setTitle] = useState("");
+  const {
+    control,
+    formState: { errors },
+    handleSubmit,
+  } = useForm<IForm>({
+    defaultValues: {
+      title: defaultValue,
+    },
+    resolver: zodResolver(AddCenterDepartmentSchema),
+  });
 
   const handleClose = () => {
     onClose();
   };
 
-  const { isPending, onSubmit: handleEdit } = useAbortableCall<string | null>(
-    async ({ signal }) => {
-      if (!workPlace || !workPlace.centerId) {
-        console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+  const { isPending, onSubmit } = useAbortableCall(
+    async (values: IForm, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
         return null;
       }
 
-      if (!selectedDepartment) return null;
+      if (!workPlace || !workPlace.centerId || !selectedDepartment) return null;
 
       const { centerId } = workPlace;
       const res = await editCenterDepartmentName(
         {
-          name: title,
+          name: values.title,
           departmentId: selectedDepartment.id,
           centerId,
         },
@@ -58,9 +80,7 @@ export const EditCenterDepartment = ({
       );
       if (!res) return null;
 
-      const { message } = res;
-
-      return message;
+      return res.message;
     },
     async (message) => {
       toast.success(message);
@@ -70,41 +90,37 @@ export const EditCenterDepartment = ({
     }
   );
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    handleEdit();
-  };
-
   return (
     <DialogUI open title="ویرایش بخش" onClose={handleClose} maxWidth="xs">
-      <form onSubmit={handleSubmit} className="h-full relative pb-14">
-        <TextFieldUI
-          disabled={isPending}
-          defaultValue={defaultValue}
-          autoFocus
-          label="عنوان"
-          onChange={(v) => setTitle(v)}
-        />
+      <form onSubmit={handleSubmit(onSubmit)} className="h-full relative pb-14">
+        <div className="space-y-1">
+          <Controller
+            control={control}
+            name="title"
+            render={({ field }) => (
+              <TextFieldUI
+                {...field}
+                disabled={isPending}
+                autoFocus
+                label="عنوان"
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="title"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm">{message}</p>
+            )}
+          />
+        </div>
 
         <div className="absolute bottom-0 right-1/2 translate-x-1/2 flex justify-center items-center gap-2 mt-5">
-          <ButtonUI
+          <SubmitButtons
+            loading={isPending}
             disabled={isPending}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
-            disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-5 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

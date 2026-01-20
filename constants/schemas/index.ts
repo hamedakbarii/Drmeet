@@ -663,7 +663,6 @@ const DrMeetReceiveTurnSchema = z.object({
   description: z.string().max(200).nullable(),
 });
 
-
 const AddCenterServiceByAdminSchema = z.object({
   name: z
     .string({
@@ -1058,6 +1057,16 @@ const PaySchema = z.object({
     }),
 });
 
+const AddCenterDepartmentSchema = z.object({
+  title: z
+    .string({
+      message: "عنوان بخش را وارد کنید",
+    })
+    .min(1, {
+      message: "عنوان بخش را وارد کنید",
+    }),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1100,4 +1109,5 @@ export {
   PasswordManagementSchema,
   CenterSettingsSchema,
   PaySchema,
+  AddCenterDepartmentSchema,
 };

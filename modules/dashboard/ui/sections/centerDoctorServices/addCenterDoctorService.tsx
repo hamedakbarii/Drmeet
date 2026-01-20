@@ -3,9 +3,10 @@ import toast from "react-hot-toast";
 
 import { updateDoctorAvailableServices } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { AccessControl } from "@/lib/accessControl";
 
 import { DialogUI } from "@/common/ui/dialogUI";
-import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
@@ -35,15 +36,17 @@ export const AddCenterDoctorService = ({
 
   const { isPending, onSubmit } = useAbortableCall(
     async ({ signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!workPlace || !workPlace.centerId) return null;
 
       const { centerId } = workPlace;
 
@@ -57,14 +60,12 @@ export const AddCenterDoctorService = ({
       );
       if (!res) return;
 
-      const { message } = res;
-
-      return message;
+      return res.message;
     },
-    (message) => {
+    async (message) => {
       if (typeof message === "string") toast.success(message);
 
-      getServices();
+      await getServices();
       handleClose();
     },
     (error) => console.log(error)
@@ -89,23 +90,12 @@ export const AddCenterDoctorService = ({
         <CenterServices />
 
         <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
-          <ButtonUI
-            loading={isPending || isLoading}
-            type="submit"
-            color="secondary"
-            className="!text-base !px-7 !py-1"
-            onClick={() => onSubmit()}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
-            disabled={isPending || isLoading}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+          <SubmitButtons
+            loading={isPending}
+            disabled={isPending}
+            onSubmit={onSubmit}
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

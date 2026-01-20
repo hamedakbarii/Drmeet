@@ -1,5 +1,5 @@
 export interface IGetIranProvincesParams {
   Title?: string;
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
 }

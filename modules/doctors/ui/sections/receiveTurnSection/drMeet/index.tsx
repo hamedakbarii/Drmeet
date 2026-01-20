@@ -48,6 +48,7 @@ const defaultValues = {
   date: "",
   description: "",
 };
+const callBackUrl = "/dashboard/reserved-times";
 
 type IDefaultValues = typeof defaultValues;
 export type FromType = z.infer<typeof DrMeetReceiveTurnSchema>;
@@ -127,6 +128,7 @@ export const DrMeetReceiveTurn = ({
           description: !!values.description ? values.description : undefined,
           serviceId: values.service?.id!,
           bankId: values.bankId!,
+          redirectUrl: window.location.origin + callBackUrl,
         },
         { signal }
       );
@@ -154,12 +156,8 @@ export const DrMeetReceiveTurn = ({
         cancelLabel: "خیر",
         canRollBack: true,
       })
-        .then(() => {
-          router.push(returnUrl);
-        })
-        .catch(() => {
-          router.replace("/dashboard/reserved-times");
-        });
+        .then(() => router.replace(returnUrl))
+        .catch(() => router.replace(callBackUrl));
     },
     (error) =>
       console.log(
@@ -169,6 +167,7 @@ export const DrMeetReceiveTurn = ({
   );
 
   useEffect(() => {
+    if (storedFormData) return;
     form.setValue("centerId", preservedCenterId);
   }, [preservedCenterId]);
 

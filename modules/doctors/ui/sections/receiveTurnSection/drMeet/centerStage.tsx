@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { useFormContext } from "react-hook-form";
 
 import { getDoctorVisitInfo } from "@/modules/dashboard/services";
-import { localStorageUtils } from "@/lib/utils/storage";
 import { cn } from "@/lib/cn";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -87,7 +86,7 @@ export const CenterStage = ({
     loadDoctorServices();
   }, [centerId]);
 
-  const isDisabled = !centerId || !service;
+  const isDisabled = !centerId || service.id === 0;
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">

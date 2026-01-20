@@ -1,6 +1,6 @@
 export interface IGetInsurancesParams {
   Title?: string;
   IsBaseInsurance: boolean;
-  PageNumber: number;
-  PageSize: number;
+  PageNumber?: number;
+  PageSize?: number;
 }

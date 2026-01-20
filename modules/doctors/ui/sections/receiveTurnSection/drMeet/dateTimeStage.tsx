@@ -33,6 +33,7 @@ import { IGetDoctorAvailableReserveTimesResponse } from "@/modules/doctors/servi
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { FromType } from ".";
 import { ReceiveTurnDataKey } from "@/constants/keys";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 interface DateTimeStageProps {
   doctorId: number;
@@ -71,11 +72,12 @@ export const DateTimeStage = ({
   );
   const [isLoggedIn, setIsLoggedIn] = useState(true);
 
-  const getDoctorReserveTimes = async () => {
-    try {
-      if (!selectedDay) return;
-
-      setIsLoading(true);
+  const {
+    isPending: isDoctorReserveTimesLoading,
+    onSubmit: getDoctorReserveTimes,
+  } = useAbortableCall<IGetDoctorAvailableReserveTimesResponse | null>(
+    async ({ signal }) => {
+      if (!selectedDay) return null;
 
       const { year, month, day } = selectedDay;
       const date: string = moment(
@@ -83,11 +85,19 @@ export const DateTimeStage = ({
         "jYYYY/jMM/jDD"
       ).format("YYYY-M-D");
 
-      const data = await getDoctorAvailableReserveTimes({
-        DoctorId: doctorId,
-        Date: date,
-      });
+      const data = await getDoctorAvailableReserveTimes(
+        {
+          DoctorId: doctorId,
+          Date: date,
+        },
+        {
+          signal,
+        }
+      );
 
+      return data;
+    },
+    (data) => {
       if (!data) return setDoctorShifts(null);
 
       const tabs = Object.keys(data);
@@ -100,34 +110,37 @@ export const DateTimeStage = ({
       setValue("date", data[currentTab].date);
       setValue("timeId", 0);
       setDoctorShifts(data);
-    } catch (error) {
-      console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    },
+    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
+  );
 
-  const getNearestReserveTime = async () => {
-    try {
-      setIsLoading(true);
-
-      const data = await getDoctorNearestReserveTime({
-        DoctorId: doctorId,
-        CenterId: centerId,
-        DepartmentId: departmentId,
-      });
-      if (!data) return;
+  const {
+    isPending: isGetNearestReserveTimeLoading,
+    onSubmit: getNearestReserveTime,
+  } = useAbortableCall<IGetDoctorNearestReserveTimeResponse | null>(
+    async ({ signal }) => {
+      const data = await getDoctorNearestReserveTime(
+        {
+          DoctorId: doctorId,
+          CenterId: centerId,
+          DepartmentId: departmentId,
+        },
+        {
+          signal,
+        }
+      );
+      return data;
+    },
+    (data) => {
+      if (!data) return setDoctorClosestShift(null);
 
       setValue("shiftId", data.shiftId);
       setValue("timeId", data.timeId);
       setValue("date", data.date);
       setDoctorClosestShift(data);
-    } catch (error) {
-      console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    },
+    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
+  );
 
   const getShifts = () => {
     switch (dateTimePickKind) {
@@ -200,7 +213,7 @@ export const DateTimeStage = ({
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
-      {/* Closest Available Appointment */}
+      {/* Closest Appointment Section */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
           color="secondary"
@@ -222,8 +235,9 @@ export const DateTimeStage = ({
               "opacity-50 cursor-default"
           )}
         >
-          <p className="text-sm text-gray-500">زودترین زمان نوبت خالی:</p>
-          {isLoading && dateTimePickKind === DateTimePickKind.Closest ? (
+          <p className="text-sm text-gray-500">نزدیک‌‌‌‌ترین نوبت خالی:</p>
+          {isGetNearestReserveTimeLoading &&
+          dateTimePickKind === DateTimePickKind.Closest ? (
             <div className="w-full h-full flex items-center justify-center ">
               <ICONS.Loader className="size-5 animate-spin" />
             </div>
@@ -248,7 +262,7 @@ export const DateTimeStage = ({
           )}
         </div>
       </div>
-      {/* Custom Appointment Choosal */}
+      {/* Custom Appointment Section */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
           color="secondary"
@@ -262,13 +276,14 @@ export const DateTimeStage = ({
           size="small"
         />
 
-        <div
-          className={cn(
-            "p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
-            dateTimePickKind !== DateTimePickKind.Custom &&
-              "opacity-50 cursor-default"
-          )}
-        >
+        <div className="p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300 relative">
+          <div
+            className={cn(
+              "hidden",
+              dateTimePickKind !== DateTimePickKind.Custom &&
+                "block absolute inset-0 size-full bg-white z-10 opacity-50 cursor-default"
+            )}
+          />
           <p className="text-sm text-gray-500">انتخاب زمان:</p>
 
           <div
@@ -277,7 +292,7 @@ export const DateTimeStage = ({
               dateTimePickKind !== DateTimePickKind.Custom && "cursor-default"
             )}
           >
-            <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3">
+            <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3 z-0">
               <CalendarUI
                 minimumDate={today}
                 selectorStartingYear={startYear}
@@ -288,7 +303,8 @@ export const DateTimeStage = ({
             </div>
             <hr className="text-gray-300 w-full lg:hidden" />
             <div className="lg:border-r lg:border-r-gray-300 min-h-[400px] w-3/4 relative">
-              {isLoading && dateTimePickKind === DateTimePickKind.Custom ? (
+              {isDoctorReserveTimesLoading &&
+              dateTimePickKind === DateTimePickKind.Custom ? (
                 <div className="w-full h-full flex items-center justify-center ">
                   <ICONS.Loader className="size-8 animate-spin" />
                 </div>
@@ -314,7 +330,7 @@ export const DateTimeStage = ({
                           disabled={!t.isShiftAvailable}
                           type="button"
                           className={cn(
-                            "py-1 px-3 h-fit disabled:bg-secondary/10 disabled:text-gray-600 disabled:hover:bg-secondary/20 disabled:cursor-default rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
+                            "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
                             t.timeId === timeId && "bg-secondary text-gray-50"
                           )}
                           onClick={() => handleTimeClick(t.timeId)}
