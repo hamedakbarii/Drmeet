@@ -40,7 +40,7 @@ export const CenterItem = ({ center }: CenterItemProps) => {
 
       {/* <div className="flex items-center justify-end p-2">
         <Link href={`/centers/${center.id}`}>
-          <ButtonUI color="secondary">مشاهده مرکز</ButtonUI>
+          <ButtonUI color="primary">مشاهده مرکز</ButtonUI>
         </Link>
       </div> */}
     </Link>

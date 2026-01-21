@@ -1,5 +1,3 @@
-
-
 .sidebar {
   position: relative;
   top: 0;
@@ -74,7 +72,8 @@
 }
 
 .sidebar-nav .primary-nav {
-  height: clac(100vh- 204px);
+  height: calc(100vh - 204px);
+  overflow-y: auto;
   padding-bottom: 50px;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
@@ -102,11 +101,11 @@
 }
 
 .sidebar-nav .nav-item:hover > .nav-link:not(.dropdown-title) {
-  background: #e5e7eb ;
+  background: #e5e7eb;
 }
 
 .sidebar-nav .nav-item.active > .nav-link:not(.dropdown-title) {
-  background: #e5e7eb ;
+  background: #e5e7eb;
 }
 
 .sidebar-nav .nav-link :where(.nav-label, .dropdown-icon) {

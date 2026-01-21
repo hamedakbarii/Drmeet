@@ -124,7 +124,7 @@ export const LoginForm = () => {
             errors={errors}
             name="username"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </Grid>
@@ -149,7 +149,7 @@ export const LoginForm = () => {
             errors={errors}
             name="password"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </Grid>
@@ -175,7 +175,7 @@ export const LoginForm = () => {
               errors={errors}
               name="captcha"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </Grid>
@@ -195,7 +195,7 @@ export const LoginForm = () => {
             disabled={isPending}
             type="submit"
             fullWidth
-            className="!bg-primary-dark  hover:!bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !text-base !py-2 !rounded-lg !flex !items-center !gap-2"
+            className="!text-base !py-2 !rounded-lg !flex !items-center !gap-2"
           >
             {isPending ? (
               <ICONS.Loader className="size-5 animate-spin" />

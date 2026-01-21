@@ -13,6 +13,7 @@ interface IList {
   date: string;
   time: string;
   isVisited: boolean;
+  price: number;
   transactionId: number | null;
   bankId: number;
   isPaid: boolean;

@@ -93,7 +93,7 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
           </div>
         </div>
 
-        <div className="space-y-1">
+        <div className="!space-y-1">
           {centerInfos.map(({ label, value, icon: Icon }, index) => (
             <div key={index}>
               <span className="w-fit flex flex-row items-start gap-2">

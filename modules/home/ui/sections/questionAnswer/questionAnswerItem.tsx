@@ -15,7 +15,7 @@ interface QuestionItemProps {
 export const QuestionAnswerItem = ({ title, subTitle }: QuestionItemProps) => {
   return (
     <div className="flex items-start gap-5">
-      <div className="size-11 bg-secondary/80 rounded-full flex items-center justify-center">
+      <div className="size-11 bg-primary/80 rounded-full flex items-center justify-center">
         <ICONS.QuestionMark className="text-gray-50 size-7" />
       </div>
 

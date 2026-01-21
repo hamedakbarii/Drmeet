@@ -62,7 +62,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
             className={cn(
               "cursor-pointer border border-gray-200 rounded-lg min-w-[100px] px-4 py-2 flex items-center gap-2 hover:bg-gray-100 transition-colors duration-300 hover:shadow-md disabled:cursor-not-allowed",
               selectedDoctorId === d.id.toString() &&
-                "bg-secondary border-0 text-white hover:bg-secondary hover:shadow-none",
+                "bg-primary border-0 text-white hover:bg-primary hover:shadow-none",
               isPending && "opacity-50",
               isPending &&
                 selectedDoctorId !== d.id.toString() &&

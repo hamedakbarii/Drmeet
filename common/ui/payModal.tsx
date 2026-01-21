@@ -10,7 +10,7 @@ import { getBanksSelectList } from "../services";
 
 import { AutocompleteCustom } from "./autoCompleteUI";
 import { DialogUI } from "./dialogUI";
-import { ButtonUI } from "./buttonUI";
+import { SubmitButtons } from "./submitButtons";
 
 import { PaySchema } from "@/constants/schemas";
 import { ISelectListParams } from "@/constants/types";
@@ -73,7 +73,6 @@ export const PayModal = ({ disabled, onSubmit, onClose }: PayModalProps) => {
     onClose();
   };
 
-  
   return (
     <DialogUI
       open
@@ -82,7 +81,7 @@ export const PayModal = ({ disabled, onSubmit, onClose }: PayModalProps) => {
       maxWidth="xs"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="bankId"
@@ -102,29 +101,19 @@ export const PayModal = ({ disabled, onSubmit, onClose }: PayModalProps) => {
             errors={errors}
             name="bankId"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
 
         <div className="flex flex-1 justify-center items-center gap-2">
-          <ButtonUI
-            type="submit"
+          <SubmitButtons
             disabled={disabled}
-            color="success"
-            endIcon={<ICONS.CreditCard className="size-5" />}
-            className="!px-7 !py-1.5"
-          >
-            پرداخت
-          </ButtonUI>
-          <ButtonUI
-            disabled={disabled}
-            color="error"
-            onClick={handleClose}
-            className="!px-7 !py-1.5"
-          >
-            لغو
-          </ButtonUI>
+            submitColor="success"
+            submitLabel="پرداخت"
+            submitEndIcon={<ICONS.CreditCard className="size-5" />}
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>

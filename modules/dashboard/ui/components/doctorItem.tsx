@@ -36,7 +36,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
           <Stars readOnly value={doctor.score.count} />
         </div>
 
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <p className="font-semibold">{doctor.fullName}</p>
           <PopoverCol
             title={doctor.expertise || "نا مشخص"}

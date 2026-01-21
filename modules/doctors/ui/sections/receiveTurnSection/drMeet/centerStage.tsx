@@ -16,6 +16,7 @@ import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDo
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 import { FromType, initService } from ".";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
@@ -64,23 +65,32 @@ export const CenterStage = ({
     onNext();
   };
 
-  const loadDoctorServices = async () => {
-    if (!centerId) {
-      setServices(null);
-      setValue("service", initService);
+  const { onSubmit: loadDoctorServices } =
+    useAbortableCall<IGetDoctorVisitInfoResponse | null>(
+      async ({ signal }) => {
+        if (!centerId) {
+          setServices(null);
+          setValue("service", initService);
 
-      return null;
-    }
+          return null;
+        }
 
-    const data = await getDoctorVisitInfo({
-      CenterId: +centerId,
-      DoctorId: doctor.id,
-    });
-    if (!data) return;
+        const data = await getDoctorVisitInfo(
+          {
+            CenterId: +centerId,
+            DoctorId: doctor.id,
+          },
+          { signal }
+        );
+        return data;
+      },
+      (data) => {
+        if (!data) return;
 
-    const { services } = data;
-    setServices(services);
-  };
+        const { services } = data;
+        setServices(services);
+      }
+    );
 
   useEffect(() => {
     loadDoctorServices();
@@ -106,7 +116,7 @@ export const CenterStage = ({
         </div>
 
         <div className="space-y-4 text-center">
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <h3 className="text-xl font-semibold">{doctor.fullName}</h3>
             {doctor.expertiseName && (
               <small className="text-sm text-gray-400 block">
@@ -138,9 +148,9 @@ export const CenterStage = ({
                 key={c.id}
                 type="button"
                 className={cn(
-                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
+                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
                   centerId === c.id &&
-                    "bg-secondary hover:bg-secondary text-gray-50"
+                    "bg-primary hover:bg-primary text-gray-50"
                 )}
                 onClick={() => handleClickCenter(c.id)}
               >
@@ -166,9 +176,9 @@ export const CenterStage = ({
                   key={s.id}
                   type="button"
                   className={cn(
-                    "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-secondary/20 transition-colors duration-300",
+                    "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
                     service?.id === s.id &&
-                      "bg-secondary hover:bg-secondary text-gray-50"
+                      "bg-primary hover:bg-primary text-gray-50"
                   )}
                   onClick={() => handleClickService(s)}
                 >
@@ -193,7 +203,7 @@ export const CenterStage = ({
       <ButtonUI
         disabled={isDisabled}
         className="!py-1 !absolute !bottom-0 !left-2"
-        color="secondary"
+        color="primary"
         onClick={handleNext}
       >
         بعدی

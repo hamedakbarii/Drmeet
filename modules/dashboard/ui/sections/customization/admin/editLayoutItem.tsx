@@ -94,7 +94,7 @@ export const EditLayoutItem = ({ onClose }: EditLayoutItemProps) => {
         onSubmit={handleSubmit(onSubmit)}
         className="grid grid-cols-1 sm:grid-cols-2 gap-3"
       >
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="title"
@@ -104,11 +104,11 @@ export const EditLayoutItem = ({ onClose }: EditLayoutItemProps) => {
             name="title"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="pageType"
@@ -131,11 +131,11 @@ export const EditLayoutItem = ({ onClose }: EditLayoutItemProps) => {
             name="pageType"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="priority"
@@ -147,11 +147,11 @@ export const EditLayoutItem = ({ onClose }: EditLayoutItemProps) => {
             name="priority"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="indexFromUI"
@@ -163,7 +163,7 @@ export const EditLayoutItem = ({ onClose }: EditLayoutItemProps) => {
             name="indexFromUI"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -172,7 +172,7 @@ export const EditLayoutItem = ({ onClose }: EditLayoutItemProps) => {
           <ButtonUI
             loading={isPending}
             type="submit"
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
             onClick={handleSubmit(onSubmit)}
           >

@@ -88,7 +88,7 @@ export const ResetPasswordStep = () => {
           errors={errors}
           name="password"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -111,7 +111,7 @@ export const ResetPasswordStep = () => {
           errors={errors}
           name="confirmPassword"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>

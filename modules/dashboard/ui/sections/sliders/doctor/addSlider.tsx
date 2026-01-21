@@ -136,7 +136,7 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
               errors={errors}
               name="title"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -160,7 +160,7 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
               errors={errors}
               name="expireDate"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -183,7 +183,7 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
               errors={errors}
               name="imagePath"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -192,7 +192,7 @@ export const AddSlider = ({ onClose }: AddSliderProps) => {
             <ButtonUI
               loading={isPending}
               type="submit"
-              color="secondary"
+              color="primary"
               className="!text-base !px-7 !py-1"
               onClick={handleSubmit(onSubmit)}
             >

@@ -5,10 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { ErrorMessage } from "@hookform/error-message";
 
-import {
-  getAvailableServicesSelectList,
-  getCenterDoctorsSelectList,
-} from "@/common/services";
+import { getDoctorsSelectList } from "@/modules/doctors/services";
+import { getAvailableServicesSelectList } from "@/common/services";
 import { editDoctorConsultation } from "@/modules/dashboard/services";
 import { AccessControl } from "@/lib/accessControl";
 
@@ -57,13 +55,13 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
       consultationType: consultation?.consultationType || ConsultationType.Text,
       percentagePayment: consultation?.percentagePayment || 0,
       price: consultation?.price || 0,
-      servicesAvailable: consultation?.servicesAvailableId || 0,
+      servicesAvailable: consultation?.serviceId || 0,
     },
     resolver: zodResolver(AddConsultationSchema),
   });
 
   const [doctorsListOptions, setDoctorsListOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
   >([]);
   const [servicesListOptions, setServicesListOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
@@ -129,7 +127,7 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
 
       const { centerId } = workPlace;
 
-      const data = await getCenterDoctorsSelectList(
+      const data = await getDoctorsSelectList(
         {
           CenterId: centerId,
           Q: params.searchedValue,
@@ -145,6 +143,7 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
       const options = data.list.map((d) => ({
         label: d.fullName,
         value: d.id,
+        picture: d.picture?.startsWith("/") ? d.picture : null,
       }));
       setDoctorsListOptions((prev) =>
         params.PageNumber === 1 ? options : [...prev, ...options]
@@ -204,8 +203,14 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
                 disabled={isPending}
                 label="پزشک"
                 value={
-                  doctorsListOptions.find((s) => s.value === field.value) ||
-                  null
+                  doctorsListOptions.find((s) => s.value === field.value) ??
+                  (consultation
+                    ? {
+                        label: consultation.doctorName,
+                        value: consultation.doctorId,
+                        picture: null,
+                      }
+                    : null)
                 }
                 onChange={(o) => field.onChange(o ? o.value : 0)}
                 selectOption={doctorsListOptions}
@@ -217,7 +222,7 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
             errors={errors}
             name="doctor"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -231,8 +236,13 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
                 disabled={isPending}
                 label="خدمت"
                 value={
-                  servicesListOptions.find((s) => s.value === field.value) ||
-                  null
+                  servicesListOptions.find((s) => s.value === field.value) ??
+                  (consultation
+                    ? {
+                        label: consultation.serviceName,
+                        value: consultation.serviceId,
+                      }
+                    : null)
                 }
                 onChange={(o) => field.onChange(o ? o.value : 0)}
                 selectOption={servicesListOptions}
@@ -244,7 +254,7 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
             errors={errors}
             name="servicesAvailable"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -270,7 +280,7 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
             errors={errors}
             name="consultationType"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -290,7 +300,7 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
             errors={errors}
             name="price"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -311,7 +321,7 @@ export const EditConsultation = ({ onClose }: EditConsultationProps) => {
             errors={errors}
             name="percentagePayment"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>

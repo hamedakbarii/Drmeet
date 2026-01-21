@@ -40,7 +40,7 @@ export const CenterFeatures = ({
     <>
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">بخش‌ها</p>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {centerData.centerDepartment?.map((d) => (
             <p
               key={d.departmentId}

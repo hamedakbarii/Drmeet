@@ -133,8 +133,8 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
               {doctor.address.province &&
               doctor.address.city &&
               doctor.address.addressLine
-                ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
-                : "ثبت نشده"}
+                ? ` ${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
+                : " ثبت نشده"}
             </span>
           </p>
         </span>

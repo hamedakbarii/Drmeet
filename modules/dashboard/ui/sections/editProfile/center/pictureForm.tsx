@@ -206,7 +206,7 @@ export const PictureForm = () => {
         <ButtonUI
           loading={isLoading}
           type="submit"
-          color="secondary"
+          color="primary"
           className="!text-base !px-7 !py-1"
           onClick={() => onSubmit()}
         >

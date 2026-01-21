@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { getCenterDoctorsSelectList } from "@/common/services";
+import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -23,7 +23,7 @@ export const Filter = () => {
   } = useConsultationsCtx();
 
   const [doctorsListOptions, setDoctorsListOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
   >([]);
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -47,7 +47,7 @@ export const Filter = () => {
 
       const { centerId } = workPlace;
 
-      const data = await getCenterDoctorsSelectList(
+      const data = await getDoctorsSelectList(
         {
           CenterId: centerId,
           Q: params.searchedValue,
@@ -63,6 +63,7 @@ export const Filter = () => {
       const options = data.list.map((d) => ({
         label: d.fullName,
         value: d.id,
+        picture: d.picture?.startsWith("/") ? d.picture : null,
       }));
       setDoctorsListOptions((prev) =>
         params.PageNumber === 1 ? options : [...prev, ...options]
@@ -91,7 +92,7 @@ export const Filter = () => {
       <ButtonUI
         disabled={isLoading}
         type="submit"
-        className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
+        className="!w-fit lg:!h-fit !bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
       >
         {isLoading ? (
           <ICONS.Loader className="size-5 animate-spin" />

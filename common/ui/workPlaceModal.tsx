@@ -180,7 +180,7 @@ export const WorkPlaceModal = ({
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
           {userRolesOptions.length > 0 && (
-            <div className="space-y-1">
+            <div className="!space-y-1">
               <Controller
                 control={control}
                 name="userType"
@@ -202,13 +202,13 @@ export const WorkPlaceModal = ({
                 name="userType"
                 errors={errors}
                 render={({ message }) => (
-                  <p className="text-rose-500 text-sm">{message}</p>
+                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
                 )}
               />
             </div>
           )}
           {centerOptions.length > 0 && (
-            <div className="space-y-1">
+            <div className="!space-y-1">
               <Controller
                 control={control}
                 name="center"
@@ -237,7 +237,7 @@ export const WorkPlaceModal = ({
                 name="center"
                 errors={errors}
                 render={({ message }) => (
-                  <p className="text-rose-500 text-sm">{message}</p>
+                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
                 )}
               />
             </div>
@@ -247,7 +247,7 @@ export const WorkPlaceModal = ({
             <ButtonUI
               disabled={disabled}
               type="submit"
-              color="secondary"
+              color="primary"
               className="!text-base !px-7 !py-1"
               onClick={handleSubmit(onSubmit)}
             >

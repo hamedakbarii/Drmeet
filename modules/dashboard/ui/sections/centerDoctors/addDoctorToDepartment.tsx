@@ -159,7 +159,7 @@ export const AddDoctorToDepartment = ({
             selectOption={[]}
             value={{ label: doctorName, value: doctorId }}
           />
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <Controller
               control={control}
               name="departmentId"
@@ -182,7 +182,7 @@ export const AddDoctorToDepartment = ({
               errors={errors}
               name="departmentId"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>

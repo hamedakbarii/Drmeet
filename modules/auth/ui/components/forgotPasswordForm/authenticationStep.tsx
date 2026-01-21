@@ -23,11 +23,12 @@ import { ICONS } from "@/constants/icons";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { sendSmsVerificationCodeByUserName } from "@/modules/auth/services";
 
-type IFormType = z.infer<typeof ForgotPasswordAuthenticationSchema>;
+type IForm = z.infer<typeof ForgotPasswordAuthenticationSchema>;
+type IContextForm = z.infer<typeof ForgotPasswordSchema>;
 
 export const AuthenticationStep = () => {
   const { setValue: contextSetValues, getValues: contextGetValues } =
-    useFormContext<z.infer<typeof ForgotPasswordSchema>>();
+    useFormContext<IContextForm>();
   const {
     control,
     formState: { errors },
@@ -35,7 +36,7 @@ export const AuthenticationStep = () => {
     getValues,
     setValue,
     handleSubmit,
-  } = useForm<IFormType>({
+  } = useForm<IForm>({
     defaultValues: {
       userName: "",
       captcha: "",
@@ -54,7 +55,7 @@ export const AuthenticationStep = () => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: IFormType, { signal }) => {
+    async (values: IForm, { signal }) => {
       contextSetValues("userName", values.userName);
       const res = await sendSmsVerificationCodeByUserName(
         {
@@ -103,7 +104,7 @@ export const AuthenticationStep = () => {
           errors={errors}
           name="userName"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -126,7 +127,7 @@ export const AuthenticationStep = () => {
           errors={errors}
           name="captcha"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>

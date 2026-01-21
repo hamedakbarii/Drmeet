@@ -1,9 +1,7 @@
 import moment, { Moment } from "moment";
 import * as z from "zod";
 
-import { validateNationalCode } from "@/lib/validateNationalCode";
 import { phoneNumberValidator } from "@/lib/phoneNumberValidator";
-import { cookiesStorage } from "@/store/cookieStore";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 import { ShiftActivityStatus } from "../enums/shiftActivityStatus";
@@ -156,9 +154,11 @@ const RegisterSchema = z
         .min(1, "نام الزامیست")
         .max(200, "نام باید کمتر از 200 کلمه باشد"),
       nationalCode: z
-        .string()
+        .string({
+          message: "کد ملی خود را وارد کنید",
+        })
         .min(1, "کد ملی خود را وارد کنید")
-        .max(10, "کد ملی باید ده رقمی باشد"),
+        .max(10, `کد ملی باید ${(10).toLocaleString("fa-IR")} رقمی باشد`),
       mobile: z
         .string({ message: "تلفن همراه الزامیست" })
         .min(11, "تلفن همراه باید 11 رقمی باشد")
@@ -266,9 +266,11 @@ const EditPatientProfileSchema = z.object({
     .min(1, "نام الزامیست")
     .max(200, "نام باید کمتر از 200 کلمه باشد"),
   nationalCode: z
-    .string()
+    .string({
+      message: "کد ملی خود را وارد کنید",
+    })
     .min(1, "کد ملی خود را وارد کنید")
-    .max(10, "کد ملی باید ده رقمی باشد"),
+    .max(10, `کد ملی باید ${(10).toLocaleString("fa-IR")} رقمی باشد`),
   mobile: z
     .string({ message: "تلفن همراه الزامیست" })
     .min(11, "تلفن همراه باید 11 رقمی باشد")
@@ -1052,6 +1054,64 @@ const AddCenterDepartmentSchema = z.object({
     }),
 });
 
+const OtpAuthSchema = z.object({
+  phoneNumber: z
+    .string({
+      message: "تلفن همراه را وارد کنید",
+    })
+    .min(1, {
+      message: "تلفن همراه را وارد کنید",
+    })
+    .max(11, `تلفن همراه باید ${(11).toLocaleString("fa-IR")} باشد`),
+});
+
+const OtpAuthLoginSchema = z.object({
+  username: z.string().min(1).max(11),
+  code: z
+    .string({
+      message: "کد تائید الزامیست",
+    })
+    .min(1, "کد تائید را وارد کنید")
+    .max(4, `کد تائید باید ${(4).toLocaleString("fa-IR")} رقمی باشد`),
+});
+
+const OtpAuthRegisterSchema = z.object({
+  firstName: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, {
+      message: "نام الزامیست",
+    }),
+  lastName: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, {
+      message: "نام الزامیست",
+    }),
+  nationalCode: z
+    .string({
+      message: "کد ملی الزامیست",
+    })
+    .min(1, "کد ملی الزامیست")
+    .max(10, `کد ملی باید ${(10).toLocaleString("fa-IR")} رقمی باشد`),
+  phoneNumber: z
+    .string({
+      message: "تلفن همراه را وارد کنید",
+    })
+    .min(1, {
+      message: "تلفن همراه را وارد کنید",
+    })
+    .max(11, `تلفن همراه باید ${(11).toLocaleString("fa-IR")} باشد`),
+  code: z
+    .string({
+      message: "کد تائید الزامیست",
+    })
+    .min(1, "کد تائید را وارد کنید")
+    .max(4, `کد تائید باید ${(4).toLocaleString("fa-IR")} رقمی باشد`),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1095,4 +1155,7 @@ export {
   CenterSettingsSchema,
   PaySchema,
   AddCenterDepartmentSchema,
+  OtpAuthSchema,
+  OtpAuthLoginSchema,
+  OtpAuthRegisterSchema,
 };

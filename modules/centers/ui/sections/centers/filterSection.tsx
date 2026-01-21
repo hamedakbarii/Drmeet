@@ -272,7 +272,7 @@ export const FilterSection = () => {
         <ButtonUI
           type="button"
           endIcon={<ICONS.Refresh className="size-5" />}
-          className="!bg-secondary-dark hover:!bg-secondary-dark/80 w-full max-w-xs !text-base"
+          className="!bg-primary-dark hover:!bg-primary-dark/80 w-full max-w-xs !text-base"
           onClick={handleReset}
         >
           بازنشانی

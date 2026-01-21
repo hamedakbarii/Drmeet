@@ -68,7 +68,7 @@ export const AddProvince = ({ onClose }: AddProvinceProps) => {
   return (
     <DialogUI open title="افزودن استان" onClose={handleClose} maxWidth="xs">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="name"
@@ -78,7 +78,7 @@ export const AddProvince = ({ onClose }: AddProvinceProps) => {
             errors={errors}
             name="name"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -86,7 +86,7 @@ export const AddProvince = ({ onClose }: AddProvinceProps) => {
           <ButtonUI
             loading={isPending}
             type="submit"
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
             onClick={handleSubmit(onSubmit)}
           >

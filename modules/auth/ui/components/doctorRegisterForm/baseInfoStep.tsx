@@ -68,7 +68,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.firstName"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -90,7 +90,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.lastName"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -113,7 +113,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.nationalCode"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -136,7 +136,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.mobile"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>

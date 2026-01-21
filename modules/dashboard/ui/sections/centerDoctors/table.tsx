@@ -269,7 +269,7 @@ export const Table = () => {
           href={`${pathname}/services/${r.id}`}
           className="block w-fit mx-auto"
         >
-          <ICONS.Services className="text-secondary hover:text-secondary/50 transition-colors duration-300" />
+          <ICONS.Services className="text-primary hover:text-primary/50 transition-colors duration-300" />
         </Link>
       ),
     },

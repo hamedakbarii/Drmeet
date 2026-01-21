@@ -106,7 +106,7 @@ export const CenterTable = () => {
         <div className="flex justify-center">
           <BadgeUI
             label={v ? "پایه" : "تکمیلی"}
-            varriant={v ? "success" : "secondary"}
+            varriant={v ? "success" : "primary"}
           />
         </div>
       ),

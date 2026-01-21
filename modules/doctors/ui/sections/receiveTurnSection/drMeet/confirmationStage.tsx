@@ -91,7 +91,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
               label="کارت به کارت"
               control={
                 <Radio
-                  color="secondary"
+                  color="primary"
                   size="small"
                   checked={paymentMethod === PaymentMethod.CreditCard}
                   onChange={() => setPaymentMethod(PaymentMethod.CreditCard)}
@@ -104,7 +104,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
               )} ريال)`}
               control={
                 <Radio
-                  color="secondary"
+                  color="primary"
                   size="small"
                   checked={paymentMethod === PaymentMethod.Wallet}
                   onChange={() => setPaymentMethod(PaymentMethod.Wallet)}
@@ -115,7 +115,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
               label="نقد (حضوری در مطب)"
               control={
                 <Radio
-                  color="secondary"
+                  color="primary"
                   size="small"
                   checked={paymentMethod === PaymentMethod.Cash}
                   onChange={() => setPaymentMethod(PaymentMethod.Cash)}
@@ -155,7 +155,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
               errors={errors}
               name="bankId"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -196,12 +196,12 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         <ButtonUI
           type="button"
           className="!py-1"
-          color="secondary"
+          color="primary"
           onClick={onPrevious}
         >
           برگشت
         </ButtonUI>
-        <ButtonUI type="submit" className="!py-1" color="secondary">
+        <ButtonUI type="submit" className="!py-1" color="primary">
           ثبت نوبت
         </ButtonUI>
       </div>

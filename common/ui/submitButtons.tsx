@@ -6,7 +6,29 @@ interface SubmitButtonsProps {
   loading?: boolean;
   disabled?: boolean;
   submitLabel?: string;
+  submitColor?:
+    | "primary"
+    | "secondary"
+    | "inherit"
+    | "primary"
+    | "success"
+    | "error"
+    | "info"
+    | "warning";
+  submitEndIcon?: React.ReactNode;
+  submitStartIcon?: React.ReactNode;
+  cancelEndIcon?: React.ReactNode;
+  cancelStartIcon?: React.ReactNode;
   cancelLabel?: string;
+  cancelColor?:
+    | "primary"
+    | "secondary"
+    | "inherit"
+    | "primary"
+    | "success"
+    | "error"
+    | "info"
+    | "warning";
   className?: string;
   onSubmit?: () => Promise<void> | void;
   onCancel?: () => Promise<void> | void;
@@ -15,7 +37,13 @@ interface SubmitButtonsProps {
 export const SubmitButtons = ({
   loading,
   disabled,
+  submitColor = "primary",
   submitLabel = "ثبت",
+  submitEndIcon,
+  submitStartIcon,
+  cancelEndIcon,
+  cancelStartIcon,
+  cancelColor = "error",
   cancelLabel = "لغو",
   className,
   onCancel,
@@ -32,7 +60,9 @@ export const SubmitButtons = ({
         loading={loading}
         disabled={disabled}
         type="submit"
-        color="secondary"
+        color={submitColor}
+        endIcon={submitEndIcon}
+        startIcon={submitStartIcon}
         className="!text-base !px-7 !py-1"
         onClick={onSubmit}
       >
@@ -40,7 +70,9 @@ export const SubmitButtons = ({
       </ButtonUI>
       <ButtonUI
         disabled={disabled || loading}
-        color="error"
+        color={cancelColor}
+        endIcon={cancelEndIcon}
+        startIcon={cancelStartIcon}
         onClick={onCancel}
         className="!text-base !px-7 !py-1"
       >

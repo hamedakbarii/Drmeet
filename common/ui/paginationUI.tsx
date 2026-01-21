@@ -41,7 +41,7 @@ export const PaginationUI = ({ pagination }: PaginationUIProps) => {
       shape="rounded"
       count={pagination.totalPages}
       onChange={(e, pn) => handleChange(pn)}
-      color="secondary"
+      color="primary"
       renderItem={(params) => (
         <PaginationItem
           {...params}

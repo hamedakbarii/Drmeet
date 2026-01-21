@@ -147,7 +147,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.name"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -175,7 +175,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.centerType"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -204,7 +204,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.province"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -232,7 +232,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.city"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -253,7 +253,7 @@ export const BaseInfoStep = () => {
           errors={errors}
           name="baseInfo.region"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>

@@ -104,7 +104,7 @@ export const AddDoctorComment = ({
               name="score"
               errors={errors}
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -126,7 +126,7 @@ export const AddDoctorComment = ({
               name="behaviorScore"
               errors={errors}
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -148,7 +148,7 @@ export const AddDoctorComment = ({
               name="economicEfficiencyScore"
               errors={errors}
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -170,7 +170,7 @@ export const AddDoctorComment = ({
               name="recoveryScore"
               errors={errors}
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -192,7 +192,7 @@ export const AddDoctorComment = ({
               name="treatmentQualityScore"
               errors={errors}
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -214,12 +214,12 @@ export const AddDoctorComment = ({
             name="subject"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             name="text"
             control={control}
@@ -238,7 +238,7 @@ export const AddDoctorComment = ({
             name="text"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>

@@ -87,7 +87,7 @@ export const AddLayoutItem = ({ onClose }: AddLayoutItemProps) => {
         onSubmit={handleSubmit(onSubmit)}
         className="grid grid-cols-1 sm:grid-cols-2 gap-3"
       >
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="title"
@@ -97,11 +97,11 @@ export const AddLayoutItem = ({ onClose }: AddLayoutItemProps) => {
             name="title"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="pageType"
@@ -124,11 +124,11 @@ export const AddLayoutItem = ({ onClose }: AddLayoutItemProps) => {
             name="pageType"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="priority"
@@ -140,11 +140,11 @@ export const AddLayoutItem = ({ onClose }: AddLayoutItemProps) => {
             name="priority"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="indexFromUI"
@@ -156,7 +156,7 @@ export const AddLayoutItem = ({ onClose }: AddLayoutItemProps) => {
             name="indexFromUI"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -165,7 +165,7 @@ export const AddLayoutItem = ({ onClose }: AddLayoutItemProps) => {
           <ButtonUI
             loading={isPending}
             type="submit"
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
             onClick={handleSubmit(onSubmit)}
           >

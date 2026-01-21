@@ -1,11 +1,13 @@
 "use client";
 
 import { createContext, useContext, useState } from "react";
+import moment from "jalali-moment";
 
 import {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
 } from "@/modules/dashboard/services";
+import { AccessControl } from "@/lib/accessControl";
 
 import { ICtxValue } from "./models";
 import { IGetPatientReceptionRecordResponse } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordResponse";
@@ -14,6 +16,7 @@ import { IGetPatientReceptionRecordByReceptionIdParams } from "@/modules/dashboa
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { User } from "@/constants/enums";
+import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 
 const ReceptionRecordsCtx = createContext<ICtxValue | null>(null);
 
@@ -38,13 +41,43 @@ const ReceptionRecordsProvider = ({
     string,
     number
   > | null>(null);
-
+  const [date, setDate] = useState<DayRange>({
+    from: null,
+    to: null,
+  });
   const getReceptionRecords = async () => {
     try {
+      const { hasAccess, message } = AccessControl(
+        [User.Patient],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess || !userInfo) {
+        console.error(message);
+
+        return;
+      }
+
       setIsLoading(true);
 
+      const { from, to } = date;
+      const From = from
+        ? moment(
+            `${from.year}/${from.month}/${from.day}`,
+            "jYYYY/jMM/jDD"
+          ).format("YYYY-M-D")
+        : null;
+      const UpTo = to
+        ? moment(`${to.year}/${to.month}/${to.day}`, "jYYYY/jMM/jDD").format(
+            "YYYY-M-D"
+          )
+        : null;
+
       const data = await getPatientReceptionRecord({
-        CenterId: center ? center.value : undefined,
+        PatientId: userInfo.user.personalInfo.customId,
+        CenterRemoteId: center ? center.value : undefined,
+        From: From ?? undefined,
+        UpTo: UpTo ?? undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -62,10 +95,16 @@ const ReceptionRecordsProvider = ({
     params: Omit<IGetPatientReceptionRecordByReceptionIdParams, "PatientId">
   ) => {
     try {
-      if (!userInfo || !userInfo.userRoles.includes(User.Patient))
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Patient],
+        userInfo?.userRoles
+      );
+
+      if (!hasAccess || !userInfo) {
+        console.error(message);
+
+        return;
+      }
 
       setIsSecondaryLoading(true);
 
@@ -95,6 +134,7 @@ const ReceptionRecordsProvider = ({
       selectedRecord,
       pageNumber,
       center,
+      date,
     },
     actions: {
       setIsLoading,
@@ -103,6 +143,7 @@ const ReceptionRecordsProvider = ({
       setCenter,
       setPageNumber,
       setSelectedRecord,
+      setDate,
     },
     handlers: { getReceptionRecords, getReceptionRecordByReceptionId },
   };

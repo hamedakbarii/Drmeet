@@ -44,7 +44,7 @@ export const WalletCard = () => {
       <div className="w-full flex items-start gap-3">
         <WalletChargeModal isActive={isActive} />
 
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <p>کیف پول من</p>
           <p className="font-semibold text-lg">
             {`موجودی: ${formatCurrency(86_235, "fa-IR", {

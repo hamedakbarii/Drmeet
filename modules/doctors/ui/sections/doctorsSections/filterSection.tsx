@@ -492,7 +492,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           disabled={disabled}
           type="submit"
           endIcon={<ICONS.Search className="size-5" />}
-          className="!bg-primary-dark hover:!bg-primary-dark/80 disabled:!bg-gray-200 w-full max-w-xs !text-base"
+          className="w-full max-w-xs !text-base"
         >
           جستجو
         </ButtonUI>
@@ -504,7 +504,8 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
               className={cn("size-5", isPending && "animate-spin")}
             />
           }
-          className="!bg-secondary-dark hover:!bg-secondary-dark/80 disabled:!bg-gray-200 w-full max-w-xs !text-base"
+          color="secondary"
+          className="w-full max-w-xs !text-base"
           onClick={handleReset}
         >
           بازنشانی

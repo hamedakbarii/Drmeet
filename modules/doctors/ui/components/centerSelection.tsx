@@ -86,7 +86,7 @@ export const CenterSelection = ({ centers, goNext }: CenterSelectionProps) => {
           errors={errors}
           name="center"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -109,7 +109,7 @@ export const CenterSelection = ({ centers, goNext }: CenterSelectionProps) => {
           errors={errors}
           name="department"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>

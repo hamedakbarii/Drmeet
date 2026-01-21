@@ -4,16 +4,15 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { ToShamsiDate, twoDigitTime } from "@/lib/dateTimeHelper";
-import { cn } from "@/lib/cn";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
-import { TooltipUI } from "@/common/ui/tooltipUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { getPaymentUrl } from "@/common/services";
+import { useConfirm } from "@/common/ui/confirmUI";
 
 import { useReservedTimesCtx } from "../../context/reservedTimes";
 
@@ -21,7 +20,6 @@ import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientReservedTimesResponse } from "@/modules/dashboard/services/models/IGetPatientReservedTimesResponse";
 import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums";
-import { useConfirm } from "@/common/ui/confirmUI";
 
 type ItemType = IGetPatientReservedTimesResponse["list"][number];
 
@@ -78,7 +76,7 @@ export const Table = () => {
     if (appointment.isPaid) return;
 
     await confirm({
-      description: `برای پرداخت مبلغ ${(100_516).toLocaleString(
+      description: `برای پرداخت مبلغ ${appointment.price.toLocaleString(
         "fa-IR"
       )} ريال به درگاه پرداخت هدایت میشوید. ادامه میدهید؟`,
       submitLabel: "بله",
@@ -98,34 +96,10 @@ export const Table = () => {
 
   const columns: IColumn<ItemType>[] = [
     {
-      title: "وضعیت پرداخت",
-      key: "isPaid",
-      dataIndex: "isPaid",
-      width: 60,
-      render: (v: boolean, r) => (
-        <TooltipUI title={v ? "پرداخت شده" : "پرداخت نشده"}>
-          <ButtonUI
-            loading={isPending}
-            className={cn(
-              "!w-fit lg:!h-fit !min-w-fit !bg-transparent !shadow-none",
-              v ? "!text-green-600" : "!text-gray-600"
-            )}
-            onClick={() => handlePayment(r)}
-          >
-            {isPending ? null : v ? (
-              <ICONS.CircleCheck />
-            ) : (
-              <ICONS.CreditCard />
-            )}
-          </ButtonUI>
-        </TooltipUI>
-      ),
-    },
-    {
       title: "پزشک معالج",
       key: "doctorFullName",
       dataIndex: "doctorFullName",
-      width: 180,
+      width: 120,
     },
     {
       title: "نام مرکز",
@@ -161,6 +135,31 @@ export const Table = () => {
           />
         </div>
       ),
+    },
+    {
+      title: "وضعیت پرداخت",
+      key: "isPaid",
+      dataIndex: "isPaid",
+      width: 60,
+      render: (v: boolean, r) =>
+        v ? (
+          <ButtonUI
+            color="success"
+            endIcon={<ICONS.CircleCheck className="size-5" />}
+            className="flex items-center justify-center gap-3"
+          >
+            پرداخت شده
+          </ButtonUI>
+        ) : (
+          <ButtonUI
+            color="error"
+            endIcon={<ICONS.CreditCard className="size-5" />}
+            className="flex items-center justify-center gap-3"
+            onClick={() => handlePayment(r)}
+          >
+            پرداخت نشده
+          </ButtonUI>
+        ),
     },
   ];
 

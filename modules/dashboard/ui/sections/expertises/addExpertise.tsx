@@ -69,7 +69,7 @@ export const AddExpertise = ({ onClose }: AddExpertiseProps) => {
   return (
     <DialogUI open title="افزودن تخصص" onClose={handleClose} maxWidth="xs">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="name"
@@ -79,7 +79,7 @@ export const AddExpertise = ({ onClose }: AddExpertiseProps) => {
             errors={errors}
             name="name"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -87,7 +87,7 @@ export const AddExpertise = ({ onClose }: AddExpertiseProps) => {
           <ButtonUI
             loading={isPending}
             type="submit"
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
             onClick={handleSubmit(onSubmit)}
           >

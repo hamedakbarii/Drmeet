@@ -30,7 +30,7 @@ export const LoginSection = () => {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <p className="text-2xl font-bold">به دکترمیت خوش آمدید!</p>
           <small className="text-base">اطلاعات کاربری خود رو وارد نمائید</small>
         </div>

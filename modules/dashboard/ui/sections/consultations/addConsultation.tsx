@@ -5,10 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { ErrorMessage } from "@hookform/error-message";
 
-import {
-  getAvailableServicesSelectList,
-  getCenterDoctorsSelectList,
-} from "@/common/services";
+import { getAvailableServicesSelectList } from "@/common/services";
+import { getDoctorsSelectList } from "@/modules/doctors/services";
 import { createDoctorConsultation } from "@/modules/dashboard/services";
 import { AccessControl } from "@/lib/accessControl";
 
@@ -62,7 +60,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
   });
 
   const [doctorsListOptions, setDoctorsListOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
   >([]);
   const [servicesListOptions, setServicesListOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
@@ -127,7 +125,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
 
       const { centerId } = workPlace;
 
-      const data = await getCenterDoctorsSelectList(
+      const data = await getDoctorsSelectList(
         {
           CenterId: centerId,
           Q: params.searchedValue,
@@ -143,6 +141,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
       const options = data.list.map((d) => ({
         label: d.fullName,
         value: d.id,
+        picture: d.picture?.startsWith("/") ? d.picture : null,
       }));
       setDoctorsListOptions((prev) =>
         params.PageNumber === 1 ? options : [...prev, ...options]
@@ -215,7 +214,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
             errors={errors}
             name="doctor"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -242,7 +241,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
             errors={errors}
             name="servicesAvailable"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -268,7 +267,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
             errors={errors}
             name="consultationType"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -288,7 +287,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
             errors={errors}
             name="price"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -309,7 +308,7 @@ export const AddConsultation = ({ onClose }: AddConsultationProps) => {
             errors={errors}
             name="percentagePayment"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>

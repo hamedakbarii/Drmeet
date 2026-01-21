@@ -16,7 +16,7 @@ export const StageStatus = ({ stage, finished }: StageStatusProps) => {
       <div className="absolute w-full h-3 border border-gray-300 rounded-full overflow-hidden">
         <div
           className={cn(
-            "bg-secondary transition-all duration-500 ease-in-out h-full rounded-full",
+            "bg-primary transition-all duration-500 ease-in-out h-full rounded-full",
             stage === ReceiveTurnStage.Center_Stage && "w-1/4",
             stage === ReceiveTurnStage.DateTime_Stage && "w-1/2",
             stage === ReceiveTurnStage.Confirmation_Stage && "w-9/12",
@@ -29,7 +29,7 @@ export const StageStatus = ({ stage, finished }: StageStatusProps) => {
           className={cn(
             "size-11 border shadow-sm rounded-full flex items-center justify-center z-10",
             stage >= ReceiveTurnStage.Center_Stage
-              ? "bg-secondary border-secondary"
+              ? "bg-primary border-primary"
               : "bg-gray-100 border-gray-50"
           )}
         >
@@ -38,7 +38,7 @@ export const StageStatus = ({ stage, finished }: StageStatusProps) => {
               "size-5",
               stage >= ReceiveTurnStage.Center_Stage
                 ? "text-gray-50"
-                : "text-secondary"
+                : "text-primary"
             )}
           />
         </div>
@@ -48,7 +48,7 @@ export const StageStatus = ({ stage, finished }: StageStatusProps) => {
           className={cn(
             "size-11 border shadow-sm rounded-full flex items-center justify-center z-10",
             stage >= ReceiveTurnStage.DateTime_Stage
-              ? "bg-secondary border-secondary"
+              ? "bg-primary border-primary"
               : "bg-gray-100 border-gray-50"
           )}
         >
@@ -57,7 +57,7 @@ export const StageStatus = ({ stage, finished }: StageStatusProps) => {
               "size-5",
               stage >= ReceiveTurnStage.DateTime_Stage
                 ? "text-gray-50"
-                : "text-secondary"
+                : "text-primary"
             )}
           />
         </div>
@@ -67,7 +67,7 @@ export const StageStatus = ({ stage, finished }: StageStatusProps) => {
           className={cn(
             "size-11 border shadow-sm rounded-full flex items-center justify-center z-10",
             stage >= ReceiveTurnStage.Confirmation_Stage
-              ? "bg-secondary border-secondary"
+              ? "bg-primary border-primary"
               : "bg-gray-100 border-gray-50"
           )}
         >
@@ -76,7 +76,7 @@ export const StageStatus = ({ stage, finished }: StageStatusProps) => {
               "size-6",
               stage >= ReceiveTurnStage.Confirmation_Stage
                 ? "text-gray-50"
-                : "text-secondary"
+                : "text-primary"
             )}
           />
         </div>

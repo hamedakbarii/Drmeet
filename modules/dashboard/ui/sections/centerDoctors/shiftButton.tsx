@@ -60,7 +60,7 @@ export const ShiftButton = ({
         className="!bg-transparent !border-none !min-w-fit !shadow-none"
         onClick={handleClick}
       >
-        <ICONS.CalendarClock className="text-secondary hover:text-secondary/50 transition-colors duration-300" />
+        <ICONS.CalendarClock className="text-primary hover:text-primary/50 transition-colors duration-300" />
       </ButtonUI>
       <Popover
         id={id}

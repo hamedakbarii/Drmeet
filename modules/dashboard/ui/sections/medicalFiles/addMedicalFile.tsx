@@ -94,7 +94,7 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
             errors={errors}
             name="file"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -103,7 +103,7 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
           <ButtonUI
             type="submit"
             loading={isPending}
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
           >
             ثبت

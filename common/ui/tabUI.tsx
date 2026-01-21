@@ -36,7 +36,7 @@ export const TabUI = <L extends ReactNode, V>({
       TabIndicatorProps={{
         children: <span className="MuiTabs-indicatorSpan" />,
       }}
-      textColor="secondary"
+      textColor="primary"
     >
       {tabs.map((tab) => (
         <Tab

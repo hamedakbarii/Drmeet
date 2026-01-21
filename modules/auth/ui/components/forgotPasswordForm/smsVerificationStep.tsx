@@ -9,7 +9,7 @@ import Grid from "@mui/material/Grid2";
 import { OtpInput } from "reactjs-otp-input";
 import toast from "react-hot-toast";
 
-import { loginBySmsCode } from "@/modules/auth/services";
+import { otpLogin } from "@/modules/auth/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
@@ -23,19 +23,20 @@ import {
   ForgotPasswordSmsVerificationSchema,
 } from "@/constants/schemas";
 
-type IFormType = z.infer<typeof ForgotPasswordSmsVerificationSchema>;
+type IForm = z.infer<typeof ForgotPasswordSmsVerificationSchema>;
+type IContextForm = z.infer<typeof ForgotPasswordSchema>;
 
 export const SmsVerificationStep = () => {
   const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const { setValue: contextSetValues, getValues: contextGetValues } =
-    useFormContext<z.infer<typeof ForgotPasswordSchema>>();
+    useFormContext<IContextForm>();
   const {
     control,
     formState: { errors },
     watch,
     handleSubmit,
-  } = useForm<IFormType>({
+  } = useForm<IForm>({
     defaultValues: {
       confirmCode: "",
     },
@@ -45,9 +46,9 @@ export const SmsVerificationStep = () => {
   const [openWorkPlace, setOpenWorkPlace] = useState(false);
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: IFormType, { signal }) => {
+    async (values: IForm, { signal }) => {
       const username = contextGetValues("userName");
-      const data = await loginBySmsCode(
+      const data = await otpLogin(
         {
           username,
           code: values.confirmCode,
@@ -135,7 +136,7 @@ export const SmsVerificationStep = () => {
         errors={errors}
         name="confirmCode"
         render={({ message }) => (
-          <p className="text-rose-500 text-sm">{message}</p>
+          <p className="text-rose-500 text-sm mr-1.5">{message}</p>
         )}
       />
 

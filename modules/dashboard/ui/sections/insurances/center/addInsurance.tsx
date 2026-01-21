@@ -149,7 +149,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
             <ButtonUI
               disabled={isLoading}
               type="button"
-              className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
+              className="!w-fit lg:!h-fit !bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
               onClick={handleSearch}
             >
               {isLoading ? (
@@ -174,7 +174,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
             <ButtonUI
               loading={isPending}
               type="submit"
-              color="secondary"
+              color="primary"
               className="!text-base !px-7 !py-1"
               onClick={() => onSubmit()}
             >

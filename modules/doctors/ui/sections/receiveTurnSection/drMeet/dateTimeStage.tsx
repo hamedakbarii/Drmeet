@@ -15,7 +15,7 @@ import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { localStorageUtils } from "@/lib/utils/storage";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { UnAuthorized } from "@/common/ui/unAuthorized";
+import { OtpAuthModal } from "@/common/ui/otpAuthModal";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { CalendarUI } from "@/common/ui/calendarUI";
 import { ITabChildren, TabUI } from "@/common/ui/tabUI";
@@ -60,7 +60,6 @@ export const DateTimeStage = ({
   const { setValue, getValues, watch } = useFormContext<FromType>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
-  const [isLoading, setIsLoading] = useState(false);
   const [doctorShifts, setDoctorShifts] =
     useState<IGetDoctorAvailableReserveTimesResponse | null>(null);
   const [doctorClosestShift, setDoctorClosestShift] =
@@ -216,7 +215,7 @@ export const DateTimeStage = ({
       {/* Closest Appointment Section */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
-          color="secondary"
+          color="primary"
           checked={dateTimePickKind === DateTimePickKind.Closest}
           onChange={() => {
             setValue("shiftId", 0);
@@ -265,7 +264,7 @@ export const DateTimeStage = ({
       {/* Custom Appointment Section */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
-          color="secondary"
+          color="primary"
           checked={dateTimePickKind === DateTimePickKind.Custom}
           onChange={() => {
             setValue("shiftId", 0);
@@ -330,8 +329,8 @@ export const DateTimeStage = ({
                           disabled={!t.isShiftAvailable}
                           type="button"
                           className={cn(
-                            "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
-                            t.timeId === timeId && "bg-secondary text-gray-50"
+                            "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
+                            t.timeId === timeId && "bg-primary text-gray-50"
                           )}
                           onClick={() => handleTimeClick(t.timeId)}
                         >
@@ -355,11 +354,11 @@ export const DateTimeStage = ({
         </div>
       </div>
 
-      {!isLoggedIn && <UnAuthorized onClose={() => setIsLoggedIn(true)} />}
+      {!isLoggedIn && <OtpAuthModal onClose={() => setIsLoggedIn(true)} />}
 
       <div className="w-full flex justify-end items-center gap-2.5">
         <ButtonUI
-          color="secondary"
+          color="primary"
           type="button"
           className="!py-1"
           onClick={onPrevious}
@@ -367,7 +366,7 @@ export const DateTimeStage = ({
           برگشت
         </ButtonUI>
         <ButtonUI
-          color="secondary"
+          color="primary"
           type="button"
           disabled={isDisabled}
           className="!py-1"

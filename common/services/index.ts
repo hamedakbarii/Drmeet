@@ -45,6 +45,10 @@ import { IGetBanksSelectListParams } from "./models/IGetBanksSelectListParams";
 import { IGetBanksSelectListResponse } from "./models/IGetBanksSelectListResponse";
 import { IGetPaymentUrlParams } from "./models/IGetPaymentUrlParams";
 import { IGetPaymentUrlResponse } from "./models/IGetPaymentUrlResponse";
+import { ICheckRegistrationParams } from "./models/ICheckRegistrationParams";
+import { IAuthResponse } from "@/modules/auth/services/models/IAuthResponse";
+import { ICreatePatientByOtpBody } from "./models/ICreatePatientByOtpBody";
+import { ISendSmsVerficationByPhoneNumberBody } from "./models/ISendSmsVerficationByPhoneNumberBody";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -625,6 +629,64 @@ const getPaymentUrl = async (
   }
 };
 
+const checkRegistration = async (
+  params: ICheckRegistrationParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<boolean>>(
+      "OTP/CheckUserByUserName",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_IS_REGISTERED_BY_PHONE_NUMBER", error);
+  }
+};
+
+const createPatientByOtp = async (
+  body: ICreatePatientByOtpBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<IAuthResponse>>(
+      "patient/CreatePatientByOTP",
+      body,
+      config
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_PATIENT_BY_OTP", error);
+  }
+};
+
+const sendSmsVerficationByPhoneNumber = async (
+  body: ISendSmsVerficationByPhoneNumberBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "OTP/SendOTPCodeByMobile",
+      body,
+      config
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_SENDING_SMS_VERIFICATION_BY_PHONE_NUMBER", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -654,4 +716,7 @@ export {
   getCenterDoctorsSelectList,
   getBanksSelectList,
   getPaymentUrl,
+  checkRegistration,
+  createPatientByOtp,
+  sendSmsVerficationByPhoneNumber,
 };

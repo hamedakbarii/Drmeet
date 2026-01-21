@@ -49,7 +49,7 @@ export const HealthReportCard = ({
       onClick={handleClick}
     >
       <div className="w-full flex justify-between items-start">
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <p>{title}</p>
           <p className="font-semibold text-lg">{`مقدار فعلی: ${formatCurrency(
             current,

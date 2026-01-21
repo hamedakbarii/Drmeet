@@ -70,8 +70,10 @@ export const SearchResultModal = ({
 
       const data = await getDoctorsSelectList({
         Q: params?.q,
-        CityId: params?.cityId,
-        ExpertiseId: params?.expertiseId,
+        CityId: params?.cityId ? Number(params.cityId) : undefined,
+        ExpertiseId: params?.expertiseId
+          ? Number(params?.expertiseId)
+          : undefined,
       });
       if (!data) return;
 

@@ -9,8 +9,8 @@ import { ICenterRegisterResponse } from "./models/ICenterRegisterResponse";
 import { ILoginBody } from "./models/ILoginBody";
 import { ILoginResponse } from "./models/ILoginResponse";
 import { ISendSmsVerificationCodeByUserNameBody } from "./models/ISendSmsVerificationCodeByUserNameBody,";
-import { IloginBySmsCodeBody } from "./models/IloginBySmsCodeBody";
 import { IAuthResponse } from "./models/IAuthResponse";
+import { IOtpLoginBody } from "./models/IOtpLoginBody";
 
 const Login = async (body: ILoginBody, config?: AxiosRequestConfig<any>) => {
   try {
@@ -98,8 +98,8 @@ const sendSmsVerificationCodeByUserName = async (
   }
 };
 
-const loginBySmsCode = async (
-  body: IloginBySmsCodeBody,
+const otpLogin = async (
+  body: IOtpLoginBody,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
@@ -123,5 +123,5 @@ export {
   RegisterDoctor,
   CenterRegister,
   sendSmsVerificationCodeByUserName,
-  loginBySmsCode,
+  otpLogin,
 };

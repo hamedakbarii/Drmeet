@@ -216,7 +216,7 @@ export const DatePickerUI = memo(
             }}
             renderFooter={() => (
               <div className="flex items-center justify-center !pb-4 !-mt-5">
-                <ButtonUI onClick={handleToday} className="!bg-secondary">
+                <ButtonUI onClick={handleToday} className="!bg-primary">
                   امروز
                 </ButtonUI>
               </div>
@@ -270,7 +270,7 @@ export const DatePickerUI = memo(
             }}
             renderFooter={() => (
               <div className="flex items-center justify-center !pb-4 !-mt-5">
-                <ButtonUI onClick={handleToday} className="!bg-secondary">
+                <ButtonUI onClick={handleToday} className="!bg-primary">
                   امروز
                 </ButtonUI>
               </div>

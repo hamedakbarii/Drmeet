@@ -210,7 +210,7 @@ export const AdminTable = (props: AdminTableProps) => {
         <div className="flex justify-center">
           <BadgeUI
             label={v ? "پایه" : "تکمیلی"}
-            varriant={v ? "success" : "secondary"}
+            varriant={v ? "success" : "primary"}
           />
         </div>
       ),
@@ -238,7 +238,7 @@ export const AdminTable = (props: AdminTableProps) => {
       title: (
         <Checkbox
           size="small"
-          color="secondary"
+          color="primary"
           checked={selectedAll}
           onClick={() => handleSelectAll(!selectedAll)}
         />
@@ -246,7 +246,7 @@ export const AdminTable = (props: AdminTableProps) => {
       render: (v) => (
         <Checkbox
           size="small"
-          color="secondary"
+          color="primary"
           checked={isSelected(v)}
           onClick={() => {
             const isChecked = !props.selectedBaseInsurances.includes(v);

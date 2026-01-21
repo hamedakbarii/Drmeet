@@ -52,7 +52,7 @@ export const DepartmentButton = ({
         className="!bg-transparent !border-none !min-w-fit !shadow-none"
         onClick={handleClick}
       >
-        <ICONS.Departments className="text-secondary hover:text-secondary/50 transition-colors duration-300" />
+        <ICONS.Departments className="text-primary hover:text-primary/50 transition-colors duration-300" />
       </ButtonUI>
       <Popover
         id={id}

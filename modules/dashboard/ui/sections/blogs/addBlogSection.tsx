@@ -137,7 +137,7 @@ export const AddBlogSection = () => {
                 errors={errors}
                 name="title"
                 render={({ message }) => (
-                  <p className="text-rose-500 text-sm">{message}</p>
+                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
                 )}
               />
             </div>
@@ -159,7 +159,7 @@ export const AddBlogSection = () => {
                 errors={errors}
                 name="tags"
                 render={({ message }) => (
-                  <p className="text-rose-500 text-sm">{message}</p>
+                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
                 )}
               />
             </div>
@@ -181,7 +181,7 @@ export const AddBlogSection = () => {
                 errors={errors}
                 name="summaryText"
                 render={({ message }) => (
-                  <p className="text-rose-500 text-sm">{message}</p>
+                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
                 )}
               />
             </div>
@@ -200,7 +200,7 @@ export const AddBlogSection = () => {
             errors={errors}
             name="text"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>

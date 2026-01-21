@@ -97,7 +97,7 @@ const PictureItem = ({
             <button
               type="button"
               disabled={disabled}
-              className="cursor-pointer disabled:bg-gray-100 disabled:text-gray-300 bg-gray-50 text-secondary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
+              className="cursor-pointer disabled:bg-gray-100 disabled:text-gray-300 bg-gray-50 text-primary hover:bg-gray-100 p-2 transition-colors duration-300 rounded-sm shadow-sm border border-gray-300"
               onClick={handleSetAsPicture}
             >
               <ICONS.Star
@@ -105,7 +105,7 @@ const PictureItem = ({
                   "size-4.5",
                   profilePicture === currentItem.picture &&
                     !disabled &&
-                    "fill-secondary"
+                    "fill-primary"
                 )}
               />
             </button>

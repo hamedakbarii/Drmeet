@@ -10,7 +10,7 @@ const BASE_URL =
 
 export const CenterBanner = ({ name, picture }: CenterBannerProps) => {
   return (
-    <section className="size-full py-10 px-5 sm:py-20 sm:px-20 rounded-sm bg-secondary">
+    <section className="size-full py-10 px-5 sm:py-20 sm:px-20 rounded-sm bg-primary">
       <div className="flex items-center gap-6">
         <div className="relative size-20 sm:size-44 rounded-sm overflow-hidden">
           <Image

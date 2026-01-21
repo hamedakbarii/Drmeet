@@ -93,7 +93,7 @@ export const EditCenterDepartment = ({
   return (
     <DialogUI open title="ویرایش بخش" onClose={handleClose} maxWidth="xs">
       <form onSubmit={handleSubmit(onSubmit)} className="h-full relative pb-14">
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="title"
@@ -110,7 +110,7 @@ export const EditCenterDepartment = ({
             errors={errors}
             name="title"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>

@@ -48,7 +48,7 @@ export const UserInfoStep = () => {
           errors={errors}
           name="userInfo.adminName"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -72,7 +72,7 @@ export const UserInfoStep = () => {
           errors={errors}
           name="userInfo.password"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -96,7 +96,7 @@ export const UserInfoStep = () => {
           errors={errors}
           name="userInfo.confirmPassword"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>

@@ -30,7 +30,7 @@ export const PatientRegisterSection = () => {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <p className="text-2xl font-bold">ثبت نام بیماران در دکترمیت</p>
           <small className="text-base">اطلاعات خود را وارد کنید</small>
         </div>

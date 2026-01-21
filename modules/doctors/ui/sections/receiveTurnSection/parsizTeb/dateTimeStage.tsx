@@ -9,10 +9,11 @@ import { cn } from "@/lib/cn";
 import { toPersianTimes } from "@/lib/dateTimeHelper";
 import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { localStorageUtils } from "@/lib/utils/storage";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { UnAuthorized } from "@/common/ui/unAuthorized";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { OtpAuthModal } from "@/common/ui/otpAuthModal";
 import { CalendarUI } from "@/common/ui/calendarUI";
 
 import { ICONS } from "@/constants/icons";
@@ -24,7 +25,7 @@ import { FromType } from ".";
 interface DateTimeStageProps {
   doctorId: number;
   centerId: number;
-  departmentId?: number;
+  departmentId: number;
   onPrevious: () => void;
   onNext: () => void;
 }
@@ -41,43 +42,46 @@ export const DateTimeStage = ({
   const { setValue, getValues, watch } = useFormContext<FromType>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
-  const [isLoading, setIsLoading] = useState(false);
   const [selectedDay, setSelectedDay] = useState<DayValue | null>(today);
   const [parsizTebShifts, setParsizTebShifts] =
     useState<IGetParsizTebDoctorShiftTimesResponse | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(true);
 
-  const getDoctorReserveTimes = async () => {
-    try {
-      if (!selectedDay) return;
+  const { isPending: isLoading, onSubmit: getDoctorReserveTimes } =
+    useAbortableCall<IGetParsizTebDoctorShiftTimesResponse[] | null>(
+      async ({ signal }) => {
+        if (!selectedDay) return null;
 
-      setIsLoading(true);
+        const { year, month, day } = selectedDay;
+        const date: string = moment(
+          `${year}/${month}/${day}`,
+          "jYYYY/jMM/jDD"
+        ).format("YYYY-M-D");
 
-      const { year, month, day } = selectedDay;
-      const date: string = moment(
-        `${year}/${month}/${day}`,
-        "jYYYY/jMM/jDD"
-      ).format("YYYY-M-D");
+        const data = await getParsizTebDoctorShiftTimes(
+          {
+            CenterId: centerId,
+            DepartmentId: departmentId,
+            DoctorId: doctorId,
+            Date: date,
+          },
+          {
+            signal,
+          }
+        );
 
-      if (!departmentId) return;
-      const data = await getParsizTebDoctorShiftTimes({
-        CenterId: centerId,
-        DepartmentId: departmentId,
-        DoctorId: doctorId,
-        Date: date,
-      });
-      if (!data) return setParsizTebShifts(null);
+        return data;
+      },
+      (data) => {
+        if (!data || data.length === 0) return setParsizTebShifts(null);
 
-      const result = data[0];
-      setValue("centerDoctorShiftRangeId", result.centerDoctorShiftRangeId);
-      setValue("requestDate", result.date);
-      setParsizTebShifts(result);
-    } catch (error) {
-      console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+        const result = data[0];
+        setValue("centerDoctorShiftRangeId", result.centerDoctorShiftRangeId);
+        setValue("requestDate", result.date);
+        setParsizTebShifts(result);
+      },
+      (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
+    );
 
   const handleTimeClick = (time: string) => {
     const requestTimes = getValues("requestTimes");
@@ -148,9 +152,9 @@ export const DateTimeStage = ({
                           disabled={t.reservedBefore}
                           type="button"
                           className={cn(
-                            "py-1 px-3 h-fit disabled:bg-secondary/10 disabled:text-gray-600 disabled:hover:bg-secondary/20 disabled:cursor-default rounded-sm bg-secondary/20 text-gray-600 cursor-pointer hover:bg-secondary hover:text-gray-50 transition-colors duration-300",
+                            "py-1 px-3 h-fit disabled:bg-primary/10 disabled:text-gray-600 disabled:hover:bg-primary/20 disabled:cursor-default rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
                             requestTimes?.includes(t.time) &&
-                              "bg-secondary text-gray-50"
+                              "bg-primary text-gray-50"
                           )}
                           onClick={() => handleTimeClick(t.time)}
                         >
@@ -164,7 +168,9 @@ export const DateTimeStage = ({
                     )
                   ) : (
                     selectedDay && (
-                      <p className="size-full text-center">پزشک شیفت ندارد</p>
+                      <p className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-3 size-full text-center">
+                        پزشک شیفت ندارد
+                      </p>
                     )
                   )}
                 </div>
@@ -174,11 +180,11 @@ export const DateTimeStage = ({
         </div>
       </div>
 
-      {!isLoggedIn && <UnAuthorized onClose={() => setIsLoggedIn(true)} />}
+      {!isLoggedIn && <OtpAuthModal onClose={() => setIsLoggedIn(true)} />}
 
-      <div className="w-full flex justify-end items-center gap-2.5">
+      <div className="w-full flex justify-end items-center gap-2.5 absolute bottom-0">
         <ButtonUI
-          color="secondary"
+          color="primary"
           type="button"
           className="!py-1"
           onClick={onPrevious}
@@ -186,7 +192,7 @@ export const DateTimeStage = ({
           برگشت
         </ButtonUI>
         <ButtonUI
-          color="secondary"
+          color="primary"
           type="button"
           disabled={isDisabled}
           className="!py-1"

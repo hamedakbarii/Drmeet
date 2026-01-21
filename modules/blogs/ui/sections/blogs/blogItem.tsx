@@ -35,7 +35,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
 
       <div className="flex items-end justify-between p-3 pt-0">
         {blog.tags && (
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <p className="text-sm">برچسب‌ها :</p>
             <div className="flex items-center gap-1.5">
               {blog.tags.split(",").map((tag) => (
@@ -70,7 +70,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
 
       <div className="flex items-center justify-end p-2">
         <Link href={`/blogs/${blog.id}`}>
-          <ButtonUI color="secondary">ادامه مطلب</ButtonUI>
+          <ButtonUI color="primary">ادامه مطلب</ButtonUI>
         </Link>
       </div>
     </div>
@@ -83,7 +83,7 @@ export const BlogItemSkeleton = () => (
 
     <div className="space-y-2 p-3">
       <Skeleton variant="rectangular" className="!w-24 !h-7 !rounded-sm" />
-      <div className="space-y-1">
+      <div className="!space-y-1">
         <Skeleton variant="rectangular" className="!w-full !h-5 !rounded-sm" />
         <Skeleton variant="rectangular" className="!w-full !h-5 !rounded-sm" />
         <Skeleton variant="rectangular" className="!w-full !h-5 !rounded-sm" />
@@ -91,7 +91,7 @@ export const BlogItemSkeleton = () => (
     </div>
 
     <div className="flex items-end justify-between p-3 pt-0">
-      <div className="space-y-1">
+      <div className="!space-y-1">
         <Skeleton variant="rectangular" className="!w-12 !h-5 !rounded-sm" />
         <div className="flex items-center gap-1.5">
           {Array.from({ length: 3 }).map((_, index) => (

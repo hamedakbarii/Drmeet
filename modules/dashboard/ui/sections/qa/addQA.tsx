@@ -167,7 +167,7 @@ const AddQA = ({ onClose }: AddQAProps) => {
             errors={errors}
             name="text"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -183,7 +183,7 @@ const AddQA = ({ onClose }: AddQAProps) => {
             errors={errors}
             name="type"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -263,7 +263,7 @@ const AddQA = ({ onClose }: AddQAProps) => {
           <ButtonUI
             loading={isPending}
             type="submit"
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
             onClick={handleSubmit(onSubmit)}
           >

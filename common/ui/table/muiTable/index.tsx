@@ -406,7 +406,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
             shape="rounded"
             count={totalPages}
             onChange={(e, pn) => onPaginationLoad(pn, pageSize)}
-            color="secondary"
+            color="primary"
             renderItem={(params) => (
               <PaginationItem
                 {...params}

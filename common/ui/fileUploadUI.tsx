@@ -151,7 +151,7 @@ export const FileUploadUI = ({
           <button
             disabled={disabled}
             type="button"
-            className="w-7 h-7 cursor-pointer disabled:bg-gray-300 disabled:text-[#a8afbb] disabled:hover:text-[#a8afbb] border border-gray-400 text-gray-400 bg-secondary-400 rounded-full flex justify-center items-center absolute -top-2 right-0 z-10 bg-white hover:bg-rose-500 hover:text-white transition-colors"
+            className="w-7 h-7 cursor-pointer disabled:bg-gray-300 disabled:text-[#a8afbb] disabled:hover:text-[#a8afbb] border border-gray-400 text-gray-400 bg-primary-400 rounded-full flex justify-center items-center absolute -top-2 right-0 z-10 bg-white hover:bg-rose-500 hover:text-white transition-colors"
             onClick={removeFile}
           >
             <ICONS.Close className="w-5 h-5" />

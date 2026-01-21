@@ -57,9 +57,9 @@ const DoctorDepartmentsButton = ({
           type="button"
           disabled={isPending}
           className={cn(
-            "border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-secondary/30 transition-colors duration-300 disabled:cursor-not-allowed",
+            "border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-primary/30 transition-colors duration-300 disabled:cursor-not-allowed",
             d.id.toString() === activeDepartment &&
-              "bg-secondary/90 text-gray-50 hover:bg-secondary/90",
+              "bg-primary/90 text-gray-50 hover:bg-primary/90",
             isPending && "opacity-50",
             isPending &&
               d.id.toString() !== activeDepartment &&

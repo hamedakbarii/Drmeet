@@ -75,7 +75,7 @@ export const PasswordManagement = () => {
       className="relative h-full space-y-2"
     >
       <div className="flex items-center gap-3">
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="password"
@@ -87,11 +87,11 @@ export const PasswordManagement = () => {
             name="password"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="confirmPassword"
@@ -103,7 +103,7 @@ export const PasswordManagement = () => {
             name="confirmPassword"
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -113,7 +113,7 @@ export const PasswordManagement = () => {
         <ButtonUI
           loading={isLoading}
           type="submit"
-          color="secondary"
+          color="primary"
           className="!text-base !px-7 !py-1"
           onClick={handleSubmit(onSubmit)}
         >

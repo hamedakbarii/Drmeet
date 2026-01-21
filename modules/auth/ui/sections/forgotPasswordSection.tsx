@@ -31,7 +31,7 @@ export const ForgotPasswordSection = () => {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <p className="text-2xl font-bold">ورود با نام رمز یکبار مصرف</p>
           <small className="text-base">
             نام کاربری که هنگام عضویت استفاده کردید را وارد کنید تا کد چهار

@@ -18,7 +18,7 @@ const ShiftStatusLabels = {
   },
   [ShiftStatus.Booked]: {
     label: "رزرو شده",
-    color: "secondary",
+    color: "primary",
   },
   [ShiftStatus.InProgress]: {
     label: "درحال انجام",

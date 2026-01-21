@@ -33,7 +33,7 @@ const CommentItem = ({ item }: CommentItemProps) => {
                 />
               </div>
 
-              <div className="space-y-1">
+              <div className="!space-y-1">
                 <p>{item.authorName}</p>
                 <small>{item.email}</small>
               </div>
@@ -46,7 +46,7 @@ const CommentItem = ({ item }: CommentItemProps) => {
 
           <Stars value={item.score} readOnly />
 
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <p className="text-base">{`موضوع: ${item.subject}`}</p>
             <p className="text-justify indent-4">{item.text}</p>
           </div>

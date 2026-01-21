@@ -117,7 +117,7 @@ export const AddCity = ({ onClose }: AddCityProps) => {
   return (
     <DialogUI open title="افزودن شهر" onClose={handleClose} maxWidth="xs">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="province"
@@ -137,11 +137,11 @@ export const AddCity = ({ onClose }: AddCityProps) => {
             errors={errors}
             name="province"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="name"
@@ -151,7 +151,7 @@ export const AddCity = ({ onClose }: AddCityProps) => {
             errors={errors}
             name="name"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>

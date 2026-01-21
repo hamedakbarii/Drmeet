@@ -135,7 +135,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
     <DialogUI open title="ویرایش تعرفه" onClose={handleClose} maxWidth="sm">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <Controller
               control={control}
               name="servicesAvailableId"
@@ -161,11 +161,11 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
               errors={errors}
               name="servicesAvailableId"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <Controller
               control={control}
               name="price"
@@ -181,11 +181,11 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
               errors={errors}
               name="price"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <Controller
               control={control}
               name="percentagePayment"
@@ -202,7 +202,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
               errors={errors}
               name="percentagePayment"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -211,7 +211,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
           <ButtonUI
             loading={isPending}
             type="submit"
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
             onClick={handleSubmit(onSubmit)}
           >

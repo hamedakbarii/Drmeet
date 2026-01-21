@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { createReserveTime } from "../../services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { UnAuthorized } from "@/common/ui/unAuthorized";
 import { PayModal } from "@/common/ui/payModal";
 import { useConfirm } from "@/common/ui/confirmUI";
-import { useRouter } from "next/navigation";
+import { OtpAuthModal } from "@/common/ui/otpAuthModal";
 
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 
@@ -39,18 +39,12 @@ export const ReserveTime = ({
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const confirm = useConfirm();
 
-  const [showLogInModal, setShowLogInModal] = useState(false);
+  const [showOtpModal, setShowOtpModal] = useState(false);
   const [showPayModal, setShowPayModal] = useState(false);
 
-  const { isPending, onSubmit: handleReserveTime } = useAbortableCall(
+  const { isPending, onSubmit: onReserveTime } = useAbortableCall(
     async (values: { bankId: number }, { signal }) => {
-      if (!userInfo) {
-        setShowLogInModal(true);
-
-        return null;
-      }
-
-      if (!service) return null;
+      if (!service || !userInfo) return null;
 
       const res = await createReserveTime(
         {
@@ -95,12 +89,18 @@ export const ReserveTime = ({
     }
   );
 
+  const handleReserveTime = () => {
+    if (!userInfo) return setShowOtpModal(true);
+
+    return setShowPayModal(true);
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <button
         type="button"
         disabled={isPending || !isAppointmentAvailable}
-        onClick={() => setShowPayModal(true)}
+        onClick={handleReserveTime}
         className="!bg-green-600 hover:!bg-green-500 cursor-pointer disabled:!bg-green-600/20 disabled:!cursor-not-allowed text-gray-50 !text-base !px-4 !py-2 !rounded-xl transition-colors duration-300"
       >
         دریافت نوبت
@@ -113,13 +113,16 @@ export const ReserveTime = ({
         نوبت‌های دیگر
       </Link>
 
-      {showLogInModal && (
-        <UnAuthorized onClose={() => setShowLogInModal(false)} />
+      {showOtpModal && (
+        <OtpAuthModal
+          onCompelete={() => setShowPayModal(true)}
+          onClose={() => setShowOtpModal(false)}
+        />
       )}
       {showPayModal && (
         <PayModal
           disabled={isPending}
-          onSubmit={handleReserveTime}
+          onSubmit={onReserveTime}
           onClose={() => setShowPayModal(false)}
         />
       )}

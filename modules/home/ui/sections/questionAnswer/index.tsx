@@ -9,7 +9,7 @@ export const QuestionAnswer = () => {
     <section className="my-10 relative p-10 pb-32 lg:pt-32 lg:pb-60 bg-[#EFEFEF] flex flex-col md:flex-row items-center justify-evenly gap-5">
       <div className="space-y-3 w-full max-w-sm">
         <h2 className="text-4xl text-primary">سوالات متداول</h2>
-        <p className="text-2xl text-secondary">اغلب سوالات پرسیده شده</p>
+        <p className="text-2xl text-primary">اغلب سوالات پرسیده شده</p>
 
         <p className="text-justify text-base">
           اگر شما یک طراح هستین و یا با طراحی های گرافیکی سروکار دارید به متن

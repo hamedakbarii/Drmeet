@@ -100,7 +100,7 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
       title: (
         <Checkbox
           size="small"
-          color="secondary"
+          color="primary"
           checked={selectedAll}
           onClick={() => handleSelectAll(!selectedAll)}
         />
@@ -108,7 +108,7 @@ export const AdminTable = ({ haveSelect }: AdminTableProps) => {
       render: (v) => (
         <Checkbox
           size="small"
-          color="secondary"
+          color="primary"
           checked={selectedServices.some((s) => s === v)}
           onClick={() => {
             const isChecked = !selectedServices.includes(v);

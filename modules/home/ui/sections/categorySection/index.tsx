@@ -6,7 +6,7 @@ import { CategoryList } from "./components/categoryList";
 export const CategorySection = () => {
   return (
     <section className="bg-[#f0f0f0] relative mt-56 pt-[530px] md:pt-[350px] lg:pt-[200px] pb-64 lg:pb-24 xl:pb-[100px]">
-      <div className="absolute -top-36 right-1/2 translate-x-1/2 w-full max-w-11/12 flex flex-col-reverse lg:flex-row items-center justify-evenly bg-gradient-to-r from-secondary to-primary rounded-xl py-2 px-6 lg:p-10">
+      <div className="absolute -top-36 right-1/2 translate-x-1/2 w-full max-w-11/12 flex flex-col-reverse lg:flex-row items-center justify-evenly bg-gradient-to-r from-primary to-primary rounded-xl py-2 px-6 lg:p-10">
         <div className="w-full max-w-xs md:max-w-xl 2xl:max-w-5xl space-y-2">
           <h2 className="text-2xl text-white text-center lg:text-right">
             مشاوره پزشکان

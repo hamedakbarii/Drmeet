@@ -175,7 +175,7 @@ export const EditCenterDoctorShift = ({
                 errors={errors}
                 name="meetTime"
                 render={({ message }) => (
-                  <p className="text-rose-500 text-sm">{message}</p>
+                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
                 )}
               />
             </div>
@@ -223,7 +223,7 @@ export const EditCenterDoctorShift = ({
           <ButtonUI
             loading={isPending}
             type="submit"
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
             onClick={handleSubmit(onSubmit)}
           >

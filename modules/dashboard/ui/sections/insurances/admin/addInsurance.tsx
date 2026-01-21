@@ -111,11 +111,11 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
             errors={errors}
             name="picture"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="name"
@@ -127,12 +127,12 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
             errors={errors}
             name="name"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
         <div className="flex items-center gap-2">
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <Controller
               control={control}
               name="status"
@@ -146,7 +146,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
                       {...field}
                       disabled={isPending}
                       size="small"
-                      color="secondary"
+                      color="primary"
                       checked={field.value === Status.Active}
                       onChange={(e, checked) =>
                         field.onChange(
@@ -159,7 +159,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
               )}
             />
           </div>
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <Controller
               control={control}
               name="isBaseInsurance"
@@ -171,7 +171,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
                       {...field}
                       disabled={isPending}
                       size="small"
-                      color="secondary"
+                      color="primary"
                       checked={field.value === Status.Active}
                       onChange={(e, checked) =>
                         field.onChange(
@@ -189,7 +189,7 @@ export const AddInsurance = ({ onClose }: AddInsuranceProps) => {
           <ButtonUI
             loading={isPending}
             type="submit"
-            color="secondary"
+            color="primary"
             className="!text-base !px-7 !py-1"
             onClick={handleSubmit(onSubmit)}
           >

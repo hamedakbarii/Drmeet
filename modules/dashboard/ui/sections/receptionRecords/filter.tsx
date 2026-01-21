@@ -4,19 +4,23 @@ import { useState } from "react";
 
 import { getCenters } from "@/common/services";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { DatePickerUI } from "@/common/ui/datePickerUI";
 
 import { useReceptionRecordsCtx } from "../../context/receptionRecord";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
+import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 
 export const Filter = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { center, isLoading },
-    actions: { setCenter },
+    states: { isLoading, center, date },
+    actions: { setCenter, setDate },
     handlers: { getReceptionRecords },
   } = useReceptionRecordsCtx();
 
@@ -28,9 +32,11 @@ export const Filter = () => {
     params: ISelectListParams,
     signal?: AbortSignal
   ) => {
+    if (!userInfo) return;
     const data = await getCenters(
       {
         Q: params.searchedValue,
+        PatientId: userInfo.user.personalInfo.customId,
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
@@ -60,8 +66,15 @@ export const Filter = () => {
   return (
     <form
       onSubmit={handleSearch}
-      className="w-full flex items-center gap-2 lg:max-w-xs"
+      className="w-full flex flex-wrap md:flex-nowrap items-start gap-2 md:max-w-full lg:max-w-4/6 2xl:max-w-1/3"
     >
+      <DatePickerUI
+        disabled={isLoading}
+        fullWidth
+        mode="range"
+        value={date}
+        onChange={(v) => setDate(v as DayRange)}
+      />
       <AutocompleteCustom
         disabled={isLoading}
         loading={isLoading}
@@ -75,7 +88,7 @@ export const Filter = () => {
       <ButtonUI
         disabled={isLoading}
         type="submit"
-        className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
+        className="!w-fit lg:!h-fit !bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
       >
         {isLoading ? (
           <ICONS.Loader className="size-5 animate-spin" />

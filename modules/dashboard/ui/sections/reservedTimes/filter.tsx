@@ -5,6 +5,7 @@ import { useState } from "react";
 import { getCenters } from "@/common/services";
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { DatePickerUI } from "@/common/ui/datePickerUI";
@@ -17,6 +18,7 @@ import { ISelectListParams } from "@/constants/types";
 import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 
 export const Filter = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { isLoading, center, doctorId, date },
     actions: { setCenter, setDoctorId, setDate },
@@ -34,9 +36,12 @@ export const Filter = () => {
     params: ISelectListParams,
     signal?: AbortSignal
   ) => {
+    if (!userInfo) return;
+
     const data = await getCenters(
       {
         Q: params.searchedValue,
+        PatientId: userInfo.user.personalInfo.customId,
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
@@ -60,9 +65,12 @@ export const Filter = () => {
     params: ISelectListParams,
     signal?: AbortSignal
   ) => {
+    if (!userInfo) return;
+
     const data = await getDoctorsSelectList(
       {
         Q: params.searchedValue,
+        PatientId: userInfo.user.personalInfo.customId,
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
@@ -125,7 +133,7 @@ export const Filter = () => {
       <ButtonUI
         disabled={isLoading}
         type="submit"
-        className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
+        className="!w-fit lg:!h-fit !bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
       >
         {isLoading ? (
           <ICONS.Loader className="size-5 animate-spin" />

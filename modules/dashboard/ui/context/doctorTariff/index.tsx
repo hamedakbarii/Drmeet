@@ -30,7 +30,9 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
   >(null);
   const [doctor, setDoctor] = useState<ICustomAutoCompleteOptions<
     string,
-    number
+    number,
+    never,
+    string | null
   > | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
 

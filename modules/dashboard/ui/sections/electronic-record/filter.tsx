@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
@@ -12,8 +13,10 @@ import { useElectronicRecordCtx } from "../../context/electronic-record";
 import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { getCenters } from "@/common/services";
 
 export const Filter = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { centerId, isSearching },
     actions: { setCenterId, setIsSearching },
@@ -35,7 +38,16 @@ export const Filter = () => {
     params: ISelectListParams,
     signal?: AbortSignal
   ) => {
-    const data = await getCenterList(params, signal);
+    if (!userInfo) return;
+    const data = await getCenters(
+      {
+        Q: params.searchedValue,
+        PatientId: userInfo.user.personalInfo.customId,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal }
+    );
     if (!data) return;
 
     const newOptions = data.list.map((item) => ({
@@ -67,7 +79,7 @@ export const Filter = () => {
       <ButtonUI
         disabled={isSearching}
         type="submit"
-        className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
+        className="!w-fit lg:!h-fit !bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
       >
         {isSearching ? (
           <ICONS.Loader className="size-5 animate-spin" />

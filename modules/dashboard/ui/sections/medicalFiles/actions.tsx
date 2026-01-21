@@ -124,18 +124,6 @@ export const Actions = () => {
         />
       )}
 
-      {/* {actions.edit && expertise && (
-        <EditExpertise
-          onClose={() => {
-            setActions((prev) => ({
-              ...prev,
-              edit: false,
-            }));
-            setSelectedRecord(null);
-            setExpertise(null);
-          }}
-        />
-      )} */}
       {preview && selectedRecord && <PreviewContent />}
     </div>
   );

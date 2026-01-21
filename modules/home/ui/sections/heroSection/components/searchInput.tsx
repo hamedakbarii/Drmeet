@@ -116,6 +116,7 @@ const SearchInput = () => {
       case "provinceId":
         return (
           <AutocompleteCustom
+            key={state.categoryType}
             aria-label="province-select"
             onLoadMore={loadProvinceOptions}
             selectOption={provinceOptions}
@@ -136,6 +137,7 @@ const SearchInput = () => {
       case "cityId":
         return (
           <AutocompleteCustom
+            key={state.categoryType}
             aria-label="city-select"
             onLoadMore={loadCityOptions}
             selectOption={cityOptions}
@@ -156,6 +158,7 @@ const SearchInput = () => {
       case "expertiseId":
         return (
           <AutocompleteCustom
+            key={state.categoryType}
             aria-label="expertise-select"
             selectOption={expertisesOptions}
             value={

@@ -243,7 +243,7 @@ export const GeneralInfoForm = ({
     <form onSubmit={handleSubmit(onSubmit)} className="relative h-full pb-10">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <div className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4">
-          <div className="space-y-1">
+          <div className="!space-y-1">
             <Controller
               control={control}
               name="picture"
@@ -261,13 +261,13 @@ export const GeneralInfoForm = ({
               errors={errors}
               name="picture"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
         </div>
 
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="userName"
@@ -284,7 +284,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="userName"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -306,7 +306,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="firstName"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -328,7 +328,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="lastName"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -350,7 +350,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="mobile"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -372,7 +372,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="nationalCode"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -398,7 +398,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="insurance"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -426,7 +426,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="supplementInsurance"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -449,7 +449,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="birthDay"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -471,7 +471,7 @@ export const GeneralInfoForm = ({
             errors={errors}
             name="email"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
@@ -480,7 +480,7 @@ export const GeneralInfoForm = ({
         <ButtonUI
           loading={isLoading}
           type="submit"
-          color="secondary"
+          color="primary"
           className="!text-base !px-7 !py-1"
           onClick={handleSubmit(onSubmit)}
         >

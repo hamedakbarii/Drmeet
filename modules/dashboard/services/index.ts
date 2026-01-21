@@ -120,13 +120,16 @@ import { IEditCenterSettingsBody } from "./models/IEditCenterSettingsBody";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
-  params: IGetPatientReceptionRecordParams
+  params: IGetPatientReceptionRecordParams,
+  config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.get<
       IResBase<IGetPatientReceptionRecordResponse>
     >("patient/ReceptionRecord", {
+      ...config,
       headers: {
+        ...config?.headers,
         requiresAuth: true,
       },
       params,

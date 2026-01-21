@@ -108,7 +108,7 @@ export const CenterServices = () => {
       title: (
         <Checkbox
           size="small"
-          color="secondary"
+          color="primary"
           checked={selectedAll}
           onClick={() => handleSelectAll(!selectedAll)}
         />
@@ -116,7 +116,7 @@ export const CenterServices = () => {
       render: (v) => (
         <Checkbox
           size="small"
-          color="secondary"
+          color="primary"
           checked={selectedServices.some((s) => s === v)}
           onClick={() => {
             const isChecked = !selectedServices.includes(v);
@@ -200,7 +200,7 @@ export const CenterServices = () => {
         <ButtonUI
           disabled={isPending}
           type="button"
-          className="!w-fit lg:!h-fit !bg-secondary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
+          className="!w-fit lg:!h-fit !bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
           onClick={() => loadCenterServices({})}
         >
           {isPending ? (

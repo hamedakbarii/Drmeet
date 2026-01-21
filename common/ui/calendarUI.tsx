@@ -43,7 +43,7 @@ export const CalendarUI = ({ highLightedDays, ...props }: CalendarUIProps) => {
         year,
         month,
         day,
-        className: "!border !border-secondary !bg-secondary/10 !mx-[1px]",
+        className: "!border !border-primary !bg-primary/10 !mx-[1px]",
       };
     }) || [];
 
@@ -74,7 +74,7 @@ export const CalendarUI = ({ highLightedDays, ...props }: CalendarUIProps) => {
         <div className="flex items-center justify-center !pb-4 !-mt-5">
           <ButtonUI
             onClick={handleToday}
-            className="!bg-secondary hover:!bg-secondary/90"
+            className="!bg-primary hover:!bg-primary/90"
           >
             امروز
           </ButtonUI>

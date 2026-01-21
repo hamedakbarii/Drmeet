@@ -4,7 +4,7 @@ interface BadgeUIProps {
   label: string;
   varriant?:
     | "primary"
-    | "secondary"
+    | "primary"
     | "success"
     | "error"
     | "warning"
@@ -18,7 +18,7 @@ export const BadgeUI = ({ label, varriant, className }: BadgeUIProps) => {
       className={cn(
         "w-fit bg-gray-200 text-gray-800 px-2 py-1.5 rounded-sm",
         varriant === "primary" && "bg-[#eef7ff] text-primary",
-        varriant === "secondary" && "bg-[#ecedfe] text-[#5b61fa]",
+        varriant === "primary" && "bg-[#ecedfe] text-[#5b61fa]",
         varriant === "success" && "bg-[#eefce9] text-[#65d13f]",
         varriant === "error" && "bg-[#fce6dd] text-[#ed7356]",
         varriant === "warning" && "bg-[#faeebf] text-[#fac800]",

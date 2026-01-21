@@ -120,7 +120,7 @@ export const ReserveAppointmentForm = () => {
           errors={errors}
           name="fullName"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -141,7 +141,7 @@ export const ReserveAppointmentForm = () => {
           errors={errors}
           name="reserveDate"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -167,7 +167,7 @@ export const ReserveAppointmentForm = () => {
           errors={errors}
           name="expertise"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -194,7 +194,7 @@ export const ReserveAppointmentForm = () => {
           errors={errors}
           name="doctor"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -221,7 +221,7 @@ export const ReserveAppointmentForm = () => {
           errors={errors}
           name="message"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -231,7 +231,7 @@ export const ReserveAppointmentForm = () => {
           disabled={isPending}
           type="submit"
           fullWidth
-          className="!bg-secondary hover:!bg-secondary/80 disabled:!bg-gray-200 disabled:!text-gray-500 !text-base !py-2 !rounded-lg"
+          className="!bg-primary hover:!bg-primary/80 disabled:!bg-gray-200 disabled:!text-gray-500 !text-base !py-2 !rounded-lg"
         >
           {isPending ? (
             <ICONS.Loader className="size-5 animate-spin" />

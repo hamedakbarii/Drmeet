@@ -10,7 +10,7 @@ export const JoinUs = () => {
       <div className="flex flex-col md:flex-row items-center gap-2">
         <Link
           href="/register"
-          className="order-2 md:order-none p-2 md:p-4 px-7 md:pl-16 text-center rounded-xl md:rounded-l-none bg-secondary hover:bg-secondary/80 text-gray-50"
+          className="order-2 md:order-none p-2 md:p-4 px-7 md:pl-16 text-center rounded-xl md:rounded-l-none bg-primary hover:bg-primary/80 text-gray-50"
         >
           ثبت نام بیماران
         </Link>

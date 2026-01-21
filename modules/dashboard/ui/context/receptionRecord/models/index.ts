@@ -2,6 +2,7 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { IGetPatientReceptionRecordByReceptionIdParams } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordByReceptionIdParams";
 import { IGetPatientReceptionRecordByReceptionIdResponse } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordByReceptionIdResponse";
 import { IGetPatientReceptionRecordResponse } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordResponse";
+import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 
 export type ICtxValue = {
   states: {
@@ -12,6 +13,7 @@ export type ICtxValue = {
     selectedRecord: IGetPatientReceptionRecordResponse["list"][number] | null;
     pageNumber: number;
     center: ICustomAutoCompleteOptions<string, number> | null;
+    date: DayRange;
   };
   actions: {
     setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
@@ -28,6 +30,7 @@ export type ICtxValue = {
     setReceptionDetails: React.Dispatch<
       React.SetStateAction<IGetPatientReceptionRecordByReceptionIdResponse | null>
     >;
+    setDate: React.Dispatch<React.SetStateAction<DayRange>>;
   };
   handlers: {
     getReceptionRecords: () => Promise<void>;

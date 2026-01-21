@@ -5,18 +5,19 @@ import { ForwardRefExoticComponent, RefAttributes, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { LucideProps } from "lucide-react";
 
 import { cn } from "@/lib/cn";
+
+import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
+import { useAppCookieStore } from "../providers/cookieStoreProvider";
 
 import { SidebarItemProps } from "./sidebar";
 
 import { ICONS } from "@/constants/icons";
 
 import "./styles/sidebar.css";
-import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
-import { useAppCookieStore } from "../providers/cookieStoreProvider";
-import { useRouter } from "next/navigation";
 
 export const NewSidebar = ({
   routes,

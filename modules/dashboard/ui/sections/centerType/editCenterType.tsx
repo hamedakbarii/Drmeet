@@ -95,7 +95,7 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
         onSubmit={handleSubmit(onSubmit)}
         className="grid grid-cols-1 sm:grid-cols-2 gap-2"
       >
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="name"
@@ -105,11 +105,11 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
             errors={errors}
             name="name"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="centerType"
@@ -137,11 +137,11 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
             errors={errors}
             name="centerType"
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             control={control}
             name="status"
@@ -154,7 +154,7 @@ export const EditCenterType = ({ onClose }: EditCenterTypeProps) => {
                   <Checkbox
                     {...field}
                     size="small"
-                    color="secondary"
+                    color="primary"
                     checked={field.value === Status.Active}
                     onClick={() =>
                       field.onChange(

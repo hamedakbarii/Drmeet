@@ -36,7 +36,7 @@ export const VisitCard = () => {
       onClick={handleClick}
     >
       <div className="w-full flex justify-between items-start">
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <p>تاریخچه ویزیت</p>
           <p className="font-semibold text-lg">
             {`تعداد: ${formatCurrency(10, "fa-IR")}`}

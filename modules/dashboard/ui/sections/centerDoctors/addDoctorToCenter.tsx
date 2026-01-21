@@ -49,7 +49,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
   });
 
   const [doctorsListOptions, setDoctorsListOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
   >([]);
   const [departmentListOptions, setDepartmentListOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
@@ -118,6 +118,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
       const options = data.list.map((d) => ({
         label: d.fullName,
         value: d.id,
+        picture: d.picture?.startsWith("/") ? d.picture : null,
       }));
       setDoctorsListOptions((prev) =>
         params.PageNumber === 1 ? options : [...prev, ...options]
@@ -205,7 +206,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
               errors={errors}
               name="doctorId"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -232,7 +233,7 @@ export const AddDoctorToCenter = ({ onClose }: AddDoctorToCenterProps) => {
               errors={errors}
               name="departmentId"
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>

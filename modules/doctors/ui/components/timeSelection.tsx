@@ -147,7 +147,7 @@ export const TimeSelection = ({
           errors={errors}
           name="date"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>
@@ -170,7 +170,7 @@ export const TimeSelection = ({
           errors={errors}
           name="times"
           render={({ message }) => (
-            <p className="text-rose-500 text-sm">{message}</p>
+            <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
       </Grid>

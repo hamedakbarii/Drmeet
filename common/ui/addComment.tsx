@@ -97,7 +97,7 @@ export const AddComment = <T extends z.ZodTypeAny>({
               name={"subject" as any}
               errors={errors}
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -114,13 +114,13 @@ export const AddComment = <T extends z.ZodTypeAny>({
               name={"score" as any}
               errors={errors}
               render={({ message }) => (
-                <p className="text-rose-500 text-sm">{message}</p>
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
         </div>
 
-        <div className="space-y-1">
+        <div className="!space-y-1">
           <Controller
             name={"text" as any}
             control={control}
@@ -139,7 +139,7 @@ export const AddComment = <T extends z.ZodTypeAny>({
             name={"text" as any}
             errors={errors}
             render={({ message }) => (
-              <p className="text-rose-500 text-sm">{message}</p>
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>
