@@ -14,7 +14,7 @@ interface ServicesButtonProps {
   activeService?: string;
 }
 
-const ServicesButton = ({ activeService, services }: ServicesButtonProps) => {
+export const ServicesButton = ({ activeService, services }: ServicesButtonProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useGetAllSearchParams();
@@ -67,4 +67,3 @@ const ServicesButton = ({ activeService, services }: ServicesButtonProps) => {
     </div>
   );
 };
-export default ServicesButton;

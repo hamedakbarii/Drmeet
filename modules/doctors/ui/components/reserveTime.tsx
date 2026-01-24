@@ -19,10 +19,10 @@ const callBackUrl = "/dashboard/reserved-times";
 interface ReserveTimeProps {
   isAppointmentAvailable: boolean;
   doctorId: number;
-  timeId: number;
-  shiftId: number;
+  timeId: number | null;
+  shiftId: number | null;
   centerId: number;
-  date: string;
+  date: string | null;
   service: IGetDoctorVisitInfoResponse["services"][number] | null;
 }
 
@@ -44,7 +44,7 @@ export const ReserveTime = ({
 
   const { isPending, onSubmit: onReserveTime } = useAbortableCall(
     async (values: { bankId: number }, { signal }) => {
-      if (!service || !userInfo) return null;
+      if (!service || !timeId || !shiftId || !date || !userInfo) return null;
 
       const res = await createReserveTime(
         {

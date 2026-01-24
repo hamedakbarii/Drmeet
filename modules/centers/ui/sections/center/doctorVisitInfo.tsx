@@ -6,8 +6,7 @@ import { getDoctorVisitInfo } from "@/modules/dashboard/services";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
-
-import ServicesButton from "@/modules/doctors/ui/components/serviceButton";
+import { ServicesButton } from "@/modules/doctors/ui/components/serviceButton";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 
@@ -30,7 +29,7 @@ export const DoctorVisitInfo = async ({
 }: DoctorVisitInfoProps) => {
   if (!selectedDoctor) return null;
 
-  const { id: doctorId, fullName, picture, departmentsInfo } = selectedDoctor;
+  const { id: doctorId, fullName, picture } = selectedDoctor;
 
   const visitInfo = await getDoctorVisitInfo({
     CenterId: centerId,
@@ -38,8 +37,8 @@ export const DoctorVisitInfo = async ({
     NextDay: VISIT_INFO_DAYS_COUNT,
   });
 
-  const appointmentDate = visitInfo
-    ? toJalaliDate(visitInfo.appointment.nextAppointment || new Date())
+  const appointmentDate = visitInfo?.appointment.nextAppointment
+    ? toJalaliDate(visitInfo.appointment.nextAppointment)
     : null;
 
   const isTimeReserved =
@@ -81,9 +80,9 @@ export const DoctorVisitInfo = async ({
       </div>
 
       <div className="rounded-xl bg-gray-100 text-center flex items-center justify-between py-3 px-6">
-        <div className="space-y-2">
-          <p className="text-sm text-gray-500">نزدیک ترین نوبت برای مراجعه</p>
-          {appointmentDate && (
+        {appointmentDate ? (
+          <div className="space-y-2">
+            <p className="text-sm text-gray-500">نزدیک ترین نوبت برای مراجعه</p>
             <h1 className="text-lg font-semibold">{`${
               appointmentDate.dayName
             } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
@@ -91,13 +90,15 @@ export const DoctorVisitInfo = async ({
             } ${appointmentDate.year} - ${appointmentDate.hour}:${
               appointmentDate.minute
             }`}</h1>
-          )}
-          <p className="text-sm text-gray-700">
-            {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
-              "fa-IR"
-            )} دقیقه`}
-          </p>
-        </div>
+            <p className="text-sm text-gray-700">
+              {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
+                "fa-IR"
+              )} دقیقه`}
+            </p>
+          </div>
+        ) : (
+          <p className="text-sm text-gray-700">تاریخ مراجعه پزشک یافت نشد</p>
+        )}
 
         {visitInfo && serviceId && (
           <ReserveTime

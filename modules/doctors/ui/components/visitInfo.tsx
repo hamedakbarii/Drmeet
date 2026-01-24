@@ -24,7 +24,6 @@ export const VisitInfo = async ({
   centerId,
   serviceId,
 }: VisitInfoProps) => {
-  console.log(doctor)
   return (
     <section className="col-span-1 h-full max-h-fit space-y-5 lg:space-y-10">
       <div className="space-y-5">
