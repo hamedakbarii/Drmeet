@@ -21,6 +21,12 @@ type IStates = {
     never,
     string | null
   > | null;
+  center: ICustomAutoCompleteOptions<
+    string,
+    number,
+    never,
+    string | null
+  > | null;
 };
 type IActions = {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -38,6 +44,14 @@ type IActions = {
   >;
   setDoctorTariff: Dispatch<
     SetStateAction<IGetDoctorTariffsByIdResponse | null>
+  >;
+  setCenter: Dispatch<
+    SetStateAction<ICustomAutoCompleteOptions<
+      string,
+      number,
+      never,
+      string | null
+    > | null>
   >;
 };
 type IHandlers = {

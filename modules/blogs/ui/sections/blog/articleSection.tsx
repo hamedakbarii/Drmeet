@@ -37,6 +37,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
                   : "/images/noProfile.png"
               }
               alt="AuthorProfile"
+              unoptimized
             />
           </div>
 

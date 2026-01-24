@@ -29,6 +29,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           className="object-fill"
+          unoptimized
         />
       </div>
       <div className="px-4 space-y-1">

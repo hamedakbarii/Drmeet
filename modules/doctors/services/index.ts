@@ -82,7 +82,7 @@ const getDoctorsSelectList = async (
 const getDoctorById = async (id: number, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorByIdResponse>>(
-      `doctor/${id}/Profile?id=${id}`,
+      `doctor/${id}/Profile`,
       config
     );
     if (!res || !res.data) return;

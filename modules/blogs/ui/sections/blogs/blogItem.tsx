@@ -24,6 +24,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           }
           alt={blog.text || ""}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+          unoptimized
         />
       </div>
       <div className="space-y-2 p-3">
@@ -60,6 +61,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
                   : "/images/noProfile.png"
               }
               alt="AuthorProfile"
+              unoptimized
             />
           </div>
 

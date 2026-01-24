@@ -49,6 +49,8 @@ import { ICheckRegistrationParams } from "./models/ICheckRegistrationParams";
 import { IAuthResponse } from "@/modules/auth/services/models/IAuthResponse";
 import { ICreatePatientByOtpBody } from "./models/ICreatePatientByOtpBody";
 import { ISendSmsVerficationByPhoneNumberBody } from "./models/ISendSmsVerficationByPhoneNumberBody";
+import { IGetCenterSelectListParams } from "./models/IGetCenterSelectListParams";
+import { IGetCenterSelectListResponse } from "./models/IGetCenterSelectListResponse";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -687,6 +689,24 @@ const sendSmsVerficationByPhoneNumber = async (
   }
 };
 
+const getCenterSelectList = async (
+  params: IGetCenterSelectListParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterSelectListResponse>>(
+      "Center/SelectList",
+      { ...config, params }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_SELECT_LIST", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -719,4 +739,5 @@ export {
   checkRegistration,
   createPatientByOtp,
   sendSmsVerficationByPhoneNumber,
+  getCenterSelectList,
 };

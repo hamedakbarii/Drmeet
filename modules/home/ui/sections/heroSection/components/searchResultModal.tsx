@@ -123,6 +123,7 @@ export const SearchResultModal = ({
                   src={BASE_URL + item.picture}
                   alt="doctorPicture"
                   fill
+                  unoptimized
                 />
               </div>
               <p>{item.fullName}</p>

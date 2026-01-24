@@ -82,6 +82,7 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
                     : "/images/noProfile.png"
                 }
                 alt="doctor-img"
+                unoptimized
               />
             </div>
           </div>

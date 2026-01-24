@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { getCenters } from "@/common/services";
+import { getCenters, getCenterSelectList } from "@/common/services";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -28,7 +28,7 @@ export const Filter = () => {
     params: ISelectListParams,
     signal?: AbortSignal
   ) => {
-    const data = await getCenters(
+    const data = await getCenterSelectList(
       {
         Q: params.searchedValue,
         PageNumber: params.PageNumber,

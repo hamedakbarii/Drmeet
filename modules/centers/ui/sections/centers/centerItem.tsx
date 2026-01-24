@@ -29,6 +29,7 @@ export const CenterItem = ({ center }: CenterItemProps) => {
           }
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           alt={center.name}
+          unoptimized
         />
       </div>
       <div className="space-y-2 px-3 mt-3 pb-2">

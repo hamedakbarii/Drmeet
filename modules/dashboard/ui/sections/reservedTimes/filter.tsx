@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { getCenters } from "@/common/services";
+import { getCenters, getCenterSelectList } from "@/common/services";
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -38,7 +38,7 @@ export const Filter = () => {
   ) => {
     if (!userInfo) return;
 
-    const data = await getCenters(
+    const data = await getCenterSelectList(
       {
         Q: params.searchedValue,
         PatientId: userInfo.user.personalInfo.customId,

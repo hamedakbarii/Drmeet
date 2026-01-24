@@ -43,13 +43,13 @@ const CentersButton = ({ activeCenter, centers }: CentersButtonProps) => {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-2.5">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-2.5 max-h-44 overflow-y-auto">
       {centers.map((d) => (
         <button
           key={d.id}
           type="button"
           className={cn(
-            "border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-primary/30 transition-colors duration-300",
+            "h-fit border border-gray-300 text-sm p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-primary/30 transition-colors duration-300",
             d.id.toString() === activeCenter &&
               "bg-primary/90 text-gray-50 hover:bg-primary/90",
             isPending && "opacity-50",

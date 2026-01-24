@@ -5,15 +5,15 @@ import { Avatar } from "@mui/material";
 
 import { cn } from "@/lib/cn";
 
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DropdownItem } from "@/common/ui/dropdownItem";
+import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 
 import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
+import { UserSettings } from "./userSettings";
 
 import { ICONS } from "@/constants/icons";
-import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
-import { UserSettings } from "./userSettings";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";

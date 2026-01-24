@@ -28,7 +28,7 @@ export const EditPatientProfileView = () => {
   const [patientInfo, setPatientInfo] =
     useState<IGetPatientGeneralInfosResponse | null>(null);
 
-  const { onSubmit: loadUserInfos } = useAbortableCall(
+  const { onSubmit: loadUserInfo } = useAbortableCall(
     async ({ signal }) => await getPatientGeneralInfos({ signal }),
     (data) => {
       setPatientInfo(data);
@@ -53,8 +53,11 @@ export const EditPatientProfileView = () => {
               mobile: patientInfo.user.personalInfo.mobile,
               picture: patientInfo.user.personalInfo.picture,
               userName: patientInfo.user.personalInfo.userName,
+              insuranceId: patientInfo.user.personalInfo.insuranceId,
+              supplementInsuranceId:
+                patientInfo.user.personalInfo.supplementInsuranceId,
             }}
-            getUserInfo={loadUserInfos}
+            getUserInfo={loadUserInfo}
           />
         );
 
@@ -71,7 +74,7 @@ export const EditPatientProfileView = () => {
   };
 
   useEffect(() => {
-    loadUserInfos();
+    loadUserInfo();
   }, []);
 
   const tabs: ITabChildren<ICenterProfileLabel, CenterProfile>[] = [

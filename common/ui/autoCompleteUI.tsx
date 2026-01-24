@@ -236,6 +236,16 @@ export const AutocompleteCustom = <
           setInputValue(newInputValue);
           setSearchQuery(newInputValue);
         }
+        if (reason === "clear") {
+          setInputValue("");
+          setSearchQuery("");
+          setPageNumber(1);
+
+          fetchPage({
+            PageNumber: 1,
+            PageSize: pageSize,
+          });
+        }
       }}
       options={memoizedOptions}
       getOptionLabel={(option) => option?.label ?? ""}
@@ -274,6 +284,7 @@ export const AutocompleteCustom = <
                     fill
                     src={BASE_URL + option.picture}
                     alt={option.label}
+                    unoptimized
                   />
                 </div>
               )}

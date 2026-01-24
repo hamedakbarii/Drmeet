@@ -46,7 +46,7 @@ const ServicesButton = ({ activeService, services }: ServicesButtonProps) => {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2.5">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2.5 max-h-44 overflow-y-auto">
       {services.map((s) => (
         <button
           key={s.id}

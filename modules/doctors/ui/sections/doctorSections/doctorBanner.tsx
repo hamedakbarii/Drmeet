@@ -25,6 +25,7 @@ export const DoctorBanner = ({
             src={picture ? BASE_URL + picture : "/images/noProfile.png"}
             alt="docPic"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+            unoptimized
           />
         </div>
 

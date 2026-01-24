@@ -66,6 +66,7 @@ export const CenterFeatures = ({
                     src={BASE_URL + c.picture}
                     alt={c.name}
                     className="object-cover"
+                    unoptimized
                   />
                 </div>
                 <span>{c.name}</span>
@@ -91,6 +92,7 @@ export const CenterFeatures = ({
                     src={BASE_URL + c.picture}
                     alt={c.name}
                     className="object-cover"
+                    unoptimized
                   />
                 </div>
                 <span>{c.name}</span>

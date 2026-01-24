@@ -9,10 +9,7 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { ICONS } from "@/constants/icons";
-import {
-  PictureTypes,
-  PictureTypesLabel,
-} from "@/constants/enums";
+import { PictureTypes, PictureTypesLabel } from "@/constants/enums";
 import { Skeleton } from "@mui/material";
 
 type Item = {
@@ -161,11 +158,16 @@ const PictureItem = ({
           </div>
         </div>
         <Image
-          src={BASE_URL + item.picture}
+          src={
+            item.picture.startsWith("/")
+              ? BASE_URL + item.picture
+              : "data:image/png;base64," + item.picture
+          }
           alt="centerImage"
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           className="z-0"
+          unoptimized
         />
       </div>
       <div className="w-full flex items-center gap-2 p-1">

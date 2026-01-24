@@ -1,12 +1,17 @@
-import { useEffect, useState } from "react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import {
   editCenterPicture,
   getCenterPictures,
 } from "@/modules/dashboard/services";
+import { AccessControl } from "@/lib/accessControl";
 
+import { SubmitButtons } from "@/common/ui/submitButtons";
 import { getUserDetail } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
@@ -22,11 +27,16 @@ import {
 import { User } from "@/constants/enums";
 import { IGetCenterPicturesResponse } from "@/modules/dashboard/services/models/IGetCenterPicturesResponse";
 
-type ICenterPicture = IGetCenterPicturesResponse["user"]["picture"][number] & {
+type ICenterPicture = Omit<
+  IGetCenterPicturesResponse["user"]["picture"][number],
+  "pictureId"
+> & {
   id: number;
+  pictureExtension: string;
 };
 
 export const PictureForm = () => {
+  const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
@@ -35,65 +45,83 @@ export const PictureForm = () => {
   } = useEditProfileCtx();
   const confirm = useConfirm();
 
+  const staleData = useRef<IGetCenterPicturesResponse["user"] | null>(null);
   const [centerPictures, setCenterPictures] = useState<ICenterPicture[]>([]);
   const [profilePicture, setProfilePicture] = useState<string | null>(null);
 
   const { isPending: isLoadingPictures, onSubmit: loadCenterPictures } =
     useAbortableCall(
       async ({ signal }) => {
-        if (
-          !workPlace ||
-          !workPlace.centerId ||
-          !userInfo ||
-          !userInfo.userRoles.includes(User.Center)
-        ) {
-          console.error(
-            "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-          );
-          return;
+        const { hasAccess, message } = AccessControl(
+          [User.Center],
+          userInfo?.userRoles
+        );
+        if (!hasAccess) {
+          console.error(message);
+          return null;
         }
+
+        if (!workPlace || !workPlace.centerId) return null;
 
         const { centerId } = workPlace;
         const data = await getCenterPictures({ centerId }, { signal });
 
-        if (!data) return;
+        if (!data) return null;
 
         const { user } = data;
         return user;
       },
       (user) => {
+        if (!user) return null;
+
+        const centerPictures = user.picture.map((p, index) => ({
+          ...p,
+          id: index,
+          pictureExtension: p.picture.substring(p.picture.lastIndexOf(".")),
+        }));
+
         setProfilePicture(user.mainPicture);
-        setCenterPictures(
-          user.picture.map((p, index) => ({ ...p, id: index }))
-        );
+        setCenterPictures(centerPictures);
+        staleData.current = user;
       },
       (error) => console.log("ERROR_IN_LOADING_CENTER_PICTURES", error),
       (isPending) => setIsLoading(isPending)
     );
 
-  const { onSubmit } = useAbortableCall(
-    async (pictures: ICenterPicture[], { signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+  const { onSubmit } = useAbortableCall<string | null>(
+    async ({ signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!workPlace || !workPlace.centerId) return null;
 
       const { centerId } = workPlace;
+
       const mainPictureExtension = profilePicture
         ? profilePicture.substring(profilePicture.lastIndexOf("."))
-        : pictures[0].pictureExtension;
+        : centerPictures[0].picture.substring(
+            centerPictures[0].picture.lastIndexOf(".")
+          );
+
+      const hasProfileChanged =
+        profilePicture !== staleData.current?.mainPicture;
 
       const res = await editCenterPicture(
         {
           centerId,
-          mainPicture: profilePicture ?? pictures[0].picture,
-          mainPictureExtension,
-          picture: pictures.map((c) => ({
+          mainPicture: hasProfileChanged
+            ? profilePicture ?? centerPictures[0].picture
+            : undefined,
+          mainPictureExtension: hasProfileChanged
+            ? mainPictureExtension
+            : undefined,
+          picture: centerPictures.map((c) => ({
             picture: c.picture,
             pictureExtension: c.pictureExtension,
             pictureType: c.pictureType,
@@ -105,9 +133,7 @@ export const PictureForm = () => {
       );
       if (!res) return;
 
-      const { message } = res;
-
-      return message;
+      return res.message;
     },
     async (message) => {
       if (typeof message === "string") toast.success(message);
@@ -141,9 +167,16 @@ export const PictureForm = () => {
               pictureExtension: extension,
             },
           ]
-        : [{ id: 1, pictureType, picture, pictureExtension: extension }];
+        : [
+            {
+              id: 1,
+              pictureType,
+              picture,
+              pictureExtension: extension,
+            },
+          ];
 
-    onSubmit(newCenterPictures);
+    setCenterPictures(newCenterPictures);
   };
 
   const onEdit = ({ id, pictureType }: { id: number; pictureType: string }) => {
@@ -157,7 +190,7 @@ export const PictureForm = () => {
 
     const newList = centerPictures.toSpliced(index, 1, newPicture);
 
-    onSubmit(newList);
+    setCenterPictures(newList);
   };
 
   const onSetAsProfile = (picture: string | null) => {
@@ -170,7 +203,7 @@ export const PictureForm = () => {
     }).then(() => {
       const newList = centerPictures.filter((p) => p.id !== id);
 
-      onSubmit(newList);
+      setCenterPictures(newList);
     });
   };
 
@@ -179,6 +212,8 @@ export const PictureForm = () => {
   }, [userInfo]);
 
   if (!userInfo?.userRoles.includes(User.Center)) return;
+
+  console.log(centerPictures);
 
   return (
     <div className="p-2 h-full relative">
@@ -202,25 +237,15 @@ export const PictureForm = () => {
             ))}
       </div>
 
-      {/* <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
-        <ButtonUI
+      <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
+        <SubmitButtons
           loading={isLoading}
-          type="submit"
-          color="primary"
-          className="!text-base !px-7 !py-1"
-          onClick={() => onSubmit()}
-        >
-          ثبت
-        </ButtonUI>
-        <ButtonUI
           disabled={isLoading}
-          color="error"
-          onClick={() => router.back()}
-          className="!text-base !px-5 !py-1"
-        >
-          برگشت
-        </ButtonUI>
-      </div> */}
+          onSubmit={onSubmit}
+          onCancel={router.back}
+          cancelLabel="برگشت"
+        />
+      </div>
     </div>
   );
 };

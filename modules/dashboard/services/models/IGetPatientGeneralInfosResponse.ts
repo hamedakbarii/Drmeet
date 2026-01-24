@@ -19,6 +19,8 @@ interface IPersonalInfo {
   userName: string;
   email: string | null;
   picture: string | null;
+  supplementInsuranceId: number | null;
+  insuranceId: number | null;
 }
 
 interface ICenter {

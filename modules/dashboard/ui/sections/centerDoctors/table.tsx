@@ -191,7 +191,7 @@ export const Table = () => {
         <div className="flex justify-center">
           {v ? (
             <div className="relative size-10 rounded-full overflow-hidden">
-              <Image fill src={BASE_URL + v} alt={row.fullName} />
+              <Image fill src={BASE_URL + v} alt={row.fullName} unoptimized />
             </div>
           ) : (
             <ICONS.NoImage className="text-gray-500" />

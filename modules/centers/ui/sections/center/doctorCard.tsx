@@ -75,6 +75,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
                 src={d.picture ? BASE_URL + d.picture : "/images/noProfile.png"}
                 alt="doctorProfile"
                 fill
+                unoptimized
               />
             </div>
             <p

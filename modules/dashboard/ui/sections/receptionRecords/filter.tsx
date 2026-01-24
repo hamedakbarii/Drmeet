@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { getCenters } from "@/common/services";
+import { getCenters, getCenterSelectList } from "@/common/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
@@ -33,7 +33,7 @@ export const Filter = () => {
     signal?: AbortSignal
   ) => {
     if (!userInfo) return;
-    const data = await getCenters(
+    const data = await getCenterSelectList(
       {
         Q: params.searchedValue,
         PatientId: userInfo.user.personalInfo.customId,

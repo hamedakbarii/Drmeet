@@ -73,6 +73,7 @@ export const DoctorVisitInfo = async ({
               src={picture ? BASE_URL + picture : "/images/noProfile.png"}
               alt={fullName}
               fill
+              unoptimized
             />
           </div>
           <p className="group-hover:underline">{`دکتر ${fullName}`}</p>
@@ -100,7 +101,9 @@ export const DoctorVisitInfo = async ({
 
         {visitInfo && serviceId && (
           <ReserveTime
-            service={visitInfo.services.find(s => s.id === +serviceId) || null}
+            service={
+              visitInfo.services.find((s) => s.id === +serviceId) || null
+            }
             isAppointmentAvailable={
               visitInfo.appointment.isAppointmentAvailable || !isTimeReserved
             }

@@ -164,6 +164,7 @@ export const CenterStage = ({
             fill
             alt={doctor.fullName}
             className="object-center"
+            unoptimized
           />
         </div>
 

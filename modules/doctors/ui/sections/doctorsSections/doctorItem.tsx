@@ -44,6 +44,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
                 alt="doctor-img"
                 width={100}
                 height={100}
+                unoptimized
               />
               {/* Render the Online indicator dynamically */}
               <span className="absolute bottom-0 right-1/5 translate-x-1/5 inline-block size-5 rounded-full bg-green-400" />

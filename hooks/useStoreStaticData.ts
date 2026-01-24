@@ -1,4 +1,4 @@
-import { getCenters, getExpertises } from "@/common/services";
+import { getCenterSelectList, getExpertises } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useAbortableCall } from "./useAbortableCall";
@@ -18,7 +18,7 @@ const useStoreStaticData = () => {
     signal?: AbortSignal
   ) => {
     try {
-      const data = await getCenters(
+      const data = await getCenterSelectList(
         {
           Q: params.searchedValue,
           PageNumber: params.PageNumber,

@@ -144,7 +144,13 @@ export const FileUploadUI = ({
                   className="object-fill"
                 />
               ) : url ? (
-                <Image src={url} alt="image" fill className="object-fill" />
+                <Image
+                  src={url}
+                  alt="image"
+                  fill
+                  className="object-fill"
+                  unoptimized
+                />
               ) : null}
             </div>
           )}

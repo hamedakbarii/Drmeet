@@ -24,6 +24,7 @@ export const DoctorCard = ({ doctor }: DoctorCardProps) => {
               : "/images/doctorAvatar/men.png"
           }
           alt={doctor.fullName}
+          unoptimized
         />
       </div>
 

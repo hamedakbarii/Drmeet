@@ -106,6 +106,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
                 alt="doctor-img"
                 width={100}
                 height={100}
+                unoptimized
               />
             </div>
             <div className="flex items-center justify-center">

@@ -13,7 +13,7 @@ import { useElectronicRecordCtx } from "../../context/electronic-record";
 import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
-import { getCenters } from "@/common/services";
+import { getCenters, getCenterSelectList } from "@/common/services";
 
 export const Filter = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -39,7 +39,7 @@ export const Filter = () => {
     signal?: AbortSignal
   ) => {
     if (!userInfo) return;
-    const data = await getCenters(
+    const data = await getCenterSelectList(
       {
         Q: params.searchedValue,
         PatientId: userInfo.user.personalInfo.customId,

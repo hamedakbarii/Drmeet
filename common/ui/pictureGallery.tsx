@@ -142,6 +142,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
                 className="object-fill"
+                unoptimized
               />
             </div>
           </button>

@@ -6,6 +6,7 @@ import {
   getDoctorTariffs,
   getDoctorTariffsById,
 } from "@/modules/dashboard/services";
+import { AccessControl } from "@/lib/accessControl";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
@@ -34,15 +35,24 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
     never,
     string | null
   > | null>(null);
+  const [center, setCenter] = useState<ICustomAutoCompleteOptions<
+    string,
+    number,
+    never,
+    string | null
+  > | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
 
   const getTariffs = async (reset?: boolean) => {
     try {
-      getTariffById;
-      if (!userInfo || !userInfo.userRoles.includes(User.Center))
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return;
+      }
 
       setIsLoading(true);
       setSelectedDoctorTariff(null);
@@ -52,6 +62,7 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
 
       const data = await getDoctorTariffs({
         DoctorId: reset ? undefined : doctor ? doctor.value : undefined,
+        CenterId: reset ? undefined : center ? center.value : undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -67,10 +78,14 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getTariffById = async () => {
     try {
-      if (!userInfo || !userInfo.userRoles.includes(User.Center))
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return;
+      }
 
       if (!selectedDoctorTariff)
         return console.error("Center ServiceId is not passed!");
@@ -96,6 +111,7 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
       doctorTariff,
       selectedDoctorTariff,
       doctor,
+      center,
     },
     actions: {
       setIsLoading,
@@ -103,6 +119,7 @@ const DoctorTariffsProvider = ({ children }: { children: React.ReactNode }) => {
       setSelectedDoctorTariff,
       setDoctorTariff,
       setDoctor,
+      setCenter,
     },
     handlers: {
       getTariffs,

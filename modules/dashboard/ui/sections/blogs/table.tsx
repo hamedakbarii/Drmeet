@@ -42,7 +42,7 @@ export const Table = () => {
         <div className="flex justify-center">
           {v ? (
             <div className="relative size-10 rounded-full overflow-hidden">
-              <Image fill src={BASE_URL + v} alt={row.title} />
+              <Image fill src={BASE_URL + v} alt={row.title} unoptimized />
             </div>
           ) : (
             <ICONS.NoImage className="text-gray-500" />
@@ -66,7 +66,12 @@ export const Table = () => {
         <div className="flex items-center justify-center gap-2">
           {v ? (
             <div className="relative size-10 rounded-full overflow-hidden">
-              <Image fill src={BASE_URL + v.imagePath} alt={v.name} />
+              <Image
+                fill
+                src={BASE_URL + v.imagePath}
+                alt={v.name}
+                unoptimized
+              />
             </div>
           ) : (
             <ICONS.NoImage className="text-gray-500" />

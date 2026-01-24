@@ -31,6 +31,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
               alt="logo"
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+              unoptimized
             />
           </div>
           <Stars readOnly value={doctor.score.count} />

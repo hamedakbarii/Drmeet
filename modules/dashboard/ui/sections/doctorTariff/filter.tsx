@@ -15,17 +15,22 @@ import { ICONS } from "@/constants/icons";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
 import { User } from "@/constants/enums";
+import { AccessControl } from "@/lib/accessControl";
+import { getCenterSelectList } from "@/common/services";
 
 export const Filter = () => {
   const {
-    states: { isLoading, doctor },
-    actions: { setDoctor },
+    states: { isLoading, doctor, center },
+    actions: { setDoctor, setCenter },
     handlers: { getTariffs },
   } = useDoctorTariffsCtx();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
 
   const [doctorsList, setDoctorsList] = useState<
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
+  >([]);
+  const [centersList, setCentersList] = useState<
     ICustomAutoCompleteOptions<string, number, never, string | null>[]
   >([]);
 
@@ -36,56 +41,85 @@ export const Filter = () => {
     await getTariffs();
   };
 
+  const loadCenters = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCenterSelectList(
+      {
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal }
+    );
+    if (!data) return;
+
+    const options = data.list.map((item) => ({
+      label: item.name,
+      value: item.id,
+      picture: item.picture?.startsWith("/") ? item.picture : null,
+    }));
+    setCentersList((prev) =>
+      params.PageNumber === 1 ? options : [...prev, ...options]
+    );
+
+    return data;
+  };
+
   const loadCenterDoctors = async (
     params: ISelectListParams,
     signal?: AbortSignal
   ) => {
-    try {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      ) {
-        console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
-        return;
-      }
-
-      const { centerId } = workPlace;
-
-      const data = await getDoctorsSelectList(
-        {
-          CenterId: centerId,
-          Q: params.searchedValue,
-          PageNumber: params.PageNumber,
-          PageSize: params.PageSize,
-        },
-        { signal }
-      );
-      if (!data) return;
-
-      const options = data.list.map((item) => ({
-        label: item.fullName,
-        value: item.id,
-        picture: item.picture?.startsWith("/") ? item.picture : null,
-      }));
-      setDoctorsList((prev) =>
-        params.PageNumber === 1 ? options : [...prev, ...options]
-      );
-
-      return data;
-    } catch (error) {
-      console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
+    const { hasAccess, message } = AccessControl(
+      [User.Center],
+      userInfo?.userRoles
+    );
+    if (!hasAccess) {
+      console.error(message);
+      return;
     }
+    if (!workPlace || !workPlace.centerId) return;
+
+    const { centerId } = workPlace;
+
+    const data = await getDoctorsSelectList(
+      {
+        CenterId: centerId,
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal }
+    );
+    if (!data) return;
+
+    const options = data.list.map((item) => ({
+      label: item.fullName,
+      value: item.id,
+      picture: item.picture?.startsWith("/") ? item.picture : null,
+    }));
+    setDoctorsList((prev) =>
+      params.PageNumber === 1 ? options : [...prev, ...options]
+    );
+
+    return data;
   };
 
   return (
     <form
       onSubmit={handleSearch}
-      className="w-full flex items-start gap-2 sm:max-w-sm"
+      className="w-full flex flex-col sm:flex-row items-start gap-2 lg:max-w-xl xl:max-w-2xl"
     >
+      <AutocompleteCustom
+        disabled={isLoading}
+        label="مرکز"
+        fullWidth
+        selectOption={centersList}
+        onLoadMore={loadCenters}
+        value={center}
+        onChange={setCenter}
+      />
       <AutocompleteCustom
         disabled={isLoading}
         label="پزشک"

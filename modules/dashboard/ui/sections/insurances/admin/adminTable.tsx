@@ -189,7 +189,7 @@ export const AdminTable = (props: AdminTableProps) => {
         <div className="flex justify-center">
           {v ? (
             <div className="relative size-10 rounded-full overflow-hidden">
-              <Image fill src={BASE_URL + v} alt={row.name} />
+              <Image fill src={BASE_URL + v} alt={row.name} unoptimized />
             </div>
           ) : (
             <ICONS.NoImage className="text-gray-500" />

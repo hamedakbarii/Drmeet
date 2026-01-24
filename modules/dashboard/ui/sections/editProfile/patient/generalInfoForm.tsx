@@ -43,6 +43,8 @@ interface GeneralInfoProps {
     userName: string;
     birthDay: string | null;
     picture: string | null;
+    supplementInsuranceId: number | null;
+    insuranceId: number | null;
   };
   getUserInfo: () => void;
 }
@@ -71,6 +73,8 @@ export const GeneralInfoForm = ({
       userName: "",
       birthDay: today,
       picture: "",
+      insurance: null,
+      supplementInsurance: null,
     },
     resolver: zodResolver(EditPatientProfileSchema),
   });
@@ -152,17 +156,12 @@ export const GeneralInfoForm = ({
       }
       if (!isDirty) return;
 
-      let birthDay: string | undefined = undefined;
-      let picture: string = "";
-      let pictureExtension: string = "";
+      let birthDay: string | undefined;
+      let picture: string | undefined;
+      let pictureExtension: string | undefined;
 
       if (values.picture) {
-        if (typeof values.picture === "string") {
-          picture = values.picture;
-          pictureExtension = values.picture.substring(
-            values.picture.lastIndexOf(".")
-          );
-        } else {
+        if (typeof values.picture !== "string") {
           picture = values.picture.base64;
           pictureExtension =
             `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
@@ -199,6 +198,7 @@ export const GeneralInfoForm = ({
     },
     async (message) => {
       if (typeof message === "string") toast.success(message);
+
       getUserInfo();
 
       const res = await getUserDetail({});
@@ -219,6 +219,8 @@ export const GeneralInfoForm = ({
     setValue("mobile", patientInfo.mobile || "");
     setValue("email", patientInfo.email || "");
     setValue("userName", patientInfo.userName || "");
+    setValue("insurance", patientInfo.insuranceId || null);
+    setValue("supplementInsurance", patientInfo.supplementInsuranceId || null);
     if (patientInfo.birthDay) {
       if (patientInfo.birthDay.startsWith("0001")) return;
 

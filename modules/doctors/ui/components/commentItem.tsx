@@ -31,6 +31,7 @@ const CommentItem = ({ item }: CommentItemProps) => {
                       : "/images/noProfile.png"
                   }
                   alt={item.comment.name}
+                  unoptimized
                 />
               </div>
 
