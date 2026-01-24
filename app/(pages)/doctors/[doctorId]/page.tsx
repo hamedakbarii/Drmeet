@@ -10,7 +10,6 @@ interface DoctorPageProps {
   }>;
   searchParams: Promise<{
     centerId?: string;
-    serviceId?: string;
   }>;
 }
 
@@ -58,7 +57,7 @@ export async function generateMetadata(
 
 const DoctorPage = async ({ params, searchParams }: DoctorPageProps) => {
   const { doctorId } = await params;
-  const { centerId, serviceId } = await searchParams;
+  const { centerId } = await searchParams;
 
   const data = await getDoctorById(+doctorId);
 
@@ -69,7 +68,7 @@ const DoctorPage = async ({ params, searchParams }: DoctorPageProps) => {
       </div>
     );
 
-  return <DoctorView doctor={data} centerId={centerId} serviceId={serviceId} />;
+  return <DoctorView doctor={data} centerId={centerId} />;
 };
 
 export default DoctorPage;

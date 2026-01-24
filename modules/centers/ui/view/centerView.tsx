@@ -7,7 +7,6 @@ import { IGetCenterByIdResponse } from "../../services/models/IGetCenterByIdResp
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
   doctorId?: string;
-  serviceId?: string;
 }
 
 // type LayoutItemRegistry<
@@ -22,11 +21,7 @@ interface CenterViewProps {
 //   }
 // >;
 
-export const CenterView = ({
-  centerData,
-  doctorId,
-  serviceId,
-}: CenterViewProps) => {
+export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
   // const CenterLayoutRegistry = {
   //   [CenterLayoutItems.Banner]: {
   //     // default fallback component (not used when overridden)
@@ -69,12 +64,7 @@ export const CenterView = ({
           <CenterInfo centerData={centerData} />
         </section>
         <section className="col-span-1 h-full max-h-fit space-y-5">
-          <CenterFeatures
-            centerData={centerData}
-            doctorId={doctorId}
-            reservedTimes={null}
-            serviceId={serviceId}
-          />
+          <CenterFeatures centerData={centerData} doctorId={doctorId} />
         </section>
       </div>
     </div>

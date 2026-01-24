@@ -11,6 +11,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { PayModal } from "@/common/ui/payModal";
 import { useConfirm } from "@/common/ui/confirmUI";
 import { OtpAuthModal } from "@/common/ui/otpAuthModal";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 
@@ -24,6 +25,7 @@ interface ReserveTimeProps {
   centerId: number;
   date: string | null;
   service: IGetDoctorVisitInfoResponse["services"][number] | null;
+  color?: "primary" | "success" | "error" | "warning";
 }
 
 export const ReserveTime = ({
@@ -34,6 +36,7 @@ export const ReserveTime = ({
   centerId,
   service,
   date,
+  color = "success",
 }: ReserveTimeProps) => {
   const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -97,14 +100,15 @@ export const ReserveTime = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <button
+      <ButtonUI
         type="button"
         disabled={isPending || !isAppointmentAvailable}
         onClick={handleReserveTime}
-        className="!bg-green-600 hover:!bg-green-500 cursor-pointer disabled:!bg-green-600/20 disabled:!cursor-not-allowed text-gray-50 !text-base !px-4 !py-2 !rounded-xl transition-colors duration-300"
+        color={color}
+        className="!text-gray-50 !text-base !px-4 !py-2 !rounded-xl"
       >
         دریافت نوبت
-      </button>
+      </ButtonUI>
 
       <Link
         href={`/receive-turn/${doctorId}`}

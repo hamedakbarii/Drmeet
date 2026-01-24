@@ -1,12 +1,13 @@
 "use client";
 
 import qs from "query-string";
-import { useLayoutEffect, useReducer, useState } from "react";
+import { useLayoutEffect, useReducer, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { InputAdornment } from "@mui/material";
 
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { useStoreStaticData } from "@/hooks/useStoreStaticData";
+import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -63,6 +64,7 @@ export const FilterSection = () => {
   const allSearchParams = useGetAllSearchParams();
   const { getCitiesList, getProvincesList, getCenterTypeList } =
     useStoreStaticData();
+  const [isPending, startTransition] = useTransition();
 
   const [state, dispatch] = useReducer(dispatchFunction, initialState);
   const [provinceOptions, setProvinceOptions] = useState<
@@ -148,42 +150,46 @@ export const FilterSection = () => {
     }
   };
 
-  const handleSearchQuery = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const url = qs.stringifyUrl(
-      {
-        url: pathname,
-        query: {
-          ...state,
+    startTransition(() => {
+      const url = qs.stringifyUrl(
+        {
+          url: pathname,
+          query: {
+            ...state,
+          },
         },
-      },
-      {
-        skipEmptyString: true,
-        skipNull: true,
-        arrayFormat: "comma",
-      }
-    );
+        {
+          skipEmptyString: true,
+          skipNull: true,
+          arrayFormat: "comma",
+        }
+      );
 
-    router.push(url);
-    router.refresh();
+      router.push(url);
+      router.refresh();
+    });
   };
 
   const handleReset = () => {
-    const url = qs.stringifyUrl(
-      {
-        url: pathname,
-      },
-      {
-        skipEmptyString: true,
-        skipNull: true,
-        arrayFormat: "comma",
-      }
-    );
+    startTransition(() => {
+      const url = qs.stringifyUrl(
+        {
+          url: pathname,
+        },
+        {
+          skipEmptyString: true,
+          skipNull: true,
+          arrayFormat: "comma",
+        }
+      );
 
-    dispatch({ type: ActionKind.Reset, payload: "" });
-    router.push(url);
+      dispatch({ type: ActionKind.Reset, payload: "" });
+      router.push(url);
+    });
   };
 
   useLayoutEffect(() => {
@@ -192,12 +198,13 @@ export const FilterSection = () => {
 
   return (
     <form
-      onSubmit={handleSearchQuery}
+      onSubmit={handleSearch}
       className="w-full min-h-[820px] space-y-2 border border-gray-300 rounded-lg shadow-xs max-w-md lg:overflow-hidden py-2"
     >
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">نام مرکز</span>
         <TextFieldUI
+          disabled={isPending}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
@@ -215,6 +222,7 @@ export const FilterSection = () => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">استان</span>
         <AutocompleteCustom
+          disabled={isPending}
           onLoadMore={loadProvinceOptions}
           selectOption={provinceOptions}
           className="w-3/4"
@@ -232,6 +240,7 @@ export const FilterSection = () => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">شهر</span>
         <AutocompleteCustom
+          disabled={isPending}
           onLoadMore={loadCityOptions}
           selectOption={cityOptions}
           className="w-3/4"
@@ -247,6 +256,7 @@ export const FilterSection = () => {
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">نوع مرکز</span>
         <AutocompleteCustom
+          disabled={isPending}
           onLoadMore={loadCenterTypeOptions}
           selectOption={centerTypeOptions}
           className="w-3/4"
@@ -263,16 +273,24 @@ export const FilterSection = () => {
 
       <div className="w-full flex items-center justify-center px-4 gap-3">
         <ButtonUI
+          disabled={isPending}
           type="submit"
+          color="primary"
           endIcon={<ICONS.Search className="size-5" />}
-          className="!bg-primary-dark hover:!bg-primary-dark/80 w-full max-w-xs !text-base"
+          className="w-full max-w-xs !text-base"
         >
           جستجو
         </ButtonUI>
         <ButtonUI
+          disabled={isPending}
           type="button"
-          endIcon={<ICONS.Refresh className="size-5" />}
-          className="!bg-primary-dark hover:!bg-primary-dark/80 w-full max-w-xs !text-base"
+          endIcon={
+            <ICONS.Refresh
+              className={cn("size-5", isPending && "animate-spin")}
+            />
+          }
+          color="secondary"
+          className="w-full max-w-xs !text-base"
           onClick={handleReset}
         >
           بازنشانی

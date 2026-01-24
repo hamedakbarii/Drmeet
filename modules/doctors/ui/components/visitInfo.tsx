@@ -16,14 +16,9 @@ import { CenterOwnershipTypes } from "@/constants/enums";
 interface VisitInfoProps {
   doctor: IGetDoctorByIdResponse;
   centerId?: string;
-  serviceId?: string;
 }
 
-export const VisitInfo = async ({
-  doctor,
-  centerId,
-  serviceId,
-}: VisitInfoProps) => {
+export const VisitInfo = async ({ doctor, centerId }: VisitInfoProps) => {
   return (
     <section className="col-span-1 h-full max-h-fit space-y-5 lg:space-y-10">
       <div className="space-y-5">
@@ -40,13 +35,7 @@ export const VisitInfo = async ({
         />
       </div>
 
-      {centerId && (
-        <AppointmentInfo
-          doctorId={doctor.id}
-          centerId={centerId}
-          serviceId={serviceId}
-        />
-      )}
+      {centerId && <AppointmentInfo doctorId={doctor.id} centerId={centerId} />}
 
       <Link href={`/help`} className="inline-block w-full">
         <ButtonUI
@@ -56,59 +45,6 @@ export const VisitInfo = async ({
           فایل آموزش نحوه دریافت نوبت
         </ButtonUI>
       </Link>
-
-      <div className="rounded-xl bg-gray-100 text-center space-y-2 flex items-center justify-between py-3 px-6">
-        <div className="text-base text-gray-500 flex items-center justify-between gap-2">
-          <h3>مبلغ مشاوره متنی</h3>
-          <p className="font-semibold text-slate-700">
-            {doctor.textConsultation
-              ? `${doctor.textConsultation.price.toLocaleString("fa")} ريال`
-              : "نا مشخص"}
-          </p>
-        </div>
-        {doctor.textConsultation?.isAvailable ? (
-          <Link href={`/chat/${doctor.id}`}>
-            <ButtonUI className="!bg-sky-600 hover:!bg-sky-500 !text-sm !p-3 !rounded-xl !mt-5">
-              مشاوره متنی
-            </ButtonUI>
-          </Link>
-        ) : (
-          <button
-            disabled
-            className="!bg-sky-600 hover:!bg-sky-500 disabled:text-gray-100/70 disabled:!bg-sky-600/30 !cursor-not-allowed !text-sm !p-2.5 !rounded-xl"
-          >
-            مشاوره متنی
-          </button>
-        )}
-      </div>
-      {doctor.onlineVisit && (
-        <div className="rounded-xl bg-gray-100 text-center space-y-2 flex items-center justify-between py-3 px-6">
-          <div className="text-base text-gray-500 flex items-center justify-between gap-2">
-            <h3>مبلغ مشاوره تلفنی</h3>
-            <p className="font-semibold text-slate-700">
-              {doctor.telephoneConsultation
-                ? `${doctor.telephoneConsultation?.price.toLocaleString(
-                    "fa-IR"
-                  )} ريال`
-                : "نا مشخص"}
-            </p>
-          </div>
-          {doctor.telephoneConsultation?.isAvailable ? (
-            <Link href={`/chat/${doctor.id}`}>
-              <ButtonUI className="!bg-pink-600 hover:!bg-pink-500 !text-sm !p-3 !rounded-xl !mt-5">
-                مشاوره تلفنی
-              </ButtonUI>
-            </Link>
-          ) : (
-            <button
-              disabled
-              className="!bg-pink-600 hover:!bg-pink-500 disabled:text-gray-100/70 disabled:!bg-pink-600/30 disabled:!cursor-not-allowed !text-sm !p-3 !rounded-xl !mt-5"
-            >
-              مشاوره تلفنی
-            </button>
-          )}
-        </div>
-      )}
 
       {(doctor.address &&
         doctor.address.province &&

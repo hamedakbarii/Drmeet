@@ -12,8 +12,6 @@ interface CenterFeaturesProps {
   centerData: IGetCenterByIdResponse;
   doctorId?: string;
   departmentId?: string;
-  serviceId?: string;
-  reservedTimes: number[] | null;
 }
 
 const BASE_URL =
@@ -22,8 +20,6 @@ const BASE_URL =
 export const CenterFeatures = ({
   centerData,
   doctorId,
-  reservedTimes,
-  serviceId,
 }: CenterFeaturesProps) => {
   const findDoctor = () => {
     if (!doctorId) return;
@@ -40,7 +36,7 @@ export const CenterFeatures = ({
     <>
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">بخش‌ها</p>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 max-h-44 overflow-y-auto">
           {centerData.centerDepartment?.map((d) => (
             <p
               key={d.departmentId}
@@ -53,7 +49,7 @@ export const CenterFeatures = ({
       </div>
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">بیمه‌های طرف قرارداد</p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-h-44 overflow-y-auto">
           {centerData.contractedBasicInsurances ? (
             centerData.contractedBasicInsurances.map((c) => (
               <div
@@ -79,7 +75,7 @@ export const CenterFeatures = ({
       </div>
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">بیمه‌های تکمیلی طرف قرارداد</p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-h-44 overflow-y-auto">
           {centerData.contractedSupplementalInsurances ? (
             centerData.contractedSupplementalInsurances.map((c) => (
               <div
@@ -124,8 +120,6 @@ export const CenterFeatures = ({
           <DoctorVisitInfo
             centerId={centerData.center.id}
             selectedDoctor={findDoctor()}
-            serviceId={serviceId}
-            reservedTimes={reservedTimes}
           />
         </Suspense>
       )}

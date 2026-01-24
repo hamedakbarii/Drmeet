@@ -1,89 +1,99 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-type AsyncFnWithValues<TValues, TResult> = (
+type WithValues<TValues, TResult> = (
   values: TValues,
   options: { signal: AbortSignal }
 ) => Promise<TResult | undefined>;
 
-type AsyncFnSignalOnly<TResult> = (options: {
+type SignalOnly<TResult> = (options: {
   signal: AbortSignal;
 }) => Promise<TResult | undefined>;
 
-// --- Overloads ---
+type OnSuccess<TResult> =
+  | ((
+      result: TResult
+    ) => void | null | undefined | Promise<void | null | undefined>)
+  | undefined;
+
+type CommonReturn<TSubmit> = {
+  onSubmit: TSubmit;
+  isPending: boolean;
+};
+
+// ─── Overloads ─────────────────────────────────────────────
 export function useAbortableCall<TValues, TResult>(
-  asyncFn: AsyncFnWithValues<TValues, TResult>,
-  onSuccess?: (
-    result: TResult
-  ) => Promise<void | null | undefined> | void | null | undefined,
+  asyncFn: WithValues<TValues, TResult>,
+  onSuccess?: OnSuccess<TResult>,
   onError?: (err: unknown) => void,
   onLoad?: (isPending: boolean) => void
-): { onSubmit: (values: TValues) => void; isPending: boolean };
+): CommonReturn<(values: TValues) => void>;
 
 export function useAbortableCall<TResult>(
-  asyncFn: AsyncFnSignalOnly<TResult>,
-  onSuccess?: (
-    result: TResult
-  ) => Promise<void | null | undefined> | void | null | undefined,
+  asyncFn: SignalOnly<TResult>,
+  onSuccess?: OnSuccess<TResult>,
   onError?: (err: unknown) => void,
   onLoad?: (isPending: boolean) => void
-): { onSubmit: () => void; isPending: boolean };
+): CommonReturn<() => void>;
 
-// --- Implementation ---
+// ─── Implementation ────────────────────────────────────────
 export function useAbortableCall<TValues, TResult>(
-  asyncFn: AsyncFnWithValues<TValues, TResult> | AsyncFnSignalOnly<TResult>,
-  onSuccess?: (
-    result: TResult
-  ) => Promise<void | null | undefined> | void | null | undefined,
+  asyncFn: WithValues<TValues, TResult> | SignalOnly<TResult>,
+  onSuccess?: OnSuccess<TResult>,
   onError?: (err: unknown) => void,
   onLoad?: (isPending: boolean) => void
 ) {
-  const abortControllerRef = useRef<AbortController | null>(null);
+  const controllerRef = useRef<AbortController | null>(null);
   const [isPending, setIsPending] = useState(false);
 
-  const onSubmit = async (values?: TValues) => {
-    abortControllerRef.current?.abort();
-    const controller = new AbortController();
-    abortControllerRef.current = controller;
+  const onSubmit = useCallback(
+    async (values?: TValues) => {
+      controllerRef.current?.abort();
 
-    setIsPending(true);
-    onLoad?.(true);
+      const controller = new AbortController();
+      controllerRef.current = controller;
 
-    try {
-      let result: TResult | undefined;
+      setIsPending(true);
+      onLoad?.(true);
 
-      if (values !== undefined) {
-        result = await (asyncFn as AsyncFnWithValues<TValues, TResult>)(
-          values,
-          { signal: controller.signal }
-        );
-      } else {
-        result = await (asyncFn as AsyncFnSignalOnly<TResult>)({
-          signal: controller.signal,
-        });
+      try {
+        const result =
+          asyncFn.length === 2
+            ? await (asyncFn as WithValues<TValues, TResult>)(
+                values as TValues,
+                {
+                  signal: controller.signal,
+                }
+              )
+            : await (asyncFn as SignalOnly<TResult>)({
+                signal: controller.signal,
+              });
+
+        if (result !== undefined) {
+          await onSuccess?.(result);
+        }
+      } catch (err) {
+        if (isAbortError(err)) return;
+        onError?.(err);
+        console.error("Abortable submit error:", err);
+      } finally {
+        if (controllerRef.current === controller) {
+          controllerRef.current = null;
+          setIsPending(false);
+          onLoad?.(false);
+        }
       }
-
-      if (result) await onSuccess?.(result);
-    } catch (err) {
-      const aborted =
-        (err as any)?.name === "AbortError" ||
-        ((err as any)?.code === "ERR_CANCELED" &&
-          abortControllerRef.current?.signal.aborted);
-
-      if (aborted) return;
-
-      onError?.(err);
-      console.error("Abortable submit error:", err);
-    } finally {
-      setIsPending(false);
-      onLoad?.(false);
-      abortControllerRef.current = null;
-    }
-  };
+    },
+    [asyncFn, onError, onLoad, onSuccess]
+  );
 
   useEffect(() => {
-    return () => abortControllerRef.current?.abort();
+    return () => controllerRef.current?.abort();
   }, []);
 
-  // TODO: Return an Array for better renaming
   return { onSubmit, isPending };
+}
+
+// ─── Helpers ────────────────────────────────────────────────
+function isAbortError(err: unknown) {
+  return err instanceof DOMException && err.name === "AbortError";
 }

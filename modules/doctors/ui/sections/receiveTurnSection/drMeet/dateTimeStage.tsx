@@ -93,6 +93,10 @@ export const DateTimeStage = ({
           signal,
         }
       );
+      if (!data) {
+        setDoctorShifts(null);
+        return null;
+      }
 
       return data;
     },
