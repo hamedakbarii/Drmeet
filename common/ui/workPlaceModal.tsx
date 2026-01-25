@@ -16,7 +16,6 @@ import { useAppCookieStore } from "../providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
 import { DialogUI } from "./dialogUI";
 import { AutocompleteCustom } from "./autoCompleteUI";
-import { ButtonUI } from "./buttonUI";
 
 import { ICustomAutoCompleteOptions } from "./autoCompleteUI";
 import {
@@ -28,6 +27,7 @@ import {
 import { WorkPlaceSchema } from "@/constants/schemas";
 import { IGetUserDetailResponse } from "../services/models/IGetUserDetailResponse";
 import { ICONS } from "@/constants/icons";
+import { SubmitButtons } from "./submitButtons";
 
 interface WorkPlaceModalProps {
   redirect?: boolean;
@@ -52,6 +52,7 @@ export const WorkPlaceModal = ({
     formState: { errors },
     setValue,
     handleSubmit,
+    watch,
   } = useForm<z.infer<typeof WorkPlaceSchema>>({
     defaultValues: {
       userType: userType ?? User.Center,
@@ -244,23 +245,11 @@ export const WorkPlaceModal = ({
           )}
 
           <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
-            <ButtonUI
+            <SubmitButtons
+              loading={disabled}
               disabled={disabled}
-              type="submit"
-              color="primary"
-              className="!text-base !px-7 !py-1"
-              onClick={handleSubmit(onSubmit)}
-            >
-              ثبت
-            </ButtonUI>
-            <ButtonUI
-              disabled={disabled}
-              color="error"
-              onClick={handleClose}
-              className="!text-base !px-7 !py-1"
-            >
-              لغو
-            </ButtonUI>
+              onCancel={handleClose}
+            />
           </div>
         </form>
       )}

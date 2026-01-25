@@ -191,10 +191,11 @@ const getCenterTypes = async (params: IGetCenterTypeParams) => {
   }
 };
 
-const getAppSettings = async () => {
+const getAppSettings = async (config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetAppSettingsResponse>>(
-      "SiteSetting"
+      "SiteSetting",
+      config
     );
 
     if (!res || !res.data) return;

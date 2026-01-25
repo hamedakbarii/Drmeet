@@ -1,13 +1,16 @@
 "use client";
 
+import { AxiosRequestConfig } from "axios";
 import { createStore } from "zustand/vanilla";
 import { persist, createJSONStorage } from "zustand/middleware";
 
+import { getAppSettings } from "@/common/services";
 import { getCenterSettings } from "@/modules/dashboard/services";
 
 import { AppStoreKey } from "@/constants/keys";
 import { IAppLocalStorageStoreState } from "./models/IAppLocalStorageStoreState";
 import { IAppLocalStorageStoreActions } from "./models/IAppLocalStorageStoreActions";
+import { IAppSetting } from "./models/IAppSetting";
 
 export type IAppLocalStorageStore = IAppLocalStorageStoreState &
   IAppLocalStorageStoreActions;
@@ -63,6 +66,24 @@ export const createAppLocalStorageStore = (
           set((state) => ({
             ...state,
             centerSettings: data,
+          }));
+        },
+        revalidateAppSettings: async (config?: AxiosRequestConfig<any>) => {
+          const data = await getAppSettings(config);
+
+          if (!data) return;
+
+          const uploadSettingsArray = data.fileUploadSetting.map((item) => [
+            item.type,
+            item,
+          ]);
+          const fileUploadSetting: IAppSetting["fileUploadSetting"] =
+            Object.fromEntries(uploadSettingsArray);
+
+          const appSetting: IAppSetting = { ...data, fileUploadSetting };
+          set((state) => ({
+            ...state,
+            appSetting,
           }));
         },
       }),

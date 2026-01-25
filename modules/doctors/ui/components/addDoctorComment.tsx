@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import * as z from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
@@ -17,6 +18,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { ICONS } from "@/constants/icons";
 import { CreateCommentSchema } from "@/constants/schemas";
+import { UnAuthorized } from "@/common/ui/unAuthorized";
 
 interface AddDoctorCommentProps {
   doctorId: number;
@@ -46,10 +48,12 @@ export const AddDoctorComment = ({
     resolver: zodResolver(CreateCommentSchema),
   });
 
+  const [showAuthModal, setShowAuthModal] = useState(false);
+
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof CreateCommentSchema>, { signal }) => {
       if (!userInfo) {
-        toast.error("برای ثبت نظر ابتدا باید وارد شوید");
+        setShowAuthModal(true);
 
         return;
       }
@@ -84,6 +88,9 @@ export const AddDoctorComment = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full my-2">
+      {showAuthModal && (
+        <UnAuthorized onClose={() => setShowAuthModal(false)} />
+      )}
       <div className="w-full space-y-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5">
           <div className="space-y-1 mx-auto sm:mx-0">

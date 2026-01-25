@@ -57,13 +57,10 @@ export function useAbortableCall<TValues, TResult>(
 
       try {
         const result =
-          asyncFn.length === 2
-            ? await (asyncFn as WithValues<TValues, TResult>)(
-                values as TValues,
-                {
-                  signal: controller.signal,
-                }
-              )
+          values !== undefined
+            ? await (asyncFn as WithValues<TValues, TResult>)(values, {
+                signal: controller.signal,
+              })
             : await (asyncFn as SignalOnly<TResult>)({
                 signal: controller.signal,
               });

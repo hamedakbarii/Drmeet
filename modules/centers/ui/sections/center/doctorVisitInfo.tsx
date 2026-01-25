@@ -3,19 +3,43 @@ import Link from "next/link";
 
 import { toJalaliDate } from "@/lib/toJalaliDate";
 import { getDoctorVisitInfo } from "@/modules/dashboard/services";
+import { cn } from "@/lib/cn";
 
 import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
+import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 
 interface DoctorVisitInfoProps {
   centerId: number;
   selectedDoctor?: NonNullable<IGetCenterByIdResponse["centerDoctors"]>[number];
 }
+type IService = IGetDoctorVisitInfoResponse["services"][number];
 
 const VISIT_INFO_DAYS_COUNT = 30;
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
+enum Services {
+  Visit = 1,
+  Call,
+  Text,
+}
+
+const ServicesStyle = {
+  [Services.Visit]: {
+    backgroundColor: "bg-gray-100",
+    color: "success",
+  },
+  [Services.Call]: {
+    backgroundColor: "bg-rose-100",
+    color: "error",
+  },
+  [Services.Text]: {
+    backgroundColor: "bg-amber-100",
+    color: "warning",
+  },
+} as const;
 
 export const DoctorVisitInfo = async ({
   centerId,
@@ -32,10 +56,7 @@ export const DoctorVisitInfo = async ({
   });
   if (!visitInfo) return null;
 
-  const { appointment, callConsulation, services, textConsulation } = visitInfo;
-  const appointmentDate = appointment.nextAppointment
-    ? toJalaliDate(appointment.nextAppointment)
-    : null;
+  const { services } = visitInfo;
 
   return (
     <div className="space-y-5">
@@ -60,125 +81,96 @@ export const DoctorVisitInfo = async ({
         </Link>
       </div>
 
-      <div className="rounded-xl bg-gray-100 text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6">
-        {appointmentDate ? (
-          <div className="space-y-2">
-            <div className="flex items-center gap-1.5">
-              <p className="text-sm text-gray-500">
-                نزدیک ترین نوبت برای مراجعه جهت
-              </p>
-              <strong>{services[0].name}</strong>
-            </div>
-
-            <h1 className="text-lg font-semibold">{`${
-              appointmentDate.dayName
-            } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
-              appointmentDate.monthName
-            } ${appointmentDate.year} - ${appointmentDate.hour}:${
-              appointmentDate.minute
-            }`}</h1>
-            <p className="text-sm text-gray-700">
-              {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
-                "fa-IR"
-              )} دقیقه`}
-            </p>
-          </div>
-        ) : (
-          <p className="text-sm text-gray-700">تاریخ مراجعه پزشک یافت نشد</p>
-        )}
-        <ReserveTime
-          isAppointmentAvailable={appointment.isAppointmentAvailable}
-          doctorId={+doctorId}
-          centerId={+centerId}
-          service={services[0]}
-          date={appointment.nextAppointment}
-          timeId={appointment.timeId}
-          shiftId={appointment.shiftId}
-          color="success"
+      {services.map((s) => (
+        <ServiceItem
+          key={s.id}
+          centerId={Number(centerId)}
+          doctorId={doctorId}
+          service={s}
+          visitInfo={visitInfo}
         />
-      </div>
+      ))}
+    </div>
+  );
+};
 
-      <div className="rounded-xl bg-rose-100 text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6">
-        {appointmentDate ? (
-          <div className="space-y-2">
-            <div className="flex items-center gap-1.5">
-              <p className="text-sm text-gray-500">
-                نزدیک ترین نوبت برای مراجعه جهت
-              </p>
-              <strong>{services[1].name}</strong>
-            </div>
+const ServiceItem = ({
+  service,
+  visitInfo,
+  doctorId,
+  centerId,
+}: {
+  service: IService;
+  doctorId: number;
+  centerId: number;
+  visitInfo: IGetDoctorVisitInfoResponse;
+}) => {
+  const { appointment, callConsulation, textConsulation } = visitInfo;
 
-            <h1 className="text-lg font-semibold">{`${
-              appointmentDate.dayName
-            } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
-              appointmentDate.monthName
-            } ${appointmentDate.year} - ${appointmentDate.hour}:${
-              appointmentDate.minute
-            }`}</h1>
-            <p className="text-sm text-gray-700">
-              {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
-                "fa-IR"
-              )} دقیقه`}
+  const appointmentDate = appointment.nextAppointment
+    ? toJalaliDate(appointment.nextAppointment)
+    : null;
+  const { backgroundColor, color } = ServicesStyle[service.id as Services];
+
+  const isAppointmentAvailable = () => {
+    switch (service.id as Services) {
+      case Services.Visit:
+        return appointment.isAppointmentAvailable;
+      case Services.Call:
+        return (
+          appointment.isAppointmentAvailable &&
+          Boolean(callConsulation?.isAvailable)
+        );
+      case Services.Text:
+        return (
+          appointment.isAppointmentAvailable &&
+          Boolean(textConsulation?.isAvailable)
+        );
+    }
+  };
+
+  return (
+    <div
+      className={cn(
+        "rounded-xl text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6",
+        backgroundColor
+      )}
+    >
+      {appointmentDate ? (
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5">
+            <p className="text-sm text-gray-500">
+              نزدیک ترین نوبت برای مراجعه جهت
             </p>
+            <strong>{service.name}</strong>
           </div>
-        ) : (
-          <p className="text-sm text-gray-700">تاریخ مراجعه پزشک یافت نشد</p>
-        )}
-        <ReserveTime
-          isAppointmentAvailable={
-            appointment.isAppointmentAvailable ||
-            Boolean(callConsulation?.isAvailable)
-          }
-          doctorId={+doctorId}
-          centerId={+centerId}
-          service={services[1]}
-          date={appointment.nextAppointment}
-          timeId={appointment.timeId}
-          shiftId={appointment.shiftId}
-          color="error"
-        />
-      </div>
 
-      <div className="rounded-xl bg-amber-100 text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6">
-        {appointmentDate ? (
-          <div className="space-y-2">
-            <div className="flex items-center gap-1.5">
-              <p className="text-sm text-gray-500">
-                نزدیک ترین نوبت برای مراجعه جهت
-              </p>
-              <strong>{services[2].name}</strong>
-            </div>
-
-            <h1 className="text-lg font-semibold">{`${
-              appointmentDate.dayName
-            } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
-              appointmentDate.monthName
-            } ${appointmentDate.year} - ${appointmentDate.hour}:${
-              appointmentDate.minute
-            }`}</h1>
-            <p className="text-sm text-gray-700">
-              {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
-                "fa-IR"
-              )} دقیقه`}
-            </p>
-          </div>
-        ) : (
-          <p className="text-sm text-gray-700">تاریخ مراجعه پزشک یافت نشد</p>
-        )}
-        <ReserveTime
-          isAppointmentAvailable={
-            appointment.isAppointmentAvailable ||
-            Boolean(textConsulation?.isAvailable)
-          }
-          doctorId={+doctorId}
-          centerId={+centerId}
-          service={services[2]}
-          date={appointment.nextAppointment}
-          timeId={appointment.timeId}
-          shiftId={appointment.shiftId}
-          color="warning"
-        />
-      </div>
+          <h1 className="text-lg font-semibold">{`${
+            appointmentDate.dayName
+          } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
+            appointmentDate.monthName
+          } ${appointmentDate.year} - ${appointmentDate.hour}:${
+            appointmentDate.minute
+          }`}</h1>
+          <p className="text-sm text-gray-700">
+            {`میانگین زمان انتظار تا ویزیت : ${(5).toLocaleString(
+              "fa-IR"
+            )} دقیقه`}
+          </p>
+        </div>
+      ) : (
+        <p className="text-sm text-gray-700">تاریخ مراجعه پزشک یافت نشد</p>
+      )}
+      <ReserveTime
+        isAppointmentAvailable={isAppointmentAvailable()}
+        doctorId={doctorId}
+        centerId={centerId}
+        service={service}
+        date={appointment.nextAppointment}
+        timeId={appointment.timeId}
+        shiftId={appointment.shiftId}
+        color={color}
+      />
     </div>
   );
 };

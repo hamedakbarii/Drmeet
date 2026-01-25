@@ -7,6 +7,7 @@ import { Commnets } from "./commnets";
 import { DoctorVisitInfo } from "./doctorVisitInfo";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
+import { ICONS } from "@/constants/icons";
 
 interface CenterFeaturesProps {
   centerData: IGetCenterByIdResponse;
@@ -99,6 +100,23 @@ export const CenterFeatures = ({
           )}
         </div>
       </div>
+
+      {doctorId && (
+        <Suspense
+          fallback={
+            <div className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-50">
+              <ICONS.Loader className="size-5 animate-spin text-gray-500" />
+              <p className="text-sm">در حال دریافت اطلاعات پزشک...</p>
+            </div>
+          }
+        >
+          <DoctorVisitInfo
+            centerId={centerData.center.id}
+            selectedDoctor={findDoctor()}
+          />
+        </Suspense>
+      )}
+
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">آدرس</p>
         <div className="flex h-[300px]">
@@ -114,15 +132,6 @@ export const CenterFeatures = ({
           )}
         </div>
       </div>
-
-      {doctorId && (
-        <Suspense fallback={<p>Loading...</p>}>
-          <DoctorVisitInfo
-            centerId={centerData.center.id}
-            selectedDoctor={findDoctor()}
-          />
-        </Suspense>
-      )}
 
       <Commnets
         centerId={centerData.center.id}

@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 
-import { editCenterSettings } from "../../services";
+import { editCenterSettings } from "../../../services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
 
@@ -22,13 +22,13 @@ interface CenterSettingsProps {
   onClose: () => void;
 }
 
-type ICenterSettingsSchema = z.infer<typeof CenterSettingsSchema>;
+type IForm = z.infer<typeof CenterSettingsSchema>;
 
 export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
   const { userInfo, centerSettings, revalidateCenterSettings } =
     useAppLocalStorageStore((s) => s);
 
-  const { control, handleSubmit } = useForm<ICenterSettingsSchema>({
+  const { control, handleSubmit } = useForm<IForm>({
     defaultValues: {
       appointmentType:
         centerSettings?.appointmentType || AppointmentType.DrMeet,
@@ -41,7 +41,7 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: ICenterSettingsSchema, { signal }) => {
+    async (values: IForm, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
         userInfo?.userRoles

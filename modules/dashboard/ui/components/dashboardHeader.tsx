@@ -11,7 +11,7 @@ import { DropdownItem } from "@/common/ui/dropdownItem";
 import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
 
 import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
-import { UserSettings } from "./userSettings";
+import { UserSettings } from "./settings";
 
 import { ICONS } from "@/constants/icons";
 

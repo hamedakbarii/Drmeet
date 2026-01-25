@@ -14,9 +14,11 @@ import { ConsultationType } from "../enums/consulationType";
 import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
 import { LayoutPageType } from "../enums/layoutPageType";
 import { AppointmentType } from "../enums/appointmentType";
+import { FileUploadType } from "../enums";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
+const MAX_FILE_SIZE = 100_000_000;
 
 const TimeMomentStrict = z
   .custom<Moment>()
@@ -1112,6 +1114,49 @@ const OtpAuthRegisterSchema = z.object({
     .max(4, `کد تائید باید ${(4).toLocaleString("fa-IR")} رقمی باشد`),
 });
 
+const fileUploadTypeLength = Object.keys(FileUploadType).filter((k) =>
+  isNaN(Number(k))
+).length;
+
+const AdminSettingsSchema = z.object({
+  siteSettings: z.object({
+    appVersion: z
+      .string({
+        message: "ورژن نرم افزار را مشخص کنید",
+      })
+      .min(1, "ورژن نرم افزار را مشخص کنید"),
+    apiVersion: z
+      .string({
+        message: "ورژن API را مشخص کنید",
+      })
+      .min(1, "ورژن API را مشخص کنید"),
+
+    fileUploadSetting: z
+      .array(
+        z.object({
+          type: z.nativeEnum(FileUploadType, {
+            message: "نوع تنظیمات را انتخاب کنید",
+          }),
+          maximumSize: z
+            .number()
+            .min(1)
+            .max(
+              MAX_FILE_SIZE,
+              `حداکثر مقدار فایل ${MAX_FILE_SIZE} کیلوبایت می‌باشد`
+            ),
+          validExtensions: z
+            .array(z.string())
+            .min(1, "حداقل یک فرمت باید انتخاب شود"),
+        })
+      )
+      .min(1, "حداقل یک مورد تنظیمات آپلود فایل باید ایجاد شود")
+      .max(
+        fileUploadTypeLength,
+        `حداکثر تنظیمات آپلود فایل ${(8).toLocaleString("fa-IR")} مورد است`
+      ),
+  }),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1158,4 +1203,5 @@ export {
   OtpAuthSchema,
   OtpAuthLoginSchema,
   OtpAuthRegisterSchema,
+  AdminSettingsSchema,
 };
