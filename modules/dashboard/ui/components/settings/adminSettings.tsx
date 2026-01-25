@@ -6,49 +6,51 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { ErrorMessage } from "@hookform/error-message";
+import { Divider } from "@mui/material";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { numberCheck } from "@/lib/numberCheck";
 import { AccessControl } from "@/lib/accessControl";
+import { editAppSetting } from "@/modules/dashboard/services";
+import { numberToSizeLabel } from "@/lib/utils/storage";
 
 import { SubmitButtons } from "@/common/ui/submitButtons";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
+import { AutocompleteMultipleUiKit } from "@/common/ui/autocompleteMultipleUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import {
-  FileExtensionIconPath,
   FileExtention,
   FileUploadType,
   FileUploadTypeLabel,
+  FileUploadTypeLength,
   IFileUploadTypeLabel,
 } from "@/constants/enums";
 import { AdminSettingsSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { ICONS } from "@/constants/icons";
 
 interface CenterSettingsProps {
   onClose: () => void;
 }
 
-const FileExtensionOptions = Object.values(FileExtention).map((ext) => ({
-  label: ext,
-  value: ext,
-  picture: FileExtensionIconPath[ext],
+const fileExtensionOptions = Object.values(FileExtention).map((ext) => ({
+  label: ext.toUpperCase().split(".")[1],
+  value: ext.split(".")[1],
 }));
 
-const FileUploadTypeOptions = Object.entries(FileUploadType)
+const fileUploadTypeOptions = Object.entries(FileUploadType)
   .filter(([, value]) => typeof value === "number")
   .map(([, value]) => ({
     label: FileUploadTypeLabel[value as FileUploadType],
     value,
   })) as ICustomAutoCompleteOptions<IFileUploadTypeLabel, FileUploadType>[];
-
-const defaultFileUploadSetting = {
-  type: FileUploadType.Banner,
-  maximumSize: 0,
-  validExtensions: [],
-};
 
 type IForm = z.infer<typeof AdminSettingsSchema>;
 
@@ -99,14 +101,33 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
         })
       );
       setValue("siteSettings.fileUploadSetting", fileUploadSettingArray);
-    } else
+    } else {
+      const defaultFileUploadSetting = {
+        type: FileUploadType.Banner,
+        maximumSize: 0,
+        validExtensions: [],
+      };
       setValue("siteSettings.fileUploadSetting", [defaultFileUploadSetting]);
+    }
 
     return null;
   });
 
   const onAddFileUpload = () => {
-    // const ;
+    const stalelist = getValues("siteSettings.fileUploadSetting");
+    const notSelectedType = fileUploadTypeOptions.find(
+      (o) => !stalelist.some((item) => item.type === o.value)
+    );
+    if (!notSelectedType) return;
+
+    const defaultFileUploadSetting = {
+      type: notSelectedType.value,
+      maximumSize: 0,
+      validExtensions: [],
+    };
+
+    const newList = [...stalelist, defaultFileUploadSetting];
+    setValue("siteSettings.fileUploadSetting", newList);
   };
 
   const onDeleteFileUpload = (index: number) => {
@@ -120,7 +141,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
   const { isPending, onSubmit } = useAbortableCall(
     async (values: IForm, { signal }) => {
       const { hasAccess, message } = AccessControl(
-        [User.Center],
+        [User.Admin],
         userInfo?.userRoles
       );
 
@@ -129,18 +150,24 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
         return null;
       }
 
-      // const res = await editCenterSettings(
-      //   {
-      //     centerId: userInfo!.user.personalInfo.customId,
-      //     appointmentType: values.appointmentType,
-      //   },
-      //   {
-      //     signal,
-      //   }
-      // );
-      // if (!res) return null;
+      const res = await editAppSetting(
+        {
+          apiVersion: values.siteSettings.apiVersion,
+          appVersion: values.siteSettings.appVersion,
+          fileUploadSetting: values.siteSettings.fileUploadSetting.map(
+            (item) => ({
+              ...item,
+              maximumSizeFriendlyName: numberToSizeLabel(item.maximumSize),
+            })
+          ),
+        },
+        {
+          signal,
+        }
+      );
+      if (!res) return null;
 
-      // return res.message;
+      return res.message;
     },
     async (message) => {
       if (!userInfo) return null;
@@ -164,13 +191,11 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
       onClose={handleClose}
       title="تنظیمات"
       contentClassName="relative !pb-14"
+      maxWidth="md"
     >
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="grid grid-cols-2 gap-2"
-      >
-        <div className="flex flex-col sm:flex-row justify-between items-center">
-          <div className="!space-y-1">
+      <form onSubmit={handleSubmit(onSubmit)} className="pb-5 space-y-4">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-2">
+          <div className="!space-y-1 w-full">
             <Controller
               control={control}
               name="siteSettings.appVersion"
@@ -190,7 +215,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
               )}
             />
           </div>
-          <div className="!space-y-1">
+          <div className="!space-y-1 w-full">
             <Controller
               control={control}
               name="siteSettings.apiVersion"
@@ -212,16 +237,115 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
           </div>
         </div>
 
-        {fileUploadSettingArray.map((item, index) => (
-          <div
-            key={item.type}
-            className="flex flex-col sm:flex-row gap-1.5 border border-gray-200 rounded-sm p-1.5"
-          >
-            <div className="!space-y-1"></div>
-          </div>
-        ))}
+        <Divider className="!mt-3">تنظیمات آپلود فایل</Divider>
+        <div className="!space-y-3 max-h-56 overflow-y-auto">
+          <TooltipUI title="افزودن تنظیمات جدید">
+            <ButtonUI
+              disabled={fileUploadSettingArray.length === FileUploadTypeLength}
+              color="success"
+              onClick={onAddFileUpload}
+              className="!min-w-fit !mb-4"
+            >
+              <ICONS.Add className="size-5" />
+            </ButtonUI>
+          </TooltipUI>
+          {fileUploadSettingArray.map((_, index) => (
+            <div
+              key={index}
+              className="w-full flex flex-col sm:flex-row gap-1.5 border border-gray-200 rounded-sm p-1.5"
+            >
+              <div className="!space-y-1 w-full sm:w-1/4">
+                <Controller
+                  control={control}
+                  name={`siteSettings.fileUploadSetting.${index}.type`}
+                  render={({ field }) => (
+                    <AutocompleteCustom
+                      {...field}
+                      fullWidth
+                      label="نوع تنظیمات"
+                      selectOption={fileUploadTypeOptions}
+                      value={
+                        fileUploadTypeOptions.find(
+                          (o) => o.value === field.value
+                        ) || null
+                      }
+                      onChange={(o) => field.onChange(o ? o.value : null)}
+                    />
+                  )}
+                />
+                <ErrorMessage
+                  errors={errors}
+                  name={`siteSettings.fileUploadSetting.${index}.type`}
+                  render={({ message }) => (
+                    <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+                  )}
+                />{" "}
+              </div>
+              <div className="!space-y-1 w-full sm:w-1/3">
+                <Controller
+                  control={control}
+                  name={`siteSettings.fileUploadSetting.${index}.maximumSize`}
+                  render={({ field }) => (
+                    <CurrencyTextFieldUI
+                      {...field}
+                      label="حجم فایل"
+                      unit="کیلوبایت"
+                    />
+                  )}
+                />
+                <ErrorMessage
+                  errors={errors}
+                  name={`siteSettings.fileUploadSetting.${index}.maximumSize`}
+                  render={({ message }) => (
+                    <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+                  )}
+                />
+              </div>
+              <div className="!space-y-1 w-full sm:w-1/2">
+                <Controller
+                  control={control}
+                  name={`siteSettings.fileUploadSetting.${index}.validExtensions`}
+                  render={({ field }) => (
+                    <AutocompleteMultipleUiKit
+                      {...field}
+                      fullWidth
+                      label="فرمت های قابل قبول"
+                      selectOption={fileExtensionOptions}
+                      value={
+                        fileExtensionOptions.filter((o) =>
+                          field.value.includes(o.value)
+                        ) || null
+                      }
+                      onChange={(o) =>
+                        field.onChange(o.map((item) => item.value))
+                      }
+                      limitTags={3}
+                    />
+                  )}
+                />
+                <ErrorMessage
+                  errors={errors}
+                  name={`siteSettings.fileUploadSetting.${index}.validExtensions`}
+                  render={({ message }) => (
+                    <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+                  )}
+                />
+              </div>
 
-        <div className="col-span-2 absolute bottom-0 right-1/2 translate-x-1/2 bg-white flex items-center justify-center gap-2 py-2 mt-3">
+              <TooltipUI title="حذف">
+                <ButtonUI
+                  color="error"
+                  onClick={() => onDeleteFileUpload(index)}
+                  className="!min-w-fit !min-h-fit"
+                >
+                  <ICONS.Remove className="size-5" />
+                </ButtonUI>
+              </TooltipUI>
+            </div>
+          ))}
+        </div>
+
+        <div className="w-full absolute bottom-0 right-1/2 translate-x-1/2 bg-white flex items-center justify-center gap-2 py-2 mt-3">
           <SubmitButtons
             loading={isPending}
             disabled={isPending}

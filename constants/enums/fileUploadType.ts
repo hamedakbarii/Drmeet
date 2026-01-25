@@ -11,7 +11,7 @@ enum FileUploadType {
 }
 
 const FileUploadTypeLabel = {
-  [FileUploadType.Profile]: "گروفایل",
+  [FileUploadType.Profile]: "پروفایل",
   [FileUploadType.Patient]: "بیمار",
   [FileUploadType.Signature]: "امضا",
   [FileUploadType.Banner]: "بنر",
@@ -22,6 +22,15 @@ const FileUploadTypeLabel = {
   [FileUploadType.Insurance]: "بیمه",
 } as const;
 
+const FileUploadTypeLength = Object.keys(FileUploadType).filter((k) =>
+  isNaN(Number(k))
+).length;
+
 type IFileUploadTypeLabel = (typeof FileUploadTypeLabel)[FileUploadType];
 
-export { FileUploadType, FileUploadTypeLabel, type IFileUploadTypeLabel };
+export {
+  FileUploadType,
+  FileUploadTypeLabel,
+  type IFileUploadTypeLabel,
+  FileUploadTypeLength,
+};

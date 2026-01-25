@@ -3,13 +3,9 @@ const numberCheck = (
   func: (v: string) => void,
   considerDot = false
 ) => {
-  let isNumber = false;
+  const isValid = considerDot ? /^[0-9.]*$/.test(value) : /^\d*$/.test(value);
 
-  if (considerDot) isNumber = /^\d*\.?\d*$/.test(value);
-  else isNumber = /^\d{0,}$/.test(value);
-
-  if (isNumber) return func(value);
-  return null;
+  if (isValid) func(value);
 };
 
 export { numberCheck };

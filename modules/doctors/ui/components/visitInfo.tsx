@@ -35,7 +35,7 @@ export const VisitInfo = async ({ doctor, centerId }: VisitInfoProps) => {
         />
       </div>
 
-      {centerId && <AppointmentInfo doctorId={doctor.id} centerId={centerId} />}
+      <AppointmentInfo doctorId={doctor.id} centerId={centerId} />
 
       <Link href={`/help`} className="inline-block w-full">
         <ButtonUI

@@ -44,9 +44,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
           skipEmptyString: true,
         }
       );
-      router.push(url, {
-        scroll: false,
-      });
+      router.replace(url, { scroll: false });
     });
   };
 

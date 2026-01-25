@@ -36,7 +36,7 @@ const CentersButton = ({ activeCenter, centers }: CentersButtonProps) => {
         }
       );
 
-      router.push(url, {
+      router.replace(url, {
         scroll: false,
       });
     });

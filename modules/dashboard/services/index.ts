@@ -117,6 +117,7 @@ import { IEditLayoutItemsBody } from "./models/IEditLayoutItemsBody";
 import { IGetCenterSettingsParams } from "./models/IGetCenterSettingsParams";
 import { IGetCenterSettingsResponse } from "./models/IGetCenterSettingsResponse";
 import { IEditCenterSettingsBody } from "./models/IEditCenterSettingsBody";
+import { IEditAppSettingBody } from "./models/IEditAppSettingBody";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -2355,6 +2356,30 @@ const editCenterSettings = async (
   }
 };
 
+const editAppSetting = async (
+  body: IEditAppSettingBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "SiteSetting/EditSetting",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_APP_SETTING", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -2458,4 +2483,5 @@ export {
   getLayoutItemsList,
   getCenterSettings,
   editCenterSettings,
+  editAppSetting,
 };

@@ -14,7 +14,7 @@ import { ConsultationType } from "../enums/consulationType";
 import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
 import { LayoutPageType } from "../enums/layoutPageType";
 import { AppointmentType } from "../enums/appointmentType";
-import { FileUploadType } from "../enums";
+import { FileUploadType, FileUploadTypeLength } from "../enums";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -1114,10 +1114,6 @@ const OtpAuthRegisterSchema = z.object({
     .max(4, `کد تائید باید ${(4).toLocaleString("fa-IR")} رقمی باشد`),
 });
 
-const fileUploadTypeLength = Object.keys(FileUploadType).filter((k) =>
-  isNaN(Number(k))
-).length;
-
 const AdminSettingsSchema = z.object({
   siteSettings: z.object({
     appVersion: z
@@ -1139,10 +1135,13 @@ const AdminSettingsSchema = z.object({
           }),
           maximumSize: z
             .number()
-            .min(1)
+            .min(
+              1,
+              `حداقل حجم فایل ${(1).toLocaleString("fa-IR")} کیلوبایت می‌باشد`
+            )
             .max(
               MAX_FILE_SIZE,
-              `حداکثر مقدار فایل ${MAX_FILE_SIZE} کیلوبایت می‌باشد`
+              `حداکثر حجم فایل ${MAX_FILE_SIZE} کیلوبایت می‌باشد`
             ),
           validExtensions: z
             .array(z.string())
@@ -1151,7 +1150,7 @@ const AdminSettingsSchema = z.object({
       )
       .min(1, "حداقل یک مورد تنظیمات آپلود فایل باید ایجاد شود")
       .max(
-        fileUploadTypeLength,
+        FileUploadTypeLength,
         `حداکثر تنظیمات آپلود فایل ${(8).toLocaleString("fa-IR")} مورد است`
       ),
   }),

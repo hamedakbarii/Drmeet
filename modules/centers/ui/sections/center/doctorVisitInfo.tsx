@@ -45,7 +45,12 @@ export const DoctorVisitInfo = async ({
   centerId,
   selectedDoctor,
 }: DoctorVisitInfoProps) => {
-  if (!selectedDoctor) return null;
+  if (!selectedDoctor)
+    return (
+      <p className="flex flex-1 justify-center items-center gap-3 border border-gray-200 rounded-sm py-10">
+        ابتدا یک پزشک جهت مشاهده اطلاعات رزرو وقت انتخاب شود
+      </p>
+    );
 
   const { id: doctorId, fullName, picture } = selectedDoctor;
 
