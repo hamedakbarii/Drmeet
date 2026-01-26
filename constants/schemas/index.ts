@@ -14,7 +14,11 @@ import { ConsultationType } from "../enums/consulationType";
 import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
 import { LayoutPageType } from "../enums/layoutPageType";
 import { AppointmentType } from "../enums/appointmentType";
-import { FileUploadType, FileUploadTypeLength } from "../enums";
+import {
+  DoctorServiceType,
+  FileUploadType,
+  FileUploadTypeLength,
+} from "../enums";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -923,6 +927,33 @@ const AddConsultationSchema = z.object({
     .default(ConsultationType.Text),
 });
 
+const AddDoctorServiceSchema = z.object({
+  service: z
+    .number({
+      message: "خدمت را انتخاب کنید",
+    })
+    .min(1, "خدمت را انتخاب کنید")
+    .default(0),
+  price: z
+    .number({
+      message: "مبلغ را وارد کنید",
+    })
+    .min(1, "مبلغ را وارد کنید")
+    .default(0),
+  percentagePayment: z
+    .number({
+      message: "درصد پرداخت را وارد کنید",
+    })
+    .min(1, "درصد پرداخت را وارد کنید")
+    .max(100, "حداکثر درصد پرداخت صد می‌باشد")
+    .default(0),
+  doctorServiceType: z
+    .nativeEnum(DoctorServiceType, {
+      message: "نوع مشاوره را مشخص کنید",
+    })
+    .default(DoctorServiceType.Others),
+});
+
 const CreateBlogCommentSchema = z.object({
   subject: z
     .string({
@@ -1203,4 +1234,5 @@ export {
   OtpAuthLoginSchema,
   OtpAuthRegisterSchema,
   AdminSettingsSchema,
+  AddDoctorServiceSchema,
 };

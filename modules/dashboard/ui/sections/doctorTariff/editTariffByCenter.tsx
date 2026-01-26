@@ -25,7 +25,7 @@ import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AddDoctorTariffSchema } from "@/constants/schemas";
 import { ISelectListParams } from "@/constants/types";
-import { User } from "@/constants/enums";
+import { DoctorServiceType, User } from "@/constants/enums";
 
 interface EditTariffByCenterProps {
   onClose: () => void;
@@ -89,6 +89,7 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
           servicesAvailableId: values.servicesAvailableId,
           percentagePayment: values.percentagePayment,
           price: +values.price,
+          doctorServiceType: DoctorServiceType.Others,
         },
         { signal }
       );

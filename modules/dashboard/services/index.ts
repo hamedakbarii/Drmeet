@@ -118,6 +118,8 @@ import { IGetCenterSettingsParams } from "./models/IGetCenterSettingsParams";
 import { IGetCenterSettingsResponse } from "./models/IGetCenterSettingsResponse";
 import { IEditCenterSettingsBody } from "./models/IEditCenterSettingsBody";
 import { IEditAppSettingBody } from "./models/IEditAppSettingBody";
+import { IGetCenterAppointmentsParams } from "./models/IGetCenterAppointmentsParams";
+import { IGetCenterAppointmentsResponse } from "./models/IGetCenterAppointmentsResponse";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -743,11 +745,14 @@ const editCenterLocation = async (
   }
 };
 
-const getDoctorTariffs = async (params: IGetDoctorTariffsParams) => {
+const getDoctorTariffs = async (
+  params: IGetDoctorTariffsParams,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorTariffsResponse>>(
       "DoctorTariffs/GetDoctorTariffs",
-      { params }
+      { ...config, params }
     );
 
     if (!res || !res.data) return;
@@ -2380,6 +2385,27 @@ const editAppSetting = async (
   }
 };
 
+const getCenterAppointments = async (
+  params: IGetCenterAppointmentsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetCenterAppointmentsResponse>>(
+      "Center/GetAppoinments",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_APPOINTMENTS", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -2484,4 +2510,5 @@ export {
   getCenterSettings,
   editCenterSettings,
   editAppSetting,
+  getCenterAppointments,
 };

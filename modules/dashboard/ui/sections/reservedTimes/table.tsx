@@ -152,6 +152,7 @@ export const Table = () => {
           </ButtonUI>
         ) : (
           <ButtonUI
+            loading={isPending}
             color="error"
             endIcon={<ICONS.CreditCard className="size-5" />}
             className="flex items-center justify-center gap-3"

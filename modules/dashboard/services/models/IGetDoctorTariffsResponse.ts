@@ -1,3 +1,4 @@
+import { DoctorServiceType } from "@/constants/enums/doctorServiceType";
 import { IPagination } from "@/constants/types";
 
 export interface IGetDoctorTariffsResponse {
@@ -9,5 +10,7 @@ type IList = {
   id: number;
   doctorName: string;
   serviceName: string;
+  percentagePayment: number;
+  doctorServiceType: DoctorServiceType;
   price: number;
 };

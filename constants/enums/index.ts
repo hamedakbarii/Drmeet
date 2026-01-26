@@ -1,4 +1,5 @@
 export * from "./appointmentType";
+export * from "./appType";
 export * from "./centerInfoTab";
 export * from "./centerOwnershipTypes";
 export * from "./centerProfile";
@@ -23,3 +24,4 @@ export * from "./summaryCard";
 export * from "./user";
 export * from "./weekDays";
 export * from "./workTypes";
+export * from "./doctorServiceType";

@@ -22,7 +22,7 @@ import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AddDoctorTariffSchema } from "@/constants/schemas";
 import { ISelectListParams } from "@/constants/types";
-import { User } from "@/constants/enums";
+import { DoctorServiceType, User } from "@/constants/enums";
 
 interface EditTariffByDoctorProps {
   onClose: () => void;
@@ -67,7 +67,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
       values: Omit<z.infer<typeof AddDoctorTariffSchema>, "doctorId">,
       { signal }
     ) => {
-      if (!userInfo ||  !userInfo.userRoles.includes(User.Doctor))
+      if (!userInfo || !userInfo.userRoles.includes(User.Doctor))
         return console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Doctor.)"
         );
@@ -81,6 +81,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
           servicesAvailableId: values.servicesAvailableId,
           percentagePayment: values.percentagePayment,
           price: +values.price,
+          doctorServiceType: DoctorServiceType.Others,
         },
         { signal }
       );

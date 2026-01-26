@@ -4,7 +4,7 @@ export interface IEditBlogBody {
   title: string;
   summaryText: string;
   text: string;
-  picture: string;
-  pictureExtension: string;
+  picture?: string;
+  pictureExtension?: string;
   tags: string[];
 }

@@ -1,3 +1,5 @@
+import { DoctorServiceType } from "@/constants/enums";
+
 export interface IEditDoctorTariffBody {
   id: number;
   centerId?: number;
@@ -5,4 +7,5 @@ export interface IEditDoctorTariffBody {
   servicesAvailableId: number;
   percentagePayment: number;
   price: number;
+  doctorServiceType: DoctorServiceType;
 }

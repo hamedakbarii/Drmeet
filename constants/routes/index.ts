@@ -2,8 +2,7 @@ import { getWorkPlace } from "@/app/_actions/getWorkPlace";
 
 import { SidebarItemProps } from "@/common/ui/sidebar";
 
-import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
-import { User } from "../enums/user";
+import { User } from "../enums";
 import { ICONS } from "../icons";
 
 interface IAuthorization {
@@ -27,7 +26,6 @@ class Authorization implements IAuthorization {
     "/receive-turn/*",
   ];
 
-  
   public get authRoutes(): string[] {
     return [...this._authRoutes];
   }
@@ -41,7 +39,7 @@ class Authorization implements IAuthorization {
     if (!workPlace) return [];
 
     const routes: SidebarItemProps[] = [];
-    const { userType, centerType } = workPlace;
+    const { userType } = workPlace;
 
     switch (userType) {
       case User.Admin: {
@@ -145,11 +143,6 @@ class Authorization implements IAuthorization {
             icon: ICONS.Doctor,
           },
           {
-            href: "/dashboard/doctor-tariff",
-            label: "تعرفه پزشک",
-            icon: ICONS.Coins,
-          },
-          {
             href: "/dashboard/available-services",
             label: "خدمات",
             icon: ICONS.Services,
@@ -181,13 +174,6 @@ class Authorization implements IAuthorization {
             icon: ICONS.User,
           },
         ];
-
-        if (centerType === CenterOwnershipTypes.PrivateOffice)
-          centerRoutes.splice(centerRoutes.length - 3, 0, {
-            href: "/dashboard/consultations",
-            label: "مشاوره",
-            icon: ICONS.Consultation,
-          });
 
         routes.push(...centerRoutes);
         break;
@@ -239,7 +225,7 @@ class Authorization implements IAuthorization {
     if (!workPlace) return [];
 
     const privateRoutes: string[] = [];
-    const { userType, centerType } = workPlace;
+    const { userType } = workPlace;
 
     switch (userType) {
       case User.Admin: {
@@ -262,7 +248,6 @@ class Authorization implements IAuthorization {
           "/dashboard/insurances/*",
           "/dashboard/blogs/*",
           "/dashboard/center-doctors/*",
-          "/dashboard/doctor-tariff/*",
           "/dashboard/available-services/*",
           "/dashboard/center-departments/*",
           "/dashboard/edit-profile/*",
@@ -270,9 +255,6 @@ class Authorization implements IAuthorization {
           "/dashboard/sliders/*",
           "/dashboard/qa/*",
         ];
-
-        if (centerType === CenterOwnershipTypes.PrivateOffice)
-          centerRoutes.push("/dashboard/consultations/*");
 
         privateRoutes.push(...centerRoutes);
         break;

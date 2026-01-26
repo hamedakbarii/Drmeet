@@ -14,20 +14,26 @@ const AccessControl = (
   expectedUserType: User[],
   userRoles?: User[]
 ): IAccessControlResponse => {
-  if (!userRoles)
+  if (!userRoles || userRoles.length === 0) {
     return {
       hasAccess: false,
-      message: "UnAuthorized! (You're either NOT LoggedIn).",
+      message: "Unauthorized! (You're either NOT logged in).",
     };
+  }
 
-  if (!expectedUserType.every((u) => userRoles.includes(u)))
+  const hasAccess = expectedUserType.some((role) => userRoles.includes(role));
+
+  if (!hasAccess) {
+    const missingRoles = expectedUserType
+      .filter((role) => !userRoles.includes(role))
+      .map((role) => UserLabelEng[role])
+      .join("/");
+
     return {
       hasAccess: false,
-      message: `UnAuthorized! (You're either NOT LoggedIn or recognized as ${expectedUserType
-        .filter((u) => !userRoles.includes(u))
-        .map((u) => UserLabelEng[u])
-        .join("/")}.)`,
+      message: `Unauthorized! (You're not recognized as: ${missingRoles}).`,
     };
+  }
 
   return {
     hasAccess: true,

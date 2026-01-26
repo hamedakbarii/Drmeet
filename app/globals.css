@@ -66,3 +66,16 @@ body,
 .react-multi-carousel-dot--active > button {
   background-color: rgba(0, 125, 254, 0.8) !important;
 }
+
+.ck-content {
+  height: calc(100%);
+  border: 1px solid #c4c4c4 !important;
+  border-radius: 0 0 5px 5px !important;
+  background-color: #fff;
+}
+.ck-editor__main,
+.ck-editor {
+  height: 100% !important;
+  /* direction: rtl; */
+  /* text-align: right; */
+}

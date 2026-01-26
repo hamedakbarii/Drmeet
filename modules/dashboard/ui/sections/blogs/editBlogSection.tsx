@@ -72,14 +72,9 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
       if (!workPlace || !workPlace.centerId || !blog) return null;
 
       const { centerId } = workPlace;
-      let picture: string = "";
-      let pictureExtension: string = "";
-      if (typeof values.picture === "string") {
-        picture = values.picture;
-        pictureExtension = values.picture.substring(
-          values.picture.lastIndexOf(".")
-        );
-      } else {
+      let picture: string | undefined;
+      let pictureExtension: string | undefined;
+      if (typeof values.picture !== "string") {
         picture = values.picture.base64;
         pictureExtension =
           `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
