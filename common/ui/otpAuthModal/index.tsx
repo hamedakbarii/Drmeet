@@ -21,15 +21,15 @@ export enum Steps {
 
 export const OtpAuthModal = ({ onCompelete, onClose }: OtpAuthModalProps) => {
   const [steps, setSteps] = useState(Steps.OtpAuth);
-  const [phoneNumber, setPhoneNumber] = useState("");
+  const [nationalCode, setNationalCode] = useState("");
 
   const handleClose = () => {
     onClose();
   };
 
-  const handleChangeStep = (step: Steps, phoneNumber: string) => {
+  const handleChangeStep = (step: Steps, nationalCode: string) => {
     setSteps(step);
-    setPhoneNumber(phoneNumber);
+    setNationalCode(nationalCode);
   };
 
   const renderForms = () => {
@@ -41,7 +41,7 @@ export const OtpAuthModal = ({ onCompelete, onClose }: OtpAuthModalProps) => {
       case Steps.OtpAuthLogin:
         return (
           <OtpAuthLogin
-            phoneNumber={phoneNumber}
+            nationalCode={nationalCode}
             onChangeStep={setSteps}
             onClose={handleClose}
             onCompelete={onCompelete}
@@ -50,7 +50,7 @@ export const OtpAuthModal = ({ onCompelete, onClose }: OtpAuthModalProps) => {
       case Steps.OtpAuthRegister:
         return (
           <OtpAuthRegister
-            phoneNumber={phoneNumber}
+            nationalCode={nationalCode}
             onChangeStep={setSteps}
             onClose={handleClose}
             onCompelete={onCompelete}

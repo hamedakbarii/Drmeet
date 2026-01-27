@@ -10,8 +10,8 @@ import { User } from "@/constants/enums";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
-  title: "پروفایل - پزشکان مرکز",
-  description: "صفحه پزشکان مرکز پروفایل کاربر",
+  title: "پروفایل - رزروهای مرکز",
+  description: "پروفایل کاربر صفحه رزروهای مرکز",
   applicationName: "drMeet",
   openGraph: {
     images: ["/images/logo.png"],

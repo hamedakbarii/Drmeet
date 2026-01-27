@@ -6,8 +6,9 @@ export interface IGetCenterResponse {
 }
 
 type IList = {
-  id:number;
+  id: number;
   name: string;
+  defaultDoctorId: number | null;
   mainPicture: string;
   address: string;
 };

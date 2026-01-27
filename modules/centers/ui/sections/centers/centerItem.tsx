@@ -14,9 +14,13 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 export const CenterItem = ({ center }: CenterItemProps) => {
+  const url = center.defaultDoctorId
+    ? `/centers/${center.id}?doctorId=${center.defaultDoctorId}`
+    : `/centers/${center.id}`;
+
   return (
     <Link
-      href={`/centers/${center.id}`}
+      href={url}
       className="border border-gray-200 rounded-lg overflow-hidden w-full h-fit max-w-xs mx-auto sm:mx-0 hover:shadow-md transition-shadow duration-300"
     >
       <div className="relative w-full h-[200px]">

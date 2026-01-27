@@ -1,3 +1,4 @@
 export interface ICheckRegistrationParams {
-  Mobile: string;
+  Mobile?: string;
+  UserName?: string;
 }

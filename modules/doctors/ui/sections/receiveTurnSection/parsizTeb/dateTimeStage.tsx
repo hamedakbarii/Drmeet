@@ -180,7 +180,12 @@ export const DateTimeStage = ({
         </div>
       </div>
 
-      {!isLoggedIn && <OtpAuthModal onClose={() => setIsLoggedIn(true)} />}
+      {!isLoggedIn && (
+        <OtpAuthModal
+          onCompelete={onNext}
+          onClose={() => setIsLoggedIn(true)}
+        />
+      )}
 
       <div className="w-full flex justify-end items-center gap-2.5 absolute bottom-0">
         <ButtonUI

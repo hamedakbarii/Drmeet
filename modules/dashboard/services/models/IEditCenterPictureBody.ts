@@ -5,6 +5,6 @@ export interface IEditCenterPictureBody {
   picture: {
     picture: string;
     pictureExtension: string;
-    pictureType: string;
+    pictureType: number;
   }[];
 }

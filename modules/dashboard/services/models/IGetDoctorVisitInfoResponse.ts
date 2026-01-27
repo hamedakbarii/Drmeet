@@ -1,3 +1,5 @@
+import { DoctorServiceType } from "@/constants/enums";
+
 export interface IGetDoctorVisitInfoResponse {
   appointment: IAppointment;
   textConsulation: ITextConsulation | null;
@@ -26,7 +28,9 @@ interface IShift {
 }
 
 interface IService {
-  id: number;
+  id: number | null;
   name: string;
-  price: number;
+  doctorServiceType: DoctorServiceType;
+  price: number | null;
+  payAble: number | null;
 }

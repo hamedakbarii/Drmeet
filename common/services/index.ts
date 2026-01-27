@@ -51,6 +51,7 @@ import { ICreatePatientByOtpBody } from "./models/ICreatePatientByOtpBody";
 import { ISendSmsVerficationByPhoneNumberBody } from "./models/ISendSmsVerficationByPhoneNumberBody";
 import { IGetCenterSelectListParams } from "./models/IGetCenterSelectListParams";
 import { IGetCenterSelectListResponse } from "./models/IGetCenterSelectListResponse";
+import { ISendSmsVerficationByUserNameBody } from "./models/ISendSmsVerficationByUserNameBody";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -690,6 +691,24 @@ const sendSmsVerficationByPhoneNumber = async (
   }
 };
 
+const sendSmsVerficationByUserName = async (
+  body: ISendSmsVerficationByUserNameBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "OTP/SendOTPCodeByUserName",
+      body,
+      config
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_SENDING_SMS_VERIFICATION_BY_PHONE_NUMBER", error);
+  }
+};
+
 const getCenterSelectList = async (
   params: IGetCenterSelectListParams,
   config?: AxiosRequestConfig<any>
@@ -740,5 +759,6 @@ export {
   checkRegistration,
   createPatientByOtp,
   sendSmsVerficationByPhoneNumber,
+  sendSmsVerficationByUserName,
   getCenterSelectList,
 };

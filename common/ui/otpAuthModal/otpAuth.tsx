@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 
 import {
   checkRegistration,
-  sendSmsVerficationByPhoneNumber,
+  sendSmsVerficationByUserName,
 } from "@/common/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { numberCheck } from "@/lib/numberCheck";
@@ -23,7 +23,7 @@ import { Steps } from ".";
 import { OTP_EXPIRES_AT_KEY } from "@/constants/keys";
 
 interface OtpAuthProps {
-  onChangeStep: (step: Steps, phoneNumber: string) => void;
+  onChangeStep: (step: Steps, nationalCode: string) => void;
   onClose: () => void;
 }
 
@@ -37,7 +37,7 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
     reset,
   } = useForm({
     defaultValues: {
-      phoneNumber: "",
+      nationalCode: "",
     },
     resolver: zodResolver(OtpAuthSchema),
   });
@@ -51,28 +51,29 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
     storageKey: OTP_EXPIRES_AT_KEY,
     durationMs: 3 * 60 * 1000,
   });
-
   const { isPending, onSubmit } = useAbortableCall(
     async (values: IForm, { signal }) => {
       if (isCoolingDown) return null;
 
       const isRegistered = await checkRegistration(
         {
-          Mobile: values.phoneNumber,
+          UserName: values.nationalCode,
         },
         { signal }
       );
 
-      return { isRegistered, phoneNumber: values.phoneNumber };
+      return { isRegistered, userName: values.nationalCode };
     },
 
     async (data) => {
       if (!data) return;
 
-      const { isRegistered, phoneNumber } = data;
+      const { isRegistered, userName } = data;
 
-      const res = await sendSmsVerficationByPhoneNumber({
-        mobile: phoneNumber,
+      if (!isRegistered) return onChangeStep(Steps.OtpAuthRegister, userName);
+
+      const res = await sendSmsVerficationByUserName({
+        userName,
       });
       if (!res) return;
 
@@ -80,9 +81,7 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
       const { message } = res;
 
       toast.success(message);
-      if (isRegistered) return onChangeStep(Steps.OtpAuthLogin, phoneNumber);
-
-      return onChangeStep(Steps.OtpAuthRegister, phoneNumber);
+      return onChangeStep(Steps.OtpAuthLogin, userName);
     },
     (error) => console.log("ERROR_IN_PHONE_NUMBER_FORM", error)
   );
@@ -90,24 +89,30 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 pt-2">
       <p className="text-lg font-semibold w-full text-center">
-        شماره همراه خود را جهت دریافت پیامک وارد کنید
+        کد ملی خود را جهت دریافت پیامک وارد کنید
       </p>
       <div className="!space-y-1">
         <Controller
           control={control}
-          name="phoneNumber"
+          name="nationalCode"
           render={({ field }) => (
             <TextFieldUI
               {...field}
               disabled={isPending}
-              label="تلفن همراه"
+              label="کدملی"
+              slotProps={{
+                htmlInput: {
+                  minLength: 10,
+                  maxLength: 12,
+                },
+              }}
               onChange={(v) => numberCheck(v, field.onChange)}
             />
           )}
         />
         <ErrorMessage
           errors={errors}
-          name="phoneNumber"
+          name="nationalCode"
           render={({ message }) => (
             <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { getDoctorsSelectList } from "@/modules/doctors/services";
+import { getPatientSelectList } from "@/common/services";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -16,7 +17,6 @@ import { ISelectListParams } from "@/constants/types";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 import { AppType, AppTypeLabel } from "@/constants/enums";
-import { getPatientSelectList } from "@/common/services";
 
 const appointmentTypeOptions = Object.entries(AppType)
   .filter(([, value]) => typeof value === "number")
@@ -29,8 +29,8 @@ export const Filter = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const {
-    states: { isLoading, date, appType, doctor, patient },
-    actions: { setAppType, setDate, setDoctor, setPatient },
+    states: { isLoading, date, appointmentType, doctor, patient },
+    actions: { setAppointmentType, setDate, setDoctor, setPatient },
     handlers: { getAppointments },
   } = useAppointmentsCtx();
 
@@ -93,7 +93,7 @@ export const Filter = () => {
       picture: d.picture?.startsWith("/") ? d.picture : null,
     }));
 
-    setDoctorOptions((prev) =>
+    setPatientOptions((prev) =>
       params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
     );
 
@@ -116,10 +116,10 @@ export const Filter = () => {
         fullWidth
         disabled={isLoading}
         loading={isLoading}
-        label="پزشک"
+        label="نوع رزرو"
         selectOption={appointmentTypeOptions}
-        value={appType}
-        onChange={setAppType}
+        value={appointmentType}
+        onChange={setAppointmentType}
         onLoadMore={loadDoctorOptions}
       />
       <DatePickerUI

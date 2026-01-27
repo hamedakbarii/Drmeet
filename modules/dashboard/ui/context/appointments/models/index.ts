@@ -9,7 +9,7 @@ export type ICtxValue = {
     appointmentsList: IGetCenterAppointmentsResponse | null;
     pageNumber: number;
     date: DayRange;
-    appType: ICustomAutoCompleteOptions<IAppTypeLabel, number> | null;
+    appointmentType: ICustomAutoCompleteOptions<IAppTypeLabel, number> | null;
     patient: ICustomAutoCompleteOptions<
       string,
       number,
@@ -42,7 +42,7 @@ export type ICtxValue = {
         string | null
       > | null>
     >;
-    setAppType: React.Dispatch<
+    setAppointmentType: React.Dispatch<
       React.SetStateAction<ICustomAutoCompleteOptions<
         IAppTypeLabel,
         number

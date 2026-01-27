@@ -3,7 +3,13 @@ import Link from "next/link";
 
 import { PatientRegisterForm } from "../components/patientRegisterForm";
 
-export const PatientRegisterSection = () => {
+interface PatientRegisterSectionProps {
+  nationalCode?: string;
+}
+
+export const PatientRegisterSection = ({
+  nationalCode,
+}: PatientRegisterSectionProps) => {
   return (
     <div className="flex items-center justify-between h-full">
       {/* Image section */}
@@ -35,7 +41,7 @@ export const PatientRegisterSection = () => {
           <small className="text-base">اطلاعات خود را وارد کنید</small>
         </div>
         <div>
-          <PatientRegisterForm />
+          <PatientRegisterForm nationalCode={nationalCode} />
         </div>
 
         <div className="space-y-3">

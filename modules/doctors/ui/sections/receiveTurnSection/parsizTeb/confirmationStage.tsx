@@ -1,15 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
-import { ErrorMessage } from "@hookform/error-message";
 
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { getBanksSelectList } from "@/common/services";
-import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { MAX_DESCRIPTION_LENGTH } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
@@ -20,22 +18,18 @@ interface ConfirmationStageProps {
   onPrevious: () => void;
 }
 
-enum PaymentMethod {
-  CreditCard,
-  Wallet,
-  Cash,
-}
+// enum PaymentMethod {
+//   CreditCard,
+//   Wallet,
+//   Cash,
+// }
 
 export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
-  const {
-    control,
-    formState: { errors },
-    watch,
-  } = useFormContext<FromType>();
+  const { control, setValue, watch } = useFormContext<FromType>();
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
-    PaymentMethod.CreditCard
-  );
+  // const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
+  //   PaymentMethod.CreditCard
+  // );
   const [bankOptions, setBankOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
@@ -64,13 +58,23 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
     setBankOptions((prev) =>
       params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
     );
+    setValue("bankId", newOptions[0].value);
 
     return data;
   };
 
+  useEffect(() => {
+    loadBankOptions({
+      PageNumber: 1,
+      PageSize: 10,
+    });
+  }, []);
+
   // TODO: Get the user Wallet Balance
   const walletBalance = 1_524_340;
-  const payAble = watch("service.price");
+  const servicePrice = watch("service.price");
+  const payAble = watch("service.payAble");
+  // const payAble =
 
   // const isDisabled = !(
   //   paymentMethod === PaymentMethod.Wallet && walletBalance >= payAble
@@ -122,13 +126,20 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
 
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
           <div className="space-y-1 flex gap-2">
+            <p>مبلغ خدمت:</p>
+
+            <p className="font-semibold">
+              {`${servicePrice.toLocaleString("fa-IR")} ريال`}
+            </p>
+          </div>
+          {/* <div className="space-y-1 flex gap-2">
             <p>مبلغ قابل پرداخت:</p>
 
             <p className="font-semibold">
               {`${payAble.toLocaleString("fa-IR")} ريال`}
             </p>
-          </div>
-          <div className="w-full max-w-xs space-y-1">
+          </div> */}
+          {/* <div className="w-full max-w-xs space-y-1">
             <Controller
               control={control}
               name="bankId"
@@ -153,7 +164,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
                 <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
-          </div>
+          </div> */}
         </div>
       </div>
 

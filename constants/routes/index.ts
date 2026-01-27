@@ -8,7 +8,7 @@ import { ICONS } from "../icons";
 interface IAuthorization {
   authRoutes: string[];
   publicRoutes: string[];
-  generateDashBoardRoutes(): Promise<SidebarItemProps[]>;
+  generateDashboardRoutes(): Promise<SidebarItemProps[]>;
   generatePrivateRoutes(): Promise<string[]>;
 }
 
@@ -34,7 +34,7 @@ class Authorization implements IAuthorization {
     return [...this._publicRoutes];
   }
 
-  public async generateDashBoardRoutes() {
+  public async generateDashboardRoutes() {
     const workPlace = await getWorkPlace();
     if (!workPlace) return [];
 
@@ -143,6 +143,11 @@ class Authorization implements IAuthorization {
             icon: ICONS.Doctor,
           },
           {
+            href: "/dashboard/appointments",
+            label: "نوبت‌ها",
+            icon: ICONS.Timer,
+          },
+          {
             href: "/dashboard/available-services",
             label: "خدمات",
             icon: ICONS.Services,
@@ -247,6 +252,7 @@ class Authorization implements IAuthorization {
           "/dashboard",
           "/dashboard/insurances/*",
           "/dashboard/blogs/*",
+          "/dashboard/appointments/*",
           "/dashboard/center-doctors/*",
           "/dashboard/available-services/*",
           "/dashboard/center-departments/*",

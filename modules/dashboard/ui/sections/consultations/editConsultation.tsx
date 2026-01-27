@@ -23,8 +23,11 @@ import { useConsultationsCtx } from "../../context/consultations";
 import { AddConsultationSchema } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
-import { ConsultationType, ConsultationTypeLabel } from "@/constants/enums";
-import { User } from "@/constants/enums";
+import {
+  ConsultationType,
+  ConsultationTypeLabel,
+  User,
+} from "@/constants/enums";
 
 interface EditConsultationProps {
   onClose: () => void;

@@ -34,10 +34,8 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
     never,
     string | null
   > | null>(null);
-  const [appType, setAppType] = useState<ICustomAutoCompleteOptions<
-    IAppTypeLabel,
-    number
-  > | null>(null);
+  const [appointmentType, setAppointmentType] =
+    useState<ICustomAutoCompleteOptions<IAppTypeLabel, number> | null>(null);
   const [date, setDate] = useState<DayRange>({
     from: null,
     to: null,
@@ -57,7 +55,7 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
           return;
         }
 
-        if (!appType || !userInfo) return;
+        if (!appointmentType || !userInfo) return;
 
         const { from, to } = date;
         const From = from
@@ -74,7 +72,7 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
 
         const data = await getCenterAppointments(
           {
-            AppType: appType.value,
+            AppType: appointmentType.value,
             CenterId: userInfo.user.personalInfo.customId,
             DoctorId: doctor ? doctor.value : undefined,
             PatientId: patient ? patient.value : undefined,
@@ -99,14 +97,14 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
     states: {
       isLoading,
       appointmentsList,
-      appType,
+      appointmentType,
       date,
       doctor,
       pageNumber,
       patient,
     },
     actions: {
-      setAppType,
+      setAppointmentType,
       setDate,
       setDoctor,
       setPageNumber,

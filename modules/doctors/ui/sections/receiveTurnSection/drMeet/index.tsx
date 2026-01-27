@@ -36,6 +36,7 @@ export const initService = {
   id: 0,
   name: "",
   price: 0,
+  payAble: 0,
 };
 
 const defaultValues = {

@@ -2394,6 +2394,10 @@ const getCenterAppointments = async (
       "Center/GetAppoinments",
       {
         ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
         params,
       }
     );

@@ -15,14 +15,14 @@ import { Skeleton } from "@mui/material";
 type Item = {
   id: number;
   picture: string;
-  pictureType: string;
+  pictureType: PictureTypes;
 };
 
 interface PictureItemProps {
   item: Item;
   profilePicture: string | null;
   disabled?: boolean;
-  onEdit: (item: { id: number; pictureType: string }) => void;
+  onEdit: (item: { id: number; pictureType: PictureTypes }) => void;
   onSetAsProfile: (picture: string | null) => void;
   onDelete: (id: number) => void;
 }
@@ -30,15 +30,15 @@ interface PictureItemProps {
 const PictureTypeOptions = [
   {
     label: PictureTypesLabel[PictureTypes.Front],
-    value: PictureTypes.Front.toString(),
+    value: PictureTypes.Front,
   },
   {
     label: PictureTypesLabel[PictureTypes.Inside],
-    value: PictureTypes.Inside.toString(),
+    value: PictureTypes.Inside,
   },
   {
     label: PictureTypesLabel[PictureTypes.Outside],
-    value: PictureTypes.Outside.toString(),
+    value: PictureTypes.Outside,
   },
 ];
 

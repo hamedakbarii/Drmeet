@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 import { toPersianTimes, ToShamsiDate } from "@/lib/dateTimeHelper";
 import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { localStorageUtils } from "@/lib/utils/storage";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { OtpAuthModal } from "@/common/ui/otpAuthModal";
@@ -33,7 +34,6 @@ import { IGetDoctorAvailableReserveTimesResponse } from "@/modules/doctors/servi
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { FromType } from ".";
 import { ReceiveTurnDataKey } from "@/constants/keys";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 interface DateTimeStageProps {
   doctorId: number;
@@ -358,7 +358,12 @@ export const DateTimeStage = ({
         </div>
       </div>
 
-      {!isLoggedIn && <OtpAuthModal onClose={() => setIsLoggedIn(true)} />}
+      {!isLoggedIn && (
+        <OtpAuthModal
+          onCompelete={onNext}
+          onClose={() => setIsLoggedIn(true)}
+        />
+      )}
 
       <div className="w-full flex justify-end items-center gap-2.5">
         <ButtonUI

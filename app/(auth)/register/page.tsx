@@ -17,8 +17,18 @@ export const metadata: Metadata = {
   },
 };
 
-const PatientRegisterPage = () => {
-  return <PatientRegisterSection />;
+interface PatientRegisterPageProps {
+  searchParams: Promise<{
+    nationalCode?: string;
+  }>;
+}
+
+const PatientRegisterPage = async ({
+  searchParams,
+}: PatientRegisterPageProps) => {
+  const { nationalCode } = await searchParams;
+  
+  return <PatientRegisterSection nationalCode={nationalCode} />;
 };
 
 export default PatientRegisterPage;

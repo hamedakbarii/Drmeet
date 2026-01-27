@@ -5,13 +5,9 @@ import { ForwardRefExoticComponent, RefAttributes, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRouter } from "next/navigation";
 import { LucideProps } from "lucide-react";
 
 import { cn } from "@/lib/cn";
-
-import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
-import { useAppCookieStore } from "../providers/cookieStoreProvider";
 
 import { SidebarItemProps } from "./sidebar";
 
@@ -32,19 +28,7 @@ export const NewSidebar = ({
     children?: SidebarItemProps[];
   }[];
 }) => {
-  const dispatchUserInfo = useAppLocalStorageStore((s) => s.dispatchUserInfo);
-  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
-  const router = useRouter();
-
   const [isCollapsed, setIsCollapsed] = useState(false);
-
-  const handleLogout = async () => {
-    dispatchToken(null);
-    dispatchUserInfo(null);
-    dispatchWorkPlace(null);
-
-    router.push("/");
-  };
 
   return (
     <aside
@@ -96,16 +80,12 @@ export const NewSidebar = ({
             </a>
           </li>
           <li className="nav-item">
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="w-full cursor-pointer nav-link"
-            >
+            <Link href={"/"} className="w-full cursor-pointer nav-link">
               <span>
                 <ICONS.LogOut className="size-5" />
               </span>
-              <span className="nav-label">خروج</span>
-            </button>
+              <span className="nav-label">برگشت</span>
+            </Link>
           </li>
         </ul>
       </nav>
@@ -129,7 +109,7 @@ const SidebarItem = ({
   const pathname = usePathname();
   const isActive =
     route.href === "/dashboard"
-      ? pathname === "/dashboard" // only exact match
+      ? pathname === "/dashboard"
       : pathname === route.href || pathname.startsWith(`${route.href}/`);
 
   if (route.children)

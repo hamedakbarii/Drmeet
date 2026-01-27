@@ -20,8 +20,8 @@ import { ConfirmationStage } from "./confirmationStage";
 
 import { ReceiveTurnStage, User } from "@/constants/enums";
 import { ParsizTebReceiveTurnSchema } from "@/constants/schemas";
-import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { ReceiveTurnDataKey } from "@/constants/keys";
+import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 
 interface ParsizTebReceiveTurnProps {
   preservedCenterId: number;
@@ -36,6 +36,7 @@ export const initService = {
   id: 0,
   name: "",
   price: 0,
+  payAble: 0,
 };
 
 const defaultValues = {

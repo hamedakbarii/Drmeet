@@ -152,7 +152,7 @@ export const PictureForm = () => {
     picture,
     extension,
   }: {
-    pictureType: string;
+    pictureType: number;
     picture: string;
     extension: string;
   }) => {
@@ -179,7 +179,7 @@ export const PictureForm = () => {
     setCenterPictures(newCenterPictures);
   };
 
-  const onEdit = ({ id, pictureType }: { id: number; pictureType: string }) => {
+  const onEdit = ({ id, pictureType }: { id: number; pictureType: number }) => {
     const index = centerPictures.findIndex((p) => p.id === id);
     if (index === -1) return;
 

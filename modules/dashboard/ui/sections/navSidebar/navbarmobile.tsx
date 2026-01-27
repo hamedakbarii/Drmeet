@@ -23,7 +23,7 @@ export const NavbarMobile = () => {
   const router = useRouter();
   const pathname = usePathname();
   const largeScreen = useMediaQuery("(min-width:1024px)");
-  const { generateDashBoardRoutes } = new Authorization();
+  const { generateDashboardRoutes } = new Authorization();
 
   const [routes, setRoutes] = useState<SidebarItemProps[]>([]);
   const [open, setOpen] = useState(false);
@@ -46,7 +46,7 @@ export const NavbarMobile = () => {
 
   useEffect(() => {
     const loadRoutes = async () => {
-      const data = await generateDashBoardRoutes();
+      const data = await generateDashboardRoutes();
       setRoutes(
         data.map((link) => ({
           ...link,

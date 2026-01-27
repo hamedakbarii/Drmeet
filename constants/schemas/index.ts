@@ -4,20 +4,20 @@ import * as z from "zod";
 import { phoneNumberValidator } from "@/lib/phoneNumberValidator";
 import { toPersianDigits } from "@/lib/dateTimeHelper";
 
-import { ShiftActivityStatus } from "../enums/shiftActivityStatus";
-import { Status } from "../enums/status";
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
-import { PictureTypes } from "../enums/pictureTypes";
-import { User } from "../enums/user";
-import { PatientTypes } from "../enums/patientTypes";
-import { ConsultationType } from "../enums/consulationType";
-import { CenterOwnershipTypes } from "../enums/centerOwnershipTypes";
-import { LayoutPageType } from "../enums/layoutPageType";
-import { AppointmentType } from "../enums/appointmentType";
 import {
+  ShiftActivityStatus,
+  Status,
   DoctorServiceType,
   FileUploadType,
   FileUploadTypeLength,
+  PictureTypes,
+  User,
+  PatientTypes,
+  ConsultationType,
+  CenterOwnershipTypes,
+  LayoutPageType,
+  AppointmentType,
 } from "../enums";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
@@ -163,8 +163,8 @@ const RegisterSchema = z
         .string({
           message: "کد ملی خود را وارد کنید",
         })
-        .min(1, "کد ملی خود را وارد کنید")
-        .max(10, `کد ملی باید ${(10).toLocaleString("fa-IR")} رقمی باشد`),
+        .min(10, "کد ملی خود را وارد کنید")
+        .max(12, `کد ملی باید ${(10).toLocaleString("fa-IR")} رقمی باشد`),
       mobile: z
         .string({ message: "تلفن همراه الزامیست" })
         .min(11, "تلفن همراه باید 11 رقمی باشد")
@@ -625,6 +625,7 @@ const ParsizTebReceiveTurnSchema = z.object({
     id: z.number().min(1),
     name: z.string().min(1),
     price: z.number().min(1),
+    payAble: z.number().min(0),
   }),
   bankId: z
     .number({
@@ -644,6 +645,7 @@ const DrMeetReceiveTurnSchema = z.object({
     id: z.number().min(1),
     name: z.string().min(1),
     price: z.number().min(1),
+    payAble: z.number().min(1),
   }),
   bankId: z
     .number({
@@ -1088,14 +1090,14 @@ const AddCenterDepartmentSchema = z.object({
 });
 
 const OtpAuthSchema = z.object({
-  phoneNumber: z
+  nationalCode: z
     .string({
-      message: "تلفن همراه را وارد کنید",
+      message: "کدملی را وارد کنید",
     })
     .min(1, {
-      message: "تلفن همراه را وارد کنید",
+      message: "کدملی را وارد کنید",
     })
-    .max(11, `تلفن همراه باید ${(11).toLocaleString("fa-IR")} باشد`),
+    .max(12, `کدملی باید ${(11).toLocaleString("fa-IR")} باشد`),
 });
 
 const OtpAuthLoginSchema = z.object({

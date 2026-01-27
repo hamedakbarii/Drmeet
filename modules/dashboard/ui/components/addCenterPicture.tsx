@@ -18,7 +18,7 @@ import { ICONS } from "@/constants/icons";
 
 type Item = {
   picture: string;
-  pictureType: string;
+  pictureType: PictureTypes;
   extension: string;
 };
 
@@ -30,15 +30,15 @@ interface AddCenterPictureProps {
 const PictureTypeOptions = [
   {
     label: PictureTypesLabel[PictureTypes.Front],
-    value: PictureTypes.Front.toString(),
+    value: PictureTypes.Front,
   },
   {
     label: PictureTypesLabel[PictureTypes.Inside],
-    value: PictureTypes.Inside.toString(),
+    value: PictureTypes.Inside,
   },
   {
     label: PictureTypesLabel[PictureTypes.Outside],
-    value: PictureTypes.Outside.toString(),
+    value: PictureTypes.Outside,
   },
 ];
 
@@ -46,7 +46,7 @@ export const AddCenterPicture = ({
   disabled,
   onAdd,
 }: AddCenterPictureProps) => {
-  const [pictureType, setPictureType] = useState<string | null>(null);
+  const [pictureType, setPictureType] = useState<PictureTypes | null>(null);
   const [picture, setPicture] = useState<ICustomFile | null>(null);
 
   const handleReset = () => {

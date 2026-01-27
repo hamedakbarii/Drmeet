@@ -102,8 +102,9 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
       return res.message;
     },
     async (message) => {
-      toast.success(message);
+      if (!message) return;
 
+      toast.success(message);
       await getTariffs();
       handleClose();
     },
@@ -143,7 +144,7 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
   };
 
   return (
-    <DialogUI open title="ویرایش مشاوره" onClose={handleClose}>
+    <DialogUI open title="ویرایش تعرفه" onClose={handleClose}>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="grid grid-cols-1 sm:grid-cols-2 gap-3"

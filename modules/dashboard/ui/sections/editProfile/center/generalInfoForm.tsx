@@ -1,14 +1,15 @@
 "use client";
 
+import _ from "lodash";
 import { useEffect } from "react";
 import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
 import moment from "jalali-moment";
 import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import _ from "lodash";
 
+import { AccessControl } from "@/lib/accessControl";
 import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { editCenterGeneralInfo } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
@@ -20,14 +21,13 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DatePickerUI } from "@/common/ui/datePickerUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
 
 import { useEditProfileCtx } from "../../../context/editProfile";
 
 import { CenterGeneralInfoSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums";
-import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { FileUploadType } from "@/constants/enums";
-import { AccessControl } from "@/lib/accessControl";
 
 const today = utils("fa").getToday();
 
@@ -102,12 +102,7 @@ export const GeneralInfoForm = ({
       let pictureExtension: string = "";
 
       if (values.mainPicture) {
-        if (typeof values.mainPicture === "string") {
-          mainPicture = values.mainPicture;
-          pictureExtension = values.mainPicture.substring(
-            values.mainPicture.lastIndexOf(".")
-          );
-        } else {
+        if (typeof values.mainPicture !== "string") {
           mainPicture = values.mainPicture.base64;
           pictureExtension =
             `.${values.mainPicture.path

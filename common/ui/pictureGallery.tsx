@@ -71,7 +71,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
     picture: IPicture | null;
     index: number;
   }>(defaultValue);
-
+console.log(pictures);
   const handleClick = (picture: IPicture, index: number) => {
     setSelectedPicture({
       picture,

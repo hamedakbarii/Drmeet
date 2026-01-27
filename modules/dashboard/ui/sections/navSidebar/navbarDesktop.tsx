@@ -8,13 +8,13 @@ import Authorization from "@/constants/routes";
 import { SidebarItemProps } from "@/common/ui/sidebar";
 
 export const SidebarDesktop = () => {
-  const { generateDashBoardRoutes } = new Authorization();
+  const { generateDashboardRoutes } = new Authorization();
 
   const [routes, setRoutes] = useState<SidebarItemProps[]>([]);
 
   useEffect(() => {
     const loadRoutes = async () => {
-      const data = await generateDashBoardRoutes();
+      const data = await generateDashboardRoutes();
       setRoutes(
         data.map((link) => ({
           ...link,

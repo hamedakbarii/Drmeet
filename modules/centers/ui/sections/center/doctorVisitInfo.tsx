@@ -9,6 +9,7 @@ import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
+import { DoctorServiceType } from "@/constants/enums";
 
 interface DoctorVisitInfoProps {
   centerId: number;
@@ -20,22 +21,20 @@ const VISIT_INFO_DAYS_COUNT = 30;
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
-enum Services {
-  Visit = 1,
-  Call,
-  Text,
-}
-
 const ServicesStyle = {
-  [Services.Visit]: {
+  [DoctorServiceType.Others]: {
     backgroundColor: "bg-gray-100",
     color: "success",
   },
-  [Services.Call]: {
+  [DoctorServiceType.InPerson]: {
+    backgroundColor: "bg-gray-100",
+    color: "success",
+  },
+  [DoctorServiceType.CallConsultation]: {
     backgroundColor: "bg-rose-100",
     color: "error",
   },
-  [Services.Text]: {
+  [DoctorServiceType.TextConsultation]: {
     backgroundColor: "bg-amber-100",
     color: "warning",
   },
@@ -59,7 +58,12 @@ export const DoctorVisitInfo = async ({
     DoctorId: doctorId,
     NextDay: VISIT_INFO_DAYS_COUNT,
   });
-  if (!visitInfo) return null;
+  if (!visitInfo)
+    return (
+      <p className="flex flex-1 justify-center items-center gap-3 border border-gray-200 rounded-sm py-10">
+        اطلاعات خدمات پزشک یافت نشد
+      </p>
+    );
 
   const { services } = visitInfo;
 
@@ -86,15 +90,21 @@ export const DoctorVisitInfo = async ({
         </Link>
       </div>
 
-      {services.map((s) => (
-        <ServiceItem
-          key={s.id}
-          centerId={Number(centerId)}
-          doctorId={doctorId}
-          service={s}
-          visitInfo={visitInfo}
-        />
-      ))}
+      {services.length > 0 ? (
+        services.map((s) => (
+          <ServiceItem
+            key={s.id}
+            centerId={Number(centerId)}
+            doctorId={doctorId}
+            service={s}
+            visitInfo={visitInfo}
+          />
+        ))
+      ) : (
+        <p className="flex flex-1 justify-center items-center gap-3 border border-gray-200 rounded-sm py-10">
+          خدمتی برای پزشک یافت نشد
+        </p>
+      )}
     </div>
   );
 };
@@ -115,18 +125,23 @@ const ServiceItem = ({
   const appointmentDate = appointment.nextAppointment
     ? toJalaliDate(appointment.nextAppointment)
     : null;
-  const { backgroundColor, color } = ServicesStyle[service.id as Services];
+  const styles = ServicesStyle[service.doctorServiceType];
+  if (!styles) return null;
+
+  const { backgroundColor, color } = styles;
 
   const isAppointmentAvailable = () => {
-    switch (service.id as Services) {
-      case Services.Visit:
+    switch (service.doctorServiceType) {
+      case DoctorServiceType.Others:
         return appointment.isAppointmentAvailable;
-      case Services.Call:
+      case DoctorServiceType.InPerson:
+        return appointment.isAppointmentAvailable;
+      case DoctorServiceType.CallConsultation:
         return (
           appointment.isAppointmentAvailable &&
           Boolean(callConsulation?.isAvailable)
         );
-      case Services.Text:
+      case DoctorServiceType.TextConsultation:
         return (
           appointment.isAppointmentAvailable &&
           Boolean(textConsulation?.isAvailable)

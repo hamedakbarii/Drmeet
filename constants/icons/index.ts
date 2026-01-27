@@ -105,7 +105,7 @@ import {
   FileArchive,
   Thermometer,
   Blocks,
-  CircleCheckBig
+  CircleCheckBig,
 } from "lucide-react";
 
 export const ICONS = {

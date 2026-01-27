@@ -14,11 +14,16 @@ import { NavbarMobile } from "../sections/navSidebar/navbarmobile";
 import { UserSettings } from "./settings";
 
 import { ICONS } from "@/constants/icons";
+import { useRouter } from "next/navigation";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 export const DashboardHeader = () => {
+  const dispatchUserInfo = useAppLocalStorageStore((s) => s.dispatchUserInfo);
+  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
+  const router = useRouter();
+
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const [menuItemsState, setMenuItemsState] = useState({
@@ -43,6 +48,14 @@ export const DashboardHeader = () => {
       document.removeEventListener("mousedown", handler);
     };
   });
+
+  const handleLogout = async () => {
+    dispatchToken(null);
+    dispatchUserInfo(null);
+    dispatchWorkPlace(null);
+
+    router.push("/");
+  };
 
   const picture = userInfo ? userInfo.user.personalInfo.picture : null;
   const fullName = userInfo ? userInfo.user.personalInfo.fullName : null;
@@ -110,6 +123,11 @@ export const DashboardHeader = () => {
                 setMenuItemsState((prev) => ({ ...prev, settings: true }));
                 setOpen(false);
               }}
+            />
+            <DropdownItem
+              icon={ICONS.LogOut}
+              label="خروج"
+              onClick={handleLogout}
             />
           </ul>
         </div>

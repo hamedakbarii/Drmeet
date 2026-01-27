@@ -24,7 +24,7 @@ import { IGetUserDetailResponse } from "@/common/services/models/IGetUserDetailR
 import { ICONS } from "@/constants/icons";
 
 interface OtpAuthRegisterProps {
-  phoneNumber: string;
+  nationalCode: string;
   onChangeStep: (step: Steps) => void;
   onCompelete?: () => void;
   onClose: () => void;
@@ -33,7 +33,7 @@ interface OtpAuthRegisterProps {
 type IForm = z.infer<typeof OtpAuthRegisterSchema>;
 
 export const OtpAuthRegister = ({
-  phoneNumber,
+  nationalCode,
   onChangeStep,
   onCompelete,
   onClose,
@@ -122,8 +122,8 @@ export const OtpAuthRegister = ({
     );
 
   useEffect(() => {
-    setValue("phoneNumber", phoneNumber);
-  }, [phoneNumber]);
+    setValue("nationalCode", nationalCode);
+  }, [nationalCode]);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-3 pt-2">

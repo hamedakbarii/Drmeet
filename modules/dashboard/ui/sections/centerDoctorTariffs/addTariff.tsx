@@ -100,8 +100,9 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
       return res.message;
     },
     async (message) => {
-      toast.success(message);
+      if (!message) return;
 
+      toast.success(message);
       await getTariffs();
       handleClose();
     },
@@ -141,7 +142,7 @@ export const AddTariff = ({ onClose }: AddTariffProps) => {
   };
 
   return (
-    <DialogUI open title="افزودن مشاوره" onClose={handleClose}>
+    <DialogUI open title="افزودن تعرفه" onClose={handleClose}>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="grid grid-cols-1 sm:grid-cols-2 gap-3"

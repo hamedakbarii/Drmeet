@@ -29,6 +29,7 @@ import { IColumn } from "@/common/ui/table/muiTable";
 import { ICONS } from "@/constants/icons";
 import { Gender, IGender, User } from "@/constants/enums";
 import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDoctorsResponse";
+import { AccessControl } from "@/lib/accessControl";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
@@ -85,15 +86,16 @@ export const Table = () => {
         { doctorId, departmanId }: { departmanId: number; doctorId: number },
         { signal }
       ) => {
-        if (
-          !workPlace ||
-          !workPlace.centerId ||
-          !userInfo ||
-          !userInfo.userRoles.includes(User.Center)
-        )
-          return console.error(
-            "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-          );
+        const { hasAccess, message } = AccessControl(
+          [User.Center],
+          userInfo?.userRoles
+        );
+        if (hasAccess) {
+          console.error(message);
+          return;
+        }
+
+        if (!workPlace || !workPlace.centerId) return;
 
         const { centerId } = workPlace;
 
@@ -107,11 +109,10 @@ export const Table = () => {
         );
         if (!res) return;
 
-        const { message } = res;
-        return message;
+        return res.message;
       },
       async (message) => {
-        if (typeof message === "string") toast.success(message);
+        if (message) toast.success(message);
 
         setSelectedDoctor(null);
         await getCenterDoctorsList();

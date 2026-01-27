@@ -24,7 +24,7 @@ import { ICONS } from "@/constants/icons";
 import { IGetUserDetailResponse } from "@/common/services/models/IGetUserDetailResponse";
 
 interface OtpAuthLoginProps {
-  phoneNumber: string;
+  nationalCode: string;
   onChangeStep: (step: Steps) => void;
   onCompelete?: () => void;
   onClose: () => void;
@@ -33,7 +33,7 @@ interface OtpAuthLoginProps {
 type IForm = z.infer<typeof OtpAuthLoginSchema>;
 
 export const OtpAuthLogin = ({
-  phoneNumber,
+  nationalCode,
   onChangeStep,
   onCompelete,
   onClose,
@@ -57,7 +57,7 @@ export const OtpAuthLogin = ({
 
   const handleClose = () => {
     reset();
-    onClose;
+    onClose();
   };
 
   const handleBack = () => {
@@ -70,7 +70,7 @@ export const OtpAuthLogin = ({
     async (values: IForm, { signal }) => {
       const data = await otpLogin(
         {
-          username: phoneNumber,
+          username: values.username,
           code: values.code,
         },
         { signal }
@@ -118,8 +118,8 @@ export const OtpAuthLogin = ({
     );
 
   useEffect(() => {
-    setValue("username", phoneNumber);
-  }, [phoneNumber]);
+    setValue("username", nationalCode);
+  }, [nationalCode]);
 
   useEffect(() => {
     if (code.length < 4) return;
