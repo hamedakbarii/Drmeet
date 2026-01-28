@@ -1,6 +1,6 @@
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import localfont from "next/font/local";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
+import Script from "next/script";
 
 import { ToastProvider } from "@/common/providers/toastProvider";
 import { CacheProvider } from "@/common/providers/cacheProvider";
@@ -24,6 +24,15 @@ export default function RootLayout({
   return (
     <html lang="en" dir="rtl">
       <body className={vazir.className}>
+        <Script
+          id="ckeditor-basepath"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.CKEDITOR_BASEPATH = '/ckeditor/';`,
+          }}
+        />
+
+        <Script src="/ckeditor/ckeditor.js" strategy="beforeInteractive" />
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <CacheProvider>
             <AppCookieStoreProvider>
@@ -31,6 +40,7 @@ export default function RootLayout({
                 <ThemeProvider>
                   <ConfirmProvider>
                     <ToastProvider />
+
                     {children}
                     {/* <SpeedInsights /> */}
                   </ConfirmProvider>

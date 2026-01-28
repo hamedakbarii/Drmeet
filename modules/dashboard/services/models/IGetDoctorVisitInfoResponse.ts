@@ -28,9 +28,9 @@ interface IShift {
 }
 
 interface IService {
-  id: number | null;
+  id: number;
   name: string;
   doctorServiceType: DoctorServiceType;
-  price: number | null;
-  payAble: number | null;
+  price: number;
+  payAble: number;
 }

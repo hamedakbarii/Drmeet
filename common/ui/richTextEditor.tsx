@@ -1,107 +1,141 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { CKEditor } from "@ckeditor/ckeditor5-react";
-import type { EditorConfig } from "@ckeditor/ckeditor5-core";
-import Editor from "@/ckeditor5/build/ckeditor";
+import { useEffect, useRef, useState } from "react";
+import { CKEditor } from "ckeditor4-react";
 
 import { ICONS } from "@/constants/icons";
 
 import "../../app/globals.css";
+import "./styles/richTextEditor.css";
 
 interface RichTextEditorProps {
   value: string;
   onChange: (v: string) => void;
+  onSave?: () => Promise<void> | void;
   disabled?: boolean;
 }
 
 export default function RichTextEditor({
+  disabled,
   value,
   onChange,
-  disabled,
+  onSave,
 }: RichTextEditorProps) {
   const [isLoading, setIsLoading] = useState(true);
   const editorRef = useRef<any>(null);
 
-  const editorConfiguration: EditorConfig = {
-    language: {
-      content: "fa",
-      ui: "fa",
-      textPartLanguage: [
-        {
-          title: "فارسی",
-          languageCode: "fa",
-        },
-        {
-          title: "انگلیسی",
-          languageCode: "en",
-        },
-      ],
-    },
-    toolbar: {
-      shouldNotGroupWhenFull: true,
-    },
-    fontFamily: {
-      options: [
-        "B Nazanin",
-        "B Zar",
-        "B Lotus",
-        "B Titr",
-        "B Jadid",
-        "B Traffic",
-        "Mitra",
-        "Bodoni",
-        "Times New Roman",
-        "Tahoma",
-        "Arial",
-      ],
-      supportAllValues: true,
-    },
-    fontSize: {
-      options: [12, 14, 16, 18, 24, 36],
-      supportAllValues: true,
-    },
-    htmlSupport: {
-      allow: [
-        {
-          name: /.*/,
-          attributes: true,
-          classes: true,
-          styles: true,
-        },
-      ],
-    },
-    removePlugins: [
-      "AIAssistant",
-      "CKBox",
-      "CKFinder",
-      "EasyImage",
-      "MultiLevelList",
-      "RealTimeCollaborativeComments",
-      "RealTimeCollaborativeTrackChanges",
-      "RealTimeCollaborativeRevisionHistory",
-      "PresenceList",
-      "Comments",
-      "TrackChanges",
-      "TrackChangesData",
-      "RevisionHistory",
-      "Pagination",
-      "WProofreader",
-      "MathType",
-      "SlashCommand",
-      "Template",
-      "DocumentOutline",
-      "FormatPainter",
-      "TableOfContents",
-      "PasteFromOfficeEnhanced",
-      "CaseChange",
-      "Title",
+  useEffect(() => {
+    if (window.CKEDITOR) {
+      CKEDITOR.dom.element.prototype.getComputedStyle = function (prop: any) {
+        try {
+          const win = this.getWindow();
+          if (!win || !win.$ || !this.$) return "";
+          const styles = win.$.getComputedStyle(this.$, null);
+          return styles ? styles.getPropertyValue(prop) : "";
+        } catch {
+          return "";
+        }
+      };
+
+      CKEDITOR.editor.prototype.editable = function (a: any) {
+        var b = this._.editable;
+        if (b && a) return 0;
+        if (!arguments.length) return b;
+
+        if (a) {
+          b =
+            a instanceof CKEDITOR.editable ? a : new CKEDITOR.editable(this, a);
+        } else {
+          if (b) {
+            try {
+              if (b.$ && b.$.parentNode) {
+                b.detach();
+              }
+            } catch (e) {
+              console.warn("CKEditor detach failed:", e);
+            }
+          }
+          b = null;
+        }
+        return (this._.editable = b);
+      };
+    }
+  }, []);
+
+  const editorConfiguration = {
+    language: "fa",
+    contentsLangDirection: "rtl",
+
+    font_names:
+      "B Nazanin;B Zar;B Lotus;B Titr;B Jadid;B Traffic;Mitra;Bodoni;Times New Roman;Tahoma;Arial",
+
+    contentsCss: ["/ckeditor/fonts.css"],
+
+    fontSize_sizes: "12/12px;14/14px;16/16px;18/18px;24/24px;36/36px",
+
+    removePlugins:
+      "elementspath,resize,magicline,uploadimage,uploadwidget,cloudservices,tableselection",
+
+    extraAllowedContent: "*(*);*{*}",
+
+    toolbar: [
+      {
+        name: "clipboard",
+        items: ["Undo", "Redo", "-", "Cut", "Copy", "Paste", "PasteText"],
+      },
+
+      { name: "editing", items: ["Find", "Replace", "-", "SelectAll"] },
+
+      {
+        name: "basicstyles",
+        items: [
+          "Bold",
+          "Italic",
+          "Underline",
+          "Strike",
+          "-",
+          "Subscript",
+          "Superscript",
+          "-",
+          "RemoveFormat",
+        ],
+      },
+
+      {
+        name: "paragraph",
+        items: [
+          "NumberedList",
+          "BulletedList",
+          "-",
+          "Outdent",
+          "Indent",
+          "-",
+          "Blockquote",
+        ],
+      },
+
+      { name: "direction", items: ["BidiLtr", "BidiRtl"] },
+
+      {
+        name: "alignment",
+        items: ["JustifyLeft", "JustifyCenter", "JustifyRight", "JustifyBlock"],
+      },
+
+      { name: "styles", items: ["Font", "FontSize"] },
+
+      { name: "colors", items: ["TextColor", "BGColor"] },
+
+      { name: "insert", items: ["Table", "HorizontalRule", "SpecialChar"] },
+
+      { name: "links", items: ["Link", "Unlink"] },
+
+      { name: "tools", items: ["Maximize"] },
     ],
   };
 
   // TODO: Modify the fonts
   return (
-    <div className="relative size-full h-10/12">
+    <div className="relative size-full">
       {/* Loading overlay */}
       {isLoading && (
         <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-50">
@@ -109,51 +143,29 @@ export default function RichTextEditor({
           <p className="text-sm">در حال آماده‌سازی ویرایشگر...</p>
         </div>
       )}
+
       <CKEditor
+        editorUrl="/ckeditor/ckeditor.js"
         disabled={disabled}
-        editor={Editor}
+        initData={value}
         config={editorConfiguration}
-        onReady={(e: any) => {
-          if (editorRef.current && e !== editorRef.current) {
-            editorRef.current?.ui?.view?.toolbar?.element?.remove();
-          }
+        onInstanceReady={(evt: any) => {
+          const editor = evt.editor;
+          editorRef.current = editor;
 
-          e.keystrokes.set(
-            "Ctrl+S",
-            (keyEvtData: KeyboardEvent, cancel: () => void) => {
-              // handleSave();
-              cancel();
-            }
+          editor.setKeystroke(
+            83,
+            () => {
+              onSave?.();
+              return false;
+            },
+            { ctrl: true, meta: true }
           );
 
-          e.keystrokes.set(
-            "Cmd+S",
-            (keyEvtData: KeyboardEvent, cancel: () => void) => {
-              // handleSave();
-              cancel();
-            }
-          );
-
-          e?.ui
-            ?.getEditableElement()
-            ?.parentElement?.insertBefore(
-              e?.ui?.view?.toolbar?.element,
-              e?.ui?.getEditableElement()
-            );
-          editorRef.current = e;
           setIsLoading(false);
         }}
-        onError={(error, { willEditorRestart }) => {
-          console.log("ckEditor error :", error);
-
-          if (willEditorRestart) {
-            editorRef.current?.ui?.view?.toolbar?.element?.remove();
-          }
-        }}
-        data={value}
-        onChange={(event, editor) => {
-          const currentDate = editor.getData();
-          onChange(currentDate);
+        onChange={(evt: any) => {
+          onChange(evt.editor.getData());
         }}
       />
     </div>

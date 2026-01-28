@@ -74,11 +74,24 @@
   border: 1px solid var(--ck-color-base-border);
   border-left: 0;
   width: var(--ck-sidebar-width);
-  min-height: 100%;
+  min-height: calc(100% - 14px);
 }
 
 .revision-history__wrapper
   .revision-history__sidebar
   .ck-revision-history-sidebar {
-  height: 100%;
+  height: calc(100% - 14px);
+}
+.ck-content {
+  height: calc(100% - 14px);
+  border: 1px solid #c4c4c4 !important;
+  border-radius: 0 0 5px 5px !important;
+}
+.ck-editor__main,
+.ck-editor,
+.cke_4,
+.cke_inner,
+.cke_contents,
+.cke_reset {
+  height: calc(100% - 14px) !important;
 }

@@ -19,6 +19,7 @@ import { ICONS } from "@/constants/icons";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 import { FromType, initService } from ".";
 import { IGetParsizTebCenterDepartmentsResponse } from "@/modules/doctors/services/models/IGetParsizTebCenterDepartmentsResponse";
+import { DoctorServiceType } from "@/constants/enums";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
@@ -29,8 +30,13 @@ interface CenterStageProps {
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
-type IService = IGetDoctorVisitInfoResponse["services"][number];
-
+interface IService {
+  id: number;
+  name: string;
+  doctorServiceType: DoctorServiceType;
+  price: number;
+  payAble: number;
+}
 export const CenterStage = ({
   doctor,
   onNext,
@@ -136,7 +142,10 @@ export const CenterStage = ({
         if (!data) return;
 
         const { services } = data;
-        setServices(services);
+        const nomalizedServices = services.filter(
+          (s) => s.id && s.doctorServiceType && s.payAble && s.price
+        ) as IService[];
+        setServices(nomalizedServices);
       }
     );
 

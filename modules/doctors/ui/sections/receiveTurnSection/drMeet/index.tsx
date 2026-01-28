@@ -135,12 +135,12 @@ export const DrMeetReceiveTurn = ({
       );
       if (!res) return;
 
-      return { response: res.data, servicePrice: values.service.price };
+      return { response: res.data, payAble: values.service.payAble };
     },
     async (result) => {
       if (!result) return;
 
-      const { response, servicePrice } = result;
+      const { response, payAble } = result;
 
       if (!response) return;
 
@@ -150,7 +150,7 @@ export const DrMeetReceiveTurn = ({
       localStorageUtils.removeItem(ReceiveTurnDataKey);
 
       await confirm({
-        description: `برای ثبت نهائی رزرو مبلغ ${servicePrice.toLocaleString(
+        description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
           "fa-IR"
         )} باید پرداخت شود. ادامه میدهید؟`,
         submitLabel: "بله",
