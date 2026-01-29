@@ -112,6 +112,7 @@ export const DateTimeStage = ({
       setValue("shiftId", data[currentTab].shiftId);
       setValue("date", data[currentTab].date);
       setValue("timeId", 0);
+      setValue("startTime", "");
       setDoctorShifts(data);
     },
     (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
@@ -139,6 +140,7 @@ export const DateTimeStage = ({
 
       setValue("shiftId", data.shiftId);
       setValue("timeId", data.timeId);
+      setValue("startTime", data.startTime);
       setValue("date", data.date);
       setDoctorClosestShift(data);
     },
@@ -154,9 +156,13 @@ export const DateTimeStage = ({
     }
   };
 
-  const handleTimeClick = (time: number) => {
-    if (time === timeId) return setValue("timeId", 0);
+  const handleTimeClick = (time: number, startTime: string) => {
+    if (time === timeId) {
+      setValue("startTime", "");
+      return setValue("timeId", 0);
+    }
 
+    setValue("startTime", startTime);
     return setValue("timeId", time);
   };
 
@@ -224,6 +230,7 @@ export const DateTimeStage = ({
           onChange={() => {
             setValue("shiftId", 0);
             setValue("timeId", 0);
+            setValue("startTime", "");
             setSelectedDay(null);
             setDoctorShifts(null);
             setDateTimePickKind(DateTimePickKind.Closest);
@@ -273,6 +280,7 @@ export const DateTimeStage = ({
           onChange={() => {
             setValue("shiftId", 0);
             setValue("timeId", 0);
+            setValue("startTime", "");
             setDoctorClosestShift(null);
             setDateTimePickKind(DateTimePickKind.Custom);
           }}
@@ -336,7 +344,7 @@ export const DateTimeStage = ({
                             "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
                             t.timeId === timeId && "bg-primary text-gray-50"
                           )}
-                          onClick={() => handleTimeClick(t.timeId)}
+                          onClick={() => handleTimeClick(t.timeId, t.startTime)}
                         >
                           {toPersianTimes(t.startTime)}
                         </button>

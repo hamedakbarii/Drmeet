@@ -1,5 +1,5 @@
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
-import { IAppTypeLabel } from "@/constants/enums";
+import { AppointmentType, IAppointmentTypeLabel } from "@/constants/enums";
 import { IGetCenterAppointmentsResponse } from "@/modules/dashboard/services/models/IGetCenterAppointmentsResponse";
 import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 
@@ -9,7 +9,10 @@ export type ICtxValue = {
     appointmentsList: IGetCenterAppointmentsResponse | null;
     pageNumber: number;
     date: DayRange;
-    appointmentType: ICustomAutoCompleteOptions<IAppTypeLabel, number> | null;
+    appointmentType: ICustomAutoCompleteOptions<
+      IAppointmentTypeLabel,
+      AppointmentType
+    >;
     patient: ICustomAutoCompleteOptions<
       string,
       number,
@@ -43,10 +46,9 @@ export type ICtxValue = {
       > | null>
     >;
     setAppointmentType: React.Dispatch<
-      React.SetStateAction<ICustomAutoCompleteOptions<
-        IAppTypeLabel,
-        number
-      > | null>
+      React.SetStateAction<
+        ICustomAutoCompleteOptions<IAppointmentTypeLabel, AppointmentType>
+      >
     >;
   };
   handlers: {

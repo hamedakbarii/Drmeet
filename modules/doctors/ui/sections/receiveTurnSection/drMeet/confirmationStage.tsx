@@ -4,7 +4,11 @@ import { z } from "zod";
 import { useEffect, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
-import { toPersianDigits } from "@/lib/dateTimeHelper";
+import {
+  toPersianDigits,
+  toPersianTimes,
+  ToShamsiDate,
+} from "@/lib/dateTimeHelper";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -79,6 +83,8 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   const walletBalance = 1_524_340;
   const servicePrice = watch("service.price");
   const payAble = watch("service.payAble");
+  const date = watch("date");
+  const startTime = watch("startTime");
 
   // const isDisabled = !(
   //   paymentMethod === PaymentMethod.Wallet && walletBalance >= payAble
@@ -131,6 +137,19 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
           <div className="space-y-1 ">
             <div className="space-y-1 flex gap-2">
+              <p>تاریخ نوبت:</p>
+
+              <p className="font-semibold">{ToShamsiDate(date)}</p>
+            </div>
+            <div className="space-y-1 flex gap-2">
+              <p>زمان نوبت:</p>
+
+              <p className="font-semibold">{toPersianTimes(startTime)}</p>
+            </div>
+          </div>
+
+          <div className="space-y-1 ">
+            <div className="space-y-1 flex gap-2">
               <p>مبلغ خدمت:</p>
 
               <p className="font-semibold">
@@ -145,6 +164,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
               </p>
             </div>
           </div>
+
           {/* <div className="w-full max-w-xs space-y-1">
             <Controller
               control={control}

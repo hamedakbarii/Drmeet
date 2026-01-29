@@ -10,6 +10,10 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { OtpAuth } from "./otpAuth";
 import { OtpAuthLogin } from "./otpAuthLogin";
 import { Auth } from "./auth";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { ICONS } from "@/constants/icons";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+import Link from "next/link";
 
 export enum Steps {
   Auth,
@@ -35,11 +39,23 @@ export const LoginSection = () => {
       case Steps.Auth:
         return (
           <>
-            <div className="!space-y-1">
-              <p className="text-2xl font-bold">به دکترمیت خوش آمدید!</p>
-              <small className="text-base">
-                اطلاعات کاربری خود رو وارد نمائید
-              </small>
+            <div className="flex justify-between">
+              <div className="!space-y-1">
+                <p className="text-2xl font-bold">به دکترمیت خوش آمدید!</p>
+                <small className="text-base">
+                  اطلاعات کاربری خود رو وارد نمائید
+                </small>
+              </div>
+              <TooltipUI title="خانه" placement="top">
+                <Link href="/">
+                  <ButtonUI
+                    color="inherit"
+                    className="!size-fit !min-w-fit !px-3 !py-2 !shadow-none !border-none"
+                  >
+                    <ICONS.House className="size-5" />
+                  </ButtonUI>
+                </Link>
+              </TooltipUI>
             </div>
             <div className="my-3">
               <Auth
@@ -52,23 +68,47 @@ export const LoginSection = () => {
       case Steps.OtpAuth:
         return (
           <>
-            <div className="!space-y-1">
-              <p className="text-2xl font-bold">به دکترمیت خوش آمدید!</p>
-              <small className="text-base">کد ملی خود رو وارد نمائید</small>
+            <div className="flex justify-between">
+              <div className="!space-y-1">
+                <p className="text-2xl font-bold">به دکترمیت خوش آمدید!</p>
+                <small className="text-base">کد ملی خود رو وارد نمائید</small>
+              </div>
+              <TooltipUI title="خانه" placement="top">
+                <Link href="/">
+                  <ButtonUI
+                    color="inherit"
+                    className="!size-fit !min-w-fit !px-3 !py-2 !shadow-none !border-none"
+                  >
+                    <ICONS.House className="size-5" />
+                  </ButtonUI>
+                </Link>
+              </TooltipUI>
             </div>
             <div className="my-3">
               <OtpAuth onChangeStep={onChangeStep} />
             </div>
           </>
         );
-      case Steps.OtpAuth:
+      case Steps.OtpAuthLogin:
         return (
           <>
-            <div className="!space-y-1">
-              <p className="text-2xl font-bold">به دکترمیت خوش آمدید!</p>
-              <small className="text-base">
-                کد تائید ارسال شده را وارد نمائید
-              </small>
+            <div className="flex justify-between">
+              <div className="!space-y-1">
+                <p className="text-2xl font-bold">به دکترمیت خوش آمدید!</p>
+                <small className="text-base">
+                  کد تائید ارسال شده را وارد نمائید
+                </small>
+              </div>
+              <TooltipUI title="خانه" placement="top">
+                <Link href="/">
+                  <ButtonUI
+                    color="inherit"
+                    className="!size-fit !min-w-fit !px-3 !py-2 !shadow-none !border-none"
+                  >
+                    <ICONS.House className="size-5" />
+                  </ButtonUI>
+                </Link>
+              </TooltipUI>
             </div>
             <div className="my-3">
               <OtpAuthLogin

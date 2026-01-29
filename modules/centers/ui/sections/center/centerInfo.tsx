@@ -7,7 +7,6 @@ import { PictureGallery } from "@/common/ui/pictureGallery";
 
 import { DoctorCard } from "./doctorCard";
 import { CenterBlogsSlider } from "./centerBlogsSlider";
-import { CenterQA } from "./centerQA";
 
 import { ICONS } from "@/constants/icons";
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
@@ -154,14 +153,14 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
         />
       </div>
 
-      <div className="space-y-4">
+      {/* <div className="space-y-4">
         <h2 className="text-lg text-slate-700 font-semibold text-center">
           سوالات متداول
         </h2>
         <div className="rounded-xl text-gray-600 text-justify px-7 py-5">
           <CenterQA centerId={center.id} />
         </div>
-      </div>
+      </div> */}
     </>
   );
 };

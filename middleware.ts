@@ -6,6 +6,7 @@ import { isAuthOnlyPublicRoute, isPublicRoute } from "./lib/isPublicRoute";
 
 import { AppStoreKey } from "./constants/keys";
 import { IAppCookieStoreState } from "./store/cookieStore/models/IAppCookieStoreState";
+import { User } from "./constants/enums";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -21,6 +22,22 @@ export async function middleware(request: NextRequest) {
 
   const redirectBackOrHome = () =>
     referer ? NextResponse.redirect(referer) : redirectTo("/");
+
+  // ❌ Block Center users from receive-turn
+  if (pathname.startsWith("/receive-turn")) {
+    if (appStoreCookie) {
+      try {
+        const store = JSON.parse(appStoreCookie.value);
+        const userType = store.state?.workPlace?.userType;
+
+        if (userType === User.Center) {
+          return redirectBackOrHome();
+        }
+      } catch {
+        return redirectBackOrHome();
+      }
+    }
+  }
 
   if (isPublicRoute(pathname)) return NextResponse.next();
 

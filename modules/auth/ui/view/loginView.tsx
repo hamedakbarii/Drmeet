@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { LoginSection } from "../sections/login";
-import Script from "next/script";
 
 export const LoginView = () => {
   return (

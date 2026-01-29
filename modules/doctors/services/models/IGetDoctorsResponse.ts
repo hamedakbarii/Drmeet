@@ -12,6 +12,7 @@ type IList = {
   picture?: string;
   expertise: string;
   experienceYears: number;
+  defaultCenterId: number | null;
   score: {
     average: number;
     count: number;

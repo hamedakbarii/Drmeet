@@ -13,7 +13,12 @@ import { ICtxValue } from "./models";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 import { IGetCenterAppointmentsResponse } from "@/modules/dashboard/services/models/IGetCenterAppointmentsResponse";
-import { IAppTypeLabel, User } from "@/constants/enums";
+import {
+  AppointmentType,
+  AppointmentTypeLabel,
+  IAppointmentTypeLabel,
+  User,
+} from "@/constants/enums";
 
 const AppointmentsCtx = createContext<ICtxValue | null>(null);
 
@@ -34,8 +39,12 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
     never,
     string | null
   > | null>(null);
-  const [appointmentType, setAppointmentType] =
-    useState<ICustomAutoCompleteOptions<IAppTypeLabel, number> | null>(null);
+  const [appointmentType, setAppointmentType] = useState<
+    ICustomAutoCompleteOptions<IAppointmentTypeLabel, AppointmentType>
+  >({
+    label: AppointmentTypeLabel[AppointmentType.DrMeet],
+    value: AppointmentType.DrMeet,
+  });
   const [date, setDate] = useState<DayRange>({
     from: null,
     to: null,
@@ -72,7 +81,7 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
 
         const data = await getCenterAppointments(
           {
-            AppType: appointmentType.value,
+            AppointmentType: appointmentType.value,
             CenterId: userInfo.user.personalInfo.customId,
             DoctorId: doctor ? doctor.value : undefined,
             PatientId: patient ? patient.value : undefined,

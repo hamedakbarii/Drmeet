@@ -8,6 +8,7 @@ import {
 } from "../types";
 import { LucideProps } from "lucide-react";
 import { IGetBlogsResponse } from "@/modules/blogs/services/models/IGetBlogsResponse";
+import { DoctorServiceType, DoctorServiceTypeLabel } from "../enums";
 
 export type INavbarItem = {
   title: string;
@@ -1855,6 +1856,17 @@ const blogsList: IGetBlogsResponse = {
   },
 };
 
+const servicesByDefault = Object.entries(DoctorServiceType)
+  .filter(([, v]) => typeof v === "number")
+  .slice(1, 4)
+  .map(([, v]) => ({
+    id: null,
+    name: DoctorServiceTypeLabel[v as DoctorServiceType],
+    doctorServiceType: v as DoctorServiceType,
+    price: null,
+    payAble: null,
+  }));
+
 export {
   doctors,
   expertises,
@@ -1879,4 +1891,5 @@ export {
   categoriesList,
   questionAnswerList,
   blogsList,
+  servicesByDefault,
 };

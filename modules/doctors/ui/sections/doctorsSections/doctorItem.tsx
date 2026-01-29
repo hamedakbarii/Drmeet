@@ -27,6 +27,9 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
 
 export const DoctorItem = ({ doctor }: DoctorItemProps) => {
+  const url = doctor.defaultCenterId
+    ? `/doctors/${doctor.id}?centerId=${doctor.defaultCenterId}`
+    : `/doctors/${doctor.id}`;
   return (
     <div className="border border-gray-200 rounded-xl py-3">
       {/* DoctorInfo */}
@@ -56,7 +59,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
 
           <div className="flex flex-col items-center md:items-start gap-4">
             <Link
-              href={`/doctors/${doctor.id}`}
+              href={url}
               className="font-semibold text-slate-500 hover:text-slate-700 transition-colors text-xl"
             >
               {doctor.fullName}

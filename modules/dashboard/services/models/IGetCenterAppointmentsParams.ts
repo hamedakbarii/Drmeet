@@ -1,7 +1,7 @@
-import { AppType } from "@/constants/enums";
+import { AppointmentType } from "@/constants/enums";
 
 export interface IGetCenterAppointmentsParams {
-  AppType: AppType;
+  AppointmentType: AppointmentType;
   CenterId: number;
   DoctorId?: number;
   PatientId?: number;

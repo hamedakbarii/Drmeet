@@ -43,7 +43,7 @@ export const PatientDashboardView = async ({
           <Suspense fallback={<p>Loading....</p>}>
             <SearchField
               placeholder="نام پزشک مورد نظر را وارد کنید"
-              queryOn="name"
+              queryKey="name"
             />
           </Suspense>
         </div>
@@ -61,7 +61,7 @@ export const PatientDashboardView = async ({
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 h-[730px] overflow-y-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 h-[90%] overflow-y-auto">
             {doctors.list.map((d) => (
               <DoctorItem key={d.id} doctor={d} />
             ))}

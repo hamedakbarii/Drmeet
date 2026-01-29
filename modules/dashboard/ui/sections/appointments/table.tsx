@@ -31,14 +31,14 @@ export const Table = () => {
       width: 120,
     },
     {
-      title: "تاریخ",
+      title: "تاریخ نوبت",
       key: "date",
       dataIndex: "date",
       render: (v) => ToShamsiDate(v),
       width: 180,
     },
     {
-      title: "زمان",
+      title: "زمان نوبت",
       key: "time",
       dataIndex: "time",
       render: (v) => toPersianTimes(v),

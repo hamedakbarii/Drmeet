@@ -1,7 +1,6 @@
 /**
  * نوع خدمات پزشک
  */
-
 enum DoctorServiceType {
   /** نامشخص */
   Others,
@@ -9,18 +8,25 @@ enum DoctorServiceType {
   /** ویزیت حضوری */
   InPerson,
 
+  /** مشاوره متنی */
+  TextConsultation,
+
   /**  مشاوره تلفنی */
   CallConsultation,
 
-  /** مشاوره متنی */
-  TextConsultation,
+  /**  مشاوره ویدیویی */
+  VideoConsultation,
 }
 
+/**
+ * عناوین نوع خدمات پزشک
+ */
 const DoctorServiceTypeLabel = {
   [DoctorServiceType.Others]: "نامشخص",
   [DoctorServiceType.InPerson]: "ویزیت حضوری",
   [DoctorServiceType.CallConsultation]: "مشاوره تلفنی",
   [DoctorServiceType.TextConsultation]: "مشاوره متنی",
+  [DoctorServiceType.VideoConsultation]: "مشاوره ویدیویی",
 } as const;
 
 type IDoctorServiceTypeLabel =

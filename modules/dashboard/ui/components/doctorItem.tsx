@@ -17,7 +17,7 @@ const BASE_URL =
 
 export const DoctorItem = ({ doctor }: DoctorItemProps) => {
   return (
-    <div className="mx-auto lg:mx-0 space-y-1 border border-gray-200 rounded-sm shadow-sm max-h-fit w-full max-w-xs">
+    <div className="mx-auto lg:mx-0 space-y-1 border border-gray-200 rounded-sm shadow-sm max-h-fit max-w-xs">
       <div className="p-4 py-2 flex items-center justify-evenly">
         <div className="space-y-2">
           <div className="overflow-hidden rounded-full size-16 relative mx-auto">
@@ -38,17 +38,26 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
         </div>
 
         <div className="!space-y-1">
-          <p className="font-semibold">{doctor.fullName}</p>
           <PopoverCol
-            title={doctor.expertise || "نا مشخص"}
+            title={doctor.fullName}
+            className="font-semibold block text-base"
+            maxLengthValue={25}
+          />
+          <PopoverCol
+            title={doctor.expertise || "ثبت نشده"}
             className="text-sm text-gray-400"
             maxLengthValue={20}
           />
-          <div className="flex items-center">
+          <div className="flex items-center gap-0.5">
             <ICONS.Location className="size-4" />
-            <span className="text-xs text-gray-500">
+            <PopoverCol
+              title={doctor.address.addressLine || "ثبت نشده"}
+              className="text-xs text-gray-500"
+              maxLengthValue={20}
+            />
+            {/* <span className="text-xs text-gray-500">
               {doctor.address.addressLine}
-            </span>
+            </span> */}
           </div>
         </div>
       </div>

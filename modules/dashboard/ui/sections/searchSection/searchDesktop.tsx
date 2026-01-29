@@ -38,7 +38,7 @@ export const SearchDesktop = ({ closeFunction }: SearchDesktopProps) => {
         <div className="w-full lg:max-w-[200px]">
           <SearchField
             disabled={isPending}
-            queryOn="doctorName"
+            queryKey="doctorName"
             label="نام پزشک"
             placeholder="نام پزشک را وارد کنید"
           />

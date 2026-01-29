@@ -44,7 +44,7 @@ export const OtpAuth = ({ onChangeStep }: OtpAuthProps) => {
     resolver: zodResolver(OtpAuthSchema),
   });
 
-  const { isCoolingDown, startCooldown } = useCooldown({
+  const { isCoolingDown, secondsLeft, startCooldown } = useCooldown({
     storageKey: OTP_EXPIRES_AT_KEY,
     durationMs: 3 * 60 * 1000,
   });

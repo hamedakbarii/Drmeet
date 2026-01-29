@@ -3,11 +3,11 @@ enum AppointmentType {
   ParsizTeb,
 }
 
-const LabelAppointmentType = {
+const AppointmentTypeLabel = {
   [AppointmentType.DrMeet]: "دکتر میت",
   [AppointmentType.ParsizTeb]: "پارسیزطب",
 } as const;
 
-type ILabelAppointmentType = (typeof LabelAppointmentType)[AppointmentType];
+type IAppointmentTypeLabel = (typeof AppointmentTypeLabel)[AppointmentType];
 
-export { AppointmentType, LabelAppointmentType, type ILabelAppointmentType };
+export { AppointmentType, AppointmentTypeLabel, type IAppointmentTypeLabel };

@@ -54,7 +54,7 @@ export const DashboardHeader = () => {
     dispatchUserInfo(null);
     dispatchWorkPlace(null);
 
-    router.push("/");
+    router.push("/login");
   };
 
   const picture = userInfo ? userInfo.user.personalInfo.picture : null;

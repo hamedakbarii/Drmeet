@@ -7,10 +7,14 @@ import { ITextFieldUiKitProps, TextFieldUI } from "./textFieldUI";
 
 interface SearchFieldProps extends ITextFieldUiKitProps {
   label?: string;
-  queryOn: string;
+  queryKey: string;
 }
 
-export const SearchField = ({ queryOn, label, ...props }: SearchFieldProps) => {
+export const SearchField = ({
+  queryKey,
+  label,
+  ...props
+}: SearchFieldProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -23,9 +27,9 @@ export const SearchField = ({ queryOn, label, ...props }: SearchFieldProps) => {
     const tId = setTimeout(() => {
       const params = new URLSearchParams(searchParams);
       if (term) {
-        params.set(queryOn, term);
+        params.set(queryKey, term);
       } else {
-        params.delete(queryOn);
+        params.delete(queryKey);
       }
 
       router.replace(`${pathname}?${params.toString()}`);
@@ -40,7 +44,7 @@ export const SearchField = ({ queryOn, label, ...props }: SearchFieldProps) => {
         {...props}
         id="search"
         fullWidth
-        defaultValue={searchParams.get(queryOn)?.toString()}
+        defaultValue={searchParams.get(queryKey)?.toString()}
         onChange={handleSearch}
       />
     </>

@@ -640,6 +640,8 @@ const ParsizTebReceiveTurnSchema = z.object({
 const DrMeetReceiveTurnSchema = z.object({
   shiftId: z.number().min(1),
   timeId: z.number().min(1),
+  date: z.string().min(1),
+  startTime: z.string().min(1),
   centerId: z.number().min(1),
   service: z.object({
     id: z.number().min(1),
@@ -654,7 +656,6 @@ const DrMeetReceiveTurnSchema = z.object({
     .min(1, {
       message: "درگاه پرداخت را انتخاب کنید",
     }),
-  date: z.string().min(1),
   description: z.string().max(200).nullable(),
 });
 

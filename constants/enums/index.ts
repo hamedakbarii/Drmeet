@@ -1,5 +1,4 @@
 export * from "./appointmentType";
-export * from "./appType";
 export * from "./centerInfoTab";
 export * from "./centerOwnershipTypes";
 export * from "./centerProfile";

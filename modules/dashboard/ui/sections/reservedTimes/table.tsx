@@ -109,14 +109,14 @@ export const Table = () => {
       render: (v) => v ?? "-",
     },
     {
-      title: "تاریخ",
+      title: "تاریخ نوبت",
       key: "date",
       dataIndex: "date",
       width: 140,
       render: (v) => ToShamsiDate(v, "date"),
     },
     {
-      title: "زمان",
+      title: "زمان نوبت",
       key: "time",
       dataIndex: "time",
       width: 140,

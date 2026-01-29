@@ -16,13 +16,13 @@ import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
-import { AppType, AppTypeLabel } from "@/constants/enums";
+import { AppointmentType, AppointmentTypeLabel } from "@/constants/enums";
 
-const appointmentTypeOptions = Object.entries(AppType)
+const appointmentTypeOptions = Object.entries(AppointmentType)
   .filter(([, value]) => typeof value === "number")
   .map(([, value]) => ({
-    label: AppTypeLabel[value as AppType],
-    value: value as AppType,
+    label: AppointmentTypeLabel[value as AppointmentType],
+    value: value as AppointmentType,
   }));
 
 export const Filter = () => {
@@ -119,8 +119,7 @@ export const Filter = () => {
         label="نوع رزرو"
         selectOption={appointmentTypeOptions}
         value={appointmentType}
-        onChange={setAppointmentType}
-        onLoadMore={loadDoctorOptions}
+        onChange={(o) => setAppointmentType(o ? o : appointmentTypeOptions[0])}
       />
       <DatePickerUI
         disabled={isLoading}

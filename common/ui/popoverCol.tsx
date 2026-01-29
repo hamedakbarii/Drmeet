@@ -22,7 +22,7 @@ const PopoverCol: FC<{
   const open = Boolean(anchorEl);
 
   const renderTitle =
-    title?.length > maxLengthValue
+    title.length > maxLengthValue
       ? `${title.slice(0, maxLengthValue)}...`
       : title;
 
@@ -30,7 +30,11 @@ const PopoverCol: FC<{
     <>
       <span
         {...attrs}
-        className={cn("popoverColText noselect cursor-pointer", className)}
+        className={cn(
+          "popoverColText noselect",
+          title.length > maxLengthValue && "cursor-pointer",
+          className
+        )}
         onMouseEnter={handlePopoverOpen}
         onMouseLeave={handlePopoverClose}
       >

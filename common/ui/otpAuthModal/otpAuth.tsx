@@ -120,7 +120,7 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
       </div>
       {isCoolingDown && (
         <p className="text-sm text-gray-500 text-center">
-          ارسال مجدد تا <CoolDownTimerUI />
+          ارسال مجدد تا <CoolDownTimerUI  />
         </p>
       )}
 

@@ -74,7 +74,7 @@ export const NavbarMobile = () => {
       <Divider />
       <List className="!px-3 !space-y-2">
         {/* <div className="w-full max-w-xs">
-          <SearchField label="جستجو" queryOn="name" />
+          <SearchField label="جستجو" queryKey="name" />
         </div> */}
         {routes.map(({ href, label, icon: Icon }) => (
           <Link
