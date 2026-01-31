@@ -126,7 +126,7 @@ export const Table = () => {
               }}
               className="!shadow-none !border-none !bg-transparent"
             >
-              <ICONS.ChangeStatus className="size-6" />
+              <ICONS.ChangeStatus className="size-5" />
             </ButtonUI>
           </TooltipUI>
         </div>
