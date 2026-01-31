@@ -1,5 +1,5 @@
 export interface IToggleQAStatusBody {
   centerId: number;
-  questionAnswerId: number;
+  centerQuestionAnwsersId: number;
   status: boolean;
 }

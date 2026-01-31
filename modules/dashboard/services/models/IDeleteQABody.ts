@@ -1,4 +1,4 @@
 export interface IDeleteQABody {
-  questionAnswerId: number;
+  centerQuestionAnwsersId: number;
   centerId: number;
 }

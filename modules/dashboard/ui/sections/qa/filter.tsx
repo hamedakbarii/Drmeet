@@ -28,7 +28,7 @@ export const Filter = () => {
     >
       <TextFieldUI
         disabled={isLoading}
-        label="نام پزشک"
+        label="عنوان"
         fullWidth
         value={title}
         onChange={(v) => setTitle(v)}

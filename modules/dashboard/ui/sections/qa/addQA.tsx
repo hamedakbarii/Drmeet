@@ -1,7 +1,7 @@
-import { useState } from "react";
+"use client";
+
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Divider } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { ErrorMessage } from "@hookform/error-message";
@@ -13,35 +13,26 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
-import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { SubmitButtons } from "@/common/ui/submitButtons";
 
 import { useQACtx } from "../../context/qa";
 
-import { Status } from "@/constants/enums";
 import { AddQASchema } from "@/constants/schemas";
-import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ICONS } from "@/constants/icons";
 
 interface AddQAProps {
   onClose: () => void;
 }
 
-const pointTypeOptions = [
-  {
-    label: "مثبت",
-    value: Status.Active,
-  },
-  {
-    label: "منفی",
-    value: Status.DeActive,
-  },
-];
+const emptyQA = {
+  question: "",
+  text: "",
+};
 
-const AddQA = ({ onClose }: AddQAProps) => {
+export const AddQA = ({ onClose }: AddQAProps) => {
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
-    states: { selectedQA },
     handlers: { getQAList },
   } = useQACtx();
   const {
@@ -52,57 +43,28 @@ const AddQA = ({ onClose }: AddQAProps) => {
     watch,
   } = useForm<z.infer<typeof AddQASchema>>({
     defaultValues: {
-      text: "",
-      type: "",
-      points: [],
+      questions: [emptyQA],
     },
     resolver: zodResolver(AddQASchema),
   });
 
-  const [point, setPoint] = useState("");
-  const [pointType, setPointType] = useState<ICustomAutoCompleteOptions<
-    string,
-    Status
-  > | null>(null);
-  const [pointErrors, setPointErrors] = useState<{
-    point?: string;
-    pointType?: string;
-  }>({});
-  const points = watch("points");
+  const questionList = watch("questions");
 
   const handleClose = () => {
     onClose();
   };
 
-  const handleAddPoint = () => {
-    if (!point)
-      setPointErrors({
-        point: "نکته مد نظر را وارد کنید",
-      });
-    if (!pointType)
-      setPointErrors((prev) => ({
-        ...prev,
-        pointType: "نوع نکته مد نظر را وارد کنید",
-      }));
-
-    if (!point || !pointType) return;
-
-    const isRedundant = points.find((p) => p.message === point);
-    if (isRedundant) {
-      setPoint("");
-      setPointType(null);
-      return;
-    }
-
-    setValue("points", [...points, { type: pointType.value, message: point }]);
-    setPoint("");
-    setPointType(null);
+  const onAdd = () => {
+    const newArray = [...questionList, emptyQA];
+    setValue("questions", newArray);
   };
 
-  const handleRemovePoint = (message: string) => {
-    const newPoints = points.filter((p) => p.message !== message);
+  const onDelete = (question: string) => {
+    const newPoints = questionList.filter((p) => p.question !== question);
 
-    setValue("points", newPoints);
+    if (newPoints.length === 0) return setValue("questions", [emptyQA]);
+
+    return setValue("questions", newPoints);
   };
 
   const { isPending, onSubmit } = useAbortableCall(
@@ -116,27 +78,9 @@ const AddQA = ({ onClose }: AddQAProps) => {
 
       const { centerId } = workPlace;
 
-      const negativePoints: { message: string }[] = [];
-      const positivePoints: { message: string }[] = [];
-
-      values.points.forEach((p) => {
-        if (p.type === Status.Active)
-          positivePoints.push({ message: p.message });
-        if (p.type === Status.DeActive)
-          negativePoints.push({ message: p.message });
-      });
-
       const res = await createQA({
         centerId,
-        questionAnswer: [
-          {
-            text: values.text,
-            type: values.type,
-            parentId: selectedQA ? selectedQA.id : undefined,
-            negativePoints,
-            positivePoints,
-          },
-        ],
+        centerQuestionAnwsers: values.questions,
       });
       if (!res) return null;
 
@@ -153,133 +97,80 @@ const AddQA = ({ onClose }: AddQAProps) => {
   );
 
   return (
-    <DialogUI open title="افزودن سوال" onClose={handleClose} maxWidth="xs">
+    <DialogUI open title="افزودن سوال" onClose={handleClose} maxWidth="sm">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="space-y-2">
-          <Controller
-            control={control}
-            name="text"
-            render={({ field }) => (
-              <TextFieldUI {...field} disabled={isPending} label="سوال" />
-            )}
-          />
-          <ErrorMessage
-            errors={errors}
-            name="text"
-            render={({ message }) => (
-              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-            )}
-          />
-        </div>
-        <div className="space-y-2">
-          <Controller
-            control={control}
-            name="type"
-            render={({ field }) => (
-              <TextFieldUI {...field} disabled={isPending} label="نوع سوال" />
-            )}
-          />
-          <ErrorMessage
-            errors={errors}
-            name="type"
-            render={({ message }) => (
-              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-            )}
-          />
-        </div>
-
-        <Divider>نکات</Divider>
-
-        <div className="space-y-4">
-          <div className="w-full">
-            <TextFieldUI
+        <div className="!space-y-3 max-h-56 overflow-y-auto">
+          <TooltipUI title="افزودن فیلد">
+            <ButtonUI
               disabled={isPending}
-              label="نکته"
-              value={point}
-              onChange={(v) => {
-                setPoint(v);
-                setPointErrors((prev) => ({ ...prev, point: undefined }));
-              }}
-            />
-            {pointErrors.point && (
-              <p className="text-rose-500 text-sm">{pointErrors.point}</p>
-            )}
-          </div>
-          <div className="flex flex-1 items-center gap-2">
-            <AutocompleteCustom
-              disabled={isPending}
-              fullWidth
-              selectOption={pointTypeOptions}
-              label="نوع نکته"
-              value={pointType}
-              onChange={(o) => {
-                setPointType(o);
-                setPointErrors((prev) => ({ ...prev, pointType: undefined }));
-              }}
-            />
-            {pointErrors.pointType && (
-              <p className="text-rose-500 text-sm">{pointErrors.pointType}</p>
-            )}
-            <TooltipUI title="افزودن نکته">
-              <ButtonUI
-                color="success"
-                className="!min-w-fit !py-[10px]"
-                onClick={handleAddPoint}
-              >
-                <ICONS.Add className="size-5" />
-              </ButtonUI>
-            </TooltipUI>
-          </div>
+              color="success"
+              onClick={onAdd}
+              className="!min-w-fit !mb-4"
+            >
+              <ICONS.Add className="size-5" />
+            </ButtonUI>
+          </TooltipUI>
 
-          <div className="space-y-2">
-            {points.map((p, index) => (
-              <div
-                key={index}
-                className="w-full flex justify-between items-center border border-gray-200 rounded-sm p-2"
-              >
-                <div className="flex items-start gap-2">
-                  {p.type === Status.Active && (
-                    <ICONS.Plus className="size-5 text-green-600" />
+          {questionList.map((item, index) => (
+            <div
+              key={index}
+              className="w-full flex flex-col sm:flex-row gap-1.5 border border-gray-200 rounded-sm p-1.5"
+            >
+              <div className="!space-y-1 w-full sm:w-1/2">
+                <Controller
+                  control={control}
+                  name={`questions.${index}.question`}
+                  render={({ field }) => (
+                    <TextFieldUI {...field} fullWidth label="سوال" />
                   )}
-                  {p.type === Status.DeActive && (
-                    <ICONS.Minus className="size-5 text-rose-600" />
+                />
+                <ErrorMessage
+                  errors={errors}
+                  name={`questions.${index}.question`}
+                  render={({ message }) => (
+                    <p className="text-rose-500 text-sm mr-1.5">{message}</p>
                   )}
-                  <p className="w-[150px] md:w-[250px] truncate">{p.message}</p>
-                </div>
-
-                <ButtonUI
-                  color="error"
-                  className="!min-w-fit"
-                  onClick={() => handleRemovePoint(p.message)}
-                >
-                  <ICONS.Remove className="size-4" />
-                </ButtonUI>
+                />
               </div>
-            ))}
-          </div>
+              <div className="!space-y-1 w-full sm:w-1/2">
+                <Controller
+                  control={control}
+                  name={`questions.${index}.text`}
+                  render={({ field }) => (
+                    <TextFieldUI {...field} label="جواب" />
+                  )}
+                />
+                <ErrorMessage
+                  errors={errors}
+                  name={`questions.${index}.text`}
+                  render={({ message }) => (
+                    <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+                  )}
+                />
+              </div>
+
+              <TooltipUI title="حذف">
+                <ButtonUI
+                  disabled={isPending}
+                  color="error"
+                  onClick={() => onDelete(item.question)}
+                  className="sm:!mr-auto !min-w-fit !min-h-[39px] size-fit"
+                >
+                  <ICONS.Remove className="size-5" />
+                </ButtonUI>
+              </TooltipUI>
+            </div>
+          ))}
         </div>
 
         <div className="flex flex-1 justify-center items-center gap-2 mt-7">
-          <ButtonUI
+          <SubmitButtons
             loading={isPending}
-            type="submit"
-            color="primary"
-            className="!text-base !px-7 !py-1"
-            onClick={handleSubmit(onSubmit)}
-          >
-            ثبت
-          </ButtonUI>
-          <ButtonUI
             disabled={isPending}
-            color="error"
-            onClick={handleClose}
-            className="!text-base !px-7 !py-1"
-          >
-            لغو
-          </ButtonUI>
+            onCancel={handleClose}
+          />
         </div>
       </form>
     </DialogUI>
   );
 };
-export default AddQA;

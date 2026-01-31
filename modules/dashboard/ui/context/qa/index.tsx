@@ -8,7 +8,7 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ICtxValue } from "./models";
 import { IGetQAResponse } from "@/modules/dashboard/services/models/IGetQAResponse";
 
-const QAContext = createContext<ICtxValue | null>(null);
+const QACtx = createContext<ICtxValue | null>(null);
 
 const QAProvider = ({ children }: { children: React.ReactNode }) => {
   const workPlace = useAppCookieStore((s) => s.workPlace);
@@ -31,11 +31,14 @@ const QAProvider = ({ children }: { children: React.ReactNode }) => {
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
+      setSelectedQA(null);
       setIsLoading(true);
+
+      if (reset) setTitle("");
 
       const { centerId } = workPlace;
       const data = await getQA({
-        Q: !!title ? title : undefined,
+        Q: !reset ? (!!title ? title : undefined) : undefined,
         CenterId: centerId,
         PageNumber: pageNumber,
         PageSize: 10,
@@ -51,7 +54,14 @@ const QAProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const value: ICtxValue = {
-    states: { isLoading, qaList, selectedQA, pageNumber, title, actions },
+    states: {
+      isLoading,
+      qaList,
+      selectedQA,
+      pageNumber,
+      title,
+      actions,
+    },
     actions: {
       setTitle,
       setPageNumber,
@@ -63,9 +73,9 @@ const QAProvider = ({ children }: { children: React.ReactNode }) => {
     },
   };
 
-  return <QAContext value={value}>{children}</QAContext>;
+  return <QACtx value={value}>{children}</QACtx>;
 };
 
-const useQACtx = () => useContext(QAContext)!;
+const useQACtx = () => useContext(QACtx)!;
 
 export { QAProvider, useQACtx };

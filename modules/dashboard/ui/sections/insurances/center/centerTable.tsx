@@ -5,7 +5,6 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 
 import { toggleCenterInsuranceStatus } from "@/modules/dashboard/services";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ToggleButton } from "@/common/ui/toggleButton";
@@ -37,38 +36,33 @@ export const CenterTable = () => {
     handlers: { getInsurancesList },
   } = useCenterInsurancesCtx();
 
-  const { onSubmit: handleToggle } = useAbortableCall(
-    async (id: number, { signal }) => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
-        );
-
-      const { centerId } = workPlace;
-      const res = await toggleCenterInsuranceStatus(
-        {
-          centerId,
-          insurancesId: id,
-        },
-        { signal }
+  const handleToggle = async (id: number, signal: AbortSignal) => {
+    if (
+      !workPlace ||
+      !workPlace.centerId ||
+      !userInfo ||
+      !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
+    )
+      return console.error(
+        "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
       );
-      if (!res) return;
 
-      const { message } = res;
+    const { centerId } = workPlace;
+    const res = await toggleCenterInsuranceStatus(
+      {
+        centerId,
+        insurancesId: id,
+      },
+      { signal }
+    );
+    if (!res) return;
 
-      return message;
-    },
-    (message) => {
-      if (typeof message === "string") toast.success(message);
+    const { message } = res;
 
-      getInsurancesList();
-    }
-  );
+    toast.success(message);
+
+    getInsurancesList();
+  };
 
   const handlePageChange = (pageNumber: number, pageSize: number) => {
     setPageNumber(pageNumber);
@@ -120,7 +114,7 @@ export const CenterTable = () => {
         <div className="flex justify-center">
           <ToggleButton
             currentStatus={v}
-            onToggle={async () => await handleToggle(r.id)}
+            onToggle={async (_, signal) => await handleToggle(r.id, signal)}
           />
         </div>
       ),

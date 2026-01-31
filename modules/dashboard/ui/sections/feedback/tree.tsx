@@ -7,7 +7,10 @@ import { TreeItem } from "@mui/x-tree-view/TreeItem";
 import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { deleteQA, toggleQAStatus } from "@/modules/dashboard/services";
+import {
+  deleteFeedback,
+  toggleFeedbackStatus,
+} from "@/modules/dashboard/services";
 
 import { useConfirm } from "@/common/ui/confirmUI";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
@@ -15,27 +18,27 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { ToggleButton } from "@/common/ui/toggleButton";
 
-import { useQACtx } from "../../context/qa";
+import { useFeedbackCtx } from "../../context/feedback";
 
 import { ICONS } from "@/constants/icons";
-import { IGetQAResponse } from "@/modules/dashboard/services/models/IGetQAResponse";
+import { IGetFeedBackResponse } from "@/modules/dashboard/services/models/IGetFeedBackResponse";
 
 export const Tree = () => {
   const {
-    states: { qaList, pageNumber },
-    handlers: { getQAList },
-  } = useQACtx();
+    states: { feedbackList, pageNumber },
+    handlers: { getFeedbackList },
+  } = useFeedbackCtx();
 
   useEffect(() => {
-    getQAList();
+    getFeedbackList();
   }, [pageNumber]);
 
-  if (!qaList) return null;
+  if (!feedbackList) return null;
 
   return (
     <Box sx={{ minHeight: 352, minWidth: 250 }}>
       <SimpleTreeView>
-        {qaList.list.map((item, index) => (
+        {feedbackList.list.map((item, index) => (
           <TreeItemRender key={index} item={item} />
         ))}
       </SimpleTreeView>
@@ -43,12 +46,16 @@ export const Tree = () => {
   );
 };
 
-const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
+const TreeItemRender = ({
+  item,
+}: {
+  item: IGetFeedBackResponse["list"][number];
+}) => {
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
-    actions: { setSelectedQA, setActions },
-    handlers: { getQAList },
-  } = useQACtx();
+    actions: { setSelectedFeedback, setActions },
+    handlers: { getFeedbackList },
+  } = useFeedbackCtx();
   const confirm = useConfirm();
 
   const { isPending: IsDeletingQuestion, onSubmit: onDeleteQuestion } =
@@ -63,10 +70,10 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
 
         const { centerId } = workPlace;
 
-        const res = await deleteQA(
+        const res = await deleteFeedback(
           {
             centerId,
-            questionAnswerId: id,
+            feedbackId: id,
           },
           { signal }
         );
@@ -78,7 +85,7 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
       },
       async (message) => {
         toast.success(message);
-        await getQAList();
+        await getFeedbackList();
       },
       (error) => console.log("ERROR_IN_SUBMITTING_DELETE_QA", error)
     );
@@ -93,10 +100,10 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
 
       const { centerId } = workPlace;
 
-      const res = await toggleQAStatus(
+      const res = await toggleFeedbackStatus(
         {
           centerId,
-          questionAnswerId: values.id,
+          feedbackId: values.id,
           status: values.status,
         },
         { signal }
@@ -109,7 +116,7 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
     },
     async (message) => {
       toast.success(message);
-      await getQAList();
+      await getFeedbackList();
     },
     (error) => console.log("ERROR_IN_SUBMITTING_DELETE_QA", error)
   );
@@ -144,7 +151,7 @@ const TreeItemRender = ({ item }: { item: IGetQAResponse["list"][number] }) => {
                   e.preventDefault();
                   e.stopPropagation();
 
-                  setSelectedQA(item);
+                  setSelectedFeedback(item);
                   setActions((prev) => ({
                     ...prev,
                     add: true,

@@ -106,6 +106,7 @@ import {
   Thermometer,
   Blocks,
   CircleCheckBig,
+  ChartColumnDecreasing as Poll,
 } from "lucide-react";
 
 export const ICONS = {
@@ -215,5 +216,6 @@ export const ICONS = {
   ElectronicRecord: FileArchive,
   Disease: Thermometer,
   Customization: Blocks,
-  CircleCheck:CircleCheckBig
+  CircleCheck: CircleCheckBig,
+  Poll,
 };

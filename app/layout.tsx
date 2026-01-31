@@ -28,11 +28,11 @@ export default function RootLayout({
           id="ckeditor-basepath"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `window.CKEDITOR_BASEPATH = '/ckeditor/';`,
+            __html: `window.CKEDITOR_BASEPATH = '/ckEditor/';`,
           }}
         />
 
-        <Script src="/ckeditor/ckeditor.js" strategy="beforeInteractive" />
+        <Script src="/ckEditor/ckeditor.js" strategy="beforeInteractive" />
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <CacheProvider>
             <AppCookieStoreProvider>

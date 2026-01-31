@@ -1,26 +1,76 @@
 "use client";
 
-import { useState } from "react";
 import toast from "react-hot-toast";
 
 import { cn } from "@/lib/cn";
+import { AccessControl } from "@/lib/accessControl";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { deleteQA } from "@/modules/dashboard/services";
 
+import { useConfirm } from "@/common/ui/confirmUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { useQACtx } from "../../context/qa";
-import AddQA from "./addQA";
+import { AddQA } from "./addQA";
 
 import { ICONS } from "@/constants/icons";
+import { User } from "@/constants/enums";
 
 export const Actions = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
-    states: { isLoading, actions },
+    states: { isLoading, actions, selectedQA },
     actions: { setSelectedQA, setActions },
     handlers: { getQAList },
   } = useQACtx();
+  const confirm = useConfirm();
+
+  const { isPending: isDeleting, onSubmit: onDelete } = useAbortableCall(
+    async (id: number, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!workPlace || !workPlace.centerId) return null;
+
+      const { centerId } = workPlace;
+
+      const res = await deleteQA(
+        {
+          centerId,
+          centerQuestionAnwsersId: id,
+        },
+        {
+          signal,
+        }
+      );
+      if (!res) return null;
+
+      return res.message;
+    },
+    async (message) => {
+      if (message) toast.success(message);
+
+      await getQAList();
+    }
+  );
+
+  const handleRemove = async () => {
+    if (!selectedQA) return;
+
+    await confirm({
+      description: "آیا از حذف این پرسش و پاسخ مطمئنید؟",
+    }).then(() => onDelete(selectedQA.id));
+  };
 
   const actionButtons = [
     {
@@ -36,17 +86,33 @@ export const Actions = () => {
         }
         setActions((prev) => ({ ...prev, add: true }));
       },
-      disabled: isLoading,
+      disabled: isLoading || isDeleting,
+    },
+    {
+      label: "حذف",
+      icon: (
+        <ICONS.Remove
+          className={cn(
+            "size-5",
+            selectedQA && !(isLoading || isDeleting) && "text-rose-600 "
+          )}
+        />
+      ),
+      onClick: handleRemove,
+      disabled: !selectedQA || isLoading || isDeleting,
     },
     {
       label: "بازنشانی",
       icon: (
         <ICONS.Refresh
-          className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
+          className={cn(
+            "size-5",
+            isLoading || isDeleting ? "animate-spin" : "text-sky-600 "
+          )}
         />
       ),
       onClick: () => getQAList(true),
-      disabled: isLoading,
+      disabled: isLoading || isDeleting,
     },
   ];
 

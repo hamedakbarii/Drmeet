@@ -1,14 +1,7 @@
 export interface ICreateQABody {
   centerId: number;
-  questionAnswer: {
-    parentId?: number;
+  centerQuestionAnwsers: {
     text: string;
-    type: string;
-    positivePoints: {
-      message: string;
-    }[];
-    negativePoints: {
-      message: string;
-    }[];
+    question: string;
   }[];
 }

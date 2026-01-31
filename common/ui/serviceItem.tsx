@@ -334,7 +334,7 @@ export const ServiceItem = ({
         color={color}
         onReserveTime={handleReserve}
         otherAppointment={
-          userInfo?.userRoles.includes(User.Patient) &&
+          (!userInfo || userInfo.userRoles.includes(User.Patient)) &&
           service.doctorServiceType === DoctorServiceType.InPerson
         }
         reserveAppoitmentLabel={

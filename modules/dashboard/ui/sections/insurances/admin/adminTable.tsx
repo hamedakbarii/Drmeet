@@ -53,29 +53,24 @@ export const AdminTable = (props: AdminTableProps) => {
 
   const haveSelect = props.haveSelect === true;
 
-  const { onSubmit: handleToggle } = useAbortableCall(
-    async (id: number, { signal }) => {
-      if (
-        !userInfo ||
-        !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
-        );
+  const handleToggle = async (id: number, signal: AbortSignal) => {
+    if (
+      !userInfo ||
+      !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
+    )
+      return console.error(
+        "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
+      );
 
-      const res = await toggleInsuranceStatus(id, { signal });
-      if (!res) return;
+    const res = await toggleInsuranceStatus(id, { signal });
+    if (!res) return;
 
-      const { message } = res;
+    const { message } = res;
 
-      return message;
-    },
-    (message) => {
-      if (typeof message === "string") toast.success(message);
+    toast.success(message);
 
-      getInsurancesList({});
-    }
-  );
+    getInsurancesList({});
+  };
 
   const handleSelect = (id: number, checked: boolean) => {
     if (!haveSelect) return;
@@ -223,7 +218,7 @@ export const AdminTable = (props: AdminTableProps) => {
         <div className="flex justify-center">
           <ToggleButton
             currentStatus={v}
-            onToggle={async () => await handleToggle(r.id)}
+            onToggle={async (_, signal) => await handleToggle(r.id, signal)}
           />
         </div>
       ),

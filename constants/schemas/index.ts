@@ -870,12 +870,12 @@ const WorkPlaceSchema = z.object({
     .nullable(),
 });
 
-const AddQASchema = z.object({
+const AddFeedbackSchema = z.object({
   text: z
     .string({
-      message: "مرکز مورد نظر را انتخاب کنید",
+      message: "متن مورد نظر را وارد کنید",
     })
-    .min(1, "مرکز مورد نظر را انتخاب کنید"),
+    .min(1, "متن مورد نظر را وارد کنید"),
   type: z
     .string({
       message: "مرکز مورد نظر را انتخاب کنید",
@@ -1190,6 +1190,25 @@ const AdminSettingsSchema = z.object({
   }),
 });
 
+const AddQASchema = z.object({
+  questions: z
+    .array(
+      z.object({
+        question: z
+          .string({
+            message: "سوال را وارد کنید",
+          })
+          .min(1, "سوال را وارد کنید"),
+        text: z
+          .string({
+            message: "متن مورد نظر را وارد کنید",
+          })
+          .min(1, "متن مورد نظر را وارد کنید"),
+      })
+    )
+    .min(1, "حداقل یک پرسش و پاسخ الزامیست"),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1225,7 +1244,7 @@ export {
   WorkPlaceSchema,
   AddConsultationSchema,
   CreateBlogCommentSchema,
-  AddQASchema,
+  AddFeedbackSchema,
   AddMedicalFileSchema,
   LocationSchema,
   AddLayoutItemSchema,
@@ -1238,4 +1257,5 @@ export {
   OtpAuthRegisterSchema,
   AdminSettingsSchema,
   AddDoctorServiceSchema,
+  AddQASchema,
 };

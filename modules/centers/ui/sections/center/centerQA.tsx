@@ -23,10 +23,6 @@ interface CenterQAProps {
   centerId: number;
 }
 
-interface QAItemProps {
-  item: IGetQAResponse["list"][number]["children"];
-}
-
 const PAGE_SIZE = 10;
 
 export const CenterQA = ({ centerId }: CenterQAProps) => {
@@ -74,24 +70,15 @@ export const CenterQA = ({ centerId }: CenterQAProps) => {
         qaList?.list.map((qa) => (
           <Accordion key={qa.id} className="!shadow-sm !border-none">
             <AccordionSummary expandIcon={<ICONS.ChevronDown />}>
-              <Typography component="span">{`${qa.text} (${qa.type})`}</Typography>
+              <Typography component="span" className="font-semibold">
+                {qa.question}
+              </Typography>
             </AccordionSummary>
             <AccordionDetails className="space-y-3">
-              <div className="space-y-2">
-                {qa.positivePoints.map((p) => (
-                  <div key={p.id} className="flex items-center gap-2">
-                    <ICONS.Plus className="size-5 text-green-600" />
-                    <p>{p.message}</p>
-                  </div>
-                ))}
-                {qa.negativePoints.map((p) => (
-                  <div key={p.id} className="flex items-center gap-2">
-                    <ICONS.Minus className="size-5 text-rose-600" />
-                    <p>{p.message}</p>
-                  </div>
-                ))}
+              <div className="flex items-center gap-2">
+                <ICONS.Minus className="size-4 text-gray-500" />
+                <p className="text-gray-600 text-sm">{qa.text}</p>
               </div>
-              <QAItem item={qa.children} />
             </AccordionDetails>
           </Accordion>
         ))
@@ -104,37 +91,6 @@ export const CenterQA = ({ centerId }: CenterQAProps) => {
       />
     </div>
   );
-};
-
-const QAItem = ({ item }: QAItemProps) => {
-  if (!item) return null;
-  return item.map((qa) => (
-    <Accordion key={qa.id} className="!shadow-sm !border-none">
-      <AccordionSummary
-        expandIcon={<ICONS.ChevronDown />}
-        className="!border-none"
-      >
-        <Typography component="span">{`${qa.text} (${qa.type})`}</Typography>
-      </AccordionSummary>
-      <AccordionDetails className="!border-none">
-        <div className="space-y-2">
-          {qa.positivePoints.map((p) => (
-            <div key={p.id} className="flex items-center gap-2">
-              <ICONS.Plus className="size-5 text-green-600" />
-              <p>{p.message}</p>
-            </div>
-          ))}
-          {qa.negativePoints.map((p) => (
-            <div key={p.id} className="flex items-center gap-2">
-              <ICONS.Minus className="size-5 text-rose-600" />
-              <p>{p.message}</p>
-            </div>
-          ))}
-        </div>
-        <QAItem item={qa.children} />
-      </AccordionDetails>
-    </Accordion>
-  ));
 };
 
 const QASkeleton = () => (

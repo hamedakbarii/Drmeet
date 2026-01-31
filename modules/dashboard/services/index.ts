@@ -84,11 +84,9 @@ import { IGetCenterGeneralInfosResponse } from "./models/IGetCenterGeneralInfosR
 import { IEditCenterDepartmentNameBody } from "./models/IEditCenterDepartmentNameBody";
 import { IGetDoctorVisitInfoParams } from "./models/IGetDoctorVisitInfoParams";
 import { IGetDoctorVisitInfoResponse } from "./models/IGetDoctorVisitInfoResponse";
-import { IGetQAParams } from "./models/IGetQAParams";
-import { IGetQAResponse } from "./models/IGetQAResponse";
-import { IDeleteQABody } from "./models/IDeleteQABody";
-import { ICreateQABody } from "./models/ICreateQABody";
-import { IToggleQAStatusBody } from "./models/IToggleQAStatusBody";
+import { IDeleteFeedbackBody } from "./models/IDeleteFeedbackBody";
+import { ICreateFeedbackBody } from "./models/ICreateFeedbackBody";
+import { IToggleFeedbackStatusBody } from "./models/IToggleFeedbackStatusBody";
 import { IGetDoctorConsultationsResponse } from "./models/IGetDoctorConsultationsResponse";
 import { IGetDoctorConsultationsParams } from "./models/IGetDoctorConsultationsParams";
 import { IGetDoctorConsultationsByIdResponse } from "./models/IGetDoctorConsultationsByIdResponse";
@@ -120,6 +118,13 @@ import { IEditCenterSettingsBody } from "./models/IEditCenterSettingsBody";
 import { IEditAppSettingBody } from "./models/IEditAppSettingBody";
 import { IGetCenterAppointmentsParams } from "./models/IGetCenterAppointmentsParams";
 import { IGetCenterAppointmentsResponse } from "./models/IGetCenterAppointmentsResponse";
+import { IGetFeedBackParams } from "./models/IGetFeedBackParams";
+import { IGetFeedBackResponse } from "./models/IGetFeedBackResponse";
+import { IDeleteQABody } from "./models/IDeleteQABody";
+import { IToggleQAStatusBody } from "./models/IToggleQAStatusBody";
+import { ICreateQABody } from "./models/ICreateQABody";
+import { IGetQAParams } from "./models/IGetQAParams";
+import { IGetQAResponse } from "./models/IGetQAResponse";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -1982,13 +1987,104 @@ const toggleBlogCommentStatus = async (
   }
 };
 
+const getFeedBack = async (
+  params: IGetFeedBackParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetFeedBackResponse>>(
+      "Center/Feedback/GetFeedback",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_FEEDBACK", error);
+  }
+};
+
+const createFeedback = async (
+  body: ICreateFeedbackBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Feedback/CreateFeedbackCenter",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_FEEDBACK", error);
+  }
+};
+
+const toggleFeedbackStatus = async (
+  body: IToggleFeedbackStatusBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Feedback/UpdateStatusFeedback",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_TOGGLING_FEEDBACK_STATUS", error);
+  }
+};
+
+const deleteFeedback = async (
+  body: IDeleteFeedbackBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Feedback/DeleteFeedback",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_FEEDBACK", error);
+  }
+};
+
 const getQA = async (
   params: IGetQAParams,
   config?: AxiosRequestConfig<any>
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetQAResponse>>(
-      "Center/QuestionAnswer/GetCenterQuestionAnswer",
+      "Center/CenterQuestionAnwsers/GetAll",
       {
         ...config,
         params,
@@ -2010,7 +2106,7 @@ const createQA = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "Center/QuestionAnswer/CreateQuestionAnswerCenter",
+      "Center/CenterQuestionAnwsers/Create",
       body,
       {
         ...config,
@@ -2033,7 +2129,7 @@ const toggleQAStatus = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "Center/QuestionAnswer/UpdateStatusCenterQuestionAnswer",
+      "Center/CenterQuestionAnwsers/UpdateStatus",
       body,
       {
         ...config,
@@ -2046,7 +2142,7 @@ const toggleQAStatus = async (
 
     return res.data;
   } catch (error) {
-    console.log("ERROR_IN_DELETING_QA", error);
+    console.log("ERROR_IN_TOGGLING_QA_STATUS", error);
   }
 };
 
@@ -2056,7 +2152,7 @@ const deleteQA = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "Center/QuestionAnswer/DeleteCenterQuestionAnswer",
+      "Center/CenterQuestionAnwsers/Delete",
       body,
       {
         ...config,
@@ -2497,10 +2593,10 @@ export {
   deleteDoctorConsultation,
   toggleDoctorConsulation,
   toggleBlogCommentStatus,
-  getQA,
-  createQA,
-  toggleQAStatus,
-  deleteQA,
+  getFeedBack,
+  createFeedback,
+  toggleFeedbackStatus,
+  deleteFeedback,
   createMedicalFile,
   deleteMedicalFile,
   getPatientDiseases,
@@ -2515,4 +2611,8 @@ export {
   editCenterSettings,
   editAppSetting,
   getCenterAppointments,
+  getQA,
+  createQA,
+  toggleQAStatus,
+  deleteQA,
 };

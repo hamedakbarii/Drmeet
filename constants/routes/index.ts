@@ -162,6 +162,11 @@ class Authorization implements IAuthorization {
             label: "سوالات متداول",
             icon: ICONS.QuestionMark,
           },
+          {
+            href: "/dashboard/feedback",
+            label: "نظر سنجی",
+            icon: ICONS.Poll,
+          },
           // TODO: Uncomment when it's done
           // {
           //   href: "/dashboard/customization",
@@ -260,6 +265,7 @@ class Authorization implements IAuthorization {
           "/dashboard/customization/*",
           "/dashboard/sliders/*",
           "/dashboard/qa/*",
+          "/dashboard/feedback/*",
         ];
 
         privateRoutes.push(...centerRoutes);

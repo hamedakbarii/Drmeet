@@ -69,7 +69,7 @@ export default function RichTextEditor({
     font_names:
       "B Nazanin;B Zar;B Lotus;B Titr;B Jadid;B Traffic;Mitra;Bodoni;Times New Roman;Tahoma;Arial",
 
-    contentsCss: ["/ckeditor/fonts.css"],
+    contentsCss: ["/ckEditor/fonts.css"],
 
     fontSize_sizes: "12/12px;14/14px;16/16px;18/18px;24/24px;36/36px",
 
@@ -145,7 +145,7 @@ export default function RichTextEditor({
       )}
 
       <CKEditor
-        editorUrl="/ckeditor/ckeditor.js"
+        editorUrl="/ckEditor/ckeditor.js"
         disabled={disabled}
         initData={value}
         config={editorConfiguration}

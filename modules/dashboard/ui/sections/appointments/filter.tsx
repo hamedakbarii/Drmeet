@@ -50,7 +50,7 @@ export const Filter = () => {
     const data = await getDoctorsSelectList(
       {
         Q: params.searchedValue,
-        PatientId: userInfo.user.personalInfo.customId,
+        CenterId: userInfo.user.personalInfo.customId,
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
@@ -88,7 +88,7 @@ export const Filter = () => {
     if (!data) return;
 
     const newOptions = data.list.map((d) => ({
-      label: `${d.firstName} ${d.lastName}`,
+      label: d.name,
       value: d.id,
       picture: d.picture?.startsWith("/") ? d.picture : null,
     }));
@@ -110,7 +110,7 @@ export const Filter = () => {
   return (
     <form
       onSubmit={handleSearch}
-      className="w-full flex flex-wrap md:flex-nowrap items-start gap-2 md:max-w-full lg:max-w-5/6 2xl:max-w-1/2"
+      className="w-full flex flex-wrap md:flex-nowrap items-start gap-2 md:max-w-full lg:max-w-2/3"
     >
       <AutocompleteCustom
         fullWidth
@@ -120,6 +120,7 @@ export const Filter = () => {
         selectOption={appointmentTypeOptions}
         value={appointmentType}
         onChange={(o) => setAppointmentType(o ? o : appointmentTypeOptions[0])}
+        className="!max-w-[160px]"
       />
       <DatePickerUI
         disabled={isLoading}

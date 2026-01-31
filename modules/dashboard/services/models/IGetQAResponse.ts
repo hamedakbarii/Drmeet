@@ -8,17 +8,8 @@ export interface IGetQAResponse {
 interface IList {
   id: number;
   centerId: number;
-  parentId: number;
   text: string;
-  type: string;
+  question: string;
   status: boolean;
-  positivePoints: IPoint[];
-  negativePoints: IPoint[];
   createDate: string;
-  children: IList[] | null;
-}
-
-interface IPoint {
-  id: number;
-  message: string;
 }

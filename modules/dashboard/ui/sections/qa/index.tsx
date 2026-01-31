@@ -1,6 +1,6 @@
 import { Actions } from "./actions";
 import { Filter } from "./filter";
-import { Tree } from "./tree";
+import { Table } from "./table";
 
 export const QASection = () => {
   return (
@@ -9,7 +9,7 @@ export const QASection = () => {
         <Actions />
         <Filter />
       </div>
-      <Tree />
+      <Table />
     </section>
   );
 };
