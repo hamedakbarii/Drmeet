@@ -15,13 +15,10 @@ import { numberCheck } from "@/lib/numberCheck";
 
 import { TextFieldUI } from "../textFieldUI";
 import { SubmitButtons } from "../submitButtons";
-import { TooltipUI } from "../tooltipUI";
-import { ButtonUI } from "../buttonUI";
 
 import { OtpAuthRegisterSchema } from "@/constants/schemas";
 import { Steps } from ".";
 import { IGetUserDetailResponse } from "@/common/services/models/IGetUserDetailResponse";
-import { ICONS } from "@/constants/icons";
 
 interface OtpAuthRegisterProps {
   nationalCode: string;
@@ -127,21 +124,9 @@ export const OtpAuthRegister = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-3 pt-2">
-      <div className="relative w-full p-2 pl-14">
-        <p className="text-lg font-semibold w-full text-center">
-          اطلاعات خود را وارد کنید
-        </p>
-
-        <TooltipUI title="برگشت">
-          <ButtonUI
-            color="inherit"
-            className="!absolute !left-0 !top-1/2 !-translate-y-1/2 !min-w-fit  !shadow-none !border-none"
-            onClick={handleBack}
-          >
-            <ICONS.ArrowLeft className="size-5" />
-          </ButtonUI>
-        </TooltipUI>
-      </div>
+      <p className="text-lg font-semibold w-full text-center">
+        اطلاعات خود را وارد کنید
+      </p>
 
       <div className="!space-y-1">
         <Controller
@@ -191,9 +176,15 @@ export const OtpAuthRegister = ({
           render={({ field }) => (
             <TextFieldUI
               {...field}
-              disabled={isPending || isLoadingUserData}
+              disabled
               label="کد ملی"
               onChange={(v) => numberCheck(v, field.onChange)}
+              slotProps={{
+                htmlInput: {
+                  minLength: 10,
+                  maxLength: 12,
+                },
+              }}
             />
           )}
         />
@@ -210,7 +201,17 @@ export const OtpAuthRegister = ({
           control={control}
           name="phoneNumber"
           render={({ field }) => (
-            <TextFieldUI {...field} disabled label="شماره همراه" />
+            <TextFieldUI
+              {...field}
+              label="شماره همراه"
+              onChange={(v) => numberCheck(v, field.onChange)}
+              slotProps={{
+                htmlInput: {
+                  minLength: 11,
+                  maxLength: 11,
+                },
+              }}
+            />
           )}
         />
         <ErrorMessage
@@ -230,6 +231,12 @@ export const OtpAuthRegister = ({
               {...field}
               disabled={isPending || isLoadingUserData}
               label="کد تائید"
+              slotProps={{
+                htmlInput: {
+                  minLength: 4,
+                  maxLength: 4,
+                },
+              }}
             />
           )}
         />
@@ -248,7 +255,7 @@ export const OtpAuthRegister = ({
           disabled={isPending || isLoadingUserData}
           submitLabel="ثبت"
           cancelLabel="برگشت"
-          onCancel={handleClose}
+          onCancel={handleBack}
         />
       </div>
     </form>

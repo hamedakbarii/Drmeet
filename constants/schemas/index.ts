@@ -979,6 +979,7 @@ const CreateBlogCommentSchema = z.object({
 });
 
 const AddMedicalFileSchema = z.object({
+  galleyImageType: z.number().min(1, "نوع تصویر را انتخاب کنید"),
   file: z
     .instanceof(File, {
       message: "تصویر الزامیست",
@@ -1130,8 +1131,13 @@ const OtpAuthRegisterSchema = z.object({
     .string({
       message: "کد ملی الزامیست",
     })
-    .min(1, "کد ملی الزامیست")
-    .max(10, `کد ملی باید ${(10).toLocaleString("fa-IR")} رقمی باشد`),
+    .min(
+      10,
+      `کد ملی باید ${(10).toLocaleString("fa-IR")} یا ${(12).toLocaleString(
+        "fa-IR"
+      )} رقمی باشد`
+    )
+    .max(12, `کد ملی تباید بیشتر از ${(12).toLocaleString("fa-IR")} رقم باشد`),
   phoneNumber: z
     .string({
       message: "تلفن همراه را وارد کنید",

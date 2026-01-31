@@ -11,6 +11,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { DoctorItem } from "../components/doctorItem";
 
 import { ICONS } from "@/constants/icons";
+import { OrderByType } from "@/constants/enums";
 
 interface PatientDashboardViewProps {
   name?: string;
@@ -23,6 +24,7 @@ export const PatientDashboardView = async ({
 }: PatientDashboardViewProps) => {
   const data = await getDoctors({
     Name: name,
+    OrderByType: OrderByType.Random,
     PageNumber: +(pageNumber || 1),
     PageSize: 15,
   });

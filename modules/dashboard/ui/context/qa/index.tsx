@@ -40,7 +40,7 @@ const QAProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await getQA({
         Q: !reset ? (!!title ? title : undefined) : undefined,
         CenterId: centerId,
-        PageNumber: pageNumber,
+        PageNumber: !reset ? pageNumber : 1,
         PageSize: 10,
       });
       if (!data) return;

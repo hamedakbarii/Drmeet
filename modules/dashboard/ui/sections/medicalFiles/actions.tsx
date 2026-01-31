@@ -3,7 +3,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { deleteExpertise, deleteMedicalFile } from "../../../services";
+import { deleteMedicalFile } from "../../../services";
 import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -33,7 +33,7 @@ export const Actions = () => {
     if (!selectedRecord) return;
 
     await confirm({
-      description: "آیا از حذف این تخصص مطمئنید؟",
+      description: "آیا از حذف این سند مطمئنید؟",
     }).then(async () => {
       const res = await deleteMedicalFile({
         MedicalFileId: selectedRecord.id,
@@ -56,22 +56,6 @@ export const Actions = () => {
       onClick: () => setActions((prev) => ({ ...prev, add: true })),
       disabled: isLoading,
     },
-    // {
-    //   label: "ویرایش",
-    //   icon: (
-    //     <ICONS.Edit
-    //       className={cn(
-    //         "size-5",
-    //         selectedRecord && !isLoading && "text-sky-600"
-    //       )}
-    //     />
-    //   ),
-    //   onClick: () => {
-    //     setActions((prev) => ({ ...prev, edit: true }));
-    //     // getExpertise();
-    //   },
-    //   disabled: !selectedRecord || isLoading,
-    // },
     {
       label: "حذف",
       icon: (

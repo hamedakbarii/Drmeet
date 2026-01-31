@@ -176,11 +176,14 @@ const getDoctorSliders = async (params: IGetDoctorSlidersParams) => {
   }
 };
 
-const getCenterTypes = async (params: IGetCenterTypeParams) => {
+const getCenterTypes = async (
+  params: IGetCenterTypeParams,
+  config?: AxiosRequestConfig<any>
+) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterTypesResponse>>(
       "CenterTypes/GetCenterTypes",
-      { params }
+      { ...config, params }
     );
     if (!res || !res.data) return;
 

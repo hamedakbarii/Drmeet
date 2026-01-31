@@ -50,6 +50,11 @@ class Authorization implements IAuthorization {
             icon: ICONS.House,
           },
           {
+            href: "/dashboard/centers",
+            label: "مراکز",
+            icon: ICONS.Hospital,
+          },
+          {
             href: "/dashboard/available-services",
             label: "خدمات",
             icon: ICONS.Services,
@@ -248,6 +253,7 @@ class Authorization implements IAuthorization {
           "/dashboard/provinces/*",
           "/dashboard/cities/*",
           "/dashboard/customization/*",
+          "/dashboard/centers/*",
         ];
         privateRoutes.push(...adminRoutes);
         break;

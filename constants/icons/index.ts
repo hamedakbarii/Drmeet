@@ -107,6 +107,7 @@ import {
   Blocks,
   CircleCheckBig,
   ChartColumnDecreasing as Poll,
+  Repeat,
 } from "lucide-react";
 
 export const ICONS = {
@@ -218,4 +219,5 @@ export const ICONS = {
   Customization: Blocks,
   CircleCheck: CircleCheckBig,
   Poll,
+  ChangeStatus: Repeat,
 };

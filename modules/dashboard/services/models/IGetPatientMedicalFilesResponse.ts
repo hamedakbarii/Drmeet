@@ -12,4 +12,6 @@ type IList = {
   fileExtension: FileExtention;
   centerId: number;
   createDate: Date;
+  centerName: string;
+  galleyImageTypeName: string | null;
 };

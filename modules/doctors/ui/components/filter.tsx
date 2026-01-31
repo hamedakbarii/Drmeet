@@ -21,6 +21,7 @@ interface FilterProps {
 
 const OrderByTypeOptions = Object.entries(OrderByType)
   .filter(([, value]) => typeof value === "number")
+  .slice(0, 3)
   .map(([, value]) => ({
     label: OrderByTypeLabel[value as OrderByType],
     value: value as OrderByType,

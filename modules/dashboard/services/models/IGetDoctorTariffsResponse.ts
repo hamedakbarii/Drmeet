@@ -12,5 +12,6 @@ type IList = {
   serviceName: string;
   percentagePayment: number;
   doctorServiceType: DoctorServiceType;
+  isAvailable: boolean;
   price: number;
 };

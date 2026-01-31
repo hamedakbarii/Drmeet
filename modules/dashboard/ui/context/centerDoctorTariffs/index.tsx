@@ -11,10 +11,16 @@ import { AccessControl } from "@/lib/accessControl";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { User } from "@/constants/enums";
+import {
+  DoctorServiceType,
+  IDoctorServiceTypeLabel,
+  Status,
+  User,
+} from "@/constants/enums";
 import { ICtxValue } from "./models";
 import { IGetDoctorTariffsResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsResponse";
 import { IGetDoctorTariffsByIdResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsByIdResponse";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 const CenterDoctorTariffsCtx = createContext<ICtxValue | null>(null);
 
@@ -36,6 +42,15 @@ const CenterDoctorTariffsProvider = ({
     IGetDoctorTariffsResponse["list"][number] | null
   >(null);
   const [pageNumber, setPageNumber] = useState(1);
+  const [doctorServiceType, setDoctorServiceType] =
+    useState<ICustomAutoCompleteOptions<
+      IDoctorServiceTypeLabel,
+      DoctorServiceType
+    > | null>(null);
+  const [isAvailable, setIsAvailable] = useState<ICustomAutoCompleteOptions<
+    string,
+    Status
+  > | null>(null);
 
   const getTariffs = async () => {
     try {
@@ -55,6 +70,8 @@ const CenterDoctorTariffsProvider = ({
       const data = await getDoctorTariffs({
         DoctorId: +params.doctorId,
         CenterId: userInfo.user.personalInfo.customId,
+        ServiceType: doctorServiceType ? doctorServiceType.value : undefined,
+        IsAvailable: isAvailable ? Boolean(isAvailable.value) : undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -102,12 +119,16 @@ const CenterDoctorTariffsProvider = ({
       tariffsList,
       tariff,
       selectedTariff,
+      doctorServiceType,
+      isAvailable,
     },
     actions: {
       setIsLoading,
       setPageNumber,
       setSelectedTariff,
       setTariff,
+      setDoctorServiceType,
+      setIsAvailable,
     },
     handlers: {
       getTariffs,

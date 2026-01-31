@@ -33,13 +33,15 @@ const FeedbackProvider = ({ children }: { children: React.ReactNode }) => {
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
         );
 
+      if (reset) setTitle("");
+
       setIsLoading(true);
 
       const { centerId } = workPlace;
       const data = await getFeedBack({
-        Q: !!title ? title : undefined,
+        Q: !reset ? (!!title ? title : undefined) : undefined,
         CenterId: centerId,
-        PageNumber: pageNumber,
+        PageNumber: !reset ? pageNumber : 1,
         PageSize: 10,
       });
       if (!data) return;

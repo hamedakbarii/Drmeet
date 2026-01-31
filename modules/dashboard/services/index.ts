@@ -125,6 +125,9 @@ import { IToggleQAStatusBody } from "./models/IToggleQAStatusBody";
 import { ICreateQABody } from "./models/ICreateQABody";
 import { IGetQAParams } from "./models/IGetQAParams";
 import { IGetQAResponse } from "./models/IGetQAResponse";
+import { IGetToggleCenterStatusBody } from "./models/IGetToggleCenterStatusBody";
+import { IToggleDoctorTariffBody } from "./models/IToggleDoctorTariffBody";
+import { IGetGalleryImageTypesResponse } from "./models/IGetGalleryImageTypesResponse";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -202,8 +205,11 @@ const getPatientMedicalFiles = async (
       },
       params,
     });
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+
+    return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_PATIENT_MEDICAL_FILES", error);
   }
@@ -2198,7 +2204,7 @@ const deleteMedicalFile = async (
 ) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
-      "patient/CreateMedicalFile",
+      "patient/DeleteMedicalFile",
       {
         ...config,
         params,
@@ -2211,7 +2217,7 @@ const deleteMedicalFile = async (
 
     return res.data;
   } catch (error) {
-    console.log("ERROR_IN_CREATING_MEDICAL_FILE", error);
+    console.log("ERROR_IN_DELETING_MEDICAL_FILE", error);
   }
 };
 
@@ -2506,6 +2512,68 @@ const getCenterAppointments = async (
   }
 };
 
+const toggleCenterStatus = async (
+  body: IGetToggleCenterStatusBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/ToggleCenterStatus",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_APPOINTMENTS", error);
+  }
+};
+
+const toggleDoctorTraiff = async (
+  body: IToggleDoctorTariffBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "DoctorTariffs/ToggleDoctorTariff",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.error("ERROR_IN_TOGGLE_DOCTOR_TARIFF", error);
+  }
+};
+
+const getGalleryImageTypes = async (config?: AxiosRequestConfig<any>) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetGalleryImageTypesResponse[]>
+    >("Gallery/GetGalleryImageTypes", config);
+    if (!res) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_GALLERY_IMAGE_TYPES", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -2615,4 +2683,7 @@ export {
   createQA,
   toggleQAStatus,
   deleteQA,
+  toggleCenterStatus,
+  toggleDoctorTraiff,
+  getGalleryImageTypes,
 };

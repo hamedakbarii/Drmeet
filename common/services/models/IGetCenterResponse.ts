@@ -1,3 +1,4 @@
+import { CenterStatus } from "@/constants/enums";
 import { IPagination } from "@/constants/types";
 
 export interface IGetCenterResponse {
@@ -11,4 +12,5 @@ type IList = {
   defaultDoctorId: number | null;
   mainPicture: string;
   address: string;
+  centerStatus: CenterStatus;
 };

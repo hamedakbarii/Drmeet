@@ -1,11 +1,14 @@
 enum CenterStatus {
-  Active = 1,
+  Unknown = 0,
+  Active,
   Disable,
+  Banned,
 }
-
 const CenterStatusLabel = {
+  [CenterStatus.Unknown]: "نامشخص",
   [CenterStatus.Active]: "فعال",
   [CenterStatus.Disable]: "غیر فعال",
+  [CenterStatus.Banned]: "ممنوعه",
 } as const;
 
 type ICenterStatusLabel = (typeof CenterStatusLabel)[CenterStatus];

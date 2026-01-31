@@ -1,0 +1,161 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import toast from "react-hot-toast";
+
+import { toggleCenterStatus } from "@/modules/dashboard/services";
+import { AccessControl } from "@/lib/accessControl";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+
+import MuiTable from "@/common/ui/table/muiTable";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { PopoverCol } from "@/common/ui/popoverCol";
+import { ButtonUI } from "@/common/ui/buttonUI";
+
+import { ChangeStatusModal } from "./changeStatusModal";
+import { useCentersCtx } from "../../context/centers";
+
+import { IColumn } from "@/common/ui/table/muiTable";
+import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
+import { CenterStatus, CenterStatusLabel, User } from "@/constants/enums";
+import { ICONS } from "@/constants/icons";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+
+export const Table = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const {
+    states: { isLoading, centersList, pageNumber, selectedCenter },
+    actions: { setPageNumber, setSelectedCenter },
+    handlers: { getCentersList },
+  } = useCentersCtx();
+
+  const [showChangeStatusModal, setShowChangeStatusModal] = useState(false);
+
+  const { isPending, onSubmit: onToggle } = useAbortableCall(
+    async (values: { centerId: number; status: CenterStatus }, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Admin],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return;
+      }
+
+      const res = await toggleCenterStatus(
+        {
+          centerId: values.centerId,
+          status: values.status,
+        },
+        {
+          signal,
+        }
+      );
+      if (!res) return;
+
+      return res.message;
+    },
+    (message) => {
+      if (message) toast.success(message);
+
+      setShowChangeStatusModal(false);
+      getCentersList({});
+    }
+  );
+
+  useEffect(() => {
+    getCentersList({});
+  }, [pageNumber]);
+
+  const columns: IColumn<IGetCenterResponse["list"][number]>[] = [
+    {
+      title: "تصویر",
+      key: "mainPicture",
+      dataIndex: "mainPicture",
+      width: 70,
+      render: (v: string | null, row) => (
+        <div className="flex justify-center">
+          {v ? (
+            <div className="relative size-10 rounded-full overflow-hidden">
+              <Image fill src={BASE_URL + v} alt={row.name} unoptimized />
+            </div>
+          ) : (
+            <ICONS.NoImage className="text-gray-500" />
+          )}
+        </div>
+      ),
+    },
+    {
+      key: "name",
+      dataIndex: "name",
+      title: "نام",
+      width: 250,
+    },
+    {
+      key: "address",
+      dataIndex: "address",
+      title: "آدرس",
+      width: 250,
+      render: (v) => (v ? <PopoverCol title={v} maxLengthValue={50} /> : "-"),
+    },
+    {
+      title: "وضعیت",
+      key: "status",
+      dataIndex: "status",
+      width: 70,
+      render: (_, row) => CenterStatusLabel[row.centerStatus],
+    },
+    {
+      key: "centerStatus",
+      dataIndex: "centerStatus",
+      title: "عملیات",
+      width: 120,
+      render: (_, r) => (
+        <div className="flex justify-center">
+          <TooltipUI title="تغییر وضعیت">
+            <ButtonUI
+              type="button"
+              color={"inherit"}
+              onClick={() => {
+                setSelectedCenter(r);
+                setShowChangeStatusModal(true);
+              }}
+              className="!shadow-none !border-none !bg-transparent"
+            >
+              <ICONS.ChangeStatus className="size-6" />
+            </ButtonUI>
+          </TooltipUI>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <MuiTable
+        rowKey="id"
+        columns={columns}
+        selectedRow={selectedCenter}
+        loading={isLoading}
+        data={centersList?.list || []}
+        pageNumber={centersList?.pagination.pageNumber}
+        totalPages={centersList?.pagination.totalPages}
+        totalCount={centersList?.pagination.totalCount}
+        pageSize={centersList?.pagination.pageSize}
+        onPaginationLoad={(pn) => setPageNumber(pn)}
+        onClick={(r) => setSelectedCenter(r)}
+      />
+      {showChangeStatusModal && selectedCenter && (
+        <ChangeStatusModal
+          disabled={isPending}
+          onSubmit={onToggle}
+          onClose={() => setShowChangeStatusModal(false)}
+        />
+      )}
+    </>
+  );
+};

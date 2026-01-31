@@ -18,7 +18,7 @@ import { FileExtention } from "@/constants/enums";
 
 export const Table = () => {
   const {
-    states: { isLoading, medicalFiles, pageNumber },
+    states: { isLoading, medicalFiles, pageNumber, selectedRecord },
     actions: { setPageNumber, setSelectedRecord, setPreview },
     handlers: { getMedicalFiles },
   } = useMedicalFilesCtx();
@@ -53,6 +53,13 @@ export const Table = () => {
       render: (v) => ToShamsiDate(v, "date-time"),
     },
     {
+      title: "نوع سند",
+      key: "galleyImageTypeName",
+      dataIndex: "galleyImageTypeName",
+      width: 140,
+      render: (v) => v ?? "-",
+    },
+    {
       title: "عملیات",
       key: "actions",
       dataIndex: "actions",
@@ -83,12 +90,14 @@ export const Table = () => {
       rowKey="id"
       loading={isLoading}
       columns={columns}
+      selectedRow={selectedRecord}
       data={medicalFiles?.list || []}
       pageNumber={medicalFiles?.pagination.pageNumber}
       totalPages={medicalFiles?.pagination.totalPages}
       totalCount={medicalFiles?.pagination.totalCount}
       pageSize={medicalFiles?.pagination.pageSize}
       onPaginationLoad={(pn) => setPageNumber(pn)}
+      onClick={(r) => setSelectedRecord(r)}
     />
   );
 };

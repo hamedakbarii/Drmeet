@@ -29,27 +29,18 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getMedicalFiles = async () => {
     try {
+      setSelectedRecord(null);
       setIsLoading(true);
 
-      const res = await getPatientMedicalFiles({
+      const data = await getPatientMedicalFiles({
         CenterId: center ? center.value : undefined,
         PatientId: userInfo?.user.personalInfo.customId,
         PageNumber: pageNumber,
         PageSize: 10,
       });
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      const { data } = res;
-
-      const alteredData = {
-        ...data,
-        list: data.list.map((item, index) => ({
-          ...item,
-          id: index,
-        })),
-      };
-
-      setMedicalFiles(alteredData);
+      setMedicalFiles(data);
     } catch (error) {
       console.log(error);
     } finally {

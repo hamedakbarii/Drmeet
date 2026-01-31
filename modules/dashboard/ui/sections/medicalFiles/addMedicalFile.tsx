@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -5,19 +8,25 @@ import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { createMedicalFile } from "@/modules/dashboard/services";
+import {
+  createMedicalFile,
+  getGalleryImageTypes,
+} from "@/modules/dashboard/services";
+import { cn } from "@/lib/cn";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { FileUploadUI } from "@/common/ui/fileUploadUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
 import { AddMedicalFileSchema } from "@/constants/schemas";
 import { FileUploadType } from "@/constants/enums";
 import { User } from "@/constants/enums";
-import { cn } from "@/lib/cn";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
+import { IGetGalleryImageTypesResponse } from "@/modules/dashboard/services/models/IGetGalleryImageTypesResponse";
 
 interface AddMedicalFileProps {
   onClose: () => void;
@@ -30,16 +39,40 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
     formState: { errors },
     handleSubmit,
   } = useForm<z.infer<typeof AddMedicalFileSchema>>({
-    defaultValues: {},
+    defaultValues: {
+      galleyImageType: 0,
+      file: undefined,
+    },
     resolver: zodResolver(AddMedicalFileSchema),
   });
   const {
     handlers: { getMedicalFiles },
   } = useMedicalFilesCtx();
 
+  const [imageTypeOptions, setImageTypeOptions] = useState<
+    ICustomAutoCompleteOptions<string, number>[]
+  >([]);
+
   const handleClose = () => {
     onClose();
   };
+
+  const { isPending: isImageTypesLoading, onSubmit: loadImageTypes } =
+    useAbortableCall<IGetGalleryImageTypesResponse[] | null>(
+      async ({ signal }) =>
+        await getGalleryImageTypes({
+          signal,
+        }),
+      (data) => {
+        if (!data) return null;
+
+        const options = data.map((item) => ({
+          label: item.title,
+          value: item.id,
+        }));
+        setImageTypeOptions(options);
+      }
+    );
 
   const { isPending, onSubmit } = useAbortableCall(
     async (values: z.infer<typeof AddMedicalFileSchema>) => {
@@ -56,6 +89,7 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
         extension:
           `.${values.file.path.split(".").pop()?.toLocaleLowerCase()}` ||
           ".png",
+        galleyImageTypeId: values.galleyImageType,
         centerId: 1,
       });
       if (!res) return null;
@@ -72,10 +106,40 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
     (error) => console.log("ERROR_IN_SUBMITTING_ADD_MEDICAL_FILE", error)
   );
 
+  useEffect(() => {
+    loadImageTypes();
+  }, []);
+
   return (
     <DialogUI open title="افزودن سند" onClose={handleClose}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 h-full">
         <div className="space-y-1 h-11/12">
+          <Controller
+            control={control}
+            name="galleyImageType"
+            render={({ field }) => (
+              <AutocompleteCustom
+                {...field}
+                loading={isImageTypesLoading}
+                disabled={isPending}
+                label="نوع تصویر"
+                selectOption={imageTypeOptions}
+                value={
+                  imageTypeOptions.find((o) => o.value === field.value) || null
+                }
+                onChange={(o) => field.onChange(o ? o.value : 0)}
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="galleyImageType"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+            )}
+          />
+        </div>
+        <div className="space-y-1 h-full">
           <Controller
             control={control}
             name="file"
