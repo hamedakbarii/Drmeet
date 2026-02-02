@@ -16,7 +16,7 @@ import { useCooldown } from "@/hooks/useCoolDown";
 
 import { SubmitButtons } from "../submitButtons";
 import { TextFieldUI } from "../textFieldUI";
-import { CoolDownTimerUI } from "../coolDownTimer";
+import { CoolDownTimerUI } from "../coolDownTimerUI";
 
 import { OtpAuthSchema } from "@/constants/schemas";
 import { Steps } from ".";
@@ -47,7 +47,7 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
     onClose();
   };
 
-  const { isCoolingDown, startCooldown } = useCooldown({
+  const { isCoolingDown, secondsLeft, startCooldown } = useCooldown({
     storageKey: OTP_EXPIRES_AT_KEY,
     durationMs: 3 * 60 * 1000,
   });
@@ -120,7 +120,7 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
       </div>
       {isCoolingDown && (
         <p className="text-sm text-gray-500 text-center">
-          ارسال مجدد تا <CoolDownTimerUI  />
+          ارسال مجدد تا <CoolDownTimerUI secondsLeft={secondsLeft} />
         </p>
       )}
 

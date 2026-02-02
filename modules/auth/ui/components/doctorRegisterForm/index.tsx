@@ -85,11 +85,10 @@ export const DoctorRegisterForm = () => {
 
       dispatchToken(tokenObj);
 
-      const userInfoRes = await getUserDetail({});
+      const userInfo = await getUserDetail({});
 
-      if (!userInfoRes || !userInfoRes.data) return;
+      if (!userInfo) return;
 
-      const userInfo = userInfoRes.data;
       const workPlace = {
         centerId: 1,
         departmentId: 1,

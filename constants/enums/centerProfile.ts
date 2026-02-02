@@ -2,7 +2,7 @@ enum CenterProfile {
   GeneralInfo,
   Password,
   Location,
-  Licences,
+  Licence,
   Picture,
 }
 
@@ -10,7 +10,7 @@ const CenterProfileLabel = {
   [CenterProfile.GeneralInfo]: "اطلاعات پایه",
   [CenterProfile.Password]: "رمز عبور",
   [CenterProfile.Location]: "آدرس",
-  [CenterProfile.Licences]: "لایسنس",
+  [CenterProfile.Licence]: "لایسنس",
   [CenterProfile.Picture]: "تصویر",
 } as const;
 

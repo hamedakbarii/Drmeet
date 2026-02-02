@@ -113,10 +113,12 @@ const getUserDetail = async (
         },
       }
     );
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+    return data;
   } catch (error) {
-    console.log("ERROR_IN_GETTING_CENTERS", error);
+    console.log("ERROR_IN_GETTING_USER_ACCOUNT_DETAILS", error);
   }
 };
 

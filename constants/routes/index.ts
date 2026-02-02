@@ -84,6 +84,11 @@ class Authorization implements IAuthorization {
             label: "نوع مراکز",
             icon: ICONS.Type,
           },
+          {
+            href: "/dashboard/license",
+            label: "لایسنس",
+            icon: ICONS.License,
+          },
           // TODO: Uncomment when it's done
           // {
           //   href: "/dashboard/customization",
@@ -154,7 +159,7 @@ class Authorization implements IAuthorization {
           },
           {
             href: "/dashboard/available-services",
-            label: "خدمات",
+            label: "خدمات مرکز",
             icon: ICONS.Services,
           },
           {
@@ -254,6 +259,7 @@ class Authorization implements IAuthorization {
           "/dashboard/cities/*",
           "/dashboard/customization/*",
           "/dashboard/centers/*",
+          "/dashboard/license/*",
         ];
         privateRoutes.push(...adminRoutes);
         break;

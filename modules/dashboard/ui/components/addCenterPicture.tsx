@@ -55,7 +55,7 @@ export const AddCenterPicture = ({
   };
 
   const handleAdd = () => {
-    if (!pictureType || !picture) return;
+    if (pictureType === null || !picture) return;
 
     onAdd({
       pictureType,
@@ -104,7 +104,7 @@ export const AddCenterPicture = ({
         ) : (
           <TooltipUI title="افزودن">
             <button
-              disabled={!picture || !pictureType}
+              disabled={!picture || pictureType === null}
               className="cursor-pointer disabled:text-gray-300 disabled:hover:text-gray-300 text-green-600 hover:text-green-500 transition-colors duration-300"
               onClick={handleAdd}
             >

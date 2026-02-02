@@ -133,6 +133,12 @@ export const DateTimeStage = ({
           signal,
         }
       );
+
+      if (!data) {
+        setDoctorClosestShift(null);
+        return null;
+      }
+
       return data;
     },
     (data) => {

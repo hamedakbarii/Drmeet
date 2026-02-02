@@ -12,6 +12,7 @@ import { GeneralInfoForm } from "./generalInfoForm";
 import { PictureForm } from "./pictureForm";
 import { LocationForm } from "./locationForm";
 import { PasswordManagement } from "./passwordManagement";
+import { LicenseForm } from "./licenseForm";
 
 import {
   CenterProfile,
@@ -29,14 +30,15 @@ export const EditCenterProfileSection = () => {
   const [centerInfo, setCenterInfo] =
     useState<IGetCenterGeneralInfosResponse | null>(null);
 
-  const { onSubmit: loadUserInfos } = useAbortableCall(
-    async ({ signal }) => await getCenterGeneralInfos({ signal }),
-    (data) => {
-      setCenterInfo(data);
-    },
-    (error) => console.log("ERROR_IN_LOADING_CENTER_INFOS", error),
-    setIsLoading
-  );
+  const { isPending: isUserInfoLoading, onSubmit: loadUserInfos } =
+    useAbortableCall(
+      async ({ signal }) => await getCenterGeneralInfos({ signal }),
+      (data) => {
+        setCenterInfo(data);
+      },
+      (error) => console.log("ERROR_IN_LOADING_CENTER_INFOS", error),
+      setIsLoading
+    );
 
   const renderContent = () => {
     if (!centerInfo) return null;
@@ -82,6 +84,8 @@ export const EditCenterProfileSection = () => {
             getUserInfo={loadUserInfos}
           />
         );
+      case CenterProfile.Licence:
+        return <LicenseForm centerId={centerInfo.user.id} />;
 
       default:
         return (
@@ -118,8 +122,8 @@ export const EditCenterProfileSection = () => {
       disabled: isLoading,
     },
     {
-      label: CenterProfileLabel[CenterProfile.Licences],
-      value: CenterProfile.Licences,
+      label: CenterProfileLabel[CenterProfile.Licence],
+      value: CenterProfile.Licence,
       disabled: isLoading,
     },
   ];
@@ -132,7 +136,13 @@ export const EditCenterProfileSection = () => {
         onChange={(e, v: CenterProfile) => setCurrentTab(v)}
       />
 
-      {renderContent()}
+      {isLoading ? (
+        <p className="size-full flex items-center justify-center">
+          در حال دریافت اطلاعات مرکز
+        </p>
+      ) : (
+        renderContent()
+      )}
     </section>
   );
 };

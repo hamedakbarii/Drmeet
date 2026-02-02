@@ -152,12 +152,12 @@ export const GeneralInfoForm = ({
       if (!workPlace || !workPlace.centerId) return null;
 
       const { centerId } = workPlace;
-      const res = await getUserDetail({
+      const data = await getUserDetail({
         centerId,
       });
-      if (!res) return;
+      if (!data) return;
 
-      dispatchUserInfo(res.data);
+      dispatchUserInfo(data);
     },
     (error) => {
       console.log("ERROR_IN_SUBMITTING_CENTER_GENERAL_INFO_UPDATE", error);

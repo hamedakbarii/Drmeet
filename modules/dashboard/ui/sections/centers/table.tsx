@@ -12,15 +12,16 @@ import MuiTable from "@/common/ui/table/muiTable";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { PopoverCol } from "@/common/ui/popoverCol";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { TooltipUI } from "@/common/ui/tooltipUI";
 
-import { ChangeStatusModal } from "./changeStatusModal";
 import { useCentersCtx } from "../../context/centers";
+import { ChangeStatusModal } from "./changeStatusModal";
+import { LicenseModal } from "./licenseModal";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
 import { CenterStatus, CenterStatusLabel, User } from "@/constants/enums";
 import { ICONS } from "@/constants/icons";
-import { TooltipUI } from "@/common/ui/tooltipUI";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
@@ -33,7 +34,10 @@ export const Table = () => {
     handlers: { getCentersList },
   } = useCentersCtx();
 
-  const [showChangeStatusModal, setShowChangeStatusModal] = useState(false);
+  const [actions, setActions] = useState({
+    showChangeStatusModal: false,
+    showLicenseModal: false,
+  });
 
   const { isPending, onSubmit: onToggle } = useAbortableCall(
     async (values: { centerId: number; status: CenterStatus }, { signal }) => {
@@ -62,7 +66,10 @@ export const Table = () => {
     (message) => {
       if (message) toast.success(message);
 
-      setShowChangeStatusModal(false);
+      setActions((prev) => ({
+        ...prev,
+        showChangeStatusModal: false,
+      }));
       getCentersList({});
     }
   );
@@ -115,18 +122,34 @@ export const Table = () => {
       title: "عملیات",
       width: 120,
       render: (_, r) => (
-        <div className="flex justify-center">
-          <TooltipUI title="تغییر وضعیت">
+        <div className="flex justify-center gap-1">
+          <TooltipUI title="تغییر وضعیت" className="border border-black">
             <ButtonUI
               type="button"
               color={"inherit"}
               onClick={() => {
                 setSelectedCenter(r);
-                setShowChangeStatusModal(true);
+                setActions((prev) => ({
+                  ...prev,
+                  showChangeStatusModal: true,
+                }));
               }}
-              className="!shadow-none !border-none !bg-transparent"
+              className="!shadow-none !border-none !bg-transparent !min-w-fit"
             >
               <ICONS.ChangeStatus className="size-5" />
+            </ButtonUI>
+          </TooltipUI>
+          <TooltipUI title="لایسنس">
+            <ButtonUI
+              type="button"
+              color={"inherit"}
+              onClick={() => {
+                setSelectedCenter(r);
+                setActions((prev) => ({ ...prev, showLicenseModal: true }));
+              }}
+              className="!shadow-none !border-none !bg-transparent !min-w-fit"
+            >
+              <ICONS.License className="size-5" />
             </ButtonUI>
           </TooltipUI>
         </div>
@@ -149,11 +172,27 @@ export const Table = () => {
         onPaginationLoad={(pn) => setPageNumber(pn)}
         onClick={(r) => setSelectedCenter(r)}
       />
-      {showChangeStatusModal && selectedCenter && (
+      {actions.showChangeStatusModal && selectedCenter && (
         <ChangeStatusModal
           disabled={isPending}
           onSubmit={onToggle}
-          onClose={() => setShowChangeStatusModal(false)}
+          onClose={() =>
+            setActions((prev) => ({
+              ...prev,
+              showChangeStatusModal: false,
+            }))
+          }
+        />
+      )}
+      {actions.showLicenseModal && selectedCenter && (
+        <LicenseModal
+          disabled={isPending}
+          onClose={() =>
+            setActions((prev) => ({
+              ...prev,
+              showLicenseModal: false,
+            }))
+          }
         />
       )}
     </>

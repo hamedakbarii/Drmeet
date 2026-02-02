@@ -2,18 +2,17 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 import { WorkPlaceModal } from "@/common/ui/workPlaceModal";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { OtpAuth } from "./otpAuth";
 import { OtpAuthLogin } from "./otpAuthLogin";
 import { Auth } from "./auth";
-import { ButtonUI } from "@/common/ui/buttonUI";
+
 import { ICONS } from "@/constants/icons";
-import { TooltipUI } from "@/common/ui/tooltipUI";
-import Link from "next/link";
 
 export enum Steps {
   Auth,
@@ -22,9 +21,6 @@ export enum Steps {
 }
 
 export const LoginSection = () => {
-  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
-  const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
-
   const [steps, setSteps] = useState(Steps.OtpAuth);
   const [nationalCode, setNationalCode] = useState("");
   const [showWorkPlace, setShowWorkPlace] = useState(false);
@@ -122,14 +118,6 @@ export const LoginSection = () => {
     }
   };
 
-  const handleClose = () => {
-    dispatchToken(null);
-    dispatchUserInfo(null);
-    dispatchWorkPlace(null);
-
-    setShowWorkPlace(false);
-  };
-
   return (
     <div className="space-y-2 w-full max-w-sm mx-auto">
       <div className="relative w-[70px] h-[80px]">
@@ -143,7 +131,9 @@ export const LoginSection = () => {
         />
       </div>
       {renderForms()}
-      {showWorkPlace && <WorkPlaceModal redirect onClose={handleClose} />}
+      {showWorkPlace && (
+        <WorkPlaceModal redirect onClose={() => setShowWorkPlace(false)} />
+      )}
     </div>
   );
 };

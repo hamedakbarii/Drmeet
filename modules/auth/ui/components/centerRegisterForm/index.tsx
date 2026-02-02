@@ -90,11 +90,10 @@ export const CenterRegisterForm = () => {
 
       dispatchToken(tokenObj);
 
-      const userInfoRes = await getUserDetail({});
+      const userInfo = await getUserDetail({});
 
-      if (!userInfoRes || !userInfoRes.data) return;
+      if (!userInfo) return;
 
-      const userInfo = userInfoRes.data;
       const centerInfo = userInfo.user.centersInfo || [];
 
       const workPlace = {

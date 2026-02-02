@@ -70,6 +70,11 @@ export const DateTimeStage = ({
           }
         );
 
+        if (!data) {
+          setParsizTebShifts(null);
+          return null;
+        }
+
         return data;
       },
       (data) => {

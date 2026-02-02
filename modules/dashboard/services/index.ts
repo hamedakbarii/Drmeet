@@ -128,6 +128,14 @@ import { IGetQAResponse } from "./models/IGetQAResponse";
 import { IGetToggleCenterStatusBody } from "./models/IGetToggleCenterStatusBody";
 import { IToggleDoctorTariffBody } from "./models/IToggleDoctorTariffBody";
 import { IGetGalleryImageTypesResponse } from "./models/IGetGalleryImageTypesResponse";
+import { IGetLicensesParams } from "./models/IGetLicensesParams";
+import { IGetLicensesResponse } from "./models/IGetLicensesResponse";
+import { IGetLicenseByIdResponse } from "./models/IGetLicenseByIdResponse";
+import { IGetLicenseByCenterIdParams } from "./models/IGetLicenseByCenterIdParams";
+import { ICreateLicenseBody } from "./models/ICreateLicenseBody";
+import { IEditLicenseBody } from "./models/IEditLicenseBody";
+import { IGetLicenseByCenterIdResponse } from "./models/IGetLicenseByCenterIdResponse";
+import { IUpdateCenterLicenseBody } from "./models/IUpdateCenterLicenseBody";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -2574,6 +2582,160 @@ const getGalleryImageTypes = async (config?: AxiosRequestConfig<any>) => {
   }
 };
 
+const getLicenses = async (
+  params: IGetLicensesParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetLicensesResponse>>(
+      "Licenses/GetLicenses",
+      {
+        ...config,
+        params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_LICENSES", error);
+  }
+};
+
+const getLicenseById = async (id: number, config?: AxiosRequestConfig<any>) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetLicenseByIdResponse>>(
+      `Licenses/GetLicenses/${id}`,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_LICENSE_BY_ID", error);
+  }
+};
+
+const getLicenseByCenterId = async (
+  params: IGetLicenseByCenterIdParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetLicenseByCenterIdResponse>>(
+      "Licenses/GetLicensesByCenterId",
+      {
+        ...config,
+        params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_LICENSE_BY_CENTER_ID", error);
+  }
+};
+
+const createLicense = async (
+  body: ICreateLicenseBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Licenses/CreateLicenses",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_LICENSE", error);
+  }
+};
+
+const editLicense = async (
+  body: IEditLicenseBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Licenses/EditLicenses",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_LICENSE", error);
+  }
+};
+
+const deleteLicense = async (id: number, config?: AxiosRequestConfig<any>) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `Licenses/DeleteLicenses/${id}`,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITING_LICENSE", error);
+  }
+};
+
+const updateCenterLicense = async (
+  body: IUpdateCenterLicenseBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/UpdateLicenses",
+      body,
+      { ...config, headers: { requiresAuth: true } }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_UPDATING_CENTER_LICENSE", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -2686,4 +2848,11 @@ export {
   toggleCenterStatus,
   toggleDoctorTraiff,
   getGalleryImageTypes,
+  getLicenses,
+  getLicenseById,
+  getLicenseByCenterId,
+  createLicense,
+  editLicense,
+  deleteLicense,
+  updateCenterLicense,
 };

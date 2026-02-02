@@ -108,6 +108,7 @@ import {
   CircleCheckBig,
   ChartColumnDecreasing as Poll,
   Repeat,
+  Copyright,
 } from "lucide-react";
 
 export const ICONS = {
@@ -220,4 +221,5 @@ export const ICONS = {
   CircleCheck: CircleCheckBig,
   Poll,
   ChangeStatus: Repeat,
+  License: Copyright,
 };

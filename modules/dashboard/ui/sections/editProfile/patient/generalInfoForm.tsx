@@ -201,10 +201,10 @@ export const GeneralInfoForm = ({
 
       getUserInfo();
 
-      const res = await getUserDetail({});
-      if (!res) return;
+      const data = await getUserDetail({});
+      if (!data) return;
 
-      dispatchUserInfo(res.data);
+      dispatchUserInfo(data);
     },
     (error) => {
       console.log("ERROR_IN_SUBMITTING_CENTER_GENERAL_INFO_UPDATE", error);

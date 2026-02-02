@@ -91,9 +91,9 @@ export const OtpAuthLogin = ({
   const { isPending: isLoadingUserData, onSubmit: loadUserData } =
     useAbortableCall<IGetUserDetailResponse | null>(
       async ({ signal }) => {
-        const res = await getUserDetail({}, { signal });
-        if (!res || !res.data) return null;
-        return res.data;
+        const data = await getUserDetail({}, { signal });
+        if (!data) return null;
+        return data;
       },
       (data) => {
         if (!data) return;

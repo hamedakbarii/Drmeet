@@ -16,6 +16,7 @@ import { useAppCookieStore } from "../providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "../providers/localStorageStoreProvider";
 import { DialogUI } from "./dialogUI";
 import { AutocompleteCustom } from "./autoCompleteUI";
+import { SubmitButtons } from "./submitButtons";
 
 import { ICustomAutoCompleteOptions } from "./autoCompleteUI";
 import {
@@ -25,9 +26,7 @@ import {
   CenterOwnershipTypes,
 } from "@/constants/enums";
 import { WorkPlaceSchema } from "@/constants/schemas";
-import { IGetUserDetailResponse } from "../services/models/IGetUserDetailResponse";
 import { ICONS } from "@/constants/icons";
-import { SubmitButtons } from "./submitButtons";
 
 interface WorkPlaceModalProps {
   redirect?: boolean;
@@ -46,13 +45,12 @@ export const WorkPlaceModal = ({
   const searchParams = useGetAllSearchParams();
   const { dispatchUserInfo, revalidateCenterSettings } =
     useAppLocalStorageStore((s) => s);
-  const { dispatchWorkPlace } = useAppCookieStore((s) => s);
+  const { dispatchWorkPlace, dispatchToken } = useAppCookieStore((s) => s);
   const {
     control,
     formState: { errors },
     setValue,
     handleSubmit,
-    watch,
   } = useForm<z.infer<typeof WorkPlaceSchema>>({
     defaultValues: {
       userType: userType ?? User.Center,
@@ -60,6 +58,7 @@ export const WorkPlaceModal = ({
     },
     resolver: zodResolver(WorkPlaceSchema),
   });
+  const [isLoadingUserData, setIsLoadingUserData] = useState(false);
   const [isNavigating, startTransition] = useTransition();
 
   const [userRolesOptions, setUserRolesOptions] = useState<
@@ -71,6 +70,9 @@ export const WorkPlaceModal = ({
   const [showModal, setShowModal] = useState<boolean>(false);
 
   const handleClose = () => {
+    dispatchUserInfo(null);
+    dispatchWorkPlace(null);
+    dispatchToken(null);
     onClose();
   };
 
@@ -95,60 +97,64 @@ export const WorkPlaceModal = ({
     });
   };
 
-  const { isPending, onSubmit: loadUserData } =
-    useAbortableCall<IGetUserDetailResponse | null>(
-      async ({ signal }) => {
-        const res = await getUserDetail({}, { signal });
-        if (!res || !res.data) return null;
-        return res.data;
-      },
-      (data) => {
-        if (!data) return;
+  const loadUserData = async () => {
+    try {
+      setIsLoadingUserData(true);
 
-        dispatchUserInfo(data);
+      const data = await getUserDetail({});
 
-        const { user, userRoles } = data;
-        const hasMultipleRoles = userRoles.length > 1;
-        const hasCenters = (user.centersInfo ?? []).length > 0;
+      if (!data) {
+        handleClose();
 
-        // If only 1 role and no centers, skip modal and redirect
-        if (!hasMultipleRoles && !hasCenters) {
-          dispatchWorkPlace({
-            userType: userRoles[0],
-            centerId: null,
-            centerType: null,
-          });
-          handleRedirect();
-          return;
-        }
-
-        // Otherwise, show modal
-        setShowModal(true);
-
-        // Populate form
-        const userRolesOptions =
-          userRoles.map((r) => ({
-            label: UserLabelFa[r],
-            value: r,
-          })) || [];
-
-        setValue("userType", userRoles[0]);
-        setUserRolesOptions(userRolesOptions);
-
-        if (hasCenters) {
-          const centerOptions = user.centersInfo?.map((c) => ({
-            label: c.name,
-            value: c.id,
-            extraData: c.type,
-          }));
-          if (!centerOptions) return;
-
-          setValue("center", centerOptions[0]?.value ?? undefined);
-          setValue("centerType", centerOptions[0]?.extraData ?? undefined);
-          setCenterOptions(centerOptions);
-        }
+        return null;
       }
-    );
+
+      dispatchUserInfo(data);
+
+      const { user, userRoles } = data;
+      const hasMultipleRoles = userRoles.length > 1;
+      const hasCenters = (user.centersInfo ?? []).length > 0;
+
+      // If only 1 role and no centers, skip modal and redirect
+      if (!hasMultipleRoles && !hasCenters) {
+        dispatchWorkPlace({
+          userType: userRoles[0],
+          centerId: null,
+          centerType: null,
+        });
+        handleRedirect();
+        return;
+      }
+
+      // Otherwise, show modal
+      setShowModal(true);
+
+      // Populate form
+      const userRolesOptions =
+        userRoles.map((r) => ({
+          label: UserLabelFa[r],
+          value: r,
+        })) || [];
+
+      setValue("userType", userRoles[0]);
+      setUserRolesOptions(userRolesOptions);
+
+      if (hasCenters) {
+        const centerOptions = user.centersInfo?.map((c) => ({
+          label: c.name,
+          value: c.id,
+          extraData: c.type,
+        }));
+        if (!centerOptions) return;
+
+        setValue("center", centerOptions[0]?.value ?? undefined);
+        setValue("centerType", centerOptions[0]?.extraData ?? undefined);
+        setCenterOptions(centerOptions);
+      }
+    } finally {
+      setIsLoadingUserData(false);
+    }
+  };
 
   useEffect(() => {
     loadUserData();
@@ -170,11 +176,11 @@ export const WorkPlaceModal = ({
 
   if (!showModal) return null;
 
-  const disabled = isLoading || isPending || isNavigating;
+  const disabled = isLoading || isLoadingUserData || isNavigating;
 
   return (
     <DialogUI open title="انتخاب محل کار" onClose={handleClose} maxWidth="xs">
-      {isPending ? (
+      {isLoadingUserData ? (
         <div className="min-h-[200px] flex items-center justify-center">
           <ICONS.Loader className="size-8 animate-spin" />
         </div>

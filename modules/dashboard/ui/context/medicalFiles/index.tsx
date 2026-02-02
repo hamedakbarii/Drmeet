@@ -76,11 +76,10 @@ const MedicalFilesProvider = ({ children }: { children: React.ReactNode }) => {
 
 const useMedicalFilesCtx = () => {
   const ctx = useContext(MedicalFilesCtx);
-  if (!ctx) {
+  if (!ctx)
     throw new Error(
       "MedicalFilesCtx must be used within a MedicalFilesProvider"
     );
-  }
   return ctx;
 };
 

@@ -138,10 +138,10 @@ export const PictureForm = () => {
     async (message) => {
       if (typeof message === "string") toast.success(message);
 
-      const res = await getUserDetail({});
-      if (!res || !res.data) return;
+      const data = await getUserDetail({});
+      if (!data) return;
 
-      dispatchUserInfo(res.data);
+      dispatchUserInfo(data);
     },
     (error) => console.log(error),
     (isPending) => setIsLoading(isPending)

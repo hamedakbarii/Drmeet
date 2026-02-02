@@ -1215,6 +1215,29 @@ const AddQASchema = z.object({
     .min(1, "حداقل یک پرسش و پاسخ الزامیست"),
 });
 
+const AddLicenseSchema = z.object({
+  name: z
+    .string({
+      message: "نام الزامیست",
+    })
+    .min(1, "نام الزامیست"),
+  status: z.nativeEnum(Status),
+});
+
+const UpdateCenterLicenseSchema = z.object({
+  startDate: z.object({
+    year: z.number().min(1),
+    month: z.number().min(1),
+    day: z.number().min(1),
+  }),
+  expiredDate: z.object({
+    year: z.number().min(1),
+    month: z.number().min(1),
+    day: z.number().min(1),
+  }),
+  licenseIds: z.array(z.number()).min(1, "انتخاب یک لایسنس الزامیست"),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1264,4 +1287,6 @@ export {
   AdminSettingsSchema,
   AddDoctorServiceSchema,
   AddQASchema,
+  AddLicenseSchema,
+  UpdateCenterLicenseSchema,
 };

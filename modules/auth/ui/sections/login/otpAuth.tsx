@@ -17,7 +17,7 @@ import { numberCheck } from "@/lib/numberCheck";
 import { useCooldown } from "@/hooks/useCoolDown";
 
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { CoolDownTimerUI } from "@/common/ui/coolDownTimer";
+import { CoolDownTimerUI } from "@/common/ui/coolDownTimerUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
 import { OtpAuthSchema } from "@/constants/schemas";
@@ -123,7 +123,7 @@ export const OtpAuth = ({ onChangeStep }: OtpAuthProps) => {
       </div>
       {isCoolingDown && (
         <p className="text-sm text-gray-500 text-center">
-          ارسال مجدد تا <CoolDownTimerUI />
+          ارسال مجدد تا <CoolDownTimerUI secondsLeft={secondsLeft} />
         </p>
       )}
 
