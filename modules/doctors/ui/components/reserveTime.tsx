@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { PayModal } from "@/common/ui/payModal";
 import { OtpAuthModal } from "@/common/ui/otpAuthModal";
 import { ButtonUI } from "@/common/ui/buttonUI";
 
@@ -14,7 +13,7 @@ interface ReserveTimeProps {
   color?: "primary" | "secondary" | "success" | "error" | "warning";
   otherAppointment?: boolean;
   reserveAppoitmentLabel?: string;
-  onReserveTime: (values: { bankId: number; onClose: () => void }) => void;
+  onReserveTime: () => Promise<void> | void;
 }
 
 export const ReserveTime = ({
@@ -28,12 +27,11 @@ export const ReserveTime = ({
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const [showOtpModal, setShowOtpModal] = useState(false);
-  const [showPayModal, setShowPayModal] = useState(false);
 
   const handleReserveTime = () => {
     if (!userInfo) return setShowOtpModal(true);
 
-    return setShowPayModal(true);
+    onReserveTime();
   };
 
   return (
@@ -59,17 +57,8 @@ export const ReserveTime = ({
 
       {showOtpModal && (
         <OtpAuthModal
-          onCompelete={() => setShowPayModal(true)}
+          onCompelete={onReserveTime}
           onClose={() => setShowOtpModal(false)}
-        />
-      )}
-      {showPayModal && (
-        <PayModal
-          disabled={disabled}
-          onSubmit={({ bankId }) =>
-            onReserveTime({ bankId, onClose: () => setShowPayModal(false) })
-          }
-          onClose={() => setShowPayModal(false)}
         />
       )}
     </div>

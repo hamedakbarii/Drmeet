@@ -52,6 +52,7 @@ import { ISendSmsVerficationByPhoneNumberBody } from "./models/ISendSmsVerficati
 import { IGetCenterSelectListParams } from "./models/IGetCenterSelectListParams";
 import { IGetCenterSelectListResponse } from "./models/IGetCenterSelectListResponse";
 import { ISendSmsVerficationByUserNameBody } from "./models/ISendSmsVerficationByUserNameBody";
+import { IRequestConsultationBody } from "./models/IRequestConsultationBody";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
@@ -732,6 +733,30 @@ const getCenterSelectList = async (
   }
 };
 
+const requestConsultation = async (
+  body: IRequestConsultationBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "PatientConsultationRequests/CreatePatientConsultationRequest",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_REQUESTING_CONSULTATION", error);
+  }
+};
+
 export {
   getIranProvinces,
   getExpertises,
@@ -766,4 +791,5 @@ export {
   sendSmsVerficationByPhoneNumber,
   sendSmsVerficationByUserName,
   getCenterSelectList,
+  requestConsultation,
 };

@@ -1778,7 +1778,7 @@ const toggleCenterDoctorService = async (
   }
 };
 
-const getCenterGeneralInfos = async (config: AxiosRequestConfig<any>) => {
+const getCenterGeneralInfos = async (config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterGeneralInfosResponse>>(
       "Account/GetCenterGeneralDetailsUser",

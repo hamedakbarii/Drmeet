@@ -1239,6 +1239,14 @@ const UpdateCenterLicenseSchema = z.object({
   licenseIds: z.array(z.number()).min(1, "انتخاب یک لایسنس الزامیست"),
 });
 
+const RequestConsultationSchema = z.object({
+  description: z
+    .string({
+      message: "توضیحات الزامیست",
+    })
+    .min(1, "توضیحات الزامیست"),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1290,4 +1298,5 @@ export {
   AddQASchema,
   AddLicenseSchema,
   UpdateCenterLicenseSchema,
+  RequestConsultationSchema,
 };

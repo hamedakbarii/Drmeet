@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
@@ -18,6 +18,10 @@ import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 import { servicesByDefault } from "@/constants/data";
 import { DoctorServiceType, User } from "@/constants/enums";
+import { requestConsultation } from "../services";
+import { OnlineConsultationStatus } from "@/constants/enums/onlineConsultationStatus";
+import { PayModal } from "./payModal";
+import { ConsultationModal } from "./consultationModal";
 
 interface IServiceItemProps {
   appointment: IGetDoctorVisitInfoResponse["appointment"];
@@ -72,9 +76,12 @@ export const ServiceItem = ({
   const router = useRouter();
   const confirm = useConfirm();
 
+  const [showPayModal, setShowPayModal] = useState(false);
+  const [showConsultationModal, setShowConsultationModal] = useState(false);
+
   const { isPending: isPendingReserveTime, onSubmit: onReserveTime } =
     useAbortableCall(
-      async (values: { bankId: number; onClose: () => void }, { signal }) => {
+      async (values: { bankId: number }, { signal }) => {
         if (
           !service ||
           !service.id ||
@@ -106,13 +113,12 @@ export const ServiceItem = ({
         return {
           response: res.data,
           payAble: service.payAble,
-          onClose: values.onClose,
         };
       },
       async (result) => {
         if (!result) return;
 
-        const { response, payAble, onClose } = result;
+        const { response, payAble } = result;
 
         if (!response) return;
 
@@ -129,27 +135,56 @@ export const ServiceItem = ({
           .then(() => router.replace(returnUrl))
           .catch(() => router.replace(callBackUrl));
 
-        onClose();
+        setShowPayModal(false);
       }
     );
 
-  const handleReserve = async (values: {
-    bankId: number;
-    onClose: () => void;
-  }) => {
+  const {
+    isPending: isPendingRequestConsultion,
+    onSubmit: onRequestConsulation,
+  } = useAbortableCall(
+    async (values: { description: string }, { signal }) => {
+      if (!service || !service.id || !userInfo) return null;
+
+      const res = await requestConsultation(
+        {
+          patientId: userInfo.user.personalInfo.customId,
+          centerDoctorServicePricingId: service.id,
+          consultationStatus: OnlineConsultationStatus.None,
+          description: values.description,
+        },
+        {
+          signal,
+        }
+      );
+      if (!res) return null;
+
+      return res.message;
+    },
+    async (message) => {
+      if (message) toast.success(message);
+
+      setShowConsultationModal(false);
+    }
+  );
+
+  const handleReserve = async () => {
     const userType = await getUserType();
-    if (!userType) return null;
+    if (!userType) return;
 
     const { hasAccess, message } = AccessControl([User.Patient], [userType]);
 
     if (!hasAccess) {
       console.error(message);
       toast.error("این عملیات فقط برای کاربر بیمار مجاز است.");
-      return null;
+      return;
     }
+
     switch (service.doctorServiceType) {
       case DoctorServiceType.InPerson:
-        return onReserveTime(values);
+        return setShowPayModal(true);
+      default:
+        return setShowConsultationModal(true);
     }
   };
 
@@ -295,7 +330,7 @@ export const ServiceItem = ({
 
   const { backgroundColor, color } = styles;
 
-  const loading = isPendingReserveTime;
+  const loading = isPendingReserveTime || isPendingRequestConsultion;
 
   const isAvailabe = useMemo(() => {
     switch (service.doctorServiceType) {
@@ -329,7 +364,7 @@ export const ServiceItem = ({
         </p>
       )}
       <ReserveTime
-        disabled={!isAvailabe || loading}
+        disabled={isAvailabe || loading}
         doctorId={doctorId}
         color={color}
         onReserveTime={handleReserve}
@@ -343,6 +378,21 @@ export const ServiceItem = ({
             : "دریافت نوبت"
         }
       />
+      {showPayModal && (
+        <PayModal
+          disabled={loading}
+          onSubmit={onReserveTime}
+          onClose={() => setShowPayModal(false)}
+        />
+      )}
+      {showConsultationModal && (
+        <ConsultationModal
+          disabled={loading}
+          serviceName={service.name}
+          onSubmit={onRequestConsulation}
+          onClose={() => setShowPayModal(false)}
+        />
+      )}
     </div>
   );
 };

@@ -207,13 +207,9 @@ export const PictureForm = () => {
     });
   };
 
-  useEffect(() => {
-    loadCenterPictures();
-  }, [userInfo]);
-
-  if (!userInfo?.userRoles.includes(User.Center)) return;
-
-  console.log(centerPictures);
+  // useEffect(() => {
+  //   loadCenterPictures();
+  // }, [userInfo]);
 
   return (
     <div className="p-2 h-full relative">
