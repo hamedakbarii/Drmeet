@@ -41,7 +41,7 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
     reset,
   } = useForm<Omit<z.infer<typeof AddDoctorTariffSchema>, "doctorId">>({
     defaultValues: {
-      servicesAvailableId: doctorTariff?.serviceId || 0,
+      servicesAvailableId: doctorTariff?.id || 0,
       price: doctorTariff?.price || 0,
       percentagePayment: doctorTariff?.percentagePayment || 0,
     },
@@ -149,8 +149,8 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
                     servicesListOptions.find(
                       (o) => o.value === field.value
                     ) || {
-                      label: selectedDoctorTariff!.doctorName,
-                      value: doctorTariff!.doctorId,
+                      label: selectedDoctorTariff!.serviceName,
+                      value: selectedDoctorTariff!.id,
                     }
                   }
                   onChange={(o) => field.onChange(o ? o.value : "")}

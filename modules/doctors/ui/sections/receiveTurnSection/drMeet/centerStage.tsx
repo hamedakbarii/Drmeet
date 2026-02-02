@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useFormContext } from "react-hook-form";
 
 import { getDoctorVisitInfo } from "@/modules/dashboard/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { cn } from "@/lib/cn";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -15,8 +16,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
-import { FromType, initService } from ".";
-import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { FromType, initTariff } from ".";
 import { DoctorServiceType } from "@/constants/enums";
 
 interface CenterStageProps {
@@ -49,7 +49,7 @@ export const CenterStage = ({
 
   const [services, setServices] = useState<IService[] | null>(null);
   const centerId = watch("centerId");
-  const service = watch("service");
+  const tariff = watch("tariff");
 
   const handleClickCenter = async (id: number) => {
     if (id === centerId) {
@@ -63,9 +63,9 @@ export const CenterStage = ({
   };
 
   const handleClickService = (s: IService) => {
-    if (s.id === service?.id) return setValue("service", initService);
+    if (s.id === tariff?.id) return setValue("tariff", initTariff);
 
-    return setValue("service", s);
+    return setValue("tariff", s);
   };
 
   const handleNext = () => {
@@ -77,7 +77,7 @@ export const CenterStage = ({
       async ({ signal }) => {
         if (!centerId) {
           setServices(null);
-          setValue("service", initService);
+          setValue("tariff", initTariff);
 
           return null;
         }
@@ -106,7 +106,7 @@ export const CenterStage = ({
     loadDoctorServices();
   }, [centerId]);
 
-  const isDisabled = !centerId || service.id === 0;
+  const isDisabled = !centerId || tariff.id === 0;
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
@@ -147,12 +147,12 @@ export const CenterStage = ({
       </div>
 
       {/* select Doctor Center */}
-      <div className="w-full max-w-lg">
+      <div className="w-full max-w-lg space-y-5">
         <Divider className="text-gray-600">
           <p>مراکز پزشک</p>
         </Divider>
 
-        <div className="space-y-2 h-44 overflow-y-auto p-2">
+        <div className="space-y-2 min-h-44 max-h-56 overflow-y-auto p-2">
           {doctor.centers.length > 0 ? (
             doctor.centers.map((c) => (
               <button
@@ -188,7 +188,7 @@ export const CenterStage = ({
                   type="button"
                   className={cn(
                     "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
-                    service?.id === s.id &&
+                    tariff?.id === s.id &&
                       "bg-primary hover:bg-primary text-gray-50"
                   )}
                   onClick={() => handleClickService(s)}

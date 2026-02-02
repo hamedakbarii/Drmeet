@@ -92,7 +92,7 @@ export const ServiceItem = ({
             patientId: userInfo.user.personalInfo.customId,
             centerId,
             doctorId,
-            serviceId: service.id,
+            tariffId: service.id,
             date,
             bankId: values.bankId,
             redirectUrl: window.location.origin + callBackUrl,

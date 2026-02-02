@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import moment from "jalali-moment";
 
-import { getParsizTebDoctorShiftTimes } from "@/modules/doctors/services";
+import {
+  getDoctorAvailableShifts,
+  getParsizTebDoctorShiftTimes,
+} from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
 import { toPersianTimes } from "@/lib/dateTimeHelper";
-import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
+import { Day, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { localStorageUtils } from "@/lib/utils/storage";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
@@ -45,48 +48,88 @@ export const DateTimeStage = ({
   const [selectedDay, setSelectedDay] = useState<DayValue | null>(today);
   const [parsizTebShifts, setParsizTebShifts] =
     useState<IGetParsizTebDoctorShiftTimesResponse | null>(null);
+  const [highLightedDays, setHighLightedDays] = useState<string[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(true);
 
-  const { isPending: isLoading, onSubmit: getDoctorReserveTimes } =
-    useAbortableCall<IGetParsizTebDoctorShiftTimesResponse[] | null>(
-      async ({ signal }) => {
-        if (!selectedDay) return null;
+  const {
+    isPending: isLoadingDoctorReserveTimes,
+    onSubmit: getDoctorReserveTimes,
+  } = useAbortableCall<IGetParsizTebDoctorShiftTimesResponse[] | null>(
+    async ({ signal }) => {
+      if (!selectedDay) return null;
 
-        const { year, month, day } = selectedDay;
-        const date: string = moment(
-          `${year}/${month}/${day}`,
-          "jYYYY/jMM/jDD"
-        ).format("YYYY-M-D");
+      const { year, month, day } = selectedDay;
+      const date: string = moment(
+        `${year}/${month}/${day}`,
+        "jYYYY/jMM/jDD"
+      ).format("YYYY-M-D");
 
-        const data = await getParsizTebDoctorShiftTimes(
-          {
-            CenterId: centerId,
-            DepartmentId: departmentId,
-            DoctorId: doctorId,
-            Date: date,
-          },
-          {
-            signal,
-          }
-        );
-
-        if (!data) {
-          setParsizTebShifts(null);
-          return null;
+      const data = await getParsizTebDoctorShiftTimes(
+        {
+          CenterId: centerId,
+          DepartmentId: departmentId,
+          DoctorId: doctorId,
+          Date: date,
+        },
+        {
+          signal,
         }
+      );
 
-        return data;
-      },
-      (data) => {
-        if (!data || data.length === 0) return setParsizTebShifts(null);
+      if (!data) {
+        setParsizTebShifts(null);
+        return null;
+      }
 
-        const result = data[0];
-        setValue("centerDoctorShiftRangeId", result.centerDoctorShiftRangeId);
-        setValue("requestDate", result.date);
-        setParsizTebShifts(result);
-      },
-      (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
-    );
+      return data;
+    },
+    (data) => {
+      if (!data || data.length === 0) return setParsizTebShifts(null);
+
+      const result = data[0];
+      setValue("centerDoctorShiftRangeId", result.centerDoctorShiftRangeId);
+      setValue("requestDate", result.date);
+      setParsizTebShifts(result);
+    },
+    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
+  );
+
+  const {
+    isPending: isLoadingDoctorAvailableShifts,
+    onSubmit: getDoctorAvailableShiftTimes,
+  } = useAbortableCall<string[] | null>(
+    async ({ signal }) => {
+      const data = await getDoctorAvailableShifts(
+        {
+          CenterId: centerId,
+          DepartmentId: departmentId,
+          DoctorId: doctorId,
+        },
+        {
+          signal,
+        }
+      );
+
+      if (!data) {
+        setHighLightedDays([]);
+        return null;
+      }
+
+      return data;
+    },
+    (data) => {
+      if (!data || data.length === 0) return setHighLightedDays([]);
+      let formattedDates: string[] = [];
+      data.forEach((date) => {
+        const formatted = moment(date).locale("fa").format("YYYY-MM-DD");
+        formattedDates.push(formatted);
+      });
+
+      setHighLightedDays(formattedDates);
+    },
+    (error) =>
+      console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFT_TIMES", error)
+  );
 
   const handleTimeClick = (time: string) => {
     const requestTimes = getValues("requestTimes");
@@ -115,10 +158,16 @@ export const DateTimeStage = ({
     getDoctorReserveTimes();
   }, [selectedDay]);
 
+  useEffect(() => {
+    getDoctorAvailableShiftTimes();
+  }, []);
+
   const requestTimes = watch("requestTimes");
   const centerDoctorShiftRangeId = watch("centerDoctorShiftRangeId");
   const requestDate = watch("requestDate");
 
+  const isLoading =
+    isLoadingDoctorReserveTimes || isLoadingDoctorAvailableShifts;
   const isDisabled =
     requestTimes?.length === 0 || !centerDoctorShiftRangeId || !requestDate;
   const startYear = today.year;
@@ -139,6 +188,7 @@ export const DateTimeStage = ({
                 selectorEndingYear={endYear}
                 value={selectedDay}
                 onChange={(v) => setSelectedDay(v)}
+                highLightedDays={highLightedDays}
               />
             </div>
             <hr className="text-gray-300 w-full lg:hidden" />

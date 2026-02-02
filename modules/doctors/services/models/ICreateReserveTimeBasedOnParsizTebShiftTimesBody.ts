@@ -6,7 +6,8 @@ export interface ICreateReserveTimeBasedOnParsizTebShiftTimesBody {
   centerId: number;
   requestTimes: string[];
   requestDate: string;
-  serviceId: number;
+  doctorServiceType: number;
   comment?: string;
+  bankId: number;
   redirectUrl: string;
 }

@@ -13,6 +13,8 @@ import { BadgeUI } from "@/common/ui/badgeUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { getPaymentUrl } from "@/common/services";
 import { useConfirm } from "@/common/ui/confirmUI";
+import { CoolDownTimerUI } from "@/common/ui/coolDownTimerUI";
+import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { useReservedTimesCtx } from "../../context/reservedTimes";
 
@@ -95,6 +97,29 @@ export const Table = () => {
   }, [pageNumber]);
 
   const columns: IColumn<ItemType>[] = [
+    {
+      title: "",
+      key: "regCountdown",
+      dataIndex: "regCountdown",
+      width: 40,
+      render: (v: number) => (
+        <TooltipUI
+          title={
+            v === 0
+              ? "نوبت ثبت نهائی/منقضی شده است"
+              : "مهلت باقی مانده جهت پرداخت و ثبت نهائی نوبت"
+          }
+        >
+          {v !== 0 ? (
+            <div>
+              <CoolDownTimerUI secondsLeft={v} />
+            </div>
+          ) : (
+            <div></div>
+          )}
+        </TooltipUI>
+      ),
+    },
     {
       title: "پزشک معالج",
       key: "doctorFullName",

@@ -7,6 +7,7 @@ import moment from "jalali-moment";
 
 import {
   getDoctorAvailableReserveTimes,
+  getDoctorAvailableShifts,
   getDoctorNearestReserveTime,
 } from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
@@ -69,6 +70,7 @@ export const DateTimeStage = ({
   const [dateTimePickKind, setDateTimePickKind] = useState<DateTimePickKind>(
     DateTimePickKind.Closest
   );
+  const [highLightedDays, setHighLightedDays] = useState<string[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   const {
@@ -153,6 +155,43 @@ export const DateTimeStage = ({
     (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
   );
 
+  const {
+    isPending: isLoadingDoctorAvailableShifts,
+    onSubmit: getDoctorAvailableShiftTimes,
+  } = useAbortableCall<string[] | null>(
+    async ({ signal }) => {
+      const data = await getDoctorAvailableShifts(
+        {
+          CenterId: centerId,
+          DepartmentId: departmentId,
+          DoctorId: doctorId,
+        },
+        {
+          signal,
+        }
+      );
+
+      if (!data) {
+        setHighLightedDays([]);
+        return null;
+      }
+
+      return data;
+    },
+    (data) => {
+      if (!data || data.length === 0) return setHighLightedDays([]);
+      let formattedDates: string[] = [];
+      data.forEach((date) => {
+        const formatted = moment(date).locale("fa").format("YYYY-MM-DD");
+        formattedDates.push(formatted);
+      });
+
+      setHighLightedDays(formattedDates);
+    },
+    (error) =>
+      console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFT_TIMES", error)
+  );
+
   const getShifts = () => {
     switch (dateTimePickKind) {
       case DateTimePickKind.Closest:
@@ -186,6 +225,10 @@ export const DateTimeStage = ({
   useEffect(() => {
     getShifts();
   }, [dateTimePickKind, selectedDay]);
+
+  useEffect(() => {
+    getDoctorAvailableShiftTimes();
+  }, []);
 
   const shiftId = watch("shiftId");
   const timeId = watch("timeId");
@@ -253,6 +296,7 @@ export const DateTimeStage = ({
         >
           <p className="text-sm text-gray-500">نزدیک‌‌‌‌ترین نوبت خالی:</p>
           {isGetNearestReserveTimeLoading &&
+          isLoadingDoctorAvailableShifts &&
           dateTimePickKind === DateTimePickKind.Closest ? (
             <div className="w-full h-full flex items-center justify-center ">
               <ICONS.Loader className="size-5 animate-spin" />
@@ -316,11 +360,13 @@ export const DateTimeStage = ({
                 selectorEndingYear={endYear}
                 value={selectedDay}
                 onChange={(v) => setSelectedDay(v)}
+                highLightedDays={highLightedDays}
               />
             </div>
             <hr className="text-gray-300 w-full lg:hidden" />
             <div className="lg:border-r lg:border-r-gray-300 min-h-[400px] w-3/4 relative">
               {isDoctorReserveTimesLoading &&
+              isLoadingDoctorAvailableShifts &&
               dateTimePickKind === DateTimePickKind.Custom ? (
                 <div className="w-full h-full flex items-center justify-center ">
                   <ICONS.Loader className="size-8 animate-spin" />

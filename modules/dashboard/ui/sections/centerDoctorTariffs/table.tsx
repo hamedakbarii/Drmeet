@@ -86,11 +86,11 @@ export const Table = () => {
       key: "percentagePayment",
       dataIndex: "percentagePayment",
       title: "درصد پرداخت",
-      render: (v: number) => toPersianDigits(v || 23),
+      render: (v: number) => toPersianDigits(v),
     },
     {
-      key: "status",
-      dataIndex: "status",
+      key: "isAvailable",
+      dataIndex: "isAvailable",
       title: "وضعیت",
       render: (v: boolean, r) => (
         <div className="flex justify-center">

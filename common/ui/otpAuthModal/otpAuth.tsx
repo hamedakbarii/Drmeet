@@ -13,10 +13,10 @@ import {
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { numberCheck } from "@/lib/numberCheck";
 import { useCooldown } from "@/hooks/useCoolDown";
+import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 import { SubmitButtons } from "../submitButtons";
 import { TextFieldUI } from "../textFieldUI";
-import { CoolDownTimerUI } from "../coolDownTimerUI";
 
 import { OtpAuthSchema } from "@/constants/schemas";
 import { Steps } from ".";
@@ -118,9 +118,17 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
           )}
         />
       </div>
+
       {isCoolingDown && (
         <p className="text-sm text-gray-500 text-center">
-          ارسال مجدد تا <CoolDownTimerUI secondsLeft={secondsLeft} />
+          ارسال مجدد تا
+          <span>
+            {`${toPersianDigits(
+              Math.floor(secondsLeft / 60)
+            )}:${toPersianDigits(
+              (secondsLeft % 60).toString().padStart(2, "0")
+            )}`}
+          </span>
         </p>
       )}
 

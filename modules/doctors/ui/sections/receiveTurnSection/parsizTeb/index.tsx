@@ -18,7 +18,7 @@ import { CenterStage } from "./centerStage";
 import { DateTimeStage } from "./dateTimeStage";
 import { ConfirmationStage } from "./confirmationStage";
 
-import { ReceiveTurnStage, User } from "@/constants/enums";
+import { DoctorServiceType, ReceiveTurnStage, User } from "@/constants/enums";
 import { ParsizTebReceiveTurnSchema } from "@/constants/schemas";
 import { ReceiveTurnDataKey } from "@/constants/keys";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
@@ -32,10 +32,11 @@ interface ParsizTebReceiveTurnProps {
   onCenterChange: (centerId: number) => void;
 }
 
-export const initService = {
+export const initTariff = {
   id: 0,
   name: "",
   price: 0,
+  doctorServiceType: DoctorServiceType.Others,
   payAble: 0,
 };
 
@@ -45,7 +46,7 @@ const defaultValues = {
   centerId: 0,
   requestTimes: [],
   requestDate: "",
-  service: initService,
+  service: initTariff,
   bankId: 0,
   comment: "",
 };
@@ -130,15 +131,16 @@ export const ParsizTebReceiveTurn = ({
           departmentId: values.departmentId ?? undefined,
           requestDate: values.requestDate!,
           requestTimes: values.requestTimes!,
-          serviceId: values.service.id,
+          doctorServiceType: values.tariff.doctorServiceType,
           comment: !!values.comment ? values.comment : undefined,
+          bankId: values.bankId,
           redirectUrl: window.location.origin + callBackUrl,
         },
         { signal }
       );
       if (!res) return null;
 
-      return { response: res.data, payAble: values.service.payAble };
+      return { response: res.data, payAble: values.tariff.payAble };
     },
     async (result) => {
       if (!result) return;

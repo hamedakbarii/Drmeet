@@ -81,8 +81,8 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
 
   // TODO: Get the user Wallet Balance
   const walletBalance = 1_524_340;
-  const servicePrice = watch("service.price");
-  const payAble = watch("service.payAble");
+  const servicePrice = watch("tariff.price");
+  const payAble = watch("tariff.payAble");
   const date = watch("date");
   const startTime = watch("startTime");
 

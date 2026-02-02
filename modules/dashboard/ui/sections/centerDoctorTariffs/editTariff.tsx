@@ -54,7 +54,7 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
     defaultValues: {
       percentagePayment: tariff?.percentagePayment || 0,
       price: tariff?.price || 0,
-      service: tariff?.serviceId || 0,
+      service: tariff?.id || 0,
       doctorServiceType: tariff?.doctorServiceType || DoctorServiceType.Others,
     },
     resolver: zodResolver(AddDoctorServiceSchema),
@@ -163,7 +163,7 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
                   (tariff
                     ? {
                         label: tariff.serviceName || "",
-                        value: tariff.serviceId,
+                        value: tariff.id,
                       }
                     : null)
                 }

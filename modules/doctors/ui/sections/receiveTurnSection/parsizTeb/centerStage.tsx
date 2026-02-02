@@ -17,7 +17,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
-import { FromType, initService } from ".";
+import { FromType, initTariff } from ".";
 import { IGetParsizTebCenterDepartmentsResponse } from "@/modules/doctors/services/models/IGetParsizTebCenterDepartmentsResponse";
 import { DoctorServiceType } from "@/constants/enums";
 
@@ -54,7 +54,7 @@ export const CenterStage = ({
   const [services, setServices] = useState<IService[] | null>(null);
   const centerId = watch("centerId");
   const departmentId = watch("departmentId");
-  const service = watch("service");
+  const tariff = watch("tariff");
 
   const handleClickCenter = async (id: number) => {
     setValue("departmentId", 0);
@@ -76,9 +76,9 @@ export const CenterStage = ({
   };
 
   const handleClickService = (s: IService) => {
-    if (s.id === service?.id) return setValue("service", initService);
+    if (s.id === tariff?.id) return setValue("tariff", initTariff);
 
-    return setValue("service", s);
+    return setValue("tariff", s);
   };
 
   const handleNext = () => {
@@ -121,7 +121,7 @@ export const CenterStage = ({
       async ({ signal }) => {
         if (!centerId || !departmentId) {
           setServices(null);
-          setValue("service", initService);
+          setValue("tariff", initTariff);
 
           return null;
         }
@@ -157,7 +157,7 @@ export const CenterStage = ({
     loadDoctorServices();
   }, [departmentId]);
 
-  const isDisabled = !centerId || !departmentId || service.id === 0;
+  const isDisabled = !centerId || !departmentId || tariff.id === 0;
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
@@ -198,7 +198,7 @@ export const CenterStage = ({
       </div>
 
       {/* select Doctor Center */}
-      <div className="w-full max-w-lg">
+      <div className="w-full max-w-lg space-y-5">
         <Divider className="text-gray-600">
           <p>مراکز پزشک</p>
         </Divider>
@@ -265,7 +265,7 @@ export const CenterStage = ({
                   type="button"
                   className={cn(
                     "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
-                    service?.id === s.id &&
+                    tariff?.id === s.id &&
                       "bg-primary hover:bg-primary text-gray-50"
                   )}
                   onClick={() => handleClickService(s)}

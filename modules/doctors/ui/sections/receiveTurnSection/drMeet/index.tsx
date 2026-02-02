@@ -32,7 +32,7 @@ interface DrMeetReceiveTurnProps {
   onCenterChange: (centerId: number) => void;
 }
 
-export const initService = {
+export const initTariff = {
   id: 0,
   name: "",
   price: 0,
@@ -43,7 +43,7 @@ const defaultValues = {
   shiftId: 0,
   timeId: 0,
   centerId: 0,
-  service: initService,
+  service: initTariff,
   departmentId: 0,
   bankId: 0,
   date: "",
@@ -120,22 +120,22 @@ export const DrMeetReceiveTurn = ({
 
       const res = await createReserveTime(
         {
-          doctorShiftId: values.shiftId!,
-          centerId: values.centerId!,
-          doctorTimeId: values.timeId!,
+          doctorShiftId: values.shiftId,
+          centerId: values.centerId,
+          doctorTimeId: values.timeId,
           doctorId,
           patientId: userInfo.user.personalInfo.customId,
-          date: values.date!,
+          date: values.date,
           description: !!values.description ? values.description : undefined,
-          serviceId: values.service?.id!,
-          bankId: values.bankId!,
+          tariffId: values.tariff.id,
+          bankId: values.bankId,
           redirectUrl: window.location.origin + callBackUrl,
         },
         { signal }
       );
       if (!res) return;
 
-      return { response: res.data, payAble: values.service.payAble };
+      return { response: res.data, payAble: values.tariff.payAble };
     },
     async (result) => {
       if (!result) return;

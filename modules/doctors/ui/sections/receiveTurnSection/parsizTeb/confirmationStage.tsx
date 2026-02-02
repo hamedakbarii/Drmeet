@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
-import { toPersianDigits } from "@/lib/dateTimeHelper";
+import {
+  toPersianDigits,
+  toPersianTimes,
+  ToShamsiDate,
+} from "@/lib/dateTimeHelper";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -72,8 +76,10 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
 
   // TODO: Get the user Wallet Balance
   const walletBalance = 1_524_340;
-  const servicePrice = watch("service.price");
-  const payAble = watch("service.payAble");
+  const servicePrice = watch("tariff.price");
+  const payAble = watch("tariff.payAble");
+  const date = watch("requestDate");
+  const startTime = watch("requestTimes")[0];
   // const payAble =
 
   // const isDisabled = !(
@@ -125,12 +131,34 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         </div> */}
 
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
-          <div className="space-y-1 flex gap-2">
-            <p>مبلغ خدمت:</p>
+          <div className="space-y-1 ">
+            <div className="space-y-1 flex gap-2">
+              <p>تاریخ نوبت:</p>
 
-            <p className="font-semibold">
-              {`${servicePrice.toLocaleString("fa-IR")} ريال`}
-            </p>
+              <p className="font-semibold">{ToShamsiDate(date)}</p>
+            </div>
+            <div className="space-y-1 flex gap-2">
+              <p>زمان نوبت:</p>
+
+              <p className="font-semibold">{toPersianTimes(startTime)}</p>
+            </div>
+          </div>
+
+          <div className="space-y-1 ">
+            <div className="space-y-1 flex gap-2">
+              <p>مبلغ خدمت:</p>
+
+              <p className="font-semibold">
+                {`${servicePrice.toLocaleString("fa-IR")} ريال`}
+              </p>
+            </div>
+            <div className="space-y-1 flex gap-2">
+              <p>مبلغ قابل پرداخت:</p>
+
+              <p className="font-semibold">
+                {`${payAble.toLocaleString("fa-IR")} ريال`}
+              </p>
+            </div>
           </div>
           {/* <div className="space-y-1 flex gap-2">
             <p>مبلغ قابل پرداخت:</p>

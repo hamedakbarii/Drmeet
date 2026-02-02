@@ -1,7 +1,7 @@
 "use client";
 
 import _ from "lodash";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Calendar,
   CalendarProps,
@@ -35,17 +35,21 @@ export const CalendarUI = ({ highLightedDays, ...props }: CalendarUIProps) => {
     return props.onChange(day);
   };
 
-  const customDaysClassName: (Day & { className: string })[] =
-    highLightedDays?.map((date) => {
+  const customDaysClassName: (Day & { className: string })[] = useMemo(() => {
+    if (!highLightedDays) return [];
+
+    const days = highLightedDays.map((date) => {
       const [year, month, day] = date.split("-").map((item) => +item);
 
       return {
         year,
         month,
         day,
-        className: "!border !border-primary !bg-primary/10 !mx-[1px]",
+        className: "border !border-primary !mx-[1px]",
       };
-    }) || [];
+    });
+    return days;
+  }, [highLightedDays]);
 
   const handleToday = () => {
     if (!props.onChange) return;

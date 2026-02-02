@@ -5,12 +5,14 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { PopoverCol } from "./popoverCol";
 
 interface CenterServicesProps {
   services: string[];
 }
 
 const MAX_DISPLAY_SERVICES = 5;
+const MAX_SERVICES_CHARACTERS = 20;
 
 export const Services = ({ services }: CenterServicesProps) => {
   const [showMore, setShowMore] = useState(false);
@@ -20,12 +22,12 @@ export const Services = ({ services }: CenterServicesProps) => {
       {services
         .slice(0, showMore ? services.length : MAX_DISPLAY_SERVICES)
         .map((s, index) => (
-          <p
+          <PopoverCol
             key={index}
             className="bg-sky-600 text-gray-50 text-sm rounded-lg min-w-[100px] text-center px-4 py-2"
-          >
-            {s}
-          </p>
+            title={s}
+            maxLengthValue={MAX_SERVICES_CHARACTERS}
+          />
         ))}
       {!showMore &&
         services
@@ -38,7 +40,7 @@ export const Services = ({ services }: CenterServicesProps) => {
               key={index}
               className="bg-sky-600/20 text-gray-50 text-sm rounded-lg min-w-[100px] text-center px-4 py-2"
             >
-              {s}
+              {`${s.slice(0, MAX_SERVICES_CHARACTERS)}...`}
             </p>
           ))}
       {services.length > MAX_DISPLAY_SERVICES && (

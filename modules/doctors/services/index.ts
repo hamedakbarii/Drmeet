@@ -22,6 +22,7 @@ import { ICreateReserveTimeBasedOnParsizTebShiftTimesBody } from "./models/ICrea
 import { ICreateReserveTimeResponse } from "./models/ICreateReserveTimeResponse";
 import { IGetDoctorReservedTimesParams } from "./models/IGetDoctorReservedTimesParams";
 import { ICreateReserveTimeBasedOnParsizTebShiftTimesResponse } from "./models/ICreateReserveTimeBasedOnParsizTebShiftTimesResponse";
+import { IGetDoctorAvaialbleShiftsParams } from "./models/IGetDoctorAvaialbleShiftsParams";
 
 const getDoctors = async (
   params: IGetDoctorsParams,
@@ -297,6 +298,27 @@ const getDoctorReservedTimes = async (
   }
 };
 
+const getDoctorAvailableShifts = async (
+  params: IGetDoctorAvaialbleShiftsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<IResBase<string[]>>(
+      "DoctorReserveTimes/GetDoctorReservedTimesFor30Day",
+      {
+        ...config,
+        params,
+      }
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFTS", error);
+  }
+};
+
 export {
   getDoctors,
   getDoctorFilters,
@@ -312,4 +334,5 @@ export {
   getParsizTebDoctorShiftTimes,
   createReserveTimeBasedOnParsizTebShiftTimes,
   getDoctorReservedTimes,
+  getDoctorAvailableShifts,
 };

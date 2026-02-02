@@ -621,9 +621,10 @@ const ParsizTebReceiveTurnSchema = z.object({
   departmentId: z.number().min(1),
   requestTimes: z.array(z.string()).min(1),
   requestDate: z.string().min(1),
-  service: z.object({
+  tariff: z.object({
     id: z.number().min(1),
     name: z.string().min(1),
+    doctorServiceType: z.nativeEnum(DoctorServiceType),
     price: z.number().min(1),
     payAble: z.number().min(0),
   }),
@@ -643,7 +644,7 @@ const DrMeetReceiveTurnSchema = z.object({
   date: z.string().min(1),
   startTime: z.string().min(1),
   centerId: z.number().min(1),
-  service: z.object({
+  tariff: z.object({
     id: z.number().min(1),
     name: z.string().min(1),
     price: z.number().min(1),

@@ -46,7 +46,7 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
   } = useForm<z.infer<typeof AddDoctorTariffSchema>>({
     defaultValues: {
       doctorId: doctorTariff?.doctorId || 0,
-      servicesAvailableId: doctorTariff?.serviceId || 0,
+      servicesAvailableId: doctorTariff?.id || 0,
       price: doctorTariff?.price || 0,
       percentagePayment: doctorTariff?.percentagePayment || 0,
     },
@@ -217,7 +217,7 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
                       (o) => o.value === field.value
                     ) || {
                       label: selectedDoctorTariff!.serviceName,
-                      value: doctorTariff!.serviceId,
+                      value: doctorTariff!.id,
                     }
                   }
                   onChange={(o) => field.onChange(o ? o.value : "")}
