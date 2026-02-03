@@ -39,8 +39,10 @@ const RegisterPatient = async (
       body,
       config
     );
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+    return data;
   } catch (error) {
     console.log("ERROR_IN_REGISTER_PATIENT", error);
   }
@@ -57,7 +59,10 @@ const RegisterDoctor = async (
       config
     );
 
-    return res.data;
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
   } catch (error) {
     console.log("ERROR_IN_REGISTER_DOCTOR", error);
   }
@@ -73,8 +78,10 @@ const CenterRegister = async (
       body,
       config
     );
+    if (!res || !res.data) return;
 
-    return res.data;
+    const { data } = res.data;
+    return data;
   } catch (error) {
     console.log("ERROR_IN_CENTER_LOGIN", error);
   }

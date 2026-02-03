@@ -321,6 +321,7 @@ export const DatePickerUI = memo(
         )}
         {showClear && (
           <IconButton
+            disabled={disabled}
             onClick={onClear}
             className="!absolute !left-1 !top-1/2 !p-1.5 !-translate-y-1/2 !z-20 !cursor-pointer"
           >

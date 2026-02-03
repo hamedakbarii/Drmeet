@@ -194,16 +194,24 @@ export const toPersianTimes = (time: string, delimeter = false) => {
   const [hour, minute] = time.split(":");
 
   if (delimeter) {
-    if (+hour > 0)
-      return `${toPersianDigits(hour)}:${toPersianDigits(minute)} دقیقه`;
+    if (+hour > 0) {
+      if (+minute > 10)
+        return `${toPersianDigits(hour)} ساعت و ${toPersianDigits(
+          minute
+        )} دقیقه`;
 
-    if (+minute < 10) {
-      const number = minute.slice(1);
+      const normalizedMinute = minute.slice(1);
 
-      return `${toPersianDigits(number)} ثانیه`;
+      return `${toPersianDigits(hour)} ساعت و ${toPersianDigits(
+        normalizedMinute
+      )} دقیقه`;
     }
 
-    return `${toPersianDigits(minute)} ثانیه`;
+    if (+minute > 10) return `${toPersianDigits(minute)} دقیقه`;
+
+    const normalizedMinute = minute.slice(1);
+
+    return `${toPersianDigits(normalizedMinute)} دقیقه`;
   }
 
   return `${toPersianDigits(hour)}:${toPersianDigits(minute)}`;

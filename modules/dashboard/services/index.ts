@@ -136,6 +136,12 @@ import { ICreateLicenseBody } from "./models/ICreateLicenseBody";
 import { IEditLicenseBody } from "./models/IEditLicenseBody";
 import { IGetLicenseByCenterIdResponse } from "./models/IGetLicenseByCenterIdResponse";
 import { IUpdateCenterLicenseBody } from "./models/IUpdateCenterLicenseBody";
+import { IGetConsultationRequestsResponse } from "./models/IGetConsultationRequestsResponse";
+import { IGetConsultationRequestsParams } from "./models/IGetConsultationRequestsParams";
+import { IGetConsultationRequestByIdResponse } from "./models/IGetConsultationRequestByIdResponse";
+import { IEditConsultationRequestBody } from "./models/IEditConsultationRequestBody";
+import { IDeleteCenterPictureBody } from "./models/IDeleteCenterPictureBody";
+import { IAddCenterPictureBody } from "./models/IAddCenterPictureBody";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -718,6 +724,29 @@ const editCenterDepartmentName = async (
   }
 };
 
+const addCenterPicture = async (
+  body: IAddCenterPictureBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/AddPicture",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_ADDING_CENTER_PICTURE", error);
+  }
+};
+
 const editCenterPicture = async (
   body: IEditCenterPictureBody,
   config?: AxiosRequestConfig<any>
@@ -738,6 +767,29 @@ const editCenterPicture = async (
     return res.data;
   } catch (error) {
     console.log("ERROR_IN_EDITING_CENTER_PICTURE", error);
+  }
+};
+
+const deleteCenterPicture = async (
+  body: IDeleteCenterPictureBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/DeletePicture",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_CENTER_PICTURE", error);
   }
 };
 
@@ -2736,6 +2788,98 @@ const updateCenterLicense = async (
   }
 };
 
+const getConsultationRequests = async (
+  params: IGetConsultationRequestsParams,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetConsultationRequestsResponse>
+    >("PatientConsultationRequests/GetPatientConsultationRequests", {
+      ...config,
+      params,
+      headers: {
+        ...config?.headers,
+        requiresAuth: true,
+      },
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CONSULTATION_REQUESTS", error);
+  }
+};
+
+const getConsultationRequestById = async (
+  id: number,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<
+      IResBase<IGetConsultationRequestByIdResponse>
+    >(`PatientConsultationRequests/GetPatientConsultationRequest/${id}`, {
+      ...config,
+      headers: {
+        ...config?.headers,
+        requiresAuth: true,
+      },
+    });
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CONSULTATION_REQUEST_BY_ID", error);
+  }
+};
+
+const editConsultationRequest = async (
+  body: IEditConsultationRequestBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "PatientConsultationRequests/EditPatientConsultationRequest",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_EDITTING_CONSULTATION_REQUEST", error);
+  }
+};
+
+const deleteConsultationRequest = async (
+  id: number,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `PatientConsultationRequests/DeletePatientConsultationRequest/${id}`,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_CONSULTATION_REQUEST", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -2764,7 +2908,9 @@ export {
   editCenterSupplementalInsurances,
   editCenterDepartments,
   editCenterDepartmentName,
+  addCenterPicture,
   editCenterPicture,
+  deleteCenterPicture,
   editCenterLocation,
   getDoctorTariffs,
   getDoctorTariffsById,
@@ -2855,4 +3001,8 @@ export {
   editLicense,
   deleteLicense,
   updateCenterLicense,
+  getConsultationRequests,
+  getConsultationRequestById,
+  editConsultationRequest,
+  deleteConsultationRequest,
 };

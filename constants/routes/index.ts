@@ -226,6 +226,11 @@ class Authorization implements IAuthorization {
             icon: ICONS.Hospital,
           },
           {
+            href: "/dashboard/online-consultation",
+            label: "مشاوره آنلاین",
+            icon: ICONS.OnlineConsultation,
+          },
+          {
             href: "/dashboard/edit-profile",
             label: "پروفایل",
             icon: ICONS.User,
@@ -286,12 +291,12 @@ class Authorization implements IAuthorization {
       case User.Patient: {
         const patientRoutes = [
           "/dashboard",
-          "/dashboard/consultations/*",
           "/dashboard/edit-profile/*",
           "/dashboard/medical-files/*",
           "/dashboard/reception-records/*",
           "/dashboard/reserved-times/*",
           "/dashboard/electronic-record/*",
+          "/dashboard/online-consultation/*",
         ];
         privateRoutes.push(...patientRoutes);
         break;

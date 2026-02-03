@@ -29,9 +29,11 @@ import { User } from "@/constants/enums";
 interface EditTariffProps {
   onClose: () => void;
 }
+type IForm = z.infer<typeof AddDoctorServiceSchema>;
 
 const doctorServiceTypeOptions = Object.entries(DoctorServiceType)
   .filter(([, value]) => typeof value === "number")
+  .slice(1)
   .map(([, value]) => ({
     label: DoctorServiceTypeLabel[value as DoctorServiceType],
     value: value as DoctorServiceType,
@@ -50,11 +52,10 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
     formState: { errors },
     handleSubmit,
     reset,
-  } = useForm<z.infer<typeof AddDoctorServiceSchema>>({
+  } = useForm<IForm>({
     defaultValues: {
       percentagePayment: tariff?.percentagePayment || 0,
       price: tariff?.price || 0,
-      service: tariff?.id || 0,
       doctorServiceType: tariff?.doctorServiceType || DoctorServiceType.Others,
     },
     resolver: zodResolver(AddDoctorServiceSchema),
@@ -70,7 +71,7 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof AddDoctorServiceSchema>, { signal }) => {
+    async (values: IForm, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
         userInfo?.userRoles
@@ -91,7 +92,6 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
           doctorId: +params.doctorId,
           percentagePayment: values.percentagePayment,
           price: values.price,
-          servicesAvailableId: values.service,
           doctorServiceType: values.doctorServiceType,
         },
         { signal }
@@ -149,38 +149,6 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
         onSubmit={handleSubmit(onSubmit)}
         className="grid grid-cols-1 sm:grid-cols-2 gap-3"
       >
-        <div className="space-y-2">
-          <Controller
-            control={control}
-            name="service"
-            render={({ field }) => (
-              <AutocompleteCustom
-                {...field}
-                disabled={isPending}
-                label="خدمت"
-                value={
-                  servicesListOptions.find((s) => s.value === field.value) ??
-                  (tariff
-                    ? {
-                        label: tariff.serviceName || "",
-                        value: tariff.id,
-                      }
-                    : null)
-                }
-                onChange={(o) => field.onChange(o ? o.value : 0)}
-                selectOption={servicesListOptions}
-                onLoadMore={loadServicesList}
-              />
-            )}
-          />
-          <ErrorMessage
-            errors={errors}
-            name="service"
-            render={({ message }) => (
-              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-            )}
-          />
-        </div>
         <div className="space-y-2">
           <Controller
             control={control}

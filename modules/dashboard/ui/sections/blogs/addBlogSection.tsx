@@ -25,6 +25,8 @@ import { TagInputUI } from "@/common/ui/tagInputUI";
 import { AddBlogSchema } from "@/constants/schemas";
 import { User, FileUploadType } from "@/constants/enums";
 
+type IForm = z.infer<typeof AddBlogSchema>;
+
 const defaultValues = {
   title: "",
   text: "",
@@ -42,7 +44,7 @@ export const AddBlogSection = () => {
     formState: { errors },
     handleSubmit,
     reset,
-  } = useForm<z.infer<typeof AddBlogSchema>>({
+  } = useForm<IForm>({
     defaultValues,
     resolver: zodResolver(AddBlogSchema),
   });
@@ -53,7 +55,7 @@ export const AddBlogSection = () => {
   };
 
   const { isPending, onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof AddBlogSchema>, { signal }) => {
+    async (values: IForm, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center, User.Doctor],
         userInfo?.userRoles

@@ -19,6 +19,7 @@ import {
   LayoutPageType,
   AppointmentType,
 } from "../enums";
+import { OnlineConsultationStatus } from "../enums/onlineConsultationStatus";
 
 export const BLOG_MAXIMUM_LENGTH = 2000;
 export const MAX_DESCRIPTION_LENGTH = 200;
@@ -493,23 +494,17 @@ const AddBlogSchema = z.object({
     .string({
       message: "عنوان الزامیسیت",
     })
-    .min(1, "عنوان الزامیست")
-    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+    .min(1, "عنوان الزامیست"),
   summaryText: z
     .string({
       message: "عنوان الزامیسیت",
     })
-    .min(1, "عنوان الزامیست")
-    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+    .min(1, "عنوان الزامیست"),
   text: z
     .string({
       message: "متن الزامیست",
     })
-    .min(1, "متن الزامیست")
-    .max(
-      BLOG_MAXIMUM_LENGTH,
-      `متن نباید بیشتر از ${toPersianDigits(BLOG_MAXIMUM_LENGTH)} کارکتر شود`
-    ),
+    .min(1, "متن الزامیست"),
   tags: z
     .array(z.string(), {
       message: "برچسب الزامیست",
@@ -529,23 +524,17 @@ const EditBlogSchema = z.object({
     .string({
       message: "عنوان الزامیسیت",
     })
-    .min(1, "عنوان الزامیست")
-    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+    .min(1, "عنوان الزامیست"),
   summaryText: z
     .string({
       message: "عنوان الزامیسیت",
     })
-    .min(1, "عنوان الزامیست")
-    .max(100, `عنوان نباید بیشتر از ${toPersianDigits(100)} کارکتر شود`),
+    .min(1, "عنوان الزامیست"),
   text: z
     .string({
       message: "متن الزامیست",
     })
-    .min(1, "متن الزامیست")
-    .max(
-      BLOG_MAXIMUM_LENGTH,
-      `متن نباید بیشتر از ${toPersianDigits(BLOG_MAXIMUM_LENGTH)} کارکتر شود`
-    ),
+    .min(1, "متن الزامیست"),
   tags: z
     .array(z.string(), {
       message: "برچسب الزامیست",
@@ -734,11 +723,6 @@ const AddDoctorTariffSchema = z.object({
       message: "پزشک را انتخاب کنید",
     })
     .min(1, "پزشک را انتخاب کنید"),
-  servicesAvailableId: z
-    .number({
-      message: "خدمت را انتخاب کنید",
-    })
-    .min(1, "خدمت را انتخاب کنید"),
   price: z
     .number({
       message: "مبلغ را وارد کنید",
@@ -898,46 +882,7 @@ const AddFeedbackSchema = z.object({
     .min(0),
 });
 
-const AddConsultationSchema = z.object({
-  doctor: z
-    .number({
-      message: "پزشک را انتخاب کنید",
-    })
-    .min(1, "پزشک را انتخاب کنید")
-    .default(0),
-  servicesAvailable: z
-    .number({
-      message: "خدمت را انتخاب کنید",
-    })
-    .min(1, "خدمت را انتخاب کنید")
-    .default(0),
-  price: z
-    .number({
-      message: "مبلغ را وارد کنید",
-    })
-    .min(1, "مبلغ را وارد کنید")
-    .default(0),
-  percentagePayment: z
-    .number({
-      message: "درصد پرداخت را وارد کنید",
-    })
-    .min(1, "درصد پرداخت را وارد کنید")
-    .max(100, "حداکثر درصد پرداخت صد می‌باشد")
-    .default(0),
-  consultationType: z
-    .nativeEnum(ConsultationType, {
-      message: "نوع مشاوره را مشخص کنید",
-    })
-    .default(ConsultationType.Text),
-});
-
 const AddDoctorServiceSchema = z.object({
-  service: z
-    .number({
-      message: "خدمت را انتخاب کنید",
-    })
-    .min(1, "خدمت را انتخاب کنید")
-    .default(0),
   price: z
     .number({
       message: "مبلغ را وارد کنید",
@@ -1247,6 +1192,22 @@ const RequestConsultationSchema = z.object({
     .min(1, "توضیحات الزامیست"),
 });
 
+const AddConsultationSchema = z.object({
+  doctor: z
+    .number({
+      message: "پزشک را انتخاب کنید",
+    })
+    .min(1, "پزشک را انتخاب کنید"),
+  service: z
+    .number({
+      message: "پزشک را انتخاب کنید",
+    })
+    .min(1, "پزشک را انتخاب کنید"),
+  description: z.string({
+    message: "توضیحات را وارد کنید",
+  }),
+});
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1280,7 +1241,6 @@ export {
   AddDoctorToCenterSchema,
   EditDoctorToCenterSchema,
   WorkPlaceSchema,
-  AddConsultationSchema,
   CreateBlogCommentSchema,
   AddFeedbackSchema,
   AddMedicalFileSchema,
@@ -1299,4 +1259,5 @@ export {
   AddLicenseSchema,
   UpdateCenterLicenseSchema,
   RequestConsultationSchema,
+  AddConsultationSchema,
 };

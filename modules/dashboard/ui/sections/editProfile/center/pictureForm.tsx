@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import {
+  addCenterPicture,
+  deleteCenterPicture,
   editCenterPicture,
   getCenterPictures,
 } from "@/modules/dashboard/services";
@@ -36,7 +37,6 @@ type ICenterPicture = Omit<
 };
 
 export const PictureForm = () => {
-  const router = useRouter();
   const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
@@ -74,10 +74,11 @@ export const PictureForm = () => {
       (user) => {
         if (!user) return null;
 
-        const centerPictures = user.picture.map((p, index) => ({
-          ...p,
-          id: index,
+        const centerPictures = user.picture.map((p) => ({
+          id: p.pictureId,
+          picture: p.picture,
           pictureExtension: p.picture.substring(p.picture.lastIndexOf(".")),
+          pictureType: p.pictureType,
         }));
 
         setProfilePicture(user.mainPicture);
@@ -147,37 +148,86 @@ export const PictureForm = () => {
     (isPending) => setIsLoading(isPending)
   );
 
-  const onAdd = ({
-    pictureType,
-    picture,
-    extension,
-  }: {
-    pictureType: number;
-    picture: string;
-    extension: string;
-  }) => {
-    const newCenterPictures: ICenterPicture[] =
-      centerPictures.length > 0
-        ? [
-            ...centerPictures,
-            {
-              id: centerPictures[centerPictures.length - 1].id + 1,
-              pictureType,
-              picture,
-              pictureExtension: extension,
-            },
-          ]
-        : [
-            {
-              id: 1,
-              pictureType,
-              picture,
-              pictureExtension: extension,
-            },
-          ];
+  const { onSubmit: onAdd } = useAbortableCall(
+    async (
+      values: {
+        pictureType: number;
+        picture: string;
+        extension: string;
+      },
+      { signal }
+    ) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
 
-    setCenterPictures(newCenterPictures);
-  };
+      if (!workPlace || !workPlace.centerId) return null;
+
+      const { centerId } = workPlace;
+
+      const res = await addCenterPicture(
+        {
+          centerId,
+          picture: values.picture,
+          pictureExtension: values.extension,
+          pictureType: values.pictureType,
+        },
+        { signal }
+      );
+      if (!res) return null;
+
+      return res.message;
+    },
+    (message) => {
+      if (!message) return;
+
+      toast.success(message);
+      loadCenterPictures();
+    },
+    (error) => console.log("ERROR_IN_ADDING_CENTER_PICTURE", error),
+    setIsLoading
+  );
+
+  const { onSubmit: onDelete } = useAbortableCall(
+    async (id: number, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (!hasAccess) {
+        console.error(message);
+        return null;
+      }
+
+      if (!workPlace || !workPlace.centerId) return null;
+
+      const { centerId } = workPlace;
+
+      const res = await deleteCenterPicture(
+        {
+          centerId,
+          pictureId: id,
+        },
+        { signal }
+      );
+      if (!res) return null;
+
+      return res.message;
+    },
+    (message) => {
+      if (!message) return;
+
+      toast.success(message);
+      loadCenterPictures();
+    },
+    (error) => console.log("ERROR_IN_DELETING_CENTER_PICTURE", error),
+    setIsLoading
+  );
 
   const onEdit = ({ id, pictureType }: { id: number; pictureType: number }) => {
     const index = centerPictures.findIndex((p) => p.id === id);
@@ -197,19 +247,22 @@ export const PictureForm = () => {
     setProfilePicture(picture);
   };
 
-  const onDelete = async (id: number) => {
+  const handleDelete = async (id: number) => {
     await confirm({
       description: "آیا از حذف این عکس مطمئنید؟",
     }).then(() => {
-      const newList = centerPictures.filter((p) => p.id !== id);
+      onDelete(id);
+      // const newList = centerPictures.filter((p) => p.id !== id);
 
-      setCenterPictures(newList);
+      // setCenterPictures(newList);
     });
   };
 
-  // useEffect(() => {
-  //   loadCenterPictures();
-  // }, [userInfo]);
+  useEffect(() => {
+    loadCenterPictures();
+  }, [userInfo]);
+
+  console.log(centerPictures);
 
   return (
     <div className="p-2 h-full relative">
@@ -226,14 +279,14 @@ export const PictureForm = () => {
                 item={p}
                 disabled={isLoading}
                 profilePicture={profilePicture}
-                onDelete={onDelete}
+                onDelete={handleDelete}
                 onEdit={onEdit}
                 onSetAsProfile={onSetAsProfile}
               />
             ))}
       </div>
 
-      <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
+      {/* <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
         <SubmitButtons
           loading={isLoading}
           disabled={isLoading}
@@ -241,7 +294,7 @@ export const PictureForm = () => {
           onCancel={router.back}
           cancelLabel="برگشت"
         />
-      </div>
+      </div> */}
     </div>
   );
 };

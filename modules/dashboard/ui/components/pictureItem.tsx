@@ -133,7 +133,8 @@ const PictureItem = ({
               </>
             ) : (
               <>
-                <TooltipUI title="ویرایش" placement="bottom">
+                {/* TODO: UnComment this when /api/Center/Update/UpdatePicture body model is updated */}
+                {/* <TooltipUI title="ویرایش" placement="bottom">
                   <button
                     type="button"
                     disabled={disabled}
@@ -142,7 +143,7 @@ const PictureItem = ({
                   >
                     <ICONS.Edit className="size-4.5" />
                   </button>
-                </TooltipUI>
+                </TooltipUI> */}
                 <TooltipUI title="حذف" placement="bottom">
                   <button
                     type="button"

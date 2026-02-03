@@ -42,7 +42,6 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
   } = useForm<z.infer<typeof AddDoctorTariffSchema>>({
     defaultValues: {
       doctorId: 0,
-      servicesAvailableId: 0,
       price: 0,
       percentagePayment: 0,
     },
@@ -80,7 +79,6 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
         {
           centerId,
           doctorId: values.doctorId,
-          servicesAvailableId: values.servicesAvailableId,
           percentagePayment: +values.percentagePayment,
           price: +values.price,
           doctorServiceType: DoctorServiceType.Others,
@@ -197,32 +195,6 @@ export const AddTariffByCenter = ({ onClose }: AddTariffByCenterProps) => {
             <ErrorMessage
               errors={errors}
               name="doctorId"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-              )}
-            />
-          </div>
-          <div className="!space-y-1">
-            <Controller
-              control={control}
-              name="servicesAvailableId"
-              render={({ field }) => (
-                <AutocompleteCustom
-                  disabled={isFetching || isPending}
-                  label="خدمت"
-                  selectOption={servicesListOptions}
-                  onLoadMore={getServices}
-                  value={
-                    servicesListOptions.find((o) => o.value === field.value) ||
-                    null
-                  }
-                  onChange={(o) => field.onChange(o ? o.value : "")}
-                />
-              )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="servicesAvailableId"
               render={({ message }) => (
                 <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}

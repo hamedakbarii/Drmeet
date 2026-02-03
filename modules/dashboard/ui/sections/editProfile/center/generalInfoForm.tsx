@@ -98,8 +98,8 @@ export const GeneralInfoForm = ({
 
       const { centerId } = workPlace;
       let dateOfEstablishment: string | undefined = undefined;
-      let mainPicture: string = "";
-      let pictureExtension: string = "";
+      let mainPicture: string | undefined;
+      let pictureExtension: string | undefined;
 
       if (values.mainPicture) {
         if (typeof values.mainPicture !== "string") {

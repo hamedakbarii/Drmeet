@@ -38,7 +38,6 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
     reset,
   } = useForm<Omit<z.infer<typeof AddDoctorTariffSchema>, "doctorId">>({
     defaultValues: {
-      servicesAvailableId: 0,
       price: 0,
       percentagePayment: 0,
     },
@@ -72,7 +71,6 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
       const res = await createDoctorTariff(
         {
           doctorId: userInfo.user.personalInfo.customId,
-          servicesAvailableId: values.servicesAvailableId,
           percentagePayment: +values.percentagePayment,
           price: +values.price,
           doctorServiceType: DoctorServiceType.Others,
@@ -136,32 +134,6 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
     <DialogUI open title="افزودن تعرفه" onClose={handleClose} maxWidth="sm">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <div className="!space-y-1">
-            <Controller
-              control={control}
-              name="servicesAvailableId"
-              render={({ field }) => (
-                <AutocompleteCustom
-                  disabled={isFetching || isPending}
-                  label="خدمت"
-                  selectOption={centersListOptions}
-                  onLoadMore={getServices}
-                  value={
-                    centersListOptions.find((o) => o.value === field.value) ||
-                    null
-                  }
-                  onChange={(o) => field.onChange(o ? o.value : "")}
-                />
-              )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="servicesAvailableId"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-              )}
-            />
-          </div>
           <div className="!space-y-1">
             <Controller
               control={control}

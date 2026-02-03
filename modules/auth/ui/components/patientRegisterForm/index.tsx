@@ -18,11 +18,11 @@ import { BaseInfoStep } from "./baseInfoStep";
 import { UserInfoStep } from "./userInfoStep";
 
 import { RegisterSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums";
 
 interface PatientRegisterFormProps {
   nationalCode?: string;
 }
+type IForm = z.infer<typeof RegisterSchema>;
 
 export const PatientRegisterForm = ({
   nationalCode,
@@ -30,7 +30,7 @@ export const PatientRegisterForm = ({
   const router = useRouter();
   const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
-  const form = useForm<z.infer<typeof RegisterSchema>>({
+  const form = useForm<IForm>({
     defaultValues: {
       baseInfo: {
         firstName: "",
@@ -58,8 +58,8 @@ export const PatientRegisterForm = ({
   };
 
   const { onSubmit } = useAbortableCall(
-    async (values: z.infer<typeof RegisterSchema>, { signal }) => {
-      const res = await RegisterPatient(
+    async (values: IForm, { signal }) => {
+      const data = await RegisterPatient(
         {
           firstName: values.baseInfo.firstName,
           lastName: values.baseInfo.lastName,
@@ -72,21 +72,14 @@ export const PatientRegisterForm = ({
           signal,
         }
       );
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      const {
-        data: { token: tokenObj },
-        message,
-      } = res;
-
-      return { message, tokenObj };
-
-      // console.log("ERROR_IN_REGISTER_FORM", error);
+      return data.token;
     },
-    async (result) => {
-      const { message, tokenObj } = result;
+    async (tokenObj) => {
+      if (!tokenObj) return;
 
-      toast.success(message || "عملیات با موفقیت انجام شد");
+      toast.success("عملیات با موفقیت انجام شد");
 
       dispatchToken(tokenObj);
 
@@ -95,10 +88,10 @@ export const PatientRegisterForm = ({
       if (!userInfo) return;
 
       const workPlace = {
-        centerId: 1,
-        departmentId: 1,
+        centerId: null,
+        departmentId: null,
         centerType: null,
-        userType: User.Patient,
+        userType: userInfo.userRoles[0],
       };
 
       dispatchWorkPlace(workPlace);
@@ -107,7 +100,8 @@ export const PatientRegisterForm = ({
       setTimeout(() => {
         router.replace("/dashboard");
       }, 100);
-    }
+    },
+    (error) => console.error("ERROR_IN_PATIENT_REGISTER_FORM", error)
   );
 
   useEffect(() => {

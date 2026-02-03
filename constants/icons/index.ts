@@ -109,6 +109,7 @@ import {
   ChartColumnDecreasing as Poll,
   Repeat,
   Copyright,
+  Headset,
 } from "lucide-react";
 
 export const ICONS = {
@@ -222,4 +223,5 @@ export const ICONS = {
   Poll,
   ChangeStatus: Repeat,
   License: Copyright,
+  OnlineConsultation: Headset,
 };

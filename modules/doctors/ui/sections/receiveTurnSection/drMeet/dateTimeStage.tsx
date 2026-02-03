@@ -39,7 +39,6 @@ import { ReceiveTurnDataKey } from "@/constants/keys";
 interface DateTimeStageProps {
   doctorId: number;
   centerId: number;
-  departmentId?: number;
   onPrevious: () => void;
   onNext: () => void;
 }
@@ -54,7 +53,6 @@ const today = utils("fa").getToday();
 export const DateTimeStage = ({
   doctorId,
   centerId,
-  departmentId,
   onNext,
   onPrevious,
 }: DateTimeStageProps) => {
@@ -129,7 +127,6 @@ export const DateTimeStage = ({
         {
           DoctorId: doctorId,
           CenterId: centerId,
-          DepartmentId: departmentId,
         },
         {
           signal,
@@ -163,7 +160,6 @@ export const DateTimeStage = ({
       const data = await getDoctorAvailableShifts(
         {
           CenterId: centerId,
-          DepartmentId: departmentId,
           DoctorId: doctorId,
         },
         {

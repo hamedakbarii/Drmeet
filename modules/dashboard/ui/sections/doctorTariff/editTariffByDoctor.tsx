@@ -41,7 +41,6 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
     reset,
   } = useForm<Omit<z.infer<typeof AddDoctorTariffSchema>, "doctorId">>({
     defaultValues: {
-      servicesAvailableId: doctorTariff?.id || 0,
       price: doctorTariff?.price || 0,
       percentagePayment: doctorTariff?.percentagePayment || 0,
     },
@@ -78,7 +77,6 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
         {
           id: doctorTariff.id,
           doctorId: userInfo.user.personalInfo.customId,
-          servicesAvailableId: values.servicesAvailableId,
           percentagePayment: values.percentagePayment,
           price: +values.price,
           doctorServiceType: DoctorServiceType.Others,
@@ -136,36 +134,6 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
     <DialogUI open title="ویرایش تعرفه" onClose={handleClose} maxWidth="sm">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <div className="!space-y-1">
-            <Controller
-              control={control}
-              name="servicesAvailableId"
-              render={({ field }) => (
-                <AutocompleteCustom
-                  disabled={isFetching || isPending}
-                  label="خدمت"
-                  selectOption={servicesListOptions}
-                  value={
-                    servicesListOptions.find(
-                      (o) => o.value === field.value
-                    ) || {
-                      label: selectedDoctorTariff!.serviceName,
-                      value: selectedDoctorTariff!.id,
-                    }
-                  }
-                  onChange={(o) => field.onChange(o ? o.value : "")}
-                  onLoadMore={getServices}
-                />
-              )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="servicesAvailableId"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-              )}
-            />
-          </div>
           <div className="!space-y-1">
             <Controller
               control={control}

@@ -136,7 +136,7 @@ export const EditCenterProfileSection = () => {
         onChange={(e, v: CenterProfile) => setCurrentTab(v)}
       />
 
-      {isLoading ? (
+      {isUserInfoLoading ? (
         <p className="size-full flex items-center justify-center">
           در حال دریافت اطلاعات مرکز
         </p>

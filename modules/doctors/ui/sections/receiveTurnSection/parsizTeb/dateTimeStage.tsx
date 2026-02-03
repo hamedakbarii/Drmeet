@@ -5,12 +5,12 @@ import { useFormContext } from "react-hook-form";
 import moment from "jalali-moment";
 
 import {
-  getDoctorAvailableShifts,
+  getParsizTebDoctorAvailableShifts,
   getParsizTebDoctorShiftTimes,
 } from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
 import { toPersianTimes } from "@/lib/dateTimeHelper";
-import { Day, utils } from "@hassanmojab/react-modern-calendar-datepicker";
+import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { localStorageUtils } from "@/lib/utils/storage";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
@@ -99,7 +99,7 @@ export const DateTimeStage = ({
     onSubmit: getDoctorAvailableShiftTimes,
   } = useAbortableCall<string[] | null>(
     async ({ signal }) => {
-      const data = await getDoctorAvailableShifts(
+      const data = await getParsizTebDoctorAvailableShifts(
         {
           CenterId: centerId,
           DepartmentId: departmentId,

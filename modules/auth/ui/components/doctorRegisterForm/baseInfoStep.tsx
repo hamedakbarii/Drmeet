@@ -125,10 +125,14 @@ export const BaseInfoStep = () => {
           render={({ field }) => (
             <TextFieldUI
               {...field}
-              id="mobile"
               autoComplete="mobile"
-              type="number"
               placeholder="تلفن همراه خود را وارد کنید"
+              slotProps={{
+                htmlInput: {
+                  minLength: 11,
+                  maxLength: 11,
+                },
+              }}
             />
           )}
         />

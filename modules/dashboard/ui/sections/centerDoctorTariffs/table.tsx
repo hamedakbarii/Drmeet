@@ -15,11 +15,7 @@ import { useCenterDoctorTariffsCtx } from "../../context/centerDoctorTariffs";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetDoctorTariffsResponse } from "@/modules/dashboard/services/models/IGetDoctorTariffsResponse";
-import {
-  DoctorServiceType,
-  DoctorServiceTypeLabel,
-  User,
-} from "@/constants/enums";
+import { User } from "@/constants/enums";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -69,12 +65,6 @@ export const Table = () => {
       key: "serviceName",
       dataIndex: "serviceName",
       title: "خدمت",
-    },
-    {
-      key: "doctorServiceType",
-      dataIndex: "doctorServiceType",
-      title: "نوع خدمت",
-      render: (v: DoctorServiceType) => DoctorServiceTypeLabel[v],
     },
     {
       key: "price",

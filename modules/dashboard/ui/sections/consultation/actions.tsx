@@ -3,25 +3,27 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { deleteDoctorConsultation } from "../../../services";
+import { deleteConsultationRequest } from "../../../services";
 import { cn } from "@/lib/cn";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 
-import { useConsultationsCtx } from "../../context/consultations";
-import { EditConsultation } from "./editConsultation";
-import { AddConsultation } from "./addConsultation";
+import { useConsultationCtx } from "../../context/consultation";
 
 import { ICONS } from "@/constants/icons";
 
 export const Actions = () => {
   const {
-    states: { isLoading, selectedConsultation, consultation },
-    actions: { setSelectedConsulation, setConsultation },
-    handlers: { getConsultationList, getConsultationById },
-  } = useConsultationsCtx();
+    states: {
+      isConsultationListLoading: isLoading,
+      selectedConsultation,
+      consultation,
+    },
+    actions: { setSelectedConsultation, setConsultation },
+    handlers: { getConsultaionList, getConsultaion },
+  } = useConsultationCtx();
 
   const [actions, setActions] = useState({
     add: false,
@@ -33,15 +35,15 @@ export const Actions = () => {
     if (!selectedConsultation) return;
 
     await confirm({
-      description: "آیا از حذف این مشاوره مطمئنید؟",
+      description: "آیا از حذف این درخواست مطمئنید؟",
     }).then(async () => {
-      const res = await deleteDoctorConsultation(selectedConsultation.id);
+      const res = await deleteConsultationRequest(selectedConsultation.id);
       if (!res) return;
 
       const { message } = res;
       toast.success(message);
-      getConsultationList();
-      setSelectedConsulation(null);
+      getConsultaionList({});
+      setSelectedConsultation(null);
     });
   };
 
@@ -65,8 +67,9 @@ export const Actions = () => {
         />
       ),
       onClick: () => {
+        if (!selectedConsultation) return;
         setActions((prev) => ({ ...prev, edit: true }));
-        getConsultationById(selectedConsultation!.id);
+        getConsultaion(selectedConsultation.id);
       },
       disabled: !selectedConsultation || isLoading,
     },
@@ -90,7 +93,7 @@ export const Actions = () => {
           className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
         />
       ),
-      onClick: () => getConsultationList(true),
+      onClick: () => getConsultaionList({ reset: true }),
       disabled: isLoading,
     },
   ];
@@ -110,30 +113,30 @@ export const Actions = () => {
         </ButtonUI>
       ))}
 
-      {actions.add && (
-        <AddConsultation
+      {/* {actions.add && (
+        <AddTariff
           onClose={() => {
             setActions((prev) => ({
               ...prev,
               add: false,
             }));
-            setSelectedConsulation(null);
+            setSelectedConsultation(null);
           }}
         />
       )}
 
       {actions.edit && consultation && (
-        <EditConsultation
+        <EditTariff
           onClose={() => {
             setActions((prev) => ({
               ...prev,
               edit: false,
             }));
-            setSelectedConsulation(null);
+            setSelectedConsultation(null);
             setConsultation(null);
           }}
         />
-      )}
+      )} */}
     </div>
   );
 };

@@ -1,7 +1,6 @@
 "use client";
 
 import * as z from "zod";
-import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,6 +8,7 @@ import toast from "react-hot-toast";
 
 import { RegisterDoctor } from "@/modules/auth/services";
 import { getUserDetail } from "@/common/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -17,12 +17,13 @@ import { BaseInfoStep } from "./baseInfoStep";
 import { UserInfoStep } from "./userInfoStep";
 
 import { RegisterSchema } from "@/constants/schemas";
-import { User } from "@/constants/enums";
+
+type IForm = z.infer<typeof RegisterSchema>;
 
 export const DoctorRegisterForm = () => {
   const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
-  const form = useForm<z.infer<typeof RegisterSchema>>({
+  const form = useForm<IForm>({
     defaultValues: {
       baseInfo: {
         firstName: "",
@@ -50,18 +51,10 @@ export const DoctorRegisterForm = () => {
   };
 
   const router = useRouter();
-  const abortControllerRef = useRef<AbortController | null>(null);
 
-  const onSubmit = async (values: z.infer<typeof RegisterSchema>) => {
-    try {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-
-      const res = await RegisterDoctor(
+  const { onSubmit } = useAbortableCall(
+    async (values: IForm, { signal }) => {
+      const data = await RegisterDoctor(
         {
           firstName: values.baseInfo.firstName,
           lastName: values.baseInfo.lastName,
@@ -71,17 +64,17 @@ export const DoctorRegisterForm = () => {
           confirmPassword: values.userInfo.confirmPassword,
         },
         {
-          signal: controller.signal,
+          signal,
         }
       );
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      const {
-        data: { token: tokenObj },
-        message,
-      } = res;
+      return data.token;
+    },
+    async (tokenObj) => {
+      if (!tokenObj) return;
 
-      toast.success(message || "عملیات با موفقیت انجام شد");
+      toast.success("عملیات با موفقیت انجام شد");
 
       dispatchToken(tokenObj);
 
@@ -89,11 +82,13 @@ export const DoctorRegisterForm = () => {
 
       if (!userInfo) return;
 
+      const centerInfo = userInfo.user.centersInfo || [];
+
       const workPlace = {
-        centerId: 1,
-        departmentId: 1,
-        centerType: null,
-        userType: User.Doctor,
+        centerId: centerInfo[0].id,
+        departmentId: null,
+        centerType: centerInfo[0].type,
+        userType: userInfo.userRoles[0],
       };
 
       dispatchWorkPlace(workPlace);
@@ -102,18 +97,9 @@ export const DoctorRegisterForm = () => {
       setTimeout(() => {
         router.replace("/dashboard");
       }, 100);
-    } catch (error) {
-      console.log("ERROR_IN_REGISTER_FORM", error);
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    };
-  }, []);
+    },
+    (error) => console.error("ERROR_IN_DOCTOR_REGISTER_FORM", error)
+  );
 
   return (
     <FormProvider {...form}>

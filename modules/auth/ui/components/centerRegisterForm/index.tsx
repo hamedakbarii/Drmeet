@@ -1,13 +1,14 @@
 "use client";
 
 import * as z from "zod";
-import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 
 import { CenterRegister } from "@/modules/auth/services";
+import { useAbortableCall } from "@/hooks/useAbortableCall";
+import { getUserDetail } from "@/common/services";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -16,15 +17,13 @@ import { BaseInfoStep } from "./baseInfoStep";
 import { UserInfoStep } from "./userInfoStep";
 
 import { CenterRegisterSchema } from "@/constants/schemas";
-import { getUserDetail } from "@/common/services";
-import { User } from "@/constants/enums";
+
+type IForm = z.infer<typeof CenterRegisterSchema>;
 
 export const CenterRegisterForm = () => {
-  const { workPlace, dispatchToken, dispatchWorkPlace } = useAppCookieStore(
-    (s) => s
-  );
+  const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
-  const form = useForm<z.infer<typeof CenterRegisterSchema>>({
+  const form = useForm<IForm>({
     defaultValues: {
       baseInfo: {
         name: "",
@@ -54,18 +53,10 @@ export const CenterRegisterForm = () => {
   };
 
   const router = useRouter();
-  const abortControllerRef = useRef<AbortController | null>(null);
 
-  const onSubmit = async (values: z.infer<typeof CenterRegisterSchema>) => {
-    try {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-
-      const res = await CenterRegister(
+  const { onSubmit } = useAbortableCall(
+    async (values: IForm, { signal }) => {
+      const data = await CenterRegister(
         {
           name: values.baseInfo.name,
           centerTypeId: +values.baseInfo.centerType,
@@ -76,17 +67,17 @@ export const CenterRegisterForm = () => {
           password: values.userInfo.password,
         },
         {
-          signal: controller.signal,
+          signal,
         }
       );
-      if (!res || !res.data) return;
+      if (!data) return;
 
-      const {
-        data: { token: tokenObj },
-        message,
-      } = res;
+      return data.token;
+    },
+    async (tokenObj) => {
+      if (!tokenObj) return;
 
-      toast.success(message || "عملیات با موفقیت انجام شد");
+      toast.success("عملیات با موفقیت انجام شد");
 
       dispatchToken(tokenObj);
 
@@ -100,7 +91,7 @@ export const CenterRegisterForm = () => {
         centerId: centerInfo[0].id,
         departmentId: null,
         centerType: centerInfo[0].type,
-        userType: User.Center,
+        userType: userInfo.userRoles[0],
       };
 
       dispatchWorkPlace(workPlace);
@@ -109,18 +100,9 @@ export const CenterRegisterForm = () => {
       setTimeout(() => {
         router.replace("/dashboard");
       }, 100);
-    } catch (error) {
-      console.log("ERROR_IN_REGISTER_FORM", error);
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    };
-  }, []);
+    },
+    (error) => console.error("ERROR_IN_CENTER_REGISTER_FORM", error)
+  );
 
   return (
     <FormProvider {...form}>

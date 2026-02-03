@@ -1,12 +1,12 @@
-import { ConsultationsProvider } from "../context/consultations";
-import { ConsultationsSection } from "../sections/consultations";
+import { ConsultationProvider } from "../context/consultation";
+import { ConsultationSection } from "../sections/consultation";
 
-export const ConsultationsView = () => {
+export const ConsultationView = () => {
   return (
     <main className="h-5/6">
-      <ConsultationsProvider>
-        <ConsultationsSection />
-      </ConsultationsProvider>
+      <ConsultationProvider>
+        <ConsultationSection />
+      </ConsultationProvider>
     </main>
   );
 };

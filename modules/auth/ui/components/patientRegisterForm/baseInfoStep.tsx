@@ -127,8 +127,13 @@ export const BaseInfoStep = () => {
               {...field}
               id="mobile"
               autoComplete="mobile"
-              type="number"
               placeholder="تلفن همراه خود را وارد کنید"
+              slotProps={{
+                htmlInput: {
+                  minLength: 11,
+                  maxLength: 11,
+                },
+              }}
             />
           )}
         />
