@@ -1,20 +1,28 @@
 "use client";
 
-import { FC, useState } from "react";
+import { useState } from "react";
 import { Popover } from "@mui/material";
 
 import { cn } from "@/lib/cn";
 
-const PopoverCol: FC<{
+interface PopoverColProps
+  extends React.DetailedHTMLProps<
+    React.HTMLAttributes<HTMLSpanElement>,
+    HTMLSpanElement
+  > {
   title: string;
   code?: string;
   maxLengthValue?: number;
   className?: string;
-  attrs?: React.DetailedHTMLProps<
-    React.HTMLAttributes<HTMLSpanElement>,
-    HTMLSpanElement
-  >;
-}> = ({ title, code, maxLengthValue = 70, className, attrs }) => {
+}
+
+const PopoverCol = ({
+  title,
+  code,
+  maxLengthValue = 70,
+  className,
+  ...props
+}: PopoverColProps) => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const handlePopoverOpen = (event: React.MouseEvent<HTMLElement>) =>
     setAnchorEl(event.currentTarget);
@@ -29,7 +37,7 @@ const PopoverCol: FC<{
   return (
     <>
       <span
-        {...attrs}
+        {...props}
         className={cn(
           "popoverColText noselect",
           title.length > maxLengthValue && "cursor-pointer",

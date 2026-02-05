@@ -14,6 +14,7 @@ import {
   PictureTypesLabel,
 } from "@/constants/enums";
 import { ICustomAutoCompleteOptions } from "./autoCompleteUI";
+import { ResponsiveType } from "react-multi-carousel";
 
 type IPicture = {
   picture: string;
@@ -23,13 +24,17 @@ export interface PictureGalleryProps {
   pictures: IPicture[];
 }
 
-const responsive = {
+const responsive: ResponsiveType = {
   superLargeDesktop: {
     breakpoint: { max: 4000, min: 3000 },
-    items: 4,
+    items: 5,
   },
   desktop: {
-    breakpoint: { max: 1920, min: 1280 },
+    breakpoint: { max: 1920, min: 1536 },
+    items: 4,
+  },
+  smallScreens: {
+    breakpoint: { max: 1536, min: 1280 },
     items: 3,
   },
   tablet: {
@@ -101,7 +106,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
 
   return (
     <div className="space-y-3">
-      <div className="flex gap-2 w-full overflow-x-auto">
+      <div className="flex justify-center gap-2 w-full overflow-x-auto">
         {pictureTypesOptions.map((option) => (
           <button
             key={option.value}

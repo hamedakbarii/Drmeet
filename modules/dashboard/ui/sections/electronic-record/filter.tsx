@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { useStoreStaticData } from "@/hooks/useStoreStaticData";
+import { getCenterSelectList } from "@/common/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -13,7 +13,6 @@ import { useElectronicRecordCtx } from "../../context/electronic-record";
 import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
-import { getCenters, getCenterSelectList } from "@/common/services";
 
 export const Filter = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -21,7 +20,6 @@ export const Filter = () => {
     states: { centerId, isSearching },
     actions: { setCenterId, setIsSearching },
   } = useElectronicRecordCtx();
-  const { getCenterList } = useStoreStaticData();
 
   const [centerOptions, setCenterOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]

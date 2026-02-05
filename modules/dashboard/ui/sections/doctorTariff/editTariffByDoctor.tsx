@@ -5,23 +5,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 
-import {
-  editDoctorTariff,
-  getAvailableServices,
-} from "@/modules/dashboard/services";
+import { editDoctorTariff } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { CurrencyTextFieldUI } from "@/common/ui/currencyTextField";
 
 import { useDoctorTariffsCtx } from "../../context/doctorTariff";
 
-import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AddDoctorTariffSchema } from "@/constants/schemas";
-import { ISelectListParams } from "@/constants/types";
 import { DoctorServiceType, User } from "@/constants/enums";
 
 interface EditTariffByDoctorProps {
@@ -44,17 +38,10 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
       price: doctorTariff?.price || 0,
       percentagePayment: doctorTariff?.percentagePayment || 0,
     },
-    resolver: zodResolver(
-      AddDoctorTariffSchema.omit({
-        doctorId: true,
-      })
-    ),
+    resolver: zodResolver(AddDoctorTariffSchema),
   });
 
   const [isFetching, setIsFetching] = useState(false);
-  const [servicesListOptions, setServicesListOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
-  >([]);
 
   const handleClose = () => {
     reset();
@@ -97,38 +84,37 @@ export const EditTariffByDoctor = ({ onClose }: EditTariffByDoctorProps) => {
     (error) => console.log(error)
   );
 
-  // TODO: Add onLoadMore
-  const getServices = async (
-    params: ISelectListParams,
-    signal?: AbortSignal
-  ) => {
-    try {
-      setIsFetching(true);
-      const data = await getAvailableServices(
-        {
-          Title: params.searchedValue,
-          Status: true,
-          PageNumber: params.PageNumber,
-          PageSize: params.PageSize,
-        },
-        { signal }
-      );
-      if (!data) return;
+  // const getServices = async (
+  //   params: ISelectListParams,
+  //   signal?: AbortSignal
+  // ) => {
+  //   try {
+  //     setIsFetching(true);
+  //     const data = await getAvailableServices(
+  //       {
+  //         Title: params.searchedValue,
+  //         Status: true,
+  //         PageNumber: params.PageNumber,
+  //         PageSize: params.PageSize,
+  //       },
+  //       { signal }
+  //     );
+  //     if (!data) return;
 
-      const { list } = data;
-      const options = list.map((item) => ({
-        label: item.name,
-        value: item.id,
-      }));
-      setServicesListOptions(options);
+  //     const { list } = data;
+  //     const options = list.map((item) => ({
+  //       label: item.name,
+  //       value: item.id,
+  //     }));
+  //     setServicesListOptions(options);
 
-      return data;
-    } catch (error) {
-      console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
-    } finally {
-      setIsFetching(false);
-    }
-  };
+  //     return data;
+  //   } catch (error) {
+  //     console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
+  //   } finally {
+  //     setIsFetching(false);
+  //   }
+  // };
 
   return (
     <DialogUI open title="ویرایش تعرفه" onClose={handleClose} maxWidth="sm">

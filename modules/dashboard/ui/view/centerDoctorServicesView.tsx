@@ -1,12 +1,12 @@
-import { CenterDoctorTariffsProvider } from "../context/centerDoctorTariffs";
-import { CenterDoctorTariffsSection } from "../sections/centerDoctorTariffs";
+import { CenterDoctorServicesProvider } from "../context/centerDoctorServices";
+import { CenterDoctorServicesSection } from "../sections/centerDoctorServices";
 
 export const CenterDoctorServicesView = () => {
   return (
     <main className="h-5/6">
-      <CenterDoctorTariffsProvider>
-        <CenterDoctorTariffsSection />
-      </CenterDoctorTariffsProvider>
+      <CenterDoctorServicesProvider>
+        <CenterDoctorServicesSection />
+      </CenterDoctorServicesProvider>
     </main>
   );
 };

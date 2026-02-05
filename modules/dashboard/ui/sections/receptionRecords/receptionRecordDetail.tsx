@@ -304,7 +304,7 @@ export const ReceptionRecordDetail = () => {
       onClose={handleClose}
       maxWidth="lg"
     >
-      <div className="space-y-3">
+      <div className="space-y-3 h-full">
         <TabUI
           value={currentTab}
           onChange={(e, value) => setCurrentTab(value)}

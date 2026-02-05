@@ -41,7 +41,7 @@ export const ReserveTime = ({
         disabled={disabled}
         onClick={handleReserveTime}
         color={color}
-        className="!text-gray-50 !text-base !px-4 !py-2 !rounded-xl"
+        className="!text-gray-50 !text-base !px-4 !py-2 !rounded-xl !min-w-[115px]"
       >
         {reserveAppoitmentLabel}
       </ButtonUI>

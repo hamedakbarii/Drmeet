@@ -4,17 +4,23 @@ import { getCenterBlogs } from "@/common/services";
 
 import { BlogItem } from "./blogItem";
 
+import { ResponsiveType } from "react-multi-carousel";
+
 interface CenterBlogsSliderProps {
   centerId: number;
 }
 
-const responsive = {
+const responsive: ResponsiveType = {
   superLargeDesktop: {
     breakpoint: { max: 4000, min: 3000 },
-    items: 4,
+    items: 5,
   },
   desktop: {
-    breakpoint: { max: 1920, min: 1280 },
+    breakpoint: { max: 1920, min: 1536 },
+    items: 4,
+  },
+  smallScreens: {
+    breakpoint: { max: 1536, min: 1280 },
     items: 3,
   },
   tablet: {
@@ -52,7 +58,7 @@ export const CenterBlogsSlider = async ({
         ssr
         keyBoardControl
         swipeable
-        className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full"
+        className="w-full max-w-full mx-auto sm:mx-0 space-x-2"
       >
         {centerBlogs.list.map((blog) => (
           <BlogItem key={blog.id} blog={blog} />

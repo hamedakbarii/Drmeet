@@ -25,6 +25,10 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           <CenterFeatures centerData={centerData} doctorId={doctorId} />
         </section>
       </div>
+
+      <footer className="min-h-56 border border-gray-200 roundesm bg-gradient-to-r from-gray-50 to-gray-100 p-4">
+        <span>{`آدرس: ${centerData.center.address}`}</span>
+      </footer>
     </div>
   );
 };

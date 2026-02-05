@@ -142,6 +142,7 @@ import { IGetConsultationRequestByIdResponse } from "./models/IGetConsultationRe
 import { IEditConsultationRequestBody } from "./models/IEditConsultationRequestBody";
 import { IDeleteCenterPictureBody } from "./models/IDeleteCenterPictureBody";
 import { IAddCenterPictureBody } from "./models/IAddCenterPictureBody";
+import { IDeleteCenterDoctorServiceBody } from "./models/IDeleteCenterDoctorServiceBody";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -2880,6 +2881,29 @@ const deleteConsultationRequest = async (
   }
 };
 
+const deleteCenterDoctorService = async (
+  body: IDeleteCenterDoctorServiceBody,
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      `Center/Update/DeleteDoctorServicesAvailable`,
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_CENTER_DOCTOR_SERVICE", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -3005,4 +3029,5 @@ export {
   getConsultationRequestById,
   editConsultationRequest,
   deleteConsultationRequest,
+  deleteCenterDoctorService,
 };

@@ -21,19 +21,29 @@ const toPersianReadTime = (time: string) => {
 
   if (+minute > 60) {
     const hour = Math.floor(+minute / 60);
-    const remaining = +minute % 60;
+    const remainingMinutes = +minute % 60;
+
+    if (remainingMinutes < 10) {
+      const slicedMinute = minute.slice(1);
+      return `${toPersianDigits(hour)} ساعت و ${toPersianDigits(
+        slicedMinute
+      )} دقیقه و ${toPersianDigits(seconds)} ثانیه`;
+    }
+
     return `${toPersianDigits(hour)} ساعت و ${toPersianDigits(
-      remaining
+      remainingMinutes
     )} دقیقه و ${toPersianDigits(seconds)} ثانیه`;
   }
 
-  if (+minute < 10) {
-    const number = minute.slice(1);
+  if (+minute < 10 && minute.length === 2) {
+    const slicedMinute = minute.slice(1);
 
-    return `${toPersianDigits(number)} ثانیه`;
+    return `${toPersianDigits(slicedMinute)} دقیقه و ${toPersianDigits(
+      seconds
+    )} ثانیه`;
   }
 
-  return `${toPersianDigits(minute)} ثانیه`;
+  return `${toPersianDigits(minute)} دقیقه و ${toPersianDigits(seconds)} ثانیه`;
 };
 
 export const ArticleSection = ({ blog }: ArticleSectionProps) => {
@@ -71,7 +81,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
 
         <p className="text-gray-600 space-x-2">
           {`زمان مورد نیاز برای مطالعه: ${toPersianReadTime(
-            blog?.readTime || "5:23"
+            blog.readTime || "5:23"
           )}`}
 
           <ICONS.Timer className="size-4.5 inline-block mr-1" />
@@ -93,7 +103,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
         dangerouslySetInnerHTML={{
           __html: blog.text,
         }}
-        className="text-justify text-lg"
+        className="text-justify text-lg my-7"
       />
 
       <div
@@ -124,10 +134,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
             <ICONS.Chat className="size-6 text-gray-600" />
           </div>
           |
-          <ShareButtonUI
-            iconSize={21}
-            title={`به اشتراک گذاشتن مقاله ${blog.title}`}
-          />
+          <ShareButtonUI iconSize={21} title="به اشتراک گذاشتن مقاله" />
         </div>
       </div>
     </article>

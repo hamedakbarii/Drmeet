@@ -10,7 +10,6 @@ import toast from "react-hot-toast";
 import _ from "lodash";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { DayValue, utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { editPatientProfile } from "@/modules/dashboard/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
@@ -30,8 +29,7 @@ import { User } from "@/constants/enums";
 import { FileUploadType } from "@/constants/enums";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
-
-const today = utils("fa").getToday();
+import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 
 interface GeneralInfoProps {
   patientInfo: {
@@ -71,7 +69,7 @@ export const GeneralInfoForm = ({
       mobile: "",
       email: "",
       userName: "",
-      birthDay: today,
+      birthDay: null,
       picture: "",
       insurance: null,
       supplementInsurance: null,
@@ -80,6 +78,7 @@ export const GeneralInfoForm = ({
   });
   const router = useRouter();
 
+  console.log({ errors });
   const [insuranceOptions, setInsuranceOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
@@ -181,7 +180,7 @@ export const GeneralInfoForm = ({
           id: userInfo!.user.personalInfo.customId,
           firstName: values.firstName,
           lastName: values.lastName,
-          mobile: values.mobile,
+          mobile: values.mobile ?? undefined,
           nationalCode: values.nationalCode,
           email: values.email ?? undefined,
           insuranceId: values.insurance ?? undefined,
@@ -216,8 +215,8 @@ export const GeneralInfoForm = ({
     setValue("firstName", patientInfo.firstName || "");
     setValue("lastName", patientInfo.lastName || "");
     setValue("nationalCode", patientInfo.nationalCode || "");
-    setValue("mobile", patientInfo.mobile || "");
-    setValue("email", patientInfo.email || "");
+    setValue("mobile", !!patientInfo.mobile ? patientInfo.mobile : undefined);
+    setValue("email", !!patientInfo.email ? patientInfo.email : undefined);
     setValue("userName", patientInfo.userName || "");
     setValue("insurance", patientInfo.insuranceId || null);
     setValue("supplementInsurance", patientInfo.supplementInsuranceId || null);
@@ -341,10 +340,15 @@ export const GeneralInfoForm = ({
             render={({ field }) => (
               <TextFieldUI
                 {...field}
-                type="number"
                 disabled={isLoading}
                 label="تلفن همراه"
                 autoComplete="mobile"
+                slotProps={{
+                  htmlInput: {
+                    minLength: 11,
+                    maxLength: 11,
+                  },
+                }}
               />
             )}
           />

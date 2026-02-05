@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
-import { wait } from "@/lib/wait";
 import { getBlogs } from "../../../services";
 
 import { IPagiationUISkeleton, IPaginationUI } from "@/common/ui/IPaginationUI";
@@ -61,8 +60,8 @@ export const BlogsList = () => {
   if (!blogs) return <div>مشکلی پیش آمده بعداً تلاش کنید</div>;
 
   return (
-    <div className="relative">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
+    <div className="relative h-[95%]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3 h-[90%]">
         {blogs.list.map((item) => (
           <BlogItem key={item.id} blog={item} />
         ))}

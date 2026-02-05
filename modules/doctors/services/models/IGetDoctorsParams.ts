@@ -5,6 +5,7 @@ export interface IGetDoctorsParams {
   Name?: string;
   WorkDays?: number[];
   ProvinceId?: number;
+  CenterId?: number;
   CityId?: number;
   ServiceId?: number;
   Gender?: IGender;

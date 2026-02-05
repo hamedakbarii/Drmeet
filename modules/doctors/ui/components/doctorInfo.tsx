@@ -32,9 +32,9 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
     },
     {
       id: 3,
-      label: "مدرک تحصیلی",
+      label: "تخصص",
       // value: doctor.degree || "ثبت نشده",
-      value: "ثبت نشده",
+      value: doctor.expertiseName || "ثبت نشده",
       icon: ICONS.Knowledge,
     },
     {
@@ -94,7 +94,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
   return (
     <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-10 lg:space-y-20">
       <div className="bg-gray-100 rounded-xl p-2 space-y-3">
-        <div className="flex justify-between sm:justify-start sm:px-0 sm:gap-5 px-10">
+        <div className="flex justify-between items-center sm:justify-start sm:px-0 sm:gap-5 px-10">
           <div className="!space-y-2 w-fit">
             <div className="relative">
               <Image
@@ -114,9 +114,6 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
             </div>
           </div>
           <div className="space-y-2">
-            <p className="w-fit text-gray-50 text-sm bg-[#0095de] rounded-full px-3 py-1.5">
-              {doctor.expertiseName || "ثبت نشده"}
-            </p>
             <p className="font-semibold">{doctor.fullName}</p>
             <p className="text-gray-500">{doctor.expertiseName}</p>
             <TooltipUI title="تعداد ویزیت ماه" className="size-fit">

@@ -18,7 +18,8 @@ interface CentersListProps {
 }
 
 export const CentersList = ({ searchParams }: CentersListProps) => {
-  const { q, page, pageSize, centerType, cityId, provinceId } = searchParams;
+  const { q, page, pageSize, centerType, insuranceId, cityId, provinceId } =
+    searchParams;
   const [centersList, setCentersList] = useState<IGetCenterResponse | null>(
     null
   );
@@ -28,6 +29,7 @@ export const CentersList = ({ searchParams }: CentersListProps) => {
       const data = await getCenters(
         {
           Q: q,
+          InsuranceId: insuranceId ? +insuranceId : undefined,
           ProvinceId: provinceId ? +provinceId : undefined,
           CityId: cityId ? +cityId : undefined,
           CenterType: centerType,

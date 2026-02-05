@@ -282,10 +282,7 @@ const EditPatientProfileSchema = z.object({
     .string({ message: "تلفن همراه الزامیست" })
     .min(11, "تلفن همراه باید 11 رقمی باشد")
     .max(11, "تلفن همراه باید 11 رقمی باشد")
-    .refine(
-      (v) => phoneNumberValidator(v),
-      "شماره تلفن همراه وارد شده معتبر نیست"
-    ),
+    .nullish(),
   userName: z
     .string()
     .min(1, "نام کاربری الزامیست")
@@ -296,7 +293,9 @@ const EditPatientProfileSchema = z.object({
     .nullish(),
   email: z
     .string({ message: "ایمیل الزامیست" })
-    .min(1, "ایمیل الزامیست")
+    .email({
+      message: "ایمیل الزامیست",
+    })
     .nullish(),
   supplementInsurance: z
     .number({ message: "بیمه تکمیلی الزامیست" })
@@ -678,7 +677,7 @@ const CenterGeneralInfoSchema = z.object({
   description: z.string().optional(),
   bio: z.string().optional(),
   dateOfEstablishment: z.custom<DayValue>().optional(),
-  mainPicture: z
+  picture: z
     .instanceof(File, {
       message: "تصویر الزامیست",
     })
@@ -715,25 +714,6 @@ const CenterPictureSchema = z.object({
   pictureType: z.nativeEnum(PictureTypes, {
     message: "نوع تصویر را انتخاب کنید",
   }),
-});
-
-const AddDoctorTariffSchema = z.object({
-  doctorId: z
-    .number({
-      message: "پزشک را انتخاب کنید",
-    })
-    .min(1, "پزشک را انتخاب کنید"),
-  price: z
-    .number({
-      message: "مبلغ را وارد کنید",
-    })
-    .min(1, "مبلغ را وارد کنید"),
-  percentagePayment: z
-    .number({
-      message: "درصد پرداخت را مشخص کنید",
-    })
-    .min(0, "حداقل درصد پرداخت صفر می‌باشد")
-    .max(100, "حداکثر درصد پرداخت صد می‌باشد"),
 });
 
 const AddInsuranceSchema = z.object({
@@ -882,7 +862,7 @@ const AddFeedbackSchema = z.object({
     .min(0),
 });
 
-const AddDoctorServiceSchema = z.object({
+const AddDoctorTariffSchema = z.object({
   price: z
     .number({
       message: "مبلغ را وارد کنید",
@@ -1231,7 +1211,6 @@ export {
   AddCenterServiceByAdminSchema,
   CenterGeneralInfoSchema,
   CenterPictureSchema,
-  AddDoctorTariffSchema,
   AddInsuranceSchema,
   AddExpertiseSchema,
   AddCenterTypeSchema,
@@ -1254,7 +1233,7 @@ export {
   OtpAuthLoginSchema,
   OtpAuthRegisterSchema,
   AdminSettingsSchema,
-  AddDoctorServiceSchema,
+  AddDoctorTariffSchema,
   AddQASchema,
   AddLicenseSchema,
   UpdateCenterLicenseSchema,

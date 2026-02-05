@@ -1374,29 +1374,6 @@ const doctorsFilters = [
   },
 ];
 
-const filterOptions = [
-  {
-    label: "نام پزشک",
-    value: "name",
-  },
-  {
-    label: "استان",
-    value: "provinceId",
-  },
-  {
-    label: "شهر",
-    value: "cityId",
-  },
-  {
-    label: "تخصص",
-    value: "expertiseId",
-  },
-  {
-    label: "خدمت",
-    value: "serviceName",
-  },
-];
-
 const expertiseOptions = expertises.map((e) => ({
   label: e.title,
   value: e.id.toString(),
@@ -1877,7 +1854,6 @@ export {
   months,
   contactType,
   doctorsFilters,
-  filterOptions,
   expertiseOptions,
   departmentOptions,
   academicDegreeOptions,

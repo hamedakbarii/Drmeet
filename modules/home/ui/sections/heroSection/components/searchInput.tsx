@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useReducer, useState } from "react";
 import { MenuItem, Select } from "@mui/material";
 
+import { getCenterSelectList } from "@/common/services";
 import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 import useDebounce from "@/hooks/useDebounce";
 
@@ -11,7 +12,6 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { SearchResultModal } from "./searchResultModal";
 
-import { filterOptions } from "@/constants/data";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
 
@@ -19,16 +19,41 @@ enum ActionKind {
   CategoryType = "CategoryType",
   InputValue = "InputValue",
 }
-
 interface ActionType {
   type: ActionKind;
   payload: string;
 }
-
 interface InitialState {
   inputValue: string;
   categoryType: string;
 }
+
+const filterOptions = [
+  {
+    label: "نام پزشک",
+    value: "name",
+  },
+  {
+    label: "مرکز",
+    value: "centerId",
+  },
+  {
+    label: "استان",
+    value: "provinceId",
+  },
+  {
+    label: "شهر",
+    value: "cityId",
+  },
+  {
+    label: "تخصص",
+    value: "expertiseId",
+  },
+  {
+    label: "خدمت",
+    value: "serviceName",
+  },
+] as const;
 
 const disptachFunction = (state: InitialState, action: ActionType) => {
   const { type, payload } = action;
@@ -46,12 +71,38 @@ const SearchInput = () => {
   const data = useAppLocalStorageStore((s) => s.data);
   const { getProvincesList, getExpertisesData, getCitiesList } =
     useStoreStaticData();
+  const [centerOptions, setCenterOptions] = useState<
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
+  >([]);
   const [provinceOptions, setProvinceOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
   const [cityOptions, setCityOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
+
+  const loadCenterOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCenterSelectList(params, {
+      signal,
+    });
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id,
+      picture: d.picture?.startsWith("/") ? d.picture : null,
+    }));
+
+    setCenterOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
 
   const loadProvinceOptions = async (
     params: ISelectListParams,
@@ -113,6 +164,27 @@ const SearchInput = () => {
 
   const renderSearchInput = () => {
     switch (state.categoryType) {
+      case "centerId":
+        return (
+          <AutocompleteCustom
+            key={state.categoryType}
+            aria-label="center-select"
+            selectOption={centerOptions}
+            value={
+              centerOptions.find(
+                (p) => p.value.toString() === state.inputValue
+              ) ?? null
+            }
+            onChange={(o) =>
+              dispatchFunc({
+                type: ActionKind.InputValue,
+                payload: o ? o.value.toString() : "",
+              })
+            }
+            className="!w-full !rounded-md !pr-[130px] !m-0 !p-0 !text-base !font-medium !bg-white !border-2 !border-gray-200 !text-gray-100 focus:!outline-none placeholder:!text-base"
+            onLoadMore={loadCenterOptions}
+          />
+        );
       case "provinceId":
         return (
           <AutocompleteCustom
@@ -207,6 +279,10 @@ const SearchInput = () => {
       case "expertiseId":
         return {
           expertiseId: debouncedValue,
+        };
+      case "centerId":
+        return {
+          centerId: debouncedValue,
         };
 
       default:

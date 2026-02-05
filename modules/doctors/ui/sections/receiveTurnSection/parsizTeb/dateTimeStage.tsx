@@ -45,7 +45,7 @@ export const DateTimeStage = ({
   const { setValue, getValues, watch } = useFormContext<FromType>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
-  const [selectedDay, setSelectedDay] = useState<DayValue | null>(today);
+  const [selectedDay, setSelectedDay] = useState<DayValue | null>(null);
   const [parsizTebShifts, setParsizTebShifts] =
     useState<IGetParsizTebDoctorShiftTimesResponse | null>(null);
   const [highLightedDays, setHighLightedDays] = useState<string[]>([]);
@@ -124,6 +124,18 @@ export const DateTimeStage = ({
         const formatted = moment(date).locale("fa").format("YYYY-MM-DD");
         formattedDates.push(formatted);
       });
+
+      if (formattedDates.length > 0) {
+        const [year, month, day] = formattedDates[0]
+          .split("-")
+          .map((n) => Number(n));
+        const selectedDay = {
+          year,
+          month,
+          day,
+        };
+        setSelectedDay(selectedDay);
+      }
 
       setHighLightedDays(formattedDates);
     },

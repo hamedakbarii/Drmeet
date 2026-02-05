@@ -10,18 +10,19 @@ import { cn } from "@/lib/cn";
 import { toJalaliDate } from "@/lib/toJalaliDate";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { createReserveTime } from "@/modules/doctors/services";
+import { requestConsultation } from "../services";
 
 import { useConfirm } from "@/common/ui/confirmUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { ReserveTime } from "@/modules/doctors/ui/components/reserveTime";
 
+import { PayModal } from "./payModal";
+import { ConsultationModal } from "./consultationModal";
+
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 import { servicesByDefault } from "@/constants/data";
 import { DoctorServiceType, User } from "@/constants/enums";
-import { requestConsultation } from "../services";
 import { OnlineConsultationStatus } from "@/constants/enums/onlineConsultationStatus";
-import { PayModal } from "./payModal";
-import { ConsultationModal } from "./consultationModal";
 
 interface IServiceItemProps {
   appointment: IGetDoctorVisitInfoResponse["appointment"];
@@ -364,7 +365,7 @@ export const ServiceItem = ({
         </p>
       )}
       <ReserveTime
-        disabled={isAvailabe || loading}
+        disabled={!isAvailabe || loading}
         doctorId={doctorId}
         color={color}
         onReserveTime={handleReserve}

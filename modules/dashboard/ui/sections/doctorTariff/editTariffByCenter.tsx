@@ -45,7 +45,6 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
     reset,
   } = useForm<z.infer<typeof AddDoctorTariffSchema>>({
     defaultValues: {
-      doctorId: doctorTariff?.doctorId || 0,
       price: doctorTariff?.price || 0,
       percentagePayment: doctorTariff?.percentagePayment || 0,
     },
@@ -84,7 +83,7 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
         {
           id: doctorTariff.id,
           centerId,
-          doctorId: values.doctorId,
+          doctorId: 0,
           percentagePayment: values.percentagePayment,
           price: +values.price,
           doctorServiceType: DoctorServiceType.Others,
@@ -173,7 +172,7 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
     <DialogUI open title="ویرایش تعرفه" onClose={handleClose} maxWidth="sm">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <div className="!space-y-1">
+          {/* <div className="!space-y-1">
             <Controller
               control={control}
               name="doctorId"
@@ -200,7 +199,7 @@ export const EditTariffByCenter = ({ onClose }: EditTariffByCenterProps) => {
                 <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
-          </div>
+          </div> */}
 
           <div className="!space-y-1">
             <Controller

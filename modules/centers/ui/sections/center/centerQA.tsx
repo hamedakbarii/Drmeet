@@ -75,7 +75,7 @@ export const CenterQA = ({ centerId }: CenterQAProps) => {
               </Typography>
             </AccordionSummary>
             <AccordionDetails className="space-y-3">
-              <div className="flex items-center gap-2">
+              <div className="flex items-start gap-2">
                 <ICONS.Minus className="size-4 text-gray-500" />
                 <p className="text-gray-600 text-sm">{qa.text}</p>
               </div>

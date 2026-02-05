@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@mui/material";
 
+import { PopoverCol } from "@/common/ui/popoverCol";
+
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
 
 interface CenterItemProps {
@@ -38,8 +40,10 @@ export const CenterItem = ({ center }: CenterItemProps) => {
       </div>
       <div className="space-y-2 px-3 mt-3 pb-2">
         <h2 className="text-lg font-semibold">{center.name}</h2>
-
-        <p>{`آدرس: ${center.address || "ثبت نشد"}`}</p>
+        <PopoverCol
+          title={`آدرس: ${center.address || "ثبت نشد"}`}
+          maxLengthValue={40}
+        />{" "}
       </div>
       {/* <hr className="text-gray-300 mt-2" /> */}
 
@@ -58,12 +62,7 @@ export const CenterItemSkeleton = () => (
 
     <div className="space-y-2 px-3 my-3">
       <Skeleton variant="rectangular" className="!w-20 !h-6 !rounded-sm" />
-      <Skeleton variant="rectangular" className="!w-40 !h-6 !rounded-sm" />
+      <Skeleton variant="rectangular" className="!w-full !h-6 !rounded-sm" />
     </div>
-    {/* <hr className="text-gray-300" /> */}
-
-    {/* <div className="flex items-center justify-end p-2.5">
-      <Skeleton variant="rectangular" className="!w-20 !h-6.5 !rounded-sm" />
-    </div> */}
   </div>
 );

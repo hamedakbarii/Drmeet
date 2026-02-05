@@ -3,7 +3,7 @@ export interface IEditPatientBody {
   firstName: string;
   lastName: string;
   nationalCode: string;
-  mobile: string;
+  mobile?: string;
   insuranceId?: number;
   supplementInsuranceId?: number;
   birthDay?: string;

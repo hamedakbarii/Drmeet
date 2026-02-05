@@ -33,7 +33,7 @@ export const Actions = () => {
     if (!selectedTariff) return;
 
     await confirm({
-      description: "آیا از حذف این خدمت مطمئنید؟",
+      description: "آیا از حذف این تعرفه مطمئنید؟",
     }).then(async () => {
       const res = await deleteDoctorTariff(selectedTariff.id);
       if (!res) return;

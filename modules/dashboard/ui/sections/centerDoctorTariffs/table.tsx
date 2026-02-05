@@ -64,7 +64,7 @@ export const Table = () => {
     {
       key: "serviceName",
       dataIndex: "serviceName",
-      title: "خدمت",
+      title: "عنوان",
     },
     {
       key: "price",

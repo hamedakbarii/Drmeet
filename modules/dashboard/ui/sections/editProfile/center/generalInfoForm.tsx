@@ -76,7 +76,7 @@ export const GeneralInfoForm = ({
       phoneNumber: "",
       webSite: "",
       dateOfEstablishment: null,
-      mainPicture: "",
+      picture: "",
       adminDisplayName: "",
     },
     resolver: zodResolver(CenterGeneralInfoSchema),
@@ -98,17 +98,15 @@ export const GeneralInfoForm = ({
 
       const { centerId } = workPlace;
       let dateOfEstablishment: string | undefined = undefined;
-      let mainPicture: string | undefined;
+      let picture: string | undefined;
       let pictureExtension: string | undefined;
 
-      if (values.mainPicture) {
-        if (typeof values.mainPicture !== "string") {
-          mainPicture = values.mainPicture.base64;
+      if (values.picture) {
+        if (typeof values.picture !== "string") {
+          picture = values.picture.base64;
           pictureExtension =
-            `.${values.mainPicture.path
-              .split(".")
-              .pop()
-              ?.toLocaleLowerCase()}` || ".png";
+            `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
+            ".png";
         }
       }
       if (values.dateOfEstablishment) {
@@ -133,7 +131,7 @@ export const GeneralInfoForm = ({
           phoneNumber: values.phoneNumber ? values.phoneNumber : undefined,
           webSite: values.webSite ? values.webSite : undefined,
           dateOfEstablishment,
-          mainPicture,
+          picture,
           pictureExtension,
           adminDisplayName: !!values.adminDisplayName
             ? values.adminDisplayName
@@ -193,7 +191,7 @@ export const GeneralInfoForm = ({
 
       setValue("dateOfEstablishment", jalaliDate);
     }
-    setValue("mainPicture", centerInfo.mainPicture || "");
+    setValue("picture", centerInfo.mainPicture || "");
   }, []);
 
   return (
@@ -202,7 +200,7 @@ export const GeneralInfoForm = ({
         <div className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4">
           <Controller
             control={control}
-            name="mainPicture"
+            name="picture"
             render={({ field }) => (
               <FileUploadUI
                 {...field}

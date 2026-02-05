@@ -8,10 +8,6 @@ import { CenterDoctorServicesView } from "@/modules/dashboard/ui/view/centerDoct
 
 import { User } from "@/constants/enums";
 
-interface CenterDoctorShiftPageProps {
-  params: Promise<{ doctorId: string }>;
-}
-
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL!),
   title: "پزشکان مرکز - خدمات",
@@ -25,9 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
-const CenterDoctorShiftPage = async ({
-  params,
-}: CenterDoctorShiftPageProps) => {
+const CenterDoctorServicesPage = async () => {
   const userType = await getUserType();
 
   if (!userType) {
@@ -45,4 +39,4 @@ const CenterDoctorShiftPage = async ({
   return <CenterDoctorServicesView />;
 };
 
-export default CenterDoctorShiftPage;
+export default CenterDoctorServicesPage;

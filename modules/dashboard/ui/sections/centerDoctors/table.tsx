@@ -46,15 +46,16 @@ export const Table = () => {
   const confirm = useConfirm();
 
   const handleToggle = async (doctorId: number, signal: AbortSignal) => {
-    if (
-      !workPlace ||
-      !workPlace.centerId ||
-      !userInfo ||
-      !userInfo.userRoles.includes(User.Center)
-    )
-      return console.error(
-        "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-      );
+    const { hasAccess, message } = AccessControl(
+      [User.Center],
+      userInfo?.userRoles
+    );
+    if (!hasAccess) {
+      console.error(message);
+      return;
+    }
+
+    if (!workPlace || !workPlace.centerId) return;
 
     const { centerId } = workPlace;
 
@@ -67,9 +68,7 @@ export const Table = () => {
     );
     if (!res) return;
 
-    const { message } = res;
-
-    toast.success(message);
+    toast.success(res.message);
     getCenterDoctorsList();
   };
 
@@ -83,27 +82,14 @@ export const Table = () => {
   const { isPending: isDeletingDepartment, onSubmit: onDeleteDepartment } =
     useAbortableCall(
       async (
-        { doctorId, departmanId }: { departmanId: number; doctorId: number },
+        values: { departmanId: number; centerId: number; doctorId: number },
         { signal }
       ) => {
-        const { hasAccess, message } = AccessControl(
-          [User.Center],
-          userInfo?.userRoles
-        );
-        if (hasAccess) {
-          console.error(message);
-          return;
-        }
-
-        if (!workPlace || !workPlace.centerId) return;
-
-        const { centerId } = workPlace;
-
         const res = await deleteCenterDoctorFromDepartment(
           {
-            CenterId: centerId,
-            DepartmanId: departmanId,
-            DoctorId: doctorId,
+            CenterId: values.centerId,
+            DepartmanId: values.departmanId,
+            DoctorId: values.doctorId,
           },
           { signal }
         );
@@ -123,21 +109,10 @@ export const Table = () => {
   const { isPending: isDeletingShift, onSubmit: onDeleteShift } =
     useAbortableCall(
       async ({ shiftId }: { shiftId: number }, { signal }) => {
-        if (
-          !workPlace ||
-          !workPlace.centerId ||
-          !userInfo ||
-          !userInfo.userRoles.includes(User.Center)
-        )
-          return console.error(
-            "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-          );
-
         const res = await deleteDoctorShift(shiftId, { signal });
         if (!res) return;
 
-        const { message } = res;
-        return message;
+        return res.message;
       },
       async (message) => {
         if (typeof message === "string") toast.success(message);
@@ -155,7 +130,21 @@ export const Table = () => {
     await confirm({
       description: "آیا از حذف پزشک از این بخش مطمئنید؟",
     }).then(async () => {
-      await onDeleteDepartment({
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (hasAccess) {
+        console.error(message);
+        return;
+      }
+
+      if (!workPlace || !workPlace.centerId) return;
+
+      const { centerId } = workPlace;
+
+      onDeleteDepartment({
+        centerId,
         departmanId,
         doctorId,
       });
@@ -166,15 +155,14 @@ export const Table = () => {
     await confirm({
       description: "آیا از حذف شیفت پزشک مطمئنید؟",
     }).then(async () => {
-      if (
-        !workPlace ||
-        !workPlace.centerId ||
-        !userInfo ||
-        !userInfo.userRoles.includes(User.Center)
-      )
-        return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
-        );
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles
+      );
+      if (hasAccess) {
+        console.error(message);
+        return;
+      }
 
       onDeleteShift({
         shiftId,
@@ -265,12 +253,26 @@ export const Table = () => {
       dataIndex: "services",
       title: "خدمات",
       width: 80,
-      render: (v, r) => (
+      render: (_, r) => (
         <Link
           href={`${pathname}/services/${r.id}`}
           className="block w-fit mx-auto"
         >
           <ICONS.Services className="text-primary hover:text-primary/50 transition-colors duration-300" />
+        </Link>
+      ),
+    },
+    {
+      key: "tariff",
+      dataIndex: "tariff",
+      title: "تعرفه",
+      width: 80,
+      render: (_, r) => (
+        <Link
+          href={`${pathname}/tariff/${r.id}`}
+          className="block w-fit mx-auto"
+        >
+          <ICONS.Coins className="text-primary hover:text-primary/50 transition-colors duration-300" />
         </Link>
       ),
     },

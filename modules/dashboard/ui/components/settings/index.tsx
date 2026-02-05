@@ -5,7 +5,6 @@ import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { AdminSettings } from "./adminSettings";
 import { CenterSettings } from "./centerSettings";
 import { DoctorSettings } from "./doctorSettings";
-import { PatientSettings } from "./patientSettings";
 
 import { User } from "@/constants/enums";
 
@@ -23,8 +22,8 @@ export const UserSettings = ({ onClose }: UserSettingsProps) => {
   switch (userType) {
     case User.Doctor:
       return <DoctorSettings onClose={onClose} />;
-    case User.Patient:
-      return <PatientSettings onClose={onClose} />;
+    // case User.Patient:
+    //   return <PatientSettings onClose={onClose} />;
     case User.Center:
       return <CenterSettings onClose={onClose} />;
     case User.Admin:

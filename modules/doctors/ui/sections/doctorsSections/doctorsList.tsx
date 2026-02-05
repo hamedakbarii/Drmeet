@@ -12,22 +12,10 @@ import { Doctors } from "./listSection";
 
 import { IGender, OrderByType, CenterOwnershipTypes } from "@/constants/enums";
 import { IGetDoctorsResponse } from "@/modules/doctors/services/models/IGetDoctorsResponse";
+import { IDoctorPageSearchParams } from "@/app/(pages)/doctors/page";
 
 interface DoctorsListProps {
-  searchParams: {
-    centerType?: string;
-    name?: string;
-    expertiseId?: string;
-    workDays?: string;
-    provinceId?: string;
-    cityId?: string;
-    serviceId?: string;
-    gender?: string;
-    score?: string;
-    orderByType?: string;
-    page?: string;
-    pageSize?: string;
-  };
+  searchParams: IDoctorPageSearchParams;
 }
 
 const DoctorsList = ({ searchParams }: DoctorsListProps) => {
@@ -38,6 +26,7 @@ const DoctorsList = ({ searchParams }: DoctorsListProps) => {
     expertiseId,
     gender,
     provinceId,
+    centerId,
     score,
     serviceId,
     workDays,
@@ -58,6 +47,7 @@ const DoctorsList = ({ searchParams }: DoctorsListProps) => {
           ProvinceId: provinceId ? +provinceId : undefined,
           CityId: cityId ? +cityId : undefined,
           ExpertiseId: expertiseId ? +expertiseId : undefined,
+          CenterId: centerId ? +centerId : undefined,
           Gender: gender ? (+gender as IGender) : undefined,
           Score: score ? +score : undefined,
           ServiceId: serviceId ? +serviceId : undefined,

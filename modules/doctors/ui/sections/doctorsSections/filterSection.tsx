@@ -20,6 +20,7 @@ import {
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { cn } from "@/lib/cn";
 import sessionStorageUtils from "@/lib/sessionStorageUtils";
+import { getCenterSelectList } from "@/common/services";
 
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
@@ -28,11 +29,14 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { ICONS } from "@/constants/icons";
 import { contactType, genders } from "@/constants/data";
 import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IGetDoctorsFiltersResponse";
+import { ISelectListParams } from "@/constants/types";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 const initialState = {
   name: "",
   centerType: "",
   provinceId: "",
+  centerId: "",
   cityId: "",
   expertiseId: "",
   serviceId: "",
@@ -45,6 +49,7 @@ enum ActionKind {
   Name = "name",
   CenterType = "centerType",
   ProvinceId = "provinceId",
+  CenterId = "centerId",
   CityId = "cityId",
   ExpertiseId = "expertiseId",
   ServiceId = "serviceId",
@@ -79,6 +84,9 @@ const dispatchFunction = (state: typeof initialState, action: actionType) => {
 
       return { ...state, provinceId: payload as string };
     }
+    case ActionKind.CenterId: {
+      return { ...state, centerId: payload as string };
+    }
 
     case ActionKind.CityId:
       return { ...state, cityId: payload as string };
@@ -110,10 +118,13 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
   const pathname = usePathname();
   const router = useRouter();
   const allSearchParams = useGetAllSearchParams();
+  const [isPending, startTransition] = useTransition();
 
   const [state, dispatch] = useReducer(dispatchFunction, initialState);
   const [showContactType, setShowContactType] = useState<boolean>(false);
-  const [isPending, startTransition] = useTransition();
+  const [centerOptions, setCenterOptions] = useState<
+    ICustomAutoCompleteOptions<string, string, never, string | null>[]
+  >([]);
 
   const expertiseOptions = useMemo(() => {
     if (!filters) return [];
@@ -236,6 +247,33 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
     return dispatch({ type: ActionKind.WorkDays, payload: workDays });
   };
 
+  const loadCenterOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getCenterSelectList(
+      {
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal }
+    );
+    if (!data) return;
+
+    const newOptions = data.list.map((item) => ({
+      label: item.name,
+      value: item.id.toString(),
+      picture: item.picture?.startsWith("/") ? item.picture : null,
+    }));
+
+    setCenterOptions((prev) =>
+      params.PageNumber === 1 ? newOptions : [...prev, ...newOptions]
+    );
+
+    return data;
+  };
+
   const handleReset = () => {
     startTransition(() => {
       const url = qs.stringifyUrl(
@@ -338,6 +376,28 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
               payload: option ? option.value : "",
             })
           }
+          size="small"
+        />
+      </div>
+
+      <div className="flex items-center justify-between px-2 text-slate-600">
+        <span className="font-semibold text-sm">مرکز</span>
+        <AutocompleteCustom
+          disabled={disabled}
+          className="w-3/4"
+          selectOption={centerOptions}
+          placeholder="مرکز"
+          value={
+            centerOptions.find((o) => o.value.toString() === state.centerId) ??
+            null
+          }
+          onChange={(option) =>
+            dispatch({
+              type: ActionKind.CenterId,
+              payload: option ? option.value.toString() : "",
+            })
+          }
+          onLoadMore={loadCenterOptions}
           size="small"
         />
       </div>

@@ -1,4 +1,5 @@
-import { useState } from "react";
+"use client";
+
 import { useParams } from "next/navigation";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
@@ -6,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { ErrorMessage } from "@hookform/error-message";
 
-import { getAvailableServicesSelectList } from "@/common/services";
 import { editDoctorTariff } from "@/modules/dashboard/services";
 import { AccessControl } from "@/lib/accessControl";
 
@@ -20,16 +20,14 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { useCenterDoctorTariffsCtx } from "../../context/centerDoctorTariffs";
 
-import { AddDoctorServiceSchema } from "@/constants/schemas";
-import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
-import { ISelectListParams } from "@/constants/types";
+import { AddDoctorTariffSchema } from "@/constants/schemas";
 import { DoctorServiceType, DoctorServiceTypeLabel } from "@/constants/enums";
 import { User } from "@/constants/enums";
 
 interface EditTariffProps {
   onClose: () => void;
 }
-type IForm = z.infer<typeof AddDoctorServiceSchema>;
+type IForm = z.infer<typeof AddDoctorTariffSchema>;
 
 const doctorServiceTypeOptions = Object.entries(DoctorServiceType)
   .filter(([, value]) => typeof value === "number")
@@ -58,12 +56,8 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
       price: tariff?.price || 0,
       doctorServiceType: tariff?.doctorServiceType || DoctorServiceType.Others,
     },
-    resolver: zodResolver(AddDoctorServiceSchema),
+    resolver: zodResolver(AddDoctorTariffSchema),
   });
-
-  const [servicesListOptions, setServicesListOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
-  >([]);
 
   const handleClose = () => {
     reset();
@@ -110,38 +104,36 @@ export const EditTariff = ({ onClose }: EditTariffProps) => {
     },
     (error) => console.log("ERROR_IN_ADD_CONSULTATION_FORM", error)
   );
+  //   params: ISelectListParams,
+  //   signal?: AbortSignal
+  // ) => {
+  //   try {
+  //     const data = await getAvailableServicesSelectList(
+  //       {
+  //         Q: params.searchedValue,
+  //         PageNumber: params.PageNumber,
+  //         PageSize: params.PageSize,
+  //       },
+  //       {
+  //         signal,
+  //       }
+  //     );
+  //     if (!data) return;
 
-  const loadServicesList = async (
-    params: ISelectListParams,
-    signal?: AbortSignal
-  ) => {
-    try {
-      const data = await getAvailableServicesSelectList(
-        {
-          Q: params.searchedValue,
-          PageNumber: params.PageNumber,
-          PageSize: params.PageSize,
-        },
-        {
-          signal,
-        }
-      );
-      if (!data) return;
+  //     const { list } = data;
+  //     const newOptions = list.map((item) => ({
+  //       label: item.name,
+  //       value: item.id,
+  //     }));
+  //     setServicesListOptions((prev) =>
+  //       params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+  //     );
 
-      const { list } = data;
-      const newOptions = list.map((item) => ({
-        label: item.name,
-        value: item.id,
-      }));
-      setServicesListOptions((prev) =>
-        params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
-      );
-
-      return data;
-    } catch (error) {
-      console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
-    }
-  };
+  //     return data;
+  //   } catch (error) {
+  //     console.log("ERROR_IN_SEARCHING_FOR_DOCTOR", error);
+  //   }
+  // };
 
   return (
     <DialogUI open title="ویرایش تعرفه" onClose={handleClose}>

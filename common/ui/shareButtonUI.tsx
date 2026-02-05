@@ -58,16 +58,18 @@ export const ShareButtonUI = ({
             defaultValue={window.location.href}
             className="w-full pl-12 px-2 py-2"
           />
-          <ButtonUI
-            onClick={handleCopy}
-            className="!absolute left-5 top-1/2 -translate-1/2 !shadow-none !bg-transparent !min-w-fit !text-slate-700 !rounded-full !p-2 !m-0"
-          >
-            {coppied ? (
-              <ICONS.CopyCheck className="size-5 cursor-pointer" />
-            ) : (
-              <ICONS.Copy className="size-5 cursor-pointer" />
-            )}
-          </ButtonUI>
+          <TooltipUI title="کپی لینک">
+            <ButtonUI
+              onClick={handleCopy}
+              className="!absolute left-5 top-1/2 -translate-1/2 !shadow-none !bg-transparent !min-w-fit !text-slate-700 !rounded-full !p-2 !m-0"
+            >
+              {coppied ? (
+                <ICONS.CopyCheck className="size-5 cursor-pointer" />
+              ) : (
+                <ICONS.Copy className="size-5 cursor-pointer" />
+              )}
+            </ButtonUI>
+          </TooltipUI>
         </div>
       </DialogUI>
     </>

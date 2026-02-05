@@ -21,7 +21,7 @@ export enum Steps {
 }
 
 export const LoginSection = () => {
-  const [steps, setSteps] = useState(Steps.OtpAuth);
+  const [steps, setSteps] = useState(Steps.Auth);
   const [nationalCode, setNationalCode] = useState("");
   const [showWorkPlace, setShowWorkPlace] = useState(false);
 

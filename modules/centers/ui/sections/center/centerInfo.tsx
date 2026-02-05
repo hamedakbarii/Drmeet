@@ -7,11 +7,11 @@ import { PictureGallery } from "@/common/ui/pictureGallery";
 
 import { DoctorCard } from "./doctorCard";
 import { CenterBlogsSlider } from "./centerBlogsSlider";
+import { CenterQA } from "./centerQA";
 
 import { ICONS } from "@/constants/icons";
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 import { PictureTypesLabel } from "@/constants/enums";
-import { CenterQA } from "./centerQA";
 
 interface CenterInfoProps {
   centerData: IGetCenterByIdResponse;
@@ -127,7 +127,7 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
           پزشکان
         </h2>
 
-        <div className="p-2 border border-gray-300 rounded-sm">
+        <div className="p-2">
           <DoctorCard doctors={centerData.centerDoctors} />
         </div>
       </div>

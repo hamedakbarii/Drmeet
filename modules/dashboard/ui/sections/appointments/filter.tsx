@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { getDoctorsSelectList } from "@/modules/doctors/services";
-import { getPatientSelectList } from "@/common/services";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
@@ -29,17 +28,15 @@ export const Filter = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
 
   const {
-    states: { isLoading, date, appointmentType, doctor, patient },
-    actions: { setAppointmentType, setDate, setDoctor, setPatient },
+    states: { isLoading, date, appointmentType, doctor },
+    actions: { setAppointmentType, setDate, setDoctor },
     handlers: { getAppointments },
   } = useAppointmentsCtx();
 
   const [doctorOptions, setDoctorOptions] = useState<
     ICustomAutoCompleteOptions<string, number, never, string | null>[]
   >([]);
-  const [patientOptions, setPatientOptions] = useState<
-    ICustomAutoCompleteOptions<string, number, never, string | null>[]
-  >([]);
+
 
   const loadDoctorOptions = async (
     params: ISelectListParams,
@@ -71,34 +68,34 @@ export const Filter = () => {
     return data;
   };
 
-  const loadPatientOptions = async (
-    params: ISelectListParams,
-    signal?: AbortSignal
-  ) => {
-    if (!userInfo) return;
+  // const loadPatientOptions = async (
+  //   params: ISelectListParams,
+  //   signal?: AbortSignal
+  // ) => {
+  //   if (!userInfo) return;
 
-    const data = await getPatientSelectList(
-      {
-        Q: params.searchedValue,
-        PageNumber: params.PageNumber,
-        PageSize: params.PageSize,
-      },
-      { signal }
-    );
-    if (!data) return;
+  //   const data = await getPatientSelectList(
+  //     {
+  //       Q: params.searchedValue,
+  //       PageNumber: params.PageNumber,
+  //       PageSize: params.PageSize,
+  //     },
+  //     { signal }
+  //   );
+  //   if (!data) return;
 
-    const newOptions = data.list.map((d) => ({
-      label: d.name,
-      value: d.id,
-      picture: d.picture?.startsWith("/") ? d.picture : null,
-    }));
+  //   const newOptions = data.list.map((d) => ({
+  //     label: d.name,
+  //     value: d.id,
+  //     picture: d.picture?.startsWith("/") ? d.picture : null,
+  //   }));
 
-    setPatientOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
-    );
+  //   setPatientOptions((prev) =>
+  //     params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+  //   );
 
-    return data;
-  };
+  //   return data;
+  // };
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -139,7 +136,7 @@ export const Filter = () => {
         onChange={setDoctor}
         onLoadMore={loadDoctorOptions}
       />
-      <AutocompleteCustom
+      {/* <AutocompleteCustom
         fullWidth
         disabled={isLoading}
         loading={isLoading}
@@ -148,7 +145,7 @@ export const Filter = () => {
         value={patient}
         onChange={setPatient}
         onLoadMore={loadPatientOptions}
-      />
+      /> */}
       <ButtonUI
         disabled={isLoading}
         type="submit"

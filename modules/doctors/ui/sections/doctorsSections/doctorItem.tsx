@@ -127,18 +127,18 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
 
       {/* Footer Card */}
       <div className="flex flex-col md:flex-row items-center justify-between pl-2 pr-5 gap-2 md:gap-0">
-        <span className="space-x-2">
+        <span className="inline-flex items-center gap-2">
           <span className="p-1 bg-gray-100 text-gray-400 rounded-md">
             <ICONS.Location className="size-5 inline" />
           </span>
           <p className="inline text-gray-500">
             آدرس:
-            <span className="text-gray-700">
+            <span className="text-gray-700 mr-1.5">
               {doctor.address.province &&
               doctor.address.city &&
               doctor.address.addressLine
-                ? ` ${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
-                : " ثبت نشده"}
+                ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
+                : "ثبت نشده"}
             </span>
           </p>
         </span>

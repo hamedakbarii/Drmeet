@@ -6,23 +6,11 @@ import { Filter } from "@/modules/doctors/ui/components/filter";
 
 import { IGetDoctorsFiltersResponse } from "@/modules/doctors/services/models/IGetDoctorsFiltersResponse";
 import { IResBase } from "@/config/interceptor";
+import { IDoctorPageSearchParams } from "@/app/(pages)/doctors/page";
 
 interface DoctorsViewProps {
   filtersPromise: Promise<IResBase<IGetDoctorsFiltersResponse> | undefined>;
-  searchParams: {
-    centerType?: string;
-    name?: string;
-    expertiseId?: string;
-    workDays?: string;
-    provinceId?: string;
-    cityId?: string;
-    serviceId?: string;
-    gender?: string;
-    score?: string;
-    orderByType?: string;
-    page?: string;
-    pageSize?: string;
-  };
+  searchParams: IDoctorPageSearchParams;
 }
 
 export const DoctorsView = ({

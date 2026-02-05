@@ -41,11 +41,7 @@ export const AddTariffByDoctor = ({ onClose }: AddTariffByDoctorProps) => {
       price: 0,
       percentagePayment: 0,
     },
-    resolver: zodResolver(
-      AddDoctorTariffSchema.omit({
-        doctorId: true,
-      })
-    ),
+    resolver: zodResolver(AddDoctorTariffSchema),
   });
 
   const [isFetching, setIsFetching] = useState(false);

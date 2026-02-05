@@ -6,6 +6,7 @@ import { CentersView } from "@/modules/centers/ui/view/centersView";
 
 export type ICenterPageSearchParams = {
   q?: string;
+  insuranceId?: string;
   provinceId?: string;
   cityId?: string;
   centerType?: string;

@@ -8,6 +8,7 @@ interface BlogSectionProps {
 }
 
 export const BlogSection = ({ blog }: BlogSectionProps) => {
+  console.log(blog);
   return (
     <div className="p-4 w-full md:max-w-2xl xl:max-w-6xl mx-auto space-y-4">
       <ArticleSection blog={blog} />

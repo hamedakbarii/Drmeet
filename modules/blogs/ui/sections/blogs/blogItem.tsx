@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@mui/material";
 
-import { ButtonUI } from "@/common/ui/buttonUI";
-
 import { IGetBlogsResponse } from "@/modules/blogs/services/models/IGetBlogsResponse";
 
 interface BlogItemProps {
@@ -15,7 +13,10 @@ const BASE_URL =
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-fit max-w-xs sm:max-w-sm mx-auto sm:mx-0">
+    <Link
+      href={`/blogs/${blog.id}`}
+      className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-fit max-w-xs sm:max-w-sm mx-auto sm:mx-0"
+    >
       <div className="relative w-full h-58">
         <Image
           fill
@@ -27,9 +28,9 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           unoptimized
         />
       </div>
-      <div className="space-y-2 p-3">
-        <p className="text-lg md:text-2xl">{blog.title || "Test"}</p>
-        <p className="text-base md:text-sm line-clamp-1 text-justify">
+      <div className="space-y-2 p-3 px-4">
+        <p className="text-xl md:text-lg line-clamp-1">{blog.title}</p>
+        <p className="text-sm md:text-sm line-clamp-1 text-justify">
           {blog.summaryText}
         </p>
       </div>
@@ -69,13 +70,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
         </div>
       </div>
       <hr className="text-gray-200" />
-
-      <div className="flex items-center justify-end p-2">
-        <Link href={`/blogs/${blog.id}`}>
-          <ButtonUI color="primary">ادامه مطلب</ButtonUI>
-        </Link>
-      </div>
-    </div>
+    </Link>
   );
 };
 
@@ -107,12 +102,6 @@ export const BlogItemSkeleton = () => (
       </div>
 
       <Skeleton variant="circular" className="!size-10" />
-    </div>
-
-    <hr className="text-gray-200" />
-
-    <div className="flex items-center justify-end p-2">
-      <Skeleton variant="rectangular" className="!w-20 !h-7 !rounded-sm" />
     </div>
   </div>
 );

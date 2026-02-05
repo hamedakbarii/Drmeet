@@ -6,21 +6,24 @@ import { getDoctorFilters } from "@/modules/doctors/services";
 import { DoctorsView } from "@/modules/doctors/ui/view/doctorsView";
 import { FilterSectionSkeleton } from "@/modules/doctors/ui/sections/doctorsSections/filterSection";
 
+export interface IDoctorPageSearchParams {
+  centerType?: string;
+  name?: string;
+  expertiseId?: string;
+  workDays?: string;
+  provinceId?: string;
+  centerId?: string;
+  cityId?: string;
+  serviceId?: string;
+  gender?: string;
+  score?: string;
+  orderByType?: string;
+  page?: string;
+  pageSize?: string;
+}
+
 interface DoctorPageProps {
-  searchParams: Promise<{
-    centerType?: string;
-    name?: string;
-    expertiseId?: string;
-    workDays?: string;
-    provinceId?: string;
-    cityId?: string;
-    serviceId?: string;
-    gender?: string;
-    score?: string;
-    orderByType?: string;
-    page?: string;
-    pageSize?: string;
-  }>;
+  searchParams: Promise<IDoctorPageSearchParams>;
 }
 
 export const metadata: Metadata = {

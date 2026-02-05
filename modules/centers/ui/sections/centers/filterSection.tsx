@@ -8,6 +8,7 @@ import { InputAdornment } from "@mui/material";
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 import { cn } from "@/lib/cn";
+import { getInsurnacesSelectList } from "@/common/services";
 
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
@@ -19,6 +20,7 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 
 const initialState = {
   q: "",
+  insuranceId: "",
   provinceId: "",
   cityId: "",
   centerType: "",
@@ -26,6 +28,7 @@ const initialState = {
 
 enum ActionKind {
   Q = "q",
+  Insurance = "Insurance",
   Province = "provinceId",
   City = "cityId",
   CenterType = "centerType",
@@ -43,6 +46,8 @@ const dispatchFunction = (state: typeof initialState, action: actionType) => {
   switch (type) {
     case ActionKind.Q:
       return { ...state, q: payload as string };
+    case ActionKind.Insurance:
+      return { ...state, insuranceId: payload as string };
     case ActionKind.Province:
       return { ...state, provinceId: payload as string };
     case ActionKind.City:
@@ -76,6 +81,38 @@ export const FilterSection = () => {
   const [centerTypeOptions, setCenterTypeOptions] = useState<
     ICustomAutoCompleteOptions<string, string>[]
   >([]);
+  const [insuranceOptions, setInsuranceOptions] = useState<
+    ICustomAutoCompleteOptions<string, string, never, string | null>[]
+  >([]);
+
+  const loadInsuranceOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    const data = await getInsurnacesSelectList(
+      {
+        Q: params.searchedValue,
+        IsBaseInsurance: true,
+        PageNumber: params.PageNumber,
+        PageSize: 50,
+      },
+      { signal }
+    );
+
+    if (!data) return;
+
+    const options = data.list.map((item) => ({
+      label: item.name,
+      value: item.id.toString(),
+      picture: item.picture?.startsWith("/") ? item.picture : null,
+    }));
+
+    setInsuranceOptions((prev) =>
+      params.PageNumber === 1 ? [...options] : [...prev, ...options]
+    );
+
+    return data;
+  };
 
   const loadProvinceOptions = async (
     params: ISelectListParams,
@@ -219,6 +256,25 @@ export const FilterSection = () => {
           size="small"
         />
       </div>
+
+      <div className="flex items-center justify-between px-2 text-slate-600">
+        <span className="font-semibold text-sm">بیمه</span>
+        <AutocompleteCustom
+          disabled={isPending}
+          onLoadMore={loadInsuranceOptions}
+          selectOption={insuranceOptions}
+          className="w-3/4"
+          placeholder="بیمه"
+          value={
+            insuranceOptions.find((p) => p.value === state.insuranceId) ?? null
+          }
+          onChange={(o) =>
+            dispatch({ type: ActionKind.Insurance, payload: o ? o.value : "" })
+          }
+          size="small"
+        />
+      </div>
+
       <div className="flex items-center justify-between px-2 text-slate-600">
         <span className="font-semibold text-sm">استان</span>
         <AutocompleteCustom

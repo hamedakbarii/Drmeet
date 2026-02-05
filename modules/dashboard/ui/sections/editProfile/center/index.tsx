@@ -20,6 +20,7 @@ import {
   ICenterProfileLabel,
 } from "@/constants/enums";
 import { IGetCenterGeneralInfosResponse } from "@/modules/dashboard/services/models/IGetCenterGeneralInfosResponse";
+import { ICONS } from "@/constants/icons";
 
 export const EditCenterProfileSection = () => {
   const {
@@ -137,9 +138,10 @@ export const EditCenterProfileSection = () => {
       />
 
       {isUserInfoLoading ? (
-        <p className="size-full flex items-center justify-center">
-          در حال دریافت اطلاعات مرکز
-        </p>
+        <div className="flex items-center justify-center size-full gap-1.5">
+          <ICONS.Loader className="size-5 animate-spin" />
+          <p>در حال دریافت اطلاعات مرکز</p>
+        </div>
       ) : (
         renderContent()
       )}

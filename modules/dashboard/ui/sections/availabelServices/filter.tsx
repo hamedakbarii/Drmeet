@@ -7,14 +7,13 @@ import { cn } from "@/lib/cn";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
-import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 import { useAvailableServicesCtx } from "../../context/availableServices";
 
 import { ICONS } from "@/constants/icons";
 import { Status } from "@/constants/enums";
 import { User } from "@/constants/enums";
-import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
 interface FilterProps {
   showStatus?: boolean;
@@ -33,7 +32,6 @@ const StatusOptions = [
 ];
 
 export const Filter = ({ className, showStatus = true }: FilterProps) => {
-  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading, title, status },

@@ -26,7 +26,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const storedFormData = localStorageUtils.getItem(ReceiveTurnDataKey) as
     | any
     | null;
-  const centerSettings = useAppLocalStorageStore((s) => s.centerSettings);
+  const { userInfo, centerSettings } = useAppLocalStorageStore((s) => s);
   const useParsizTebShifts = useMemo(
     () =>
       centerSettings?.appointmentType === AppointmentType.ParsizTeb || false,
@@ -34,7 +34,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   );
   const [preservedCenterId, setPreservedCenterId] = useState(0);
   const [stage, setStage] = useState<ReceiveTurnStage>(
-    storedFormData
+    storedFormData && userInfo
       ? ReceiveTurnStage.Confirmation_Stage
       : ReceiveTurnStage.Center_Stage
   );

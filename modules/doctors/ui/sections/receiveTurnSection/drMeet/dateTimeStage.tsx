@@ -63,7 +63,7 @@ export const DateTimeStage = ({
     useState<IGetDoctorAvailableReserveTimesResponse | null>(null);
   const [doctorClosestShift, setDoctorClosestShift] =
     useState<IGetDoctorNearestReserveTimeResponse | null>(null);
-  const [selectedDay, setSelectedDay] = useState<DayValue | null>(today);
+  const [selectedDay, setSelectedDay] = useState<DayValue | null>(null);
   const [currentTab, setCurrentTab] = useState<ShiftType>(ShiftType.Morning);
   const [dateTimePickKind, setDateTimePickKind] = useState<DateTimePickKind>(
     DateTimePickKind.Closest
@@ -181,6 +181,18 @@ export const DateTimeStage = ({
         const formatted = moment(date).locale("fa").format("YYYY-MM-DD");
         formattedDates.push(formatted);
       });
+
+      if (formattedDates.length > 0) {
+        const [year, month, day] = formattedDates[0]
+          .split("-")
+          .map((n) => Number(n));
+        const selectedDay = {
+          year,
+          month,
+          day,
+        };
+        setSelectedDay(selectedDay);
+      }
 
       setHighLightedDays(formattedDates);
     },

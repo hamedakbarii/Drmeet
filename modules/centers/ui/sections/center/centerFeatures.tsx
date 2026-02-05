@@ -22,15 +22,15 @@ export const CenterFeatures = ({
   centerData,
   doctorId,
 }: CenterFeaturesProps) => {
-  const findDoctor = () => {
-    if (!doctorId) return;
+  const generateCenterDoctorOptions = () => {
+    if (!centerData.centerDoctors) return [];
 
-    const selectedDoctor = centerData.centerDoctors?.find(
-      (d) => d.id.toString() === doctorId
-    );
-    if (!selectedDoctor) return;
-
-    return selectedDoctor;
+    const doctors = centerData.centerDoctors;
+    return doctors.map((d) => ({
+      label: d.fullName,
+      value: d.id,
+      picture: d.picture,
+    }));
   };
 
   return (
@@ -111,7 +111,8 @@ export const CenterFeatures = ({
       >
         <DoctorVisitInfo
           centerId={centerData.center.id}
-          selectedDoctor={findDoctor()}
+          selectedDoctorId={doctorId}
+          centerDoctorOptions={generateCenterDoctorOptions()}
         />
       </Suspense>
 

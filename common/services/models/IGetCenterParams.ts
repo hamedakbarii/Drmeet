@@ -1,5 +1,6 @@
 export interface IGetCenterParams {
   Q?: string;
+  InsuranceId?: number;
   ProvinceId?: number;
   PatientId?: number;
   DoctorId?: number;
