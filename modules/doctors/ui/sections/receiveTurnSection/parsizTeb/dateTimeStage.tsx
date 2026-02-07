@@ -11,7 +11,6 @@ import {
 import { cn } from "@/lib/cn";
 import { toPersianTimes } from "@/lib/dateTimeHelper";
 import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
-import { localStorageUtils } from "@/lib/utils/storage";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -20,7 +19,6 @@ import { OtpAuthModal } from "@/common/ui/otpAuthModal";
 import { CalendarUI } from "@/common/ui/calendarUI";
 
 import { ICONS } from "@/constants/icons";
-import { ReceiveTurnDataKey } from "@/constants/keys";
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { IGetParsizTebDoctorShiftTimesResponse } from "@/modules/doctors/services/models/IGetParsizTebDoctorShiftTimesResponse";
 import { FromType } from ".";
@@ -49,7 +47,7 @@ export const DateTimeStage = ({
   const [parsizTebShifts, setParsizTebShifts] =
     useState<IGetParsizTebDoctorShiftTimesResponse | null>(null);
   const [highLightedDays, setHighLightedDays] = useState<string[]>([]);
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [showLoginModal, setShowLoginModal] = useState(false);
 
   const {
     isPending: isLoadingDoctorReserveTimes,
@@ -156,12 +154,7 @@ export const DateTimeStage = ({
   };
 
   const handleNext = () => {
-    if (!userInfo) {
-      const formValues = getValues();
-      localStorageUtils.setItem(ReceiveTurnDataKey, formValues);
-
-      return setIsLoggedIn(false);
-    }
+    if (!userInfo) return setShowLoginModal(true);
 
     return onNext();
   };
@@ -219,7 +212,7 @@ export const DateTimeStage = ({
                           disabled={t.reservedBefore}
                           type="button"
                           className={cn(
-                            "py-1 px-3 h-fit disabled:bg-primary/10 disabled:text-gray-600 disabled:hover:bg-primary/20 disabled:cursor-default rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
+                            "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
                             requestTimes?.includes(t.time) &&
                               "bg-primary text-gray-50"
                           )}
@@ -247,10 +240,10 @@ export const DateTimeStage = ({
         </div>
       </div>
 
-      {!isLoggedIn && (
+      {showLoginModal && (
         <OtpAuthModal
           onCompelete={onNext}
-          onClose={() => setIsLoggedIn(true)}
+          onClose={() => setShowLoginModal(false)}
         />
       )}
 

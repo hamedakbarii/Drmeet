@@ -2,8 +2,6 @@
 
 import { useMemo, useState } from "react";
 
-import { localStorageUtils } from "@/lib/utils/storage";
-
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { ParsizTebReceiveTurn } from "./parsizTeb";
@@ -16,17 +14,13 @@ import {
   AppointmentType,
 } from "@/constants/enums";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
-import { ReceiveTurnDataKey } from "@/constants/keys";
 
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
 }
 
 export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
-  const storedFormData = localStorageUtils.getItem(ReceiveTurnDataKey) as
-    | any
-    | null;
-  const { userInfo, centerSettings } = useAppLocalStorageStore((s) => s);
+  const { centerSettings } = useAppLocalStorageStore((s) => s);
   const useParsizTebShifts = useMemo(
     () =>
       centerSettings?.appointmentType === AppointmentType.ParsizTeb || false,
@@ -34,9 +28,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   );
   const [preservedCenterId, setPreservedCenterId] = useState(0);
   const [stage, setStage] = useState<ReceiveTurnStage>(
-    storedFormData && userInfo
-      ? ReceiveTurnStage.Confirmation_Stage
-      : ReceiveTurnStage.Center_Stage
+    ReceiveTurnStage.Center_Stage
   );
   const [finished, setFinished] = useState(false);
 

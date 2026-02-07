@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 
 import { AccessControl } from "@/lib/accessControl";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { localStorageUtils } from "@/lib/utils/storage";
 import { createReserveTimeBasedOnParsizTebShiftTimes } from "@/modules/doctors/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -20,7 +19,6 @@ import { ConfirmationStage } from "./confirmationStage";
 
 import { DoctorServiceType, ReceiveTurnStage, User } from "@/constants/enums";
 import { ParsizTebReceiveTurnSchema } from "@/constants/schemas";
-import { ReceiveTurnDataKey } from "@/constants/keys";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 
 interface ParsizTebReceiveTurnProps {
@@ -65,15 +63,12 @@ export const ParsizTebReceiveTurn = ({
   onStageChange,
   onCenterChange,
 }: ParsizTebReceiveTurnProps) => {
-  const storedFormData = localStorageUtils.getItem(ReceiveTurnDataKey) as
-    | IDefaultValues
-    | undefined;
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
   const confirm = useConfirm();
 
   const form = useForm<FromType>({
-    defaultValues: storedFormData ?? defaultValues,
+    defaultValues,
     resolver: zodResolver(ParsizTebReceiveTurnSchema),
   });
 
@@ -152,7 +147,6 @@ export const ParsizTebReceiveTurn = ({
       const { returnUrl } = response;
 
       onComplete();
-      localStorageUtils.removeItem(ReceiveTurnDataKey);
 
       await confirm({
         description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
@@ -173,7 +167,6 @@ export const ParsizTebReceiveTurn = ({
   );
 
   useEffect(() => {
-    if (storedFormData) return;
     form.setValue("centerId", preservedCenterId);
   }, [preservedCenterId]);
 

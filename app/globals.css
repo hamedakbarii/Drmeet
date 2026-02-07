@@ -4,6 +4,27 @@
   --color-primary: #5b61fa;
   --color-primary-dark: #565be0;
   --color-secondary-dark: #00c0d7;
+
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+  --animate-alert: alert 0.3s ease-in-out 2;
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes alert {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
 }
 
 html,

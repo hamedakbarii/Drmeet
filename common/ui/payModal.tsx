@@ -1,77 +1,76 @@
 "use client";
 
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ErrorMessage } from "@hookform/error-message";
 
+import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { getBanksSelectList } from "../services";
 
-import { AutocompleteCustom } from "./autoCompleteUI";
 import { DialogUI } from "./dialogUI";
 import { SubmitButtons } from "./submitButtons";
 
 import { PaySchema } from "@/constants/schemas";
-import { ISelectListParams } from "@/constants/types";
-import { ICustomAutoCompleteOptions } from "./autoCompleteUI";
 import { ICONS } from "@/constants/icons";
+import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
+import { IGetBanksSelectListResponse } from "../services/models/IGetBanksSelectListResponse";
 
 interface PayModalProps {
   disabled?: boolean;
+  appointmentDate: string | null;
+  service: IGetDoctorVisitInfoResponse["services"][number];
   onClose: () => void;
   onSubmit: (values: { bankId: number }) => Promise<void> | void;
 }
 
 type IFormSchema = z.infer<typeof PaySchema>;
 
-export const PayModal = ({ disabled, onSubmit, onClose }: PayModalProps) => {
-  const {
-    control,
-    formState: { errors },
-    handleSubmit,
-  } = useForm<IFormSchema>({
+export const PayModal = ({
+  disabled,
+  appointmentDate,
+  service,
+  onSubmit,
+  onClose,
+}: PayModalProps) => {
+  const { handleSubmit, setValue } = useForm<IFormSchema>({
     defaultValues: {
       bankId: 0,
     },
     resolver: zodResolver(PaySchema),
   });
 
-  const [bankOptions, setBankOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
-  >([]);
+  const { isPending: isBanksLoading, onSubmit: loadBankOptions } =
+    useAbortableCall<IGetBanksSelectListResponse | null>(
+      async ({ signal }) => {
+        const data = await getBanksSelectList(
+          {
+            PageNumber: 1,
+            PageSize: 10,
+          },
+          {
+            signal,
+          }
+        );
+        if (!data) return null;
 
-  const loadBankOptions = async (
-    params: ISelectListParams,
-    signal?: AbortSignal
-  ) => {
-    const data = await getBanksSelectList(
-      {
-        Q: params.searchedValue,
-        PageNumber: params.PageNumber,
-        PageSize: params.PageSize,
+        return data;
       },
-      {
-        signal,
+      (data) => {
+        if (!data) return;
+
+        const firstBank = data.list[0];
+        setValue("bankId", firstBank.id);
       }
     );
-    if (!data) return;
-
-    const newOptions = data.list.map((d) => ({
-      label: d.name,
-      value: d.id,
-    }));
-
-    setBankOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
-    );
-
-    return data;
-  };
 
   const handleClose = () => {
     onClose();
   };
+
+  useEffect(() => {
+    loadBankOptions();
+  }, []);
 
   return (
     <DialogUI
@@ -80,42 +79,43 @@ export const PayModal = ({ disabled, onSubmit, onClose }: PayModalProps) => {
       onClose={handleClose}
       maxWidth="xs"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
-        <div className="!space-y-1">
-          <Controller
-            control={control}
-            name="bankId"
-            render={({ field }) => (
-              <AutocompleteCustom
-                disabled={disabled}
-                fullWidth
-                label="درگاه پرداخت"
-                selectOption={bankOptions}
-                value={bankOptions.find((o) => o.value === field.value) || null}
-                onChange={(o) => field.onChange(o ? o.value : null)}
-                onLoadMore={loadBankOptions}
-              />
-            )}
-          />
-          <ErrorMessage
-            errors={errors}
-            name="bankId"
-            render={({ message }) => (
-              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-            )}
-          />
+      {isBanksLoading ? (
+        <div className="min-h-44 flex items-center justify-center">
+          <ICONS.Loader className="animate-spin size-10 text-primary" />
         </div>
+      ) : (
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <p className="text-xl font-semibold text-center">خلاصه رزرو نوبت</p>
 
-        <div className="flex flex-1 justify-center items-center gap-2">
-          <SubmitButtons
-            disabled={disabled}
-            submitColor="success"
-            submitLabel="پرداخت"
-            submitEndIcon={<ICONS.CreditCard className="size-5" />}
-            onCancel={handleClose}
-          />
-        </div>
-      </form>
+          <div className="space-y-1">
+            <div className="flex items-center gap-1">
+              <span className="font-semibold">تاریخ نوبت:</span>
+              <p className="">{appointmentDate ?? "نا مشخص"}</p>
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="font-semibold">خدمت:</span>
+              <p className="">{service.name}</p>
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="">مبلغ خدمت:</span>
+              <p className="">{`${service.price.toLocaleString(
+                "fa-IR"
+              )} ريال`}</p>
+            </div>
+            <hr className="text-gray-400" />
+            <div className="flex items-center gap-1">
+              <span className="">قابل پرداخت:</span>
+              <p className="text-lg font-semibold">{`${service.payAble.toLocaleString(
+                "fa-IR"
+              )} ريال`}</p>
+            </div>
+          </div>
+
+          <div className="flex flex-1 justify-center items-center gap-2">
+            <SubmitButtons disabled={disabled} onCancel={handleClose} />
+          </div>
+        </form>
+      )}
     </DialogUI>
   );
 };

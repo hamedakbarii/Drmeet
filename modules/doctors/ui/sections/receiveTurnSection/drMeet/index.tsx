@@ -21,7 +21,6 @@ import { ConfirmationStage } from "./confirmationStage";
 import { ReceiveTurnStage, User } from "@/constants/enums";
 import { DrMeetReceiveTurnSchema } from "@/constants/schemas";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
-import { ReceiveTurnDataKey } from "@/constants/keys";
 
 interface DrMeetReceiveTurnProps {
   preservedCenterId: number;
@@ -62,15 +61,12 @@ export const DrMeetReceiveTurn = ({
   onStageChange,
   onCenterChange,
 }: DrMeetReceiveTurnProps) => {
-  const storedFormData = localStorageUtils.getItem(ReceiveTurnDataKey) as
-    | IDefaultValues
-    | undefined;
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
   const confirm = useConfirm();
 
   const form = useForm<FromType>({
-    defaultValues: storedFormData ?? defaultValues,
+    defaultValues: defaultValues,
     resolver: zodResolver(DrMeetReceiveTurnSchema),
   });
 
@@ -147,7 +143,6 @@ export const DrMeetReceiveTurn = ({
       const { returnUrl } = response;
 
       onComplete();
-      localStorageUtils.removeItem(ReceiveTurnDataKey);
 
       await confirm({
         description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
@@ -168,7 +163,6 @@ export const DrMeetReceiveTurn = ({
   );
 
   useEffect(() => {
-    if (storedFormData) return;
     form.setValue("centerId", preservedCenterId);
   }, [preservedCenterId]);
 

@@ -20,6 +20,7 @@ import {
 } from "@/constants/schemas";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
+import { ICONS } from "@/constants/icons";
 
 interface ConfirmationStageProps {
   onPrevious: () => void;
@@ -223,6 +224,14 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
           )}
         />
       </div>
+      <div className="flex flex-wrap gap-1.5 w-10/12">
+        <ICONS.Alert className="animate-alert size-5 text-amber-600" />
+        <strong className="inline-block ">توجه :</strong>
+        <p className="text-sm">
+          در صورت عدم پرداخت نوبت شما تا 10 دقیقه معتبر است
+        </p>
+      </div>
+
 
       <div className="absolute bottom-0 left-2 flex items-center gap-2.5">
         <ButtonUI

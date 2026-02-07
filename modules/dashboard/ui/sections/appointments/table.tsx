@@ -25,6 +25,12 @@ export const Table = () => {
 
   const columns: IColumn<ItemType>[] = [
     {
+      title: "نام بیمار",
+      key: "patientFullName",
+      dataIndex: "patientFullName",
+      width: 120,
+    },
+    {
       title: "نام پزشک",
       key: "doctorFullName",
       dataIndex: "doctorFullName",

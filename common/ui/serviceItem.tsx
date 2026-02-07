@@ -125,6 +125,7 @@ export const ServiceItem = ({
 
         const { returnUrl } = response;
 
+        setShowPayModal(false);
         await confirm({
           description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
             "fa-IR"
@@ -135,8 +136,6 @@ export const ServiceItem = ({
         })
           .then(() => router.replace(returnUrl))
           .catch(() => router.replace(callBackUrl));
-
-        setShowPayModal(false);
       }
     );
 
@@ -189,13 +188,18 @@ export const ServiceItem = ({
     }
   };
 
+  const appointmentDate = appointment.nextAppointment
+    ? toJalaliDate(appointment.nextAppointment)
+    : null;
+
+  const userFriendlyAppointmentDate = appointmentDate
+    ? `${appointmentDate.dayName} ${(+appointmentDate.day).toLocaleString(
+        "fa-IR"
+      )} ${appointmentDate.monthName} ${appointmentDate.year} - ${
+        appointmentDate.hour
+      }:${appointmentDate.minute}`
+    : null;
   const renderDescription = () => {
-    const appointmentDate = appointment.nextAppointment
-      ? toJalaliDate(appointment.nextAppointment)
-      : null;
-
-    if (!appointmentDate) return null;
-
     switch (service.doctorServiceType) {
       case DoctorServiceType.Others:
         return (
@@ -207,13 +211,9 @@ export const ServiceItem = ({
               <strong>{service.name}</strong>
             </div>
 
-            <h1 className="text-lg font-semibold">{`${
-              appointmentDate.dayName
-            } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
-              appointmentDate.monthName
-            } ${appointmentDate.year} - ${appointmentDate.hour}:${
-              appointmentDate.minute
-            }`}</h1>
+            <h1 className="text-lg font-semibold">
+              {userFriendlyAppointmentDate}
+            </h1>
             {service.price && (
               <p className="text-sm text-gray-700">
                 {`مبلغ خدمت: ${service.price?.toLocaleString("fa-IR")} ريال`}
@@ -231,13 +231,9 @@ export const ServiceItem = ({
               <strong>{service.name}</strong>
             </div>
 
-            <h1 className="text-lg font-semibold">{`${
-              appointmentDate.dayName
-            } ${(+appointmentDate.day).toLocaleString("fa-IR")} ${
-              appointmentDate.monthName
-            } ${appointmentDate.year} - ${appointmentDate.hour}:${
-              appointmentDate.minute
-            }`}</h1>
+            <h1 className="text-lg font-semibold">
+              {userFriendlyAppointmentDate}
+            </h1>
             {service.price && (
               <p className="text-sm text-gray-700">
                 مبلغ خدمت:
@@ -382,6 +378,8 @@ export const ServiceItem = ({
       {showPayModal && (
         <PayModal
           disabled={loading}
+          appointmentDate={userFriendlyAppointmentDate}
+          service={service as IGetDoctorVisitInfoResponse["services"][number]}
           onSubmit={onReserveTime}
           onClose={() => setShowPayModal(false)}
         />

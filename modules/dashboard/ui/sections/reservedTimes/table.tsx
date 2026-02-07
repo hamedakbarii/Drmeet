@@ -13,7 +13,6 @@ import { BadgeUI } from "@/common/ui/badgeUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { getPaymentUrl } from "@/common/services";
 import { useConfirm } from "@/common/ui/confirmUI";
-import { CoolDownTimerUI } from "@/common/ui/coolDownTimerUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 
 import { useReservedTimesCtx } from "../../context/reservedTimes";
@@ -98,29 +97,6 @@ export const Table = () => {
 
   const columns: IColumn<ItemType>[] = [
     {
-      title: "",
-      key: "regCountdown",
-      dataIndex: "regCountdown",
-      width: 40,
-      render: (v: number) => (
-        <TooltipUI
-          title={
-            v === 0
-              ? "نوبت ثبت نهائی/منقضی شده است"
-              : "مهلت باقی مانده جهت پرداخت و ثبت نهائی نوبت"
-          }
-        >
-          {v !== 0 ? (
-            <div>
-              <CoolDownTimerUI secondsLeft={v} />
-            </div>
-          ) : (
-            <div></div>
-          )}
-        </TooltipUI>
-      ),
-    },
-    {
       title: "پزشک معالج",
       key: "doctorFullName",
       dataIndex: "doctorFullName",
@@ -132,6 +108,26 @@ export const Table = () => {
       dataIndex: "centerName",
       width: 180,
       render: (v) => v ?? "-",
+    },
+    {
+      title: "تاریخ ایجاد",
+      key: "createDate",
+      dataIndex: "createDate",
+      width: 140,
+      render: (v, r) => (
+        <div className="flex flex-1 items-center justify-center gap-2">
+          {!r.isPaid ? (
+            <TooltipUI
+              title={`در صورت عدم پرداخت تا ${(10).toLocaleString(
+                "fa-IR"
+              )} دقیقه رزرو شما حذف میشود.`}
+            >
+              <ICONS.Info className="size-4 text-rose-600" />
+            </TooltipUI>
+          ) : null}
+          <span>{ToShamsiDate(v, "date-time")}</span>
+        </div>
+      ),
     },
     {
       title: "تاریخ نوبت",

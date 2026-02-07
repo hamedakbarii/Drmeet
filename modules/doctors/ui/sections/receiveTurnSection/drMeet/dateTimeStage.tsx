@@ -13,7 +13,6 @@ import {
 import { cn } from "@/lib/cn";
 import { toPersianTimes, ToShamsiDate } from "@/lib/dateTimeHelper";
 import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
-import { localStorageUtils } from "@/lib/utils/storage";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -34,7 +33,6 @@ import { IGetDoctorNearestReserveTimeResponse } from "@/modules/doctors/services
 import { IGetDoctorAvailableReserveTimesResponse } from "@/modules/doctors/services/models/IGetDoctorAvailableReserveTimesResponse";
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { FromType } from ".";
-import { ReceiveTurnDataKey } from "@/constants/keys";
 
 interface DateTimeStageProps {
   doctorId: number;
@@ -69,7 +67,7 @@ export const DateTimeStage = ({
     DateTimePickKind.Closest
   );
   const [highLightedDays, setHighLightedDays] = useState<string[]>([]);
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [showLoginModal, setShowLoginModal] = useState(false);
 
   const {
     isPending: isDoctorReserveTimesLoading,
@@ -220,12 +218,7 @@ export const DateTimeStage = ({
   };
 
   const handleNext = () => {
-    if (!userInfo) {
-      const formValues = getValues();
-      localStorageUtils.setItem(ReceiveTurnDataKey, formValues);
-
-      return setIsLoggedIn(false);
-    }
+    if (!userInfo) return setShowLoginModal(true);
 
     return onNext();
   };
@@ -426,10 +419,10 @@ export const DateTimeStage = ({
         </div>
       </div>
 
-      {!isLoggedIn && (
+      {showLoginModal && (
         <OtpAuthModal
           onCompelete={onNext}
-          onClose={() => setIsLoggedIn(true)}
+          onClose={() => setShowLoginModal(false)}
         />
       )}
 

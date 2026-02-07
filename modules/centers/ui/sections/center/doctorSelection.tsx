@@ -53,7 +53,7 @@ export const DoctorSelection = ({
       <AutocompleteCustom
         disabled={isPending}
         fullWidth
-        label="پزشکان مرکز"
+        placeholder="پزشکان مرکز"
         selectOption={centerDoctorOptions}
         value={
           centerDoctorOptions.find(
