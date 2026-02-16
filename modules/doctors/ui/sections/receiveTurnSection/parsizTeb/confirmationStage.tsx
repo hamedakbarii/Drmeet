@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 import {
@@ -35,9 +35,6 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   // const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
   //   PaymentMethod.CreditCard
   // );
-  const [bankOptions, setBankOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
-  >([]);
 
   const loadBankOptions = async (
     params: ISelectListParams,
@@ -60,9 +57,9 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
       value: d.id,
     }));
 
-    setBankOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
-    );
+    // setBankOptions((prev) =>
+    //   params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    // );
     setValue("bankId", newOptions[0].value);
 
     return data;
@@ -89,7 +86,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
-      <div className="space-y-20 lg:w-4/6 py-5 px-3">
+      <div className="space-y-20 w-full lg:w-4/6 py-5 px-3">
         {/* <div className="space-y-5 px-3">
           <h2 className="text-lg font-semibold">نحوه پرداخت</h2>
           <div className="flex flex-wrap justify-between">
@@ -132,7 +129,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         </div> */}
 
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
-          <div className="space-y-1 ">
+          <div className="space-y-1">
             <div className="space-y-1 flex gap-2">
               <p>تاریخ نوبت:</p>
 

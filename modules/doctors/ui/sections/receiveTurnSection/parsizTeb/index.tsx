@@ -49,8 +49,6 @@ const defaultValues = {
   comment: "",
 };
 
-type IDefaultValues = typeof defaultValues;
-
 export type FromType = z.infer<typeof ParsizTebReceiveTurnSchema>;
 
 const callBackUrl = "/dashboard/reserved-times";
@@ -84,12 +82,10 @@ export const ParsizTebReceiveTurn = ({
         );
       case ReceiveTurnStage.DateTime_Stage: {
         const centerId = form.watch("centerId");
-        const departmentId = form.watch("departmentId");
         return (
           <DateTimeStage
             doctorId={doctor.id}
             centerId={centerId}
-            departmentId={departmentId}
             onNext={() => onStageChange(ReceiveTurnStage.Confirmation_Stage)}
             onPrevious={() => onStageChange(ReceiveTurnStage.Center_Stage)}
           />
@@ -123,7 +119,6 @@ export const ParsizTebReceiveTurn = ({
           doctorId,
           patientId: userInfo.user.personalInfo.customId,
           centerDoctorShiftRangeId: values.centerDoctorShiftRangeId!,
-          departmentId: values.departmentId ?? undefined,
           requestDate: values.requestDate!,
           requestTimes: values.requestTimes!,
           doctorServiceType: values.tariff.doctorServiceType,

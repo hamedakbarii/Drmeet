@@ -26,7 +26,6 @@ import { FromType } from ".";
 interface DateTimeStageProps {
   doctorId: number;
   centerId: number;
-  departmentId: number;
   onPrevious: () => void;
   onNext: () => void;
 }
@@ -36,7 +35,6 @@ const today = utils("fa").getToday();
 export const DateTimeStage = ({
   doctorId,
   centerId,
-  departmentId,
   onNext,
   onPrevious,
 }: DateTimeStageProps) => {
@@ -65,7 +63,6 @@ export const DateTimeStage = ({
       const data = await getParsizTebDoctorShiftTimes(
         {
           CenterId: centerId,
-          DepartmentId: departmentId,
           DoctorId: doctorId,
           Date: date,
         },
@@ -100,7 +97,6 @@ export const DateTimeStage = ({
       const data = await getParsizTebDoctorAvailableShifts(
         {
           CenterId: centerId,
-          DepartmentId: departmentId,
           DoctorId: doctorId,
         },
         {
@@ -182,10 +178,10 @@ export const DateTimeStage = ({
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
       {/* Custom Appointment Choosal */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
-        <div className="p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300">
+        <div className="p-1.5 sm:p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300">
           <p className="text-sm text-gray-500">انتخاب زمان:</p>
 
-          <div className="flex flex-col lg:flex-row justify-center items-center gap-2 py-3">
+          <div className="flex flex-col lg:flex-row justify-center items-start gap-2 py-3">
             <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3">
               <CalendarUI
                 minimumDate={today}
@@ -197,13 +193,13 @@ export const DateTimeStage = ({
               />
             </div>
             <hr className="text-gray-300 w-full lg:hidden" />
-            <div className="lg:border-r lg:border-r-gray-300 min-h-[400px] w-3/4 relative">
+            <div className="lg:border-r lg:border-r-gray-300 h-[500px] w-full lg:w-3/4 relative">
               {isLoading ? (
                 <div className="w-full h-full flex items-center justify-center ">
                   <ICONS.Loader className="size-8 animate-spin" />
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 max-h-[400px] lg:max-h-[500px] overflow-y-auto p-3">
                   {parsizTebShifts ? (
                     parsizTebShifts.freeTimes.length > 0 ? (
                       parsizTebShifts.freeTimes.map((t, index) => (
@@ -247,7 +243,7 @@ export const DateTimeStage = ({
         />
       )}
 
-      <div className="w-full flex justify-end items-center gap-2.5 absolute bottom-0">
+      <div className="w-full flex justify-end items-center gap-2.5 absolute bottom-2 left-2 lg:bottom-0 lg:left-0">
         <ButtonUI
           color="primary"
           type="button"

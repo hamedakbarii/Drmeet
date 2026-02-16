@@ -8,7 +8,6 @@ import { useFormContext } from "react-hook-form";
 
 import { getDoctorVisitInfo } from "@/modules/dashboard/services";
 import { cn } from "@/lib/cn";
-import { getParsizTebCenterDepartments } from "@/modules/doctors/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -18,7 +17,6 @@ import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDo
 import { ICONS } from "@/constants/icons";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 import { FromType, initTariff } from ".";
-import { IGetParsizTebCenterDepartmentsResponse } from "@/modules/doctors/services/models/IGetParsizTebCenterDepartmentsResponse";
 import { DoctorServiceType } from "@/constants/enums";
 
 interface CenterStageProps {
@@ -28,7 +26,7 @@ interface CenterStageProps {
 }
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 interface IService {
   id: number;
@@ -48,17 +46,11 @@ export const CenterStage = ({
     (s) => s.revalidateCenterSettings
   );
 
-  const [departments, setDepartments] = useState<
-    IGetDoctorByIdResponse["centers"][number]["departments"]
-  >([]);
   const [services, setServices] = useState<IService[] | null>(null);
   const centerId = watch("centerId");
-  const departmentId = watch("departmentId");
   const tariff = watch("tariff");
 
   const handleClickCenter = async (id: number) => {
-    setValue("departmentId", 0);
-    setDepartments([]);
     if (id === centerId) {
       onCenterChange(0);
       return setValue("centerId", 0);
@@ -67,12 +59,6 @@ export const CenterStage = ({
     await revalidateCenterSetttings(id);
     onCenterChange(id);
     return setValue("centerId", id);
-  };
-
-  const handleClickDepartment = (id: number) => {
-    if (id === departmentId) return setValue("departmentId", 0);
-
-    return setValue("departmentId", id);
   };
 
   const handleClickService = (s: IService) => {
@@ -85,41 +71,10 @@ export const CenterStage = ({
     onNext();
   };
 
-  const { onSubmit: loadDepartments } = useAbortableCall<
-    IGetParsizTebCenterDepartmentsResponse[] | null
-  >(
-    async ({ signal }) => {
-      if (!centerId) return [];
-
-      const selectedCenter = doctor.centers.find((c) => c.id === centerId);
-      if (!selectedCenter) return [];
-
-      const data = await getParsizTebCenterDepartments(
-        {
-          CenterId: centerId,
-        },
-        {
-          signal,
-        }
-      );
-      return data;
-    },
-    (data) => {
-      if (!data) return;
-
-      const departments = data.map((d) => ({
-        id: d.id,
-        name: d.title,
-      }));
-
-      setDepartments(departments);
-    }
-  );
-
   const { onSubmit: loadDoctorServices } =
     useAbortableCall<IGetDoctorVisitInfoResponse | null>(
       async ({ signal }) => {
-        if (!centerId || !departmentId) {
+        if (!centerId) {
           setServices(null);
           setValue("tariff", initTariff);
 
@@ -129,7 +84,6 @@ export const CenterStage = ({
         const data = await getDoctorVisitInfo(
           {
             CenterId: +centerId,
-            DepartmentId: +departmentId,
             DoctorId: doctor.id,
           },
           {
@@ -150,14 +104,10 @@ export const CenterStage = ({
     );
 
   useEffect(() => {
-    loadDepartments();
+    loadDoctorServices();
   }, [centerId]);
 
-  useEffect(() => {
-    loadDoctorServices();
-  }, [departmentId]);
-
-  const isDisabled = !centerId || !departmentId || tariff.id === 0;
+  const isDisabled = !centerId || tariff.id === 0;
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
@@ -203,7 +153,7 @@ export const CenterStage = ({
           <p>مراکز پزشک</p>
         </Divider>
 
-        <div className="space-y-2 h-44 overflow-y-auto p-2">
+        <div className="space-y-2 h-56 overflow-y-auto p-2">
           {doctor.centers.length > 0 ? (
             doctor.centers.map((c) => (
               <button
@@ -227,36 +177,10 @@ export const CenterStage = ({
         </div>
 
         <Divider className="text-gray-600">
-          <p>بخش</p>
-        </Divider>
-
-        <div className="space-y-2 h-36 overflow-y-auto p-2">
-          {departments.length > 0 ? (
-            departments.map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                className={cn(
-                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
-                  departmentId === d.id &&
-                    "bg-primary hover:bg-primary text-gray-50"
-                )}
-                onClick={() => handleClickDepartment(d.id)}
-              >
-                {d.name}
-              </button>
-            ))
-          ) : (
-            <p className="w-full text-center p-2 text-gray-600">
-              {centerId ? "مرکز بخش ندارد" : "ابتدا مرکز را انتخاب کنید"}
-            </p>
-          )}
-        </div>
-        <Divider className="text-gray-600">
           <p>خدمت</p>
         </Divider>
 
-        <div className="space-y-2 h-28 overflow-y-auto p-2">
+        <div className="space-y-2 h-56 overflow-y-auto p-2">
           {services ? (
             services.length > 0 ? (
               services.map((s) => (

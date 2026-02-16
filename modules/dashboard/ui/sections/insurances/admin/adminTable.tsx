@@ -35,7 +35,7 @@ interface SelectableAdminTableProps {
 type AdminTableProps = BaseAdminTableProps | SelectableAdminTableProps;
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const AdminTable = (props: AdminTableProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

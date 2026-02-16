@@ -17,7 +17,7 @@ import { ICONS } from "@/constants/icons";
 type IBlog = IGetDoctorBlogsResponse["list"][number];
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 // TODO: Create a separator Table Component for CenterView and DoctorView
 

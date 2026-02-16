@@ -33,7 +33,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const [finished, setFinished] = useState(false);
 
   return (
-    <div className="p-2 relative space-y-2">
+    <div className="sm:p-2 relative space-y-2">
       <h1 className="text-lg text-center text-gray-700 font-semibold">
         {ReceiveTurnStageLabel[stage || ReceiveTurnStage.Center_Stage]}
       </h1>

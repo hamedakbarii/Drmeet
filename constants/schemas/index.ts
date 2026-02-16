@@ -606,7 +606,6 @@ const EditSliderSchema = z.object({
 const ParsizTebReceiveTurnSchema = z.object({
   centerDoctorShiftRangeId: z.number().min(1),
   centerId: z.number().min(1),
-  departmentId: z.number().min(1),
   requestTimes: z.array(z.string()).min(1),
   requestDate: z.string().min(1),
   tariff: z.object({

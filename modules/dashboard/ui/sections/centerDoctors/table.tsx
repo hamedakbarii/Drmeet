@@ -32,7 +32,7 @@ import { IGetCenterDoctorsResponse } from "@/common/services/models/IGetCenterDo
 import { AccessControl } from "@/lib/accessControl";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);

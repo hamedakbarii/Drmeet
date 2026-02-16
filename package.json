@@ -22,7 +22,6 @@
     "@mui/x-date-pickers": "^8.10.0",
     "@mui/x-tree-view": "^8.15.0",
     "@tailwindcss/postcss": "^4.0.7",
-    "@tinymce/tinymce-react": "^6.3.0",
     "@vercel/speed-insights": "^1.2.0",
     "axios": "^1.7.9",
     "ckeditor4-react": "^5.2.1",

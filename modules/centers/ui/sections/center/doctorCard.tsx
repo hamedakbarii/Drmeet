@@ -18,7 +18,7 @@ interface DoctorCardProps {
 const MAX_DISPLAY_SERVICES = 5;
 const SELECTED_DOCTOR_QUERY_KEY = "doctorId";
 const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL_DRMEET?.replace(/\/api\/?$/, "") ?? "";
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export function DoctorCard({ doctors }: DoctorCardProps) {
   const router = useRouter();

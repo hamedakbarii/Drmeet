@@ -12,7 +12,7 @@ export interface IResBase<T> {
 }
 
 const customAxios = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_BASE_URL_DRMEET,
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
 });
 
 customAxios.interceptors.request.use(

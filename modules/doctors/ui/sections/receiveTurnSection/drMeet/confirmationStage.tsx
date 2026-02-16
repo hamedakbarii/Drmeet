@@ -1,7 +1,7 @@
 "use client";
 
 import { z } from "zod";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 import {
@@ -40,9 +40,9 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   // const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
   //   PaymentMethod.CreditCard
   // );
-  const [bankOptions, setBankOptions] = useState<
-    ICustomAutoCompleteOptions<string, number>[]
-  >([]);
+  // const [bankOptions, setBankOptions] = useState<
+  //   ICustomAutoCompleteOptions<string, number>[]
+  // >([]);
 
   const loadBankOptions = async (
     params: ISelectListParams,
@@ -65,9 +65,9 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
       value: d.id,
     }));
 
-    setBankOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
-    );
+    // setBankOptions((prev) =>
+    //   params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+    // );
     setValue("bankId", newOptions[0].value);
 
     return data;
@@ -231,7 +231,6 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
           در صورت عدم پرداخت نوبت شما تا 10 دقیقه معتبر است
         </p>
       </div>
-
 
       <div className="absolute bottom-0 left-2 flex items-center gap-2.5">
         <ButtonUI
