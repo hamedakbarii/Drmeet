@@ -994,6 +994,12 @@ const CenterSettingsSchema = z.object({
   appointmentType: z.nativeEnum(AppointmentType, {
     message: "شیوه رزرو وقت را انتخاب کنید",
   }),
+  defaultDoctor: z
+    .object({
+      label: z.string(),
+      value: z.number(),
+    })
+    .nullish(),
 });
 
 const PaySchema = z.object({

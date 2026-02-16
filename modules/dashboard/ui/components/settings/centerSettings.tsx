@@ -1,11 +1,13 @@
 "use client";
 
 import { z } from "zod";
+import { useState } from "react";
 import { Checkbox, FormControlLabel } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 
+import { getDoctorsSelectList } from "@/modules/doctors/services";
 import { editCenterSettings } from "../../../services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
@@ -17,6 +19,11 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { AppointmentType } from "@/constants/enums";
 import { CenterSettingsSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums";
+import {
+  AutocompleteCustom,
+  ICustomAutoCompleteOptions,
+} from "@/common/ui/autoCompleteUI";
+import { ISelectListParams } from "@/constants/types";
 
 interface CenterSettingsProps {
   onClose: () => void;
@@ -32,12 +39,55 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
     defaultValues: {
       appointmentType:
         centerSettings?.appointmentType || AppointmentType.DrMeet,
+      defaultDoctor:
+        centerSettings?.defaultDoctorFullName && centerSettings?.defaultDoctorId
+          ? {
+              label: centerSettings.defaultDoctorFullName,
+              value: centerSettings.defaultDoctorId,
+            }
+          : null,
     },
     resolver: zodResolver(CenterSettingsSchema),
   });
 
+  const [doctorsListOptions, setDoctorsListOptions] = useState<
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
+  >([]);
+
   const handleClose = () => {
     onClose();
+  };
+
+  const loadCenterDoctors = async (
+    params: ISelectListParams,
+    signal?: AbortSignal
+  ) => {
+    try {
+      const data = await getDoctorsSelectList(
+        {
+          Q: params.searchedValue,
+          PageNumber: params.PageNumber,
+          PageSize: params.PageSize,
+        },
+        {
+          signal,
+        }
+      );
+      if (!data) return;
+
+      const options = data.list.map((d) => ({
+        label: d.fullName,
+        value: d.id,
+        picture: d.picture?.startsWith("/") ? d.picture : null,
+      }));
+      setDoctorsListOptions((prev) =>
+        params.PageNumber === 1 ? options : [...prev, ...options]
+      );
+
+      return data;
+    } catch (error) {
+      console.log("ERROR_IN_GETTING_CENTER_DOCTORS", error);
+    }
   };
 
   const { isPending, onSubmit } = useAbortableCall(
@@ -56,6 +106,8 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
         {
           centerId: userInfo!.user.personalInfo.customId,
           appointmentType: values.appointmentType,
+          defaultDoctorFullName: values.defaultDoctor?.label ?? undefined,
+          defaultDoctorId: values.defaultDoctor?.value ?? undefined,
         },
         {
           signal,
@@ -105,6 +157,18 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
                   }
                 />
               }
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="defaultDoctor"
+          render={({ field }) => (
+            <AutocompleteCustom
+              {...field}
+              label="پزشک پیش فرض"
+              selectOption={doctorsListOptions}
+              onLoadMore={loadCenterDoctors}
             />
           )}
         />
