@@ -74,10 +74,13 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
 
   // TODO: Get the user Wallet Balance
   const walletBalance = 1_524_340;
+  const bankId = watch("bankId");
   const servicePrice = watch("tariff.price");
   const payAble = watch("tariff.payAble");
   const date = watch("requestDate");
   const startTime = watch("requestTimes")[0];
+  const isDisalbed = !Boolean(bankId);
+
   // const payAble =
 
   // const isDisabled = !(
@@ -241,7 +244,12 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         >
           برگشت
         </ButtonUI>
-        <ButtonUI type="submit" className="!py-1" color="primary">
+        <ButtonUI
+          type="submit"
+          disabled={isDisalbed}
+          className="!py-1"
+          color="primary"
+        >
           ثبت نوبت
         </ButtonUI>
       </div>

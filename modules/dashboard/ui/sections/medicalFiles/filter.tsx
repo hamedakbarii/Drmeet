@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 
-import { getCenters, getCenterSelectList } from "@/common/services";
+import { getCenterSelectList } from "@/common/services";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useMedicalFilesCtx } from "../../context/medicalFiles";
 
@@ -14,6 +15,7 @@ import { ICONS } from "@/constants/icons";
 import { ISelectListParams } from "@/constants/types";
 
 export const Filter = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { center, isLoading },
     actions: { setCenter },
@@ -28,10 +30,13 @@ export const Filter = () => {
     params: ISelectListParams,
     signal?: AbortSignal
   ) => {
+    if (!userInfo) return;
+
     const data = await getCenterSelectList(
       {
         Q: params.searchedValue,
         PageNumber: params.PageNumber,
+        PatientId: userInfo.user.personalInfo.customId,
         PageSize: params.PageSize,
       },
       { signal }
