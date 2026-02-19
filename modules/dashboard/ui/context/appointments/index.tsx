@@ -51,56 +51,68 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
   });
   const [pageNumber, setPageNumber] = useState(1);
 
-  const { isPending: isLoading, onSubmit: getAppointments } =
-    useAbortableCall<IGetCenterAppointmentsResponse | null>(
-      async ({ signal }) => {
-        const { hasAccess, message } = AccessControl(
-          [User.Center],
-          userInfo?.userRoles
-        );
+  const { isPending: isLoading, onSubmit: getAppointments } = useAbortableCall(
+    async (values: { isReset?: boolean }, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles,
+      );
 
-        if (!hasAccess) {
-          console.error(message);
-          return;
-        }
-
-        if (!appointmentType || !userInfo) return;
-
-        const { from, to } = date;
-        const From = from
-          ? moment(
-              `${from.year}/${from.month}/${from.day}`,
-              "jYYYY/jMM/jDD"
-            ).format("YYYY-M-D")
-          : null;
-        const UpTo = to
-          ? moment(`${to.year}/${to.month}/${to.day}`, "jYYYY/jMM/jDD").format(
-              "YYYY-M-D"
-            )
-          : null;
-
-        const data = await getCenterAppointments(
-          {
-            AppointmentType: appointmentType.value,
-            CenterId: userInfo.user.personalInfo.customId,
-            DoctorId: doctor ? doctor.value : undefined,
-            PatientId: patient ? patient.value : undefined,
-            From: From ?? undefined,
-            UpTo: UpTo ?? undefined,
-            PageNumber: pageNumber,
-            PageSize: 10,
-          },
-          { signal }
-        );
-
-        return data;
-      },
-      (data) => {
-        if (!data) return null;
-
-        setAppointmentsList(data);
+      if (!hasAccess) {
+        console.error(message);
+        return;
       }
-    );
+
+      if (!appointmentType || !userInfo) return;
+
+      const { isReset } = values;
+      if (isReset) {
+        setDoctor(null);
+        setPatient(null);
+        setDate({
+          from: null,
+          to: null,
+        });
+      }
+      const { from, to } = date;
+      const From = from
+        ? moment(
+            `${from.year}/${from.month}/${from.day}`,
+            "jYYYY/jMM/jDD",
+          ).format("YYYY-M-D")
+        : null;
+      const UpTo = to
+        ? moment(`${to.year}/${to.month}/${to.day}`, "jYYYY/jMM/jDD").format(
+            "YYYY-M-D",
+          )
+        : null;
+
+      const data = await getCenterAppointments(
+        {
+          AppointmentType: appointmentType.value,
+          CenterId: userInfo.user.personalInfo.customId,
+          DoctorId: !isReset ? (doctor ? doctor.value : undefined) : undefined,
+          PatientId: !isReset
+            ? patient
+              ? patient.value
+              : undefined
+            : undefined,
+          From: !isReset ? (From ?? undefined) : undefined,
+          UpTo: !isReset ? (UpTo ?? undefined) : undefined,
+          PageNumber: !isReset ? pageNumber : 1,
+          PageSize: 10,
+        },
+        { signal },
+      );
+
+      return data;
+    },
+    (data) => {
+      if (!data) return null;
+
+      setAppointmentsList(data);
+    },
+  );
 
   const value: ICtxValue = {
     states: {
@@ -131,7 +143,7 @@ const useAppointmentsCtx = () => {
   const ctx = useContext(AppointmentsCtx);
   if (!ctx) {
     throw new Error(
-      "AppointmentsCtx must be used within a ReservedTimesProvider"
+      "AppointmentsCtx must be used within a ReservedTimesProvider",
     );
   }
   return ctx;

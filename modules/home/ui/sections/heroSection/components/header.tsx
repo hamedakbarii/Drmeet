@@ -4,13 +4,15 @@ import Image from "next/image";
 import Grid from "@mui/material/Grid2";
 import { Box, Skeleton } from "@mui/material";
 
+import { AuthButtons } from "@/modules/doctors/ui/components/authButtons";
+
 import SearchInput from "./searchInput";
 
 import { ICONS } from "@/constants/icons";
 
 export const Header = () => {
   return (
-    <div className="w-full flex flex-1 !flex-col lg:!flex-row justify-between !gap-5 !px-2 2xl:!pl-36 h-[950px]">
+    <div className="relative w-full flex flex-1 !flex-col lg:!flex-row justify-between !gap-5 !px-2 2xl:!pl-36 h-[950px]">
       <Grid className="w-full lg:w-1/2 flex flex-1 items-center justify-center">
         <Grid className="flex flex-col items-center justify-center gap-2">
           <Image
@@ -70,6 +72,10 @@ export const Header = () => {
           </Suspense>
         </Box>
       </Grid>
+
+      <div className="absolute top-3 left-5 flex gap-2">
+        <AuthButtons />
+      </div>
     </div>
   );
 };

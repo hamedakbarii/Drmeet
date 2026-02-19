@@ -52,6 +52,6 @@ export type ICtxValue = {
     >;
   };
   handlers: {
-    getAppointments: () => void;
+    getAppointments: (values: { isReset?: boolean }) => void;
   };
 };

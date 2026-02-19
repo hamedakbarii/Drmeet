@@ -12,6 +12,7 @@ import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetCenterAppointmentsResponse } from "@/modules/dashboard/services/models/IGetCenterAppointmentsResponse";
 
 type ItemType = IGetCenterAppointmentsResponse["list"][number];
+
 export const Table = () => {
   const {
     states: { isLoading, appointmentsList, pageNumber },
@@ -20,7 +21,7 @@ export const Table = () => {
   } = useAppointmentsCtx();
 
   useEffect(() => {
-    getAppointments();
+    getAppointments({});
   }, [pageNumber]);
 
   const columns: IColumn<ItemType>[] = [
@@ -40,18 +41,12 @@ export const Table = () => {
       title: "تاریخ نوبت",
       key: "date",
       dataIndex: "date",
-      render: (v) => ToShamsiDate(v),
+      render: (v, r) => `${toPersianTimes(r.time)} - ${ToShamsiDate(v)}`,
       width: 180,
     },
+
     {
-      title: "زمان نوبت",
-      key: "time",
-      dataIndex: "time",
-      render: (v) => toPersianTimes(v),
-      width: 140,
-    },
-    {
-      title: "مبلغ",
+      title: "مبلغ (ريال)",
       key: "price",
       dataIndex: "price",
       render: (v: number) => v.toLocaleString("fa-IR"),

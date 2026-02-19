@@ -52,7 +52,7 @@ const DoctorsList = ({ searchParams }: DoctorsListProps) => {
           Score: score ? +score : undefined,
           ServiceId: serviceId ? +serviceId : undefined,
           WorkDays: workDays ? workDays.split(",").map((d) => +d) : undefined,
-          OrderByType: orderByType ? (+orderByType as OrderByType) : undefined,
+          OrderByType: orderByType ? (+orderByType as OrderByType) : OrderByType.Random,
           PageNumber: page ? +page : 1,
           PageSize: pageSize ? +pageSize : 10,
         },
