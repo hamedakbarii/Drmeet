@@ -89,6 +89,11 @@ class Authorization implements IAuthorization {
             label: "لایسنس",
             icon: ICONS.License,
           },
+          {
+            href: "/dashboard/edit-profile",
+            label: "پروفایل",
+            icon: ICONS.User,
+          },
           // TODO: Uncomment when it's done
           // {
           //   href: "/dashboard/customization",
@@ -265,6 +270,7 @@ class Authorization implements IAuthorization {
           "/dashboard/customization/*",
           "/dashboard/centers/*",
           "/dashboard/license/*",
+          "/dashboard/edit-profile/*"
         ];
         privateRoutes.push(...adminRoutes);
         break;

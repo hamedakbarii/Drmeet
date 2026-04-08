@@ -4,6 +4,7 @@ import { EditCenterProfileSection } from "./center";
 import { EditPatientProfileView } from "./patient";
 
 import { User } from "@/constants/enums";
+import { EditAdminProfileView } from "./admin";
 
 export const EditProfileSection = async () => {
   const userType = await getUserType();
@@ -13,8 +14,10 @@ export const EditProfileSection = async () => {
       return <EditCenterProfileSection />;
     case User.Patient:
       return <EditPatientProfileView />;
+      case User.Admin :
+      return <EditAdminProfileView />
 
     default:
-      return null;
+      return <EditAdminProfileView />;
   }
 };

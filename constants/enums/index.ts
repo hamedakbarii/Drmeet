@@ -25,3 +25,4 @@ export * from "./weekDays";
 export * from "./workTypes";
 export * from "./doctorServiceType";
 export * from "./onlineConsultationStatus";
+export * from "./adminProfile"

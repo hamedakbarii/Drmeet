@@ -1193,6 +1193,62 @@ const AddConsultationSchema = z.object({
   }),
 });
 
+
+
+
+
+
+
+
+
+
+const AdminGeneralInfoSchema = z.object({
+  firstName: z
+    .string()
+    .min(1, "نام الزامی است")
+    .max(100, "نام نباید بیش از ۱۰۰ کاراکتر باشد"),
+  lastName: z
+    .string()
+    .min(1, "نام خانوادگی الزامی است")
+    .max(100, "نام خانوادگی نباید بیش از ۱۰۰ کاراکتر باشد"),
+  email: z
+    .string()
+    .email("ایمیل معتبر نیست")
+    .or(z.literal(""))
+    .optional()
+    .nullable(),
+  phoneNumber: z
+    .string()
+    .regex(/^09[0-9]{9}$/, "شماره موبایل معتبر نیست")
+    .optional()
+    .nullable(),
+  bio: z
+    .string()
+    .max(500, "بیوگرافی نباید بیش از ۵۰۰ کاراکتر باشد")
+    .optional()
+    .nullable(),
+  picture: z
+    .union([z.string(), z.instanceof(File)])
+    .optional(),
+});
+
+ const AdminPasswordManagementSchema = z
+  .object({
+    password: z
+      .string()
+      .min(6, "رمز عبور باید حداقل ۶ کاراکتر باشد")
+      .max(50, "رمز عبور نباید بیش از ۵۰ کاراکتر باشد"),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "رمزهای عبور با یکدیگر مطابقت ندارند",
+    path: ["confirmPassword"],
+  });
+
+// Type inference
+type IAdminGeneralInfoForm = z.infer<typeof AdminGeneralInfoSchema>;
+type IAdminPasswordManagementForm = z.infer<typeof AdminPasswordManagementSchema>;
+
 export {
   CreateCommentSchema,
   LoginSchema,
@@ -1244,4 +1300,8 @@ export {
   UpdateCenterLicenseSchema,
   RequestConsultationSchema,
   AddConsultationSchema,
+  AdminGeneralInfoSchema,
+  AdminPasswordManagementSchema,
+  type IAdminGeneralInfoForm,
+  type IAdminPasswordManagementForm
 };
