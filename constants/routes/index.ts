@@ -54,6 +54,11 @@ class Authorization implements IAuthorization {
             label: "مراکز",
             icon: ICONS.Hospital,
           },
+           {
+            href: "/dashboard/center-bank",
+            label: "بانک مرکزی",
+            icon: ICONS.Wallet,
+          },
           {
             href: "/dashboard/available-services",
             label: "خدمات",
@@ -270,7 +275,8 @@ class Authorization implements IAuthorization {
           "/dashboard/customization/*",
           "/dashboard/centers/*",
           "/dashboard/license/*",
-          "/dashboard/edit-profile/*"
+          "/dashboard/edit-profile/*",
+          "/dashboard/center-bank/*"
         ];
         privateRoutes.push(...adminRoutes);
         break;

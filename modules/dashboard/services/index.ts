@@ -2964,6 +2964,36 @@ const changeCenterPassword = async (
   }
 };
 
+const getCenterBanks = async (
+  params?: {
+    CenterId?: number;
+    BankName?: string;
+    Status?: boolean;
+    PageNumber?: number;
+    PageSize?: number;
+  },
+  config?: AxiosRequestConfig<any>
+): Promise<any> => {
+  try {
+    const res = await customAxios.get("/Center/CenterBank/GetAll", {
+      ...config,
+      params,
+      headers: {
+        ...config?.headers,
+        requiresAuth: true, // ✅ اضافه کردن برای consistency
+      },
+    });
+    
+    // ✅ بررسی وجود داده
+    if (!res || !res.data) return;
+    console.log("data" , res)
+    return res.data;
+  } catch (error) {
+    console.error("Error fetching center banks:", error);
+    return null;
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -3091,6 +3121,7 @@ export {
   deleteConsultationRequest,
   deleteCenterDoctorService,
   getCenterUsers , 
-  changeCenterPassword
+  changeCenterPassword,
+  getCenterBanks
 
 };
