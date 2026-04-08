@@ -1,23 +1,19 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
-
 import { toggleCenterStatus } from "@/modules/dashboard/services";
 import { AccessControl } from "@/lib/accessControl";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-
 import MuiTable from "@/common/ui/table/muiTable";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { PopoverCol } from "@/common/ui/popoverCol";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
-
 import { useCentersCtx } from "../../context/centers";
 import { ChangeStatusModal } from "./changeStatusModal";
 import { LicenseModal } from "./licenseModal";
-
+import { ChangeCenterPasswordModal } from "./changeCenterPasswordModal";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
 import { CenterStatus, CenterStatusLabel, User } from "@/constants/enums";
@@ -37,6 +33,7 @@ export const Table = () => {
   const [actions, setActions] = useState({
     showChangeStatusModal: false,
     showLicenseModal: false,
+    showChangeCenterPasswordModal: false,
   });
 
   const { isPending, onSubmit: onToggle } = useAbortableCall(
@@ -49,7 +46,6 @@ export const Table = () => {
         console.error(message);
         return;
       }
-
       const res = await toggleCenterStatus(
         {
           centerId: values.centerId,
@@ -60,12 +56,10 @@ export const Table = () => {
         }
       );
       if (!res) return;
-
       return res.message;
     },
     (message) => {
       if (message) toast.success(message);
-
       setActions((prev) => ({
         ...prev,
         showChangeStatusModal: false,
@@ -120,7 +114,7 @@ export const Table = () => {
       key: "centerStatus",
       dataIndex: "centerStatus",
       title: "عملیات",
-      width: 120,
+      width: 150,
       render: (_, r) => (
         <div className="flex justify-center gap-1">
           <TooltipUI title="تغییر وضعیت" className="border border-black">
@@ -150,6 +144,22 @@ export const Table = () => {
               className="!shadow-none !border-none !bg-transparent !min-w-fit"
             >
               <ICONS.License className="size-5" />
+            </ButtonUI>
+          </TooltipUI>
+          <TooltipUI title="تغییر پسورد">
+            <ButtonUI
+              type="button"
+              color={"inherit"}
+              onClick={() => {
+                setSelectedCenter(r);
+                setActions((prev) => ({
+                  ...prev,
+                  showChangeCenterPasswordModal: true,
+                }));
+              }}
+              className="!shadow-none !border-none !bg-transparent !min-w-fit"
+            >
+              <ICONS.Eye className="size-5" />
             </ButtonUI>
           </TooltipUI>
         </div>
@@ -191,6 +201,19 @@ export const Table = () => {
             setActions((prev) => ({
               ...prev,
               showLicenseModal: false,
+            }))
+          }
+        />
+      )}
+      {actions.showChangeCenterPasswordModal && selectedCenter && (
+        <ChangeCenterPasswordModal
+          centerId={selectedCenter.id}
+          centerName={selectedCenter.name}
+          disabled={isPending}
+          onClose={() =>
+            setActions((prev) => ({
+              ...prev,
+              showChangeCenterPasswordModal: false,
             }))
           }
         />

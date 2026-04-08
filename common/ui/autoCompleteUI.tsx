@@ -137,7 +137,7 @@ export const AutocompleteCustom = <
       return onLoadMore?.(params, signal);
     },
     (res) => {
-      if (res) {
+      if (res &&  res.pagination) {
         setTotalPages(res.pagination.totalPages);
       }
     },

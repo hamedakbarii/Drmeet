@@ -2904,6 +2904,66 @@ const deleteCenterDoctorService = async (
   }
 };
 
+
+
+
+
+
+
+const getCenterUsers = async (
+  params: {
+    CenterId: number;
+    Q?: string;
+    PageNumber?: number;
+    PageSize?: number;
+  },
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.get<any>(
+      "/User/GetCenterUsers",
+      {
+        ...config,
+        params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    if (!res || !res.data) return;
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_CENTER_USERS", error);
+  }
+};
+
+// تغییر پسورد کاربر
+const changeCenterPassword = async (
+  params: {
+    userId: number;
+    password: string;
+  },
+  config?: AxiosRequestConfig<any>
+) => {
+  try {
+    const res = await customAxios.post<any>(
+      "/User/UpdatePassword",
+      params,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      }
+    );
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CHANGING_CENTER_PASSWORD", error);
+  }
+};
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
@@ -3030,4 +3090,7 @@ export {
   editConsultationRequest,
   deleteConsultationRequest,
   deleteCenterDoctorService,
+  getCenterUsers , 
+  changeCenterPassword
+
 };

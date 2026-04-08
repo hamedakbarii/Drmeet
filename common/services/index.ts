@@ -92,6 +92,7 @@ const getCenters = async (
     if (!res || !res.data) return;
 
     const { data } = res.data;
+    console.log("centers data" , data)
     return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_CENTERS", error);
