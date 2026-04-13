@@ -2994,6 +2994,8 @@ const getCenterBanks = async (
   }
 };
 
+
+
 export {
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,

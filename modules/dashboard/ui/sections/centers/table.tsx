@@ -14,6 +14,7 @@ import { useCentersCtx } from "../../context/centers";
 import { ChangeStatusModal } from "./changeStatusModal";
 import { LicenseModal } from "./licenseModal";
 import { ChangeCenterPasswordModal } from "./changeCenterPasswordModal";
+import { CenterBankAccountsModal } from "./centerBanksAccountsModal";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
 import { CenterStatus, CenterStatusLabel, User } from "@/constants/enums";
@@ -34,6 +35,7 @@ export const Table = () => {
     showChangeStatusModal: false,
     showLicenseModal: false,
     showChangeCenterPasswordModal: false,
+    showBankAccountsModal: false,
   });
 
   const { isPending, onSubmit: onToggle } = useAbortableCall(
@@ -93,8 +95,24 @@ export const Table = () => {
     {
       key: "name",
       dataIndex: "name",
-      title: "نام",
+      title: "نام مرکز",
       width: 250,
+      render: (v, r) => (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setSelectedCenter(r);
+            setActions((prev) => ({
+              ...prev,
+              showBankAccountsModal: true,
+            }));
+          }}
+          className="text-blue-600 hover:text-blue-800 hover:underline font-medium text-right w-full"
+        >
+          {v}
+        </button>
+      ),
     },
     {
       key: "address",
@@ -214,6 +232,18 @@ export const Table = () => {
             setActions((prev) => ({
               ...prev,
               showChangeCenterPasswordModal: false,
+            }))
+          }
+        />
+      )}
+      {actions.showBankAccountsModal && selectedCenter && (
+        <CenterBankAccountsModal
+          centerId={selectedCenter.id}
+          centerName={selectedCenter.name}
+          onClose={() =>
+            setActions((prev) => ({
+              ...prev,
+              showBankAccountsModal: false,
             }))
           }
         />
