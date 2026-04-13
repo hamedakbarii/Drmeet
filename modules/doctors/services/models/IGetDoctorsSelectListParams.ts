@@ -9,4 +9,5 @@ export interface IGetDoctorsSelectListParams {
   OrderByType?: OrderByType;
   PageNumber?: number;
   PageSize?: number;
+  status? : boolean;
 }

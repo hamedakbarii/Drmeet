@@ -67,7 +67,9 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
         {
           Q: params.searchedValue,
           PageNumber: params.PageNumber,
-          PageSize: params.PageSize,
+          PageSize: 1000,
+          CenterId : userInfo!.user.personalInfo.customId , 
+          status : true
         },
         {
           signal,
