@@ -21,6 +21,7 @@ import {
 } from "@/constants/enums";
 import { IGetCenterGeneralInfosResponse } from "@/modules/dashboard/services/models/IGetCenterGeneralInfosResponse";
 import { ICONS } from "@/constants/icons";
+import BankCenterAccountsPage from "./centerBank";
 
 export const EditCenterProfileSection = () => {
   const {
@@ -87,6 +88,8 @@ export const EditCenterProfileSection = () => {
         );
       case CenterProfile.Licence:
         return <LicenseForm centerId={centerInfo.user.id} />;
+        case CenterProfile.CenterBank:
+        return <BankCenterAccountsPage />;
 
       default:
         return (
@@ -115,6 +118,11 @@ export const EditCenterProfileSection = () => {
     {
       label: CenterProfileLabel[CenterProfile.Picture],
       value: CenterProfile.Picture,
+      disabled: isLoading,
+    },
+    {
+      label: CenterProfileLabel[CenterProfile.CenterBank],
+      value: CenterProfile.CenterBank,
       disabled: isLoading,
     },
     {

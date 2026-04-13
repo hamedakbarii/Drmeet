@@ -110,9 +110,13 @@ import {
   Repeat,
   Copyright,
   Headset,
+  Trash2,
+  Pencil
 } from "lucide-react";
 
 export const ICONS = {
+  Pencil,
+  Trash : Trash2,
   Loader: Loader2,
   ChevronRight,
   Search,

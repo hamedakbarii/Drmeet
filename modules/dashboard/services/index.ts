@@ -1,3 +1,4 @@
+import { config } from './../../../middleware';
 import { customAxios, IResBase } from "@/config/interceptor";
 import { IGetPatientReceptionRecordResponse } from "./models/IGetPatientReceptionRecordResponse";
 import { IGetPatientReceptionRecordByReceptionIdParams } from "./models/IGetPatientReceptionRecordByReceptionIdParams";
@@ -143,6 +144,7 @@ import { IEditConsultationRequestBody } from "./models/IEditConsultationRequestB
 import { IDeleteCenterPictureBody } from "./models/IDeleteCenterPictureBody";
 import { IAddCenterPictureBody } from "./models/IAddCenterPictureBody";
 import { IDeleteCenterDoctorServiceBody } from "./models/IDeleteCenterDoctorServiceBody";
+import { ICreateBankAccountRequest, IDeleteBankAccountRequest, IUpdateBankAccountRequest } from "./models/IBankAcountCenter";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -2994,9 +2996,60 @@ const getCenterBanks = async (
   }
 };
 
+const  updateBankAccount = async(
+  body : IUpdateBankAccountRequest ,
+  config? : AxiosRequestConfig 
+)=>{
+  try{
+     const res = await customAxios.post("/Center/CenterBank/Update", body ,{...config} )
+  if(!res || !res.data) return ; 
+
+    console.log("data" , res)
+    return res.data;
+  }catch(error){
+     console.error("Error fetching center banks:", error);
+    return null;
+  }
+}
+
+const deleteBankAccount = async(
+  body : IDeleteBankAccountRequest , 
+  config : AxiosRequestConfig
+)=>{
+  try{
+    const res = await customAxios.post("/Center/CenterBank/Delete" , body , {...config})
+    if(!res || res.data) return ; 
+    console.log("data" , res)
+    return res.data 
+
+  }catch(error){
+     console.error("Error fetching center banks:", error);
+    return null;
+  }
+}
+
+const createBankAccount = async(
+  body : ICreateBankAccountRequest , 
+  config : AxiosRequestConfig
+)=>{
+  try{
+    const res = await customAxios.post("/Center/CenterBank/Create" , body , {...config})
+    if(!res || res.data) return ; 
+    console.log("data" , res)
+    return res.data
+
+  }catch(error){
+    console.error("Error fetching center banks:", error)
+    return null
+  }
+}
+
 
 
 export {
+  createBankAccount,
+  deleteBankAccount,
+  updateBankAccount,
   getPatientReceptionRecord,
   getPatientReceptionRecordByReceptionId,
   getPatientReservedTimes,
