@@ -42,7 +42,7 @@ export interface ICreateBankAccountRequest {
   accountNumber: string;
   sheba: string;
   accountTypeId: BankAccountType;
-  branch: string;
+  branch?: string;
   accountClassification: BankAccountClassification;
   centerId: number;
   status?: boolean; // اختیاری، پیش‌فرض true
@@ -83,4 +83,10 @@ export interface IGetBankAccountsFilter {
 export interface IDeleteBankAccountRequest {
     CenterBankId : string ; 
     CenterId : string ;
+}
+//=====================================//
+export interface IUpdateBankAccountStatus {
+  centerId: number,
+  centerBankId: number ,
+  status: boolean
 }

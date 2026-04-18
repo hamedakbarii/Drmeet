@@ -8,7 +8,7 @@ interface DeleteBankAccountModalProps {
   open: boolean;
   onClose: () => void;
   account: IBankAccount | null;
-  onConfirm: () => Promise<void>;
+  onConfirm: (data?: unknown) => void; 
   isLoading?: boolean;
 }
 
@@ -17,8 +17,13 @@ export const DeleteBankAccountModal = ({
   onClose,
   account,
   onConfirm,
-  isLoading,
+  isLoading = false,
 }: DeleteBankAccountModalProps) => {
+  const handleConfirm = async () => {
+    // ✅ باید یک آبجکت خالی پاس بدی
+    onConfirm({});
+  };
+
   return (
     <DialogUI
       open={open}
@@ -27,49 +32,49 @@ export const DeleteBankAccountModal = ({
       maxWidth="xs"
       fullWidth
     >
-      <div className="p-6 text-center">
-        {/* آیکون هشدار */}
-        <div className="mx-auto w-16 h-16 mb-4 rounded-full bg-red-100 flex items-center justify-center">
+      <div className="p-6 text-center space-y-4">
+        <div className="mx-auto w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
           <ICONS.Trash className="size-8 text-red-600" />
         </div>
 
-        {/* پیام تایید */}
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
-          آیا از حذف این حساب اطمینان دارید؟
-        </h3>
+        <div className="space-y-2">
+          <h3 className="text-lg font-semibold text-gray-900">
+            آیا از حذف حساب اطمینان دارید؟
+          </h3>
 
-        {account && (
-          <div className="bg-gray-50 rounded-lg p-4 mb-6">
-            <p className="font-medium text-gray-800">{account.name}</p>
-            <p className="text-sm text-gray-500 font-mono mt-1">
-              {account.accountNumber}
-            </p>
-          </div>
-        )}
+          {account && (
+            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+              <p className="font-medium text-gray-900">{account.name}</p>
+              <p className="text-sm text-gray-600 font-mono mt-1">
+                {account.accountNumber}
+              </p>
+            </div>
+          )}
+        </div>
 
-        <p className="text-sm text-gray-600 mb-6">
-          این عملیات غیرقابل بازگشت است. لطفاً مطمئن شوید که می‌خواهید این حساب
-          بانکی را حذف کنید.
+        <p className="text-sm text-gray-600">
+          این عملیات <span className="font-semibold text-red-600">غیرقابل بازگشت</span> است.
         </p>
 
-        {/* دکمه‌ها */}
-        <div className="flex justify-center gap-3">
+        <div className="flex justify-center gap-3 pt-4 border-t bg-white sticky bottom-0 py-3">
           <ButtonUI
             variant="outlined"
             color="secondary"
             onClick={onClose}
             disabled={isLoading}
+            className="!px-6"
           >
             انصراف
           </ButtonUI>
           <ButtonUI
             variant="contained"
             color="error"
-            onClick={onConfirm}
+            onClick={handleConfirm}
             loading={isLoading}
+            className="!px-6"
             startIcon={<ICONS.Trash className="size-4" />}
           >
-            حذف
+            حذف حساب
           </ButtonUI>
         </div>
       </div>

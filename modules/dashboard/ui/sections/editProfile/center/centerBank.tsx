@@ -1,8 +1,7 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import MuiTable from "@/common/ui/table/muiTable";
 import { IColumn } from "@/common/ui/table/muiTable";
@@ -12,6 +11,7 @@ import {
   updateBankAccount,
   deleteBankAccount,
   createBankAccount,
+  updateCenterBankStatus,
 } from "@/modules/dashboard/services";
 import {
   BankAccountType,
@@ -24,10 +24,9 @@ import { EditBankAccountModal, UpdateBankAccountDTO } from "./components/EditBan
 import { DeleteBankAccountModal } from "./components/DeleteBankAccountModal";
 import { AddBankAccountModal, CreateBankAccountDTO } from "./components/AddBankAccountModal";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { IUpdateBankAccountRequest  , IDeleteBankAccountRequest, IUpdateBankAccountStatus } from "@/modules/dashboard/services/models/IBankAcountCenter";
 
-
-
-// تابع کمکی برای نام نوع حساب
+// تابع‌های کمکی برای نام‌ها
 const getAccountTypeName = (typeId: number): string => {
   const types: { [key: number]: string } = {
     [BankAccountType.Loan]: "قرض‌الحسنه",
@@ -37,7 +36,6 @@ const getAccountTypeName = (typeId: number): string => {
   return types[typeId] || "-";
 };
 
-// تابع کمکی برای نام طبقه‌بندی
 const getAccountClassificationName = (classificationId: number): string => {
   const classifications: { [key: number]: string } = {
     [BankAccountClassification.Commercial]: "تجاری",
@@ -47,11 +45,8 @@ const getAccountClassificationName = (classificationId: number): string => {
 };
 
 export default function BankCenterAccountsPage() {
-  const { userInfo, centerSettings, revalidateCenterSettings } =
-      useAppLocalStorageStore((s) => s);
-  
-      const CenterId = userInfo!.user.personalInfo.customId
-      
+  const { userInfo } = useAppLocalStorageStore((s) => s);
+  const centerId = userInfo!.user.personalInfo.customId;
 
   const [bankAccounts, setBankAccounts] = useState<IBankAccount[]>([]);
   const [pagination, setPagination] = useState<IPagination>({
@@ -67,102 +62,169 @@ export default function BankCenterAccountsPage() {
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [selectedAccount, setSelectedAccount] = useState<IBankAccount | null>(null);
 
-  // لود حساب‌های بانکی
-  const { isPending, onSubmit: fetchBankAccounts } = useAbortableCall(
+  // 1. لود حساب‌های بانکی
+  const { isPending: isLoadingAccounts, onSubmit: fetchBankAccounts } = useAbortableCall(
     async (_, { signal }) => {
-      const res = await getCenterBanks({ CenterId }, { signal });
-      if (!res || !res.data) return null;
-      return res.data as IApiResponse;
+      const {data} = await getCenterBanks(
+        { 
+          CenterId: centerId,
+          PageNumber: pagination.pageNumber,
+          PageSize: pagination.pageSize 
+        }, 
+        { signal }
+      );
+      console.log("data" , data)
+      return data as IApiResponse | null;
     },
     (data: IApiResponse | null) => {
-      if (data?.list) {
-        setBankAccounts(data.list);
-        setPagination(data.pagination);
+      if (data) {
+        setBankAccounts(data.list || []);
+        setPagination(data.pagination || pagination);
       } else {
         setBankAccounts([]);
+        toast.error("خطا در بارگذاری حساب‌ها");
       }
     }
   );
 
-  // لود در اولین رندر
-  useEffect(() => {
+  // 2. ویرایش حساب
+// 2. ویرایش حساب - ✅ رفع branch undefined
+const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
+  async (data: UpdateBankAccountDTO, { signal }) => {
+    // ✅ رفع branch: undefined → string
+    const updateBody: IUpdateBankAccountRequest = {
+      centerId: centerId,
+      id: data.id,
+      name: data.name,
+      accountNumber: data.accountNumber,
+      sheba: data.sheba,
+      accountTypeId: data.accountTypeId,
+      accountClassification: data.accountClassification,
+      branch: data.branch || "",  // ✅ undefined → ""
+    };
+    
+    const result = await updateBankAccount(updateBody, { signal });
+    if (!result) {
+      throw new Error("خطا در ویرایش حساب");
+    }
+    return result;
+  },
+  () => {
+    toast.success("حساب بانکی با موفقیت ویرایش شد");
+    setEditModalOpen(false);
+    setSelectedAccount(null);
     fetchBankAccounts({});
-  }, [CenterId]);
+  },
+  () => {
+    toast.error("خطا در ویرایش حساب");
+  }
+);
+  // 3. حذف حساب
+  const { isPending: isDeleting, onSubmit: handleDelete } = useAbortableCall(
+    async (_, { signal }) => {
+      if (!selectedAccount) {
+        throw new Error("حساب انتخاب نشده");
+      }
+      const result = await deleteBankAccount(
+        { 
+          CenterId: String(centerId), 
+          CenterBankId: String(selectedAccount.id) 
+        } , 
+        { signal }
+      );
+      console.log(result)
+      if (!result) {
+        throw new Error("خطا در حذف حساب" );
+      }
+      return result;
+    },
+    () => {
+      toast.success("حساب بانکی با موفقیت حذف شد");
+      setDeleteModalOpen(false);
+      setSelectedAccount(null);
+      fetchBankAccounts({});
+    },
+    () => {
+      console.log(String(centerId) , String(selectedAccount?.id)   , "123")
+      toast.error("خطا در حذف حساب" );
+    }
+  );
 
-  // فرمت کردن شماره شبا
+  // 4. افزودن حساب جدید
+  const { isPending: isCreating, onSubmit: handleCreate } = useAbortableCall(
+
+    async (data: CreateBankAccountDTO, { signal }) => {
+      console.log("create data" , data)
+      const result = await createBankAccount(data, { signal });
+      if (!result) {
+        throw new Error("خطا در افزودن حساب");
+      }
+      return result;
+    },
+    () => {
+      toast.success("حساب بانکی با موفقیت افزوده شد");
+      setAddModalOpen(false);
+      fetchBankAccounts({});
+    },
+    () => {
+      toast.error("خطا در افزودن حساب");
+    }
+  );
+  const { isPending: isUpdatingStatus, onSubmit: handleUpdateStatus } = useAbortableCall(
+  async (params: { accountId: number; newStatus: boolean }, { signal }) => {
+    const statusBody: IUpdateBankAccountStatus = {
+      centerId: Number(centerId),
+      centerBankId: params.accountId,
+      status: params.newStatus,
+    };
+    const result = await updateCenterBankStatus(statusBody, { signal });
+    if (!result) {
+      throw new Error("خطا در تغییر وضعیت");
+    }
+     setBankAccounts((prev) =>
+      prev.map((account) =>
+        account.id === params.accountId
+          ? { ...account, status: params.newStatus }
+          : account
+      )
+    );
+    return result;
+  },
+  // ✅ اینجا تغییر بده - callback موفقیت
+  (params: { accountId: number; newStatus: boolean }) => {  // ← پارامتر رو بگیر
+    toast.success("وضعیت حساب با موفقیت تغییر کرد");
+    
+    console.log("params" , params)
+   
+
+    console.log("bankAccounts" , bankAccounts)
+  },
+  () => {
+    toast.error("خطا در تغییر وضعیت حساب");
+    fetchBankAccounts({});
+  }
+);
+  // فرمت شبا
   const formatSheba = (sheba: string) => {
     if (!sheba) return "-";
     return sheba.replace(/(.{4})/g, "$1 ").trim();
   };
 
-  // ویرایش حساب
-  const { onSubmit: handleUpdate, isPending: isUpdating } = useAbortableCall(
-    async (data: UpdateBankAccountDTO) => {
-      return await updateBankAccount(data);
-    },
-    (result: any) => {
-      if (result?.success) {
-        toast.success("حساب بانکی با موفقیت ویرایش شد");
-        setEditModalOpen(false);
-        setSelectedAccount(null);
-        fetchBankAccounts({});
-      } else {
-        toast.error(result?.message || "خطا در ویرایش حساب");
-      }
-    }
-  );
-
-  // حذف حساب
-  const { onSubmit: handleDelete, isPending: isDeleting } = useAbortableCall(
-    async (id: number) => {
-      return await deleteBankAccount({CenterId , });
-    },
-    (result: any) => {
-      if (result?.success) {
-        toast.success("حساب بانکی با موفقیت حذف شد");
-        setDeleteModalOpen(false);
-        setSelectedAccount(null);
-        fetchBankAccounts({});
-      } else {
-        toast.error(result?.message || "خطا در حذف حساب");
-      }
-    }
-  );
-
-  // افزودن حساب جدید
-  const { onSubmit: handleCreate, isPending: isCreating } = useAbortableCall(
-    async (data: CreateBankAccountDTO) => {
-      return await createBankAccount(data);
-    },
-    (result: any) => {
-      if (result?.success) {
-        toast.success("حساب بانکی با موفقیت افزوده شد");
-        setAddModalOpen(false);
-        fetchBankAccounts({});
-      } else {
-        toast.error(result?.message || "خطا در افزودن حساب");
-      }
-    }
-  );
-
-  // باز کردن مودال ویرایش
+  // باز کردن مودال‌ها
   const openEditModal = (account: IBankAccount) => {
     setSelectedAccount(account);
     setEditModalOpen(true);
   };
 
-  // باز کردن مودال حذف
   const openDeleteModal = (account: IBankAccount) => {
     setSelectedAccount(account);
     setDeleteModalOpen(true);
   };
 
-  // تایید حذف
-  const confirmDelete = () => {
-    if (selectedAccount) {
-      handleDelete(selectedAccount.id);
-    }
-  };
+  // لود اولیه
+  useEffect(() => {
+    fetchBankAccounts({});
+  }, [centerId]);
 
   // ستون‌های جدول
   const columns: IColumn<IBankAccount>[] = [
@@ -170,43 +232,51 @@ export default function BankCenterAccountsPage() {
       key: "name",
       dataIndex: "name",
       title: "نام حساب",
-      width: 150,
+      width: 180,
+      render: (value) => (
+        <div className="font-medium text-gray-900 truncate">{value}</div>
+      ),
     },
     {
       key: "branch",
       dataIndex: "branch",
       title: "شعبه",
-      width: 120,
-      render: (v) => v || "-",
+      width: 140,
+      render: (value) => value || <span className="text-gray-400">-</span>,
     },
     {
       key: "accountNumber",
       dataIndex: "accountNumber",
       title: "شماره حساب",
-      width: 180,
-      render: (v) => (
-        <span className="font-mono text-sm text-gray-700">{v}</span>
+      width: 160,
+      render: (value) => (
+        <span className="font-mono text-sm bg-gray-50 px-2 py-1 rounded">
+          {value}
+        </span>
       ),
     },
     {
       key: "sheba",
       dataIndex: "sheba",
       title: "شماره شبا",
-      width: 240,
-      render: (v) => (
-        <span className="font-mono text-sm text-blue-600 select-all">
-          {formatSheba(v)}
+      width: 220,
+      render: (value) => (
+        <span 
+          className="font-mono text-sm text-blue-600 bg-blue-50 px-2 py-1 rounded select-all cursor-copy"
+          title={value}
+        >
+          {formatSheba(value)}
         </span>
       ),
     },
     {
       key: "accountTypeId",
       dataIndex: "accountTypeId",
-      title: "نوع حساب",
+      title: "نوع",
       width: 100,
-      render: (v) => (
-        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">
-          {getAccountTypeName(v)}
+      render: (value) => (
+        <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">
+          {getAccountTypeName(value)}
         </span>
       ),
     },
@@ -214,16 +284,14 @@ export default function BankCenterAccountsPage() {
       key: "accountClassification",
       dataIndex: "accountClassification",
       title: "طبقه‌بندی",
-      width: 100,
-      render: (v) => (
-        <span
-          className={`px-2 py-1 rounded text-xs ${
-            v === BankAccountClassification.Commercial
-              ? "bg-purple-100 text-purple-700"
-              : "bg-orange-100 text-orange-700"
-          }`}
-        >
-          {getAccountClassificationName(v)}
+      width: 110,
+      render: (value) => (
+        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+          value === BankAccountClassification.Commercial
+            ? "bg-purple-100 text-purple-800"
+            : "bg-orange-100 text-orange-800"
+        }`}>
+          {getAccountClassificationName(value)}
         </span>
       ),
     },
@@ -231,29 +299,39 @@ export default function BankCenterAccountsPage() {
       key: "status",
       dataIndex: "status",
       title: "وضعیت",
-      width: 80,
-      render: (v: boolean) => (
+      width: 90,
+      render: (value: boolean , record) => (
         <span
-          className={`px-2 py-1 rounded-full text-xs ${
-            v ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
-          }`}
-        >
-          {v ? "فعال" : "غیرفعال"}
+         onClick={() => {
+              if (!isUpdatingStatus) {
+                handleUpdateStatus({
+                  accountId: record.id,
+                  newStatus: !value,
+                });
+              }
+            }}
+         className={`px-2 py-1 rounded-full text-xs font-medium ${
+          value 
+            ? "bg-green-100 text-green-800" 
+            : "bg-red-100 text-red-800"
+        }`}>
+          {value ? "فعال" : "غیرفعال"}
         </span>
       ),
     },
     {
       key: "actions",
       title: "عملیات",
-      width: 150,
+      width: 120,
       render: (_, record) => (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <ButtonUI
             variant="text"
             color="primary"
             size="small"
             onClick={() => openEditModal(record)}
             title="ویرایش"
+            className="!p-1 !h-8 !w-8"
           >
             <ICONS.Pencil className="size-4" />
           </ButtonUI>
@@ -263,6 +341,7 @@ export default function BankCenterAccountsPage() {
             size="small"
             onClick={() => openDeleteModal(record)}
             title="حذف"
+            className="!p-1 !h-8 !w-8"
           >
             <ICONS.Trash className="size-4" />
           </ButtonUI>
@@ -272,37 +351,44 @@ export default function BankCenterAccountsPage() {
   ];
 
   return (
-    <div className="p-6">
-      {/* هدر صفحه */}
-      <div className="flex justify-between items-center mb-6">
+    <div className="p-6 space-y-6">
+      {/* هدر */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            حساب‌های بانکی
-          </h1>
-          <p className="text-gray-600 mt-1">{centerName}</p>
+          <h1 className="text-3xl font-bold text-gray-900">حساب‌های بانکی</h1>
+          <p className="text-gray-600 mt-1">مدیریت حساب‌های بانکی مرکز</p>
         </div>
         <ButtonUI
           variant="contained"
           color="primary"
           onClick={() => setAddModalOpen(true)}
           startIcon={<ICONS.Plus className="size-5" />}
+          size="large"
+          className="!px-6"
         >
           افزودن حساب جدید
         </ButtonUI>
       </div>
 
       {/* جدول */}
-      <div className="bg-white rounded-lg shadow">
-        {bankAccounts.length === 0 && !isPending ? (
-          <div className="text-center py-16">
-            <ICONS.Wallet className="size-16 mx-auto mb-4 text-gray-300" />
-            <p className="text-gray-500 text-lg">هیچ حساب بانکی ثبت نشده است</p>
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        {bankAccounts.length === 0 && !isLoadingAccounts ? (
+          <div className="text-center py-20 px-6">
+            <ICONS.Wallet className="size-20 mx-auto mb-6 text-gray-300" />
+            <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              هیچ حساب بانکی ثبت نشده است
+            </h3>
+            <p className="text-gray-500 mb-8 max-w-md mx-auto">
+              برای مدیریت تراکنش‌های مالی، ابتدا حساب‌های بانکی مرکز را ثبت کنید.
+            </p>
             <ButtonUI
-              variant="outlined"
+              variant="contained"
               color="primary"
-              className="mt-4"
+              size="large"
               onClick={() => setAddModalOpen(true)}
+              className="!px-8"
             >
+              <ICONS.Plus className="size-5 mr-2" />
               افزودن اولین حساب
             </ButtonUI>
           </div>
@@ -310,18 +396,21 @@ export default function BankCenterAccountsPage() {
           <MuiTable
             rowKey="id"
             columns={columns}
-            loading={isPending}
+            loading={isLoadingAccounts}
             data={bankAccounts}
             pageNumber={pagination.pageNumber}
             totalPages={pagination.totalPages}
             totalCount={pagination.totalCount}
             pageSize={pagination.pageSize}
-            onPaginationLoad={() => {}}
+            onPaginationLoad={(pageNumber) => {
+              setPagination(prev => ({ ...prev, pageNumber }));
+              fetchBankAccounts({});
+            }}
           />
         )}
       </div>
 
-      {/* مودال ویرایش */}
+      {/* مودال‌ها */}
       <EditBankAccountModal
         open={editModalOpen}
         onClose={() => {
@@ -333,7 +422,6 @@ export default function BankCenterAccountsPage() {
         isLoading={isUpdating}
       />
 
-      {/* مودال حذف */}
       <DeleteBankAccountModal
         open={deleteModalOpen}
         onClose={() => {
@@ -341,11 +429,10 @@ export default function BankCenterAccountsPage() {
           setSelectedAccount(null);
         }}
         account={selectedAccount}
-        onConfirm={confirmDelete}
+        onConfirm={handleDelete}
         isLoading={isDeleting}
       />
 
-      {/* مودال افزودن */}
       <AddBankAccountModal
         open={addModalOpen}
         onClose={() => setAddModalOpen(false)}

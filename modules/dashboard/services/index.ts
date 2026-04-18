@@ -144,7 +144,7 @@ import { IEditConsultationRequestBody } from "./models/IEditConsultationRequestB
 import { IDeleteCenterPictureBody } from "./models/IDeleteCenterPictureBody";
 import { IAddCenterPictureBody } from "./models/IAddCenterPictureBody";
 import { IDeleteCenterDoctorServiceBody } from "./models/IDeleteCenterDoctorServiceBody";
-import { ICreateBankAccountRequest, IDeleteBankAccountRequest, IUpdateBankAccountRequest } from "./models/IBankAcountCenter";
+import { ICreateBankAccountRequest, IDeleteBankAccountRequest, IUpdateBankAccountRequest, IUpdateBankAccountStatus } from "./models/IBankAcountCenter";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -3001,7 +3001,13 @@ const  updateBankAccount = async(
   config? : AxiosRequestConfig 
 )=>{
   try{
-     const res = await customAxios.post("/Center/CenterBank/Update", body ,{...config} )
+     const res = await customAxios.post("/Center/CenterBank/Update", body , {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      } )
   if(!res || !res.data) return ; 
 
     console.log("data" , res)
@@ -3017,8 +3023,14 @@ const deleteBankAccount = async(
   config : AxiosRequestConfig
 )=>{
   try{
-    const res = await customAxios.post("/Center/CenterBank/Delete" , body , {...config})
-    if(!res || res.data) return ; 
+    const res = await customAxios.post("/Center/CenterBank/Delete" , body ,  {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      })
+    if(!res || !res.data) return ; 
     console.log("data" , res)
     return res.data 
 
@@ -3033,8 +3045,14 @@ const createBankAccount = async(
   config : AxiosRequestConfig
 )=>{
   try{
-    const res = await customAxios.post("/Center/CenterBank/Create" , body , {...config})
-    if(!res || res.data) return ; 
+    const res = await customAxios.post("/Center/CenterBank/Create" , body ,  {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      })
+    if(!res || !res.data) return ; 
     console.log("data" , res)
     return res.data
 
@@ -3045,8 +3063,30 @@ const createBankAccount = async(
 }
 
 
+const updateCenterBankStatus = async(body : IUpdateBankAccountStatus , config : AxiosRequestConfig)=>{
+  try {
+    const res  = await customAxios.post("/Center/CenterBank/UpdateStatus", body , {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      })
+      if(!res || !res.data) return ; 
+
+        console.log("data" , res)
+         return res.data
+
+  }catch(error){
+    console.error("Error fetching center banks:", error)
+    return null
+  }
+}
+
+
 
 export {
+  updateCenterBankStatus ,
   createBankAccount,
   deleteBankAccount,
   updateBankAccount,
