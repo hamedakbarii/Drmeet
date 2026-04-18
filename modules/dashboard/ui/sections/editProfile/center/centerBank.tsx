@@ -154,7 +154,20 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
   const { isPending: isCreating, onSubmit: handleCreate } = useAbortableCall(
 
     async (data: CreateBankAccountDTO, { signal }) => {
-      console.log("create data" , data)
+       if (data.status === true) {
+      const existingActiveAccount = bankAccounts.find(
+        (account) =>
+          account.status === true
+      );
+
+      if (existingActiveAccount) {
+        toast.error(  `حساب فعال دیگری با نام "${existingActiveAccount.name}" نیز فعال میباشد.`)
+        throw new Error(
+          `حساب فعال دیگری با نام "${existingActiveAccount.name}" از این نوع وجود دارد.`
+        );
+        
+      }
+    }
       const result = await createBankAccount(data, { signal });
       if (!result) {
         throw new Error("خطا در افزودن حساب");
@@ -181,6 +194,16 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
     if (!result) {
       throw new Error("خطا در تغییر وضعیت");
     }
+    const existingActiveAccount = bankAccounts.find(
+        (account) =>
+          account.status === true && account.id !== params.accountId
+      );
+      if(existingActiveAccount) {
+          toast.error(  `حساب فعال دیگری با نام "${existingActiveAccount.name}" نیز فعال میباشد.`)
+          return null
+        
+      }
+
      setBankAccounts((prev) =>
       prev.map((account) =>
         account.id === params.accountId
@@ -190,8 +213,8 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
     );
     return result;
   },
-  // ✅ اینجا تغییر بده - callback موفقیت
-  (params: { accountId: number; newStatus: boolean }) => {  // ← پارامتر رو بگیر
+  
+  (params: { accountId: number; newStatus: boolean }) => {  
     toast.success("وضعیت حساب با موفقیت تغییر کرد");
     
     console.log("params" , params)
