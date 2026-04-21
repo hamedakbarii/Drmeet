@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,12 +9,13 @@ import toast from "react-hot-toast";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { createPatientByOtp, getUserDetail } from "@/common/services";
+import { createPatientByOtp, getUserDetail, sendSmsVerficationByPhoneNumber } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { numberCheck } from "@/lib/numberCheck";
 
 import { TextFieldUI } from "../textFieldUI";
 import { SubmitButtons } from "../submitButtons";
+import { ButtonUI } from "../buttonUI";
 
 import { OtpAuthRegisterSchema } from "@/constants/schemas";
 import { Steps } from ".";
@@ -37,12 +38,18 @@ export const OtpAuthRegister = ({
 }: OtpAuthRegisterProps) => {
   const { dispatchToken, dispatchWorkPlace } = useAppCookieStore((s) => s);
   const { dispatchUserInfo } = useAppLocalStorageStore((s) => s);
+  
+  // وضعیت برای کنترل جریان ارسال کد
+  const [isCodeSent, setIsCodeSent] = useState(false);
+  
   const {
     control,
     formState: { errors },
     handleSubmit,
     reset,
     setValue,
+    getValues,
+    watch,
   } = useForm({
     defaultValues: {
       firstName: "",
@@ -54,17 +61,43 @@ export const OtpAuthRegister = ({
     resolver: zodResolver(OtpAuthRegisterSchema),
   });
 
+  const watchedPhoneNumber = watch("phoneNumber");
+  const watchedCode = watch("code");
+
   const handleClose = () => {
     reset();
+    setIsCodeSent(false);
     onClose();
   };
 
   const handleBack = () => {
     reset();
+    setIsCodeSent(false);
     onChangeStep(Steps.OtpAuth);
   };
 
-  const { isPending, onSubmit } = useAbortableCall(
+  // مرحله 1: ارسال کد تائید
+  const { isPending: isSendingCode, onSubmit: sendVerificationCode } = useAbortableCall(
+    async (phoneNumber: string, { signal }) => {
+      const data = await sendSmsVerficationByPhoneNumber(
+        { mobile : phoneNumber },
+        { signal }
+      );
+      if (!data) return null;
+      return data;
+    },
+    () => {
+      toast.success("کد تائید برای شما ارسال شد");
+      setIsCodeSent(true);
+    },
+    (error) => {
+      console.log("ERROR_IN_SENDING_CODE", error);
+      toast.error("خطا در ارسال کد تائید");
+    }
+  );
+
+  // مرحله 2: ثبت نهایی با کد تائید
+  const { isPending: isRegistering, onSubmit: registerUser } = useAbortableCall(
     async (values: IForm, { signal }) => {
       const data = await createPatientByOtp(
         {
@@ -80,7 +113,6 @@ export const OtpAuthRegister = ({
 
       return data.token;
     },
-
     (tokenObj) => {
       if (!tokenObj) return;
 
@@ -90,7 +122,7 @@ export const OtpAuthRegister = ({
 
       loadUserData();
     },
-    (error) => console.log("ERROR_IN_PHONE_NUMBER_FORM", error)
+    (error) => console.log("ERROR_IN_REGISTER", error)
   );
 
   const { isPending: isLoadingUserData, onSubmit: loadUserData } =
@@ -118,16 +150,38 @@ export const OtpAuthRegister = ({
       }
     );
 
+  // ارسال کد با شماره موبایل وارد شده
+  const handleSendCode = () => {
+    const phoneNumber = getValues("phoneNumber");
+    if (!phoneNumber || phoneNumber.length !== 11) {
+      toast.error("شماره موبایل معتبر وارد کنید");
+      return;
+    }
+    sendVerificationCode(phoneNumber);
+  };
+
+  // ثبت نهایی
+  const handleFinalSubmit = (values: IForm) => {
+    if (!isCodeSent) {
+      toast.error("لطفاً ابتدا کد تائید را دریافت کنید");
+      return;
+    }
+    registerUser(values);
+  };
+
   useEffect(() => {
     setValue("nationalCode", nationalCode);
   }, [nationalCode]);
 
+  const isLoading = isSendingCode || isRegistering || isLoadingUserData;
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-3 pt-2">
+    <form onSubmit={handleSubmit(handleFinalSubmit)} className="space-y-3 pt-2">
       <p className="text-lg font-semibold w-full text-center">
         اطلاعات خود را وارد کنید
       </p>
 
+      {/* نام */}
       <div className="!space-y-1">
         <Controller
           control={control}
@@ -135,7 +189,7 @@ export const OtpAuthRegister = ({
           render={({ field }) => (
             <TextFieldUI
               {...field}
-              disabled={isPending || isLoadingUserData}
+              disabled={isLoading}
               autoFocus
               label="نام"
             />
@@ -149,6 +203,8 @@ export const OtpAuthRegister = ({
           )}
         />
       </div>
+
+      {/* نام خانوادگی */}
       <div className="!space-y-1">
         <Controller
           control={control}
@@ -156,7 +212,7 @@ export const OtpAuthRegister = ({
           render={({ field }) => (
             <TextFieldUI
               {...field}
-              disabled={isPending || isLoadingUserData}
+              disabled={isLoading}
               label="نام خانوادگی"
             />
           )}
@@ -169,6 +225,8 @@ export const OtpAuthRegister = ({
           )}
         />
       </div>
+
+      {/* کد ملی (غیرفعال) */}
       <div className="!space-y-1">
         <Controller
           control={control}
@@ -178,7 +236,6 @@ export const OtpAuthRegister = ({
               {...field}
               disabled
               label="کد ملی"
-              onChange={(v) => numberCheck(v, field.onChange)}
               slotProps={{
                 htmlInput: {
                   minLength: 10,
@@ -196,24 +253,39 @@ export const OtpAuthRegister = ({
           )}
         />
       </div>
-      <div className="!space-y-1">
-        <Controller
-          control={control}
-          name="phoneNumber"
-          render={({ field }) => (
-            <TextFieldUI
-              {...field}
-              label="شماره همراه"
-              onChange={(v) => numberCheck(v, field.onChange)}
-              slotProps={{
-                htmlInput: {
-                  minLength: 11,
-                  maxLength: 11,
-                },
-              }}
+
+      {/* شماره همراه با دکمه ارسال کد */}
+      <div className="!space-y-1 ">
+        <div className="flex gap-2 items-center justify-center">
+          <div className="flex-1">
+            <Controller
+              control={control}
+              name="phoneNumber"
+              render={({ field }) => (
+                <TextFieldUI
+                  {...field}
+                  label="شماره همراه"
+                  disabled={isCodeSent || isLoading}
+                  onChange={(v) => numberCheck(v, field.onChange)}
+                  slotProps={{
+                    htmlInput: {
+                      minLength: 11,
+                      maxLength: 11,
+                    },
+                  }}
+                />
+              )}
             />
-          )}
-        />
+          </div>
+          <ButtonUI
+            type="button"
+            disabled={isCodeSent || isLoading || !watchedPhoneNumber || watchedPhoneNumber.length !== 11}
+            onClick={handleSendCode}
+            className="!whitespace-nowrap"
+          >
+            {isSendingCode ? "در حال ارسال..." : "ارسال کد"}
+          </ButtonUI>
+        </div>
         <ErrorMessage
           errors={errors}
           name="phoneNumber"
@@ -222,6 +294,8 @@ export const OtpAuthRegister = ({
           )}
         />
       </div>
+
+      {/* کد تائید - فقط بعد از ارسال کد فعال می‌شود */}
       <div className="space-y-1 col-span-2">
         <Controller
           control={control}
@@ -229,8 +303,9 @@ export const OtpAuthRegister = ({
           render={({ field }) => (
             <TextFieldUI
               {...field}
-              disabled={isPending || isLoadingUserData}
+              disabled={!isCodeSent || isLoading}
               label="کد تائید"
+              placeholder="کد 4 رقمی پیامک شده را وارد کنید"
               slotProps={{
                 htmlInput: {
                   minLength: 4,
@@ -249,11 +324,25 @@ export const OtpAuthRegister = ({
         />
       </div>
 
+      {/* دکمه ارسال مجدد کد */}
+      {isCodeSent && !isRegistering && (
+        <div className="text-center">
+          <button
+            type="button"
+            onClick={handleSendCode}
+            disabled={isSendingCode}
+            className="text-blue-500 text-sm hover:underline disabled:opacity-50"
+          >
+            {isSendingCode ? "در حال ارسال..." : "ارسال مجدد کد"}
+          </button>
+        </div>
+      )}
+
       <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
         <SubmitButtons
-          loading={isPending || isLoadingUserData}
-          disabled={isPending || isLoadingUserData}
-          submitLabel="ثبت"
+          loading={isLoading}
+          disabled={isLoading || !isCodeSent || !watchedCode || watchedCode.length !== 4}
+          submitLabel="تائید و ثبت‌نام"
           cancelLabel="برگشت"
           onCancel={handleBack}
         />
