@@ -47,13 +47,13 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
     onClose();
   };
 
-  const { isCoolingDown, secondsLeft, startCooldown } = useCooldown({
-    storageKey: OTP_EXPIRES_AT_KEY,
-    durationMs: 3 * 60 * 1000,
-  });
+  // const { isCoolingDown, secondsLeft, startCooldown } = useCooldown({
+  //   storageKey: OTP_EXPIRES_AT_KEY,
+  //   durationMs: 3 * 60 * 1000,
+  // });
   const { isPending, onSubmit } = useAbortableCall(
     async (values: IForm, { signal }) => {
-      if (isCoolingDown) return null;
+      // if (isCoolingDown) return null;
 
       const isRegistered = await checkRegistration(
         {
@@ -77,7 +77,7 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
       });
       if (!res) return;
 
-      startCooldown();
+      // startCooldown();
       const { message } = res;
 
       toast.success(message);
@@ -118,7 +118,7 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
           )}
         />
       </div>
-
+{/* 
       {isCoolingDown && (
         <p className="text-sm text-gray-500 text-center">
           ارسال مجدد تا
@@ -130,12 +130,12 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
             )}`}
           </span>
         </p>
-      )}
+      )} */}
 
       <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
         <SubmitButtons
           loading={isPending}
-          disabled={isPending || isCoolingDown}
+          disabled={isPending}
           onCancel={handleClose}
         />
       </div>
