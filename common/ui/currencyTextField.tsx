@@ -31,10 +31,11 @@ export const CurrencyTextFieldUI = ({
   };
 
   const [displayValue, setDisplayValue] = useState<string>(
-    value === 0 ? "۰" : value ? formatCurrency(Number(value)) : ""
+    value === 0 ? "۰" : value ? formatCurrency(Number(value)) : "",
   );
 
   const handleChange = (v: string) => {
+    console.log("Raw input:", v);
     if (v === "") {
       setDisplayValue("");
       onChange(0);

@@ -200,7 +200,7 @@ const CenterRegisterSchema = z
         .min(1, "نام الزامیست")
         .max(
           100,
-          `نام باید کمتر از ${(100).toLocaleString("fa-IR")} کلمه باشد`
+          `نام باید کمتر از ${(100).toLocaleString("fa-IR")} کلمه باشد`,
         ),
       centerType: z
         .string({
@@ -226,14 +226,14 @@ const CenterRegisterSchema = z
         .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
         .max(
           400,
-          `رمز عبور باید کمتر از ${(400).toLocaleString("fa-IR")} حروف باشد`
+          `رمز عبور باید کمتر از ${(400).toLocaleString("fa-IR")} حروف باشد`,
         ),
       confirmPassword: z
         .string()
         .min(3, `رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`)
         .max(
           400,
-          `رمز عبور باید کمتر از ${(400).toLocaleString("fa-IR")} حروف باشد`
+          `رمز عبور باید کمتر از ${(400).toLocaleString("fa-IR")} حروف باشد`,
         ),
     }),
     step: z.number(),
@@ -256,12 +256,12 @@ const EditPatientProfileSchema = z.object({
         preview: z.string(),
         base64: z.string(),
         path: z.string(),
-      })
+      }),
     )
     .or(
       z.string({
         message: "تصویر الزامیست",
-      })
+      }),
     )
     .nullable(),
   firstName: z
@@ -318,13 +318,13 @@ const EditDoctorProfileSchema = z.object({
     .min(1, "نام خانوادگی الزامیست")
     .max(
       50,
-      `نام خانوادگی باید کمتر از ${(50).toLocaleString("fa-IR")} کارکتر باشد`
+      `نام خانوادگی باید کمتر از ${(50).toLocaleString("fa-IR")} کارکتر باشد`,
     ),
   fatherName: z
     .string()
     .max(
       50,
-      `نام خانوادگی باید کمتر از ${(50).toLocaleString("fa-IR")} کارکتر باشد`
+      `نام خانوادگی باید کمتر از ${(50).toLocaleString("fa-IR")} کارکتر باشد`,
     )
     .nullable(),
   bio: z
@@ -371,7 +371,7 @@ const EditDoctorProfileSchema = z.object({
       z.object({
         preview: z.string(),
         base64: z.string(),
-      })
+      }),
     )
     .or(z.string())
     .nullable(),
@@ -393,7 +393,7 @@ const ReserveAppointmentSchema = z.object({
       },
       {
         message: "مرکز مورد نظر را انتخاب کنید",
-      }
+      },
     )
     .required(),
   department: z
@@ -408,7 +408,7 @@ const ReserveAppointmentSchema = z.object({
       },
       {
         message: "مرکز مورد نظر را انتخاب کنید",
-      }
+      },
     )
     .required(),
   date: z
@@ -427,7 +427,7 @@ const ReserveAppointmentSchema = z.object({
       },
       {
         message: "مرکز مورد نظر را انتخاب کنید",
-      }
+      },
     )
     .required(),
   times: z.array(
@@ -439,7 +439,7 @@ const ReserveAppointmentSchema = z.object({
       .required(),
     {
       message: "زمان مورد نظر را انتخاب کنید",
-    }
+    },
   ),
 });
 
@@ -514,7 +514,7 @@ const AddBlogSchema = z.object({
       preview: z.string(),
       base64: z.string(),
       path: z.string(),
-    })
+    }),
   ),
 });
 
@@ -546,7 +546,7 @@ const EditBlogSchema = z.object({
         preview: z.string(),
         base64: z.string(),
         path: z.string(),
-      })
+      }),
     )
     .or(z.string()),
 });
@@ -571,8 +571,8 @@ const AddSliderSchema = z.object({
         },
         {
           message: "تصویر الزامیست",
-        }
-      )
+        },
+      ),
     ),
   expireDate: z.custom<DayValue>().optional(),
 });
@@ -593,12 +593,12 @@ const EditSliderSchema = z.object({
         preview: z.string(),
         base64: z.string(),
         path: z.string(),
-      })
+      }),
     )
     .or(
       z.string({
         message: "تصویر الزامیست",
-      })
+      }),
     ),
   expireDate: z.custom<DayValue>().optional(),
 });
@@ -685,12 +685,12 @@ const CenterGeneralInfoSchema = z.object({
         preview: z.string(),
         base64: z.string(),
         path: z.string(),
-      })
+      }),
     )
     .or(
       z.string({
         message: "تصویر الزامیست",
-      })
+      }),
     ),
 });
 
@@ -703,12 +703,12 @@ const CenterPictureSchema = z.object({
       z.object({
         preview: z.string(),
         base64: z.string(),
-      })
+      }),
     )
     .or(
       z.string({
         message: "تصویر الزامیست",
-      })
+      }),
     ),
   pictureType: z.nativeEnum(PictureTypes, {
     message: "نوع تصویر را انتخاب کنید",
@@ -734,15 +734,15 @@ const AddInsuranceSchema = z.object({
         },
         {
           message: "تصویر الزامیست",
-        }
-      )
+        },
+      ),
     )
     .or(
       z
         .string({
           message: "تصویر الزامیست",
         })
-        .refine((v) => v, "تصویر الزامیست")
+        .refine((v) => v, "تصویر الزامیست"),
     ),
   isBaseInsurance: z.nativeEnum(Status),
   status: z.nativeEnum(Status),
@@ -856,7 +856,7 @@ const AddFeedbackSchema = z.object({
             message: "نوع کاربر را انتخاب کنید",
           })
           .min(0),
-      })
+      }),
     )
     .min(0),
 });
@@ -872,7 +872,7 @@ const AddDoctorTariffSchema = z.object({
     .number({
       message: "درصد پرداخت را وارد کنید",
     })
-    .min(1, "درصد پرداخت را وارد کنید")
+    .min(0, "درصد پرداخت را وارد کنید")
     .max(100, "حداکثر درصد پرداخت صد می‌باشد")
     .default(0),
   doctorServiceType: z
@@ -918,8 +918,8 @@ const AddMedicalFileSchema = z.object({
         },
         {
           message: "تصویر الزامیست",
-        }
-      )
+        },
+      ),
     ),
 });
 
@@ -975,7 +975,7 @@ const PasswordManagementSchema = z
       })
       .min(
         3,
-        `تائید رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`
+        `تائید رمز عبور باید حداقل ${(3).toLocaleString("fa-IR")} رقمی باشد`,
       )
       .max(400, `تائید رمز عبور باید کمتر از ${toPersianDigits(400)} حروف باشد`)
       .default("111"),
@@ -1065,8 +1065,8 @@ const OtpAuthRegisterSchema = z.object({
     .min(
       10,
       `کد ملی باید ${(10).toLocaleString("fa-IR")} یا ${(12).toLocaleString(
-        "fa-IR"
-      )} رقمی باشد`
+        "fa-IR",
+      )} رقمی باشد`,
     )
     .max(12, `کد ملی تباید بیشتر از ${(12).toLocaleString("fa-IR")} رقم باشد`),
   phoneNumber: z
@@ -1108,21 +1108,21 @@ const AdminSettingsSchema = z.object({
             .number()
             .min(
               1,
-              `حداقل حجم فایل ${(1).toLocaleString("fa-IR")} کیلوبایت می‌باشد`
+              `حداقل حجم فایل ${(1).toLocaleString("fa-IR")} کیلوبایت می‌باشد`,
             )
             .max(
               MAX_FILE_SIZE,
-              `حداکثر حجم فایل ${MAX_FILE_SIZE} کیلوبایت می‌باشد`
+              `حداکثر حجم فایل ${MAX_FILE_SIZE} کیلوبایت می‌باشد`,
             ),
           validExtensions: z
             .array(z.string())
             .min(1, "حداقل یک فرمت باید انتخاب شود"),
-        })
+        }),
       )
       .min(1, "حداقل یک مورد تنظیمات آپلود فایل باید ایجاد شود")
       .max(
         FileUploadTypeLength,
-        `حداکثر تنظیمات آپلود فایل ${(8).toLocaleString("fa-IR")} مورد است`
+        `حداکثر تنظیمات آپلود فایل ${(8).toLocaleString("fa-IR")} مورد است`,
       ),
   }),
 });
@@ -1141,7 +1141,7 @@ const AddQASchema = z.object({
             message: "متن مورد نظر را وارد کنید",
           })
           .min(1, "متن مورد نظر را وارد کنید"),
-      })
+      }),
     )
     .min(1, "حداقل یک پرسش و پاسخ الزامیست"),
 });
@@ -1193,15 +1193,6 @@ const AddConsultationSchema = z.object({
   }),
 });
 
-
-
-
-
-
-
-
-
-
 const AdminGeneralInfoSchema = z.object({
   firstName: z
     .string()
@@ -1227,12 +1218,10 @@ const AdminGeneralInfoSchema = z.object({
     .max(500, "بیوگرافی نباید بیش از ۵۰۰ کاراکتر باشد")
     .optional()
     .nullable(),
-  picture: z
-    .union([z.string(), z.instanceof(File)])
-    .optional(),
+  picture: z.union([z.string(), z.instanceof(File)]).optional(),
 });
 
- const AdminPasswordManagementSchema = z
+const AdminPasswordManagementSchema = z
   .object({
     password: z
       .string()
@@ -1247,7 +1236,9 @@ const AdminGeneralInfoSchema = z.object({
 
 // Type inference
 type IAdminGeneralInfoForm = z.infer<typeof AdminGeneralInfoSchema>;
-type IAdminPasswordManagementForm = z.infer<typeof AdminPasswordManagementSchema>;
+type IAdminPasswordManagementForm = z.infer<
+  typeof AdminPasswordManagementSchema
+>;
 
 export {
   CreateCommentSchema,
@@ -1303,5 +1294,5 @@ export {
   AdminGeneralInfoSchema,
   AdminPasswordManagementSchema,
   type IAdminGeneralInfoForm,
-  type IAdminPasswordManagementForm
+  type IAdminPasswordManagementForm,
 };
