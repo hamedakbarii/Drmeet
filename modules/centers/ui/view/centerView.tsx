@@ -10,6 +10,7 @@ interface CenterViewProps {
 }
 
 export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
+
   return (
     <div className="px-5 md:px-10 space-y-7 pb-5">
       <CenterSliderSection

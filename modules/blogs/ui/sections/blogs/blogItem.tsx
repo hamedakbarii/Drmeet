@@ -15,8 +15,23 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <Link
       href={`/blogs/${blog.id}`}
-      className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-fit max-w-xs sm:max-w-sm mx-auto sm:mx-0"
+      className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-[450px] max-w-xs sm:max-w-sm mx-auto sm:mx-0"
     >
+      <div className="flex p-2">
+        <div className="relative size-8 rounded-full overflow-hidden">
+          <Image
+            fill
+            src={
+              blog.author.imagePath
+                ? BASE_URL + blog.author.imagePath
+                : "/images/noProfile.png"
+            }
+            alt="AuthorProfile"
+            unoptimized
+          />
+        </div>
+      </div>
+
       <div className="relative w-full h-58">
         <Image
           fill
@@ -28,9 +43,10 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           unoptimized
         />
       </div>
+
       <div className="space-y-2 p-3 px-4">
-        <p className="text-xl md:text-lg line-clamp-1">{blog.title}</p>
-        <p className="text-sm md:text-sm line-clamp-1 text-justify">
+        <p className="text-xl md:text-[16px] line-clamp-1">{blog.title}</p>
+        <p className="text-sm md:text-sm line-clamp-2 text-justify text-gray-500">
           {blog.summaryText}
         </p>
       </div>
@@ -51,25 +67,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
             </div>
           </div>
         )}
-
-        <div className="flex">
-          <div className="relative size-10 rounded-full overflow-hidden">
-            <Image
-              fill
-              src={
-                blog.author.imagePath
-                  ? BASE_URL + blog.author.imagePath
-                  : "/images/noProfile.png"
-              }
-              alt="AuthorProfile"
-              unoptimized
-            />
-          </div>
-
-          {/* <p className="text-gray-600 mr-3">{blog.author.fullName}</p> */}
-        </div>
       </div>
-      <hr className="text-gray-200" />
     </Link>
   );
 };

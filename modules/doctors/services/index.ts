@@ -27,7 +27,7 @@ import { IGetParsizTebDoctorAvailableShiftsParams } from "./models/IGetParsizTeb
 
 const getDoctors = async (
   params: IGetDoctorsParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorsResponse>>(
@@ -38,7 +38,7 @@ const getDoctors = async (
         paramsSerializer: {
           indexes: null,
         },
-      }
+      },
     );
 
     if (!res || !res.data) return;
@@ -52,9 +52,10 @@ const getDoctors = async (
 
 const getDoctorFilters = async () => {
   try {
-    const res = await customAxios.get<IResBase<IGetDoctorsFiltersResponse>>(
-      "doctor/filters"
-    );
+    const res =
+      await customAxios.get<IResBase<IGetDoctorsFiltersResponse>>(
+        "doctor/filters",
+      );
 
     return res.data;
   } catch (error) {
@@ -64,12 +65,12 @@ const getDoctorFilters = async () => {
 
 const getDoctorsSelectList = async (
   params: IGetDoctorsSelectListParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorsSelectListResponse>>(
       "doctor/SelectList",
-      { ...config, params }
+      { ...config, params },
     );
     if (!res || !res.data) return;
 
@@ -85,7 +86,7 @@ const getDoctorById = async (id: number, config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorByIdResponse>>(
       `doctor/${id}/Profile`,
-      config
+      config,
     );
     if (!res || !res.data) return;
 
@@ -98,7 +99,7 @@ const getDoctorById = async (id: number, config?: AxiosRequestConfig<any>) => {
 };
 
 const getDoctorAvailableAppointments = async (
-  params: IGetAvailableAppointmentsParams
+  params: IGetAvailableAppointmentsParams,
 ) => {
   try {
     const res = await customAxios.get<
@@ -113,7 +114,7 @@ const getDoctorAvailableAppointments = async (
 
 const reserveAppointment = async (
   body: IReserveAppointmentBody,
-  config?: AxiosRequestConfig<IReserveAppointmentBody> | undefined
+  config?: AxiosRequestConfig<IReserveAppointmentBody> | undefined,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>("Appointment", body, {
@@ -145,7 +146,7 @@ const getPatienAppointment = async () => {
 
 const getDoctorAvailableReserveTimes = async (
   params: IGetDoctorAvailableReserveTimesParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<
@@ -166,7 +167,7 @@ const getDoctorAvailableReserveTimes = async (
 
 const getDoctorNearestReserveTime = async (
   params: IGetDoctorNearestReserveTimeParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<
@@ -187,7 +188,7 @@ const getDoctorNearestReserveTime = async (
 
 const createReserveTime = async (
   body: ICreateReserveTimeBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<ICreateReserveTimeResponse>>(
@@ -198,7 +199,7 @@ const createReserveTime = async (
         headers: {
           requiresAuth: true,
         },
-      }
+      },
     );
 
     if (!res || !res.data) return;
@@ -211,7 +212,7 @@ const createReserveTime = async (
 
 const getParsizTebCenterDepartments = async (
   params: IGetParsizTebCenterDepartmentsParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<
@@ -231,7 +232,7 @@ const getParsizTebCenterDepartments = async (
 
 const getParsizTebDoctorShiftTimes = async (
   params: IGetParsizTebDoctorShiftTimesParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<
@@ -251,7 +252,7 @@ const getParsizTebDoctorShiftTimes = async (
 
 const createReserveTimeBasedOnParsizTebShiftTimes = async (
   body: ICreateReserveTimeBasedOnParsizTebShiftTimesBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<
@@ -268,14 +269,14 @@ const createReserveTimeBasedOnParsizTebShiftTimes = async (
     return res.data;
   } catch (error) {
     console.log(
-      "ERROR_IN_CREATING_RESERVE_TIME_BASED_ON_PARSIZ_TEB_SHIFT_TIMES"
+      "ERROR_IN_CREATING_RESERVE_TIME_BASED_ON_PARSIZ_TEB_SHIFT_TIMES",
     );
   }
 };
 
 const getDoctorReservedTimes = async (
   params: IGetDoctorReservedTimesParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<number[]>>(
@@ -287,7 +288,7 @@ const getDoctorReservedTimes = async (
           ...config?.headers,
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return null;
 
@@ -301,7 +302,7 @@ const getDoctorReservedTimes = async (
 
 const getDoctorAvailableShifts = async (
   params: IGetDoctorAvaialbleShiftsParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<string[]>>(
@@ -309,7 +310,7 @@ const getDoctorAvailableShifts = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -322,7 +323,7 @@ const getDoctorAvailableShifts = async (
 
 const getParsizTebDoctorAvailableShifts = async (
   params: IGetParsizTebDoctorAvailableShiftsParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<string[]>>(
@@ -330,7 +331,7 @@ const getParsizTebDoctorAvailableShifts = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -340,6 +341,8 @@ const getParsizTebDoctorAvailableShifts = async (
     console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFTS", error);
   }
 };
+
+const getParsizTebDoctorNearestShift = () => {};
 
 export {
   getDoctors,
@@ -358,4 +361,5 @@ export {
   getDoctorReservedTimes,
   getDoctorAvailableShifts,
   getParsizTebDoctorAvailableShifts,
+  getParsizTebDoctorNearestShift,
 };

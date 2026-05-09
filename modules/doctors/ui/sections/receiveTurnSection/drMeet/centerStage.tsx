@@ -44,7 +44,7 @@ export const CenterStage = ({
   const router = useRouter();
   const { setValue, watch } = useFormContext<FromType>();
   const revalidateCenterSetttings = useAppLocalStorageStore(
-    (s) => s.revalidateCenterSettings
+    (s) => s.revalidateCenterSettings,
   );
 
   const [services, setServices] = useState<IService[] | null>(null);
@@ -87,7 +87,7 @@ export const CenterStage = ({
             CenterId: +centerId,
             DoctorId: doctor.id,
           },
-          { signal }
+          { signal },
         );
         return data;
       },
@@ -96,10 +96,10 @@ export const CenterStage = ({
 
         const { services } = data;
         const nomalizedServices = services.filter(
-          (s) => s.id && s.doctorServiceType && s.payAble && s.price
+          (s) => s.id && s.doctorServiceType && s.payAble && s.price,
         ) as IService[];
         setServices(nomalizedServices);
-      }
+      },
     );
 
   useEffect(() => {
@@ -108,8 +108,21 @@ export const CenterStage = ({
 
   const isDisabled = !centerId || tariff.id === 0;
 
+  useEffect(() => {
+    if (doctor.centers.length > 0 && centerId === 0) {
+      const firstCenterId = doctor.centers[0].id;
+      handleClickCenter(firstCenterId);
+    }
+  }, [doctor.centers]);
+
+  useEffect(() => {
+    if (services && services.length > 0 && tariff.id === 0) {
+      setValue("tariff", services[0]);
+    }
+  }, [services]);
+
   return (
-    <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
+    <div className="relative w-full flex justify-around items-center h-[715px]">
       {/* Doctor Info Section */}
       <div className="flex items-start gap-2">
         <div className="relative size-24 rounded-full overflow-hidden">
@@ -161,7 +174,7 @@ export const CenterStage = ({
                 className={cn(
                   "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
                   centerId === c.id &&
-                    "bg-primary hover:bg-primary text-gray-50"
+                    "bg-primary hover:bg-primary text-gray-50",
                 )}
                 onClick={() => handleClickCenter(c.id)}
               >
@@ -189,12 +202,12 @@ export const CenterStage = ({
                   className={cn(
                     "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
                     tariff?.id === s.id &&
-                      "bg-primary hover:bg-primary text-gray-50"
+                      "bg-primary hover:bg-primary text-gray-50",
                   )}
                   onClick={() => handleClickService(s)}
                 >
                   {`${s.name} (مبلغ: ${(s.price || 0).toLocaleString(
-                    "fa-IR"
+                    "fa-IR",
                   )} ريال )`}
                 </button>
               ))
@@ -213,7 +226,7 @@ export const CenterStage = ({
 
       <ButtonUI
         disabled={isDisabled}
-        className="!py-1 !absolute !bottom-0 !left-2"
+        className="!py-1 !w-28 !absolute !bottom-0 !left-1/2"
         color="primary"
         onClick={handleNext}
       >

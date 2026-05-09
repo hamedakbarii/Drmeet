@@ -87,7 +87,7 @@ export const FilterSection = () => {
 
   const loadInsuranceOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getInsurnacesSelectList(
       {
@@ -96,7 +96,7 @@ export const FilterSection = () => {
         PageNumber: params.PageNumber,
         PageSize: 50,
       },
-      { signal }
+      { signal },
     );
 
     if (!data) return;
@@ -108,7 +108,7 @@ export const FilterSection = () => {
     }));
 
     setInsuranceOptions((prev) =>
-      params.PageNumber === 1 ? [...options] : [...prev, ...options]
+      params.PageNumber === 1 ? [...options] : [...prev, ...options],
     );
 
     return data;
@@ -116,7 +116,7 @@ export const FilterSection = () => {
 
   const loadProvinceOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getProvincesList(params, signal);
 
@@ -128,7 +128,7 @@ export const FilterSection = () => {
     }));
 
     setProvinceOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -136,7 +136,7 @@ export const FilterSection = () => {
 
   const loadCityOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getCitiesList(params, signal);
 
@@ -148,7 +148,7 @@ export const FilterSection = () => {
     }));
 
     setCityOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -156,7 +156,7 @@ export const FilterSection = () => {
 
   const loadCenterTypeOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getCenterTypeList(params, signal);
 
@@ -168,7 +168,7 @@ export const FilterSection = () => {
     }));
 
     setCenterTypeOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -203,7 +203,7 @@ export const FilterSection = () => {
           skipEmptyString: true,
           skipNull: true,
           arrayFormat: "comma",
-        }
+        },
       );
 
       router.push(url);
@@ -221,7 +221,7 @@ export const FilterSection = () => {
           skipEmptyString: true,
           skipNull: true,
           arrayFormat: "comma",
-        }
+        },
       );
 
       dispatch({ type: ActionKind.Reset, payload: "" });

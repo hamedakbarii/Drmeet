@@ -24,6 +24,8 @@ import { TagInputUI } from "@/common/ui/tagInputUI";
 
 import { AddBlogSchema } from "@/constants/schemas";
 import { User, FileUploadType } from "@/constants/enums";
+import { useRef } from "react";
+import { ICONS } from "@/constants/icons";
 
 type IForm = z.infer<typeof AddBlogSchema>;
 
@@ -37,6 +39,7 @@ const defaultValues = {
 
 export const AddBlogSection = () => {
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
@@ -58,7 +61,7 @@ export const AddBlogSection = () => {
     async (values: IForm, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center, User.Doctor],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
 
       if (!hasAccess) {
@@ -85,9 +88,11 @@ export const AddBlogSection = () => {
           pictureExtension,
           tags: values.tags,
         },
-        { signal }
+        { signal },
       );
       if (!res) return;
+
+      console.log("--res:", res);
 
       return res.message;
     },
@@ -96,31 +101,22 @@ export const AddBlogSection = () => {
 
       handleClose();
     },
-    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG", error)
+    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG", error),
   );
+
+  const onerror = (err: any) => {
+    console.log("err", err);
+  };
 
   return (
     <div className="overflow-y-auto h-full">
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 py-3 h-full">
+      <form
+        onSubmit={handleSubmit(onSubmit, onerror)}
+        className="space-y-5 py-3 h-full"
+      >
+        {/* Title */}
         <div className="flex flex-col md:flex-row h-fit gap-4">
-          <div className="space-y-2 w-full md:w-3/5">
-            <Controller
-              control={control}
-              name="picture"
-              render={({ field }) => (
-                <FileUploadUI
-                  {...field}
-                  disabled={isPending}
-                  fullWidth
-                  className="min-h-[200px]"
-                  imageClassName="w-full border border-black min-h-[200px] rounded-none"
-                  fileUploadType={FileUploadType.Blogs}
-                  showFileName={false}
-                />
-              )}
-            />
-          </div>
-          <div className="flex flex-col h-[200px] justify-between items-start gap-2 w-full md:w-2/3">
+          <div className="flex flex-col items-start gap-2 w-full">
             <div className="space-y-2 w-full">
               <Controller
                 control={control}
@@ -190,6 +186,7 @@ export const AddBlogSection = () => {
           </div>
         </div>
 
+        {/* Editor */}
         <div className="space-y-2 w-full h-4/6">
           <Controller
             control={control}
@@ -203,6 +200,79 @@ export const AddBlogSection = () => {
             name="text"
             render={({ message }) => (
               <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+            )}
+          />
+        </div>
+
+        {/* Upload */}
+        <div className="mt-10 flex gap-2 items-center">
+          <span>پیوست:</span>
+          <Controller
+            control={control}
+            name="picture"
+            render={({ field }) => (
+              <>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  id="file"
+                  className="hidden"
+                  disabled={isPending}
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+
+                    if (!file) return;
+
+                    const reader = new FileReader();
+
+                    reader.onloadend = () => {
+                      const enrichedFile = Object.assign(file, {
+                        preview: URL.createObjectURL(file),
+                        base64: reader.result as string,
+                        path: file.name,
+                      });
+
+                      field.onChange(enrichedFile);
+                    };
+
+                    reader.readAsDataURL(file);
+                  }}
+                />
+
+                <label
+                  htmlFor="file"
+                  className="bg-gray-700 text-white p-1 text-xs rounded-sm cursor-pointer"
+                >
+                  انتخاب فایل
+                </label>
+
+                {field.value?.preview && (
+                  <div className="w-full max-w-[100px] border border-gray-300 rounded-md relative">
+                    <img
+                      src={field.value.preview}
+                      alt="preview"
+                      className="w-full h-auto object-cover"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        URL.revokeObjectURL(field.value.preview);
+
+                        field.onChange(undefined);
+
+                        if (fileInputRef.current) {
+                          fileInputRef.current.value = "";
+                        }
+                      }}
+                      className="absolute -top-2 z-10 -right-2 bg-red-500 text-white text-xs p-0.5 rounded cursor-pointer"
+                    >
+                      <ICONS.Close size={15} />
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           />
         </div>

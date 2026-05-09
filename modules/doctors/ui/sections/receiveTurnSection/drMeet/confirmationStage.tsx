@@ -21,6 +21,7 @@ import {
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
 import { ICONS } from "@/constants/icons";
+import { MenuItem, Select } from "@mui/material";
 
 interface ConfirmationStageProps {
   onPrevious: () => void;
@@ -46,7 +47,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
 
   const loadBankOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getBanksSelectList(
       {
@@ -56,7 +57,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
       },
       {
         signal,
-      }
+      },
     );
     if (!data) return;
 
@@ -92,9 +93,10 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   // );
 
   return (
-    <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
-      <div className="space-y-20 lg:w-4/6 py-5 px-3">
-        {/* <div className="space-y-5 px-3">
+    <div className="flex flex-col gap-4">
+      <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
+        <div className="space-y-20 lg:w-4/6 py-5 px-3">
+          {/* <div className="space-y-5 px-3">
           <h2 className="text-lg font-semibold">نحوه پرداخت</h2>
           <div className="flex flex-wrap justify-between">
             <FormControlLabel
@@ -135,38 +137,38 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
           </div>
         </div> */}
 
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
-          <div className="space-y-1 ">
-            <div className="space-y-1 flex gap-2">
-              <p>تاریخ نوبت:</p>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-center px-3">
+            <div className="space-y-1 ">
+              <div className="space-y-1 flex gap-2">
+                <p>تاریخ نوبت:</p>
 
-              <p className="font-semibold">{ToShamsiDate(date)}</p>
+                <p className="font-semibold">{ToShamsiDate(date)}</p>
+              </div>
+              <div className="space-y-1 flex gap-2">
+                <p>زمان نوبت:</p>
+
+                <p className="font-semibold">{toPersianTimes(startTime)}</p>
+              </div>
             </div>
-            <div className="space-y-1 flex gap-2">
-              <p>زمان نوبت:</p>
 
-              <p className="font-semibold">{toPersianTimes(startTime)}</p>
+            <div className="space-y-1 ">
+              <div className="space-y-1 flex gap-2">
+                <p>مبلغ خدمت:</p>
+
+                <p className="font-semibold">
+                  {`${servicePrice.toLocaleString("fa-IR")} ريال`}
+                </p>
+              </div>
+              <div className="space-y-1 flex gap-2">
+                <p>مبلغ قابل پرداخت:</p>
+
+                <p className="font-semibold">
+                  {`${payAble.toLocaleString("fa-IR")} ريال`}
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1 ">
-            <div className="space-y-1 flex gap-2">
-              <p>مبلغ خدمت:</p>
-
-              <p className="font-semibold">
-                {`${servicePrice.toLocaleString("fa-IR")} ريال`}
-              </p>
-            </div>
-            <div className="space-y-1 flex gap-2">
-              <p>مبلغ قابل پرداخت:</p>
-
-              <p className="font-semibold">
-                {`${payAble.toLocaleString("fa-IR")} ريال`}
-              </p>
-            </div>
-          </div>
-
-          {/* <div className="w-full max-w-xs space-y-1">
+            {/* <div className="w-full max-w-xs space-y-1">
             <Controller
               control={control}
               name="bankId"
@@ -192,56 +194,58 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
               )}
             />
           </div> */}
+          </div>
+        </div>
+
+        <div className="w-full lg:w-5/6">
+          <Controller
+            control={control}
+            name="description"
+            render={({ field }) => (
+              <div className="relative">
+                <TextFieldUI
+                  {...field}
+                  fullWidth
+                  label="توضیحات"
+                  multiline
+                  minRows={5}
+                  value={field.value || ""}
+                  onChange={(v) => {
+                    if (v.length <= MAX_DESCRIPTION_LENGTH)
+                      return field.onChange(v);
+
+                    return field.onChange(v.slice(0, MAX_DESCRIPTION_LENGTH));
+                  }}
+                />
+                <p className="absolute -bottom-2 left-1.5 cursor-default bg-white shadow-sm px-2 py-1 border border-gray-300 rounded-sm text-xs">
+                  {`${toPersianDigits(
+                    MAX_DESCRIPTION_LENGTH,
+                  )} / ${toPersianDigits((field.value || "").length)}`}
+                </p>
+              </div>
+            )}
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 w-10/12">
+          <ICONS.Alert className="animate-alert size-5 text-amber-600" />
+          <strong className="inline-block ">توجه :</strong>
+          <p className="text-sm">
+            در صورت عدم پرداخت نوبت شما تا 10 دقیقه معتبر است
+          </p>
         </div>
       </div>
 
-      <div className="w-full lg:w-5/6">
-        <Controller
-          control={control}
-          name="description"
-          render={({ field }) => (
-            <div className="relative">
-              <TextFieldUI
-                {...field}
-                fullWidth
-                label="توضیحات"
-                multiline
-                minRows={5}
-                value={field.value || ""}
-                onChange={(v) => {
-                  if (v.length <= MAX_DESCRIPTION_LENGTH)
-                    return field.onChange(v);
-
-                  return field.onChange(v.slice(0, MAX_DESCRIPTION_LENGTH));
-                }}
-              />
-              <p className="absolute -bottom-2 left-1.5 cursor-default bg-white shadow-sm px-2 py-1 border border-gray-300 rounded-sm text-xs">
-                {`${toPersianDigits(
-                  MAX_DESCRIPTION_LENGTH
-                )} / ${toPersianDigits((field.value || "").length)}`}
-              </p>
-            </div>
-          )}
-        />
-      </div>
-      <div className="flex flex-wrap gap-1.5 w-10/12">
-        <ICONS.Alert className="animate-alert size-5 text-amber-600" />
-        <strong className="inline-block ">توجه :</strong>
-        <p className="text-sm">
-          در صورت عدم پرداخت نوبت شما تا 10 دقیقه معتبر است
-        </p>
-      </div>
-
-      <div className="absolute bottom-0 left-2 flex items-center gap-2.5">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-2.5">
         <ButtonUI
           type="button"
-          className="!py-1"
+          className="!py-1 !w-28"
           color="primary"
           onClick={onPrevious}
         >
           برگشت
         </ButtonUI>
-        <ButtonUI type="submit" className="!py-1" color="primary">
+        <ButtonUI type="submit" className="!py-1 !w-28" color="success">
           ثبت نوبت
         </ButtonUI>
       </div>

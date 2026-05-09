@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
+import { Radio } from "@mui/material";
 import moment from "jalali-moment";
 
 import {
   getParsizTebDoctorAvailableShifts,
   getParsizTebDoctorShiftTimes,
+  getParsizTebDoctorNearestShift,
 } from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
 import { toPersianTimes } from "@/lib/dateTimeHelper";
@@ -28,6 +30,12 @@ interface DateTimeStageProps {
   centerId: number;
   onPrevious: () => void;
   onNext: () => void;
+  departmentId?: number;
+}
+
+enum DateTimePickKind {
+  Closest,
+  Custom,
 }
 
 const today = utils("fa").getToday();
@@ -35,6 +43,7 @@ const today = utils("fa").getToday();
 export const DateTimeStage = ({
   doctorId,
   centerId,
+  departmentId,
   onNext,
   onPrevious,
 }: DateTimeStageProps) => {
@@ -46,7 +55,36 @@ export const DateTimeStage = ({
     useState<IGetParsizTebDoctorShiftTimesResponse | null>(null);
   const [highLightedDays, setHighLightedDays] = useState<string[]>([]);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [dateTimePickKind, setDateTimePickKind] = useState<DateTimePickKind>(
+    DateTimePickKind.Closest,
+  );
+  const [nearestShift, setNearestShift] = useState<any>(null);
 
+  // دریافت نزدیک‌ترین شیفت
+  const { isPending: isGetNearestShiftLoading, onSubmit: getNearestShift } =
+    useAbortableCall(
+      async ({ signal }) => {
+        const data = await getParsizTebDoctorNearestShift();
+        // {
+        //   CenterId: centerId,
+        //   DoctorId: doctorId,
+        //   DepartmentId: departmentId,
+        // },
+        // { signal },
+        return data;
+      },
+      (data) => {
+        if (data!) {
+          setNearestShift(data);
+          // setValue("centerDoctorShiftRangeId", data.centerDoctorShiftRangeId);
+          // setValue("requestDate", data.date);
+          // setValue("requestTimes", [data.time]);
+        }
+      },
+      (error) => console.log("ERROR_IN_GETTING_NEAREST_SHIFT", error),
+    );
+
+  // دریافت شیفت‌های یک تاریخ خاص
   const {
     isPending: isLoadingDoctorReserveTimes,
     onSubmit: getDoctorReserveTimes,
@@ -57,7 +95,7 @@ export const DateTimeStage = ({
       const { year, month, day } = selectedDay;
       const date: string = moment(
         `${year}/${month}/${day}`,
-        "jYYYY/jMM/jDD"
+        "jYYYY/jMM/jDD",
       ).format("YYYY-M-D");
 
       const data = await getParsizTebDoctorShiftTimes(
@@ -65,13 +103,12 @@ export const DateTimeStage = ({
           CenterId: centerId,
           DoctorId: doctorId,
           Date: date,
+          DepartmentId: departmentId,
         },
-        {
-          signal,
-        }
+        { signal },
       );
 
-      if (!data) {
+      if (!data || data.length === 0) {
         setParsizTebShifts(null);
         return null;
       }
@@ -86,9 +123,10 @@ export const DateTimeStage = ({
       setValue("requestDate", result.date);
       setParsizTebShifts(result);
     },
-    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
+    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error),
   );
 
+  // دریافت روزهای دارای شیفت (برای هایلایت تقویم)
   const {
     isPending: isLoadingDoctorAvailableShifts,
     onSubmit: getDoctorAvailableShiftTimes,
@@ -98,10 +136,9 @@ export const DateTimeStage = ({
         {
           CenterId: centerId,
           DoctorId: doctorId,
+          DepartmentId: departmentId,
         },
-        {
-          signal,
-        }
+        { signal },
       );
 
       if (!data) {
@@ -113,33 +150,33 @@ export const DateTimeStage = ({
     },
     (data) => {
       if (!data || data.length === 0) return setHighLightedDays([]);
+
       let formattedDates: string[] = [];
       data.forEach((date) => {
         const formatted = moment(date).locale("fa").format("YYYY-MM-DD");
         formattedDates.push(formatted);
       });
 
-      if (formattedDates.length > 0) {
+      if (
+        formattedDates.length > 0 &&
+        dateTimePickKind === DateTimePickKind.Custom
+      ) {
         const [year, month, day] = formattedDates[0]
           .split("-")
           .map((n) => Number(n));
-        const selectedDay = {
-          year,
-          month,
-          day,
-        };
-        setSelectedDay(selectedDay);
+        setSelectedDay({ year, month, day });
       }
 
       setHighLightedDays(formattedDates);
     },
     (error) =>
-      console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFT_TIMES", error)
+      console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFT_TIMES", error),
   );
 
   const handleTimeClick = (time: string) => {
     const requestTimes = getValues("requestTimes");
     if (!requestTimes) return;
+
     if (requestTimes.includes(time)) {
       const newTimes = requestTimes.filter((t) => t !== time);
       setValue("requestTimes", newTimes);
@@ -151,34 +188,110 @@ export const DateTimeStage = ({
 
   const handleNext = () => {
     if (!userInfo) return setShowLoginModal(true);
-
     return onNext();
   };
 
+  // بارگذاری داده‌ها بر اساس نوع انتخاب
   useEffect(() => {
-    getDoctorReserveTimes();
-  }, [selectedDay]);
+    if (dateTimePickKind === DateTimePickKind.Closest) {
+      getNearestShift();
+    } else {
+      getDoctorReserveTimes();
+    }
+  }, [dateTimePickKind, selectedDay]);
 
   useEffect(() => {
-    getDoctorAvailableShiftTimes();
-  }, []);
+    if (dateTimePickKind === DateTimePickKind.Custom) {
+      getDoctorAvailableShiftTimes();
+    }
+  }, [centerId, departmentId, dateTimePickKind]);
 
   const requestTimes = watch("requestTimes");
   const centerDoctorShiftRangeId = watch("centerDoctorShiftRangeId");
   const requestDate = watch("requestDate");
 
   const isLoading =
-    isLoadingDoctorReserveTimes || isLoadingDoctorAvailableShifts;
+    (dateTimePickKind === DateTimePickKind.Closest &&
+      isGetNearestShiftLoading) ||
+    (dateTimePickKind === DateTimePickKind.Custom &&
+      (isLoadingDoctorReserveTimes || isLoadingDoctorAvailableShifts));
+
   const isDisabled =
-    requestTimes?.length === 0 || !centerDoctorShiftRangeId || !requestDate;
+    dateTimePickKind === DateTimePickKind.Closest
+      ? !nearestShift
+      : requestTimes?.length === 0 || !centerDoctorShiftRangeId || !requestDate;
+
   const startYear = today.year;
   const endYear = today.year + 2;
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
-      {/* Custom Appointment Choosal */}
+      {/* نزدیک‌ترین نوبت */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
-        <div className="p-1.5 sm:p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300">
+        <Radio
+          color="primary"
+          checked={dateTimePickKind === DateTimePickKind.Closest}
+          onChange={() => {
+            setValue("requestTimes", []);
+            setValue("centerDoctorShiftRangeId", 0);
+            setValue("requestDate", "");
+            setParsizTebShifts(null);
+            setSelectedDay(null);
+            setDateTimePickKind(DateTimePickKind.Closest);
+          }}
+          size="small"
+        />
+
+        <div
+          className={cn(
+            "p-4 min-h-[82px] border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
+            dateTimePickKind !== DateTimePickKind.Closest && "opacity-50",
+          )}
+        >
+          <p className="text-sm text-gray-500">نزدیک‌ترین نوبت خالی:</p>
+          {isGetNearestShiftLoading &&
+          dateTimePickKind === DateTimePickKind.Closest ? (
+            <div className="w-full h-full flex items-center justify-center">
+              <ICONS.Loader className="size-5 animate-spin" />
+            </div>
+          ) : nearestShift ? (
+            <p className="font-semibold text-gray-700">
+              {moment(nearestShift.date).format("jYYYY/jMM/jDD")} : ساعت{" "}
+              {toPersianTimes(nearestShift.time)}
+            </p>
+          ) : (
+            dateTimePickKind === DateTimePickKind.Closest && (
+              <p className="w-full text-center text-gray-500">
+                پزشک شیفتی ندارد
+              </p>
+            )
+          )}
+        </div>
+      </div>
+
+      {/* انتخاب زمان دلخواه */}
+      <div className="flex items-center gap-2 w-full lg:w-11/12">
+        <Radio
+          color="primary"
+          checked={dateTimePickKind === DateTimePickKind.Custom}
+          onChange={() => {
+            setValue("requestTimes", []);
+            setValue("centerDoctorShiftRangeId", 0);
+            setValue("requestDate", "");
+            setNearestShift(null);
+            setDateTimePickKind(DateTimePickKind.Custom);
+          }}
+          size="small"
+        />
+
+        <div className="p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300 relative">
+          <div
+            className={cn(
+              dateTimePickKind !== DateTimePickKind.Custom &&
+                "absolute inset-0 size-full bg-white/50 z-10 cursor-not-allowed rounded-md",
+            )}
+          />
+
           <p className="text-sm text-gray-500">انتخاب زمان:</p>
 
           <div className="flex flex-col lg:flex-row justify-center items-start gap-2 py-3">
@@ -188,47 +301,57 @@ export const DateTimeStage = ({
                 selectorStartingYear={startYear}
                 selectorEndingYear={endYear}
                 value={selectedDay}
-                onChange={(v) => setSelectedDay(v)}
+                onChange={(v) => {
+                  if (dateTimePickKind === DateTimePickKind.Custom) {
+                    setSelectedDay(v);
+                  }
+                }}
                 highLightedDays={highLightedDays}
               />
             </div>
+
             <hr className="text-gray-300 w-full lg:hidden" />
-            <div className="lg:border-r lg:border-r-gray-300 h-[500px] w-full lg:w-3/4 relative">
-              {isLoading ? (
-                <div className="w-full h-full flex items-center justify-center ">
+
+            <div className="lg:border-r lg:border-r-gray-300 min-h-[400px] w-full lg:w-3/4 relative">
+              {isLoadingDoctorReserveTimes &&
+              dateTimePickKind === DateTimePickKind.Custom ? (
+                <div className="w-full h-full flex items-center justify-center">
                   <ICONS.Loader className="size-8 animate-spin" />
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 max-h-[400px] lg:max-h-[500px] overflow-y-auto p-3">
-                  {parsizTebShifts ? (
-                    parsizTebShifts.freeTimes.length > 0 ? (
-                      parsizTebShifts.freeTimes.map((t, index) => (
-                        <button
-                          key={index}
-                          disabled={t.reservedBefore}
-                          type="button"
-                          className={cn(
-                            "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
-                            requestTimes?.includes(t.time) &&
-                              "bg-primary text-gray-50"
-                          )}
-                          onClick={() => handleTimeClick(t.time)}
-                        >
-                          {toPersianTimes(t.time)}
-                        </button>
-                      ))
+                <div className="w-full flex flex-col">
+                  <span className="text-center mb-2">انتخاب زمان</span>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 max-h-[400px] overflow-y-auto p-3">
+                    {parsizTebShifts ? (
+                      parsizTebShifts.freeTimes.length > 0 ? (
+                        parsizTebShifts.freeTimes.map((t, index) => (
+                          <button
+                            key={index}
+                            disabled={t.reservedBefore}
+                            type="button"
+                            className={cn(
+                              "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
+                              requestTimes?.includes(t.time) &&
+                                "bg-primary text-gray-50",
+                            )}
+                            onClick={() => handleTimeClick(t.time)}
+                          >
+                            {toPersianTimes(t.time)}
+                          </button>
+                        ))
+                      ) : (
+                        <p className="col-span-full text-center text-gray-500">
+                          برای این پزشک در این بخش شیفتی تعریف نشده است
+                        </p>
+                      )
                     ) : (
-                      <p className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-3 size-full text-center">
-                        پزشک شیفت ندارد
-                      </p>
-                    )
-                  ) : (
-                    selectedDay && (
-                      <p className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-3 size-full text-center">
-                        پزشک شیفت ندارد
-                      </p>
-                    )
-                  )}
+                      selectedDay && (
+                        <p className="col-span-full text-center text-gray-500">
+                          برای این تاریخ شیفتی وجود ندارد
+                        </p>
+                      )
+                    )}
+                  </div>
                 </div>
               )}
             </div>
@@ -247,7 +370,7 @@ export const DateTimeStage = ({
         <ButtonUI
           color="primary"
           type="button"
-          className="!py-1"
+          className="!py-1 !w-28"
           onClick={onPrevious}
         >
           برگشت
@@ -256,7 +379,7 @@ export const DateTimeStage = ({
           color="primary"
           type="button"
           disabled={isDisabled}
-          className="!py-1"
+          className="!py-1 !w-28"
           onClick={handleNext}
         >
           بعدی

@@ -39,11 +39,11 @@ export const Table = () => {
   const { isPending, onSubmit: onPay } = useAbortableCall(
     async (
       values: { bankId: number; transactionId: number | null },
-      { signal }
+      { signal },
     ) => {
       const { hasAccess, message } = AccessControl(
         [User.Patient],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
 
       if (!hasAccess) {
@@ -59,7 +59,7 @@ export const Table = () => {
           TransactionId: values.transactionId,
           RedirectUrl: window.location.origin + callBackUrl,
         },
-        { signal }
+        { signal },
       );
       if (!res) return null;
 
@@ -70,15 +70,16 @@ export const Table = () => {
 
       const { returnUrl } = result;
       router.push(returnUrl);
-    }
+    },
   );
 
   const handlePayment = async (appointment: ItemType) => {
     if (appointment.isPaid) return;
+    console.log("--appointment:", appointment);
 
     await confirm({
       description: `برای پرداخت مبلغ ${appointment.price.toLocaleString(
-        "fa-IR"
+        "fa-IR",
       )} ريال به درگاه پرداخت هدایت میشوید. ادامه میدهید؟`,
       submitLabel: "بله",
       cancelLabel: "خیر",
@@ -119,7 +120,7 @@ export const Table = () => {
           {!r.isPaid ? (
             <TooltipUI
               title={`در صورت عدم پرداخت تا ${(10).toLocaleString(
-                "fa-IR"
+                "fa-IR",
               )} دقیقه رزرو شما حذف میشود.`}
             >
               <ICONS.Info className="size-4 text-rose-600" />

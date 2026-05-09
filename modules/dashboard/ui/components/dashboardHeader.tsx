@@ -61,6 +61,9 @@ export const DashboardHeader = () => {
   const fullName = userInfo ? userInfo.user.personalInfo.fullName : null;
   const url = BASE_URL + picture;
 
+  console.log("fullName", fullName);
+  console.log("userInfo", userInfo);
+
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
       <div className="space-y-1 hidden lg:block">
@@ -94,7 +97,7 @@ export const DashboardHeader = () => {
               "absolute w-20 h-7 bg-white/10 rotate-45 backdrop-blur-xs transition-all duration-700",
               open
                 ? "translate-x-14 -translate-y-11"
-                : "group-hover:translate-x-14 group-hover:-translate-y-11"
+                : "group-hover:translate-x-14 group-hover:-translate-y-11",
             )}
           />
         </button>
@@ -104,7 +107,7 @@ export const DashboardHeader = () => {
             "absolute top-10 -left-10 border border-gray-50 shadow-md z-30 bg-white rounded-lg py-1.5 min-w-[180px] transition-all duration-500 ease-in-out before:content-none before:absolute before:-top-[5px] before:right-5 before:h-5 before:w-5 before:bg-white before:rotate-45",
             open
               ? "opacity-100 visible translate-y-0"
-              : "opacity-0 invisible -translate-y-[20px]"
+              : "opacity-0 invisible -translate-y-[20px]",
           )}
         >
           <ul className="space-y-2">

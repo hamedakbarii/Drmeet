@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 import {
@@ -14,10 +14,12 @@ import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { getBanksSelectList } from "@/common/services";
 
 import { MAX_DESCRIPTION_LENGTH } from "@/constants/schemas";
-import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
 import { FromType } from ".";
 import { ICONS } from "@/constants/icons";
+import { MenuItem, Select } from "@mui/material";
+import { getDepartments, IDepartment } from "./service";
+import { useParams } from "next/navigation";
 
 interface ConfirmationStageProps {
   onPrevious: () => void;
@@ -32,13 +34,16 @@ interface ConfirmationStageProps {
 export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   const { control, setValue, watch } = useFormContext<FromType>();
 
+  // const params = useParams();
+  // const centerId = params.id; // '4530'
+
   // const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
   //   PaymentMethod.CreditCard
   // );
 
   const loadBankOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getBanksSelectList(
       {
@@ -48,7 +53,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
       },
       {
         signal,
-      }
+      },
     );
     if (!data) return;
 
@@ -219,7 +224,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
               />
               <p className="absolute -bottom-2 left-1.5 cursor-default bg-white shadow-sm px-2 py-1 border border-gray-300 rounded-sm text-xs">
                 {`${toPersianDigits(
-                  MAX_DESCRIPTION_LENGTH
+                  MAX_DESCRIPTION_LENGTH,
                 )} / ${toPersianDigits((field.value || "").length)}`}
               </p>
             </div>
@@ -235,10 +240,10 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         </p>
       </div>
 
-      <div className="absolute bottom-0 left-2 flex items-center gap-2.5">
+      <div className="absolute bottom-0 left-1/2 flex items-center gap-2.5">
         <ButtonUI
           type="button"
-          className="!py-1"
+          className="!py-1 !w-28"
           color="primary"
           onClick={onPrevious}
         >
@@ -247,7 +252,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         <ButtonUI
           type="submit"
           disabled={isDisalbed}
-          className="!py-1"
+          className="!py-1 !w-28"
           color="primary"
         >
           ثبت نوبت

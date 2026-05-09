@@ -1,5 +1,5 @@
 export interface ICreateMedicalFileBody {
-  centerId: number;
+  // centerId: number;
   base64: string;
   galleyImageTypeId: number;
   extension: string;

@@ -623,6 +623,7 @@ const ParsizTebReceiveTurnSchema = z.object({
       message: "درگاه پرداخت را انتخاب کنید",
     }),
   comment: z.string().max(200),
+  departmentId: z.number().optional(),
 });
 
 const DrMeetReceiveTurnSchema = z.object({
@@ -903,24 +904,38 @@ const CreateBlogCommentSchema = z.object({
     .default(0),
 });
 
+// const AddMedicalFileSchema = z.object({
+//   galleyImageType: z.number().min(1, "نوع تصویر را انتخاب کنید"),
+//   file: z
+//     .instanceof(File, {
+//       message: "تصویر الزامیست",
+//     })
+//     .and(
+//       z.object(
+//         {
+//           preview: z.string(),
+//           base64: z.string(),
+//           path: z.string(),
+//         },
+//         {
+//           message: "تصویر الزامیست",
+//         },
+//       ),
+//     ),
+// });
+const FileItemSchema = z.object({
+  preview: z.string(),
+  base64: z.string(),
+  path: z.string(),
+  name: z.string(),
+  size: z.number(),
+  type: z.string(),
+});
+
+// Schema جدید با پشتیبانی از چند فایل
 const AddMedicalFileSchema = z.object({
   galleyImageType: z.number().min(1, "نوع تصویر را انتخاب کنید"),
-  file: z
-    .instanceof(File, {
-      message: "تصویر الزامیست",
-    })
-    .and(
-      z.object(
-        {
-          preview: z.string(),
-          base64: z.string(),
-          path: z.string(),
-        },
-        {
-          message: "تصویر الزامیست",
-        },
-      ),
-    ),
+  files: z.array(FileItemSchema).min(1, "حداقل یک فایل را انتخاب کنید"),
 });
 
 const LocationSchema = z.object({

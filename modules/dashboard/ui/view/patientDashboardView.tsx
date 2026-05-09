@@ -38,6 +38,8 @@ export const PatientDashboardView = async ({
 
   const doctors = data;
 
+  console.log("data", data);
+
   return (
     <main className="h-full lg:h-5/6 space-y-5">
       <div className="w-full flex items-center justify-center gap-2">

@@ -70,6 +70,8 @@ export const ParsizTebReceiveTurn = ({
     resolver: zodResolver(ParsizTebReceiveTurnSchema),
   });
 
+  const departmentId = form.watch("departmentId");
+
   const renderStep = () => {
     switch (+stage) {
       case ReceiveTurnStage.Center_Stage:
@@ -86,6 +88,7 @@ export const ParsizTebReceiveTurn = ({
           <DateTimeStage
             doctorId={doctor.id}
             centerId={centerId}
+            departmentId={departmentId}
             onNext={() => onStageChange(ReceiveTurnStage.Confirmation_Stage)}
             onPrevious={() => onStageChange(ReceiveTurnStage.Center_Stage)}
           />
@@ -104,7 +107,7 @@ export const ParsizTebReceiveTurn = ({
     async (values: FromType, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Patient],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (!hasAccess) {
         console.error(message);
@@ -124,9 +127,10 @@ export const ParsizTebReceiveTurn = ({
           doctorServiceType: values.tariff.doctorServiceType,
           comment: !!values.comment ? values.comment : undefined,
           bankId: values.bankId,
+          departmentId: values.departmentId,
           redirectUrl: window.location.origin + callBackUrl,
         },
-        { signal }
+        { signal },
       );
       if (!res) return null;
 
@@ -145,7 +149,7 @@ export const ParsizTebReceiveTurn = ({
 
       await confirm({
         description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
-          "fa-IR"
+          "fa-IR",
         )} باید پرداخت شود. ادامه میدهید؟`,
         submitLabel: "بله",
         cancelLabel: "خیر",
@@ -157,8 +161,8 @@ export const ParsizTebReceiveTurn = ({
     (error) =>
       console.log(
         "ERROR_IN_CREATING_DOCTOR_RESERVE_TIME_BASED_ON_PARSIZ_TEB",
-        error
-      )
+        error,
+      ),
   );
 
   useEffect(() => {

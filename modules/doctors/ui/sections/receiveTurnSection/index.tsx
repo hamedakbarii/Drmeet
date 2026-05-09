@@ -24,20 +24,19 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
   const useParsizTebShifts = useMemo(
     () =>
       centerSettings?.appointmentType === AppointmentType.ParsizTeb || false,
-    [centerSettings]
+    [centerSettings],
   );
   const [preservedCenterId, setPreservedCenterId] = useState(0);
   const [stage, setStage] = useState<ReceiveTurnStage>(
-    ReceiveTurnStage.Center_Stage
+    ReceiveTurnStage.Center_Stage,
   );
   const [finished, setFinished] = useState(false);
 
   return (
     <div className="sm:p-2 relative space-y-2">
-      <h1 className="text-lg text-center text-gray-700 font-semibold">
+      <h1 className="text-lg text-center text-gray-700 font-semibold pb-5">
         {ReceiveTurnStageLabel[stage || ReceiveTurnStage.Center_Stage]}
       </h1>
-      <hr className="text-gray-300" />
 
       <StageStatus
         stage={+(stage || ReceiveTurnStage.Center_Stage)}

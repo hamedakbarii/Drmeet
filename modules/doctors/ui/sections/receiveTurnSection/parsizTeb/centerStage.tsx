@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Divider } from "@mui/material";
+import { Divider, MenuItem, Select } from "@mui/material";
 import { useRouter } from "next/navigation";
-import { useFormContext } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 
 import { getDoctorVisitInfo } from "@/modules/dashboard/services";
 import { cn } from "@/lib/cn";
@@ -41,10 +41,12 @@ export const CenterStage = ({
   onCenterChange,
 }: CenterStageProps) => {
   const router = useRouter();
-  const { setValue, watch } = useFormContext<FromType>();
+  const { setValue, watch, control } = useFormContext<FromType>();
   const revalidateCenterSetttings = useAppLocalStorageStore(
-    (s) => s.revalidateCenterSettings
+    (s) => s.revalidateCenterSettings,
   );
+  const [departments, setDepartments] = useState<any>();
+  const [departmentId, setDepartmentId] = useState<any>();
 
   const [services, setServices] = useState<IService[] | null>(null);
   const centerId = watch("centerId");
@@ -88,7 +90,7 @@ export const CenterStage = ({
           },
           {
             signal,
-          }
+          },
         );
         return data;
       },
@@ -97,10 +99,10 @@ export const CenterStage = ({
 
         const { services } = data;
         const nomalizedServices = services.filter(
-          (s) => s.id && s.doctorServiceType && s.payAble && s.price
+          (s) => s.id && s.doctorServiceType && s.payAble && s.price,
         ) as IService[];
         setServices(nomalizedServices);
-      }
+      },
     );
 
   useEffect(() => {
@@ -109,112 +111,195 @@ export const CenterStage = ({
 
   const isDisabled = !centerId || tariff.id === 0;
 
-  return (
-    <div className="relative h-full min-h-[715px] pt-10 flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-0 justify-center lg:justify-evenly">
-      {/* Doctor Info Section */}
-      <div className="flex items-start gap-2">
-        <div className="relative size-24 rounded-full overflow-hidden">
-          <Image
-            src={
-              doctor.picture
-                ? BASE_URL + doctor.picture
-                : "/images/noProfile.png"
-            }
-            fill
-            alt={doctor.fullName}
-            className="object-center"
-            unoptimized
-          />
-        </div>
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `http://api.drmeet.ir/api/Appointment/GetDepartment?CenterId=${centerId}`,
+        ).then((i) => i.json());
+        setDepartments(response.data);
+      } catch (err) {}
+    };
 
-        <div className="space-y-4 text-center">
-          <div className="!space-y-1">
-            <h3 className="text-xl font-semibold">{doctor.fullName}</h3>
-            {doctor.expertiseName && (
-              <small className="text-sm text-gray-400 block">
-                {doctor.expertiseName}
-              </small>
-            )}
+    fetchData();
+  }, [centerId]);
+
+  // center auto select
+  useEffect(() => {
+    if (doctor.centers.length > 0 && !centerId) {
+      const firstCenterId = doctor.centers[0].id;
+      handleClickCenter(firstCenterId);
+    }
+  }, [doctor.centers]);
+
+  // service auto select
+  useEffect(() => {
+    if (services && services.length > 0 && tariff.id === 0) {
+      setValue("tariff", services[0]);
+    }
+  }, [services]);
+
+  // department auto select
+  useEffect(() => {
+    if (departments && departments.length > 0 && !departmentId) {
+      const firstDepartmentId = departments[0].id;
+      setValue("departmentId", firstDepartmentId);
+      console.log("Auto-selected first department:", firstDepartmentId);
+    }
+  }, [departments, setValue, departmentId]);
+
+  useEffect(() => {
+    loadDoctorServices();
+  }, [centerId]);
+
+  return (
+    <div className="w-full flex justify-between items-center h-[715px]">
+      {/* Doctor Info Section */}
+      <div className="w-full">
+        <div className="flex justify-center items-start gap-2">
+          <div className="relative size-24 rounded-full overflow-hidden">
+            <Image
+              src={
+                doctor.picture
+                  ? BASE_URL + doctor.picture
+                  : "/images/noProfile.png"
+              }
+              fill
+              alt={doctor.fullName}
+              className="object-center"
+              unoptimized
+            />
           </div>
-          <ButtonUI
-            onClick={() => router.back()}
-            color="error"
-            endIcon={<ICONS.Undo className="size-5" />}
-            className="!text-center !text-sm !py-1.5 !px-4"
-          >
-            بازگشت
-          </ButtonUI>
+
+          <div className="space-y-4 text-center">
+            <div className="!space-y-1">
+              <h3 className="text-xl font-semibold">{doctor.fullName}</h3>
+              {doctor.expertiseName && (
+                <small className="text-sm text-gray-400 block">
+                  {doctor.expertiseName}
+                </small>
+              )}
+            </div>
+            <ButtonUI
+              onClick={() => router.back()}
+              color="error"
+              endIcon={<ICONS.Undo className="size-5" />}
+              className="!text-center !text-sm !py-1.5 !px-4"
+            >
+              بازگشت
+            </ButtonUI>
+          </div>
         </div>
       </div>
 
       {/* select Doctor Center */}
-      <div className="w-full max-w-lg space-y-5">
-        <Divider className="text-gray-600">
-          <p>مراکز پزشک</p>
-        </Divider>
+      <div className="w-full">
+        <div className="w-full max-w-lg space-y-5">
+          <Divider className="text-gray-600">
+            <p>مراکز پزشک</p>
+          </Divider>
 
-        <div className="space-y-2 h-56 overflow-y-auto p-2">
-          {doctor.centers.length > 0 ? (
-            doctor.centers.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className={cn(
-                  "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
-                  centerId === c.id &&
-                    "bg-primary hover:bg-primary text-gray-50"
-                )}
-                onClick={() => handleClickCenter(c.id)}
-              >
-                {c.name}
-              </button>
-            ))
-          ) : (
-            <p className="w-full text-center p-2 text-gray-600">
-              پزشک مرکزی ندارد
-            </p>
-          )}
-        </div>
-
-        <Divider className="text-gray-600">
-          <p>خدمت</p>
-        </Divider>
-
-        <div className="space-y-2 h-56 overflow-y-auto p-2">
-          {services ? (
-            services.length > 0 ? (
-              services.map((s) => (
+          <div className="space-y-2 h-36 overflow-y-auto p-2">
+            {doctor.centers.length > 0 ? (
+              doctor.centers.map((c) => (
                 <button
-                  key={s.id}
+                  key={c.id}
                   type="button"
                   className={cn(
                     "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
-                    tariff?.id === s.id &&
-                      "bg-primary hover:bg-primary text-gray-50"
+                    centerId === c.id &&
+                      "bg-primary hover:bg-primary text-gray-50",
                   )}
-                  onClick={() => handleClickService(s)}
+                  onClick={() => handleClickCenter(c.id)}
                 >
-                  {`${s.name} (مبلغ: ${(s.price || 0).toLocaleString(
-                    "fa-IR"
-                  )} ريال )`}
+                  {c.name}
                 </button>
               ))
             ) : (
               <p className="w-full text-center p-2 text-gray-600">
-                پزشک خدمتی ندارد
+                پزشک مرکزی ندارد
               </p>
-            )
-          ) : (
-            <p className="w-full text-center p-2 text-gray-600">
-              ابتدا مرکز را انتخاب کنید
-            </p>
-          )}
+            )}
+          </div>
+
+          <Divider className="text-gray-600">
+            <p>خدمت</p>
+          </Divider>
+
+          <div className="space-y-2 h-44 overflow-y-auto p-2">
+            {services ? (
+              services.length > 0 ? (
+                services.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={cn(
+                      "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
+                      tariff?.id === s.id &&
+                        "bg-primary hover:bg-primary text-gray-50",
+                    )}
+                    onClick={() => handleClickService(s)}
+                  >
+                    {`${s.name} (مبلغ: ${(s.price || 0).toLocaleString(
+                      "fa-IR",
+                    )} ريال )`}
+                  </button>
+                ))
+              ) : (
+                <p className="w-full text-center p-2 text-gray-600">
+                  پزشک خدمتی ندارد
+                </p>
+              )
+            ) : (
+              <p className="w-full text-center p-2 text-gray-600">
+                ابتدا مرکز را انتخاب کنید
+              </p>
+            )}
+          </div>
+
+          <div className="w-full flex items-center gap-2 px-3">
+            <span className="text-sm font-medium !w-[100px]">انتخاب بخش:</span>
+            <Controller
+              control={control}
+              name="departmentId"
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  value={field.value || ""}
+                  onChange={(e) => {
+                    console.log("Selected department ID:", e.target.value);
+                    setDepartmentId(e.target.value);
+                    field.onChange(e.target.value);
+                  }}
+                  className="!w-[500px] h-[40px]"
+                  displayEmpty
+                  MenuProps={{
+                    PaperProps: {
+                      sx: {
+                        maxHeight: 200,
+                        height: 200,
+                      },
+                    },
+                  }}
+                >
+                  <MenuItem value="" disabled>
+                    <em>انتخاب بخش...</em>
+                  </MenuItem>
+                  {departments?.map((item: any) => (
+                    <MenuItem key={item.id} value={item.id}>
+                      {item.title} ({item.typeName})
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+          </div>
         </div>
       </div>
 
       <ButtonUI
         disabled={isDisabled}
-        className="!py-1 !absolute !bottom-0 !left-2"
+        className="!py-1 !absolute !bottom-0 !left-1/2 !w-28"
         color="primary"
         onClick={handleNext}
       >

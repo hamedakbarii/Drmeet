@@ -64,7 +64,7 @@ export const DateTimeStage = ({
   const [selectedDay, setSelectedDay] = useState<DayValue | null>(null);
   const [currentTab, setCurrentTab] = useState<ShiftType>(ShiftType.Morning);
   const [dateTimePickKind, setDateTimePickKind] = useState<DateTimePickKind>(
-    DateTimePickKind.Closest
+    DateTimePickKind.Closest,
   );
   const [highLightedDays, setHighLightedDays] = useState<string[]>([]);
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -79,7 +79,7 @@ export const DateTimeStage = ({
       const { year, month, day } = selectedDay;
       const date: string = moment(
         `${year}/${month}/${day}`,
-        "jYYYY/jMM/jDD"
+        "jYYYY/jMM/jDD",
       ).format("YYYY-M-D");
 
       const data = await getDoctorAvailableReserveTimes(
@@ -89,7 +89,7 @@ export const DateTimeStage = ({
         },
         {
           signal,
-        }
+        },
       );
       if (!data) {
         setDoctorShifts(null);
@@ -113,7 +113,7 @@ export const DateTimeStage = ({
       setValue("startTime", "");
       setDoctorShifts(data);
     },
-    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
+    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error),
   );
 
   const {
@@ -128,7 +128,7 @@ export const DateTimeStage = ({
         },
         {
           signal,
-        }
+        },
       );
 
       if (!data) {
@@ -147,7 +147,7 @@ export const DateTimeStage = ({
       setValue("date", data.date);
       setDoctorClosestShift(data);
     },
-    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error)
+    (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error),
   );
 
   const {
@@ -162,7 +162,7 @@ export const DateTimeStage = ({
         },
         {
           signal,
-        }
+        },
       );
 
       if (!data) {
@@ -195,7 +195,7 @@ export const DateTimeStage = ({
       setHighLightedDays(formattedDates);
     },
     (error) =>
-      console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFT_TIMES", error)
+      console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFT_TIMES", error),
   );
 
   const getShifts = () => {
@@ -292,7 +292,7 @@ export const DateTimeStage = ({
           className={cn(
             "p-4 min-h-[82px] border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
             dateTimePickKind !== DateTimePickKind.Closest &&
-              "opacity-50 cursor-default"
+              "opacity-50 cursor-default",
           )}
         >
           <p className="text-sm text-gray-500">نزدیک‌‌‌‌ترین نوبت خالی:</p>
@@ -308,12 +308,12 @@ export const DateTimeStage = ({
                 ? `امروز (${
                     WeekDaysLabel[doctorClosestShift.dayOfWeek]
                   } ${ToShamsiDate(
-                    doctorClosestShift.date
+                    doctorClosestShift.date,
                   )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
                 : `${
                     WeekDaysLabel[doctorClosestShift.dayOfWeek]
                   } (${ToShamsiDate(
-                    doctorClosestShift.date
+                    doctorClosestShift.date,
                   )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
             </p>
           ) : (
@@ -343,7 +343,7 @@ export const DateTimeStage = ({
             className={cn(
               "hidden",
               dateTimePickKind !== DateTimePickKind.Custom &&
-                "block absolute inset-0 size-full bg-white z-10 opacity-50 cursor-default"
+                "block absolute inset-0 size-full bg-white z-10 opacity-50 cursor-default",
             )}
           />
           <p className="text-sm text-gray-500">انتخاب زمان:</p>
@@ -351,7 +351,7 @@ export const DateTimeStage = ({
           <div
             className={cn(
               "flex flex-col lg:flex-row justify-center items-center gap-2 py-3",
-              dateTimePickKind !== DateTimePickKind.Custom && "cursor-default"
+              dateTimePickKind !== DateTimePickKind.Custom && "cursor-default",
             )}
           >
             <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3 z-0">
@@ -382,7 +382,7 @@ export const DateTimeStage = ({
                       setCurrentTab(value);
                       setValue(
                         "shiftId",
-                        doctorShifts[+value as ShiftType].shiftId
+                        doctorShifts[+value as ShiftType].shiftId,
                       );
                     }}
                   />
@@ -395,7 +395,7 @@ export const DateTimeStage = ({
                           type="button"
                           className={cn(
                             "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
-                            t.timeId === timeId && "bg-primary text-gray-50"
+                            t.timeId === timeId && "bg-primary text-gray-50",
                           )}
                           onClick={() => handleTimeClick(t.timeId, t.startTime)}
                         >
@@ -426,11 +426,11 @@ export const DateTimeStage = ({
         />
       )}
 
-      <div className="w-full flex justify-end items-center gap-2.5">
+      <div className="w-full flex justify-center items-center gap-2.5">
         <ButtonUI
           color="primary"
           type="button"
-          className="!py-1"
+          className="!py-1 !w-28"
           onClick={onPrevious}
         >
           برگشت
@@ -439,7 +439,7 @@ export const DateTimeStage = ({
           color="primary"
           type="button"
           disabled={isDisabled}
-          className="!py-1"
+          className="!py-1 !w-28"
           onClick={handleNext}
         >
           بعدی

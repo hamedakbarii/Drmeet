@@ -7,6 +7,7 @@ import { Skeleton } from "@mui/material";
 import { PopoverCol } from "@/common/ui/popoverCol";
 
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
+import { useEffect } from "react";
 
 interface CenterItemProps {
   center: IGetCenterResponse["list"][number];
