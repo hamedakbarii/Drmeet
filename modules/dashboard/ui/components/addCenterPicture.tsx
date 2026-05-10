@@ -73,7 +73,14 @@ export const AddCenterPicture = ({
         <FileUploadUI
           disabled={disabled}
           value={picture}
-          onChange={setPicture}
+          onChange={(image) => {
+            if (Array.isArray(image)) {
+              setPicture(null);
+              return;
+            }
+
+            setPicture(image);
+          }}
           className="text-sm min-h-40"
           fileUploadType={FileUploadType.Profile}
           imageClassName="w-[270px] border border-black h-[130px] rounded-none"
