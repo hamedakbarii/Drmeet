@@ -52,6 +52,10 @@ export const Header = () => {
               مقالات
             </div>
           </Link>
+          <div className="text-center shadow-none relative group text-primary font-semibold text-[15px] py-2 rounded-xl">
+            <span>نسخه: </span>
+            <span>1.01</span>
+          </div>
         </Grid>
       </Grid>
       <Grid className="w-full lg:w-3/5 lg:pl-16 !h-full">
