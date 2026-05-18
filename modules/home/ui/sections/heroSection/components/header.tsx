@@ -52,7 +52,7 @@ export const Header = () => {
               مقالات
             </div>
           </Link>
-          <div className="text-center shadow-none relative group text-primary font-semibold text-[15px] py-2 rounded-xl">
+          <div className="absolute bottom-0 text-center shadow-none group text-gray-500 font-semibold text-[15px] py-2 rounded-xl">
             <span>نسخه: </span>
             <span>1.01</span>
           </div>

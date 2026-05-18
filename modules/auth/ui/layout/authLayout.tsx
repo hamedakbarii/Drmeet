@@ -1,4 +1,4 @@
-import { AppVersion } from "@/common/ui/appVersion";
+// import { AppVersion } from "@/common/ui/appVersion";
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -11,9 +11,9 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
         {children}
       </div>
 
-      <footer className="absolute bottom-0">
+      {/* <footer className="absolute bottom-0">
         <AppVersion />
-      </footer>
+      </footer> */}
     </main>
   );
 };
