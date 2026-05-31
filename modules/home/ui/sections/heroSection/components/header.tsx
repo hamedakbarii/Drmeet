@@ -11,6 +11,8 @@ import SearchInput from "./searchInput";
 import { ICONS } from "@/constants/icons";
 
 export const Header = () => {
+  const version = process.env.NEXT_PUBLIC_APP_VERSION;
+
   return (
     <div className="relative w-full flex flex-1 !flex-col lg:!flex-row justify-between !gap-5 !px-2 2xl:!pl-36 h-[950px]">
       <Grid className="w-full lg:w-1/2 flex flex-1 items-center justify-center">
@@ -54,7 +56,7 @@ export const Header = () => {
           </Link>
           <div className="absolute bottom-0 text-center shadow-none group text-gray-500 font-semibold text-[15px] py-2 rounded-xl">
             <span>نسخه: </span>
-            <span>1.01</span>
+            <span>{version}</span>
           </div>
         </Grid>
       </Grid>
