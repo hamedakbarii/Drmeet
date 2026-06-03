@@ -2204,7 +2204,7 @@ const updateQA = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "Center/CenterQuestionAnwsers/Create",
+      "Center/CenterQuestionAnwsers/update",
       body,
       {
         ...config,

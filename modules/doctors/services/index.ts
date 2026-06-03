@@ -342,7 +342,23 @@ const getParsizTebDoctorAvailableShifts = async (
   }
 };
 
-const getParsizTebDoctorNearestShift = () => {};
+const getParsizTebDoctorNearestShift = async (params: any, config: any) => {
+  try {
+    const res = await customAxios.get<IResBase<string[]>>(
+      "Appointment/GetDoctorFirstShiftTimes",
+      {
+        ...config,
+        params,
+      },
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_DOCTOR_AVAILABLE_SHIFTS", error);
+  }
+};
 
 export {
   getDoctors,

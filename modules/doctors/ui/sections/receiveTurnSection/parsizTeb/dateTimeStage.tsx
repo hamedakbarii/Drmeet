@@ -64,13 +64,16 @@ export const DateTimeStage = ({
   const { isPending: isGetNearestShiftLoading, onSubmit: getNearestShift } =
     useAbortableCall(
       async ({ signal }) => {
-        const data = await getParsizTebDoctorNearestShift();
-        // {
-        //   CenterId: centerId,
-        //   DoctorId: doctorId,
-        //   DepartmentId: departmentId,
-        // },
-        // { signal },
+        const data = await getParsizTebDoctorNearestShift(
+          {
+            CenterId: centerId,
+            DoctorId: doctorId,
+            DepartmentId: departmentId,
+          },
+          {
+            signal,
+          },
+        );
         return data;
       },
       (data) => {
@@ -223,6 +226,10 @@ export const DateTimeStage = ({
 
   const startYear = today.year;
   const endYear = today.year + 2;
+
+  useEffect(() => {
+    console.log("--setNearestShift:", nearestShift);
+  }, [nearestShift]);
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
