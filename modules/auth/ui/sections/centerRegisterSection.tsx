@@ -11,7 +11,7 @@ export const CenterRegisterSection = () => {
         <Image
           loading="eager"
           priority
-          src={"/images/centerRegister.jpg"}
+          src={"/images/doctorRegister2.jpg"}
           alt="login"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           fill
