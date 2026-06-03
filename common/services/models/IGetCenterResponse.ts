@@ -7,6 +7,7 @@ export interface IGetCenterResponse {
 }
 
 type IList = {
+  cityName: string;
   id: number;
   name: string;
   defaultDoctorId: number | null;

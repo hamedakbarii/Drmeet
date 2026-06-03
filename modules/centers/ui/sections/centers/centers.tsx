@@ -23,7 +23,7 @@ export const Centers = ({ centers }: CentersProps) => {
     );
 
   return (
-    <div className="w-full h-[78vh] sm:h-[80vh] overflow-y-auto space-y-2 flex flex-wrap sm:justify-center xl:justify-start gap-5">
+    <div className="w-full h-[78vh] sm:h-[80vh] overflow-y-auto grid grid-cols-5 sm:justify-center gap-5">
       {centers.map((c) => (
         <CenterItem key={c.id} center={c} />
       ))}

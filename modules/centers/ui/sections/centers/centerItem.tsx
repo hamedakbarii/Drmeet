@@ -8,6 +8,7 @@ import { PopoverCol } from "@/common/ui/popoverCol";
 
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
 import { useEffect } from "react";
+import { ICONS } from "@/constants/icons";
 
 interface CenterItemProps {
   center: IGetCenterResponse["list"][number];
@@ -24,9 +25,9 @@ export const CenterItem = ({ center }: CenterItemProps) => {
   return (
     <Link
       href={url}
-      className="border border-gray-200 rounded-lg overflow-hidden w-full h-fit max-w-xs mx-auto sm:mx-0 hover:shadow-md transition-shadow duration-300"
+      className="border group border-gray-200 rounded-lg overflow-hidden w-full h-[300px] max-w-xs mx-auto sm:mx-0 hover:shadow-md transition-shadow duration-300"
     >
-      <div className="relative w-full h-[200px]">
+      <div className="relative w-full h-[200px] opacity-30 group-hover:opacity-100 transition-all duration-300">
         <Image
           fill
           src={
@@ -40,11 +41,16 @@ export const CenterItem = ({ center }: CenterItemProps) => {
         />
       </div>
       <div className="space-y-2 px-3 mt-3 pb-2">
-        <h2 className="text-lg font-semibold">{center.name}</h2>
-        <PopoverCol
-          title={`آدرس: ${center.address || "ثبت نشد"}`}
-          maxLengthValue={40}
-        />{" "}
+        <h2 className="text-sm font-normal">{center.name}</h2>
+
+        <div className="flex gap-2 items-center text-gray-400">
+          <span>{<ICONS.City size={20} />}</span>
+          <PopoverCol
+            title={`${center.cityName || "ثبت نشد"}`}
+            maxLengthValue={40}
+            className="text-xs"
+          />
+        </div>
       </div>
       {/* <hr className="text-gray-300 mt-2" /> */}
 
