@@ -15,6 +15,7 @@ interface IStates {
   title: string;
   actions: {
     add: boolean;
+    edit: boolean;
   };
 }
 
@@ -27,6 +28,7 @@ interface IActions {
   setActions: Dispatch<
     SetStateAction<{
       add: boolean;
+      edit: boolean;
     }>
   >;
 }

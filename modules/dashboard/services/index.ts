@@ -150,6 +150,7 @@ import {
   IUpdateBankAccountRequest,
   IUpdateBankAccountStatus,
 } from "./models/IBankAcountCenter";
+import { IUpdateQABody } from "./models/IUpdateQABody";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -2197,6 +2198,29 @@ const createQA = async (
   }
 };
 
+const updateQA = async (
+  body: IUpdateQABody,
+  config?: AxiosRequestConfig<any>,
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/CenterQuestionAnwsers/Create",
+      body,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      },
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_QA", error);
+  }
+};
+
 const toggleQAStatus = async (
   body: IToggleQAStatusBody,
   config?: AxiosRequestConfig<any>,
@@ -3191,6 +3215,7 @@ export {
   getCenterAppointments,
   getQA,
   createQA,
+  updateQA,
   toggleQAStatus,
   deleteQA,
   toggleCenterStatus,

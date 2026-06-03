@@ -18,6 +18,7 @@ import { AddQA } from "./addQA";
 
 import { ICONS } from "@/constants/icons";
 import { User } from "@/constants/enums";
+import EditQA from "./editQA";
 
 export const Actions = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -33,7 +34,7 @@ export const Actions = () => {
     async (id: number, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (!hasAccess) {
         console.error(message);
@@ -51,7 +52,7 @@ export const Actions = () => {
         },
         {
           signal,
-        }
+        },
       );
       if (!res) return null;
 
@@ -61,7 +62,7 @@ export const Actions = () => {
       if (message) toast.success(message);
 
       await getQAList();
-    }
+    },
   );
 
   const handleRemove = async () => {
@@ -81,7 +82,7 @@ export const Actions = () => {
       onClick: () => {
         if (!workPlace) {
           return toast.custom(
-            "بخش نامشخص! ابتدا از قسمت «تغییر نقش/محل کار» بخش مورد نظر را انتخاب کنید"
+            "بخش نامشخص! ابتدا از قسمت «تغییر نقش/محل کار» بخش مورد نظر را انتخاب کنید",
           );
         }
         setActions((prev) => ({ ...prev, add: true }));
@@ -94,11 +95,31 @@ export const Actions = () => {
         <ICONS.Remove
           className={cn(
             "size-5",
-            selectedQA && !(isLoading || isDeleting) && "text-rose-600 "
+            selectedQA && !(isLoading || isDeleting) && "text-rose-600 ",
           )}
         />
       ),
       onClick: handleRemove,
+      disabled: !selectedQA || isLoading || isDeleting,
+    },
+    {
+      label: "ویرایش",
+      icon: (
+        <ICONS.Edit
+          className={cn(
+            "size-5",
+            selectedQA && !(isLoading || isDeleting) && "text-blue-600 ",
+          )}
+        />
+      ),
+      onClick: () => {
+        if (!workPlace) {
+          return toast.custom(
+            "بخش نامشخص! ابتدا از قسمت «تغییر نقش/محل کار» بخش مورد نظر را انتخاب کنید",
+          );
+        }
+        setActions((prev) => ({ ...prev, edit: true }));
+      },
       disabled: !selectedQA || isLoading || isDeleting,
     },
     {
@@ -107,7 +128,7 @@ export const Actions = () => {
         <ICONS.Refresh
           className={cn(
             "size-5",
-            isLoading || isDeleting ? "animate-spin" : "text-sky-600 "
+            isLoading || isDeleting ? "animate-spin" : "text-sky-600 ",
           )}
         />
       ),
@@ -140,6 +161,19 @@ export const Actions = () => {
             }));
             setSelectedQA(null);
           }}
+        />
+      )}
+
+      {actions.edit && (
+        <EditQA
+          onClose={() => {
+            setActions((prev) => ({
+              ...prev,
+              edit: false,
+            }));
+            setSelectedQA(null);
+          }}
+          selectedQA={selectedQA}
         />
       )}
     </div>

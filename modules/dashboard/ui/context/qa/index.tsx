@@ -22,13 +22,14 @@ const QAProvider = ({ children }: { children: React.ReactNode }) => {
   const [title, setTitle] = useState("");
   const [actions, setActions] = useState({
     add: false,
+    edit: false,
   });
 
   const getQAList = async (reset?: boolean) => {
     try {
       if (!workPlace || !workPlace.centerId)
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)",
         );
 
       setSelectedQA(null);
