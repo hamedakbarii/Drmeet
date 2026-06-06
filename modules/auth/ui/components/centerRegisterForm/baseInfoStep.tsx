@@ -1,13 +1,13 @@
 "use client";
 
 import * as z from "zod";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
 import { FormLabel } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 
-import { getCenterTypes } from "@/common/services";
+// import { getCenterTypes } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
@@ -46,7 +46,7 @@ export const BaseInfoStep = () => {
 
   const loadProvinceOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getProvincesList(params, signal);
 
@@ -58,7 +58,7 @@ export const BaseInfoStep = () => {
     }));
 
     setProvinceOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -66,7 +66,7 @@ export const BaseInfoStep = () => {
 
   const loadCityOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getCitiesList(params, signal);
 
@@ -78,7 +78,7 @@ export const BaseInfoStep = () => {
     }));
 
     setCityOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -86,7 +86,7 @@ export const BaseInfoStep = () => {
 
   const loadCenterTypeOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getCenterTypeList(params, signal);
 
@@ -98,14 +98,14 @@ export const BaseInfoStep = () => {
     }));
 
     setCenterTypeOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
   };
 
   const handleNext = async (
-    e: React.MouseEvent<HTMLButtonElement, MouseEvent>
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   ) => {
     try {
       e.preventDefault();

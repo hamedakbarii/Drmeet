@@ -373,7 +373,7 @@ export const DateTimeStage = ({
         />
       )}
 
-      <div className="w-full flex justify-end items-center gap-2.5 absolute bottom-2 left-2 lg:bottom-0 lg:left-0">
+      <div className="flex gap-2 absolute bottom-0 left-1/2 -translate-x-1/2">
         <ButtonUI
           color="primary"
           type="button"

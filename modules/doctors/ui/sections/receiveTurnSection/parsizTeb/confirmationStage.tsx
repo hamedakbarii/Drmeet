@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 import {
@@ -17,9 +17,9 @@ import { MAX_DESCRIPTION_LENGTH } from "@/constants/schemas";
 import { ISelectListParams } from "@/constants/types";
 import { FromType } from ".";
 import { ICONS } from "@/constants/icons";
-import { MenuItem, Select } from "@mui/material";
-import { getDepartments, IDepartment } from "./service";
-import { useParams } from "next/navigation";
+// import { MenuItem, Select } from "@mui/material";
+// import { getDepartments, IDepartment } from "./service";
+// import { useParams } from "next/navigation";
 
 interface ConfirmationStageProps {
   onPrevious: () => void;
@@ -78,7 +78,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   }, []);
 
   // TODO: Get the user Wallet Balance
-  const walletBalance = 1_524_340;
+  // const walletBalance = 1_524_340;
   const bankId = watch("bankId");
   const servicePrice = watch("tariff.price");
   const payAble = watch("tariff.payAble");
@@ -240,7 +240,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         </p>
       </div>
 
-      <div className="absolute bottom-0 left-1/2 flex items-center gap-2.5">
+      <div className="flex gap-2 absolute bottom-0 left-1/2 -translate-x-1/2">
         <ButtonUI
           type="button"
           className="!py-1 !w-28"

@@ -299,7 +299,7 @@ export const CenterStage = ({
 
       <ButtonUI
         disabled={isDisabled}
-        className="!py-1 !absolute !bottom-0 !left-1/2 !w-28"
+        className="!py-1 !absolute !bottom-0 !left-1/2 !w-28 !-translate-x-1/2"
         color="primary"
         onClick={handleNext}
       >

@@ -141,9 +141,9 @@ export const ParsizTebReceiveTurn = ({
 
       const { response, payAble } = result;
 
-      if (!response) return;
+      console.log("--response:", response);
 
-      const { returnUrl } = response;
+      if (!response) return;
 
       onComplete();
 
@@ -155,7 +155,7 @@ export const ParsizTebReceiveTurn = ({
         cancelLabel: "خیر",
         canRollBack: true,
       })
-        .then(() => router.replace(returnUrl))
+        .then(() => router.replace(response[0]))
         .catch(() => router.replace(callBackUrl));
     },
     (error) =>
