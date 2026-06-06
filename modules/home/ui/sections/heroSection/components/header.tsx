@@ -16,7 +16,7 @@ export const Header = () => {
   return (
     <div className="relative w-full flex flex-1 !flex-col lg:!flex-row justify-between !gap-5 !px-2 2xl:!pl-36 h-[950px]">
       <Grid className="w-full lg:w-1/2 flex flex-1 items-center justify-center">
-        <Grid className="flex flex-col items-center justify-center gap-2">
+        <Grid className="flex flex-col items-center justify-center gap-2 mt-10 sm:mt-0">
           <Image
             loading="eager"
             priority
