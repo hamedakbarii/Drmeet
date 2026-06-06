@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 import { AccessControl } from "@/lib/accessControl";
-import { localStorageUtils } from "@/lib/utils/storage";
+// import { localStorageUtils } from "@/lib/utils/storage";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { createReserveTime } from "@/modules/doctors/services";
 
@@ -65,6 +65,8 @@ export const DrMeetReceiveTurn = ({
   const router = useRouter();
   const confirm = useConfirm();
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const form = useForm<FromType>({
     defaultValues: defaultValues,
     resolver: zodResolver(DrMeetReceiveTurnSchema),
@@ -102,9 +104,10 @@ export const DrMeetReceiveTurn = ({
 
   const { onSubmit } = useAbortableCall(
     async (values: FromType, { signal }) => {
+      setIsLoading(true);
       const { hasAccess, message } = AccessControl(
         [User.Patient],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (!hasAccess) {
         console.error(message);
@@ -127,10 +130,11 @@ export const DrMeetReceiveTurn = ({
           bankId: values.bankId,
           redirectUrl: window.location.origin + callBackUrl,
         },
-        { signal }
+        { signal },
       );
       if (!res) return;
 
+      setIsLoading(false);
       return { response: res.data, payAble: values.tariff.payAble };
     },
     async (result) => {
@@ -146,7 +150,7 @@ export const DrMeetReceiveTurn = ({
 
       await confirm({
         description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
-          "fa-IR"
+          "fa-IR",
         )} باید پرداخت شود. ادامه میدهید؟`,
         submitLabel: "بله",
         cancelLabel: "خیر",
@@ -158,8 +162,8 @@ export const DrMeetReceiveTurn = ({
     (error) =>
       console.log(
         "ERROR_IN_CREATING_DOCTOR_RESERVE_TIME_BASED_ON_DRMEET",
-        error
-      )
+        error,
+      ),
   );
 
   useEffect(() => {

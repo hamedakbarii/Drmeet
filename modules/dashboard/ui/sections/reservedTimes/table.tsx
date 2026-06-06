@@ -80,7 +80,7 @@ export const Table = () => {
     await confirm({
       description: `برای پرداخت مبلغ ${appointment.price.toLocaleString(
         "fa-IR",
-      )} ريال به درگاه پرداخت هدایت میشوید. ادامه میدهید؟`,
+      )} ريال به درگاه پرداخت هدایت میشوید. ادامه می دهید؟`,
       submitLabel: "بله",
       cancelLabel: "خیر",
       canRollBack: true,

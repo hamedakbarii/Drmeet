@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
@@ -20,6 +20,7 @@ import { ConfirmationStage } from "./confirmationStage";
 import { DoctorServiceType, ReceiveTurnStage, User } from "@/constants/enums";
 import { ParsizTebReceiveTurnSchema } from "@/constants/schemas";
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
+import { Box, CircularProgress } from "@mui/material";
 
 interface ParsizTebReceiveTurnProps {
   preservedCenterId: number;
@@ -65,6 +66,8 @@ export const ParsizTebReceiveTurn = ({
   const router = useRouter();
   const confirm = useConfirm();
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const form = useForm<FromType>({
     defaultValues,
     resolver: zodResolver(ParsizTebReceiveTurnSchema),
@@ -105,6 +108,9 @@ export const ParsizTebReceiveTurn = ({
 
   const { onSubmit } = useAbortableCall(
     async (values: FromType, { signal }) => {
+      setIsLoading(true);
+      console.log("loading", isLoading);
+
       const { hasAccess, message } = AccessControl(
         [User.Patient],
         userInfo?.userRoles,
@@ -133,6 +139,8 @@ export const ParsizTebReceiveTurn = ({
         { signal },
       );
       if (!res) return null;
+      setIsLoading(false);
+      console.log("loading", isLoading);
 
       return { response: res.data, payAble: values.tariff.payAble };
     },
@@ -148,9 +156,9 @@ export const ParsizTebReceiveTurn = ({
       onComplete();
 
       await confirm({
-        description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
+        description: ` برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
           "fa-IR",
-        )} باید پرداخت شود. ادامه میدهید؟`,
+        )} ريال به درگاه پرداخت هدایت میشوید. ادامه می دهید؟`,
         submitLabel: "بله",
         cancelLabel: "خیر",
         canRollBack: true,
@@ -170,10 +178,52 @@ export const ParsizTebReceiveTurn = ({
   }, [preservedCenterId]);
 
   return (
-    <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="h-full">
-        {renderStep()}
-      </form>
-    </FormProvider>
+    <>
+      <FormProvider {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="h-full">
+          {renderStep()}
+        </form>
+      </FormProvider>
+
+      {isLoading && (
+        <Box
+          sx={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: "rgba(0, 0, 0, 0.75)", // بک‌گراند تیره‌تر
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            backdropFilter: "blur(4px)", // افکت بلور برای پررنگ‌تر شدن
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 2,
+              backgroundColor: "white", // پس‌زمینه سفید برای اسپینر
+              padding: 3,
+              borderRadius: 2,
+              boxShadow: 3,
+            }}
+          >
+            <CircularProgress size={60} thickness={4} />
+            <Box
+              component="span"
+              sx={{ color: "text.primary", fontWeight: "bold" }}
+            >
+              در حال ثبت نوبت...
+            </Box>
+          </Box>
+        </Box>
+      )}
+    </>
   );
 };
