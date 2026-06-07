@@ -23,6 +23,8 @@ const BASE_URL =
 export const CenterInfo = ({ centerData }: CenterInfoProps) => {
   const { center, servicesAvailable } = centerData;
 
+  console.log("--center:", center);
+
   const centerInfos = [
     {
       label: "نام مرکز",

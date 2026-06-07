@@ -193,12 +193,12 @@ export const ParsizTebReceiveTurn = ({
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: "rgba(0, 0, 0, 0.75)", // بک‌گراند تیره‌تر
+            backgroundColor: "rgba(0, 0, 0, 0.75)", 
             zIndex: 9999,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            backdropFilter: "blur(4px)", // افکت بلور برای پررنگ‌تر شدن
+            backdropFilter: "blur(4px)",
           }}
         >
           <Box
@@ -208,7 +208,7 @@ export const ParsizTebReceiveTurn = ({
               alignItems: "center",
               justifyContent: "center",
               gap: 2,
-              backgroundColor: "white", // پس‌زمینه سفید برای اسپینر
+              backgroundColor: "white", 
               padding: 3,
               borderRadius: 2,
               boxShadow: 3,
