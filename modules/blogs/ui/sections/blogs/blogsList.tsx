@@ -45,6 +45,10 @@ export const BlogsList = () => {
     allSearchParams?.pageSize,
   ]);
 
+  useEffect(() => {
+    console.log("--blogs:", blogs);
+  }, [blogs]);
+
   if (isLoading)
     return (
       <div className="relative">

@@ -73,7 +73,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
         !userInfo.userRoles.includes(User.Center)
       )
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)",
         );
 
       let message: string | null = null;
@@ -85,7 +85,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
             centerId,
             contractedBasicInsurancesId: selectedBaseInsurances,
           },
-          { signal }
+          { signal },
         );
         if (!res) return;
 
@@ -97,7 +97,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
             centerId,
             contractedSupplementalInsurancesId: selectedSupplementInsurances,
           },
-          { signal }
+          { signal },
         );
         if (!res) return;
 
@@ -112,7 +112,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
       getCenterInsuranceList();
       handleClose();
     },
-    (error) => console.log(error)
+    (error) => console.log(error),
   );
 
   return (
@@ -159,7 +159,7 @@ export const AddInsurance = ({ onClose }: AddInsurance) => {
               )}
             </ButtonUI>
           </div>
-          <div className="h-11/12">
+          <div className="h-[500px]">
             <AdminTable
               haveSelect
               selectedBaseInsurances={selectedBaseInsurances}
