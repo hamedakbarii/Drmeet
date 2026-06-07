@@ -11,7 +11,7 @@ interface CenterServicesProps {
   services: string[];
 }
 
-const MAX_DISPLAY_SERVICES = 5;
+const MAX_DISPLAY_SERVICES = 15;
 const MAX_SERVICES_CHARACTERS = 20;
 
 export const Services = ({ services }: CenterServicesProps) => {

@@ -71,7 +71,7 @@ export const AddQA = ({ onClose }: AddQAProps) => {
     async (values: z.infer<typeof AddQASchema>) => {
       if (!workPlace || !workPlace.centerId) {
         console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)",
         );
         return null;
       }
@@ -93,12 +93,17 @@ export const AddQA = ({ onClose }: AddQAProps) => {
 
       await getQAList();
       handleClose();
-    }
+    },
   );
 
   return (
-    <DialogUI open title="افزودن سوال" onClose={handleClose} maxWidth="sm">
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <DialogUI
+      open
+      title="افزودن سوال"
+      onClose={handleClose}
+      maxWidth="lg"
+    >
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 h-[300px]">
         <div className="!space-y-3 max-h-56 overflow-y-auto">
           <TooltipUI title="افزودن فیلد">
             <ButtonUI
@@ -163,7 +168,7 @@ export const AddQA = ({ onClose }: AddQAProps) => {
           ))}
         </div>
 
-        <div className="flex flex-1 justify-center items-center gap-2 mt-7">
+        <div className="absolute bottom-0 left-1/2 -translate-1/2">
           <SubmitButtons
             loading={isPending}
             disabled={isPending}
