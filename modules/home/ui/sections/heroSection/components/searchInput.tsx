@@ -14,6 +14,8 @@ import { SearchResultModal } from "./searchResultModal";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 enum ActionKind {
   CategoryType = "CategoryType",
@@ -81,9 +83,11 @@ const SearchInput = () => {
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
+  const router = useRouter();
+
   const loadCenterOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getCenterSelectList(params, {
       signal,
@@ -98,7 +102,7 @@ const SearchInput = () => {
     }));
 
     setCenterOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -106,7 +110,7 @@ const SearchInput = () => {
 
   const loadProvinceOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getProvincesList(params, signal);
 
@@ -118,7 +122,7 @@ const SearchInput = () => {
     }));
 
     setProvinceOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -126,7 +130,7 @@ const SearchInput = () => {
 
   const loadCityOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getCitiesList(params, signal);
 
@@ -138,7 +142,7 @@ const SearchInput = () => {
     }));
 
     setCityOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -172,15 +176,19 @@ const SearchInput = () => {
             selectOption={centerOptions}
             value={
               centerOptions.find(
-                (p) => p.value.toString() === state.inputValue
+                (p) => p.value.toString() === state.inputValue,
               ) ?? null
             }
-            onChange={(o) =>
+            onChange={(o) => {
+              if (o) {
+                router.push(`/centers/${o.value}`);
+              }
+
               dispatchFunc({
                 type: ActionKind.InputValue,
                 payload: o ? o.value.toString() : "",
-              })
-            }
+              });
+            }}
             className="!w-full !rounded-md !pr-[130px] !m-0 !p-0 !text-base !font-medium !bg-white !border-2 !border-gray-200 !text-gray-100 focus:!outline-none placeholder:!text-base"
             onLoadMore={loadCenterOptions}
           />
@@ -194,7 +202,7 @@ const SearchInput = () => {
             selectOption={provinceOptions}
             value={
               provinceOptions.find(
-                (p) => p.value.toString() === state.inputValue
+                (p) => p.value.toString() === state.inputValue,
               ) ?? null
             }
             onChange={(o) =>
@@ -215,7 +223,7 @@ const SearchInput = () => {
             selectOption={cityOptions}
             value={
               cityOptions.find(
-                (p) => p.value.toString() === state.inputValue
+                (p) => p.value.toString() === state.inputValue,
               ) ?? null
             }
             onChange={(o) =>
