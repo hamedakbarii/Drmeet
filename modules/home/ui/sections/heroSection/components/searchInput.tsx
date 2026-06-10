@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useReducer, useState } from "react";
 import { MenuItem, Select } from "@mui/material";
 
-import { getCenterSelectList } from "@/common/services";
 import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 import useDebounce from "@/hooks/useDebounce";
 
@@ -71,7 +70,7 @@ const disptachFunction = (state: InitialState, action: ActionType) => {
 
 const SearchInput = () => {
   const data = useAppLocalStorageStore((s) => s.data);
-  const { getProvincesList, getExpertisesData, getCitiesList } =
+  const { getCenterList, getProvincesList, getExpertisesData, getCitiesList } =
     useStoreStaticData();
   const [centerOptions, setCenterOptions] = useState<
     ICustomAutoCompleteOptions<string, number, never, string | null>[]
@@ -89,9 +88,7 @@ const SearchInput = () => {
     params: ISelectListParams,
     signal?: AbortSignal,
   ) => {
-    const data = await getCenterSelectList(params, {
-      signal,
-    });
+    const data = await getCenterList(params, signal);
 
     if (!data) return;
 
