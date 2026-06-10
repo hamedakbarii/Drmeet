@@ -72,7 +72,7 @@ export const AddComment = <T extends z.ZodTypeAny>({
       reset();
       handleClose?.();
     },
-    (error) => console.log("ERROR_IN_SUBMITTING_COMMENT", error)
+    (error) => console.log("ERROR_IN_SUBMITTING_COMMENT", error),
   );
 
   // TODO: Remove any and put actual type
@@ -101,13 +101,17 @@ export const AddComment = <T extends z.ZodTypeAny>({
               )}
             />
           </div>
-          <div className="space-y-1 w-2/6 flex flex-col items-center">
+          <div className="space-y-1 w-2/6 flex flex-col items-center justify-center">
             <FormLabel>میزان رضایت</FormLabel>
             <Controller
               name={"score" as any}
               control={control}
               render={({ field }) => (
-                <Stars {...field} disabled={isPending} className="space-x-3" />
+                <Stars
+                  {...field}
+                  disabled={isPending}
+                  className="flex justify-center items-center gap-1"
+                />
               )}
             />
             <ErrorMessage

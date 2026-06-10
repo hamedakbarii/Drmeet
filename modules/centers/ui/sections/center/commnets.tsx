@@ -23,7 +23,7 @@ export const Commnets = ({
   headerSubtitle,
 }: CommnetsProps) => {
   const [comments, setComments] = useState<IGetCenterCommentsResponse | null>(
-    null
+    null,
   );
   const [ref, inView] = useInView<HTMLDivElement>({
     threshold: 0.1,
@@ -65,9 +65,11 @@ export const Commnets = ({
 
       <div className="space-y-4">
         <p className="font-semibold text-slate-700">نظرات</p>
-        {comments?.list.map((c, index) => (
-          <CommentItem item={c} key={index} />
-        ))}
+        {comments?.list && comments.list.length > 0 ? (
+          comments.list.map((c, index) => <CommentItem item={c} key={index} />)
+        ) : (
+          <span className="text-gray-500 text-sm">- نظری ثبت نشده است!</span>
+        )}
 
         <IPaginationUI
           className="relative"
