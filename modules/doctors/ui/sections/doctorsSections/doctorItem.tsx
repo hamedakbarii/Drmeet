@@ -30,6 +30,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
   const url = doctor.defaultCenterId
     ? `/doctors/${doctor.id}?centerId=${doctor.defaultCenterId}`
     : `/doctors/${doctor.id}`;
+
   return (
     <div className="border border-gray-200 rounded-xl py-3">
       {/* DoctorInfo */}
@@ -65,8 +66,8 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
               {doctor.fullName}
             </Link>
             <h2 className="text-gray-400">
-              {doctor.expertise} ({doctor.experienceYears.toLocaleString("fa")}{" "}
-              سال تجربه)
+              {doctor.expertiseName} (
+              {doctor.experienceYears.toLocaleString("fa")} سال تجربه)
             </h2>
             {/* <h4 className="text-sm text-gray-400 !space-x-1">
               <ICONS.ThumbsUp className="size-4 inline" />
@@ -82,7 +83,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
                     {ToShamsiDate(doctor.appointment.nextAvailableAppointment)}
                   </span>
                   {isToday(
-                    new Date(doctor.appointment.nextAvailableAppointment)
+                    new Date(doctor.appointment.nextAvailableAppointment),
                   ) ? (
                     <span className="inline-block text-green-500 mr-1">
                       ( نوبت امروز )

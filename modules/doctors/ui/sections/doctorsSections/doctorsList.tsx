@@ -52,11 +52,13 @@ const DoctorsList = ({ searchParams }: DoctorsListProps) => {
           Score: score ? +score : undefined,
           ServiceId: serviceId ? +serviceId : undefined,
           WorkDays: workDays ? workDays.split(",").map((d) => +d) : undefined,
-          OrderByType: orderByType ? (+orderByType as OrderByType) : OrderByType.Random,
+          OrderByType: orderByType
+            ? (+orderByType as OrderByType)
+            : OrderByType.Random,
           PageNumber: page ? +page : 1,
           PageSize: pageSize ? +pageSize : 10,
         },
-        { signal }
+        { signal },
       );
       if (!data) return null;
 
@@ -64,12 +66,16 @@ const DoctorsList = ({ searchParams }: DoctorsListProps) => {
     },
     (result) => {
       setDoctors(result);
-    }
+    },
   );
 
   useEffect(() => {
     getDoctorsData();
   }, [searchParams]);
+
+  useEffect(() => {
+    console.log("doctors", doctors);
+  }, [doctors]);
 
   if (isPending) return <DoctorsListSkeleton />;
 

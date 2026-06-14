@@ -71,7 +71,7 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
   ];
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-10">
       {/* Top Section */}
       <div className="bg-gray-100 rounded-xl p-2">
         <div className="flex flex-col md:flex-row  items-center md:items-start justify-between sm:justify-start sm:px-0 gap-2 sm:gap-5 px-10">
@@ -110,7 +110,7 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
       </div>
 
       {/* Bottom Section */}
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-10">
         <div className="space-y-2 border border-gray-200 p-6 rounded-lg">
           <h2 className="text-lg text-slate-700 font-semibold text-center">
             خدمات قابل ارائه
