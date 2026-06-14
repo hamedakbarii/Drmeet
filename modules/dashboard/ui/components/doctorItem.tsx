@@ -44,14 +44,14 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
             maxLengthValue={25}
           />
           <PopoverCol
-            title={doctor.expertise || "ثبت نشده"}
+            title={doctor.expertiseName || "ثبت نشده"}
             className="text-sm text-gray-400"
             maxLengthValue={20}
           />
           <div className="flex items-center gap-0.5">
             <ICONS.Location className="size-4" />
             <PopoverCol
-              title={doctor.address.addressLine || "ثبت نشده"}
+              title={doctor.address.province || "ثبت نشده"}
               className="text-xs text-gray-500"
               maxLengthValue={20}
             />

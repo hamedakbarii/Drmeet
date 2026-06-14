@@ -24,7 +24,7 @@ export const SliderItem = ({ currentItem,activeIndex }: SliderItemProps) => {
 
       <div className="space-y-1 absolute bottom-10">
         <p className="text-gray-50 text-xl font-bold">{currentItem.author}</p>
-        <p className="text-gray-50 text-sm font-bold">{currentItem.role}</p>
+        <p className="text-gray-200 text-sm font-bold">{currentItem.role}</p>
       </div>
 
       <ICONS.Quote className="size-16 sm:size-28 absolute bottom-3 left-10 rotate-180 fill-white text-white opacity-40" />

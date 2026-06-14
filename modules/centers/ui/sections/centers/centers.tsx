@@ -10,7 +10,7 @@ interface CentersProps {
 }
 
 export const Centers = ({ centers }: CentersProps) => {
-  console.log("--centers:", centers);
+  // console.log("--centers:", centers);
 
   if (!centers) return;
 

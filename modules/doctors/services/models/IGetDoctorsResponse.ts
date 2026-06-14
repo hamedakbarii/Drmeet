@@ -10,7 +10,7 @@ type IList = {
   id: number;
   fullName: string;
   picture?: string;
-  expertise: string;
+  expertiseName: string;
   experienceYears: number;
   defaultCenterId: number | null;
   score: {

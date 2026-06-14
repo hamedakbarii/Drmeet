@@ -41,7 +41,7 @@ export const CenterItem = ({ center }: CenterItemProps) => {
         />
       </div>
       <div className="space-y-2 px-3 mt-3 pb-2">
-        <h2 className="text-sm font-normal">{center.name}</h2>
+        <h2 className="text-[16px] font-normal">{center.name}</h2>
 
         <div className="flex gap-2 items-center text-gray-400">
           <span>{<ICONS.City size={20} />}</span>
