@@ -23,46 +23,7 @@ const BASE_URL =
 export const CenterInfo = ({ centerData }: CenterInfoProps) => {
   const { center, servicesAvailable } = centerData;
 
-  console.log("--center:", center);
-
   const centerInfos = [
-    {
-      label: "نام مرکز",
-      value: center.name,
-      icon: ICONS.IdCard,
-    },
-    {
-      label: "مدیر مرکز",
-      value: center.adminName || center.adminDisplayName,
-      icon: ICONS.Admin,
-    },
-    {
-      label: "استان",
-      value: center.provinceName,
-      icon: ICONS.Province,
-    },
-    {
-      label: "شهر",
-      value: center.cityName,
-      icon: ICONS.City,
-    },
-    {
-      label: "منطقه",
-      value: center.region,
-      icon: ICONS.Compass,
-    },
-    {
-      label: "تاریخ تاسیس",
-      value: center.dateOfEstablishment
-        ? ToShamsiDate(center.dateOfEstablishment)
-        : "نامشخص",
-      icon: ICONS.Shifts,
-    },
-    {
-      label: "نشانی",
-      value: center.address || "ثبت نشده",
-      icon: ICONS.Location,
-    },
     {
       label: "توضیحات",
       value: center.description || "ثبت نشده",
@@ -74,39 +35,18 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
     <div className="flex flex-col gap-10">
       {/* Top Section */}
       <div className="bg-gray-100 rounded-xl p-2">
-        <div className="flex flex-col md:flex-row  items-center md:items-start justify-between sm:justify-start sm:px-0 gap-2 sm:gap-5 px-10">
-          <div className="!space-y-2 w-fit">
-            <div className="relative size-20 rounded-full overflow-hidden">
-              <Image
-                fill
-                src={
-                  center.mainPicture
-                    ? BASE_URL + center.mainPicture
-                    : "/images/noProfile.png"
-                }
-                alt="doctor-img"
-                unoptimized
-              />
+        {centerInfos.map(({ value }, index) => (
+          <div key={index}>
+            <div className="w-full flex gap-10 justify-center items-center flex-col">
+              <h3 className="md:inline-block w-fit text-[17px] font-semibold">
+                توضیحات
+              </h3>
+              <p className="text-justify w-[85%] font-normal text-xs">
+                {value}
+              </p>
             </div>
           </div>
-          <div className="flex flex-col gap-2 items-center justify-center md:items-start md:justify-start">
-            <p className="w-fit text-gray-50 text-sm bg-[#0095de] rounded-full px-3 py-1.5">
-              {center.name}
-            </p>
-            <p className="text-gray-500">{center.email}</p>
-          </div>
-        </div>
-
-        <div className="!space-y-1">
-          {centerInfos.map(({ label, value, icon: Icon }, index) => (
-            <div key={index}>
-              <span className="w-fit flex flex-row items-start gap-2">
-                <Icon className="md:inline-block size-6 text-center mx-auto" />
-                <p className="md:inline-block w-fit text-[17px]">{`${label} : ${value}`}</p>
-              </span>
-            </div>
-          ))}
-        </div>
+        ))}
       </div>
 
       {/* Bottom Section */}

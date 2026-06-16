@@ -45,9 +45,9 @@ export const BlogsList = () => {
     allSearchParams?.pageSize,
   ]);
 
-  useEffect(() => {
-    console.log("--blogs:", blogs);
-  }, [blogs]);
+  // useEffect(() => {
+  //   console.log("--blogs:", blogs);
+  // }, [blogs]);
 
   if (isLoading)
     return (
