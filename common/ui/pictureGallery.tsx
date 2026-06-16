@@ -113,7 +113,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
             type="button"
             className={cn(
               "p-2 rounded-md bg-gray-200 hover:bg-gray-50 border border-gray-200 transition-colors duration-300 cursor-pointer",
-              option.value === selectedFilter?.value && "bg-gray-50 shadow-xl"
+              option.value === selectedFilter?.value && "bg-gray-50 shadow-xl",
             )}
             onClick={() => handleFilterClick(option)}
           >
@@ -127,7 +127,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
         rtl
         keyBoardControl
         swipeable
-        className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full"
+        className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full !mr-[220px] mt-20"
       >
         {(filteredPictures ?? pictures).map((p, index) => (
           <button

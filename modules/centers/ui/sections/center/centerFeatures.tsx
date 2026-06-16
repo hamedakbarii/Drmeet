@@ -101,7 +101,7 @@ export const CenterFeatures = ({
         </div>
       </div>
 
-      {/* <Suspense
+      <Suspense
         fallback={
           <div className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-50">
             <ICONS.Loader className="size-5 animate-spin text-gray-500" />
@@ -114,7 +114,7 @@ export const CenterFeatures = ({
           selectedDoctorId={doctorId}
           centerDoctorOptions={generateCenterDoctorOptions()}
         />
-      </Suspense> */}
+      </Suspense>
 
       <div className="rounded-xl p-3 bg-gray-100 text-center space-y-2">
         <p className="text-lg text-gray-500">آدرس</p>

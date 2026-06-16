@@ -42,7 +42,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
         {
           skipNull: true,
           skipEmptyString: true,
-        }
+        },
       );
       router.replace(url, { scroll: false });
     });
@@ -58,17 +58,17 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
             type="button"
             disabled={isPending}
             className={cn(
-              "cursor-pointer border border-gray-200 rounded-lg min-w-[100px] px-4 py-2 flex items-center gap-2 hover:bg-gray-100 transition-colors duration-300 hover:shadow-md disabled:cursor-not-allowed",
+              "cursor-pointer border border-gray-200 rounded-lg min-w-[190px] px-2 py-1 flex items-center gap-2 hover:bg-gray-100 transition-colors duration-300 hover:shadow-md disabled:cursor-not-allowed",
               selectedDoctorId === d.id.toString() &&
                 "bg-primary border-0 text-white hover:bg-primary hover:shadow-none",
               isPending && "opacity-50",
               isPending &&
                 selectedDoctorId !== d.id.toString() &&
-                "bg-transparent"
+                "bg-transparent",
             )}
             onClick={() => handleClick(d.id.toString())}
           >
-            <div className="size-10 relative overflow-hidden rounded-full">
+            <div className="size-8 relative overflow-hidden rounded-full">
               <Image
                 src={d.picture ? BASE_URL + d.picture : "/images/noProfile.png"}
                 alt="doctorProfile"
@@ -79,7 +79,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
             <p
               className={cn(
                 "text-sm text-center",
-                selectedDoctorId === d.id.toString() && "text-gray-50"
+                selectedDoctorId === d.id.toString() && "text-gray-50",
               )}
             >
               {d.fullName}
@@ -102,7 +102,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
           className={cn(
             "absolute -bottom-1 w-full flex justify-center bg-white/10 backdrop-blur-xs py-1 rounded border border-white/20 shadow-inner",
             showMore &&
-              "relative bottom-0 col-span-2 md:col-span-3 lg:col-span-4 xl:col-span-5  border-0 shadow-none"
+              "relative bottom-0 col-span-2 md:col-span-3 lg:col-span-4 xl:col-span-5  border-0 shadow-none",
           )}
         >
           <ButtonUI

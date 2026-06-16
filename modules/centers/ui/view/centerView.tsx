@@ -23,6 +23,7 @@ import { MapUI } from "@/common/ui/map";
 import { PictureTypesLabel } from "@/constants/enums";
 import { PictureGallery } from "@/common/ui/pictureGallery";
 import { CenterQA } from "../sections/center/centerQA";
+import Link from "next/link";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -48,16 +49,10 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      {/* Hero Section with Slider */}
+      {/* Hero Section*/}
       <section className="relative">
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
-        <div className="h-[600px] md:h-[700px]">
-          <CenterSliderSection
-            name={centerData.center.name}
-            mainPicture={centerData.center.mainPicture}
-            sliders={centerData.centerSliders}
-          />
-        </div>
+        <div className="h-[300px]"></div>
 
         {/* Overlay Content */}
         <div className="absolute bottom-0 left-0 right-0 z-20 p-6 md:p-12 text-white">
@@ -94,7 +89,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       {/* Quick Stats */}
       <section className="container mx-auto px-4 -mt-8 relative z-30">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl shadow-xl p-6 text-center hover:shadow-2xl transition-shadow">
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center">
             <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
               <Users className="text-blue-600" size={24} />
             </div>
@@ -103,7 +98,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </p>
             <p className="text-sm text-slate-500">پزشکان متخصص</p>
           </div>
-          <div className="bg-white rounded-2xl shadow-xl p-6 text-center hover:shadow-2xl transition-shadow">
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center">
             <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
               <Award className="text-green-600" size={24} />
             </div>
@@ -112,7 +107,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </p>
             <p className="text-sm text-slate-500">بیمه‌های پایه</p>
           </div>
-          <div className="bg-white rounded-2xl shadow-xl p-6 text-center hover:shadow-2xl transition-shadow">
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center">
             <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
               <Shield className="text-purple-600" size={24} />
             </div>
@@ -121,7 +116,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </p>
             <p className="text-sm text-slate-500">بیمه‌های تکمیلی</p>
           </div>
-          <div className="bg-white rounded-2xl shadow-xl p-6 text-center hover:shadow-2xl transition-shadow">
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center">
             <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
               <Calendar className="text-orange-600" size={24} />
             </div>
@@ -133,24 +128,37 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </div>
       </section>
 
-      {/* Description */}
+      {/* slider */}
       <section className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-              درباره مرکز
-            </h2>
-          </div>
-          <div className="bg-white rounded-3xl shadow-lg p-8 md:p-10 border border-slate-100">
-            <p className="text-slate-600 leading-relaxed text-base md:text-lg">
-              {center.description || "توضیحاتی برای این مرکز ثبت نشده است."}
-            </p>
+        <CenterSliderSection
+          name={centerData.center.name}
+          mainPicture={centerData.center.mainPicture}
+          sliders={centerData.centerSliders}
+        />
+      </section>
+
+      {/* About  */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="flex items-center">
+          <img src="/images/about.png" alt="about" width={500} />
+
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+                درباره مرکز
+              </h2>
+            </div>
+            <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-100">
+              <p className="text-slate-600 leading-relaxed text-base md:text-lg">
+                {center.description || "توضیحاتی برای این مرکز ثبت نشده است."}
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Doctors Section */}
+      {/* Doctors */}
       <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
@@ -161,7 +169,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-3xl shadow-lg p-6 border border-slate-100">
+            <div className="bg-white rounded-3xl p-6 border border-slate-100 h-full w-full">
               {centerData.centerDoctors.length > 0 ? (
                 <DoctorCard doctors={centerData.centerDoctors} />
               ) : (
@@ -176,7 +184,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
 
           <div className="lg:col-span-1">
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl shadow-lg p-6 border border-blue-100 sticky top-24">
+            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-6 border border-blue-100 sticky top-24">
               <Suspense
                 fallback={
                   <div className="flex items-center justify-center gap-2 py-8">
@@ -202,7 +210,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       <section className="container mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Departments */}
-          <div className="bg-white rounded-3xl shadow-lg p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-[300px]">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
                 <Stethoscope className="text-blue-600" size={22} />
@@ -222,7 +230,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
 
           {/* Basic Insurances */}
-          <div className="bg-white rounded-3xl shadow-lg p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-[300px]">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
                 <Shield className="text-green-600" size={22} />
@@ -255,7 +263,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
 
           {/* Supplemental Insurances */}
-          <div className="bg-white rounded-3xl shadow-lg p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-[300px]">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
                 <Award className="text-purple-600" size={22} />
@@ -297,7 +305,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             گالری تصاویر
           </h2>
         </div>
-        <div className="bg-white rounded-3xl shadow-lg p-6 border border-slate-100">
+        <div className="bg-white rounded-3xl p-6 border border-slate-100">
           <PictureGallery
             pictures={centerData.picture.map((p) => ({
               picture: p.picture,
@@ -309,39 +317,78 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* Q&A */}
       <section className="container mx-auto px-4 py-16">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-            سوالات متداول
-          </h2>
-        </div>
-        <div className="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-slate-100">
-          <CenterQA centerId={center.id} />
+        <div className="flex justify-around items-center">
+          <div className="w-[800px]">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+                سوالات متداول
+              </h2>
+            </div>
+            <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-100">
+              <CenterQA centerId={center.id} />
+            </div>
+          </div>
+
+          <img src="/images/2121.png" alt="Q&A" width={500} />
         </div>
       </section>
 
       {/* Location */}
       <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-            موقعیت مکانی
-          </h2>
-        </div>
-        <div className="bg-white rounded-3xl shadow-lg overflow-hidden border border-slate-100">
-          <div className="h-[400px]">
-            {centerData.center.location ? (
-              <MapUI
-                coordination={{
-                  lat: centerData.center.location.latitude || 1,
-                  lng: centerData.center.location.longitude || 2,
-                }}
-              />
-            ) : (
-              <div className="flex items-center justify-center h-full bg-slate-100">
-                <p className="text-slate-500">موقعیت مکانی ثبت نشده</p>
+        <div className="flex items-center justify-around">
+          <img src="/images/location.png" alt="location" width={500} />
+
+          <div>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+                موقعیت مکانی
+              </h2>
+            </div>
+
+            <div className="bg-white rounded-3xl overflow-hidden border border-slate-100">
+              <div className="h-[400px]">
+                {centerData.center.location?.latitude &&
+                centerData.center.location?.longitude &&
+                centerData.center.location.latitude !== 0 &&
+                centerData.center.location.longitude !== 0 ? (
+                  <MapUI
+                    coordination={{
+                      lat: centerData.center.location.latitude,
+                      lng: centerData.center.location.longitude,
+                    }}
+                  />
+                ) : (
+                  <div className="flex items-center justify-center h-full bg-gradient-to-br from-blue-50 to-indigo-50 flex-col gap-4 p-8">
+                    <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center">
+                      <MapPin size={48} className="text-blue-400" />
+                    </div>
+                    <p className="text-lg font-medium text-slate-600">
+                      موقعیت مکانی ثبت نشده
+                    </p>
+                    {centerData.center.address && (
+                      <>
+                        <p className="text-sm text-slate-400 text-center max-w-md">
+                          {centerData.center.address}
+                        </p>
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                            centerData.center.address,
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/30"
+                        >
+                          <MapPin size={18} />
+                          مشاهده در نقشه
+                        </a>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
-            )}
+            </div>
           </div>
         </div>
       </section>
@@ -355,8 +402,38 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         />
       </section>
 
+      {/* Socials */}
+      <section className="container mx-auto">
+        <div className="w-full flex justify-center items-center gap-10">
+          <Link href={"/"}>
+            <ICONS.Send
+              size={24}
+              className="text-slate-400 transition-colors mt-4"
+            />
+          </Link>
+          <Link href={"/"}>
+            <ICONS.Mail
+              size={24}
+              className="text-slate-400 transition-colors mt-4"
+            />
+          </Link>
+          <Link href={"/"}>
+            <ICONS.Send
+              size={24}
+              className="text-slate-400 transition-colors mt-4"
+            />
+          </Link>
+          <Link href={"/"}>
+            <ICONS.Mail
+              size={24}
+              className="text-slate-400 transition-colors mt-4"
+            />
+          </Link>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="relative mt-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
+      <footer className="relative mt-5 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
         {/* Decorative Elements */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
