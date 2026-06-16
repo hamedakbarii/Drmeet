@@ -47,7 +47,7 @@ export const DoctorVisitInfo = async ({
 
   const generateServices = () => {
     const mappedServices = new Map(
-      visitInfo.services.map((s) => [s.doctorServiceType, s])
+      visitInfo.services.map((s) => [s.doctorServiceType, s]),
     );
 
     const result = servicesByDefault.map((s) => {

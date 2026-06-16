@@ -16,10 +16,10 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <Link
       href={`/blogs/${blog.id}`}
-      className="inline-block hover:shadow-md transition-shadow duration-300 bg-gray-50 border border-slate-100 w-full sm:max-w-[280] rounded-xl overflow-hidden space-y-3 pb-2 h-[340px] relative"
+      className="inline-block hover:shadow-md transition-shadow duration-300 bg-gray-50 border border-slate-100 w-full sm:max-w-[280px] rounded-xl overflow-hidden space-y-3 pb-2 h-[400px] relative"
     >
-      <div className="flex flex-col justify-center items-end py-4 gap-2">
-        <span className="text-sm text-gray-400 px-2">
+      <div className="flex flex-col justify-start items-end py-4 gap-4 h-[400px]">
+        <span className="text-sm text-gray-400 pl-2">
           {ToShamsiDate(blog.createDate)}
         </span>
         <div className="relative sm:w-[280px] h-44">
@@ -32,17 +32,18 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
             alt={blog.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
-            className="object-fill"
+            className="object-cover"
             unoptimized
           />
         </div>
-        <p className="text-black-600 w-full p-2">{blog.title}</p>
-        <span className="flex justify-between items-center">
-          {/* <span className="text-sm text-gray-400">{`نویسنده : ${blog.author.name}`}</span> */}
-        </span>
-        <p className="text-gray-500 text-ellipsis line-clamp-2 p-2">
-          {blog.summaryText}
-        </p>
+        <div dir="rtl" className="w-full flex flex-col gap-2 px-2">
+          <p className="text-black-600 w-full text-base font-medium line-clamp-1">
+            {blog.title}
+          </p>
+          <p className="text-gray-500 text-sm line-clamp-3">
+            {blog.summaryText}
+          </p>
+        </div>
       </div>
     </Link>
   );

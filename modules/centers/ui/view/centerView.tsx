@@ -162,14 +162,14 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       {/* Doctors */}
       <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
         <div className="flex items-center gap-3 mb-8">
-          <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+          <div className="h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
           <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
             پزشکان مرکز
           </h2>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
+        <div className="w-full flex gap-4">
+          <div className="w-[55%]">
             <div className="bg-white rounded-3xl p-6 border border-slate-100 h-full w-full">
               {centerData.centerDoctors.length > 0 ? (
                 <DoctorCard doctors={centerData.centerDoctors} />
@@ -184,7 +184,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </div>
           </div>
 
-          <div className="lg:col-span-1">
+          <div className="w-[45%]">
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-6 border border-blue-100 sticky top-24">
               <Suspense
                 fallback={
