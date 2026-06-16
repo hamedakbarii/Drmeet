@@ -24,6 +24,7 @@ import { PictureTypesLabel } from "@/constants/enums";
 import { PictureGallery } from "@/common/ui/pictureGallery";
 import { CenterQA } from "../sections/center/centerQA";
 import Link from "next/link";
+import { CenterBlogsSlider } from "../sections/center/centerBlogsSlider";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -51,8 +52,8 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       {/* Hero Section*/}
       <section className="relative">
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
-        <div className="h-[300px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent" />
+        <div className="h-[200px]"></div>
 
         {/* Overlay Content */}
         <div className="absolute bottom-0 left-0 right-0 z-20 p-6 md:p-12 text-white">
@@ -305,13 +306,25 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             گالری تصاویر
           </h2>
         </div>
-        <div className="bg-white rounded-3xl p-6 border border-slate-100">
+        <div className="bg-white rounded-3xl py-20 border border-slate-100">
           <PictureGallery
             pictures={centerData.picture.map((p) => ({
               picture: p.picture,
               caption: PictureTypesLabel[p.pictureType],
             }))}
           />
+        </div>
+      </section>
+
+      {/* Biography */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="space-y-2 border border-slate-100 p-6 rounded-lg">
+          <h2 className="text-lg text-slate-700 font-semibold text-center">
+            بیوگرافی
+          </h2>
+          <p className="rounded-xl bg-gray-100 text-gray-600 text-justify px-7 py-5">
+            {center.bio}
+          </p>
         </div>
       </section>
 
@@ -390,6 +403,17 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Blogs */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="border border-slate-100 px-6 py-20 rounded-lg">
+          <h2 className="text-lg text-slate-700 font-semibold text-center mb-10">
+            مقالات
+          </h2>
+
+          <CenterBlogsSlider centerId={center.id} />
         </div>
       </section>
 

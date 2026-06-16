@@ -127,14 +127,14 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
         rtl
         keyBoardControl
         swipeable
-        className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full !mr-[220px] mt-20"
+        className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-full !mr-[200px] mt-20"
       >
         {(filteredPictures ?? pictures).map((p, index) => (
           <button
             key={index}
             type="button"
             onClick={() => handleClick(p, index)}
-            className="size-52 relative rounded-sm cursor-pointer border border-gray-200 group overflow-hidden"
+            className="h-60 w-80 relative rounded-sm cursor-pointer border border-gray-200 group overflow-hidden"
           >
             <div className="absolute w-[300px] h-16 bg-white/10 backdrop-blur-xs drop-shadow-lg z-10 rotate-45 -bottom-5 -left-52 group-hover:-translate-y-48 group-hover:translate-x-80 transition-transform duration-1000" />
 

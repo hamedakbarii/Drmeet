@@ -58,11 +58,13 @@ export const CenterBlogsSlider = async ({
         ssr
         keyBoardControl
         swipeable
-        className="w-full max-w-full mx-auto sm:mx-0 space-x-2"
+        className="w-full !mr-10"
       >
-        {centerBlogs.list.map((blog) => (
-          <BlogItem key={blog.id} blog={blog} />
-        ))}
+        <div className="!flex !w-[1400px] !justify-center !items-center !gap-8">
+          {centerBlogs.list.map((blog) => (
+            <BlogItem key={blog.id} blog={blog} />
+          ))}
+        </div>
       </CarouselProvider>
     </div>
   );
