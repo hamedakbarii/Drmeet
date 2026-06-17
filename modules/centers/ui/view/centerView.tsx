@@ -59,16 +59,17 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         {/* Overlay Content */}
         <div className="absolute bottom-0 left-0 right-0 z-0 p-6 md:p-12 text-white">
           <div className="container mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col md:flex-row justify-center items-center md:items-end md:justify-between gap-4">
               <div className="mr-20">
-                <h1 className="text-3xl text-blue-700 md:text-4xl font-bold mb-2 drop-shadow-lg">
+                <h1 className="text-xl text-blue-700 md:text-4xl font-bold mb-2 drop-shadow-lg">
                   {centerData.center.name}
                 </h1>
-                <p className="text-white/90 text-lg md:text-xl flex items-center gap-2">
+                <p className="text-white/90 text-sm md:text-xl flex items-center gap-2">
                   <MapPin size={20} />
                   {centerData.center.address || "آدرس ثبت نشده"}
                 </p>
               </div>
+
               <div className="flex gap-3 flex-wrap ml-4">
                 <div className="bg-white/20 backdrop-blur-md rounded-xl px-6 py-3 border border-white/30">
                   <p className="text-sm opacity-80 py-1">تاریخ تاسیس</p>
@@ -84,66 +85,78 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       </section>
 
       {/* Quick Stats */}
-      <section className="container mx-auto px-4 -mt-8 relative z-0">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center">
-            <div className="w-12 h-8 bg-orange-100 rounded-full flex items-center justify-center">
-              <Calendar className="text-orange-600" size={24} />
+      <section className="container mx-auto px-4 -mt-4 md:-mt-8 relative z-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+          {/* Department */}
+          <div className="group bg-white rounded-2xl border border-slate-100 flex items-center gap-3 p-3 md:p-4 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-default">
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-orange-200 transition-colors">
+              <Calendar className="text-orange-600" size={20} />
             </div>
-            <div className="flex flex-col justify-center items-center">
-              <p className="text-sm text-slate-500">بخش ها</p>
-              <p className="text-2xl font-bold text-slate-800">
+            <div className="flex flex-col min-w-0">
+              <p className="text-[10px] md:text-sm text-slate-500 truncate">
+                بخش‌ها
+              </p>
+              <p className="text-lg md:text-2xl font-bold text-slate-800 group-hover:text-orange-600 transition-colors">
                 {centerData.centerDepartment?.length || "-"}
               </p>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center">
-            <div className="w-12 h-8 bg-orange-100 rounded-full flex items-center justify-center">
-              <Calendar className="text-orange-600" size={24} />
+          {/* Doctors Count */}
+          <div className="group bg-white rounded-2xl border border-slate-100 flex items-center gap-3 p-3 md:p-4 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-default">
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-blue-200 transition-colors">
+              <Users className="text-blue-600" size={20} />
             </div>
-
-            <div className="flex flex-col justify-center items-center">
-              <p className="text-sm text-slate-500">تعداد پزشکان</p>
-              <p className="text-2xl font-bold text-slate-800">
+            <div className="flex flex-col min-w-0">
+              <p className="text-[10px] md:text-sm text-slate-500 truncate">
+                تعداد پزشکان
+              </p>
+              <p className="text-lg md:text-2xl font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
                 {centerData.centerDoctors.length || "-"}
               </p>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center p-2">
-            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-              <Users className="text-blue-600" size={24} />
+          {/* Specialists */}
+          <div className="group bg-white rounded-2xl border border-slate-100 flex items-center gap-3 p-3 md:p-4 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-default">
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-purple-200 transition-colors">
+              <Award className="text-purple-600" size={20} />
             </div>
-
-            <div className="flex flex-col justify-center items-center gap-2">
-              <p className="text-sm text-slate-500">پزشکان متخصص</p>
-              <p className="text-2xl font-bold text-slate-800">
-                {centerData.centerDoctors.length}
+            <div className="flex flex-col min-w-0">
+              <p className="text-[10px] md:text-sm text-slate-500 truncate">
+                متخصصان
+              </p>
+              <p className="text-lg md:text-2xl font-bold text-slate-800 group-hover:text-purple-600 transition-colors">
+                {centerData.centerDoctors.length || "-"}
               </p>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center">
-            <div className="w-12 h-8 bg-green-100 rounded-full flex items-center justify-center">
-              <Award className="text-green-600" size={24} />
+          {/* Basic Insurances */}
+          <div className="group bg-white rounded-2xl border border-slate-100 flex items-center gap-3 p-3 md:p-4 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-default">
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-green-200 transition-colors">
+              <Shield className="text-green-600" size={20} />
             </div>
-            <div className="flex flex-col justify-center items-center">
-              <p className="text-sm text-slate-500">بیمه‌های پایه</p>
-              <p className="text-2xl font-bold text-slate-800">
+            <div className="flex flex-col min-w-0">
+              <p className="text-[10px] md:text-sm text-slate-500 truncate">
+                بیمه‌های پایه
+              </p>
+              <p className="text-lg md:text-2xl font-bold text-slate-800 group-hover:text-green-600 transition-colors">
                 {centerData.contractedBasicInsurances?.length || 0}
               </p>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center">
-            <div className="w-12 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-              <Shield className="text-purple-600" size={24} />
+          {/* Supplemental Insurances */}
+          <div className="group bg-white rounded-2xl border border-slate-100 flex items-center gap-3 p-3 md:p-4 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-default col-span-2 sm:col-span-1">
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-200 transition-colors">
+              <Award className="text-indigo-600" size={20} />
             </div>
-
-            <div className="flex flex-col justify-center items-center">
-              <p className="text-sm text-slate-500">بیمه‌های تکمیلی</p>
-              <p className="text-2xl font-bold text-slate-800">
+            <div className="flex flex-col min-w-0">
+              <p className="text-[10px] md:text-sm text-slate-500 truncate">
+                بیمه‌های تکمیلی
+              </p>
+              <p className="text-lg md:text-2xl font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">
                 {centerData.contractedSupplementalInsurances?.length || 0}
               </p>
             </div>
@@ -162,7 +175,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* About  */}
       <section className="container mx-auto px-4 py-16">
-        <div className="flex items-center">
+        <div className="flex flex-col-reverse lg:flex-row items-center">
           <img src="/images/about.png" alt="about" width={500} />
 
           <div className="max-w-4xl mx-auto">
@@ -190,8 +203,8 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </h2>
         </div>
 
-        <div className="w-full flex gap-4">
-          <div className="w-[55%]">
+        <div className="w-full flex flex-col lg:flex-row gap-4">
+          <div className="w-full xl:w-[55%]">
             <div className="bg-white rounded-3xl p-6 border border-slate-100 h-full w-full">
               {centerData.centerDoctors.length > 0 ? (
                 <DoctorCard doctors={centerData.centerDoctors} />
@@ -206,7 +219,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </div>
           </div>
 
-          <div className="w-[45%]">
+          <div className="w-full xl:w-[45%]">
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-6 border border-blue-100 sticky top-24">
               <Suspense
                 fallback={
@@ -233,7 +246,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       <section className="container mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Departments */}
-          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-[300px]">
+          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
                 <Stethoscope className="text-blue-600" size={22} />
@@ -253,7 +266,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
 
           {/* Basic Insurances */}
-          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-[300px]">
+          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
                 <Shield className="text-green-600" size={22} />
@@ -286,7 +299,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
 
           {/* Supplemental Insurances */}
-          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-[300px]">
+          <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
                 <Award className="text-purple-600" size={22} />
@@ -371,30 +384,41 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* Q&A */}
       <section className="container mx-auto px-4 py-16">
-        <div className="flex justify-around items-center">
-          <div className="w-[800px]">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+        <div className="flex flex-col-reverse lg:flex-row justify-between items-center gap-8 lg:gap-12">
+          {/* Content */}
+          <div className="w-full lg:w-3/5 xl:w-[60%]">
+            <div className="flex items-center gap-3 mb-6 md:mb-8">
+              <div className="w-1 h-6 md:h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+              <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800">
                 سوالات متداول
               </h2>
             </div>
 
-            <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-100">
+            <div className="bg-white rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 border border-slate-100 shadow-lg">
               <CenterQA centerId={center.id} />
             </div>
           </div>
 
-          <img src="/images/2121.png" alt="Q&A" width={500} />
+          {/* Image */}
+          <div className="w-full lg:w-2/5 xl:w-[35%] flex justify-center lg:justify-end">
+            <div className="relative w-48 sm:w-56 md:w-72 lg:w-full max-w-[400px] aspect-square">
+              <img
+                src="/images/2121.png"
+                alt="سوالات متداول"
+                className="w-full h-full object-contain"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Location */}
       <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
-        <div className="flex items-center justify-around">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-around">
           <img src="/images/location.png" alt="location" width={500} />
 
-          <div className="w-[40%] ml-5">
+          <div className="w-full lg:w-[40%] ml-5">
             <div className="flex items-center gap-3 mb-8">
               <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
               <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
@@ -450,7 +474,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* Blogs */}
       <section className="container mx-auto px-4 py-16">
-        <div className=" px-6 py-20 rounded-lg">
+        <div className="px-6 py-20 rounded-lg">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
             <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
@@ -478,32 +502,80 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       </section>
 
       {/* Socials */}
-      <section className="container mx-auto">
-        <div className="w-full flex justify-center items-center gap-10">
-          <Link href={"/"}>
-            <ICONS.Send
-              size={24}
-              className="text-slate-400 transition-colors mt-4"
-            />
-          </Link>
-          <Link href={"/"}>
-            <ICONS.Mail
-              size={24}
-              className="text-slate-400 transition-colors mt-4"
-            />
-          </Link>
-          <Link href={"/"}>
-            <ICONS.Send
-              size={24}
-              className="text-slate-400 transition-colors mt-4"
-            />
-          </Link>
-          <Link href={"/"}>
-            <ICONS.Mail
-              size={24}
-              className="text-slate-400 transition-colors mt-4"
-            />
-          </Link>
+      <section className="container mx-auto px-4 py-8">
+        <div className="bg-white rounded-3xl shadow-lg border border-gray-100 p-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="text-center md:text-right">
+              <h3 className="text-xl font-bold text-gray-800">
+                ما را در شبکه‌های اجتماعی دنبال کنید
+              </h3>
+              <p className="text-sm text-gray-400 mt-1">
+                با ما همراه باشید و از آخرین اخبار مطلع شوید
+              </p>
+            </div>
+
+            <div className="flex justify-center items-center gap-3">
+              <Link
+                href={"/"}
+                className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
+              >
+                <img
+                  src="/images/socials/facebook.png"
+                  alt="facebook"
+                  width={30}
+                  height={30}
+                />
+                <span className="absolute -bottom-8 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  فیسبوک
+                </span>
+              </Link>
+
+              <Link
+                href={"/"}
+                className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-pink-50 border border-gray-200 hover:border-pink-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
+              >
+                <img
+                  src="/images/socials/instagram.png"
+                  alt="instagram"
+                  width={30}
+                  height={30}
+                />
+                <span className="absolute -bottom-8 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  اینستاگرام
+                </span>
+              </Link>
+
+              <Link
+                href={"/"}
+                className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-green-50 border border-gray-200 hover:border-green-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
+              >
+                <img
+                  src="/images/socials/whatsapp.png"
+                  alt="whatsapp"
+                  width={30}
+                  height={30}
+                />
+                <span className="absolute -bottom-8 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  واتساپ
+                </span>
+              </Link>
+
+              <Link
+                href={"/"}
+                className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
+              >
+                <img
+                  src="/images/socials/telegram.png"
+                  alt="telegram"
+                  width={30}
+                  height={30}
+                />
+                <span className="absolute -bottom-8 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  تلگرام
+                </span>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

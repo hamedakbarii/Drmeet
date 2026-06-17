@@ -16,7 +16,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <Link
       href={`/blogs/${blog.id}`}
-      className="inline-block hover:shadow-md transition-shadow duration-300 bg-gray-50 border border-slate-100 w-full sm:max-w-[280px] rounded-xl overflow-hidden space-y-3 pb-2 h-[400px] relative"
+      className="inline-block hover:shadow-md transition-shadow duration-300 bg-gray-50 border border-slate-100 w-full lg:max-w-[280px] rounded-xl overflow-hidden space-y-3 pb-2 h-[400px] relative"
     >
       <div className="flex flex-col justify-start items-end py-4 gap-4 h-[400px]">
         <span className="text-sm text-gray-400 pl-2">
