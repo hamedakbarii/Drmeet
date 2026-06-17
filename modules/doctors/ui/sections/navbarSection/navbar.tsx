@@ -13,9 +13,8 @@ export const Navbar = () => {
           <Image
             src={"/images/logo.png"}
             alt="logoImg"
-            width={55}
-            height={55}
-            className="w-auto h-auto"
+            width={50}
+            height={50}
           />
         </Link>
 
