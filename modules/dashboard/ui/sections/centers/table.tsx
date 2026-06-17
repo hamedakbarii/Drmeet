@@ -23,6 +23,12 @@ import { ICONS } from "@/constants/icons";
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
+const CenterTypeLabel: Record<number, string> = {
+  0: "مطب",
+  1: "کلینیک",
+  2: "درمانگاه",
+};
+
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
@@ -42,7 +48,7 @@ export const Table = () => {
     async (values: { centerId: number; status: CenterStatus }, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Admin],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (!hasAccess) {
         console.error(message);
@@ -55,7 +61,7 @@ export const Table = () => {
         },
         {
           signal,
-        }
+        },
       );
       if (!res) return;
       return res.message;
@@ -67,7 +73,7 @@ export const Table = () => {
         showChangeStatusModal: false,
       }));
       getCentersList({});
-    }
+    },
   );
 
   useEffect(() => {
@@ -113,6 +119,16 @@ export const Table = () => {
           {v}
         </button>
       ),
+    },
+    {
+      key: "centerTypes",
+      dataIndex: "centerTypes",
+      title: "نوع مرکز",
+      width: 250,
+      render: (v: number | null | undefined) => {
+        if (v === null || v === undefined) return "-";
+        return CenterTypeLabel[v] || "-";
+      },
     },
     {
       key: "address",

@@ -195,7 +195,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       </section>
 
       {/* Doctors */}
-      <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
+      <section className="container mx-auto px-4 py-28 xl:relative">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
           <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
@@ -204,7 +204,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </div>
 
         <div className="w-full flex flex-col lg:flex-row gap-4">
-          <div className="w-full xl:w-[55%]">
+          <div className="w-full h-[300px]">
             <div className="bg-white rounded-3xl p-6 border border-slate-100 h-full w-full">
               {centerData.centerDoctors.length > 0 ? (
                 <DoctorCard doctors={centerData.centerDoctors} />
@@ -219,8 +219,8 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </div>
           </div>
 
-          <div className="w-full xl:w-[45%]">
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-6 border border-blue-100 sticky top-24">
+          <div className="w-full xl:w-[35%] xl:absolute xl:top-15 xl:left-20">
+            <div className="bg-gradient-to-br xl:h-[450px] from-blue-50 to-indigo-50 rounded-3xl p-6 border border-blue-100 sticky top-24">
               <Suspense
                 fallback={
                   <div className="flex items-center justify-center gap-2 py-8">
@@ -383,7 +383,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       </section>
 
       {/* Q&A */}
-      <section className="container mx-auto px-4 py-16">
+      <section className="container mx-auto px-4 py-20">
         <div className="flex flex-col-reverse lg:flex-row justify-between items-center gap-8 lg:gap-12">
           {/* Content */}
           <div className="w-full lg:w-3/5 xl:w-[60%]">

@@ -1,14 +1,14 @@
 "use client";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { IBankAccount } from "./types";
+import { IBankAccount } from "./types/types";
 import { ICONS } from "@/constants/icons";
 
 interface DeleteBankAccountModalProps {
   open: boolean;
   onClose: () => void;
   account: IBankAccount | null;
-  onConfirm: (data?: unknown) => void; 
+  onConfirm: (data?: unknown) => void;
   isLoading?: boolean;
 }
 
@@ -53,7 +53,9 @@ export const DeleteBankAccountModal = ({
         </div>
 
         <p className="text-sm text-gray-600">
-          این عملیات <span className="font-semibold text-red-600">غیرقابل بازگشت</span> است.
+          این عملیات{" "}
+          <span className="font-semibold text-red-600">غیرقابل بازگشت</span>{" "}
+          است.
         </p>
 
         <div className="flex justify-center gap-3 pt-4 border-t bg-white sticky bottom-0 py-3">

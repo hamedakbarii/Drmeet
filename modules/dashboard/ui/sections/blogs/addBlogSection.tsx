@@ -15,7 +15,7 @@ import { createBlog } from "../../../services";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { FileUploadUI } from "@/common/ui/fileUploadUI";
+// import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { SubmitButtons } from "@/common/ui/submitButtons";
 const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
   ssr: false,
@@ -23,7 +23,10 @@ const RichTextEditor = dynamic(() => import("@/common/ui/richTextEditor"), {
 import { TagInputUI } from "@/common/ui/tagInputUI";
 
 import { AddBlogSchema } from "@/constants/schemas";
-import { User, FileUploadType } from "@/constants/enums";
+import {
+  User,
+  //  FileUploadType
+} from "@/constants/enums";
 import { useRef } from "react";
 import { ICONS } from "@/constants/icons";
 

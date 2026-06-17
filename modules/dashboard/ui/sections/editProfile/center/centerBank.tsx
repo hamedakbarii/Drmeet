@@ -19,12 +19,22 @@ import {
   IBankAccount,
   IPagination,
   IApiResponse,
-} from "./components/types";
-import { EditBankAccountModal, UpdateBankAccountDTO } from "./components/EditBankAccountModal";
+} from "./components/types/types";
+import {
+  EditBankAccountModal,
+  UpdateBankAccountDTO,
+} from "./components/EditBankAccountModal";
 import { DeleteBankAccountModal } from "./components/DeleteBankAccountModal";
-import { AddBankAccountModal, CreateBankAccountDTO } from "./components/AddBankAccountModal";
+import {
+  AddBankAccountModal,
+  CreateBankAccountDTO,
+} from "./components/AddBankAccountModal";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
-import { IUpdateBankAccountRequest  , IDeleteBankAccountRequest, IUpdateBankAccountStatus } from "@/modules/dashboard/services/models/IBankAcountCenter";
+import {
+  IUpdateBankAccountRequest,
+  IDeleteBankAccountRequest,
+  IUpdateBankAccountStatus,
+} from "@/modules/dashboard/services/models/IBankAcountCenter";
 
 // تابع‌های کمکی برای نام‌ها
 const getAccountTypeName = (typeId: number): string => {
@@ -60,65 +70,68 @@ export default function BankCenterAccountsPage() {
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [addModalOpen, setAddModalOpen] = useState(false);
-  const [selectedAccount, setSelectedAccount] = useState<IBankAccount | null>(null);
-
-  // 1. لود حساب‌های بانکی
-  const { isPending: isLoadingAccounts, onSubmit: fetchBankAccounts } = useAbortableCall(
-    async (_, { signal }) => {
-      const {data} = await getCenterBanks(
-        { 
-          CenterId: centerId,
-          PageNumber: pagination.pageNumber,
-          PageSize: pagination.pageSize 
-        }, 
-        { signal }
-      );
-      console.log("data" , data)
-      return data as IApiResponse | null;
-    },
-    (data: IApiResponse | null) => {
-      if (data) {
-        setBankAccounts(data.list || []);
-        setPagination(data.pagination || pagination);
-      } else {
-        setBankAccounts([]);
-        toast.error("خطا در بارگذاری حساب‌ها");
-      }
-    }
+  const [selectedAccount, setSelectedAccount] = useState<IBankAccount | null>(
+    null,
   );
 
+  // 1. لود حساب‌های بانکی
+  const { isPending: isLoadingAccounts, onSubmit: fetchBankAccounts } =
+    useAbortableCall(
+      async (_, { signal }) => {
+        const { data } = await getCenterBanks(
+          {
+            CenterId: centerId,
+            PageNumber: pagination.pageNumber,
+            PageSize: pagination.pageSize,
+          },
+          { signal },
+        );
+        console.log("data", data);
+        return data as IApiResponse | null;
+      },
+      (data: IApiResponse | null) => {
+        if (data) {
+          setBankAccounts(data.list || []);
+          setPagination(data.pagination || pagination);
+        } else {
+          setBankAccounts([]);
+          toast.error("خطا در بارگذاری حساب‌ها");
+        }
+      },
+    );
+
   // 2. ویرایش حساب
-// 2. ویرایش حساب - ✅ رفع branch undefined
-const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
-  async (data: UpdateBankAccountDTO, { signal }) => {
-    // ✅ رفع branch: undefined → string
-    const updateBody: IUpdateBankAccountRequest = {
-      centerId: centerId,
-      id: data.id,
-      name: data.name,
-      accountNumber: data.accountNumber,
-      sheba: data.sheba,
-      accountTypeId: data.accountTypeId,
-      accountClassification: data.accountClassification,
-      branch: data.branch || "",  // ✅ undefined → ""
-    };
-    
-    const result = await updateBankAccount(updateBody, { signal });
-    if (!result) {
-      throw new Error("خطا در ویرایش حساب");
-    }
-    return result;
-  },
-  () => {
-    toast.success("حساب بانکی با موفقیت ویرایش شد");
-    setEditModalOpen(false);
-    setSelectedAccount(null);
-    fetchBankAccounts({});
-  },
-  () => {
-    toast.error("خطا در ویرایش حساب");
-  }
-);
+  // 2. ویرایش حساب - ✅ رفع branch undefined
+  const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
+    async (data: UpdateBankAccountDTO, { signal }) => {
+      // ✅ رفع branch: undefined → string
+      const updateBody: IUpdateBankAccountRequest = {
+        centerId: centerId,
+        id: data.id,
+        name: data.name,
+        accountNumber: data.accountNumber,
+        sheba: data.sheba,
+        accountTypeId: data.accountTypeId,
+        accountClassification: data.accountClassification,
+        branch: data.branch || "", // ✅ undefined → ""
+      };
+
+      const result = await updateBankAccount(updateBody, { signal });
+      if (!result) {
+        throw new Error("خطا در ویرایش حساب");
+      }
+      return result;
+    },
+    () => {
+      toast.success("حساب بانکی با موفقیت ویرایش شد");
+      setEditModalOpen(false);
+      setSelectedAccount(null);
+      fetchBankAccounts({});
+    },
+    () => {
+      toast.error("خطا در ویرایش حساب");
+    },
+  );
   // 3. حذف حساب
   const { isPending: isDeleting, onSubmit: handleDelete } = useAbortableCall(
     async (_, { signal }) => {
@@ -126,15 +139,15 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
         throw new Error("حساب انتخاب نشده");
       }
       const result = await deleteBankAccount(
-        { 
-          CenterId: String(centerId), 
-          CenterBankId: String(selectedAccount.id) 
-        } , 
-        { signal }
+        {
+          CenterId: String(centerId),
+          CenterBankId: String(selectedAccount.id),
+        },
+        { signal },
       );
-      console.log(result)
+      console.log(result);
       if (!result) {
-        throw new Error("خطا در حذف حساب" );
+        throw new Error("خطا در حذف حساب");
       }
       return result;
     },
@@ -145,29 +158,28 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
       fetchBankAccounts({});
     },
     () => {
-      console.log(String(centerId) , String(selectedAccount?.id)   , "123")
-      toast.error("خطا در حذف حساب" );
-    }
+      console.log(String(centerId), String(selectedAccount?.id), "123");
+      toast.error("خطا در حذف حساب");
+    },
   );
 
   // 4. افزودن حساب جدید
   const { isPending: isCreating, onSubmit: handleCreate } = useAbortableCall(
-
     async (data: CreateBankAccountDTO, { signal }) => {
-       if (data.status === true) {
-      const existingActiveAccount = bankAccounts.find(
-        (account) =>
-          account.status === true
-      );
-
-      if (existingActiveAccount) {
-        toast.error(  `حساب فعال دیگری با نام "${existingActiveAccount.name}" نیز فعال میباشد.`)
-        throw new Error(
-          `حساب فعال دیگری با نام "${existingActiveAccount.name}" از این نوع وجود دارد.`
+      if (data.status === true) {
+        const existingActiveAccount = bankAccounts.find(
+          (account) => account.status === true,
         );
-        
+
+        if (existingActiveAccount) {
+          toast.error(
+            `حساب فعال دیگری با نام "${existingActiveAccount.name}" نیز فعال میباشد.`,
+          );
+          throw new Error(
+            `حساب فعال دیگری با نام "${existingActiveAccount.name}" از این نوع وجود دارد.`,
+          );
+        }
       }
-    }
       const result = await createBankAccount(data, { signal });
       if (!result) {
         throw new Error("خطا در افزودن حساب");
@@ -181,52 +193,53 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
     },
     () => {
       toast.error("خطا در افزودن حساب");
-    }
+    },
   );
-  const { isPending: isUpdatingStatus, onSubmit: handleUpdateStatus } = useAbortableCall(
-  async (params: { accountId: number; newStatus: boolean }, { signal }) => {
-    const statusBody: IUpdateBankAccountStatus = {
-      centerId: Number(centerId),
-      centerBankId: params.accountId,
-      status: params.newStatus,
-    };
-    const result = await updateCenterBankStatus(statusBody, { signal });
-    if (!result) {
-      throw new Error("خطا در تغییر وضعیت");
-    }
-    const existingActiveAccount = bankAccounts.find(
-        (account) =>
-          account.status === true && account.id !== params.accountId
-      );
-      if(existingActiveAccount) {
-          toast.error(  `حساب فعال دیگری با نام "${existingActiveAccount.name}" نیز فعال میباشد.`)
-          return null
-        
-      }
+  const { isPending: isUpdatingStatus, onSubmit: handleUpdateStatus } =
+    useAbortableCall(
+      async (params: { accountId: number; newStatus: boolean }, { signal }) => {
+        const statusBody: IUpdateBankAccountStatus = {
+          centerId: Number(centerId),
+          centerBankId: params.accountId,
+          status: params.newStatus,
+        };
+        const result = await updateCenterBankStatus(statusBody, { signal });
+        if (!result) {
+          throw new Error("خطا در تغییر وضعیت");
+        }
+        const existingActiveAccount = bankAccounts.find(
+          (account) =>
+            account.status === true && account.id !== params.accountId,
+        );
+        if (existingActiveAccount) {
+          toast.error(
+            `حساب فعال دیگری با نام "${existingActiveAccount.name}" نیز فعال میباشد.`,
+          );
+          return null;
+        }
 
-     setBankAccounts((prev) =>
-      prev.map((account) =>
-        account.id === params.accountId
-          ? { ...account, status: params.newStatus }
-          : account
-      )
+        setBankAccounts((prev) =>
+          prev.map((account) =>
+            account.id === params.accountId
+              ? { ...account, status: params.newStatus }
+              : account,
+          ),
+        );
+        return result;
+      },
+
+      (params: { accountId: number; newStatus: boolean }) => {
+        toast.success("وضعیت حساب با موفقیت تغییر کرد");
+
+        console.log("params", params);
+
+        console.log("bankAccounts", bankAccounts);
+      },
+      () => {
+        toast.error("خطا در تغییر وضعیت حساب");
+        fetchBankAccounts({});
+      },
     );
-    return result;
-  },
-  
-  (params: { accountId: number; newStatus: boolean }) => {  
-    toast.success("وضعیت حساب با موفقیت تغییر کرد");
-    
-    console.log("params" , params)
-   
-
-    console.log("bankAccounts" , bankAccounts)
-  },
-  () => {
-    toast.error("خطا در تغییر وضعیت حساب");
-    fetchBankAccounts({});
-  }
-);
   // فرمت شبا
   const formatSheba = (sheba: string) => {
     if (!sheba) return "-";
@@ -284,7 +297,7 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
       title: "شماره شبا",
       width: 220,
       render: (value) => (
-        <span 
+        <span
           className="font-mono text-sm text-blue-600 bg-blue-50 px-2 py-1 rounded select-all cursor-copy"
           title={value}
         >
@@ -309,11 +322,13 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
       title: "طبقه‌بندی",
       width: 110,
       render: (value) => (
-        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-          value === BankAccountClassification.Commercial
-            ? "bg-purple-100 text-purple-800"
-            : "bg-orange-100 text-orange-800"
-        }`}>
+        <span
+          className={`px-2 py-1 rounded-full text-xs font-medium ${
+            value === BankAccountClassification.Commercial
+              ? "bg-purple-100 text-purple-800"
+              : "bg-orange-100 text-orange-800"
+          }`}
+        >
           {getAccountClassificationName(value)}
         </span>
       ),
@@ -323,21 +338,20 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
       dataIndex: "status",
       title: "وضعیت",
       width: 90,
-      render: (value: boolean , record) => (
+      render: (value: boolean, record) => (
         <span
-         onClick={() => {
-              if (!isUpdatingStatus) {
-                handleUpdateStatus({
-                  accountId: record.id,
-                  newStatus: !value,
-                });
-              }
-            }}
-         className={`px-2 py-1 rounded-full text-xs font-medium ${
-          value 
-            ? "bg-green-100 text-green-800" 
-            : "bg-red-100 text-red-800"
-        }`}>
+          onClick={() => {
+            if (!isUpdatingStatus) {
+              handleUpdateStatus({
+                accountId: record.id,
+                newStatus: !value,
+              });
+            }
+          }}
+          className={`px-2 py-1 rounded-full text-xs font-medium ${
+            value ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+          }`}
+        >
           {value ? "فعال" : "غیرفعال"}
         </span>
       ),
@@ -402,7 +416,8 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
               هیچ حساب بانکی ثبت نشده است
             </h3>
             <p className="text-gray-500 mb-8 max-w-md mx-auto">
-              برای مدیریت تراکنش‌های مالی، ابتدا حساب‌های بانکی مرکز را ثبت کنید.
+              برای مدیریت تراکنش‌های مالی، ابتدا حساب‌های بانکی مرکز را ثبت
+              کنید.
             </p>
             <ButtonUI
               variant="contained"
@@ -426,7 +441,7 @@ const { isPending: isUpdating, onSubmit: handleUpdate } = useAbortableCall(
             totalCount={pagination.totalCount}
             pageSize={pagination.pageSize}
             onPaginationLoad={(pageNumber) => {
-              setPagination(prev => ({ ...prev, pageNumber }));
+              setPagination((prev) => ({ ...prev, pageNumber }));
               fetchBankAccounts({});
             }}
           />

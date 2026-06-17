@@ -7,25 +7,33 @@ import toast from "react-hot-toast";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { AutocompleteCustom, ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
-import { BankAccountType, BankAccountClassification } from "./types";
+import {
+  AutocompleteCustom,
+  ICustomAutoCompleteOptions,
+} from "@/common/ui/autoCompleteUI";
+import { BankAccountType, BankAccountClassification } from "./types/types";
 
-const CreateBankAccountSchema = z.object({
-  centerId: z.number(),
-  name: z.string().min(1, "نام حساب الزامی است"),
-  accountNumber: z.string().min(1, "شماره حساب الزامی است"),
-  sheba: z.string().min(1, "شماره شبا الزامی است"),
-  accountTypeId: z.number(),
-  branch: z.string().optional(),
-  accountClassification: z.number(),
-  status: z.boolean().default(true),
-}).refine((data) => {
-  const cleanSheba = data.sheba.replace(/\s/g, "");
-  return /^IR\d{24}$/.test(cleanSheba);
-}, {
-  message: "شماره شبا نامعتبر است",
-  path: ["sheba"]
-});
+const CreateBankAccountSchema = z
+  .object({
+    centerId: z.number(),
+    name: z.string().min(1, "نام حساب الزامی است"),
+    accountNumber: z.string().min(1, "شماره حساب الزامی است"),
+    sheba: z.string().min(1, "شماره شبا الزامی است"),
+    accountTypeId: z.number(),
+    branch: z.string().optional(),
+    accountClassification: z.number(),
+    status: z.boolean().default(true),
+  })
+  .refine(
+    (data) => {
+      const cleanSheba = data.sheba.replace(/\s/g, "");
+      return /^IR\d{24}$/.test(cleanSheba);
+    },
+    {
+      message: "شماره شبا نامعتبر است",
+      path: ["sheba"],
+    },
+  );
 
 export type CreateBankAccountDTO = z.infer<typeof CreateBankAccountSchema>;
 
@@ -115,7 +123,6 @@ export const AddBankAccountModal = ({
     }
   };
 
-  
   return (
     <DialogUI
       open={open}
@@ -124,7 +131,10 @@ export const AddBankAccountModal = ({
       maxWidth="sm"
       fullWidth
     >
-      <form onSubmit={handleSubmit(onFormSubmit)} className="p-4 space-y-4 flex flex-col gap-4">
+      <form
+        onSubmit={handleSubmit(onFormSubmit)}
+        className="p-4 space-y-4 flex flex-col gap-4"
+      >
         <Controller
           name="name"
           control={control}
@@ -155,34 +165,36 @@ export const AddBankAccountModal = ({
           )}
         />
 
-       <Controller
-        name="sheba"
-        control={control}
-        render={({ field }) => (
-          <TextFieldUI
-            {...field}
-            label="شماره شبا"
-            placeholder="IR000000000000000000000000"
-            error={!!errors.sheba}
-            helperText={errors.sheba?.message}
-            className="uppercase"
-            fullWidth
-            onChange={(newValue: string) => {
-              // فرمت شبا
-              let cleanValue = newValue.toUpperCase().replace(/[^A-Z0-9]/g, "");
-              if (cleanValue.length > 2 && !cleanValue.startsWith("IR")) {
-                cleanValue = "IR" + cleanValue.slice(0, -2);
-              }
-              if (cleanValue.length > 26) {
-                cleanValue = cleanValue.slice(0, 26);
-              }
-              
-              // آپدیت react-hook-form field
-              field.onChange(cleanValue);
-            }}
-          />
-        )}
-      />
+        <Controller
+          name="sheba"
+          control={control}
+          render={({ field }) => (
+            <TextFieldUI
+              {...field}
+              label="شماره شبا"
+              placeholder="IR000000000000000000000000"
+              error={!!errors.sheba}
+              helperText={errors.sheba?.message}
+              className="uppercase"
+              fullWidth
+              onChange={(newValue: string) => {
+                // فرمت شبا
+                let cleanValue = newValue
+                  .toUpperCase()
+                  .replace(/[^A-Z0-9]/g, "");
+                if (cleanValue.length > 2 && !cleanValue.startsWith("IR")) {
+                  cleanValue = "IR" + cleanValue.slice(0, -2);
+                }
+                if (cleanValue.length > 26) {
+                  cleanValue = cleanValue.slice(0, 26);
+                }
+
+                // آپدیت react-hook-form field
+                field.onChange(cleanValue);
+              }}
+            />
+          )}
+        />
 
         <Controller
           name="branch"
@@ -203,7 +215,10 @@ export const AddBankAccountModal = ({
           render={({ field }) => (
             <AutocompleteCustom
               label="نوع حساب"
-              value={accountTypeOptions.find(opt => opt.value === field.value) || null}
+              value={
+                accountTypeOptions.find((opt) => opt.value === field.value) ||
+                null
+              }
               selectOption={accountTypeOptions}
               onChange={(option) => {
                 if (option) {
@@ -224,7 +239,11 @@ export const AddBankAccountModal = ({
           render={({ field }) => (
             <AutocompleteCustom
               label="طبقه‌بندی"
-              value={classificationOptions.find(opt => opt.value === field.value) || null}
+              value={
+                classificationOptions.find(
+                  (opt) => opt.value === field.value,
+                ) || null
+              }
               selectOption={classificationOptions}
               onChange={(option) => {
                 if (option) {
@@ -252,8 +271,8 @@ export const AddBankAccountModal = ({
                 className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
                 disabled={isLoading}
               />
-              <label 
-                htmlFor="status" 
+              <label
+                htmlFor="status"
                 className="text-sm text-gray-700 cursor-pointer select-none"
               >
                 حساب فعال باشد

@@ -180,7 +180,7 @@ export const PictureGallery = ({ pictures }: PictureGalleryProps) => {
               key={index}
               type="button"
               onClick={() => handleClick(p, index)}
-              className="w-full aspect-square relative rounded-xl cursor-pointer border-2 border-gray-200 group overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:border-blue-400"
+              className="w-[350px] h-[200px] aspect-square relative rounded-xl cursor-pointer border-2 border-gray-200 group overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:border-blue-400"
             >
               {/* Hover Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />

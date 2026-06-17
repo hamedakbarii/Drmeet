@@ -27,6 +27,12 @@ import {
 
 import { User } from "@/constants/enums";
 import { IGetCenterPicturesResponse } from "@/modules/dashboard/services/models/IGetCenterPicturesResponse";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { TooltipUI } from "@/common/ui/tooltipUI";
+import { ICONS } from "@/constants/icons";
+import { cn } from "@/lib/cn";
+import { DialogUI } from "@/common/ui/dialogUI";
+import { AddPictureModal } from "./components/addPictureModal";
 
 type ICenterPicture = Omit<
   IGetCenterPicturesResponse["user"]["picture"][number],
@@ -37,7 +43,10 @@ type ICenterPicture = Omit<
 };
 
 export const PictureForm = () => {
-  const { userInfo, dispatchUserInfo } = useAppLocalStorageStore((s) => s);
+  const {
+    userInfo,
+    //  dispatchUserInfo
+  } = useAppLocalStorageStore((s) => s);
   const workPlace = useAppCookieStore((s) => s.workPlace);
   const {
     states: { isLoading },
@@ -48,13 +57,14 @@ export const PictureForm = () => {
   const staleData = useRef<IGetCenterPicturesResponse["user"] | null>(null);
   const [centerPictures, setCenterPictures] = useState<ICenterPicture[]>([]);
   const [profilePicture, setProfilePicture] = useState<string | null>(null);
+  const [isShowAddPictureModal, setIsShowAddPictureModal] = useState(false);
 
   const { isPending: isLoadingPictures, onSubmit: loadCenterPictures } =
     useAbortableCall(
       async ({ signal }) => {
         const { hasAccess, message } = AccessControl(
           [User.Center],
-          userInfo?.userRoles
+          userInfo?.userRoles,
         );
         if (!hasAccess) {
           console.error(message);
@@ -86,67 +96,67 @@ export const PictureForm = () => {
         staleData.current = user;
       },
       (error) => console.log("ERROR_IN_LOADING_CENTER_PICTURES", error),
-      (isPending) => setIsLoading(isPending)
+      (isPending) => setIsLoading(isPending),
     );
 
-  const { onSubmit } = useAbortableCall<string | null>(
-    async ({ signal }) => {
-      const { hasAccess, message } = AccessControl(
-        [User.Center],
-        userInfo?.userRoles
-      );
-      if (!hasAccess) {
-        console.error(message);
-        return null;
-      }
+  // const { onSubmit } = useAbortableCall<string | null>(
+  //   async ({ signal }) => {
+  //     const { hasAccess, message } = AccessControl(
+  //       [User.Center],
+  //       userInfo?.userRoles
+  //     );
+  //     if (!hasAccess) {
+  //       console.error(message);
+  //       return null;
+  //     }
 
-      if (!workPlace || !workPlace.centerId) return null;
+  //     if (!workPlace || !workPlace.centerId) return null;
 
-      const { centerId } = workPlace;
+  //     const { centerId } = workPlace;
 
-      const mainPictureExtension = profilePicture
-        ? profilePicture.substring(profilePicture.lastIndexOf("."))
-        : centerPictures[0].picture.substring(
-            centerPictures[0].picture.lastIndexOf(".")
-          );
+  //     const mainPictureExtension = profilePicture
+  //       ? profilePicture.substring(profilePicture.lastIndexOf("."))
+  //       : centerPictures[0].picture.substring(
+  //           centerPictures[0].picture.lastIndexOf(".")
+  //         );
 
-      const hasProfileChanged =
-        profilePicture !== staleData.current?.mainPicture;
+  //     const hasProfileChanged =
+  //       profilePicture !== staleData.current?.mainPicture;
 
-      const res = await editCenterPicture(
-        {
-          centerId,
-          mainPicture: hasProfileChanged
-            ? profilePicture ?? centerPictures[0].picture
-            : undefined,
-          mainPictureExtension: hasProfileChanged
-            ? mainPictureExtension
-            : undefined,
-          picture: centerPictures.map((c) => ({
-            picture: c.picture,
-            pictureExtension: c.pictureExtension,
-            pictureType: c.pictureType,
-          })),
-        },
-        {
-          signal,
-        }
-      );
-      if (!res) return;
+  //     const res = await editCenterPicture(
+  //       {
+  //         centerId,
+  //         mainPicture: hasProfileChanged
+  //           ? profilePicture ?? centerPictures[0].picture
+  //           : undefined,
+  //         mainPictureExtension: hasProfileChanged
+  //           ? mainPictureExtension
+  //           : undefined,
+  //         picture: centerPictures.map((c) => ({
+  //           picture: c.picture,
+  //           pictureExtension: c.pictureExtension,
+  //           pictureType: c.pictureType,
+  //         })),
+  //       },
+  //       {
+  //         signal,
+  //       }
+  //     );
+  //     if (!res) return;
 
-      return res.message;
-    },
-    async (message) => {
-      if (typeof message === "string") toast.success(message);
+  //     return res.message;
+  //   },
+  //   async (message) => {
+  //     if (typeof message === "string") toast.success(message);
 
-      const data = await getUserDetail({});
-      if (!data) return;
+  //     const data = await getUserDetail({});
+  //     if (!data) return;
 
-      dispatchUserInfo(data);
-    },
-    (error) => console.log(error),
-    (isPending) => setIsLoading(isPending)
-  );
+  //     dispatchUserInfo(data);
+  //   },
+  //   (error) => console.log(error),
+  //   (isPending) => setIsLoading(isPending)
+  // );
 
   const { onSubmit: onAdd } = useAbortableCall(
     async (
@@ -155,11 +165,11 @@ export const PictureForm = () => {
         picture: string;
         extension: string;
       },
-      { signal }
+      { signal },
     ) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (!hasAccess) {
         console.error(message);
@@ -177,7 +187,7 @@ export const PictureForm = () => {
           pictureExtension: values.extension,
           pictureType: values.pictureType,
         },
-        { signal }
+        { signal },
       );
       if (!res) return null;
 
@@ -190,14 +200,14 @@ export const PictureForm = () => {
       loadCenterPictures();
     },
     (error) => console.log("ERROR_IN_ADDING_CENTER_PICTURE", error),
-    setIsLoading
+    setIsLoading,
   );
 
   const { onSubmit: onDelete } = useAbortableCall(
     async (id: number, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (!hasAccess) {
         console.error(message);
@@ -213,7 +223,7 @@ export const PictureForm = () => {
           centerId,
           pictureId: id,
         },
-        { signal }
+        { signal },
       );
       if (!res) return null;
 
@@ -226,7 +236,7 @@ export const PictureForm = () => {
       loadCenterPictures();
     },
     (error) => console.log("ERROR_IN_DELETING_CENTER_PICTURE", error),
-    setIsLoading
+    setIsLoading,
   );
 
   const onEdit = ({ id, pictureType }: { id: number; pictureType: number }) => {
@@ -266,8 +276,18 @@ export const PictureForm = () => {
 
   return (
     <div className="p-2 h-full relative">
+      <ButtonUI
+        className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm !mb-4"
+        onClick={() => {
+          setIsShowAddPictureModal(true);
+        }}
+      >
+        <TooltipUI title={"افزودن تصویر"} placement="bottom">
+          <ICONS.Add className={cn("size-5", !isLoading && "text-green-600")} />
+        </TooltipUI>
+      </ButtonUI>
       <div className="flex flex-wrap items-start gap-10 h-11/12 overflow-y-auto lg:overflow-visible">
-        <AddCenterPicture onAdd={onAdd} disabled={isLoading} />
+        {/* <AddCenterPicture onAdd={onAdd} disabled={isLoading} /> */}
 
         {isLoadingPictures
           ? Array.from({ length: 4 }).map((_, index) => (
@@ -286,15 +306,18 @@ export const PictureForm = () => {
             ))}
       </div>
 
-      {/* <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
-        <SubmitButtons
-          loading={isLoading}
-          disabled={isLoading}
-          onSubmit={onSubmit}
-          onCancel={router.back}
-          cancelLabel="برگشت"
-        />
-      </div> */}
+      {isShowAddPictureModal && (
+        <DialogUI
+          open={isShowAddPictureModal}
+          onClose={() => {
+            setIsShowAddPictureModal(false);
+          }}
+          title="افزودن تصویر"
+          maxWidth="md"
+        >
+          <AddPictureModal onClose={() => setIsShowAddPictureModal(false)} />
+        </DialogUI>
+      )}
     </div>
   );
 };

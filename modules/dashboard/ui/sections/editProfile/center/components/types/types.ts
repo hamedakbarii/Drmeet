@@ -1,3 +1,5 @@
+import { IGetCenterPicturesResponse } from "@/modules/dashboard/services/models/IGetCenterPicturesResponse";
+
 // انواع حساب (BankAccountType)
 export enum BankAccountType {
   Loan = 1,
@@ -33,4 +35,17 @@ export interface IPagination {
 export interface IApiResponse {
   list: IBankAccount[];
   pagination: IPagination;
+}
+
+export type CenterPicture = Omit<
+  IGetCenterPicturesResponse["user"]["picture"][number],
+  "pictureId"
+> & {
+  id: number;
+  pictureExtension: string;
+};
+
+export interface AddPictureModalProps {
+  onClose: () => void;
+  onSuccess?: () => void;
 }
