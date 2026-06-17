@@ -25,6 +25,7 @@ import { PictureGallery } from "@/common/ui/pictureGallery";
 import { CenterQA } from "../sections/center/centerQA";
 import Link from "next/link";
 import { CenterBlogsSlider } from "../sections/center/centerBlogsSlider";
+import { Services } from "@/common/ui/services";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -32,7 +33,7 @@ interface CenterViewProps {
 }
 
 export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
-  const { center } = centerData;
+  const { center, servicesAvailable } = centerData;
   const BASE_URL =
     process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
@@ -46,7 +47,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
     }));
   };
 
-  console.log("--center", center);
+  // console.log("--center", center);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
@@ -56,11 +57,11 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         <div className="h-[200px]"></div>
 
         {/* Overlay Content */}
-        <div className="absolute bottom-0 left-0 right-0 z-20 p-6 md:p-12 text-white">
+        <div className="absolute bottom-0 left-0 right-0 z-0 p-6 md:p-12 text-white">
           <div className="container mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <h1 className="text-3xl md:text-5xl font-bold mb-2 drop-shadow-lg">
+              <div className="mr-20">
+                <h1 className="text-3xl text-blue-700 md:text-4xl font-bold mb-2 drop-shadow-lg">
                   {centerData.center.name}
                 </h1>
                 <p className="text-white/90 text-lg md:text-xl flex items-center gap-2">
@@ -68,17 +69,12 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                   {centerData.center.address || "آدرس ثبت نشده"}
                 </p>
               </div>
-              <div className="flex gap-3 flex-wrap">
+              <div className="flex gap-3 flex-wrap ml-4">
                 <div className="bg-white/20 backdrop-blur-md rounded-xl px-6 py-3 border border-white/30">
-                  <p className="text-sm opacity-80">تعداد پزشکان</p>
-                  <p className="text-2xl font-bold">
-                    {centerData.centerDoctors.length}
-                  </p>
-                </div>
-                <div className="bg-white/20 backdrop-blur-md rounded-xl px-6 py-3 border border-white/30">
-                  <p className="text-sm opacity-80">بخش‌ها</p>
-                  <p className="text-2xl font-bold">
-                    {centerData.centerDepartment?.length || 0}
+                  <p className="text-sm opacity-80 py-1">تاریخ تاسیس</p>
+                  <p className="text-lg font-bold flex gap-2">
+                    {centerData.center?.dateOfEstablishment}
+                    <Calendar size={24} />
                   </p>
                 </div>
               </div>
@@ -88,49 +84,75 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       </section>
 
       {/* Quick Stats */}
-      <section className="container mx-auto px-4 -mt-8 relative z-30">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center">
-            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
-              <Users className="text-blue-600" size={24} />
-            </div>
-            <p className="text-2xl font-bold text-slate-800">
-              {centerData.centerDoctors.length}
-            </p>
-            <p className="text-sm text-slate-500">پزشکان متخصص</p>
-          </div>
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center">
-            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-              <Award className="text-green-600" size={24} />
-            </div>
-            <p className="text-2xl font-bold text-slate-800">
-              {centerData.contractedBasicInsurances?.length || 0}
-            </p>
-            <p className="text-sm text-slate-500">بیمه‌های پایه</p>
-          </div>
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center">
-            <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
-              <Shield className="text-purple-600" size={24} />
-            </div>
-            <p className="text-2xl font-bold text-slate-800">
-              {centerData.contractedSupplementalInsurances?.length || 0}
-            </p>
-            <p className="text-sm text-slate-500">بیمه‌های تکمیلی</p>
-          </div>
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center">
-            <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+      <section className="container mx-auto px-4 -mt-8 relative z-0">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center">
+            <div className="w-12 h-8 bg-orange-100 rounded-full flex items-center justify-center">
               <Calendar className="text-orange-600" size={24} />
             </div>
-            <p className="text-2xl font-bold text-slate-800">
-              {centerData.center.dateOfEstablishment || "-"}
-            </p>
-            <p className="text-sm text-slate-500">تاریخ تاسیس</p>
+            <div className="flex flex-col justify-center items-center">
+              <p className="text-sm text-slate-500">بخش ها</p>
+              <p className="text-2xl font-bold text-slate-800">
+                {centerData.centerDepartment?.length || "-"}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center">
+            <div className="w-12 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+              <Calendar className="text-orange-600" size={24} />
+            </div>
+
+            <div className="flex flex-col justify-center items-center">
+              <p className="text-sm text-slate-500">تعداد پزشکان</p>
+              <p className="text-2xl font-bold text-slate-800">
+                {centerData.centerDoctors.length || "-"}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center p-2">
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+              <Users className="text-blue-600" size={24} />
+            </div>
+
+            <div className="flex flex-col justify-center items-center gap-2">
+              <p className="text-sm text-slate-500">پزشکان متخصص</p>
+              <p className="text-2xl font-bold text-slate-800">
+                {centerData.centerDoctors.length}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center">
+            <div className="w-12 h-8 bg-green-100 rounded-full flex items-center justify-center">
+              <Award className="text-green-600" size={24} />
+            </div>
+            <div className="flex flex-col justify-center items-center">
+              <p className="text-sm text-slate-500">بیمه‌های پایه</p>
+              <p className="text-2xl font-bold text-slate-800">
+                {centerData.contractedBasicInsurances?.length || 0}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-100 flex justify-around items-center">
+            <div className="w-12 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+              <Shield className="text-purple-600" size={24} />
+            </div>
+
+            <div className="flex flex-col justify-center items-center">
+              <p className="text-sm text-slate-500">بیمه‌های تکمیلی</p>
+              <p className="text-2xl font-bold text-slate-800">
+                {centerData.contractedSupplementalInsurances?.length || 0}
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* slider */}
-      <section className="container mx-auto px-4 py-16">
+      <section className="w-[100%] mx-auto px-4 py-16">
         <CenterSliderSection
           name={centerData.center.name}
           mainPicture={centerData.center.mainPicture}
@@ -162,7 +184,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       {/* Doctors */}
       <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
         <div className="flex items-center gap-3 mb-8">
-          <div className="h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+          <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
           <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
             پزشکان مرکز
           </h2>
@@ -298,6 +320,20 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </div>
       </section>
 
+      {/* Services */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="space-y-2 p-6 rounded-lg">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+              خدمات قابل ارائه
+            </h2>
+          </div>
+
+          <Services services={servicesAvailable?.map((s) => s.name) || []} />
+        </div>
+      </section>
+
       {/* Gallery */}
       <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-slate-50/50 to-white">
         <div className="flex items-center gap-3 mb-8">
@@ -318,13 +354,18 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* Biography */}
       <section className="container mx-auto px-4 py-16">
-        <div className="space-y-2 border border-slate-100 p-6 rounded-lg">
-          <h2 className="text-lg text-slate-700 font-semibold text-center">
-            بیوگرافی
-          </h2>
-          <p className="rounded-xl bg-gray-100 text-gray-600 text-justify px-7 py-5">
-            {center.bio}
-          </p>
+        <div className="space-y-2 p-6 rounded-lg">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+              بیوگرافی
+            </h2>
+          </div>
+          <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-100">
+            <p className="text-slate-600 leading-relaxed text-base md:text-lg">
+              {center.description || "توضیحاتی برای این مرکز ثبت نشده است."}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -338,6 +379,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                 سوالات متداول
               </h2>
             </div>
+
             <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-100">
               <CenterQA centerId={center.id} />
             </div>
@@ -352,7 +394,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         <div className="flex items-center justify-around">
           <img src="/images/location.png" alt="location" width={500} />
 
-          <div>
+          <div className="w-[40%] ml-5">
             <div className="flex items-center gap-3 mb-8">
               <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
               <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
@@ -408,10 +450,13 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* Blogs */}
       <section className="container mx-auto px-4 py-16">
-        <div className="border border-slate-100 px-6 py-20 rounded-lg">
-          <h2 className="text-lg text-slate-700 font-semibold text-center mb-10">
-            مقالات
-          </h2>
+        <div className=" px-6 py-20 rounded-lg">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+              مقالات
+            </h2>
+          </div>
 
           <CenterBlogsSlider centerId={center.id} />
         </div>
@@ -419,6 +464,12 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* Comments */}
       <section className="container mx-auto px-4 py-16">
+        <div className="flex items-center gap-3 mb-8">
+          <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+          <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+            نظرات
+          </h2>
+        </div>
         <Commnets
           centerId={centerData.center.id}
           headerTitle="تجربه خود را با ما به اشتراک بگذارید"
@@ -567,7 +618,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           <div className="relative mt-12 pt-8 border-t border-white/10">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
               <p>© {new Date().getFullYear()} تمامی حقوق محفوظ است</p>
-              <p>طراحی و توسعه توسط تیم فنی</p>
+              <p>طراحی و توسعه توسط شرکت راهکارهای ارتباط سبز</p>
             </div>
           </div>
         </div>

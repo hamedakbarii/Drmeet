@@ -23,6 +23,7 @@ import { LoginSchema } from "@/constants/schemas";
 import { ICONS } from "@/constants/icons";
 import { PatientTypes } from "@/constants/enums";
 import { Steps } from ".";
+import Link from "next/link";
 
 type LoginSchemaType = z.infer<ReturnType<typeof LoginSchema>>;
 
@@ -70,7 +71,7 @@ export const Auth = ({ onComplete, onChangeStep }: AuthProps) => {
         },
         {
           signal,
-        }
+        },
       );
 
       if (!data) throw new Error("No token returned");
@@ -92,7 +93,7 @@ export const Auth = ({ onComplete, onChangeStep }: AuthProps) => {
     () => {
       setShowCaptcha(true);
       handleRefresh();
-    }
+    },
   );
 
   return (
@@ -174,13 +175,21 @@ export const Auth = ({ onComplete, onChangeStep }: AuthProps) => {
           </Grid>
         )}
 
-        <button
-          type="button"
-          onClick={() => onChangeStep(Steps.OtpAuth)}
-          className="text-sm text-primary hover:underline cursor-pointer"
-        >
-          ورود با رمز یکبار مصرف
-        </button>
+        <div className="w-full flex justify-between items-center">
+          <button
+            type="button"
+            onClick={() => onChangeStep(Steps.OtpAuth)}
+            className="text-sm text-primary hover:underline cursor-pointer"
+          >
+            ورود با رمز یکبار مصرف
+          </button>
+
+          <Link href={"/register"}>
+            <p className="text-sm text-primary hover:underline cursor-pointer">
+              ثبت نام
+            </p>
+          </Link>
+        </div>
 
         <Grid className="my-2">
           <ButtonUI

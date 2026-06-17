@@ -6,20 +6,22 @@ import { AuthButtons } from "../../components/authButtons";
 
 export const Navbar = () => {
   return (
-    <nav className="w-[100%] max-w-[1920px] fixed top-0 bg-white z-20 border-b-2 border-b-gray-200 flex flex-1 items-center justify-between gap-1 py-[19px] px-6 sm:py-0">
-      <NavbarMobile />
-      <Link href="/" className="hidden sm:inline-block">
-        <Image
-          src={"/images/logo.png"}
-          alt="logoImg"
-          width={60}
-          height={60}
-          className="w-auto h-auto"
-        />
-      </Link>
+    <nav className="w-[100%] fixed top-0 bg-white z-20 border-b-2 border-b-gray-200">
+      <div className="w-[75%] mx-auto flex justify-between">
+        <NavbarMobile />
+        <Link href="/" className="hidden sm:inline-block mr-10">
+          <Image
+            src={"/images/logo.png"}
+            alt="logoImg"
+            width={55}
+            height={55}
+            className="w-auto h-auto"
+          />
+        </Link>
 
-      <div className="flex items-center gap-1.5">
-        <AuthButtons />
+        <div className="flex items-center gap-1.5">
+          <AuthButtons />
+        </div>
       </div>
     </nav>
   );

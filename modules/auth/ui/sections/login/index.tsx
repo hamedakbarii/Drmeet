@@ -130,7 +130,9 @@ export const LoginSection = () => {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
         />
       </div>
+
       {renderForms()}
+
       {showWorkPlace && (
         <WorkPlaceModal redirect onClose={() => setShowWorkPlace(false)} />
       )}

@@ -17,7 +17,6 @@ interface CenterSliderSectionProps {
   sliders: IGetCenterByIdResponse["centerSliders"] | null;
 }
 
-// اضافه کردن BASE_URL
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
@@ -50,9 +49,6 @@ export const CenterSliderSection = ({
     src: `${BASE_URL}${item.imagePath}`,
     alt: item.title || `اسلاید ${index + 1}`,
   }));
-
-  console.log("BASE_URL:", BASE_URL);
-  console.log("First slider src:", centerSliders[0]?.src);
 
   const handleImageError = (index: number) => {
     setImgErrors((prev) => ({ ...prev, [index]: true }));
