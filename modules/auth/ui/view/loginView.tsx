@@ -10,7 +10,7 @@ export const LoginView = () => {
         <Image
           loading="eager"
           priority
-          src={"/images/login.jpg"}
+          src={"/images/loginNew.png"}
           alt="login"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           fill

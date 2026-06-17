@@ -29,7 +29,7 @@ export const DoctorCard = ({ doctor }: DoctorCardProps) => {
       </div>
 
       <div className="space-y-0.5">
-        <p className="text-primary">{`دکتر ${doctor.fullName}`}</p>
+        <p className="text-[#019CE3]">{`دکتر ${doctor.fullName}`}</p>
         <p className="text-sm text-gray-400">{doctor.expertise}</p>
       </div>
 

@@ -21,7 +21,7 @@ export const DoctorsListSection = () => {
 
           <Link
             href={`/doctors?orderByType=${OrderByType.Active}`}
-            className="block mx-auto w-fit p-2 px-4 text-white bg-primary hover:bg-primary/70 rounded-xl transition duration-200"
+            className="block mx-auto w-fit p-2 px-4 text-white bg-[#019CE3] rounded-xl transition duration-200"
           >
             لیست فعال‌ترین پزشکان
           </Link>
@@ -36,7 +36,7 @@ export const DoctorsListSection = () => {
 
           <Link
             href={`/doctors?orderByType=${OrderByType.Newest}`}
-            className="block mx-auto w-fit p-2 px-4 text-white bg-primary hover:bg-primary/70 rounded-xl transition duration-200"
+            className="block mx-auto w-fit p-2 px-4 text-white bg-[#019CE3] rounded-xl transition duration-200"
           >
             لیست جدیدترین پزشکان
           </Link>

@@ -61,7 +61,7 @@ export const AuthenticationStep = () => {
         {
           userName: values.userName,
         },
-        { signal }
+        { signal },
       );
       return res;
     },
@@ -75,7 +75,7 @@ export const AuthenticationStep = () => {
       toast.success(message);
 
       contextSetValues("step", step + 1);
-    }
+    },
   );
 
   useEffect(() => {
@@ -136,7 +136,7 @@ export const AuthenticationStep = () => {
         <ButtonUI
           disabled={isPending}
           type="submit"
-          className="!w-full lg:!w-fit !shadow-none disabled:!bg-gray-200/80 disabled:!text-gray-500 !bg-primary-dark hover:!bg-primary !text-gray-50 !text-sm !px-4 !py-2"
+          className="!w-full lg:!w-fit !shadow-none disabled:!bg-gray-200/80 disabled:!text-gray-500 !bg-[#019CE3] !text-gray-50 !text-sm !px-4 !py-2"
         >
           {isPending ? (
             <ICONS.Loader className="size-5 animate-spin" />

@@ -17,7 +17,7 @@ export const PatientRegisterSection = ({
         <Image
           loading="eager"
           priority
-          src={"/images/patientRegister.jpg"}
+          src={"/images/patientRegister.png"}
           alt="login"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
           fill

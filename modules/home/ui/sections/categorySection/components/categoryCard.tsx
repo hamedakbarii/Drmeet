@@ -10,7 +10,7 @@ export const CategoryCard = ({ title, imageSrc, href }: CategoryCardProps) => {
   return (
     <Link
       href={href ?? ""}
-      className="p-10 space-y-2 shadow-lg border border-gray-100 bg-[#f4f5f7] rounded-xl hover:bg-primary/30 transition-colors duration-200 flex flex-col items-center justify-center gap-3"
+      className="p-10 space-y-2 shadow-lg border border-gray-100 bg-[#f4f5f7] rounded-xl hover:bg-[#b5ddf0] transition-colors duration-200 flex flex-col items-center justify-center gap-3"
     >
       <div className="relative size-12">
         <div

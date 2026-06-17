@@ -24,7 +24,7 @@ export const BaseInfoStep = () => {
   const controller = new AbortController();
 
   const handleNext = async (
-    e: React.MouseEvent<HTMLButtonElement, MouseEvent>
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   ) => {
     try {
       e.preventDefault();
@@ -148,7 +148,7 @@ export const BaseInfoStep = () => {
         <ButtonUI
           type="button"
           onClick={handleNext}
-          className="!m-0 !w-full lg:!w-fit !shadow-none disabled:!bg-gray-200/80 disabled:!text-gray-500 !bg-primary-dark hover:!bg-primary !text-gray-50 !text-sm !px-4 !py-2"
+          className="!m-0 !w-full lg:!w-fit !shadow-none disabled:!bg-gray-200/80 disabled:!text-gray-500 !bg-[#019CE3] !text-gray-50 !text-sm !px-4 !py-2"
         >
           بعدی
         </ButtonUI>

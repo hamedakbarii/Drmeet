@@ -179,16 +179,10 @@ export const Auth = ({ onComplete, onChangeStep }: AuthProps) => {
           <button
             type="button"
             onClick={() => onChangeStep(Steps.OtpAuth)}
-            className="text-sm text-primary hover:underline cursor-pointer"
+            className="text-sm text-[#019CE3] hover:underline cursor-pointer"
           >
             ورود با رمز یکبار مصرف
           </button>
-
-          <Link href={"/register"}>
-            <p className="text-sm text-primary hover:underline cursor-pointer">
-              ثبت نام
-            </p>
-          </Link>
         </div>
 
         <Grid className="my-2">
@@ -196,7 +190,7 @@ export const Auth = ({ onComplete, onChangeStep }: AuthProps) => {
             disabled={isPending}
             type="submit"
             fullWidth
-            className="!text-base !py-2 !rounded-lg !flex !items-center !gap-2"
+            className="!text-base !py-2 !rounded-lg !flex !items-center !gap-2 !bg-[#019CE3]"
           >
             {isPending ? (
               <ICONS.Loader className="size-5 animate-spin" />
@@ -207,6 +201,12 @@ export const Auth = ({ onComplete, onChangeStep }: AuthProps) => {
               </>
             )}
           </ButtonUI>
+
+          <Link href={"/register"}>
+            <p className="text-sm text-[#019CE3] hover:underline cursor-pointer mt-8">
+              ثبت نام
+            </p>
+          </Link>
         </Grid>
       </form>
     </>

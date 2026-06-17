@@ -14,7 +14,7 @@ export const PatientsOpinion = () => {
         نظرات بیماران
       </h3>
 
-      <h2 className="text-2xl/snug lg:text-5xl/snug text-primary font-bold text-center">
+      <h2 className="text-2xl/snug lg:text-5xl/snug text-[#019CE3] font-bold text-center">
         ببینید بیماران
         <br />
         درباره ما چه می‌گویند

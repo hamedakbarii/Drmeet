@@ -8,8 +8,8 @@ export const QuestionAnswer = () => {
   return (
     <section className="my-10 relative p-10 pb-32 lg:pt-32 lg:pb-60 bg-[#EFEFEF] flex flex-col md:flex-row items-center justify-evenly gap-5">
       <div className="space-y-3 w-full max-w-sm">
-        <h2 className="text-4xl text-primary">سوالات متداول</h2>
-        <p className="text-2xl text-primary">اغلب سوالات پرسیده شده</p>
+        <h2 className="text-4xl text-[#019CE3]">سوالات متداول</h2>
+        <p className="text-2xl text-[#019CE3]">اغلب سوالات پرسیده شده</p>
 
         <p className="text-justify text-base">
           اگر شما یک طراح هستین و یا با طراحی های گرافیکی سروکار دارید به متن
@@ -20,7 +20,7 @@ export const QuestionAnswer = () => {
 
         <Link
           href="/join-us"
-          className="block w-fit p-2 px-3.5 text-gray-50 bg-primary hover:bg-primary/80 rounded-xl"
+          className="block w-fit p-2 px-3.5 text-gray-50 bg-[#019CE3]  rounded-xl"
         >
           به ما بپیوندید
         </Link>
