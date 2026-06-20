@@ -12,94 +12,109 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
+  console.log("BASE_URL:", BASE_URL);
+  console.log("imagePath:", blog.imagePath);
+  console.log("آدرس کامل:", BASE_URL + blog.imagePath);
+
   return (
     <Link
       href={`/blogs/${blog.id}`}
-      className="border border-gray-200 rounded-lg overflow-hidden shadow-sm w-full h-[450px] max-w-xs sm:max-w-sm mx-auto sm:mx-0"
+      className="group bg-white rounded-xl overflow-hidden shadow-sm transition-all duration-300 border border-gray-100/80 h-[400px] flex flex-col"
     >
-      <div className="flex p-2">
-        <div className="relative size-8 rounded-full overflow-hidden">
-          <Image
-            fill
-            src={
-              blog.author.imagePath
-                ? BASE_URL + blog.author.imagePath
-                : "/images/noProfile.png"
-            }
-            alt="AuthorProfile"
-            unoptimized
-          />
-        </div>
-      </div>
-
-      <div className="relative w-full h-58">
+      <div className="relative w-full h-48 overflow-hidden bg-gray-100">
         <Image
           fill
           src={
             blog.imagePath ? BASE_URL + blog.imagePath : "/images/noImage.png"
           }
-          alt={blog.text || ""}
+          alt={blog.title || "مقاله"}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+          className="object-cover transition-transform duration-500"
           unoptimized
         />
       </div>
 
-      <div className="space-y-2 p-3 px-4">
-        <p className="text-xl md:text-[16px] line-clamp-1">{blog.title}</p>
-        <p className="text-sm md:text-sm line-clamp-2 text-justify text-gray-500">
+      <div className="flex-1 flex flex-col p-4">
+        <div className="flex items-center gap-2.5 mb-3">
+          <div className="relative size-8 rounded-full overflow-hidden ring-2 ring-white shadow-sm flex-shrink-0">
+            <Image
+              fill
+              src={
+                blog.author.imagePath
+                  ? BASE_URL + blog.author.imagePath
+                  : "/images/noProfile.png"
+              }
+              alt={blog.author.name || "نویسنده"}
+              className="object-cover"
+              unoptimized
+            />
+          </div>
+          <p className="text-sm font-medium text-gray-700 truncate">
+            {blog.author.name}
+          </p>
+        </div>
+
+        <h3 className="text-base font-bold text-gray-900 line-clamp-2 mb-1.5 group-hover:text-blue-600 transition-colors">
+          {blog.title}
+        </h3>
+
+        <p className="text-sm text-gray-500 line-clamp-2 flex-1 leading-relaxed">
           {blog.summaryText}
         </p>
-      </div>
 
-      <div className="flex items-end justify-between p-3 pt-0">
-        {blog.tags && (
-          <div className="!space-y-1">
-            <p className="text-sm">برچسب‌ها :</p>
-            <div className="flex items-center gap-1.5">
-              {blog.tags.split(",").map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs p-1.5 bg-blue-50 text-gray-600 shadow-sm rounded-sm"
-                >
-                  {tag}
+        <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+          {blog.tags && (
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {blog.tags
+                .split(",")
+                .slice(0, 3)
+                .map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[11px] px-2.5 py-1 bg-blue-50/70 text-blue-700 rounded-full hover:bg-blue-100 transition-colors"
+                  >
+                    {tag.trim()}
+                  </span>
+                ))}
+              {blog.tags.split(",").length > 3 && (
+                <span className="text-[11px] text-gray-400">
+                  +{blog.tags.split(",").length - 3}
                 </span>
-              ))}
+              )}
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </Link>
   );
 };
 
 export const BlogItemSkeleton = () => (
-  <div className="rounded-lg overflow-hidden shadow-lg w-full max-w-xs sm:max-w-sm">
-    <Skeleton variant="rectangular" className="!w-full !h-58" />
+  <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 h-[400px] flex flex-col">
+    <Skeleton variant="rectangular" className="!w-full !h-48" />
 
-    <div className="space-y-2 p-3">
-      <Skeleton variant="rectangular" className="!w-24 !h-7 !rounded-sm" />
-      <div className="!space-y-1">
-        <Skeleton variant="rectangular" className="!w-full !h-5 !rounded-sm" />
-        <Skeleton variant="rectangular" className="!w-full !h-5 !rounded-sm" />
-        <Skeleton variant="rectangular" className="!w-full !h-5 !rounded-sm" />
-      </div>
-    </div>
-
-    <div className="flex items-end justify-between p-3 pt-0">
-      <div className="!space-y-1">
-        <Skeleton variant="rectangular" className="!w-12 !h-5 !rounded-sm" />
-        <div className="flex items-center gap-1.5">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <Skeleton
-              key={index}
-              variant="rectangular"
-              className="!w-14 !h-6 !rounded-sm"
-            />
-          ))}
-        </div>
+    <div className="flex-1 flex flex-col p-4">
+      <div className="flex items-center gap-2.5 mb-3">
+        <Skeleton variant="circular" className="!size-8 !flex-shrink-0" />
+        <Skeleton variant="rectangular" className="!w-32 !h-4 !rounded" />
       </div>
 
-      <Skeleton variant="circular" className="!size-10" />
+      <Skeleton
+        variant="rectangular"
+        className="!w-full !h-6 !rounded mb-1.5"
+      />
+      <Skeleton variant="rectangular" className="!w-full !h-4 !rounded" />
+      <Skeleton variant="rectangular" className="!w-2/3 !h-4 !rounded" />
+
+      <div className="flex items-center gap-1.5 mt-3 pt-3 border-t border-gray-100">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <Skeleton
+            key={index}
+            variant="rectangular"
+            className="!w-14 !h-6 !rounded-full"
+          />
+        ))}
+      </div>
     </div>
   </div>
 );

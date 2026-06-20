@@ -1,16 +1,12 @@
-"use client"
-
-import { TextFieldUI } from "@/common/ui/textFieldUI";
+"use client";
 
 import { BlogsList } from "./blogsList";
+import Sidebar from "./sidebar";
 
 export const BlogsSection = () => {
   return (
-    <section className="space-y-3 px-6 lg:px-12 py-3 h-full">
-      <div className="w-full md:max-w-xs">
-        <TextFieldUI label="عنوان" debounced queryKey="title" />
-      </div>
-
+    <section className="w-full h-full flex items-start gap-6">
+      <Sidebar />
       <BlogsList />
     </section>
   );

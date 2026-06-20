@@ -14,12 +14,14 @@ interface BlogPageProps {
 
 export async function generateMetadata(
   { params }: BlogPageProps,
-  parent: ResolvingMetadata
+  parent: ResolvingMetadata,
 ): Promise<Metadata | ResolvedMetadata> {
   // read route params
   const { blogId } = await params;
 
   const data = await getBlogById(+blogId);
+
+  console.log("BLOG RESPONSE", data);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
