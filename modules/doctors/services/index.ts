@@ -24,6 +24,7 @@ import { IGetDoctorReservedTimesParams } from "./models/IGetDoctorReservedTimesP
 import { ICreateReserveTimeBasedOnParsizTebShiftTimesResponse } from "./models/ICreateReserveTimeBasedOnParsizTebShiftTimesResponse";
 import { IGetDoctorAvaialbleShiftsParams } from "./models/IGetDoctorAvaialbleShiftsParams";
 import { IGetParsizTebDoctorAvailableShiftsParams } from "./models/IGetParsizTebDoctorAvailableShiftsParams";
+import { nearestShiftDate } from "./models/IGetDoctorFirstShiftTimes";
 
 const getDoctors = async (
   params: IGetDoctorsParams,
@@ -344,7 +345,7 @@ const getParsizTebDoctorAvailableShifts = async (
 
 const getParsizTebDoctorNearestShift = async (params: any, config: any) => {
   try {
-    const res = await customAxios.get<IResBase<string[]>>(
+    const res = await customAxios.get<IResBase<nearestShiftDate>>(
       "Appointment/GetDoctorFirstShiftTimes",
       {
         ...config,

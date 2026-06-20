@@ -24,19 +24,7 @@ import { ICONS } from "@/constants/icons";
 import { DayValue } from "@hassanmojab/react-modern-calendar-datepicker";
 import { IGetParsizTebDoctorShiftTimesResponse } from "@/modules/doctors/services/models/IGetParsizTebDoctorShiftTimesResponse";
 import { FromType } from ".";
-
-interface DateTimeStageProps {
-  doctorId: number;
-  centerId: number;
-  onPrevious: () => void;
-  onNext: () => void;
-  departmentId?: number;
-}
-
-enum DateTimePickKind {
-  Closest,
-  Custom,
-}
+import { DateTimePickKind, DateTimeStageProps } from "./types";
 
 const today = utils("fa").getToday();
 
@@ -60,7 +48,6 @@ export const DateTimeStage = ({
   );
   const [nearestShift, setNearestShift] = useState<any>(null);
 
-  // دریافت نزدیک‌ترین شیفت
   const { isPending: isGetNearestShiftLoading, onSubmit: getNearestShift } =
     useAbortableCall(
       async ({ signal }) => {
@@ -74,6 +61,7 @@ export const DateTimeStage = ({
             signal,
           },
         );
+
         return data;
       },
       (data) => {
@@ -81,13 +69,12 @@ export const DateTimeStage = ({
           setNearestShift(data);
           // setValue("centerDoctorShiftRangeId", data.centerDoctorShiftRangeId);
           // setValue("requestDate", data.date);
-          // setValue("requestTimes", [data.time]);
+          setValue("requestTimes", [data?.time]);
         }
       },
       (error) => console.log("ERROR_IN_GETTING_NEAREST_SHIFT", error),
     );
 
-  // دریافت شیفت‌های یک تاریخ خاص
   const {
     isPending: isLoadingDoctorReserveTimes,
     onSubmit: getDoctorReserveTimes,
@@ -129,7 +116,6 @@ export const DateTimeStage = ({
     (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error),
   );
 
-  // دریافت روزهای دارای شیفت (برای هایلایت تقویم)
   const {
     isPending: isLoadingDoctorAvailableShifts,
     onSubmit: getDoctorAvailableShiftTimes,
@@ -194,7 +180,6 @@ export const DateTimeStage = ({
     return onNext();
   };
 
-  // بارگذاری داده‌ها بر اساس نوع انتخاب
   useEffect(() => {
     if (dateTimePickKind === DateTimePickKind.Closest) {
       getNearestShift();
@@ -228,12 +213,11 @@ export const DateTimeStage = ({
   const endYear = today.year + 2;
 
   useEffect(() => {
-    console.log("--setNearestShift:", nearestShift);
+    console.log("--NearestShift:", nearestShift?.date);
   }, [nearestShift]);
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
-      {/* نزدیک‌ترین نوبت */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
           color="primary"
@@ -262,10 +246,11 @@ export const DateTimeStage = ({
               <ICONS.Loader className="size-5 animate-spin" />
             </div>
           ) : nearestShift ? (
-            <p className="font-semibold text-gray-700">
-              {moment(nearestShift.date).format("jYYYY/jMM/jDD")} : ساعت{" "}
-              {toPersianTimes(nearestShift.time)}
-            </p>
+            <div className="font-semibold text-gray-700 flex gap-2">
+              <span>{moment(nearestShift.date).format("jYYYY/jMM/jDD")}</span>
+              <span>-</span>
+              <span>{toPersianTimes(nearestShift.time)}</span>
+            </div>
           ) : (
             dateTimePickKind === DateTimePickKind.Closest && (
               <p className="w-full text-center text-gray-500">
@@ -276,7 +261,6 @@ export const DateTimeStage = ({
         </div>
       </div>
 
-      {/* انتخاب زمان دلخواه */}
       <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
           color="primary"
@@ -377,7 +361,7 @@ export const DateTimeStage = ({
         <ButtonUI
           color="primary"
           type="button"
-          className="!py-1 !w-28"
+          className="!py-1 !w-28 !bg-primary"
           onClick={onPrevious}
         >
           برگشت
@@ -386,7 +370,7 @@ export const DateTimeStage = ({
           color="primary"
           type="button"
           disabled={isDisabled}
-          className="!py-1 !w-28"
+          className="!py-1 !w-28 !bg-primary"
           onClick={handleNext}
         >
           بعدی

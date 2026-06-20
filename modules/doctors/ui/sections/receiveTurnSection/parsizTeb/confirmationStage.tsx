@@ -243,7 +243,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
       <div className="flex gap-2 absolute bottom-0 left-1/2 -translate-x-1/2">
         <ButtonUI
           type="button"
-          className="!py-1 !w-28"
+          className="!py-1 !w-28 !bg-primary"
           color="primary"
           onClick={onPrevious}
         >
@@ -252,8 +252,8 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         <ButtonUI
           type="submit"
           disabled={isDisalbed}
-          className="!py-1 !w-28"
-          color="primary"
+          className="!py-1 !w-28 !bg-primary"
+          // color="secondary"
         >
           ثبت نوبت
         </ButtonUI>

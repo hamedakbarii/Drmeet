@@ -121,7 +121,9 @@ export const CenterStage = ({
       } catch (err) {}
     };
 
-    fetchData();
+    if (centerId) {
+      fetchData();
+    }
   }, [centerId]);
 
   // center auto select
@@ -299,7 +301,7 @@ export const CenterStage = ({
 
       <ButtonUI
         disabled={isDisabled}
-        className="!py-1 !absolute !bottom-0 !left-1/2 !w-28 !-translate-x-1/2"
+        className="!py-1 !absolute !bottom-0 !left-1/2 !w-28 !-translate-x-1/2 !bg-primary"
         color="primary"
         onClick={handleNext}
       >

@@ -690,7 +690,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           <div className="relative mt-12 pt-8 border-t border-white/10">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
               <p>© {new Date().getFullYear()} تمامی حقوق محفوظ است</p>
-              <p>طراحی و توسعه توسط شرکت راهکارهای ارتباط سبز</p>
+              <p>طراحی و توسعه توسط شرکت راهکارهای ارتباط سبز ( پارسیزطب )</p>
             </div>
           </div>
         </div>
