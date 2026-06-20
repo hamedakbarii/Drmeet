@@ -61,8 +61,9 @@ export const DashboardHeader = () => {
   const fullName = userInfo ? userInfo.user.personalInfo.fullName : null;
   const url = BASE_URL + picture;
 
-  console.log("fullName", fullName);
-  console.log("userInfo", userInfo);
+  // console.log("fullName", fullName);
+  // console.log("userInfo", userInfo);
+  // console.log("--workPlace:", workPlace?.userType);
 
   return (
     <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
@@ -119,14 +120,16 @@ export const DashboardHeader = () => {
                 setOpen(false);
               }}
             />
-            <DropdownItem
-              icon={ICONS.Settings}
-              label="تنظیمات"
-              onClick={() => {
-                setMenuItemsState((prev) => ({ ...prev, settings: true }));
-                setOpen(false);
-              }}
-            />
+            {workPlace?.userType !== 2 && (
+              <DropdownItem
+                icon={ICONS.Settings}
+                label="تنظیمات"
+                onClick={() => {
+                  setMenuItemsState((prev) => ({ ...prev, settings: true }));
+                  setOpen(false);
+                }}
+              />
+            )}
             <DropdownItem
               icon={ICONS.LogOut}
               label="خروج"

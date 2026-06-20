@@ -70,9 +70,9 @@ export const WorkPlaceModal = ({
   const [showModal, setShowModal] = useState<boolean>(false);
 
   const handleClose = () => {
-    dispatchUserInfo(null);
-    dispatchWorkPlace(null);
-    dispatchToken(null);
+    // dispatchUserInfo(null);
+    // dispatchWorkPlace(null);
+    // dispatchToken(null);
     onClose();
   };
 
@@ -171,7 +171,7 @@ export const WorkPlaceModal = ({
       await revalidateCenterSettings(values.center);
 
       handleRedirect();
-    }
+    },
   );
 
   if (!showModal) return null;

@@ -223,12 +223,16 @@ const SearchInput = () => {
                 (p) => p.value.toString() === state.inputValue,
               ) ?? null
             }
-            onChange={(o) =>
+            onChange={(o) => {
+              if (o) {
+                router.push(`/centers?cityId=${o.value}`);
+              }
+
               dispatchFunc({
                 type: ActionKind.InputValue,
                 payload: o ? o.value.toString() : "",
-              })
-            }
+              });
+            }}
             className="!w-full !rounded-md !pr-[130px] !m-0 !p-0 !text-base !font-medium !bg-white !border-2 !border-gray-200 !text-gray-100 focus:!outline-none placeholder:!text-base"
           />
         );
