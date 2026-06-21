@@ -28,6 +28,7 @@ import Link from "next/link";
 import { Services } from "@/common/ui/services";
 import Blogs from "../sections/center/blogs";
 import Doctors from "../sections/center/doctors";
+import moment from "jalali-moment";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -66,7 +67,9 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                 <div className="bg-white/20 backdrop-blur-md rounded-xl px-6 py-3 border border-white/30">
                   <p className="text-sm opacity-80 py-1">تاریخ تاسیس</p>
                   <p className="text-lg font-bold flex gap-2">
-                    {centerData.center?.dateOfEstablishment}
+                    {moment(centerData.center.dateOfEstablishment!).format(
+                      "jYYYY/jM/jD",
+                    )}
                     <Calendar size={24} />
                   </p>
                 </div>
@@ -186,7 +189,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </div>
       </section>
 
-      {/* Doctors */}
       <Doctors centerData={centerData} doctorId={doctorId} />
 
       {/* Departments & Insurances */}

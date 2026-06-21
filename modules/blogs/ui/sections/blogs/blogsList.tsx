@@ -41,6 +41,7 @@ export const BlogsList = () => {
     getBlogsData();
   }, [
     allSearchParams?.title,
+    allSearchParams?.center,
     allSearchParams?.pageNumber,
     allSearchParams?.pageSize,
   ]);
