@@ -26,9 +26,10 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
-  const [showMore, setShowMore] = useState(false);
+  const [showMore, setShowMore] = useState(true);
 
   const selectedDoctorId = searchParams.get(SELECTED_DOCTOR_QUERY_KEY);
+
   const handleClick = (doctorId: string) => {
     startTransition(() => {
       const url = qs.stringifyUrl(
@@ -49,7 +50,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
   };
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-center justify-center gap-2 relative">
+    <div className="grid grid-cols-4 grid-rows-4 max-w-[60%] gap-4">
       {doctors
         .slice(0, showMore ? doctors.length : MAX_DISPLAY_SERVICES)
         .map((d, index) => (
@@ -86,25 +87,49 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
             </p>
           </button>
         ))}
+
       {!showMore &&
         doctors
           .slice(MAX_DISPLAY_SERVICES, 2 * MAX_DISPLAY_SERVICES)
           .map((d, index) => (
-            <p
+            <button
               key={index}
-              className="border border-gray-200 text-sm rounded-lg min-w-[100px] text-center px-4 py-2"
+              type="button"
+              disabled={isPending}
+              className={cn(
+                "cursor-pointer border border-gray-200 rounded-lg min-w-[190px] px-2 py-1 flex items-center gap-2 hover:bg-gray-100 transition-colors duration-300 hover:shadow-md disabled:cursor-not-allowed",
+                selectedDoctorId === d.id.toString() &&
+                  "bg-primary border-0 text-white hover:bg-primary hover:shadow-none",
+                isPending && "opacity-50",
+                isPending &&
+                  selectedDoctorId !== d.id.toString() &&
+                  "bg-transparent",
+              )}
+              onClick={() => handleClick(d.id.toString())}
             >
-              {d.fullName}
-            </p>
+              <div className="size-8 relative overflow-hidden rounded-full">
+                <Image
+                  src={
+                    d.picture ? BASE_URL + d.picture : "/images/noProfile.png"
+                  }
+                  alt="doctorProfile"
+                  fill
+                  unoptimized
+                />
+              </div>
+              <p
+                className={cn(
+                  "text-sm text-center",
+                  selectedDoctorId === d.id.toString() && "text-gray-50",
+                )}
+              >
+                {d.fullName}
+              </p>
+            </button>
           ))}
-      {doctors.length > MAX_DISPLAY_SERVICES && (
-        <div
-          className={cn(
-            "absolute -bottom-1 w-full flex justify-center bg-white/10 backdrop-blur-xs py-1 rounded border border-white/20 shadow-inner",
-            showMore &&
-              "relative bottom-0 col-span-2 md:col-span-3 lg:col-span-4 xl:col-span-5  border-0 shadow-none",
-          )}
-        >
+
+      {/* {doctors.length > MAX_DISPLAY_SERVICES && (
+        <div>
           <ButtonUI
             onClick={() => setShowMore((prev) => !prev)}
             className="!px-2 !py-1"
@@ -112,7 +137,7 @@ export function DoctorCard({ doctors }: DoctorCardProps) {
             {showMore ? "کمتر" : "بیشتر"}
           </ButtonUI>
         </div>
-      )}
+      )} */}
     </div>
   );
 }

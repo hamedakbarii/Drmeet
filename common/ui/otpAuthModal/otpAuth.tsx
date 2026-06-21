@@ -47,19 +47,20 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
     onClose();
   };
 
-  // const { isCoolingDown, secondsLeft, startCooldown } = useCooldown({
-  //   storageKey: OTP_EXPIRES_AT_KEY,
-  //   durationMs: 3 * 60 * 1000,
-  // });
+  const { isCoolingDown, secondsLeft, startCooldown } = useCooldown({
+    storageKey: OTP_EXPIRES_AT_KEY,
+    durationMs: 2 * 60 * 1000,
+  });
+
   const { isPending, onSubmit } = useAbortableCall(
     async (values: IForm, { signal }) => {
-      // if (isCoolingDown) return null;
+      if (isCoolingDown) return null;
 
       const isRegistered = await checkRegistration(
         {
           UserName: values.nationalCode,
         },
-        { signal }
+        { signal },
       );
 
       return { isRegistered, userName: values.nationalCode };
@@ -77,13 +78,13 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
       });
       if (!res) return;
 
-      // startCooldown();
+      startCooldown();
       const { message } = res;
 
       toast.success(message);
       return onChangeStep(Steps.OtpAuthLogin, userName);
     },
-    (error) => console.log("ERROR_IN_PHONE_NUMBER_FORM", error)
+    (error) => console.log("ERROR_IN_PHONE_NUMBER_FORM", error),
   );
 
   return (
@@ -110,6 +111,7 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
             />
           )}
         />
+
         <ErrorMessage
           errors={errors}
           name="nationalCode"
@@ -118,19 +120,19 @@ export const OtpAuth = ({ onChangeStep, onClose }: OtpAuthProps) => {
           )}
         />
       </div>
-{/* 
+
       {isCoolingDown && (
-        <p className="text-sm text-gray-500 text-center">
+        <p className="text-sm text-gray-500 text-center flex gap-2">
           ارسال مجدد تا
           <span>
             {`${toPersianDigits(
-              Math.floor(secondsLeft / 60)
+              Math.floor(secondsLeft / 60),
             )}:${toPersianDigits(
-              (secondsLeft % 60).toString().padStart(2, "0")
+              (secondsLeft % 60).toString().padStart(2, "0"),
             )}`}
           </span>
         </p>
-      )} */}
+      )}
 
       <div className="sticky bottom-0 bg-white flex items-center justify-center gap-2 py-2 mt-3">
         <SubmitButtons

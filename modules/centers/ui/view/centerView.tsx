@@ -24,8 +24,10 @@ import { PictureTypesLabel } from "@/constants/enums";
 import { PictureGallery } from "@/common/ui/pictureGallery";
 import { CenterQA } from "../sections/center/centerQA";
 import Link from "next/link";
-import { CenterBlogsSlider } from "../sections/center/centerBlogsSlider";
+// import { CenterBlogsSlider } from "../sections/center/centerBlogsSlider";
 import { Services } from "@/common/ui/services";
+import Blogs from "../sections/center/blogs";
+import Doctors from "../sections/center/doctors";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -36,16 +38,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
   const { center, servicesAvailable } = centerData;
   const BASE_URL =
     process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
-
-  const generateCenterDoctorOptions = () => {
-    if (!centerData.centerDoctors) return [];
-    const doctors = centerData.centerDoctors;
-    return doctors.map((d) => ({
-      label: d.fullName,
-      value: d.id,
-      picture: d.picture,
-    }));
-  };
 
   // console.log("--center", center);
 
@@ -195,52 +187,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       </section>
 
       {/* Doctors */}
-      <section className="container mx-auto px-4 py-28 xl:relative">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-            پزشکان مرکز
-          </h2>
-        </div>
-
-        <div className="w-full flex flex-col lg:flex-row gap-4">
-          <div className="w-full h-[300px]">
-            <div className="bg-white rounded-3xl p-6 border border-slate-100 h-full w-full">
-              {centerData.centerDoctors.length > 0 ? (
-                <DoctorCard doctors={centerData.centerDoctors} />
-              ) : (
-                <div className="text-center py-12">
-                  <Users size={48} className="text-slate-300 mx-auto mb-4" />
-                  <p className="text-slate-500">
-                    پزشکی برای این مرکز ثبت نشده است
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="w-full xl:w-[35%] xl:absolute xl:top-15 xl:left-20">
-            <div className="bg-gradient-to-br xl:h-[450px] from-blue-50 to-indigo-50 rounded-3xl p-6 border border-blue-100 sticky top-24">
-              <Suspense
-                fallback={
-                  <div className="flex items-center justify-center gap-2 py-8">
-                    <ICONS.Loader className="size-6 animate-spin text-blue-500" />
-                    <p className="text-sm text-slate-600">
-                      در حال دریافت اطلاعات...
-                    </p>
-                  </div>
-                }
-              >
-                <DoctorVisitInfo
-                  centerId={centerData.center.id}
-                  selectedDoctorId={doctorId}
-                  centerDoctorOptions={generateCenterDoctorOptions()}
-                />
-              </Suspense>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Doctors centerData={centerData} doctorId={doctorId} />
 
       {/* Departments & Insurances */}
       <section className="container mx-auto px-4 py-16">
@@ -472,19 +419,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </div>
       </section>
 
-      {/* Blogs */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="px-6 py-20 rounded-lg">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-              مقالات
-            </h2>
-          </div>
-
-          <CenterBlogsSlider centerId={center.id} />
-        </div>
-      </section>
+      <Blogs centerId={center.id} />
 
       {/* Comments */}
       <section className="container mx-auto px-4 py-16">
@@ -525,9 +460,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                   width={30}
                   height={30}
                 />
-                <span className="absolute -bottom-8 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  فیسبوک
-                </span>
               </Link>
 
               <Link
@@ -540,9 +472,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                   width={30}
                   height={30}
                 />
-                <span className="absolute -bottom-8 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  اینستاگرام
-                </span>
               </Link>
 
               <Link
@@ -555,9 +484,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                   width={30}
                   height={30}
                 />
-                <span className="absolute -bottom-8 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  واتساپ
-                </span>
               </Link>
 
               <Link
@@ -570,9 +496,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                   width={30}
                   height={30}
                 />
-                <span className="absolute -bottom-8 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  تلگرام
-                </span>
               </Link>
             </div>
           </div>

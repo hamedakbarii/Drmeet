@@ -8,7 +8,7 @@ import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 import { OtpInput } from "reactjs-otp-input";
 
-import { getUserDetail } from "@/common/services";
+import { getUserDetail, sendSmsVerficationByUserName } from "@/common/services";
 import { otpLogin } from "@/modules/auth/services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
@@ -22,6 +22,9 @@ import { OtpAuthLoginSchema } from "@/constants/schemas";
 import { Steps } from ".";
 import { ICONS } from "@/constants/icons";
 import { IGetUserDetailResponse } from "@/common/services/models/IGetUserDetailResponse";
+import { useCooldown } from "@/hooks/useCoolDown";
+import { OTP_EXPIRES_AT_KEY } from "@/constants/keys";
+import { toPersianDigits } from "@/lib/dateTimeHelper";
 
 interface OtpAuthLoginProps {
   nationalCode: string;
@@ -73,7 +76,7 @@ export const OtpAuthLogin = ({
           username: values.username,
           code: values.code,
         },
-        { signal }
+        { signal },
       );
       if (!data) return null;
 
@@ -89,7 +92,24 @@ export const OtpAuthLogin = ({
 
       loadUserData();
     },
-    (error) => console.log("ERROR_IN_PHONE_NUMBER_FORM", error)
+    (error) => console.log("ERROR_IN_PHONE_NUMBER_FORM", error),
+  );
+
+  const { isPending: isResending, onSubmit: resendOtp } = useAbortableCall(
+    async () => {
+      const res = await sendSmsVerficationByUserName({
+        userName: nationalCode,
+      });
+
+      return res;
+    },
+    (res) => {
+      if (!res) return;
+
+      startCooldown();
+      toast.success(res.message);
+    },
+    (error) => console.log("ERROR_RESEND_OTP", error),
   );
 
   const { isPending: isLoadingUserData, onSubmit: loadUserData } =
@@ -113,7 +133,7 @@ export const OtpAuthLogin = ({
 
         if (onCompelete) onCompelete();
         handleClose();
-      }
+      },
     );
 
   useEffect(() => {
@@ -125,6 +145,11 @@ export const OtpAuthLogin = ({
 
     handleSubmit(onSubmit)();
   }, [code]);
+
+  const { isCoolingDown, secondsLeft, startCooldown } = useCooldown({
+    storageKey: OTP_EXPIRES_AT_KEY,
+    durationMs: 2 * 60 * 1000,
+  });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-8 pb-5">
@@ -195,6 +220,30 @@ export const OtpAuthLogin = ({
             <p className="text-rose-500 text-sm mr-1.5">{message}</p>
           )}
         />
+      </div>
+
+      <div className="flex items-center justify-center mt-4">
+        {isCoolingDown ? (
+          <p className="text-sm text-gray-500 flex gap-2">
+            ارسال مجدد تا
+            <span className="font-medium">
+              {`${toPersianDigits(
+                Math.floor(secondsLeft / 60),
+              )}:${toPersianDigits(
+                (secondsLeft % 60).toString().padStart(2, "0"),
+              )}`}
+            </span>
+          </p>
+        ) : (
+          <ButtonUI
+            variant="text"
+            className="bg-[#019ce3]"
+            onClick={resendOtp}
+            disabled={isPending || isLoadingUserData || isResending}
+          >
+            ارسال مجدد کد
+          </ButtonUI>
+        )}
       </div>
     </form>
   );
