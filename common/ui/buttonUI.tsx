@@ -23,8 +23,8 @@ export const ButtonUI: FC<IBtnUiKitProps> = ({
       disabled={loading}
       className={cn(
         "!flex !gap-x-0",
-        variant === "contained" && "!text-white",
-        (loading || props.disabled) && "!bg-gray-300"
+        variant === "contained" && "!text-white !bg-primary",
+        (loading || props.disabled) && "!bg-gray-300",
       )}
       ref={ref}
       {...props}

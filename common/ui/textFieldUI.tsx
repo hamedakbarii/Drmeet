@@ -14,8 +14,7 @@ import { IReactFormHookProps } from "@/constants/types";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export interface ITextFieldUiKitProps
-  extends BaseTextFieldProps,
-    IReactFormHookProps {
+  extends BaseTextFieldProps, IReactFormHookProps {
   onChange?: (value: string) => void;
   queryKey?: string;
   debounced?: boolean;
@@ -66,7 +65,7 @@ export const TextFieldUI: FC<ITextFieldUiKitProps> = ({
           {
             skipNull: true,
             skipEmptyString: true,
-          }
+          },
         );
 
         router.push(url);
@@ -82,14 +81,14 @@ export const TextFieldUI: FC<ITextFieldUiKitProps> = ({
 
   if ((debounced && !queryKey) || (!debounced && queryKey))
     console.warn(
-      "You're using the TextFieldUI debounce feature in the wrong order(you must provide both 'debounce' and 'queryKey')"
+      "You're using the TextFieldUI debounce feature in the wrong order(you must provide both 'debounce' and 'queryKey')",
     );
 
   return queryKey ? (
     <TextField
       defaultValue={defaultValue}
       size="small"
-      className="w-full"
+      className="w-full border focus:!border-primary"
       slotProps={{ input: InputProps, ...slotProps }}
       onChange={onChangeHandler}
       label={
@@ -108,7 +107,7 @@ export const TextFieldUI: FC<ITextFieldUiKitProps> = ({
   ) : (
     <TextField
       size="small"
-      className="w-full"
+      className="w-full focus:!border focus:!border-red-500"
       slotProps={{ input: InputProps, ...slotProps }}
       onChange={onChangeHandler}
       label={

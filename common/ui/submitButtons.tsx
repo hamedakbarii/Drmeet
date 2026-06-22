@@ -53,7 +53,7 @@ export const SubmitButtons = ({
     <div
       className={cn(
         "bg-inherit flex items-center justify-center gap-2 py-2 size-full",
-        className
+        className,
       )}
     >
       <ButtonUI
@@ -63,7 +63,7 @@ export const SubmitButtons = ({
         color={submitColor}
         endIcon={submitEndIcon}
         startIcon={submitStartIcon}
-        className="!text-base !px-7 !py-1"
+        className="!text-base !px-7 !py-1 !bg-[#019ce3]"
         onClick={onSubmit}
       >
         {submitLabel}

@@ -139,7 +139,7 @@ export const Filter = () => {
       <ButtonUI
         disabled={isLoading}
         type="submit"
-        className="!w-fit lg:!h-fit !px-3 !py-2.5 !min-w-fit"
+        className="!w-fit lg:!h-fit !px-3 !py-2.5 !min-w-fit !bg-primary"
       >
         {isLoading ? (
           <ICONS.Loader className="size-5 animate-spin" />

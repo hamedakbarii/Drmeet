@@ -6,6 +6,7 @@ import { Checkbox, FormControlLabel } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
+import { cn } from "@/lib/cn";
 
 import { getDoctorsSelectList } from "@/modules/doctors/services";
 import { editCenterSettings } from "../../../services";
@@ -19,11 +20,10 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { AppointmentType } from "@/constants/enums";
 import { CenterSettingsSchema } from "@/constants/schemas";
 import { User } from "@/constants/enums";
-import {
-  AutocompleteCustom,
-  ICustomAutoCompleteOptions,
-} from "@/common/ui/autoCompleteUI";
+import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
+import LayoutSettingsTab from "./tabs/layoutSettingsTab";
+import DoctorSettingsTab from "./tabs/doctorSettingsTab";
 
 interface CenterSettingsProps {
   onClose: () => void;
@@ -31,9 +31,42 @@ interface CenterSettingsProps {
 
 type IForm = z.infer<typeof CenterSettingsSchema>;
 
+const Tabs = ({
+  tabs,
+  activeTab,
+  onChange,
+}: {
+  tabs: string[];
+  activeTab: number;
+  onChange: (index: number) => void;
+}) => {
+  return (
+    <div className="flex border-b border-gray-200 mb-6">
+      {tabs.map((tab, index) => (
+        <button
+          key={index}
+          type="button"
+          onClick={() => onChange(index)}
+          className={cn(
+            "px-4 py-2 text-sm font-medium transition-all duration-200 border-b-2",
+            activeTab === index
+              ? "border-blue-500 text-blue-600"
+              : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300",
+          )}
+        >
+          {tab}
+        </button>
+      ))}
+    </div>
+  );
+};
+
 export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
   const { userInfo, centerSettings, revalidateCenterSettings } =
     useAppLocalStorageStore((s) => s);
+
+  const [activeTab, setActiveTab] = useState(0);
+  const tabs = ["پزشک پیش فرض", "تنظیمات چیدمان"];
 
   const { control, handleSubmit } = useForm<IForm>({
     defaultValues: {
@@ -60,7 +93,7 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
 
   const loadCenterDoctors = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     try {
       const data = await getDoctorsSelectList(
@@ -68,12 +101,12 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
           Q: params.searchedValue,
           PageNumber: params.PageNumber,
           PageSize: 1000,
-          CenterId : userInfo!.user.personalInfo.customId , 
-          status : true
+          CenterId: userInfo!.user.personalInfo.customId,
+          status: true,
         },
         {
           signal,
-        }
+        },
       );
       if (!data) return;
 
@@ -83,7 +116,7 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
         picture: d.picture?.startsWith("/") ? d.picture : null,
       }));
       setDoctorsListOptions((prev) =>
-        params.PageNumber === 1 ? options : [...prev, ...options]
+        params.PageNumber === 1 ? options : [...prev, ...options],
       );
 
       return data;
@@ -96,7 +129,7 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
     async (values: IForm, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
 
       if (!hasAccess) {
@@ -113,7 +146,7 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
         },
         {
           signal,
-        }
+        },
       );
       if (!res) return null;
 
@@ -126,61 +159,39 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
       toast.success(message);
       handleClose();
     },
-    (error) => console.error("ERROR_IN_UPDATING_CENTER_SETTINGS", error)
+    (error) => console.error("ERROR_IN_UPDATING_CENTER_SETTINGS", error),
   );
 
   return (
     <DialogUI
       open
       onClose={handleClose}
-      title="تنظیمات"
-      contentClassName="relative !pb-14"
+      title="تنظیمات مرکز"
+      contentClassName="relative !pb-14 min-h-[500px]"
+      maxWidth="md"
     >
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="grid grid-cols-2 gap-2"
-      >
-        <Controller
-          control={control}
-          name="appointmentType"
-          render={({ field }) => (
-            <FormControlLabel
-              disabled={isPending}
-              label="استفاده از نوبت دهی پارسیزطب"
-              control={
-                <Checkbox
-                  checked={field.value === AppointmentType.ParsizTeb}
-                  onChange={(e, checked) =>
-                    field.onChange(
-                      checked
-                        ? AppointmentType.ParsizTeb
-                        : AppointmentType.DrMeet
-                    )
-                  }
-                />
-              }
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="defaultDoctor"
-          render={({ field }) => (
-            <AutocompleteCustom
-              {...field}
-              label="پزشک پیش فرض"
-              selectOption={doctorsListOptions}
-              onLoadMore={loadCenterDoctors}
-            />
-          )}
-        />
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
 
-        <div className="col-span-2 absolute bottom-0 right-1/2 translate-x-1/2 bg-white flex items-center justify-center gap-2 py-2 mt-3">
+        <div className="min-h-[250px]">
+          {activeTab === 0 && (
+            <DoctorSettingsTab
+              control={control}
+              isPending={isPending}
+              doctorsListOptions={doctorsListOptions}
+              loadCenterDoctors={loadCenterDoctors}
+            />
+          )}
+
+          {activeTab === 1 && <LayoutSettingsTab />}
+        </div>
+
+        <div className="absolute bottom-2 right-1/2 translate-x-1/2 bg-white flex items-center justify-center gap-2 py-2 pt-5 w-full border-t border-gray-100">
           <ButtonUI
             loading={isPending}
             type="submit"
             color="primary"
-            className="!text-base !px-7 !py-1"
+            className="!text-base !px-7 !py-1 bg-primary!"
             onClick={handleSubmit(onSubmit)}
           >
             ثبت
