@@ -36,11 +36,14 @@ export const AddDoctorToDepartment = ({
   doctorName,
   onClose,
 }: AddDoctorToDepartmentProps) => {
+
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
+
   const {
     handlers: { getCenterDoctorsList },
   } = useCenterDoctorsCtx();
+  
   const {
     control,
     formState: { errors },

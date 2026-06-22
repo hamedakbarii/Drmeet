@@ -4,7 +4,7 @@ import Image from "next/image";
 import { MapUI } from "@/common/ui/map";
 
 import { Commnets } from "./commnets";
-import { DoctorVisitInfo } from "./doctorVisitInfo";
+import { DoctorVisitInfo } from "./doctors/doctorVisitInfo";
 
 import { IGetCenterByIdResponse } from "@/modules/centers/services/models/IGetCenterByIdResponse";
 import { ICONS } from "@/constants/icons";

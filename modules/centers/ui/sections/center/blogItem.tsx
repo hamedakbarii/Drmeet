@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ToShamsiDate } from "@/lib/dateTimeHelper";
 
 import { IGetCenterBlogsResponse } from "@/common/services/models/IGetCenterBlogsResponse";
+import { ICONS } from "@/constants/icons";
 
 interface BlogItemProps {
   blog: IGetCenterBlogsResponse["list"][number];
@@ -16,35 +17,36 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <Link
       href={`/blogs/${blog.id}`}
-      className="inline-block hover:shadow-md transition-shadow duration-300 bg-gray-50 border border-slate-100 w-full lg:max-w-[280px] rounded-xl overflow-hidden space-y-3 pb-2 h-[310px] relative"
+      className="group relative flex flex-col justify-start items-start gap-2 bg-gray-50 rounded-xl shadow-md w-[250px] transition-all duration-300 hover:shadow-xl overflow-hidden"
     >
-      <div className="flex flex-col justify-start items-end gap-4 h-[400px]">
-        {/* <span className="text-sm text-gray-400 pl-2">
-          {ToShamsiDate(blog.createDate)}
-        </span> */}
+      <div className="relative w-full h-44 overflow-hidden rounded-t-xl">
+        <Image
+          loading="eager"
+          priority
+          src={
+            blog.imagePath ? BASE_URL + blog.imagePath : "/images/noPhoto.png"
+          }
+          alt={blog.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+          className="object-cover"
+          unoptimized
+        />
+      </div>
 
-        <div className="relative sm:w-[280px] h-44">
-          <Image
-            loading="eager"
-            priority
-            src={
-              blog.imagePath ? BASE_URL + blog.imagePath : "/images/noPhoto.png"
-            }
-            alt={blog.title}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
-            className="object-cover"
-            unoptimized
-          />
-        </div>
-        <div dir="rtl" className="w-full flex flex-col gap-2 px-2">
-          <p className="text-black-600 w-full text-base font-medium line-clamp-1 text-center">
-            {blog.title}
-          </p>
-          <p className="text-gray-500 text-sm line-clamp-3 text-center">
-            {blog.summaryText}
-          </p>
-        </div>
+      <div
+        dir="rtl"
+        className="w-full flex flex-col items-start justify-start gap-2 px-2 pb-6"
+      >
+        <p className="w-32 text-base line-clamp-1 text-[#08509E] group-hover:text-blue-600 transition-colors">
+          {blog.title}
+        </p>
+        <p className="text-sm leading-6 w-48 line-clamp-3 text-justify pb-5 group-hover:text-gray-700 transition-colors">
+          {blog.summaryText}
+        </p>
+        <span className="absolute bottom-2 right-2 transition-all duration-300 group-hover:translate-x-1 group-hover:scale-110">
+          <ICONS.ArrowLeft size={20} color="gray" />
+        </span>
       </div>
     </Link>
   );

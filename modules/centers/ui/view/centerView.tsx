@@ -13,10 +13,6 @@ import {
   Stethoscope,
   Shield,
 } from "lucide-react";
-import { ICONS } from "@/constants/icons";
-import { DoctorCard } from "../sections/center/doctorCard";
-import { Suspense } from "react";
-import { DoctorVisitInfo } from "../sections/center/doctorVisitInfo";
 import Image from "next/image";
 import { Commnets } from "../sections/center/commnets";
 import { MapUI } from "@/common/ui/map";
@@ -24,11 +20,11 @@ import { PictureTypesLabel } from "@/constants/enums";
 import { PictureGallery } from "@/common/ui/pictureGallery";
 import { CenterQA } from "../sections/center/centerQA";
 import Link from "next/link";
-// import { CenterBlogsSlider } from "../sections/center/centerBlogsSlider";
 import { Services } from "@/common/ui/services";
 import Blogs from "../sections/center/blogs";
-import Doctors from "../sections/center/doctors";
+import Doctors from "../sections/center/doctors/doctors";
 import moment from "jalali-moment";
+import ServicesPage from "../sections/center/services";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -181,7 +177,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
               </h2>
             </div>
             <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-100">
-              <p className="text-slate-600 leading-relaxed text-base md:text-lg">
+              <p className="text-slate-600 leading-relaxed text-base md:text-lg text-justify">
                 {center.description || "توضیحاتی برای این مرکز ثبت نشده است."}
               </p>
             </div>
@@ -283,18 +279,10 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       </section>
 
       {/* Services */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="space-y-2 p-6 rounded-lg">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-              خدمات قابل ارائه
-            </h2>
-          </div>
-
-          <Services services={servicesAvailable?.map((s) => s.name) || []} />
-        </div>
-      </section>
+      <ServicesPage
+        servicesAvailable={servicesAvailable}
+        centerData={centerData}
+      />
 
       {/* Gallery */}
       <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-slate-50/50 to-white">
@@ -324,7 +312,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </h2>
           </div>
           <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-100">
-            <p className="text-slate-600 leading-relaxed text-base md:text-lg">
+            <p className="text-slate-600 leading-relaxed text-base md:text-lg text-justify">
               {center.description || "توضیحاتی برای این مرکز ثبت نشده است."}
             </p>
           </div>

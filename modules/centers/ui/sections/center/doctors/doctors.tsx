@@ -3,7 +3,8 @@ import { DoctorCard } from "./doctorCard";
 import { Suspense } from "react";
 import { ICONS } from "@/constants/icons";
 import { DoctorVisitInfo } from "./doctorVisitInfo";
-import { TextFieldUI } from "@/common/ui/textFieldUI";
+import Departments from "./departments";
+import { DoctorProvider } from "./context";
 
 interface centerDoctorsProps {
   centerData: any;
@@ -22,7 +23,7 @@ const Doctors = ({ centerData, doctorId }: centerDoctorsProps) => {
   };
 
   return (
-    <div>
+    <DoctorProvider centerData={centerData}>
       <section className="container mx-auto px-4 py-28 xl:relative">
         <div className="flex gap-6">
           <div className="flex items-center gap-3 mb-8">
@@ -32,28 +33,24 @@ const Doctors = ({ centerData, doctorId }: centerDoctorsProps) => {
             </h2>
           </div>
 
-          <div className="flex">
-            <TextFieldUI label="بخش" fullWidth />
-          </div>
+          <Departments centerData={centerData} />
         </div>
 
         <div className="w-full flex flex-col lg:flex-row gap-4">
-          <div className="w-full h-[320px] overflow-auto">
-            <div className="bg-white rounded-3xl p-6 border border-slate-100 h-full w-full">
-              {centerData.centerDoctors.length > 0 ? (
-                <DoctorCard doctors={centerData.centerDoctors} />
-              ) : (
-                <div className="text-center py-12">
-                  <Users size={48} className="text-slate-300 mx-auto mb-4" />
-                  <p className="text-slate-500">
-                    پزشکی برای این مرکز ثبت نشده است
-                  </p>
-                </div>
-              )}
-            </div>
+          <div className="w-full h-[500px] xl:h-[320px] overflow-auto bg-white p-6 rounded-lg">
+            {centerData.centerDoctors.length > 0 ? (
+              <DoctorCard />
+            ) : (
+              <div className="text-center py-12">
+                <Users size={48} className="text-slate-300 mx-auto mb-4" />
+                <p className="text-slate-500">
+                  پزشکی برای این مرکز ثبت نشده است
+                </p>
+              </div>
+            )}
           </div>
 
-          <div className="w-full xl:w-[35%] xl:absolute xl:top-15 xl:left-15">
+          <div className="w-full xl:w-[35%] xl:absolute xl:top-24 xl:left-15">
             <div className="bg-gradient-to-br xl:h-[450px] from-blue-50 to-indigo-50 rounded-3xl p-6 border border-blue-100 sticky top-24">
               <Suspense
                 fallback={
@@ -75,7 +72,7 @@ const Doctors = ({ centerData, doctorId }: centerDoctorsProps) => {
           </div>
         </div>
       </section>
-    </div>
+    </DoctorProvider>
   );
 };
 

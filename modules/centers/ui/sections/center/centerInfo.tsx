@@ -5,7 +5,7 @@ import { ToShamsiDate } from "@/lib/dateTimeHelper";
 import { Services } from "@/common/ui/services";
 import { PictureGallery } from "@/common/ui/pictureGallery";
 
-import { DoctorCard } from "./doctorCard";
+import { DoctorCard } from "./doctors/doctorCard";
 import { CenterBlogsSlider } from "./centerBlogsSlider";
 import { CenterQA } from "./centerQA";
 
