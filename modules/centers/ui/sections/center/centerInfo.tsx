@@ -74,7 +74,7 @@ export const CenterInfo = ({ centerData }: CenterInfoProps) => {
 
           {centerData.centerDoctors.length > 0 ? (
             <div className="p-2">
-              <DoctorCard doctors={centerData.centerDoctors} />
+              <DoctorCard />
             </div>
           ) : (
             <span className="text-sm text-gray-500">

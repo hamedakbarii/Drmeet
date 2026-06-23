@@ -1,3 +1,7 @@
+// modules/centers/ui/sections/center/blogs.tsx
+"use client"; // ✅ اضافه کردن
+
+import { useState, useEffect } from "react";
 import { getCenterBlogs } from "@/common/services";
 import { BlogItem } from "./blogItem";
 import { ICONS } from "@/constants/icons";
@@ -7,12 +11,44 @@ interface blogsProps {
   centerId: number;
 }
 
-const Blogs = async ({ centerId }: blogsProps) => {
-  const centerBlogs = await getCenterBlogs({
-    CenterId: centerId,
-    PageNumber: 1,
-    PageSize: 10,
-  });
+const Blogs = ({ centerId }: blogsProps) => {
+  const [centerBlogs, setCenterBlogs] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const data = await getCenterBlogs({
+          CenterId: centerId,
+          PageNumber: 1,
+          PageSize: 10,
+        });
+        setCenterBlogs(data);
+      } catch (error) {
+        console.error("Error fetching blogs:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBlogs();
+  }, [centerId]);
+
+  if (loading) {
+    return (
+      <section className="container mx-auto px-4 py-16">
+        <div className="flex items-center gap-3 mb-8">
+          <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+          <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+            مقالات
+          </h2>
+        </div>
+        <div className="w-[70%] mx-auto flex justify-center py-8">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="container mx-auto px-4 py-16">
@@ -26,7 +62,7 @@ const Blogs = async ({ centerId }: blogsProps) => {
         </Link>
       </div>
       <div className="w-[70%] mx-auto grid grid-cols-4 gap-4">
-        {centerBlogs?.list?.map((blog) => (
+        {centerBlogs?.list?.map((blog: any) => (
           <BlogItem key={blog.id} blog={blog} />
         ))}
       </div>

@@ -1,57 +1,75 @@
+import { getLoggedInUser } from "@/lib/getLoggedInUser";
 import IcenterSetting from "./types";
 import { customAxios, IResBase } from "@/config/interceptor";
 
-const GetCenterHomePageSetting = async (params: IcenterSetting) => {
+const GetCenterHomePageSetting = async (params: { centerId: number }) => {
+  const token = await getLoggedInUser();
+
+  try {
+    const res = await customAxios.get<any>("/Center/GetCenterHomePageSetting", {
+      params,
+      headers: {
+        Authorization: `Bearer ${token?.token}`,
+      },
+    });
+
+    if (!res || !res.data) return null;
+    return res.data.value;
+  } catch (error) {
+    console.log("ERROR_IN_FETCHING_SETTINGS", error);
+    throw error;
+  }
+};
+
+const RemoveCenterHomePageSetting = async (params: { centerId: number }) => {
+  const token = await getLoggedInUser();
+
   try {
     const res = await customAxios.get<IResBase<IcenterSetting>>(
       "/Center/GetCenterHomePageSetting",
       {
         params,
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
       },
     );
 
-    if (!res || !res.data) return;
-    const { data } = res.data;
-
-    return data;
+    if (!res || !res.data) return null;
+    return res.data.data;
   } catch (error) {
-    console.log("ERROR_IN_FETCHING_DOCTORS", error);
+    console.log("ERROR_IN_FETCHING_SETTINGS", error);
+    throw error;
   }
 };
 
-const RemoveCenterHomePageSetting = async (params: IcenterSetting) => {
+const UpdateCenterHomePageSetting = async (
+  centerId: number,
+  data: IcenterSetting,
+) => {
   try {
-    const res = await customAxios.get<IResBase<IcenterSetting>>(
-      "/Center/RemoveCenterHomePageSetting",
-      {
-        params,
-      },
-    );
-
-    if (!res || !res.data) return;
-    const { data } = res.data;
-
-    return data;
-  } catch (error) {
-    console.log("ERROR_IN_FETCHING_DOCTORS", error);
-  }
-};
-
-const UpdateCenterHomePageSetting = async (params: IcenterSetting) => {
-  try {
-    const res = await customAxios.get<IResBase<IcenterSetting>>(
+    const token = await getLoggedInUser();
+    const res = await customAxios.post<any>(
       "/Center/UpdateCenterHomePageSetting",
+      data,
       {
-        params,
+        params: { centerId },
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
       },
     );
 
-    if (!res || !res.data) return;
-    const { data } = res.data;
+    if (!res || !res.data) return null;
 
-    return data;
+    if (res.data.isSuccess) {
+      return res.data.lstMessage?.[0] || "عملیات با موفقیت انجام شد";
+    }
+
+    return null;
   } catch (error) {
-    console.log("ERROR_IN_FETCHING_DOCTORS", error);
+    console.log("ERROR_IN_UPDATING_SETTINGS", error);
+    throw error;
   }
 };
 
