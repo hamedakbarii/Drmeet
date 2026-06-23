@@ -5,6 +5,7 @@ import { getLoggedInUser } from "@/lib/getLoggedInUser";
 import { getLoggedInUserServer } from "@/app/_actions/getLoggedInUserServer";
 
 export interface IResBase<T> {
+  list: never[];
   data: T | null;
   errors: string[] | null;
   message: string | null;

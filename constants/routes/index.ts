@@ -184,7 +184,7 @@ class Authorization implements IAuthorization {
           },
           {
             href: "/dashboard/feedback",
-            label: "نظر سنجی",
+            label: "نظرسنجی",
             icon: ICONS.Poll,
           },
           // TODO: Uncomment when it's done
@@ -195,12 +195,17 @@ class Authorization implements IAuthorization {
           // },
           {
             href: "/dashboard/sliders",
-            label: "بنر",
+            label: "اسلایدر",
             icon: ICONS.Images,
           },
           {
             href: "/dashboard/edit-profile",
             label: "پروفایل",
+            icon: ICONS.User,
+          },
+          {
+            href: "/dashboard/portfolio",
+            label: "نمونه کار",
             icon: ICONS.User,
           },
         ];
@@ -294,6 +299,7 @@ class Authorization implements IAuthorization {
           "/dashboard/sliders/*",
           "/dashboard/qa/*",
           "/dashboard/feedback/*",
+          "/dashboard/portfolio/*",
         ];
 
         privateRoutes.push(...centerRoutes);

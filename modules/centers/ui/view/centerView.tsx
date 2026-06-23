@@ -32,6 +32,7 @@ import About from "../sections/center/about";
 import { useEffect, useState } from "react";
 import IcenterSetting from "@/modules/dashboard/ui/components/settings/service/types";
 import toast from "react-hot-toast";
+import Portfolio from "../sections/center/portfolio";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -347,6 +348,8 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
         </section>
       )}
+
+      {/* <Portfolio /> */}
 
       {/* Biography */}
       {settings?.biographyIsActive && (
