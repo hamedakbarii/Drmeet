@@ -20,16 +20,17 @@ const GetAllByPortfolio = async (params: IGetAllPortfolio) => {
   } catch {}
 };
 
-const AddCenterPortfolio = async (params: ICreatePortfolio) => {
+const AddCenterPortfolio = async (data: ICreatePortfolio) => {
   const token = await getLoggedInUser();
 
   try {
-    const res = await customAxios.post<IResBase<ICreatePortfolio>>(
-      "/api/CenterPortfolio/",
+    const res = await customAxios.post<IResBase<any>>(
+      "/api/CenterPortfolio/AddCenterPortfolio",
+      data,
       {
-        params: params,
         headers: {
           Authorization: `Bearer ${token?.token}`,
+          "Content-Type": "application/json",
         },
       },
     );

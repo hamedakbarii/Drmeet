@@ -1,111 +1,306 @@
-import { ButtonUI } from "@/common/ui/buttonUI";
-import { useState } from "react";
+import { z } from "zod";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
+import { useCallback, useEffect, useState } from "react";
 
-interface AddPictureModalProps {
-  onClose: () => void;
-  onAdd: (values: {
-    picture: string;
-    pictureExtension: string;
-    pictureType: number;
-  }) => void;
-  isAdding: boolean;
-}
+import { AccessControl } from "@/lib/accessControl";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
+import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
-const AddPortfolioPictureModal = ({
+import { DialogUI } from "@/common/ui/dialogUI";
+import { TextFieldUI } from "@/common/ui/textFieldUI";
+import { FileUploadUI } from "@/common/ui/fileUploadUI";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+
+import { AddPictureSchema } from "@/constants/schemas/AddPictureSchema";
+import { PictureTypes, User } from "@/constants/enums";
+import { FileUploadType } from "@/constants/enums";
+
+import {
+  addCenterPicture,
+  getCenterPictures,
+} from "@/modules/dashboard/services";
+import { PICTURE_TYPE_OPTIONS } from "../../editProfile/center/components/constants";
+import {
+  AddPictureModalProps,
+  CenterPicture,
+} from "../../editProfile/center/components/types/types";
+import { AddCenterPortfolio } from "../service";
+
+const DEFAULT_VALUES = {
+  title: "",
+  picture: "",
+  pictureType: null as PictureTypes | null,
+};
+
+export const AddPortfolioPictureModal = ({
   onClose,
+  onSuccess,
   onAdd,
-  isAdding,
 }: AddPictureModalProps) => {
-  const [picture, setPicture] = useState<string>("");
-  const [pictureType, setPictureType] = useState<number>(1);
-  const [preview, setPreview] = useState<string>("");
+  // ── Hooks ────────────────────────────────────────────────────────────────────
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const workPlace = useAppCookieStore((s) => s.workPlace);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  // ── State ───────────────────────────────────────────────────────────────────
 
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const base64String = reader.result as string;
-      setPicture(base64String);
-      setPreview(base64String);
-    };
-    reader.readAsDataURL(file);
+  const [centerPictures, setCenterPictures] = useState<CenterPicture[]>([]);
+  const [isPictureTypeError, setIsPictureTypeError] = useState(false);
+
+  // ── Form ────────────────────────────────────────────────────────────────────
+
+  const {
+    control,
+    formState: { errors, isSubmitting },
+    handleSubmit,
+    reset,
+    setValue,
+    watch,
+  } = useForm<z.infer<typeof AddPictureSchema>>({
+    defaultValues: DEFAULT_VALUES,
+    resolver: zodResolver(AddPictureSchema),
+  });
+
+  const selectedPictureType = watch("pictureType");
+
+  // ── Helper Functions ────────────────────────────────────────────────────────
+
+  const extractPictureData = (
+    picture: any,
+  ): { base64: string; extension: string } => {
+    let base64 = "";
+    let extension = "jpg";
+
+    if (typeof picture === "string") {
+      base64 = picture;
+    } else if (typeof picture === "object" && picture !== null) {
+      base64 =
+        picture.base64 || picture.data || picture.url || picture.file || "";
+    }
+
+    if (base64) {
+      const matches = base64.match(/^data:image\/([a-zA-Z]+);/);
+      if (matches && matches[1]) {
+        extension = matches[1];
+      } else {
+        const lastDot = base64.lastIndexOf(".");
+        if (lastDot !== -1) {
+          extension = base64.substring(lastDot + 1).split("?")[0];
+        }
+      }
+    }
+
+    return { base64, extension };
   };
 
-  const handleSubmit = () => {
-    if (!picture) {
-      toast.error("لطفاً یک تصویر انتخاب کنید");
+  // ── Callbacks ──────────────────────────────────────────────────────────────
+
+  const loadCenterPictures = useCallback(async () => {
+    const { hasAccess, message } = AccessControl(
+      [User.Center],
+      userInfo?.userRoles,
+    );
+
+    if (!hasAccess) {
+      toast.error(message);
       return;
     }
 
-    const extension =
-      picture.split(",")[0].split("/")[1]?.split(";")[0] || "jpg";
+    if (!workPlace?.centerId) {
+      toast.error("مرکز کاری انتخاب نشده است");
+      return;
+    }
 
-    onAdd({
-      picture,
-      pictureExtension: `.${extension}`,
-      pictureType,
-    });
-  };
+    try {
+      const data = await getCenterPictures(
+        { centerId: workPlace.centerId },
+        { signal: new AbortController().signal },
+      );
+
+      if (!data) return;
+
+      const pictures = data.user.picture.map((p) => ({
+        id: p.pictureId,
+        picture: p.picture,
+        pictureExtension: p.picture.substring(p.picture.lastIndexOf(".")),
+        pictureType: p.pictureType,
+      }));
+
+      setCenterPictures(pictures);
+    } catch (error) {
+      console.error("ERROR_IN_LOADING_CENTER_PICTURES", error);
+      toast.error("خطا در بارگذاری تصاویر");
+    }
+  }, [userInfo?.userRoles, workPlace?.centerId]);
+
+  const handleAddPicture = useCallback(
+    async (values: z.infer<typeof AddPictureSchema>) => {
+      // if (values.pictureType === null || values.pictureType === undefined) {
+      //   setIsPictureTypeError(true);
+      //   toast.error("لطفاً نوع تصویر را انتخاب کنید");
+      //   return;
+      // }
+      setIsPictureTypeError(false);
+
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles,
+      );
+      if (!hasAccess) {
+        toast.error(message);
+        return;
+      }
+
+      if (!workPlace?.centerId) {
+        toast.error("مرکز کاری انتخاب نشده است");
+        return;
+      }
+
+      const { base64: pictureBase64, extension: pictureExtension } =
+        extractPictureData(values.picture);
+
+      if (!pictureBase64) {
+        toast.error("لطفاً یک تصویر انتخاب کنید");
+        return;
+      }
+
+      try {
+        const result = await AddCenterPortfolio({
+          title: "test",
+          centerServiceSelectedId: 0,
+          doctorId: 4530,
+          picture: pictureBase64,
+          pictureExtension: pictureExtension,
+        });
+
+        if (!result) {
+          toast.error("خطا در افزودن تصویر");
+          return;
+        }
+
+        toast.success(result.message || "تصویر با موفقیت افزوده شد");
+
+        await loadCenterPictures();
+
+        reset(DEFAULT_VALUES);
+
+        onSuccess?.();
+
+        onClose();
+      } catch (error) {
+        console.error("ERROR_IN_ADDING_CENTER_PICTURE", error);
+        toast.error("خطا در افزودن تصویر");
+      }
+    },
+    [
+      userInfo?.userRoles,
+      workPlace?.centerId,
+      loadCenterPictures,
+      reset,
+      onSuccess,
+      onClose,
+    ],
+  );
+
+  // ── Effects ────────────────────────────────────────────────────────────────
+
+  useEffect(() => {
+    loadCenterPictures();
+  }, [loadCenterPictures]);
+
+  // ── Handlers ───────────────────────────────────────────────────────────────
+
+  const handleClose = useCallback(() => {
+    reset(DEFAULT_VALUES);
+    setIsPictureTypeError(false);
+    onClose();
+  }, [reset, onClose]);
 
   return (
-    <div className="space-y-4 p-4">
-      {preview && (
-        <div className="flex justify-center">
-          <img
-            src={preview}
-            alt="پیش‌نمایش"
-            className="w-40 h-40 object-cover rounded-lg border border-gray-200"
-          />
-        </div>
-      )}
-
-      <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium text-gray-700">
-          انتخاب تصویر
-        </label>
-        <input
-          type="file"
-          accept="image/*"
-          onChange={handleFileChange}
-          className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
-        />
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium text-gray-700">نوع تصویر</label>
-        <select
-          value={pictureType}
-          onChange={(e) => setPictureType(Number(e.target.value))}
-          className="p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+    <DialogUI
+      title="افزودن تصویر"
+      open
+      onClose={handleClose}
+      maxWidth="md"
+      contentClassName="!px-0"
+    >
+      <div className="pt-2 overflow-y-auto">
+        <form
+          onSubmit={handleSubmit(handleAddPicture)}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-5 px-3"
         >
-          <option value={1}>تصویر اصلی</option>
-          <option value={2}>گالری</option>
-          <option value={3}>اسلایدر</option>
-        </select>
-      </div>
+          <div className="space-y-2 w-full">
+            <Controller
+              control={control}
+              name="title"
+              render={({ field }) => (
+                <TextFieldUI
+                  {...field}
+                  fullWidth
+                  label="عنوان"
+                  required
+                  // disabled={isSubmitting || isGlobalLoading}
+                />
+              )}
+            />
+            <ErrorMessage
+              errors={errors}
+              name="title"
+              render={({ message }) => (
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+              )}
+            />
+          </div>
 
-      {/* دکمه‌ها */}
-      <div className="flex justify-end gap-2 pt-4 border-t">
-        <ButtonUI
-          onClick={onClose}
-          className="!bg-gray-200 !text-gray-700 hover:!bg-gray-300"
-          disabled={isAdding}
-        >
-          لغو
-        </ButtonUI>
-        <ButtonUI
-          onClick={handleSubmit}
-          className="!bg-blue-600 !text-white hover:!bg-blue-700"
-          loading={isAdding}
-          disabled={isAdding}
-        >
-          افزودن
-        </ButtonUI>
+          <div className="col-span-2 space-y-2">
+            <Controller
+              control={control}
+              name="picture"
+              render={({ field }) => (
+                <FileUploadUI
+                  {...field}
+                  value={field.value as any}
+                  onChange={(fileData) => field.onChange(fileData)}
+                  fullWidth
+                  // disabled={isSubmitting || isGlobalLoading}
+                  fileUploadType={FileUploadType.Banner}
+                />
+              )}
+            />
+            <ErrorMessage
+              errors={errors}
+              name="picture"
+              render={({ message }) => (
+                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+              )}
+            />
+          </div>
+
+          <div className="col-span-2 sticky bottom-0 bg-white flex items-center justify-center gap-2 py-1">
+            <ButtonUI
+              type="submit"
+              color="primary"
+              className="!text-base !px-7 !py-1"
+              // disabled={isSubmitting || isGlobalLoading}
+              // loading={isSubmitting || isGlobalLoading}
+            >
+              ثبت
+            </ButtonUI>
+            <ButtonUI
+              color="error"
+              onClick={handleClose}
+              className="!text-base !px-7 !py-1"
+              // disabled={isSubmitting || isGlobalLoading}
+            >
+              لغو
+            </ButtonUI>
+          </div>
+        </form>
       </div>
-    </div>
+    </DialogUI>
   );
 };
 

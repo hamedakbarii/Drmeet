@@ -48,4 +48,5 @@ export type CenterPicture = Omit<
 export interface AddPictureModalProps {
   onClose: () => void;
   onSuccess?: () => void;
+  onAdd?: any;
 }
