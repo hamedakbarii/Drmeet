@@ -22,6 +22,7 @@ import {
 import { IGetCenterGeneralInfosResponse } from "@/modules/dashboard/services/models/IGetCenterGeneralInfosResponse";
 import { ICONS } from "@/constants/icons";
 import BankCenterAccountsPage from "./centerBank";
+import SocialMedia from "./socialMedia/socialMedia";
 
 export const EditCenterProfileSection = () => {
   const {
@@ -39,7 +40,7 @@ export const EditCenterProfileSection = () => {
         setCenterInfo(data);
       },
       (error) => console.log("ERROR_IN_LOADING_CENTER_INFOS", error),
-      setIsLoading
+      setIsLoading,
     );
 
   const renderContent = () => {
@@ -88,8 +89,10 @@ export const EditCenterProfileSection = () => {
         );
       case CenterProfile.Licence:
         return <LicenseForm centerId={centerInfo.user.id} />;
-        case CenterProfile.CenterBank:
+      case CenterProfile.CenterBank:
         return <BankCenterAccountsPage />;
+      case CenterProfile.SocialMedia:
+        return <SocialMedia />;
 
       default:
         return (
@@ -133,6 +136,11 @@ export const EditCenterProfileSection = () => {
     {
       label: CenterProfileLabel[CenterProfile.Licence],
       value: CenterProfile.Licence,
+      disabled: isLoading,
+    },
+    {
+      label: CenterProfileLabel[CenterProfile.SocialMedia],
+      value: CenterProfile.SocialMedia,
       disabled: isLoading,
     },
   ];

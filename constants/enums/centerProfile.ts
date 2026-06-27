@@ -4,7 +4,8 @@ enum CenterProfile {
   Location,
   Licence,
   Picture,
-  CenterBank
+  CenterBank,
+  SocialMedia,
 }
 
 const CenterProfileLabel = {
@@ -14,6 +15,7 @@ const CenterProfileLabel = {
   [CenterProfile.Licence]: "لایسنس",
   [CenterProfile.Picture]: "تصویر",
   [CenterProfile.CenterBank]: "حساب های بانکی",
+  [CenterProfile.SocialMedia]: "شبکه های اجتماعی",
 } as const;
 
 type ICenterProfileLabel = (typeof CenterProfileLabel)[CenterProfile];

@@ -1,0 +1,70 @@
+import { getLoggedInUserServer } from "@/app/_actions/getLoggedInUserServer";
+import { customAxios, IResBase } from "@/config/interceptor";
+
+interface IAddSocial {
+  centerId: number | undefined | null;
+  name: string;
+  address: string;
+  picture: string;
+  pictureExtension: string;
+}
+
+const getCenterSocialMedia = async (centerId: number) => {
+  const token = await getLoggedInUserServer();
+
+  try {
+    const res = await customAxios.get<IResBase<any>>(
+      `/SocialMedia/GetAllByCenter/${centerId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
+      },
+    );
+
+    console.log("--res:", res);
+    return res.data;
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+const AddSocialMedia = async (params: IAddSocial) => {
+  try {
+    const res = await customAxios.post<IResBase<any>>("/api/SocialMedia/Add", {
+      params,
+    });
+    return res.data;
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+const RemoveSocialMedia = async (id: number) => {
+  try {
+    const res = await customAxios.get<IResBase<any>>(
+      `/api/SocialMedia/Remove/${id}`,
+    );
+    return res.data;
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+const updateSocialMedia = async (id: number) => {
+  try {
+    const res = await customAxios.post<IResBase<any>>(
+      `/api/SocialMedia/Update/${id}`,
+    );
+    return res.data;
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+export {
+  getCenterSocialMedia,
+  AddSocialMedia,
+  RemoveSocialMedia,
+  updateSocialMedia,
+};

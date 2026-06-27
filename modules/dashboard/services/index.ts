@@ -2516,7 +2516,7 @@ const getCenterSettings = async (
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterSettingsResponse>>(
-      "Center/Update/GetSetting",
+      "Center/GetSetting",
       {
         ...config,
         params,
