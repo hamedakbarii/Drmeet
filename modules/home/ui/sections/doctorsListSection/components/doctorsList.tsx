@@ -18,7 +18,7 @@ export const DoctorsList = async ({ OrderByType }: DoctorsListProps) => {
   if (!data) return null;
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 w-11/12 mx-auto">
       {data.list.slice(0, 5).map((d) => (
         <DoctorCard key={d.id} doctor={d} />
       ))}

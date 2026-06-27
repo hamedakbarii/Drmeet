@@ -15,7 +15,7 @@ export const InfoSection = () => {
             alt="HealthImage"
           />
         </div>
-        <div className="w-full max-w-sm space-y-2 text-center">
+        <div className="w-full max-w-sm space-y-2 text-center px-4">
           <h2 className="text-3xl text-amber-500">
             {`خدمات ${(24).toLocaleString("fa-IR")} ساعته`}
           </h2>

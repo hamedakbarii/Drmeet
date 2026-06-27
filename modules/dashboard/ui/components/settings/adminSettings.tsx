@@ -98,7 +98,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
           type: s.type,
           maximumSize: s.maximumSize,
           validExtensions: s.validExtensions,
-        })
+        }),
       );
       setValue("siteSettings.fileUploadSetting", fileUploadSettingArray);
     } else {
@@ -116,7 +116,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
   const onAddFileUpload = () => {
     const stalelist = getValues("siteSettings.fileUploadSetting");
     const notSelectedType = fileUploadTypeOptions.find(
-      (o) => !stalelist.some((item) => item.type === o.value)
+      (o) => !stalelist.some((item) => item.type === o.value),
     );
     if (!notSelectedType) return;
 
@@ -142,7 +142,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
     async (values: IForm, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Admin],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
 
       if (!hasAccess) {
@@ -158,12 +158,12 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
             (item) => ({
               ...item,
               maximumSizeFriendlyName: numberToSizeLabel(item.maximumSize),
-            })
+            }),
           ),
         },
         {
           signal,
-        }
+        },
       );
       if (!res) return null;
 
@@ -176,7 +176,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
       toast.success(message);
       handleClose();
     },
-    (error) => console.error("ERROR_IN_UPDATING_CENTER_SETTINGS", error)
+    (error) => console.error("ERROR_IN_UPDATING_CENTER_SETTINGS", error),
   );
 
   useEffect(() => {
@@ -238,7 +238,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
         </div>
 
         <Divider className="!mt-3">تنظیمات آپلود فایل</Divider>
-        <div className="!space-y-3 max-h-56 overflow-y-auto">
+        <div className="!space-y-3 h-full overflow-y-auto">
           <TooltipUI title="افزودن تنظیمات جدید">
             <ButtonUI
               disabled={fileUploadSettingArray.length === FileUploadTypeLength}
@@ -266,7 +266,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
                       selectOption={fileUploadTypeOptions}
                       value={
                         fileUploadTypeOptions.find(
-                          (o) => o.value === field.value
+                          (o) => o.value === field.value,
                         ) || null
                       }
                       onChange={(o) => field.onChange(o ? o.value : null)}
@@ -313,7 +313,7 @@ export const AdminSettings = ({ onClose }: CenterSettingsProps) => {
                       selectOption={fileExtensionOptions}
                       value={
                         fileExtensionOptions.filter((o) =>
-                          field.value.includes(o.value)
+                          field.value.includes(o.value),
                         ) || null
                       }
                       onChange={(o) =>
