@@ -61,7 +61,7 @@ const Blogs = ({ centerId }: blogsProps) => {
           <ICONS.ArrowLeft className="text-gray-500 transition-all duration-300 hover:opacity-70 cursor-pointer" />
         </Link>
       </div>
-      <div className="w-[70%] mx-auto grid grid-cols-4 gap-4">
+      <div className="w-full grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 place-items-center">
         {centerBlogs?.list?.map((blog: any) => (
           <BlogItem key={blog.id} blog={blog} />
         ))}

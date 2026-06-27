@@ -17,7 +17,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
   return (
     <Link
       href={`/blogs/${blog.id}`}
-      className="group relative flex flex-col justify-start items-start gap-2 bg-gray-50 rounded-xl shadow-md w-[250px] transition-all duration-300 hover:shadow-xl overflow-hidden"
+      className="group relative flex flex-col justify-start items-start gap-2 bg-gray-50 rounded-xl shadow-md w-[250px] h-[350px] transition-all duration-300 hover:shadow-xl overflow-hidden"
     >
       <div className="relative w-full h-44 overflow-hidden rounded-t-xl">
         <Image

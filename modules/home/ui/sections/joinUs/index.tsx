@@ -34,9 +34,10 @@ export const JoinUs = () => {
           ثبت نام پزشکان
         </Link>
       </div>
+
       <Link
         href="/register/center"
-        className="order-2 md:order-none p-2 md:p-4 px-7 w-44 text-center rounded-xl bg-[#019CE3] hover:opacity-70 transition-all text-gray-50"
+        className="order-2 md:order-none p-2 md:p-4 px-7 w-[155px] md:w-44 text-center rounded-xl bg-[#019CE3] hover:opacity-70 transition-all text-gray-50 mt-2 md:mt-0"
       >
         ثبت نام مراکز
       </Link>

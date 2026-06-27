@@ -32,7 +32,7 @@ import About from "../sections/center/about";
 import { useEffect, useState } from "react";
 import IcenterSetting from "@/modules/dashboard/ui/components/settings/service/types";
 import toast from "react-hot-toast";
-import Portfolio from "../sections/center/portfolio";
+// import Portfolio from "../sections/center/portfolio";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -102,7 +102,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         <div className="absolute bottom-0 left-0 right-0 z-0 p-6 md:p-12 text-white">
           <div className="container mx-auto">
             <div className="flex flex-col md:flex-row justify-center items-center md:items-end md:justify-between gap-4">
-              <div className="mr-20">
+              <div className="mr-10 md:mr-20">
                 <h1 className="text-xl text-blue-700 md:text-4xl font-bold mb-2 drop-shadow-lg">
                   {centerData.center.name}
                 </h1>
@@ -237,7 +237,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                 </div>
                 <h3 className="text-xl font-bold text-slate-800">بخش‌ها</h3>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {centerData.centerDepartment?.map((d) => (
                   <span
                     key={d.departmentId}
@@ -261,7 +261,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                   بیمه‌های پایه
                 </h3>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 {centerData.contractedBasicInsurances?.map((c) => (
                   <div
                     key={c.id}
@@ -296,7 +296,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                   بیمه‌های تکمیلی
                 </h3>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 {centerData.contractedSupplementalInsurances?.map((c) => (
                   <div
                     key={c.id}
