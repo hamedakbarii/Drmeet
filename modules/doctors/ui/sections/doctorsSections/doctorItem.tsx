@@ -145,6 +145,8 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
         </span>
         <div className="w-full max-w-full md:max-w-[260px] flex flex-col md:flex-row items-center justify-center gap-2">
           <ReserveTime
+            doctorId={doctor.id}
+            // doctorName={doctor.fullName}
             doctor={{
               id: doctor.id,
               name: doctor.fullName,

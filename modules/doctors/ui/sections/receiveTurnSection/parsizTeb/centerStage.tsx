@@ -167,7 +167,7 @@ export const CenterStage = ({
                   : "/images/noProfile.png"
               }
               fill
-              alt={doctor.fullName}
+              alt={doctor.fullName ?? "Doctor"}
               className="object-center"
               unoptimized
             />
