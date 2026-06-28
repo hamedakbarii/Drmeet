@@ -1,49 +1,16 @@
 "use client";
 
 import { DialogUI } from "@/common/ui/dialogUI";
-import { ErrorMessage } from "@hookform/error-message";
 import { Controller, useForm } from "react-hook-form";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { FileUploadType } from "@/constants/enums";
 import { useState } from "react";
 import { AddSocialMedia } from "../service";
 import { ButtonUI } from "@/common/ui/buttonUI";
-
-const AddSocialSchema = z.object({
-  name: z.string().min(1, "عنوان شبکه اجتماعی الزامی است"),
-  address: z
-    .string()
-    .min(1, "آدرس شبکه اجتماعی الزامی است")
-    .url("لطفاً یک آدرس معتبر وارد کنید"),
-  picture: z
-    .instanceof(File, { message: "فایل تصویر نامعتبر است" })
-    .optional()
-    .refine(
-      (file) => {
-        if (!file) return true;
-        const validTypes = [
-          "image/jpeg",
-          "image/png",
-          "image/jpg",
-          "image/svg+xml",
-          "image/webp",
-        ];
-        return validTypes.includes(file.type);
-      },
-      { message: "فرمت فایل باید JPEG, PNG, SVG یا WEBP باشد" },
-    )
-    .refine(
-      (file) => {
-        if (!file) return true;
-        return file.size <= 2 * 1024 * 1024;
-      },
-      { message: "حجم فایل نباید بیشتر از 2 مگابایت باشد" },
-    ),
-  pictureExtension: z.string().optional(),
-});
+import { AddSocialSchema } from "../schema";
+import { z } from "zod";
 
 interface IProps {
   onClose: () => void;
@@ -57,7 +24,7 @@ const AddSocialMediaModal = ({ onClose, centerId }: IProps) => {
     handleSubmit,
     reset,
     setValue,
-    watch,
+    // watch,
   } = useForm<z.infer<typeof AddSocialSchema>>({
     defaultValues: {
       name: "",
@@ -70,18 +37,27 @@ const AddSocialMediaModal = ({ onClose, centerId }: IProps) => {
 
   const [picture, setPicture] = useState<any>();
 
-  const handleAddSocialMedia = async () => {
+  const handleAddSocialMedia = async (
+    data: z.infer<typeof AddSocialSchema>,
+  ) => {
     try {
-      const res = AddSocialMedia({
+      const payload = {
         centerId,
-        name: "",
-        address: "",
-        picture: "",
-        pictureExtension: "",
-      });
+        name: data.name,
+        address: data.address,
+        picture: data?.picture?.base64 || "",
+        pictureExtension: data.picture
+          ? data.picture.name.split(".").pop() || ""
+          : "",
+      };
+
+      const res = await AddSocialMedia(payload);
       console.log("--res:", res);
+
+      onClose();
+      reset();
     } catch (err) {
-      console.log(err);
+      console.log("Error in submitting:", err);
     }
   };
 
@@ -106,21 +82,15 @@ const AddSocialMediaModal = ({ onClose, centerId }: IProps) => {
             <Controller
               control={control}
               name="name"
-              render={({ field }) => (
+              render={({ field, fieldState }) => (
                 <TextFieldUI
                   {...field}
                   fullWidth
                   label="عنوان"
                   required
-                  // disabled={isSubmitting || isGlobalLoading}
+                  error={!!fieldState.error}
+                  helperText={fieldState.error?.message}
                 />
-              )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="title"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -129,21 +99,15 @@ const AddSocialMediaModal = ({ onClose, centerId }: IProps) => {
             <Controller
               control={control}
               name="address"
-              render={({ field }) => (
+              render={({ field, fieldState }) => (
                 <TextFieldUI
                   {...field}
                   fullWidth
                   label="آدرس"
                   required
-                  // disabled={isSubmitting || isGlobalLoading}
+                  error={!!fieldState.error}
+                  helperText={fieldState.error?.message}
                 />
-              )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="title"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
               )}
             />
           </div>
@@ -152,16 +116,17 @@ const AddSocialMediaModal = ({ onClose, centerId }: IProps) => {
             <Controller
               control={control}
               name="picture"
-              render={({ field }) => (
+              render={({ field, fieldState }) => (
                 <FileUploadUI
                   value={picture!}
-                  onChange={(image) => {
+                  onChange={(image: any) => {
                     if (Array.isArray(image)) {
                       setPicture(null!);
+                      setValue("picture", undefined);
                       return;
                     }
-
                     setPicture(image);
+                    setValue("picture", image);
                   }}
                   className="text-sm min-h-40"
                   fileUploadType={FileUploadType.Profile}
@@ -169,13 +134,11 @@ const AddSocialMediaModal = ({ onClose, centerId }: IProps) => {
                 />
               )}
             />
-            <ErrorMessage
-              errors={errors}
-              name="title"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-              )}
-            />
+            {errors.picture && (
+              <p className="text-rose-500 text-sm mr-1.5">
+                {errors.picture.message}
+              </p>
+            )}
           </div>
 
           <div className="w-full flex justify-center items-center absolute bottom-0 left-0 right-0 p-2 gap-2">
@@ -183,16 +146,16 @@ const AddSocialMediaModal = ({ onClose, centerId }: IProps) => {
               type="submit"
               color="primary"
               className="!text-base !px-7 !py-1"
-              // disabled={isSubmitting || isGlobalLoading}
-              // loading={isSubmitting || isGlobalLoading}
+              disabled={isSubmitting}
+              loading={isSubmitting}
             >
               ثبت
             </ButtonUI>
             <ButtonUI
               color="error"
-              // onClick={handleClose}
+              onClick={onClose}
               className="!text-base !px-7 !py-1"
-              // disabled={isSubmitting || isGlobalLoading}
+              disabled={isSubmitting}
             >
               لغو
             </ButtonUI>

@@ -2,23 +2,29 @@
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { SubmitButtons } from "@/common/ui/submitButtons";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { ICONS } from "@/constants/icons";
 import { cn } from "@/lib/cn";
 import { useEffect, useState } from "react";
 import AddSocialMediaModal from "./components/AddSocialMediaModal";
-import { getCenterSocialMedia } from "./service";
+import { getCenterSocialMedia, RemoveSocialMedia } from "./service";
 import MuiTable from "@/common/ui/table/muiTable";
 import toast from "react-hot-toast";
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  Button,
+} from "@mui/material";
 
 interface SocialMediaType {
   id: string | number;
+  centerId: number;
   name: string;
-  url: string;
-  icon?: string;
-  isActive: boolean;
-  createdAt: string;
+  address: string;
+  picture: string;
 }
 
 const SocialMedia = () => {
@@ -28,6 +34,10 @@ const SocialMedia = () => {
   const [socials, setSocials] = useState<SocialMediaType[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedRow, setSelectedRow] = useState<string | number | null>(null);
+
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteTargetId, setDeleteTargetId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const fetchAll = async () => {
     if (!workPlace?.centerId) {
@@ -51,16 +61,38 @@ const SocialMedia = () => {
     fetchAll();
   }, [workPlace?.centerId]);
 
+  // useEffect(() => {
+  //   console.log("--socials:", socials);
+  // }, [socials]);
+
   const columns = [
     {
+      key: "picture",
+      dataIndex: "picture",
+      title: "تصویر",
+      field: "picture",
+      width: 200,
+      render: (r: any, params: any) =>
+        params ? (
+          <div className="flex justify-center items-center">
+            <img
+              src={params}
+              alt="social"
+              className="w-10 h-10 object-cover rounded-full "
+            />
+          </div>
+        ) : null,
+    },
+    {
       key: "name",
+      dataIndex: "name",
       title: "نام شبکه اجتماعی",
       field: "name",
       width: 200,
-      sortable: true,
     },
     {
       key: "address",
+      dataIndex: "address",
       title: "آدرس",
       field: "address",
       width: 300,
@@ -71,7 +103,7 @@ const SocialMedia = () => {
           rel="noopener noreferrer"
           className="text-blue-600 hover:underline truncate block max-w-[250px]"
         >
-          {params?.value}
+          {params}
         </a>
       ),
     },
@@ -80,8 +112,8 @@ const SocialMedia = () => {
       title: "عملیات",
       field: "actions",
       width: 150,
-      render: (params: any) => (
-        <div className="flex items-center gap-2">
+      render: (r: any, params: any) => (
+        <div className="flex items-center justify-center gap-2">
           <TooltipUI title="ویرایش" placement="top">
             <button
               onClick={() => handleEdit(params.row)}
@@ -92,7 +124,7 @@ const SocialMedia = () => {
           </TooltipUI>
           <TooltipUI title="حذف" placement="top">
             <button
-              onClick={() => handleDelete(params.row.id)}
+              onClick={() => handleDeleteClick(params.id)}
               className="p-1 hover:bg-gray-100 rounded-full transition-colors"
             >
               <ICONS.Remove className="size-5 text-red-600" />
@@ -104,13 +136,35 @@ const SocialMedia = () => {
   ];
 
   const handleEdit = (row: SocialMediaType) => {
-    // TODO: پیاده‌سازی ویرایش
     console.log("Edit:", row);
   };
 
-  const handleDelete = (id: string | number) => {
-    // TODO: پیاده‌سازی حذف
-    console.log("Delete:", id);
+  const handleDeleteClick = (id: number) => {
+    setDeleteTargetId(id);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTargetId) return;
+
+    setIsDeleting(true);
+    try {
+      await RemoveSocialMedia(deleteTargetId);
+      // toast.success("شبکه اجتماعی با موفقیت حذف شد");
+      await fetchAll();
+    } catch (err) {
+      console.log(err);
+      toast.error("خطا در حذف شبکه اجتماعی");
+    } finally {
+      setIsDeleting(false);
+      setDeleteDialogOpen(false);
+      setDeleteTargetId(null);
+    }
+  };
+
+  const handleCancelDelete = () => {
+    setDeleteDialogOpen(false);
+    setDeleteTargetId(null);
   };
 
   return (
@@ -130,22 +184,59 @@ const SocialMedia = () => {
         <div className="w-full h-full bg-white rounded-xl shadow-sm border border-gray-200 p-4">
           <MuiTable
             rowKey="id"
-            // selectedRow={selectedRow}
-            // onSelectedRowChange={(id: any) => setSelectedRow(id)}
             columns={columns}
             loading={isLoading}
             data={socials}
-            // pagination
             pageSize={10}
-            // rowsPerPageOptions={[5, 10, 25]}
           />
         </div>
       </div>
+
+      {/* delete confirm dialog */}
+      <Dialog
+        open={deleteDialogOpen}
+        onClose={handleCancelDelete}
+        aria-labelledby="delete-dialog-title"
+        aria-describedby="delete-dialog-description"
+      >
+        <DialogTitle id="delete-dialog-title" className="!text-right">
+          تایید حذف
+        </DialogTitle>
+        <DialogContent>
+          <DialogContentText
+            id="delete-dialog-description"
+            className="!text-right"
+          >
+            آیا از حذف این شبکه اجتماعی اطمینان دارید؟
+            <br />
+            این عمل قابل بازگشت نیست.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions className="!p-4 !gap-2">
+          <Button
+            onClick={handleCancelDelete}
+            color="inherit"
+            disabled={isDeleting}
+          >
+            لغو
+          </Button>
+          <Button
+            onClick={handleConfirmDelete}
+            color="error"
+            variant="contained"
+            disabled={isDeleting}
+            autoFocus
+          >
+            {isDeleting ? "در حال حذف..." : "حذف"}
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       {isOpenAddSocialModal && (
         <AddSocialMediaModal
           onClose={() => {
             setOpenAddSocialModal(false);
+            fetchAll();
           }}
           centerId={workPlace?.centerId}
         />

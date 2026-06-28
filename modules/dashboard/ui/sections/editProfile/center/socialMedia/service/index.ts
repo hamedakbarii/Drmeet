@@ -30,10 +30,18 @@ const getCenterSocialMedia = async (centerId: number) => {
 };
 
 const AddSocialMedia = async (params: IAddSocial) => {
+  const token = await getLoggedInUserServer();
+
   try {
-    const res = await customAxios.post<IResBase<any>>("/api/SocialMedia/Add", {
+    const res = await customAxios.post<IResBase<any>>(
+      "/api/SocialMedia/Add",
       params,
-    });
+      {
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
+      },
+    );
     return res.data;
   } catch (err) {
     console.log(err);
@@ -41,9 +49,15 @@ const AddSocialMedia = async (params: IAddSocial) => {
 };
 
 const RemoveSocialMedia = async (id: number) => {
+  const token = await getLoggedInUserServer();
   try {
     const res = await customAxios.get<IResBase<any>>(
       `/api/SocialMedia/Remove/${id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
+      },
     );
     return res.data;
   } catch (err) {
@@ -52,9 +66,16 @@ const RemoveSocialMedia = async (id: number) => {
 };
 
 const updateSocialMedia = async (id: number) => {
+  const token = await getLoggedInUserServer();
+
   try {
     const res = await customAxios.post<IResBase<any>>(
       `/api/SocialMedia/Update/${id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
+      },
     );
     return res.data;
   } catch (err) {
