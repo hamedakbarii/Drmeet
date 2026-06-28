@@ -45,7 +45,7 @@ const AddSocialMediaModal = ({ onClose, centerId }: IProps) => {
         centerId,
         name: data.name,
         address: data.address,
-        picture: data?.picture?.base64 || "",
+        picture: (data.picture as any)?.base64 || "",
         pictureExtension: data.picture
           ? data.picture.name.split(".").pop() || ""
           : "",
