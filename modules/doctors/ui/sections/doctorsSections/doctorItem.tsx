@@ -97,7 +97,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
           </div>
         </div>
 
-        <div className="w-full md:w-fit flex flex-col md:justify-between items-center md:items-end min-h-28 gap-5 md:gap-0 pt-5 md:pt-0">
+        <div className="w-full md:w-fit flex flex-col md:justify-between items-center md:items-end min-h-20 md:min-h-28 gap-5 md:gap-0 pt-5 md:pt-0">
           <div className="flex items-center justify-center gap-2">
             <ButtonUI className="!bg-gray-100 !text-gray-400 hover:!bg-gray-100 hover:!text-gray-700 !transition-colors !ease-in-out duration-300 !min-w-fit !p-1 !shadow-none !rounded-lg">
               <ICONS.Location className="size-5" />
@@ -124,7 +124,7 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
         </div>
       </div>
 
-      <Divider className="!w-full !my-2.5" />
+      <Divider className="!w-full md:!mb-2.5" />
 
       {/* Footer Card */}
       <div className="flex flex-col md:flex-row items-center justify-between pl-2 pr-5 gap-2 md:gap-0">

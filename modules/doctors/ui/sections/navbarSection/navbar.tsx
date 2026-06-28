@@ -7,7 +7,7 @@ import { AuthButtons } from "../../components/authButtons";
 export const Navbar = () => {
   return (
     <nav className="w-[100%] fixed top-0 bg-white z-20 border-b-2 border-b-gray-200">
-      <div className="w-[75%] mx-auto flex justify-between">
+      <div className="w-[75%] mx-auto flex justify-between items-center p-2">
         <NavbarMobile />
         <Link href="/" className="hidden sm:inline-block mr-10">
           <Image
@@ -18,9 +18,7 @@ export const Navbar = () => {
           />
         </Link>
 
-        <div className="flex items-center gap-1.5">
-          <AuthButtons />
-        </div>
+        <AuthButtons />
       </div>
     </nav>
   );

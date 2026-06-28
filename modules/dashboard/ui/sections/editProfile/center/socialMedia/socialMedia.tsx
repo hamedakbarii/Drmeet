@@ -66,12 +66,12 @@ const SocialMedia = () => {
       width: 300,
       render: (params: any) => (
         <a
-          href={params.value}
+          href={params?.value}
           target="_blank"
           rel="noopener noreferrer"
           className="text-blue-600 hover:underline truncate block max-w-[250px]"
         >
-          {params.value}
+          {params?.value}
         </a>
       ),
     },
