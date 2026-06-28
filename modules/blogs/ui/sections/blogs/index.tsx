@@ -5,7 +5,7 @@ import Sidebar from "./sidebar";
 
 export const BlogsSection = () => {
   return (
-    <section className="w-full h-full flex items-start gap-6">
+    <section className="w-full h-full flex flex-col md:flex-row items-start gap-6">
       <Sidebar />
       <BlogsList />
     </section>

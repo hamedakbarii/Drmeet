@@ -12,29 +12,16 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
-  console.log("BASE_URL:", BASE_URL);
-  console.log("imagePath:", blog.imagePath);
-  console.log("آدرس کامل:", BASE_URL + blog.imagePath);
+  // console.log("BASE_URL:", BASE_URL);
+  // console.log("imagePath:", blog.imagePath);
+  // console.log("آدرس کامل:", BASE_URL + blog.imagePath);
 
   return (
     <Link
       href={`/blogs/${blog.id}`}
       className="group bg-white rounded-xl overflow-hidden shadow-sm transition-all duration-300 border border-gray-100/80 h-[400px] flex flex-col"
     >
-      <div className="relative w-full h-48 overflow-hidden bg-gray-100">
-        <Image
-          fill
-          src={
-            blog.imagePath ? BASE_URL + blog.imagePath : "/images/noImage.png"
-          }
-          alt={blog.title || "مقاله"}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
-          className="object-cover transition-transform duration-500"
-          unoptimized
-        />
-      </div>
-
-      <div className="flex-1 flex flex-col p-4">
+      <div className="flex flex-col">
         <div className="flex items-center gap-2.5 mb-3">
           <div className="relative size-8 rounded-full overflow-hidden ring-2 ring-white shadow-sm flex-shrink-0">
             <Image
@@ -54,7 +41,22 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           </p>
         </div>
 
-        <h3 className="text-base font-bold text-gray-900 line-clamp-2 mb-1.5 group-hover:text-blue-600 transition-colors">
+        <div className="relative w-full h-48 overflow-hidden bg-gray-100">
+          <Image
+            fill
+            src={
+              blog.imagePath ? BASE_URL + blog.imagePath : "/images/noImage.png"
+            }
+            alt={blog.title || "مقاله"}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+            className="object-cover transition-transform duration-500"
+            unoptimized
+          />
+        </div>
+      </div>
+
+      <div className="flex-1 flex flex-col p-4">
+        <h3 className="text-base font-bold text-gray-900 line-clamp-1 mb-1.5 group-hover:text-blue-600 transition-colors">
           {blog.title}
         </h3>
 

@@ -7,7 +7,7 @@ const Sidebar = () => {
   let isLoading;
 
   return (
-    <div className="w-[45%] h-full p-4 rounded-lg border border-gray-300 flex flex-col gap-5">
+    <div className="w-11/12 mx-auto lg:w-[45%] h-full p-4 rounded-lg border border-gray-300 flex flex-col gap-5">
       <div className="w-full flex items-center gap-2">
         <span className="w-24">عنوان :</span>
         <TextFieldUI
