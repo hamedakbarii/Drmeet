@@ -17,9 +17,13 @@ import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDo
 
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
+  isModal?: boolean;
 }
 
-export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
+export const ReceiveTurnSection = ({
+  doctor,
+  isModal,
+}: ReceiveTurnSectionProps) => {
   const { centerSettings } = useAppLocalStorageStore((s) => s);
   const useParsizTebShifts = useMemo(
     () =>
@@ -60,6 +64,7 @@ export const ReceiveTurnSection = ({ doctor }: ReceiveTurnSectionProps) => {
           onStageChange={setStage}
           onComplete={() => setFinished(true)}
           onCenterChange={setPreservedCenterId}
+          isModal={isModal}
         />
       )}
     </div>

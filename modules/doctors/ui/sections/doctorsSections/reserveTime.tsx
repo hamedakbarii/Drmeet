@@ -70,7 +70,9 @@ export function ReserveTime({ doctor, doctorId }: ReserveTimeProps) {
 
       {reserveTime && (
         <DialogUI maxWidth="md" title="" onClose={() => {}} open={reserveTime}>
-          <ReceiveTurnSection doctor={data!} />
+          {/* <div className="!h-[500px]"> */}
+          <ReceiveTurnSection doctor={data!} isModal={true} />
+          {/* </div> */}
         </DialogUI>
       )}
     </>

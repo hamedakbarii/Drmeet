@@ -39,6 +39,7 @@ interface DateTimeStageProps {
   centerId: number;
   onPrevious: () => void;
   onNext: () => void;
+  isModal?: boolean;
 }
 
 enum DateTimePickKind {
@@ -53,6 +54,7 @@ export const DateTimeStage = ({
   centerId,
   onNext,
   onPrevious,
+  isModal,
 }: DateTimeStageProps) => {
   const { setValue, getValues, watch } = useFormContext<FromType>();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -270,181 +272,376 @@ export const DateTimeStage = ({
     return result;
   }, [doctorShifts]);
 
-  return (
-    <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
-      {/* Closest Appointment Section */}
-      <div className="flex items-center gap-2 w-full lg:w-11/12">
-        <Radio
-          color="primary"
-          checked={dateTimePickKind === DateTimePickKind.Closest}
-          onChange={() => {
-            setValue("shiftId", 0);
-            setValue("timeId", 0);
-            setValue("startTime", "");
-            setSelectedDay(null);
-            setDoctorShifts(null);
-            setDateTimePickKind(DateTimePickKind.Closest);
-          }}
-          size="small"
-        />
+  if (isModal) {
+    return (
+      <div
+        className={`relative h-[600px] pt-10 flex flex-col items-start gap-10 justify-start w-full`}
+      >
+        <div className="flex">
+          {/* Closest Appointment Section */}
+          <div className="flex items-center gap-2 w-full lg:w-11/12">
+            <Radio
+              color="primary"
+              checked={dateTimePickKind === DateTimePickKind.Closest}
+              onChange={() => {
+                setValue("shiftId", 0);
+                setValue("timeId", 0);
+                setValue("startTime", "");
+                setSelectedDay(null);
+                setDoctorShifts(null);
+                setDateTimePickKind(DateTimePickKind.Closest);
+              }}
+              size="small"
+            />
 
-        <div
-          className={cn(
-            "p-4 min-h-[82px] border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
-            dateTimePickKind !== DateTimePickKind.Closest &&
-              "opacity-50 cursor-default",
-          )}
-        >
-          <p className="text-sm text-gray-500">نزدیک‌‌‌‌ترین نوبت خالی:</p>
-          {isGetNearestReserveTimeLoading &&
-          isLoadingDoctorAvailableShifts &&
-          dateTimePickKind === DateTimePickKind.Closest ? (
-            <div className="w-full h-full flex items-center justify-center ">
-              <ICONS.Loader className="size-5 animate-spin" />
-            </div>
-          ) : doctorClosestShift ? (
-            <p className="font-semibold text-gray-700">
-              {doctorClosestShift.isToday
-                ? `امروز (${
-                    WeekDaysLabel[doctorClosestShift.dayOfWeek]
-                  } ${ToShamsiDate(
-                    doctorClosestShift.date,
-                  )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
-                : `${
-                    WeekDaysLabel[doctorClosestShift.dayOfWeek]
-                  } (${ToShamsiDate(
-                    doctorClosestShift.date,
-                  )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
-            </p>
-          ) : (
-            dateTimePickKind === DateTimePickKind.Closest && (
-              <p className="w-full text-center">پزشک شیفتی ندارد</p>
-            )
-          )}
-        </div>
-      </div>
-      {/* Custom Appointment Section */}
-      <div className="flex items-center gap-2 w-full lg:w-11/12">
-        <Radio
-          color="primary"
-          checked={dateTimePickKind === DateTimePickKind.Custom}
-          onChange={() => {
-            setValue("shiftId", 0);
-            setValue("timeId", 0);
-            setValue("startTime", "");
-            setDoctorClosestShift(null);
-            setDateTimePickKind(DateTimePickKind.Custom);
-          }}
-          size="small"
-        />
-
-        <div className="p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300 relative">
-          <div
-            className={cn(
-              "hidden",
-              dateTimePickKind !== DateTimePickKind.Custom &&
-                "block absolute inset-0 size-full bg-white z-10 opacity-50 cursor-default",
-            )}
-          />
-          <p className="text-sm text-gray-500">انتخاب زمان:</p>
-
-          <div
-            className={cn(
-              "flex flex-col lg:flex-row justify-center items-center gap-2 py-3",
-              dateTimePickKind !== DateTimePickKind.Custom && "cursor-default",
-            )}
-          >
-            <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3 z-0">
-              <CalendarUI
-                minimumDate={today}
-                selectorStartingYear={startYear}
-                selectorEndingYear={endYear}
-                value={selectedDay}
-                onChange={(v) => setSelectedDay(v)}
-                highLightedDays={highLightedDays}
-              />
-            </div>
-            <hr className="text-gray-300 w-full lg:hidden" />
-            <div className="lg:border-r lg:border-r-gray-300 min-h-[400px] w-3/4 relative">
-              {isDoctorReserveTimesLoading &&
+            <div
+              className={cn(
+                "p-4 min-h-[82px] border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
+                dateTimePickKind !== DateTimePickKind.Closest &&
+                  "opacity-50 cursor-default",
+              )}
+            >
+              <p className="text-sm text-gray-500">نزدیک‌‌‌‌ترین نوبت خالی:</p>
+              {isGetNearestReserveTimeLoading &&
               isLoadingDoctorAvailableShifts &&
-              dateTimePickKind === DateTimePickKind.Custom ? (
+              dateTimePickKind === DateTimePickKind.Closest ? (
                 <div className="w-full h-full flex items-center justify-center ">
-                  <ICONS.Loader className="size-8 animate-spin" />
+                  <ICONS.Loader className="size-5 animate-spin" />
                 </div>
-              ) : doctorShifts ? (
-                <>
-                  <TabUI
-                    tabs={tabs}
-                    value={currentTab}
-                    onChange={(e, value) => {
-                      if (dateTimePickKind !== DateTimePickKind.Custom) return;
-                      setCurrentTab(value);
-                      setValue(
-                        "shiftId",
-                        doctorShifts[+value as ShiftType].shiftId,
-                      );
-                    }}
-                  />
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
-                    {doctorShifts[currentTab].turnTimes.length > 0 ? (
-                      doctorShifts[currentTab].turnTimes.map((t, index) => (
-                        <button
-                          key={t.timeId}
-                          disabled={!t.isShiftAvailable}
-                          type="button"
-                          className={cn(
-                            "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
-                            t.timeId === timeId && "bg-primary text-gray-50",
-                          )}
-                          onClick={() => handleTimeClick(t.timeId, t.startTime)}
-                        >
-                          {toPersianTimes(t.startTime)}
-                        </button>
-                      ))
-                    ) : (
-                      <p className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-3 size-full text-center">
-                        پزشک شیفت ندارد
-                      </p>
-                    )}
-                  </div>
-                </>
+              ) : doctorClosestShift ? (
+                <p className="font-semibold text-gray-700">
+                  {doctorClosestShift.isToday
+                    ? `امروز (${
+                        WeekDaysLabel[doctorClosestShift.dayOfWeek]
+                      } ${ToShamsiDate(
+                        doctorClosestShift.date,
+                      )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
+                    : `${
+                        WeekDaysLabel[doctorClosestShift.dayOfWeek]
+                      } (${ToShamsiDate(
+                        doctorClosestShift.date,
+                      )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
+                </p>
               ) : (
-                selectedDay && (
-                  <p className="size-full text-center">پزشک شیفت ندارد</p>
+                dateTimePickKind === DateTimePickKind.Closest && (
+                  <p className="w-full text-center">پزشک شیفتی ندارد</p>
                 )
               )}
             </div>
           </div>
+          {/* Custom Appointment Section */}
+          <div className="flex items-center gap-2 w-full lg:w-11/12">
+            <Radio
+              color="primary"
+              checked={dateTimePickKind === DateTimePickKind.Custom}
+              onChange={() => {
+                setValue("shiftId", 0);
+                setValue("timeId", 0);
+                setValue("startTime", "");
+                setDoctorClosestShift(null);
+                setDateTimePickKind(DateTimePickKind.Custom);
+              }}
+              size="small"
+            />
+
+            <div className="p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300 relative">
+              <div
+                className={cn(
+                  "hidden",
+                  dateTimePickKind !== DateTimePickKind.Custom &&
+                    "block absolute inset-0 size-full bg-white z-10 opacity-50 cursor-default",
+                )}
+              />
+              <p className="text-sm text-gray-500">انتخاب زمان:</p>
+
+              <div
+                className={cn(
+                  "flex flex-col lg:flex-row justify-center items-center gap-2 py-3",
+                  dateTimePickKind !== DateTimePickKind.Custom &&
+                    "cursor-default",
+                )}
+              >
+                <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3 z-0">
+                  <CalendarUI
+                    minimumDate={today}
+                    selectorStartingYear={startYear}
+                    selectorEndingYear={endYear}
+                    value={selectedDay}
+                    onChange={(v) => setSelectedDay(v)}
+                    highLightedDays={highLightedDays}
+                  />
+                </div>
+                <hr className="text-gray-300 w-full lg:hidden" />
+                <div className="lg:border-r lg:border-r-gray-300 min-h-[400px] w-3/4 relative">
+                  {isDoctorReserveTimesLoading &&
+                  isLoadingDoctorAvailableShifts &&
+                  dateTimePickKind === DateTimePickKind.Custom ? (
+                    <div className="w-full h-full flex items-center justify-center ">
+                      <ICONS.Loader className="size-8 animate-spin" />
+                    </div>
+                  ) : doctorShifts ? (
+                    <>
+                      <TabUI
+                        tabs={tabs}
+                        value={currentTab}
+                        onChange={(e, value) => {
+                          if (dateTimePickKind !== DateTimePickKind.Custom)
+                            return;
+                          setCurrentTab(value);
+                          setValue(
+                            "shiftId",
+                            doctorShifts[+value as ShiftType].shiftId,
+                          );
+                        }}
+                      />
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
+                        {doctorShifts[currentTab].turnTimes.length > 0 ? (
+                          doctorShifts[currentTab].turnTimes.map((t, index) => (
+                            <button
+                              key={t.timeId}
+                              disabled={!t.isShiftAvailable}
+                              type="button"
+                              className={cn(
+                                "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
+                                t.timeId === timeId &&
+                                  "bg-primary text-gray-50",
+                              )}
+                              onClick={() =>
+                                handleTimeClick(t.timeId, t.startTime)
+                              }
+                            >
+                              {toPersianTimes(t.startTime)}
+                            </button>
+                          ))
+                        ) : (
+                          <p className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-3 size-full text-center">
+                            پزشک شیفت ندارد
+                          </p>
+                        )}
+                      </div>
+                    </>
+                  ) : (
+                    selectedDay && (
+                      <p className="size-full text-center">پزشک شیفت ندارد</p>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {showLoginModal && (
+          <OtpAuthModal
+            onCompelete={onNext}
+            onClose={() => setShowLoginModal(false)}
+          />
+        )}
+
+        <div className="w-full flex justify-center items-center gap-2.5">
+          <ButtonUI
+            color="primary"
+            type="button"
+            className="!py-1 !w-28"
+            onClick={onPrevious}
+          >
+            برگشت
+          </ButtonUI>
+          <ButtonUI
+            color="primary"
+            type="button"
+            disabled={isDisabled}
+            className="!py-1 !w-28"
+            onClick={handleNext}
+          >
+            بعدی
+          </ButtonUI>
         </div>
       </div>
+    );
+  } else {
+    return (
+      <div
+        className={`relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full`}
+      >
+        {/* Closest Appointment Section */}
+        <div className="flex items-center gap-2 w-full lg:w-11/12">
+          <Radio
+            color="primary"
+            checked={dateTimePickKind === DateTimePickKind.Closest}
+            onChange={() => {
+              setValue("shiftId", 0);
+              setValue("timeId", 0);
+              setValue("startTime", "");
+              setSelectedDay(null);
+              setDoctorShifts(null);
+              setDateTimePickKind(DateTimePickKind.Closest);
+            }}
+            size="small"
+          />
 
-      {showLoginModal && (
-        <OtpAuthModal
-          onCompelete={onNext}
-          onClose={() => setShowLoginModal(false)}
-        />
-      )}
+          <div
+            className={cn(
+              "p-4 min-h-[82px] border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300",
+              dateTimePickKind !== DateTimePickKind.Closest &&
+                "opacity-50 cursor-default",
+            )}
+          >
+            <p className="text-sm text-gray-500">نزدیک‌‌‌‌ترین نوبت خالی:</p>
+            {isGetNearestReserveTimeLoading &&
+            isLoadingDoctorAvailableShifts &&
+            dateTimePickKind === DateTimePickKind.Closest ? (
+              <div className="w-full h-full flex items-center justify-center ">
+                <ICONS.Loader className="size-5 animate-spin" />
+              </div>
+            ) : doctorClosestShift ? (
+              <p className="font-semibold text-gray-700">
+                {doctorClosestShift.isToday
+                  ? `امروز (${
+                      WeekDaysLabel[doctorClosestShift.dayOfWeek]
+                    } ${ToShamsiDate(
+                      doctorClosestShift.date,
+                    )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`
+                  : `${
+                      WeekDaysLabel[doctorClosestShift.dayOfWeek]
+                    } (${ToShamsiDate(
+                      doctorClosestShift.date,
+                    )}) : ساعت ${toPersianTimes(doctorClosestShift.startTime)}`}
+              </p>
+            ) : (
+              dateTimePickKind === DateTimePickKind.Closest && (
+                <p className="w-full text-center">پزشک شیفتی ندارد</p>
+              )
+            )}
+          </div>
+        </div>
+        {/* Custom Appointment Section */}
+        <div className="flex items-center gap-2 w-full lg:w-11/12">
+          <Radio
+            color="primary"
+            checked={dateTimePickKind === DateTimePickKind.Custom}
+            onChange={() => {
+              setValue("shiftId", 0);
+              setValue("timeId", 0);
+              setValue("startTime", "");
+              setDoctorClosestShift(null);
+              setDateTimePickKind(DateTimePickKind.Custom);
+            }}
+            size="small"
+          />
 
-      <div className="w-full flex justify-center items-center gap-2.5">
-        <ButtonUI
-          color="primary"
-          type="button"
-          className="!py-1 !w-28"
-          onClick={onPrevious}
-        >
-          برگشت
-        </ButtonUI>
-        <ButtonUI
-          color="primary"
-          type="button"
-          disabled={isDisabled}
-          className="!py-1 !w-28"
-          onClick={handleNext}
-        >
-          بعدی
-        </ButtonUI>
+          <div className="p-4 border border-gray-300 rounded-md shadow-sm w-full space-y-1 transition-opacity duration-300 relative">
+            <div
+              className={cn(
+                "hidden",
+                dateTimePickKind !== DateTimePickKind.Custom &&
+                  "block absolute inset-0 size-full bg-white z-10 opacity-50 cursor-default",
+              )}
+            />
+            <p className="text-sm text-gray-500">انتخاب زمان:</p>
+
+            <div
+              className={cn(
+                "flex flex-col lg:flex-row justify-center items-center gap-2 py-3",
+                dateTimePickKind !== DateTimePickKind.Custom &&
+                  "cursor-default",
+              )}
+            >
+              <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3 z-0">
+                <CalendarUI
+                  minimumDate={today}
+                  selectorStartingYear={startYear}
+                  selectorEndingYear={endYear}
+                  value={selectedDay}
+                  onChange={(v) => setSelectedDay(v)}
+                  highLightedDays={highLightedDays}
+                />
+              </div>
+              <hr className="text-gray-300 w-full lg:hidden" />
+              <div className="lg:border-r lg:border-r-gray-300 min-h-[400px] w-3/4 relative">
+                {isDoctorReserveTimesLoading &&
+                isLoadingDoctorAvailableShifts &&
+                dateTimePickKind === DateTimePickKind.Custom ? (
+                  <div className="w-full h-full flex items-center justify-center ">
+                    <ICONS.Loader className="size-8 animate-spin" />
+                  </div>
+                ) : doctorShifts ? (
+                  <>
+                    <TabUI
+                      tabs={tabs}
+                      value={currentTab}
+                      onChange={(e, value) => {
+                        if (dateTimePickKind !== DateTimePickKind.Custom)
+                          return;
+                        setCurrentTab(value);
+                        setValue(
+                          "shiftId",
+                          doctorShifts[+value as ShiftType].shiftId,
+                        );
+                      }}
+                    />
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 gap-2 h-[350px] overflow-y-auto p-3">
+                      {doctorShifts[currentTab].turnTimes.length > 0 ? (
+                        doctorShifts[currentTab].turnTimes.map((t, index) => (
+                          <button
+                            key={t.timeId}
+                            disabled={!t.isShiftAvailable}
+                            type="button"
+                            className={cn(
+                              "py-1 px-3 h-fit disabled:bg-gray-200 disabled:text-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-200 rounded-sm bg-primary/20 text-gray-600 cursor-pointer hover:bg-primary hover:text-gray-50 transition-colors duration-300",
+                              t.timeId === timeId && "bg-primary text-gray-50",
+                            )}
+                            onClick={() =>
+                              handleTimeClick(t.timeId, t.startTime)
+                            }
+                          >
+                            {toPersianTimes(t.startTime)}
+                          </button>
+                        ))
+                      ) : (
+                        <p className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-3 size-full text-center">
+                          پزشک شیفت ندارد
+                        </p>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  selectedDay && (
+                    <p className="size-full text-center">پزشک شیفت ندارد</p>
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {showLoginModal && (
+          <OtpAuthModal
+            onCompelete={onNext}
+            onClose={() => setShowLoginModal(false)}
+          />
+        )}
+
+        <div className="w-full flex justify-center items-center gap-2.5">
+          <ButtonUI
+            color="primary"
+            type="button"
+            className="!py-1 !w-28"
+            onClick={onPrevious}
+          >
+            برگشت
+          </ButtonUI>
+          <ButtonUI
+            color="primary"
+            type="button"
+            disabled={isDisabled}
+            className="!py-1 !w-28"
+            onClick={handleNext}
+          >
+            بعدی
+          </ButtonUI>
+        </div>
       </div>
-    </div>
-  );
+    );
+  }
 };

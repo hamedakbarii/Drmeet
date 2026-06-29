@@ -29,6 +29,7 @@ interface DrMeetReceiveTurnProps {
   onStageChange: (newStage: ReceiveTurnStage) => void;
   onComplete: () => void;
   onCenterChange: (centerId: number) => void;
+  isModal?: boolean;
 }
 
 export const initTariff = {
@@ -60,6 +61,7 @@ export const DrMeetReceiveTurn = ({
   onComplete,
   onStageChange,
   onCenterChange,
+  isModal,
 }: DrMeetReceiveTurnProps) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const router = useRouter();
@@ -80,6 +82,7 @@ export const DrMeetReceiveTurn = ({
             doctor={doctor}
             onNext={() => onStageChange(ReceiveTurnStage.DateTime_Stage)}
             onCenterChange={onCenterChange}
+            isModal={isModal}
           />
         );
       case ReceiveTurnStage.DateTime_Stage: {
@@ -90,12 +93,14 @@ export const DrMeetReceiveTurn = ({
             centerId={centerId}
             onNext={() => onStageChange(ReceiveTurnStage.Confirmation_Stage)}
             onPrevious={() => onStageChange(ReceiveTurnStage.Center_Stage)}
+            isModal={isModal}
           />
         );
       }
       case ReceiveTurnStage.Confirmation_Stage:
         return (
           <ConfirmationStage
+            isModal={isModal}
             onPrevious={() => onStageChange(ReceiveTurnStage.DateTime_Stage)}
           />
         );

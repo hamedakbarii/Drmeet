@@ -25,6 +25,7 @@ import { MenuItem, Select } from "@mui/material";
 
 interface ConfirmationStageProps {
   onPrevious: () => void;
+  isModal?: boolean;
 }
 
 // enum PaymentMethod {
@@ -35,7 +36,10 @@ interface ConfirmationStageProps {
 
 type FromType = z.infer<typeof DrMeetReceiveTurnSchema>;
 
-export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
+export const ConfirmationStage = ({
+  onPrevious,
+  isModal,
+}: ConfirmationStageProps & { isModal?: boolean }) => {
   const { control, watch, setValue } = useFormContext<FromType>();
 
   // const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
@@ -94,7 +98,9 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
+      <div
+        className={`relative ${isModal ? "!h-[600px]" : "h-full min-h-[715px]"} pt-10 flex flex-col items-center gap-10 justify-start w-full`}
+      >
         <div className="space-y-20 lg:w-4/6 py-5 px-3">
           {/* <div className="space-y-5 px-3">
           <h2 className="text-lg font-semibold">نحوه پرداخت</h2>

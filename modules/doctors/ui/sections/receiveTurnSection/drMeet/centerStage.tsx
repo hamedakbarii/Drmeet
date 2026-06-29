@@ -23,6 +23,7 @@ interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
   onNext: () => void;
   onCenterChange: (centerId: number) => void;
+  isModal?: boolean;
 }
 
 const BASE_URL =
@@ -40,7 +41,8 @@ export const CenterStage = ({
   doctor,
   onNext,
   onCenterChange,
-}: CenterStageProps) => {
+  isModal,
+}: CenterStageProps & { isModal?: boolean }) => {
   const router = useRouter();
   const { setValue, watch } = useFormContext<FromType>();
   const revalidateCenterSetttings = useAppLocalStorageStore(
@@ -122,7 +124,9 @@ export const CenterStage = ({
   }, [services]);
 
   return (
-    <div className="relative w-full flex justify-around items-center h-[715px]">
+    <div
+      className={`relative w-full flex justify-around items-center  ${isModal ? "!h-[600px]" : "h-[715px]"}`}
+    >
       {/* Doctor Info Section */}
       <div className="flex items-start gap-2">
         <div className="relative size-24 rounded-full overflow-hidden">
@@ -226,7 +230,7 @@ export const CenterStage = ({
 
       <ButtonUI
         disabled={isDisabled}
-        className="!py-1 !w-28 !absolute !bottom-0 !left-1/2"
+        className="!py-1 !w-28 !absolute !bottom-0 !left-1/2 -translate-x-1/2"
         color="primary"
         onClick={handleNext}
       >
