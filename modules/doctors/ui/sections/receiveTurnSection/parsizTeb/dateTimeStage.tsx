@@ -247,7 +247,7 @@ export const DateTimeStage = ({
             </div>
           ) : nearestShift ? (
             <div className="font-semibold text-gray-700 flex gap-2">
-              <span>{moment(nearestShift.date).format("jYYYY/jMM/jDD")}</span>
+              <span>{moment(nearestShift.date)?.format("jYYYY/jMM/jDD")}</span>
               <span>-</span>
               <span>{toPersianTimes(nearestShift.time)}</span>
             </div>

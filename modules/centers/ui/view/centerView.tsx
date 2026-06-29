@@ -53,7 +53,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       try {
         const data = await GetCenterHomePageSetting({ centerId });
         setSettings(data);
-        console.log("--settings:", data);
+        // console.log("--settings:", data);
       } catch (error) {
         console.error("Error fetching settings:", error);
         toast.error("خطا در دریافت تنظیمات");

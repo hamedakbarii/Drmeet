@@ -14,7 +14,7 @@ const GetCenterHomePageSetting = async (params: { centerId: number }) => {
     });
 
     if (!res || !res.data) return null;
-    return res.data.value;
+    return res.data.data;
   } catch (error) {
     console.log("ERROR_IN_FETCHING_SETTINGS", error);
     throw error;

@@ -39,7 +39,7 @@ export const Filter = () => {
 
   const loadDoctorOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getDoctorsSelectList(
       {
@@ -47,7 +47,7 @@ export const Filter = () => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -58,7 +58,7 @@ export const Filter = () => {
     }));
 
     setDoctorOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -67,7 +67,7 @@ export const Filter = () => {
   // TODO: Replace with selectList API
   const loadCenterTypesOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getCenterTypes(
       {
@@ -76,7 +76,7 @@ export const Filter = () => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -86,7 +86,7 @@ export const Filter = () => {
     }));
 
     setCenterTypeOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -95,7 +95,7 @@ export const Filter = () => {
   // TODO: Replace with selectList API
   const loadProvinceOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getIranProvinces(
       {
@@ -103,7 +103,7 @@ export const Filter = () => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -113,7 +113,7 @@ export const Filter = () => {
     }));
 
     setProvinceOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
@@ -122,7 +122,7 @@ export const Filter = () => {
   // TODO: Replace with selectList API
   const loadCityOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getIranCities(
       {
@@ -130,7 +130,7 @@ export const Filter = () => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -140,7 +140,7 @@ export const Filter = () => {
     }));
 
     setCityOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;

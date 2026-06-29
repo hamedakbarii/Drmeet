@@ -333,7 +333,7 @@ export const FilterSection = () => {
           type="submit"
           color="primary"
           endIcon={<ICONS.Search className="size-5" />}
-          className="w-full max-w-xs !text-base"
+          className="w-full max-w-xs !text-base !bg-primary"
         >
           جستجو
         </ButtonUI>
