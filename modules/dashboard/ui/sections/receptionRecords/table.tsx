@@ -23,7 +23,7 @@ export const Table = () => {
   } = useReceptionRecordsCtx();
 
   useEffect(() => {
-    getReceptionRecords();
+    // getReceptionRecords();
   }, [pageNumber]);
 
   const columns: IColumn<IGetPatientReceptionRecordResponse["list"][number]>[] =

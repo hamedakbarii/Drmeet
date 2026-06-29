@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { getCenters, getCenterSelectList } from "@/common/services";
 
@@ -28,9 +28,11 @@ export const Filter = () => {
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
+  const [isFirstLoad, setIsFirstLoad] = useState(true);
+
   const loadCenterOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     if (!userInfo) return;
     const data = await getCenterSelectList(
@@ -40,7 +42,7 @@ export const Filter = () => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -50,8 +52,14 @@ export const Filter = () => {
     }));
 
     setCenterOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
+
+    if (isFirstLoad && newOptions.length > 0 && !center) {
+      setCenter(newOptions[0]);
+      // await getReceptionRecords();
+      setIsFirstLoad(false);
+    }
 
     return data;
   };
@@ -62,6 +70,10 @@ export const Filter = () => {
 
     await getReceptionRecords();
   };
+
+  useEffect(() => {
+    console.log("centers", center);
+  }, [center]);
 
   return (
     <form
