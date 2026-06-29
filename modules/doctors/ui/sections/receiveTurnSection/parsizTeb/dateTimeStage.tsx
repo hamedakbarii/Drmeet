@@ -11,7 +11,7 @@ import {
   getParsizTebDoctorNearestShift,
 } from "@/modules/doctors/services";
 import { cn } from "@/lib/cn";
-import { toPersianTimes } from "@/lib/dateTimeHelper";
+import { toPersianTimes, ToShamsiDate } from "@/lib/dateTimeHelper";
 import { utils } from "@hassanmojab/react-modern-calendar-datepicker";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 
@@ -247,7 +247,7 @@ export const DateTimeStage = ({
             </div>
           ) : nearestShift ? (
             <div className="font-semibold text-gray-700 flex gap-2">
-              <span>{moment(nearestShift.date)?.format("jYYYY/jMM/jDD")}</span>
+              <span>{ToShamsiDate(nearestShift.date)}</span>
               <span>-</span>
               <span>{toPersianTimes(nearestShift.time)}</span>
             </div>
