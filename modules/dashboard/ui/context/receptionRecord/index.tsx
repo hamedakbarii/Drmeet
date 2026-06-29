@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import moment from "jalali-moment";
 
 import {
@@ -26,6 +26,7 @@ const ReceptionRecordsProvider = ({
   children: React.ReactNode;
 }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const { centerSettings } = useAppLocalStorageStore((s) => s);
 
   const [isLoading, setIsLoading] = useState(false);
   const [isSecondaryLoading, setIsSecondaryLoading] = useState(false);
@@ -45,11 +46,12 @@ const ReceptionRecordsProvider = ({
     from: null,
     to: null,
   });
+
   const getReceptionRecords = async () => {
     try {
       const { hasAccess, message } = AccessControl(
         [User.Patient],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
 
       if (!hasAccess || !userInfo) {
@@ -64,18 +66,19 @@ const ReceptionRecordsProvider = ({
       const From = from
         ? moment(
             `${from.year}/${from.month}/${from.day}`,
-            "jYYYY/jMM/jDD"
+            "jYYYY/jMM/jDD",
           ).format("YYYY-M-D")
         : null;
       const UpTo = to
         ? moment(`${to.year}/${to.month}/${to.day}`, "jYYYY/jMM/jDD").format(
-            "YYYY-M-D"
+            "YYYY-M-D",
           )
         : null;
 
       const data = await getPatientReceptionRecord({
+        // centerId: userInfo.user.personalInfo.customId!,
         PatientId: userInfo.user.personalInfo.customId,
-        CenterRemoteId: center ? center.value : undefined,
+        CenterId: center ? center.value : undefined,
         From: From ?? undefined,
         UpTo: UpTo ?? undefined,
         PageNumber: pageNumber,
@@ -92,12 +95,12 @@ const ReceptionRecordsProvider = ({
   };
 
   const getReceptionRecordByReceptionId = async (
-    params: Omit<IGetPatientReceptionRecordByReceptionIdParams, "PatientId">
+    params: Omit<IGetPatientReceptionRecordByReceptionIdParams, "PatientId">,
   ) => {
     try {
       const { hasAccess, message } = AccessControl(
         [User.Patient],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
 
       if (!hasAccess || !userInfo) {
@@ -148,6 +151,10 @@ const ReceptionRecordsProvider = ({
     handlers: { getReceptionRecords, getReceptionRecordByReceptionId },
   };
 
+  useEffect(() => {
+    console.log("--userInfo:", userInfo);
+  }, [userInfo]);
+
   return (
     <ReceptionRecordsCtx.Provider value={value}>
       {children}
@@ -159,7 +166,7 @@ const useReceptionRecordsCtx = () => {
   const ctx = useContext(ReceptionRecordsCtx);
   if (!ctx) {
     throw new Error(
-      "ReceptionRecordsCtx must be used within a ReceptionRecordsProvider"
+      "ReceptionRecordsCtx must be used within a ReceptionRecordsProvider",
     );
   }
   return ctx;

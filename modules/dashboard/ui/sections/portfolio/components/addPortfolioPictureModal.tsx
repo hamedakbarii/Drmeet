@@ -170,7 +170,7 @@ export const AddPortfolioPictureModal = ({
       try {
         const result = await AddCenterPortfolio({
           title: "test",
-          centerServiceSelectedId: 0,
+          centerServiceSelectedId: 1151,
           doctorId: 4530,
           picture: pictureBase64,
           pictureExtension: pictureExtension,

@@ -150,7 +150,7 @@ export const CenterPortfolio = () => {
         picture: values.picture,
         pictureExtension: values.pictureExtension,
         title: values.title || "",
-        centerServiceSelectedId: 0,
+        centerServiceSelectedId: 1151,
       });
 
       if (!res) return null;

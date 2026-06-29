@@ -109,10 +109,10 @@ export const Table = () => {
       loading={isLoading}
       columns={columns}
       data={receptionRecords?.list || []}
-      pageNumber={receptionRecords?.pagination.pageNumber}
-      totalPages={receptionRecords?.pagination.totalPages}
-      totalCount={receptionRecords?.pagination.totalCount}
-      pageSize={receptionRecords?.pagination.pageSize}
+      pageNumber={receptionRecords?.pagination?.pageNumber}
+      totalPages={receptionRecords?.pagination?.totalPages}
+      totalCount={receptionRecords?.pagination?.totalCount}
+      pageSize={receptionRecords?.pagination?.pageSize}
       onPaginationLoad={(pn) => setPageNumber(pn)}
     />
   );

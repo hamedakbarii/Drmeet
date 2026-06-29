@@ -19,6 +19,7 @@ import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
 import { CenterStatus, CenterStatusLabel, User } from "@/constants/enums";
 import { ICONS } from "@/constants/icons";
+import CenterSettingModal from "./centerSettingModal";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
@@ -42,6 +43,7 @@ export const Table = () => {
     showLicenseModal: false,
     showChangeCenterPasswordModal: false,
     showBankAccountsModal: false,
+    showSettingsModal: false,
   });
 
   const { isPending, onSubmit: onToggle } = useAbortableCall(
@@ -196,6 +198,22 @@ export const Table = () => {
               <ICONS.Eye className="size-5" />
             </ButtonUI>
           </TooltipUI>
+          <TooltipUI title="تنظیمات">
+            <ButtonUI
+              type="button"
+              color={"inherit"}
+              onClick={() => {
+                setSelectedCenter(r);
+                setActions((prev) => ({
+                  ...prev,
+                  showSettingsModal: true,
+                }));
+              }}
+              className="!shadow-none !border-none !bg-transparent !min-w-fit"
+            >
+              <ICONS.Settings className="size-5" />
+            </ButtonUI>
+          </TooltipUI>
         </div>
       ),
     },
@@ -260,6 +278,18 @@ export const Table = () => {
             setActions((prev) => ({
               ...prev,
               showBankAccountsModal: false,
+            }))
+          }
+        />
+      )}
+      {actions.showSettingsModal && selectedCenter && (
+        <CenterSettingModal
+          selectedCenter={selectedCenter}
+          centerId={selectedCenter.id}
+          onClose={() =>
+            setActions((prev) => ({
+              ...prev,
+              showSettingsModal: false,
             }))
           }
         />
