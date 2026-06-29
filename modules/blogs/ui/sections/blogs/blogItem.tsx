@@ -12,17 +12,13 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
-  // console.log("BASE_URL:", BASE_URL);
-  // console.log("imagePath:", blog.imagePath);
-  // console.log("آدرس کامل:", BASE_URL + blog.imagePath);
-
   return (
     <Link
       href={`/blogs/${blog.id}`}
       className="group bg-white rounded-xl overflow-hidden shadow-sm transition-all duration-300 border border-gray-100/80 h-[400px] flex flex-col"
     >
       <div className="flex flex-col">
-        <div className="flex items-center gap-2.5 mb-3">
+        <div className="flex items-center gap-2.5 mb-3 p-2">
           <div className="relative size-8 rounded-full overflow-hidden ring-2 ring-white shadow-sm flex-shrink-0">
             <Image
               fill

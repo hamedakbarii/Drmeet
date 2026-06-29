@@ -157,7 +157,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
     if (!filters) return [];
 
     const selectedProvince = filters.province.find(
-      (p) => p.id.toString() === state.provinceId
+      (p) => p.id.toString() === state.provinceId,
     );
 
     if (!selectedProvince) return [];
@@ -201,12 +201,12 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           skipEmptyString: true,
           skipNull: true,
           arrayFormat: "comma",
-        }
+        },
       );
 
       sessionStorageUtils.setItem(
         "persistentScroll",
-        window.scrollY.toString()
+        window.scrollY.toString(),
       );
       router.push(url);
       router.refresh();
@@ -249,7 +249,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
 
   const loadCenterOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     const data = await getCenterSelectList(
       {
@@ -257,7 +257,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -268,7 +268,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
     }));
 
     setCenterOptions((prev) =>
-      params.PageNumber === 1 ? newOptions : [...prev, ...newOptions]
+      params.PageNumber === 1 ? newOptions : [...prev, ...newOptions],
     );
 
     return data;
@@ -284,7 +284,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           skipEmptyString: true,
           skipNull: true,
           arrayFormat: "comma",
-        }
+        },
       );
 
       dispatch({ type: ActionKind.Reset, payload: "" });
@@ -310,7 +310,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           onClick={() => setShowContactType(false)}
           className={cn(
             "!flex-1/2 text-gray-50 !bg-green-600/60 hover:!bg-green-600 disabled:!bg-gray-200 !rounded-none !text-[15px] !shadow-none",
-            !showContactType && "!bg-green-600"
+            !showContactType && "!bg-green-600",
           )}
         >
           نوبت دهی
@@ -320,7 +320,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           onClick={() => setShowContactType(true)}
           className={cn(
             "!flex-1/2 text-gray-50 !bg-primary/60 hover:!bg-primary disabled:!bg-gray-200 !rounded-none !text-[15px] !shadow-none",
-            showContactType && "!bg-primary"
+            showContactType && "!bg-primary",
           )}
         >
           مشاوره آنلاین
@@ -435,7 +435,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
                 "!bg-white !text-slate-600 hover:!bg-primary hover:!text-gray-50  !text-sm",
                 state.workDays?.includes(g.value) &&
                   "!bg-primary !text-gray-50",
-                isPending && "opacity-50"
+                isPending && "opacity-50",
               )}
             >
               {g.label}
@@ -534,6 +534,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
         <span className="font-semibold text-sm">میزان محبوبیت</span>
         <div className="w-3/4 pr-2">
           <Slider
+            className="!text-primary"
             disabled={disabled}
             valueLabelDisplay="auto"
             value={+state.score}
@@ -552,7 +553,7 @@ const FilterSection = ({ filters }: FilterSectionProps) => {
           disabled={disabled}
           type="submit"
           endIcon={<ICONS.Search className="size-5" />}
-          className="w-full max-w-xs !text-base"
+          className="w-full max-w-xs !text-base !bg-primary"
         >
           جستجو
         </ButtonUI>
