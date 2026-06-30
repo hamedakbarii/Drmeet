@@ -19,7 +19,7 @@ import { IGetPatientDiseasesResponse } from "@/modules/dashboard/services/models
 export const PatientDiseasesTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { centerId, isSearching },
+    states: { centerId, isSearching, isInitialLoading }, // اضافه کردن isInitialLoading
     actions: { setIsSearching },
   } = useElectronicRecordCtx();
 
@@ -29,6 +29,12 @@ export const PatientDiseasesTable = () => {
 
   const { isPending: isLoading, onSubmit: getDiseasesList } =
     useAbortableCall<void>(async ({ signal }) => {
+      // شرط بررسی centerId
+      if (!centerId) {
+        console.warn("Center ID is not selected yet.");
+        return;
+      }
+
       if (!userInfo || !userInfo.userRoles.includes(User.Patient)) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)",
@@ -55,8 +61,11 @@ export const PatientDiseasesTable = () => {
     });
 
   useEffect(() => {
+    // اگر مرکز انتخاب نشده یا در حال بارگذاری اولیه است، درخواست نزن
+    if (centerId === null || isInitialLoading) return;
+
     getDiseasesList();
-  }, [pageNumber, isSearching]);
+  }, [pageNumber, isSearching, centerId, isInitialLoading]); // اضافه کردن وابستگی‌ها
 
   const columns: IColumn<IGetPatientDiseasesResponse["list"][number]>[] = [
     {

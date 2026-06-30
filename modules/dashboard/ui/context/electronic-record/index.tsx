@@ -13,12 +13,12 @@ const ElectronicRecordProvider = ({
 }) => {
   const [centerId, setCenterId] = useState<number | null>(null);
   const [isSearching, setIsSearching] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(true); // اضافه کردن این state
 
   const value: ICtxValue = {
-    states: { centerId, isSearching },
-    actions: { setCenterId, setIsSearching },
+    states: { centerId, isSearching, isInitialLoading }, // اضافه کردن به states
+    actions: { setCenterId, setIsSearching, setIsInitialLoading }, // اضافه کردن به actions
   };
-
   return <ElectronicRecordCtx value={value}>{children}</ElectronicRecordCtx>;
 };
 
@@ -26,7 +26,7 @@ const useElectronicRecordCtx = () => {
   const ctx = useContext(ElectronicRecordCtx);
   if (!ctx) {
     throw new Error(
-      "ElectronicRecordCtx must be used within a ElectronicRecordProvider"
+      "ElectronicRecordCtx must be used within a ElectronicRecordProvider",
     );
   }
   return ctx;

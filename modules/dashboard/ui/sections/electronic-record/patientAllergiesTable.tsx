@@ -17,7 +17,7 @@ import { User } from "@/constants/enums";
 export const PatientAllergiesTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { centerId, isSearching },
+    states: { centerId, isSearching, isInitialLoading },
     actions: { setIsSearching },
   } = useElectronicRecordCtx();
 
@@ -27,6 +27,11 @@ export const PatientAllergiesTable = () => {
 
   const { isPending: isLoading, onSubmit: getAllergiesList } =
     useAbortableCall<void>(async ({ signal }) => {
+      if (!centerId) {
+        console.warn("Center ID is not selected yet.");
+        return;
+      }
+
       if (!userInfo || !userInfo.userRoles.includes(User.Patient)) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)",
@@ -53,8 +58,11 @@ export const PatientAllergiesTable = () => {
     });
 
   useEffect(() => {
+    // اگر مرکز انتخاب نشده یا در حال بارگذاری اولیه است، درخواست نزن
+    if (centerId === null || isInitialLoading) return;
+
     getAllergiesList();
-  }, [pageNumber, isSearching]);
+  }, [pageNumber, isSearching, centerId, isInitialLoading]); // اضافه کردن وابستگی‌ها
 
   const columns: IColumn<IGetPatientAllergiesResponse["list"][number]>[] = [
     {

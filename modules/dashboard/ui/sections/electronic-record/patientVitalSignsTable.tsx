@@ -18,7 +18,7 @@ import { User } from "@/constants/enums";
 export const PatientVitalSignsTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { centerId, isSearching },
+    states: { centerId, isSearching, isInitialLoading },
     actions: { setIsSearching },
   } = useElectronicRecordCtx();
 
@@ -28,6 +28,11 @@ export const PatientVitalSignsTable = () => {
 
   const { isPending: isLoading, onSubmit: getVitalSignsList } =
     useAbortableCall<void>(async ({ signal }) => {
+      if (!centerId) {
+        console.warn("Center ID is not selected yet.");
+        return;
+      }
+
       if (!userInfo || !userInfo.userRoles.includes(User.Patient)) {
         console.error(
           "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)",
@@ -54,8 +59,11 @@ export const PatientVitalSignsTable = () => {
     });
 
   useEffect(() => {
+    // اگر مرکز انتخاب نشده یا در حال بارگذاری اولیه است، درخواست نزن
+    if (centerId === null || isInitialLoading) return;
+
     getVitalSignsList();
-  }, [pageNumber, isSearching]);
+  }, [pageNumber, isSearching, centerId, isInitialLoading]); // اضافه کردن وابستگی‌ها
 
   const columns: IColumn<IGetPatientVitalSignsResponse["list"][number]>[] = [
     {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { getCenterSelectList } from "@/common/services";
 
@@ -17,13 +17,52 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 export const Filter = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { centerId, isSearching },
-    actions: { setCenterId, setIsSearching },
+    states: { centerId, isSearching, isInitialLoading },
+    actions: { setCenterId, setIsSearching, setIsInitialLoading },
   } = useElectronicRecordCtx();
 
   const [centerOptions, setCenterOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
+
+  // اضافه کردن هوک برای تنظیم مرکز پیش‌فرض
+  useEffect(() => {
+    const setDefaultCenter = async () => {
+      if (!userInfo || centerId !== null) {
+        setIsInitialLoading(false);
+        return;
+      }
+      
+      try {
+        const data = await getCenterSelectList(
+          {
+            Q: "",
+            PatientId: userInfo.user.personalInfo.customId,
+            PageNumber: 1,
+            PageSize: 1, // فقط اولین مرکز رو بگیر
+          },
+          { signal: new AbortController().signal },
+        );
+        
+        if (data && data.list.length > 0) {
+          const firstCenter = data.list[0];
+          setCenterId(firstCenter.id);
+          
+          // آپشن‌ها رو هم تنظیم کن
+          setCenterOptions([{
+            label: firstCenter.name,
+            value: firstCenter.id,
+          }]);
+        }
+      } catch (error) {
+        console.error("Error loading default center:", error);
+      } finally {
+        setIsInitialLoading(false);
+      }
+    };
+
+    setDefaultCenter();
+  }, [userInfo, centerId, setCenterId, setIsInitialLoading]);
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -66,7 +105,7 @@ export const Filter = () => {
       className="w-full flex items-center gap-2 lg:max-w-xs"
     >
       <AutocompleteCustom
-        disabled={isSearching}
+        disabled={isSearching || isInitialLoading}
         label="مرکز"
         fullWidth
         selectOption={centerOptions}
@@ -75,11 +114,11 @@ export const Filter = () => {
         onLoadMore={loadCenterOptions}
       />
       <ButtonUI
-        disabled={isSearching}
+        disabled={isSearching || isInitialLoading}
         type="submit"
         className="!w-fit lg:!h-fit !bg-primary disabled:!bg-gray-200 disabled:!text-gray-500 !px-3 !py-2.5 !min-w-fit"
       >
-        {isSearching ? (
+        {isSearching || isInitialLoading ? (
           <ICONS.Loader className="size-5 animate-spin" />
         ) : (
           <ICONS.Search className="size-5" />

@@ -8,8 +8,10 @@ export interface ICtxValue {
 interface IStates {
   centerId: number | null;
   isSearching: boolean;
+  isInitialLoading: any;
 }
 interface IActions {
   setCenterId: Dispatch<SetStateAction<number | null>>;
   setIsSearching: Dispatch<SetStateAction<boolean>>;
+  setIsInitialLoading: Dispatch<SetStateAction<any>>;
 }
