@@ -254,14 +254,7 @@ export const MuiTreeView: FC<MuiTreeProps> = ({
       onClick={(e) => e.stopPropagation()}
     >
       {showCheckbox && (
-        <Checkbox
-          size="small"
-          disabled={node.disabled}
-          checked={checked.includes(node.id)}
-          indeterminate={!!indeterminate[node.id]}
-          onChange={(e) => setCheckState(node.id, e.target.checked)}
-          onClick={(e) => e.stopPropagation()}
-        />
+       
       )}
       <span className="flex items-center gap-1">
         {node.icon ?? <File size={14} />}

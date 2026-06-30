@@ -626,7 +626,7 @@ export const DateTimeStage = ({
           <ButtonUI
             color="primary"
             type="button"
-            className="!py-1 !w-28"
+            className="!py-1 !w-28 !bg-primary"
             onClick={onPrevious}
           >
             برگشت
@@ -635,7 +635,7 @@ export const DateTimeStage = ({
             color="primary"
             type="button"
             disabled={isDisabled}
-            className="!py-1 !w-28"
+            className="!py-1 !w-28 !bg-primary"
             onClick={handleNext}
           >
             بعدی

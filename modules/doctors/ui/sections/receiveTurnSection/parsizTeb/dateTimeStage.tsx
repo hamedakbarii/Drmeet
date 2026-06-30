@@ -116,10 +116,9 @@ export const DateTimeStage = ({
     (error) => console.log("ERROR_IN_GETTING_DOCTOR_SHIFTS", error),
   );
 
-  const {
-    isPending: isLoadingDoctorAvailableShifts,
-    onSubmit: getDoctorAvailableShiftTimes,
-  } = useAbortableCall<string[] | null>(
+  const { onSubmit: getDoctorAvailableShiftTimes } = useAbortableCall<
+    string[] | null
+  >(
     async ({ signal }) => {
       const data = await getParsizTebDoctorAvailableShifts(
         {
@@ -197,12 +196,6 @@ export const DateTimeStage = ({
   const requestTimes = watch("requestTimes");
   const centerDoctorShiftRangeId = watch("centerDoctorShiftRangeId");
   const requestDate = watch("requestDate");
-
-  const isLoading =
-    (dateTimePickKind === DateTimePickKind.Closest &&
-      isGetNearestShiftLoading) ||
-    (dateTimePickKind === DateTimePickKind.Custom &&
-      (isLoadingDoctorReserveTimes || isLoadingDoctorAvailableShifts));
 
   const isDisabled =
     dateTimePickKind === DateTimePickKind.Closest

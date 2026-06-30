@@ -29,13 +29,14 @@ export const PatientAllergiesTable = () => {
     useAbortableCall<void>(async ({ signal }) => {
       if (!userInfo || !userInfo.userRoles.includes(User.Patient)) {
         console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Patient.)",
         );
         return;
       }
 
       const data = await getPatientAllergies(
         {
+          centerId: centerId,
           PatientId: userInfo.user.personalInfo.customId,
           CenterRemoteId: centerId || undefined,
           PageNumber: isSearching ? 1 : pageNumber,
@@ -43,7 +44,7 @@ export const PatientAllergiesTable = () => {
         },
         {
           signal,
-        }
+        },
       );
       if (!data) return;
 

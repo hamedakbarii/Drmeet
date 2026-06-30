@@ -245,7 +245,7 @@ export const ConfirmationStage = ({
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-2.5">
         <ButtonUI
           type="button"
-          className="!py-1 !w-28"
+          className="!py-1 !w-28 !bg-primary"
           color="primary"
           onClick={onPrevious}
         >

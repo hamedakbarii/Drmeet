@@ -9,6 +9,7 @@ import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
 import LayoutSettingsTab from "./tabs/layoutSettingsTab";
 import DoctorSettingsTab from "./tabs/doctorSettingsTab";
+import WorkingHour from "./tabs/workingHour/page";
 
 interface CenterSettingsProps {
   onClose: () => void;
@@ -50,7 +51,7 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
   console.log("userInfo", userInfo);
 
   const [activeTab, setActiveTab] = useState(0);
-  const tabs = ["پزشک پیش فرض", "تنظیمات چیدمان"];
+  const tabs = ["پزشک پیش فرض", "تنظیمات چیدمان", "تنظیمات ساعت کاری"];
 
   const [doctorsListOptions, setDoctorsListOptions] = useState<
     ICustomAutoCompleteOptions<string, number, never, string | null>[]
@@ -115,6 +116,12 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
         )}
         {activeTab === 1 && (
           <LayoutSettingsTab
+            centerId={userInfo!.user.personalInfo.customId}
+            onClose={onClose}
+          />
+        )}
+        {activeTab === 2 && (
+          <WorkingHour
             centerId={userInfo!.user.personalInfo.customId}
             onClose={onClose}
           />

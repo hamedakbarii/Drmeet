@@ -34,7 +34,7 @@ export const Filter = () => {
 
   const loadCenterOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     if (!userInfo) return;
     const data = await getCenterSelectList(
@@ -44,7 +44,7 @@ export const Filter = () => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -54,7 +54,7 @@ export const Filter = () => {
     }));
 
     setCenterOptions((prev) =>
-      params.PageNumber === 1 ? newOptions : [...prev, ...newOptions]
+      params.PageNumber === 1 ? newOptions : [...prev, ...newOptions],
     );
 
     return data;

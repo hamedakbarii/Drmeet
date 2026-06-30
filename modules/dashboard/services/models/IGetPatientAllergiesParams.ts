@@ -3,4 +3,5 @@ export interface IGetPatientAllergiesParams {
   CenterRemoteId?: number;
   PageNumber?: number;
   PageSize?: number;
+  centerId?: number | null;
 }
