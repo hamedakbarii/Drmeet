@@ -253,9 +253,9 @@ export const MuiTreeView: FC<MuiTreeProps> = ({
       className="flex items-center gap-2"
       onClick={(e) => e.stopPropagation()}
     >
-      {showCheckbox && (
+      {/* {showCheckbox && (
        
-      )}
+      )} */}
       <span className="flex items-center gap-1">
         {node.icon ?? <File size={14} />}
       </span>

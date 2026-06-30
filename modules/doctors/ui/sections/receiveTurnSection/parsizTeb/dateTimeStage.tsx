@@ -68,7 +68,7 @@ export const DateTimeStage = ({
         if (data!) {
           setNearestShift(data);
           // setValue("centerDoctorShiftRangeId", data.centerDoctorShiftRangeId);
-          // setValue("requestDate", data.date);
+          setValue("requestDate", data?.date);
           setValue("requestTimes", [data?.time]);
         }
       },
@@ -205,9 +205,9 @@ export const DateTimeStage = ({
   const startYear = today.year;
   const endYear = today.year + 2;
 
-  useEffect(() => {
-    console.log("--NearestShift:", nearestShift?.date);
-  }, [nearestShift]);
+  // useEffect(() => {
+  //   console.log("--NearestShift:", nearestShift?.date);
+  // }, [nearestShift]);
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">

@@ -86,11 +86,9 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   const startTime = watch("requestTimes")[0];
   const isDisalbed = !Boolean(bankId);
 
-  // const payAble =
-
-  // const isDisabled = !(
-  //   paymentMethod === PaymentMethod.Wallet && walletBalance >= payAble
-  // );
+  useEffect(() => {
+    console.log("--date:", date);
+  }, []);
 
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
