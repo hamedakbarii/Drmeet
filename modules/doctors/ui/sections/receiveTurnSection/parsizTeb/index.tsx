@@ -109,7 +109,7 @@ export const ParsizTebReceiveTurn = ({
   const { onSubmit } = useAbortableCall(
     async (values: FromType, { signal }) => {
       setIsLoading(true);
-      console.log("loading", isLoading);
+      // console.log("loading", isLoading);
 
       const { hasAccess, message } = AccessControl(
         [User.Patient],
@@ -138,9 +138,9 @@ export const ParsizTebReceiveTurn = ({
         },
         { signal },
       );
-      if (!res) return null;
       setIsLoading(false);
-      console.log("loading", isLoading);
+      if (!res) return null;
+      // console.log("loading", isLoading);
 
       return { response: res.data, payAble: values.tariff.payAble };
     },
@@ -149,7 +149,7 @@ export const ParsizTebReceiveTurn = ({
 
       const { response, payAble } = result;
 
-      console.log("--response:", response);
+      // console.log("--response:", response);
 
       if (!response) return;
 

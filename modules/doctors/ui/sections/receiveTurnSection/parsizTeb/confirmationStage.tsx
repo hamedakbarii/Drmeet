@@ -86,10 +86,6 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   const startTime = watch("requestTimes")[0];
   const isDisalbed = !Boolean(bankId);
 
-  useEffect(() => {
-    console.log("--date:", date);
-  }, []);
-
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
       <div className="space-y-20 w-full lg:w-4/6 py-5 px-3">

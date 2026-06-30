@@ -209,6 +209,10 @@ export const DateTimeStage = ({
   //   console.log("--NearestShift:", nearestShift?.date);
   // }, [nearestShift]);
 
+  useEffect(() => {
+    console.log("--parsizTebShifts", parsizTebShifts);
+  }, [parsizTebShifts]);
+
   return (
     <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
       <div className="flex items-center gap-2 w-full lg:w-11/12">
