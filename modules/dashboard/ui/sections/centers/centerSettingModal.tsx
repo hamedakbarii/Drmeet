@@ -48,14 +48,23 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
     const token = await getLoggedInUser();
 
     try {
+      const payload: any = {
+        centerId: centerId,
+        appointmentType: data.appointmentType,
+      };
+
+      if (data.appointmentType === AppointmentType.ParsizTeb) {
+        if (data.isCloud) {
+          payload.isCloud = data.isCloud;
+        } else if (!data.isCloud) {
+          payload.isCloud = data.isCloud;
+          payload.ipAddress = data.ipAddress;
+        }
+      }
+
       const res = await customAxios.post<IResBase<any>>(
-        "/Center/Update/IpAddress",
-        {
-          centerId: centerId,
-          appointmentType: data.appointmentType,
-          isCloud: data.isCloud,
-          ipAddress: data.ipAddress,
-        },
+        "Center/Update/UpdateSetting",
+        payload,
         {
           headers: {
             Authorization: `Bearer ${token?.token}`,
@@ -106,9 +115,8 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
     >
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="w-full flex flex-col gap-6 p-2 relative"
+        className="w-full flex flex-col gap-6 p-2 relative h-[350px]"
       >
-        {/* Radio Group برای انتخاب نوع نوبت دهی */}
         <Controller
           control={control}
           name="appointmentType"
@@ -145,7 +153,6 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
           )}
         />
 
-        {/* چکباکس ابری - فقط در حالت پارسیزطب نمایش داده میشود */}
         {appointmentType === AppointmentType.ParsizTeb && (
           <FormGroup>
             <Controller
@@ -191,7 +198,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
           </div>
         )}
 
-        <div className="flex justify-center items-center gap-3 mt-4">
+        <div className="flex justify-center items-center gap-3 mt-4 absolute bottom-0 left-1/2 -translate-x-1/2">
           <SubmitButtons onCancel={onClose} disabled={loading} />
         </div>
 
