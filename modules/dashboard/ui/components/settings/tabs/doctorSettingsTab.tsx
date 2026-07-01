@@ -88,7 +88,7 @@ const DoctorSettingsTab = ({
   return (
     <div className="space-y-6">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Controller
+        {/* <Controller
           control={control}
           name="appointmentType"
           render={({ field }) => (
@@ -109,7 +109,7 @@ const DoctorSettingsTab = ({
               }
             />
           )}
-        />
+        /> */}
         <Controller
           control={control}
           name="defaultDoctor"

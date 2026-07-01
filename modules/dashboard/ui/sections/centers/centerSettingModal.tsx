@@ -7,11 +7,14 @@ import {
   FormControlLabel,
   FormGroup,
   CircularProgress,
+  Radio,
+  RadioGroup,
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { useState, useEffect } from "react";
 import { getLoggedInUser } from "@/lib/getLoggedInUser";
 import toast from "react-hot-toast";
+import { AppointmentType } from "@/constants/enums";
 
 interface IProps {
   centerId: number;
@@ -20,6 +23,7 @@ interface IProps {
 }
 
 interface IFormInputs {
+  appointmentType: AppointmentType;
   isCloud: boolean;
   ipAddress: string;
 }
@@ -29,11 +33,13 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
 
   const { handleSubmit, control, reset, watch } = useForm<IFormInputs>({
     defaultValues: {
+      appointmentType: AppointmentType.DrMeet,
       isCloud: false,
       ipAddress: "",
     },
   });
 
+  const appointmentType = watch("appointmentType");
   const isCloudValue = watch("isCloud");
 
   const onSubmit = async (data: IFormInputs) => {
@@ -46,6 +52,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
         "/Center/Update/IpAddress",
         {
           centerId: centerId,
+          appointmentType: data.appointmentType,
           isCloud: data.isCloud,
           ipAddress: data.ipAddress,
         },
@@ -60,6 +67,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
       toast.success(res.data.message);
     } catch (err: any) {
       console.error("Error updating center settings:", err);
+      toast.error(err?.response?.data?.message || "خطا در ذخیره تنظیمات");
     } finally {
       setLoading(false);
     }
@@ -74,7 +82,9 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
 
         if (data.data) {
           reset({
-            isCloud: data.data.isCloud,
+            appointmentType:
+              data.data.appointmentType || AppointmentType.DrMeet,
+            isCloud: data.data.isCloud || false,
             ipAddress: data.data.ipAddress ?? "",
           });
         }
@@ -96,51 +106,90 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
     >
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="w-full flex flex-col gap-6 p-2"
+        className="w-full flex flex-col gap-6 p-2 relative"
       >
-        <FormGroup>
-          <Controller
-            control={control}
-            name="isCloud"
-            render={({ field }) => (
-              <FormControlLabel
-                label="ابری"
-                control={
-                  <Checkbox
-                    {...field}
-                    size="medium"
-                    color="primary"
-                    checked={field.value}
-                    onChange={(_, checked) => field.onChange(checked)}
-                    disabled={loading}
-                  />
-                }
-              />
-            )}
-          />
-        </FormGroup>
+        {/* Radio Group برای انتخاب نوع نوبت دهی */}
+        <Controller
+          control={control}
+          name="appointmentType"
+          render={({ field }) => (
+            <FormGroup>
+              <RadioGroup
+                value={field.value}
+                onChange={(e) => {
+                  const value = Number(e.target.value) as AppointmentType;
+                  field.onChange(value);
+                  if (value === AppointmentType.DrMeet) {
+                    reset({
+                      appointmentType: value,
+                      isCloud: false,
+                      ipAddress: "",
+                    });
+                  }
+                }}
+              >
+                <FormControlLabel
+                  value={AppointmentType.DrMeet}
+                  control={<Radio />}
+                  label="استفاده از نوبت دهی دکترمیت"
+                  disabled={loading}
+                />
+                <FormControlLabel
+                  value={AppointmentType.ParsizTeb}
+                  control={<Radio />}
+                  label="استفاده از نوبت دهی پارسیزطب"
+                  disabled={loading}
+                />
+              </RadioGroup>
+            </FormGroup>
+          )}
+        />
 
-        <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium text-gray-700">آدرس IP</label>
-          <Controller
-            control={control}
-            name="ipAddress"
-            render={({ field }) => (
-              <TextFieldUI
-                {...field}
-                size="small"
-                placeholder="مثال: 192.168.1.1"
-                disabled={loading || isCloudValue}
-                fullWidth
-                helperText={
-                  isCloudValue
-                    ? "در حالت ابری نیازی به وارد کردن IP نیست"
-                    : "آدرس IP مرکز را وارد کنید"
-                }
-              />
-            )}
-          />
-        </div>
+        {/* چکباکس ابری - فقط در حالت پارسیزطب نمایش داده میشود */}
+        {appointmentType === AppointmentType.ParsizTeb && (
+          <FormGroup>
+            <Controller
+              control={control}
+              name="isCloud"
+              render={({ field }) => (
+                <FormControlLabel
+                  label="ابری"
+                  control={
+                    <Checkbox
+                      {...field}
+                      size="medium"
+                      color="primary"
+                      checked={field.value}
+                      onChange={(_, checked) => field.onChange(checked)}
+                      disabled={loading}
+                    />
+                  }
+                />
+              )}
+            />
+          </FormGroup>
+        )}
+
+        {/* فیلد IP - فقط در حالت پارسیزطب و غیرابری نمایش داده میشود */}
+        {appointmentType === AppointmentType.ParsizTeb && !isCloudValue && (
+          <div className="flex flex-col gap-1">
+            <label className="text-sm font-medium text-gray-700">آدرس IP</label>
+            <Controller
+              control={control}
+              name="ipAddress"
+              render={({ field }) => (
+                <TextFieldUI
+                  {...field}
+                  size="small"
+                  placeholder="مثال: 192.168.1.1"
+                  disabled={loading}
+                  fullWidth
+                  helperText="آدرس IP مرکز را وارد کنید"
+                />
+              )}
+            />
+          </div>
+        )}
 
         <div className="flex justify-center items-center gap-3 mt-4">
           <SubmitButtons onCancel={onClose} disabled={loading} />

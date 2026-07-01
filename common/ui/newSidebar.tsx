@@ -34,7 +34,7 @@ export const NewSidebar = ({
     <aside
       className={cn(
         "sidebar bg-gray-200 shadow-sm border-l border-l-gray-300 rounded-l-lg hidden lg:block",
-        isCollapsed && "collapsed"
+        isCollapsed && "collapsed",
       )}
     >
       <Script src="/script.js" strategy="beforeInteractive" />
@@ -134,7 +134,7 @@ const SidebarItem = ({
               className={cn(
                 "nav-item",
                 (pathname === child.href || pathname.includes(child.href)) &&
-                  "active"
+                  "active",
               )}
             >
               <Link href={child.href ?? ""} className="nav-link dropdown-link">

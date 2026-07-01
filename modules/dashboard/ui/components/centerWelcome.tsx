@@ -96,10 +96,10 @@ export default function CenterWelcome() {
 
   return (
     <div
-      className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-cyan-50 p-6"
+      className="min-h-screen p-6"
       dir="rtl"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-8xl mx-auto">
         {/* هدر خوش‌آمدگویی */}
         <div className="mb-8">
           <div className="bg-gradient-to-l from-sky-700 to-sky-800 rounded-2xl shadow-lg p-6 text-white">
@@ -114,13 +114,13 @@ export default function CenterWelcome() {
                 </p>
               </div>
               <div className="bg-white/20 backdrop-blur rounded-xl p-3 text-center">
-                <div className="text-2xl font-bold">۸</div>
+                <div className="text-2xl font-bold">-</div>
                 <div className="text-sm">پزشک آنلاین</div>
               </div>
             </div>
             {/* پیام روزانه */}
             <div className="mt-4 pt-4 border-t border-teal-600 text-teal-100 text-sm">
-              امروز: ۲۴ نوبت پیش‌بینی شده | بخش قلب و عروق شلوغ‌ترین بخش است
+              امروز: - نوبت پیش‌بینی شده | بخش قلب و عروق شلوغ‌ترین بخش است
             </div>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function CenterWelcome() {
             >
               <div className="text-gray-500 text-sm mb-2">{stat.label}</div>
               <div className={`text-3xl font-bold ${stat.color} mb-2`}>
-                {stat.value}
+                {/* {stat.value} */}-
               </div>
               <div className="text-xs text-gray-400">{stat.change}</div>
             </div>
@@ -166,7 +166,7 @@ export default function CenterWelcome() {
                     <th className="px-6 py-3">وضعیت</th>
                   </tr>
                 </thead>
-                <tbody>
+                {/* <tbody>
                   {todayAppointments.map((apt, index) => (
                     <tr
                       key={index}
@@ -194,7 +194,7 @@ export default function CenterWelcome() {
                       </td>
                     </tr>
                   ))}
-                </tbody>
+                </tbody> */}
               </table>
             </div>
             {/* دکمه اقدام سریع */}
@@ -215,18 +215,18 @@ export default function CenterWelcome() {
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600">صندلی انتظار:</span>
-                  <span className="font-bold text-amber-600">۱۲ نفر</span>
+                  {/* <span className="font-bold text-amber-600">۱۲ نفر</span> */}
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600">میانگین انتظار:</span>
-                  <span className="font-bold text-blue-600">۱۸ دقیقه</span>
+                  {/* <span className="font-bold text-blue-600">۱۸ دقیقه</span> */}
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600">شیفت فعلی:</span>
-                  <span className="font-bold text-green-600">صبح (تا ۱۴)</span>
+                  {/* <span className="font-bold text-green-600">صبح (تا ۱۴)</span> */}
                 </div>
                 <div className="mt-3 pt-3 border-t border-teal-200 text-xs text-teal-700">
-                  ⚠️ بخش اورژانس: ۳ بیمار جدید
+                  ⚠️ بخش اورژانس: - بیمار جدید
                 </div>
               </div>
             </div>
@@ -250,11 +250,11 @@ export default function CenterWelcome() {
                             {activity.action}
                           </span>
                           <p className="text-xs text-gray-500 mt-0.5">
-                            {activity.description}
+                            {/* {activity.description} */}-
                           </p>
                         </div>
                         <span className="text-xs text-gray-400 whitespace-nowrap mr-2">
-                          {activity.time}
+                          {/* {activity.time} */} -
                         </span>
                       </div>
                     </div>
@@ -271,7 +271,7 @@ export default function CenterWelcome() {
                     📊 نظرسنجی امروز
                   </p>
                   <p className="text-xs text-amber-600 mt-1">
-                    ۶۶٪ رضایت کامل از خدمات
+                    - رضایت کامل از خدمات
                   </p>
                 </div>
                 <button className="bg-amber-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-amber-600 transition-colors">
