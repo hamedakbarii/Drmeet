@@ -16,24 +16,23 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 
 import { AddPictureSchema } from "@/constants/schemas/AddPictureSchema";
-import { PictureTypes, User } from "@/constants/enums";
+import { User } from "@/constants/enums";
 import { FileUploadType } from "@/constants/enums";
 
-import {
-  addCenterPicture,
-  getCenterPictures,
-} from "@/modules/dashboard/services";
-import { PICTURE_TYPE_OPTIONS } from "../../editProfile/center/components/constants";
-import {
-  AddPictureModalProps,
-  CenterPicture,
-} from "../../editProfile/center/components/types/types";
-import { AddCenterPortfolio } from "../service";
+import { AddPictureModalProps } from "../../editProfile/center/components/types/types";
+import { useAvailableServicesCtx } from "../../../context/availableServices";
 
-const DEFAULT_VALUES = {
+const PortfolioPictureSchema = AddPictureSchema.extend({
+  centerServiceId: z.number().nullable(),
+});
+
+type PortfolioPictureFormValues = z.infer<typeof PortfolioPictureSchema>;
+
+const DEFAULT_VALUES: PortfolioPictureFormValues = {
   title: "",
   picture: "",
-  pictureType: null as PictureTypes | null,
+  pictureType: null,
+  centerServiceId: null,
 };
 
 export const AddPortfolioPictureModal = ({
@@ -41,30 +40,40 @@ export const AddPortfolioPictureModal = ({
   onSuccess,
   onAdd,
 }: AddPictureModalProps) => {
+  // __ context _________________________________________________
+  const {
+    states: { centerServicesList },
+    handlers: { getServicesByCenter },
+  } = useAvailableServicesCtx();
+
   // ── Hooks ────────────────────────────────────────────────────────────────────
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
 
   // ── State ───────────────────────────────────────────────────────────────────
 
-  const [centerPictures, setCenterPictures] = useState<CenterPicture[]>([]);
-  const [isPictureTypeError, setIsPictureTypeError] = useState(false);
+  const [isServiceError, setIsServiceError] = useState(false);
 
   // ── Form ────────────────────────────────────────────────────────────────────
 
   const {
     control,
-    formState: { errors, isSubmitting },
+    formState: { errors },
     handleSubmit,
     reset,
     setValue,
     watch,
-  } = useForm<z.infer<typeof AddPictureSchema>>({
+  } = useForm<PortfolioPictureFormValues>({
     defaultValues: DEFAULT_VALUES,
-    resolver: zodResolver(AddPictureSchema),
+    resolver: zodResolver(PortfolioPictureSchema),
   });
 
-  const selectedPictureType = watch("pictureType");
+  const selectedServiceId = watch("centerServiceId");
+  const serviceOptions =
+    centerServicesList?.list.map((service) => ({
+      label: service.name,
+      value: service.id,
+    })) ?? [];
 
   // ── Helper Functions ────────────────────────────────────────────────────────
 
@@ -98,52 +107,15 @@ export const AddPortfolioPictureModal = ({
 
   // ── Callbacks ──────────────────────────────────────────────────────────────
 
-  const loadCenterPictures = useCallback(async () => {
-    const { hasAccess, message } = AccessControl(
-      [User.Center],
-      userInfo?.userRoles,
-    );
-
-    if (!hasAccess) {
-      toast.error(message);
-      return;
-    }
-
-    if (!workPlace?.centerId) {
-      toast.error("مرکز کاری انتخاب نشده است");
-      return;
-    }
-
-    try {
-      const data = await getCenterPictures(
-        { centerId: workPlace.centerId },
-        { signal: new AbortController().signal },
-      );
-
-      if (!data) return;
-
-      const pictures = data.user.picture.map((p) => ({
-        id: p.pictureId,
-        picture: p.picture,
-        pictureExtension: p.picture.substring(p.picture.lastIndexOf(".")),
-        pictureType: p.pictureType,
-      }));
-
-      setCenterPictures(pictures);
-    } catch (error) {
-      console.error("ERROR_IN_LOADING_CENTER_PICTURES", error);
-      toast.error("خطا در بارگذاری تصاویر");
-    }
-  }, [userInfo?.userRoles, workPlace?.centerId]);
-
   const handleAddPicture = useCallback(
-    async (values: z.infer<typeof AddPictureSchema>) => {
-      // if (values.pictureType === null || values.pictureType === undefined) {
-      //   setIsPictureTypeError(true);
-      //   toast.error("لطفاً نوع تصویر را انتخاب کنید");
-      //   return;
-      // }
-      setIsPictureTypeError(false);
+    async (values: PortfolioPictureFormValues) => {
+      setIsServiceError(false);
+
+      if (!values.centerServiceId) {
+        setIsServiceError(true);
+        toast.error("لطفاً خدمت را انتخاب کنید");
+        return;
+      }
 
       const { hasAccess, message } = AccessControl(
         [User.Center],
@@ -168,12 +140,13 @@ export const AddPortfolioPictureModal = ({
       }
 
       try {
-        const result = await AddCenterPortfolio({
-          title: "test",
-          centerServiceSelectedId: 1151,
+        const result = await onAdd({
+          title: values.title,
+          centerServiceSelectedId: values.centerServiceId,
           doctorId: 4530,
           picture: pictureBase64,
-          pictureExtension: pictureExtension,
+          pictureExtension,
+          pictureType: values.pictureType,
         });
 
         if (!result) {
@@ -183,12 +156,8 @@ export const AddPortfolioPictureModal = ({
 
         toast.success(result.message || "تصویر با موفقیت افزوده شد");
 
-        await loadCenterPictures();
-
         reset(DEFAULT_VALUES);
-
         onSuccess?.();
-
         onClose();
       } catch (error) {
         console.error("ERROR_IN_ADDING_CENTER_PICTURE", error);
@@ -198,61 +167,87 @@ export const AddPortfolioPictureModal = ({
     [
       userInfo?.userRoles,
       workPlace?.centerId,
-      loadCenterPictures,
       reset,
       onSuccess,
       onClose,
+      onAdd,
     ],
   );
 
   // ── Effects ────────────────────────────────────────────────────────────────
 
   useEffect(() => {
-    loadCenterPictures();
-  }, [loadCenterPictures]);
+    getServicesByCenter();
+  }, []);
 
   // ── Handlers ───────────────────────────────────────────────────────────────
 
   const handleClose = useCallback(() => {
     reset(DEFAULT_VALUES);
-    setIsPictureTypeError(false);
+    setIsServiceError(false);
     onClose();
   }, [reset, onClose]);
 
   return (
     <DialogUI
-      title="افزودن تصویر"
+      title="افزودن نمونه کار"
       open
       onClose={handleClose}
       maxWidth="md"
       contentClassName="!px-0"
     >
-      <div className="pt-2 overflow-y-auto">
+      <div className="pt-2 overflow-y-auto w-full">
         <form
           onSubmit={handleSubmit(handleAddPicture)}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-5 px-3"
+          className="flex flex-col gap-2 p-4"
         >
-          <div className="space-y-2 w-full">
-            <Controller
-              control={control}
-              name="title"
-              render={({ field }) => (
-                <TextFieldUI
-                  {...field}
-                  fullWidth
-                  label="عنوان"
-                  required
-                  // disabled={isSubmitting || isGlobalLoading}
-                />
+          <div className="w-full flex gap-2">
+            <div className="space-y-2 w-full">
+              <Controller
+                control={control}
+                name="title"
+                render={({ field }) => (
+                  <TextFieldUI
+                    {...field}
+                    fullWidth
+                    label="عنوان"
+                    required
+                    // disabled={isSubmitting || isGlobalLoading}
+                  />
+                )}
+              />
+              <ErrorMessage
+                errors={errors}
+                name="title"
+                render={({ message }) => (
+                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+                )}
+              />
+            </div>
+
+            <div className="space-y-2 w-full">
+              <AutocompleteCustom
+                size="small"
+                className="!w-full"
+                label="خدمت"
+                fullWidth
+                required
+                selectOption={serviceOptions}
+                value={
+                  serviceOptions.find((o) => o.value === selectedServiceId) ||
+                  null
+                }
+                onChange={(option) => {
+                  setValue("centerServiceId", option?.value ?? null);
+                  setIsServiceError(false);
+                }}
+              />
+              {isServiceError && (
+                <p className="text-rose-500 text-sm mr-1.5">
+                  لطفاً خدمت را انتخاب کنید
+                </p>
               )}
-            />
-            <ErrorMessage
-              errors={errors}
-              name="title"
-              render={({ message }) => (
-                <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-              )}
-            />
+            </div>
           </div>
 
           <div className="col-span-2 space-y-2">

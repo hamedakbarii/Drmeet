@@ -21,6 +21,7 @@ import {
 import AddPortfolioPictureModal from "./addPortfolioPictureModal";
 import { IPortfolioPicture } from "../service/types";
 import MuiTable from "@/common/ui/table/muiTable";
+import { AvailableServicesProvider } from "../../../context/availableServices";
 
 export const CenterPortfolio = () => {
   const { userInfo } = useAppLocalStorageStore((s) => s);
@@ -39,14 +40,8 @@ export const CenterPortfolio = () => {
 
   const columns: any = [
     {
-      id: "rowNumber",
-      label: "ردیف",
-      render: (_: any, index: any) => index + 1,
-      width: "50px",
-    },
-    {
-      id: "picture",
-      label: "تصویر",
+      key: "picture",
+      title: "تصویر",
       render: (row: any) => (
         <img
           src={row.picture}
@@ -57,30 +52,14 @@ export const CenterPortfolio = () => {
       width: "80px",
     },
     {
-      id: "id",
-      label: "شناسه",
-      render: (row: any) => row.id,
+      key: "title",
+      title: "عنوان",
+      dataIndex: "title",
+      width: "80px",
     },
     {
-      id: "pictureType",
-      label: "نوع تصویر",
-      render: (row: any) => {
-        const types: Record<number, string> = {
-          1: "تصویر اصلی",
-          2: "گالری",
-          3: "اسلایدر",
-        };
-        return types[row.pictureType] || "نامشخص";
-      },
-    },
-    {
-      id: "pictureExtension",
-      label: "پسوند",
-      render: (row: any) => row.pictureExtension || "-",
-    },
-    {
-      id: "actions",
-      label: "عملیات",
+      key: "actions",
+      title: "عملیات",
       render: (row: any) => (
         <div className="flex items-center gap-2">
           <button
@@ -168,36 +147,6 @@ export const CenterPortfolio = () => {
     setLoading,
   );
 
-  // const { onSubmit: deletePicture, isPending: isDeleting } = useAbortableCall(
-  //   async (pictureId: number, { signal }) => {
-  //     const { hasAccess, message } = AccessControl(
-  //       [User.Center],
-  //       userInfo?.userRoles,
-  //     );
-  //     if (!hasAccess) {
-  //       console.error(message);
-  //       return null;
-  //     }
-
-  //     const res = await DeleteCenterPortfolio({
-  //       centerId,
-  //       pictureId,
-  //     });
-
-  //     if (!res) return null;
-  //     return res.message || "تصویر با موفقیت حذف شد";
-  //   },
-  //   (message) => {
-  //     toast.success(message || "تصویر با موفقیت حذف شد");
-  //     fetchPictures();
-  //   },
-  //   (error) => {
-  //     console.error("ERROR_IN_DELETING_PICTURE", error);
-  //     toast.error("خطا در حذف تصویر");
-  //   },
-  //   setLoading,
-  // );
-
   useEffect(() => {
     if (centerId) {
       fetchPictures();
@@ -206,9 +155,9 @@ export const CenterPortfolio = () => {
 
   const handleDelete = async (id: number) => {
     await confirm({
-      description: "آیا از حذف این تصویر اطمینان دارید؟",
+      description: "آیا از حذف این نمونه کار اطمینان دارید؟",
     }).then(() => {
-      // deletePicture(id);
+      // code to delete the portfolio
     });
   };
 
@@ -259,10 +208,12 @@ export const CenterPortfolio = () => {
           title="افزودن تصویر"
           maxWidth="md"
         >
-          <AddPortfolioPictureModal
-            onClose={() => setIsShowAddPictureModal(false)}
-            onAdd={handleAddPicture}
-          />
+          <AvailableServicesProvider>
+            <AddPortfolioPictureModal
+              onClose={() => setIsShowAddPictureModal(false)}
+              onAdd={handleAddPicture}
+            />
+          </AvailableServicesProvider>
         </DialogUI>
       )}
     </div>

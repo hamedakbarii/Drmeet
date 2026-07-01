@@ -25,7 +25,7 @@ const AddCenterPortfolio = async (data: ICreatePortfolio) => {
 
   try {
     const res = await customAxios.post<IResBase<any>>(
-      "/api/CenterPortfolio/AddCenterPortfolio",
+      "/CenterPortfolio/AddCenterPortfolio",
       data,
       {
         headers: {
