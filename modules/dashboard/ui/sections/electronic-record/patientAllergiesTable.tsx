@@ -43,7 +43,7 @@ export const PatientAllergiesTable = () => {
         {
           centerId: centerId,
           PatientId: userInfo.user.personalInfo.customId,
-          CenterRemoteId: centerId || undefined,
+          // CenterRemoteId: centerId || undefined,
           PageNumber: isSearching ? 1 : pageNumber,
           PageSize: 10,
         },
@@ -62,8 +62,7 @@ export const PatientAllergiesTable = () => {
     if (centerId === null || isInitialLoading) return;
 
     getAllergiesList();
-  }, [pageNumber, isSearching, centerId, isInitialLoading]); // اضافه کردن وابستگی‌ها
-
+  }, [pageNumber, isSearching, centerId, isInitialLoading]);
   const columns: IColumn<IGetPatientAllergiesResponse["list"][number]>[] = [
     {
       key: "allergiesSignTitle",

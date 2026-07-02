@@ -46,7 +46,7 @@ export const PatientDiseasesTable = () => {
         {
           centerId: centerId,
           PatientId: userInfo.user.personalInfo.customId,
-          CenterRemoteId: centerId || undefined,
+          // CenterRemoteId: centerId || undefined,
           PageNumber: isSearching ? 1 : pageNumber,
           PageSize: 10,
         },
@@ -65,7 +65,7 @@ export const PatientDiseasesTable = () => {
     if (centerId === null || isInitialLoading) return;
 
     getDiseasesList();
-  }, [pageNumber, isSearching, centerId, isInitialLoading]); // اضافه کردن وابستگی‌ها
+  }, [pageNumber, isSearching, centerId, isInitialLoading]);
 
   const columns: IColumn<IGetPatientDiseasesResponse["list"][number]>[] = [
     {

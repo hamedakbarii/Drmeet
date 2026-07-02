@@ -13,7 +13,10 @@ import { DialogUI } from "@/common/ui/dialogUI";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { FileUploadUI } from "@/common/ui/fileUploadUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+import {
+  AutocompleteCustom,
+  ICustomAutoCompleteOptions,
+} from "@/common/ui/autoCompleteUI";
 
 import { AddPictureSchema } from "@/constants/schemas/AddPictureSchema";
 import { User } from "@/constants/enums";
@@ -21,6 +24,8 @@ import { FileUploadType } from "@/constants/enums";
 
 import { AddPictureModalProps } from "../../editProfile/center/components/types/types";
 import { useAvailableServicesCtx } from "../../../context/availableServices";
+import { ISelectListParams } from "@/constants/types";
+import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 const PortfolioPictureSchema = AddPictureSchema.extend({
   centerServiceId: z.number().nullable(),
@@ -53,6 +58,9 @@ export const AddPortfolioPictureModal = ({
   // ── State ───────────────────────────────────────────────────────────────────
 
   const [isServiceError, setIsServiceError] = useState(false);
+  const [doctorOptions, setDoctorOptions] = useState<
+    ICustomAutoCompleteOptions<string, number, never, string | null>[]
+  >([]);
 
   // ── Form ────────────────────────────────────────────────────────────────────
 
@@ -103,6 +111,36 @@ export const AddPortfolioPictureModal = ({
     }
 
     return { base64, extension };
+  };
+
+  const loadDoctorOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal,
+  ) => {
+    if (!userInfo) return;
+
+    const data = await getDoctorsSelectList(
+      {
+        Q: params.searchedValue,
+        CenterId: userInfo.user.personalInfo.customId,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal },
+    );
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.fullName,
+      value: d.id,
+      picture: d.picture?.startsWith("/") ? d.picture : null,
+    }));
+
+    setDoctorOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
+    );
+
+    return data;
   };
 
   // ── Callbacks ──────────────────────────────────────────────────────────────
@@ -201,7 +239,7 @@ export const AddPortfolioPictureModal = ({
           onSubmit={handleSubmit(handleAddPicture)}
           className="flex flex-col gap-2 p-4"
         >
-          <div className="w-full flex gap-2">
+          <div className="w-full grid grid-cols-2 gap-2">
             <div className="space-y-2 w-full">
               <Controller
                 control={control}
@@ -237,6 +275,27 @@ export const AddPortfolioPictureModal = ({
                   serviceOptions.find((o) => o.value === selectedServiceId) ||
                   null
                 }
+                onChange={(option) => {
+                  setValue("centerServiceId", option?.value ?? null);
+                  setIsServiceError(false);
+                }}
+              />
+              {isServiceError && (
+                <p className="text-rose-500 text-sm mr-1.5">
+                  لطفاً خدمت را انتخاب کنید
+                </p>
+              )}
+            </div>
+
+            <div className="col-span-2 space-y-2 w-full">
+              <AutocompleteCustom
+                size="small"
+                className="!w-full"
+                label="پزشک"
+                fullWidth
+                required
+                selectOption={doctorOptions}
+                value={doctorOptions.find((o) => o.value) || null}
                 onChange={(option) => {
                   setValue("centerServiceId", option?.value ?? null);
                   setIsServiceError(false);
