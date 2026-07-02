@@ -19,7 +19,7 @@ import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 export const Filter = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, center, date },
+    states: { isLoading, center, date, receptionRecords },
     actions: { setCenter, setDate },
     handlers: { getReceptionRecords },
   } = useReceptionRecordsCtx();
@@ -72,8 +72,8 @@ export const Filter = () => {
   };
 
   useEffect(() => {
-    console.log("centers", center);
-  }, [center]);
+    console.log("--receptionRecords ==>", receptionRecords?.list);
+  }, [receptionRecords]);
 
   return (
     <form

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { toPersianDigits, ToShamsiDate } from "@/lib/dateTimeHelper";
 
@@ -174,7 +174,7 @@ const columns: { [K in ITabKeys]: IColumn<TabColumnsTypes[K]>[] } = {
               ? Object.entries(v)
                   .map(
                     ([key, value]) =>
-                      `${key}: ${toPersianDigits(String(value))}`
+                      `${key}: ${toPersianDigits(String(value))}`,
                   )
                   .join("، ")
               : "-"
@@ -204,7 +204,7 @@ const columns: { [K in ITabKeys]: IColumn<TabColumnsTypes[K]>[] } = {
   ],
 };
 
-export const ReceptionRecordDetail = () => {
+export const ReceptionRecordDetail = ({ isShow }: { isShow: boolean }) => {
   const {
     states: { selectedRecord, receptionDetails },
     actions: { setSelectedRecord, setReceptionDetails },
@@ -297,9 +297,9 @@ export const ReceptionRecordDetail = () => {
 
   return (
     <DialogUI
-      open={!!selectedRecord}
+      open={isShow}
       title={`خدمات انجام شده در تاریخ «${ToShamsiDate(
-        selectedRecord.receptionDate
+        selectedRecord.receptionDate,
       )}»`}
       onClose={handleClose}
       maxWidth="lg"

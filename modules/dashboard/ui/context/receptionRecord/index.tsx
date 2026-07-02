@@ -26,7 +26,6 @@ const ReceptionRecordsProvider = ({
   children: React.ReactNode;
 }) => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
-  const { centerSettings } = useAppLocalStorageStore((s) => s);
 
   const [isLoading, setIsLoading] = useState(false);
   const [isSecondaryLoading, setIsSecondaryLoading] = useState(false);
@@ -60,6 +59,11 @@ const ReceptionRecordsProvider = ({
         return;
       }
 
+      if (!center?.value) {
+        console.warn("getReceptionRecords skipped because no centerId is selected.");
+        return;
+      }
+
       setIsLoading(true);
 
       const { from, to } = date;
@@ -76,9 +80,8 @@ const ReceptionRecordsProvider = ({
         : null;
 
       const data = await getPatientReceptionRecord({
-        // centerId: userInfo.user.personalInfo.customId!,
         PatientId: userInfo.user.personalInfo.customId,
-        CenterId: center ? center.value : undefined,
+        CenterId: center.value,
         From: From ?? undefined,
         UpTo: UpTo ?? undefined,
         PageNumber: pageNumber,

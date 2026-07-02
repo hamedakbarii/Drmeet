@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { toPersianDigits, ToShamsiDate } from "@/lib/dateTimeHelper";
@@ -14,17 +14,26 @@ import { useReceptionRecordsCtx } from "../../context/receptionRecord";
 import { ICONS } from "@/constants/icons";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetPatientReceptionRecordResponse } from "@/modules/dashboard/services/models/IGetPatientReceptionRecordResponse";
+import { ReceptionRecordDetail } from "./receptionRecordDetail";
+import ReceptionDetailsModal from "./receptionDetailsModal";
 
 export const Table = () => {
   const {
-    states: { isLoading, receptionRecords, pageNumber },
+    states: { isLoading, receptionRecords, pageNumber, center, selectedRecord },
     actions: { setPageNumber, setSelectedRecord },
     handlers: { getReceptionRecords, getReceptionRecordByReceptionId },
   } = useReceptionRecordsCtx();
 
+  const [isShowReceptionDetailsModal, setIsShowReceptionDetailsModal] =
+    useState(false);
+  const [isShowRecordDetailsModal, setIsShowRecordDetailsModal] =
+    useState(false);
+
   useEffect(() => {
-    // getReceptionRecords();
-  }, [pageNumber]);
+    if (!center?.value) return;
+
+    getReceptionRecords();
+  }, [pageNumber, center]);
 
   const columns: IColumn<IGetPatientReceptionRecordResponse["list"][number]>[] =
     [
@@ -47,6 +56,20 @@ export const Table = () => {
         dataIndex: "centerName",
         width: 180,
       },
+      // {
+      //   title: "سهم بیمه",
+      //   key: "insuranceShare",
+      //   dataIndex: "insuranceShare",
+      //   width: 130,
+      //   render: (v) => toPersianDigits(v),
+      // },
+      {
+        title: "سهم بیمار",
+        key: "patientShare",
+        dataIndex: "patientShare",
+        width: 130,
+        render: (v) => toPersianDigits(v),
+      },
       {
         title: "تاریخ پذیرش",
         key: "receptionDate",
@@ -66,15 +89,40 @@ export const Table = () => {
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-
+                setIsShowReceptionDetailsModal(true);
                 setSelectedRecord(row);
-                getReceptionRecordByReceptionId({
-                  receptionId: row.receptionId,
-                  CenterRemoteId: row.centerId,
-                });
               }}
             >
               <TooltipUI title="مشاهده جزئیات پذیرش" placement="top">
+                <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
+              </TooltipUI>
+            </ButtonUI>
+          </div>
+        ),
+      },
+      {
+        title: "جزئیات پرونده",
+        key: "receptionDetails",
+        dataIndex: "receptionDetails",
+        width: 60,
+        render: (_, row) => (
+          <div className="flex items-center justify-center gap-3">
+            <ButtonUI
+              className="!min-w-fit !p-1 !bg-transparent !border-none !shadow-none"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                setSelectedRecord(row);
+                setIsShowRecordDetailsModal(true);
+
+                getReceptionRecordByReceptionId({
+                  receptionId: row.receptionId,
+                  CenterId: center?.value,
+                });
+              }}
+            >
+              <TooltipUI title="مشاهده جزئیات پرونده" placement="top">
                 <ICONS.Eye className="size-5 text-[#5b61fa]/80 hover:text-[#5b61fa] transition-colors duration-300" />
               </TooltipUI>
             </ButtonUI>
@@ -104,16 +152,25 @@ export const Table = () => {
     ];
 
   return (
-    <MuiTable
-      rowKey="receptionId"
-      loading={isLoading}
-      columns={columns}
-      data={receptionRecords?.list || []}
-      pageNumber={receptionRecords?.pagination?.pageNumber}
-      totalPages={receptionRecords?.pagination?.totalPages}
-      totalCount={receptionRecords?.pagination?.totalCount}
-      pageSize={receptionRecords?.pagination?.pageSize}
-      onPaginationLoad={(pn) => setPageNumber(pn)}
-    />
+    <>
+      <MuiTable
+        rowKey="receptionId"
+        loading={isLoading}
+        columns={columns}
+        data={receptionRecords?.list || []}
+        pageNumber={receptionRecords?.pagination?.pageNumber}
+        totalPages={receptionRecords?.pagination?.totalPages}
+        totalCount={receptionRecords?.pagination?.totalCount}
+        pageSize={receptionRecords?.pagination?.pageSize}
+        onPaginationLoad={(pn) => setPageNumber(pn)}
+      />
+
+      {isShowRecordDetailsModal && (
+        <ReceptionRecordDetail isShow={isShowRecordDetailsModal} />
+      )}
+      {isShowReceptionDetailsModal && (
+        <ReceptionDetailsModal isShow={isShowReceptionDetailsModal} />
+      )}
+    </>
   );
 };
