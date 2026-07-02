@@ -8,7 +8,13 @@ import { toPersianDigits, ToShamsiDate } from "@/lib/dateTimeHelper";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { ITabChildren, TabUI } from "@/common/ui/tabUI";
 
-const ReceptionDetailsModal = ({ isShow }: { isShow: boolean }) => {
+const ReceptionDetailsModal = ({
+  isShow,
+  onClose,
+}: {
+  isShow: boolean;
+  onClose: () => void;
+}) => {
   enum TabTypes {
     Details = "details",
   }
@@ -70,6 +76,7 @@ const ReceptionDetailsModal = ({ isShow }: { isShow: boolean }) => {
   const handleClose = () => {
     setSelectedRecord(null);
     setReceptionDetails(null);
+    onClose();
   };
 
   const serviceRows =

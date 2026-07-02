@@ -29,6 +29,16 @@ export const Table = () => {
   const [isShowRecordDetailsModal, setIsShowRecordDetailsModal] =
     useState(false);
 
+  const closeReceptionDetailsModal = () => {
+    setIsShowReceptionDetailsModal(false);
+    setSelectedRecord(null);
+  };
+
+  const closeRecordDetailsModal = () => {
+    setIsShowRecordDetailsModal(false);
+    setSelectedRecord(null);
+  };
+
   useEffect(() => {
     if (!center?.value) return;
 
@@ -75,6 +85,7 @@ export const Table = () => {
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
+                setIsShowRecordDetailsModal(false);
                 setIsShowReceptionDetailsModal(true);
                 setSelectedRecord(row);
               }}
@@ -100,6 +111,7 @@ export const Table = () => {
                 e.stopPropagation();
 
                 setSelectedRecord(row);
+                setIsShowReceptionDetailsModal(false);
                 setIsShowRecordDetailsModal(true);
 
                 getReceptionRecordByReceptionId({
@@ -152,10 +164,16 @@ export const Table = () => {
       />
 
       {isShowRecordDetailsModal && (
-        <ReceptionRecordDetail isShow={isShowRecordDetailsModal} />
+        <ReceptionRecordDetail
+          isShow={isShowRecordDetailsModal}
+          onClose={closeRecordDetailsModal}
+        />
       )}
       {isShowReceptionDetailsModal && (
-        <ReceptionDetailsModal isShow={isShowReceptionDetailsModal} />
+        <ReceptionDetailsModal
+          isShow={isShowReceptionDetailsModal}
+          onClose={closeReceptionDetailsModal}
+        />
       )}
     </>
   );

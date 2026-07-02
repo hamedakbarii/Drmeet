@@ -204,7 +204,13 @@ const columns: { [K in ITabKeys]: IColumn<TabColumnsTypes[K]>[] } = {
   ],
 };
 
-export const ReceptionRecordDetail = ({ isShow }: { isShow: boolean }) => {
+export const ReceptionRecordDetail = ({
+  isShow,
+  onClose,
+}: {
+  isShow: boolean;
+  onClose: () => void;
+}) => {
   const {
     states: { selectedRecord, receptionDetails },
     actions: { setSelectedRecord, setReceptionDetails },
@@ -214,6 +220,7 @@ export const ReceptionRecordDetail = ({ isShow }: { isShow: boolean }) => {
   const handleClose = () => {
     setSelectedRecord(null);
     setReceptionDetails(null);
+    onClose();
   };
 
   const renderTable = useCallback(() => {
