@@ -36,18 +36,6 @@ const ReceptionDetailsModal = ({ isShow }: { isShow: boolean }) => {
     return columns[key];
   }
 
-  // const columns: { [K in ITabKeys]: IColumn<TabColumnsTypes[K]>[] } = {
-  //   [TabTypes.Details]: [
-  //     {
-  //       key: "vitalSignDate",
-  //       dataIndex: "vitalSignDate",
-  //       title: "تاریخ مراجعه",
-  //       width: 110,
-  //       render: (v: string) => ToShamsiDate(v),
-  //     },
-  //   ],
-  // };
-
   const columns: { [K in ITabKeys]: IColumn<TabColumnsTypes[K]>[] } = {
     [TabTypes.Details]: [
       {
@@ -74,7 +62,7 @@ const ReceptionDetailsModal = ({ isShow }: { isShow: boolean }) => {
   };
 
   const {
-    states: { selectedRecord, receptionDetails },
+    states: { selectedRecord },
     actions: { setSelectedRecord, setReceptionDetails },
   } = useReceptionRecordsCtx();
   const [currentTab, setCurrentTab] = useState<ITabKeys>(TabTypes.Details);

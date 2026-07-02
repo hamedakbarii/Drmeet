@@ -56,32 +56,18 @@ export const Table = () => {
         dataIndex: "centerName",
         width: 180,
       },
-      // {
-      //   title: "سهم بیمه",
-      //   key: "insuranceShare",
-      //   dataIndex: "insuranceShare",
-      //   width: 130,
-      //   render: (v) => toPersianDigits(v),
-      // },
-      {
-        title: "سهم بیمار",
-        key: "patientShare",
-        dataIndex: "patientShare",
-        width: 130,
-        render: (v) => toPersianDigits(v),
-      },
       {
         title: "تاریخ پذیرش",
         key: "receptionDate",
         dataIndex: "receptionDate",
-        width: 140,
+        width: 100,
         render: (v) => ToShamsiDate(v, "date-time"),
       },
       {
         title: "جزئیات پذیرش",
-        key: "receptionDetails",
-        dataIndex: "receptionDetails",
-        width: 60,
+        key: "",
+        dataIndex: "",
+        width: 20,
         render: (_, row) => (
           <div className="flex items-center justify-center gap-3">
             <ButtonUI
@@ -104,7 +90,7 @@ export const Table = () => {
         title: "جزئیات پرونده",
         key: "receptionDetails",
         dataIndex: "receptionDetails",
-        width: 60,
+        width: 20,
         render: (_, row) => (
           <div className="flex items-center justify-center gap-3">
             <ButtonUI

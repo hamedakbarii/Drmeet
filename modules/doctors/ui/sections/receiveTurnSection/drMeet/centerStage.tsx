@@ -98,7 +98,7 @@ export const CenterStage = ({
 
         const { services } = data;
         const nomalizedServices = services.filter(
-          (s) => s.id && s.doctorServiceType && s.payAble && s.price,
+          (s) => s.id && s.doctorServiceType && s.price,
         ) as IService[];
         setServices(nomalizedServices);
       },
