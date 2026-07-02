@@ -72,10 +72,8 @@ const ReceptionDetailsModal = ({ isShow }: { isShow: boolean }) => {
     setReceptionDetails(null);
   };
 
-  if (!selectedRecord) return null;
-
   const serviceRows =
-    selectedRecord.servicesTitle?.map((title: string) => ({
+    selectedRecord?.servicesTitle?.map((title: string) => ({
       servicesTitle: title,
       insuranceShare: selectedRecord.insuranceShare,
       patientShare: selectedRecord.patientShare,
@@ -108,6 +106,8 @@ const ReceptionDetailsModal = ({ isShow }: { isShow: boolean }) => {
   useEffect(() => {
     console.log("--selectedRecord:", selectedRecord);
   }, [selectedRecord]);
+
+  if (!selectedRecord) return null;
 
   return (
     <DialogUI

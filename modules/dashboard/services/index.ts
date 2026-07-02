@@ -184,7 +184,7 @@ const getPatientReceptionRecordByReceptionId = async (
   try {
     const res = await customAxios.get<
       IResBase<IGetPatientReceptionRecordByReceptionIdResponse>
-    >(`patient/ReceptionRecord/${params.receptionId}`, {
+    >(`patient/ReceptionRecordByReception`, {
       headers: {
         requiresAuth: true,
       },

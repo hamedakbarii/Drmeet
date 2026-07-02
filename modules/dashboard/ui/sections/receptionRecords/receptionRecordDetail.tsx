@@ -216,8 +216,6 @@ export const ReceptionRecordDetail = ({ isShow }: { isShow: boolean }) => {
     setReceptionDetails(null);
   };
 
-  if (!selectedRecord) return null;
-
   const renderTable = useCallback(() => {
     if (!receptionDetails) return null;
 
@@ -294,6 +292,8 @@ export const ReceptionRecordDetail = ({ isShow }: { isShow: boolean }) => {
       value: TabTypes.PrescribeLabs,
     },
   ];
+
+  if (!selectedRecord) return null;
 
   return (
     <DialogUI

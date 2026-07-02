@@ -19,7 +19,7 @@ import ReceptionDetailsModal from "./receptionDetailsModal";
 
 export const Table = () => {
   const {
-    states: { isLoading, receptionRecords, pageNumber, center, selectedRecord },
+    states: { isLoading, receptionRecords, pageNumber, center },
     actions: { setPageNumber, setSelectedRecord },
     handlers: { getReceptionRecords, getReceptionRecordByReceptionId },
   } = useReceptionRecordsCtx();
