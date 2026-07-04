@@ -42,6 +42,12 @@ const ReceptionDetailsModal = ({
     return columns[key];
   }
 
+  const addThousandSeparator = (num: number): string => {
+    const parts = num.toString().split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  };
+
   const columns: { [K in ITabKeys]: IColumn<TabColumnsTypes[K]>[] } = {
     [TabTypes.Details]: [
       {
@@ -55,14 +61,14 @@ const ReceptionDetailsModal = ({
         key: "insuranceShare",
         dataIndex: "insuranceShare",
         width: 130,
-        render: (v) => toPersianDigits(v),
+        render: (v) => toPersianDigits(addThousandSeparator(v)),
       },
       {
         title: "سهم بیمار",
         key: "patientShare",
         dataIndex: "patientShare",
         width: 130,
-        render: (v) => toPersianDigits(v),
+        render: (v) => toPersianDigits(addThousandSeparator(v)),
       },
     ],
   };
@@ -110,9 +116,9 @@ const ReceptionDetailsModal = ({
     },
   ];
 
-  useEffect(() => {
-    console.log("--selectedRecord:", selectedRecord);
-  }, [selectedRecord]);
+  // useEffect(() => {
+  //   console.log("--selectedRecord:", selectedRecord);
+  // }, [selectedRecord]);
 
   if (!selectedRecord) return null;
 

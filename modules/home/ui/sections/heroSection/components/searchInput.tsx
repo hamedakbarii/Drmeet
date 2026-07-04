@@ -13,7 +13,7 @@ import { SearchResultModal } from "./searchResultModal";
 
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { ISelectListParams } from "@/constants/types";
-import Link from "next/link";
+// import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 enum ActionKind {
@@ -246,12 +246,16 @@ const SearchInput = () => {
               expertisesOptions.find((p) => p.value === state.inputValue) ??
               null
             }
-            onChange={(o) =>
+            onChange={(o) => {
+              if (o) {
+                router.push(`/doctors?expertiseId=${o.value}`);
+              }
+
               dispatchFunc({
                 type: ActionKind.InputValue,
                 payload: o ? o.value : "",
-              })
-            }
+              });
+            }}
             className="!w-full !rounded-md !pr-[130px] !m-0 !p-0 !text-base !font-medium !bg-white !border-2 !border-gray-200 !text-gray-100 focus:!outline-none placeholder:!text-base"
           />
         );
