@@ -40,10 +40,6 @@ export function ReserveTime({ doctor, doctorId }: ReserveTimeProps) {
     })();
   }, []);
 
-  useEffect(() => {
-    console.log("--data:", data);
-  }, [data]);
-
   return (
     <>
       <div className="block w-full lg:inline">
@@ -69,10 +65,15 @@ export function ReserveTime({ doctor, doctorId }: ReserveTimeProps) {
       )} */}
 
       {reserveTime && (
-        <DialogUI maxWidth="md" title="" onClose={() => {}} open={reserveTime}>
-          {/* <div className="!h-[500px]"> */}
+        <DialogUI
+          maxWidth="md"
+          title=""
+          onClose={() => {
+            setReserveTime(false);
+          }}
+          open={reserveTime}
+        >
           <ReceiveTurnSection doctor={data!} isModal={true} />
-          {/* </div> */}
         </DialogUI>
       )}
     </>

@@ -151,6 +151,7 @@ import {
   IUpdateBankAccountStatus,
 } from "./models/IBankAcountCenter";
 import { IUpdateQABody } from "./models/IUpdateQABody";
+import { getLoggedInUser } from "@/lib/getLoggedInUser";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -2514,12 +2515,17 @@ const getCenterSettings = async (
   params: IGetCenterSettingsParams,
   config?: AxiosRequestConfig<any>,
 ) => {
+  const token = await getLoggedInUser();
   try {
     const res = await customAxios.get<IResBase<IGetCenterSettingsResponse>>(
       "Center/GetSetting",
       {
         ...config,
         params,
+
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
       },
     );
     if (!res || !res.data) return;

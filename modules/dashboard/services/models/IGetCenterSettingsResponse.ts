@@ -4,4 +4,6 @@ export interface IGetCenterSettingsResponse {
   appointmentType: AppointmentType;
   defaultDoctorFullName?: string;
   defaultDoctorId?: number;
+  isCloud?: boolean;
+  ipAddress?: string;
 }

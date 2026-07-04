@@ -274,10 +274,8 @@ export const DateTimeStage = ({
 
   if (isModal) {
     return (
-      <div
-        className={`relative h-[600px] pt-10 flex flex-col items-start gap-10 justify-start w-full`}
-      >
-        <div className="flex">
+      <div className={`relative h-[600px] flex flex-col gap-2`}>
+        <div className="flex flex-col gap-2">
           {/* Closest Appointment Section */}
           <div className="flex items-center gap-2 w-full lg:w-11/12">
             <Radio
@@ -361,7 +359,7 @@ export const DateTimeStage = ({
                     "cursor-default",
                 )}
               >
-                <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3 z-0">
+                <div className="h-full z-0">
                   <CalendarUI
                     minimumDate={today}
                     selectorStartingYear={startYear}
@@ -438,6 +436,7 @@ export const DateTimeStage = ({
           />
         )}
 
+        {/* Buttons */}
         <div className="w-full flex justify-center items-center gap-2.5">
           <ButtonUI
             color="primary"

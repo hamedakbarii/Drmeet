@@ -15,6 +15,7 @@ import { useState, useEffect } from "react";
 import { getLoggedInUser } from "@/lib/getLoggedInUser";
 import toast from "react-hot-toast";
 import { AppointmentType } from "@/constants/enums";
+import { getCenterSettings } from "@/modules/dashboard/services";
 
 interface IProps {
   centerId: number;
@@ -83,26 +84,18 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
   };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const { data } = await customAxios.get<IResBase<any>>(
-          `/Center/GetSetting?CenterId=${centerId}`,
-        );
-
-        if (data.data) {
-          reset({
-            appointmentType:
-              data.data.appointmentType || AppointmentType.DrMeet,
-            isCloud: data.data.isCloud || false,
-            ipAddress: data.data.ipAddress ?? "",
-          });
-        }
-      } catch (error) {
-        console.error(error);
+    const loadCenterSettings = async () => {
+      const centerSettings = await getCenterSettings({ CenterId: centerId });
+      if (centerSettings) {
+        reset({
+          appointmentType: centerSettings.appointmentType || AppointmentType.DrMeet,
+          isCloud: centerSettings.isCloud || false,
+          ipAddress: centerSettings.ipAddress ?? "",
+        });
       }
     };
 
-    fetchData();
+    loadCenterSettings();
   }, [centerId, reset]);
 
   return (
