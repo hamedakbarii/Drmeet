@@ -40,7 +40,7 @@ export const QuestionAnswer = () => {
       <div className="absolute -bottom-[200px] lg:-bottom-[380px] h-[280px] lg:h-[500px] w-11/12 lg:w-3/4 rounded-xl bg-[#d8d8d8]">
         <div className="relative h-[280px] lg:h-[500px] w-full">
           <Image
-            src={"/images/advertisement.svg"}
+            src={"/images/landing/advertisement2.jpg"}
             alt="advertisementImage"
             fill
             className="object-fill lg:object-cover"

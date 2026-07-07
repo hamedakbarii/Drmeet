@@ -28,6 +28,25 @@ const getCenterSocialMedia = async (centerId: number) => {
     console.log(err);
   }
 };
+const getAllSocialMedia = async () => {
+  const token = await getLoggedInUserServer();
+
+  try {
+    const res = await customAxios.get<IResBase<any>>(
+      `/SocialMedia/GetAllSocialMedia`,
+      {
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
+      },
+    );
+
+    // console.log("--res:", res);
+    return res.data;
+  } catch (err) {
+    console.log(err);
+  }
+};
 
 const AddSocialMedia = async (params: IAddSocial) => {
   const token = await getLoggedInUserServer();
@@ -84,6 +103,7 @@ const updateSocialMedia = async (id: number) => {
 };
 
 export {
+  getAllSocialMedia,
   getCenterSocialMedia,
   AddSocialMedia,
   RemoveSocialMedia,

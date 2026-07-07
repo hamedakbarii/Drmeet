@@ -1,6 +1,7 @@
 import { customAxios, IResBase } from "@/config/interceptor";
 import { getLoggedInUser } from "@/lib/getLoggedInUser";
 import { ICreatePortfolio, IGetAllPortfolio } from "./types";
+import toast from "react-hot-toast";
 
 const GetAllByPortfolio = async (params: IGetAllPortfolio) => {
   const token = await getLoggedInUser();
@@ -20,12 +21,12 @@ const GetAllByPortfolio = async (params: IGetAllPortfolio) => {
   } catch {}
 };
 
-const AddCenterPortfolio = async (data: ICreatePortfolio) => {
+const AddCenterPortfolio = async (centerId: number, data: ICreatePortfolio) => {
   const token = await getLoggedInUser();
 
   try {
     const res = await customAxios.post<IResBase<any>>(
-      "/CenterPortfolio/AddCenterPortfolio",
+      `/CenterPortfolio/AddCenterPortfolio/${centerId}`,
       data,
       {
         headers: {
@@ -35,8 +36,14 @@ const AddCenterPortfolio = async (data: ICreatePortfolio) => {
       },
     );
 
+    toast.success(res?.data?.message || "نمونه کار با موفقیت اضافه شد");
     return res.data;
-  } catch {}
+  } catch (err: any) {
+    const message =
+      err?.response?.data?.message || err?.message || "خطا در افزودن نمونه کار";
+
+    toast.error(message);
+  }
 };
 
 const DeleteCenterPortfolio = async (params: IGetAllPortfolio) => {

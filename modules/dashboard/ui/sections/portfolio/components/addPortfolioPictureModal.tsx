@@ -29,6 +29,7 @@ import { getDoctorsSelectList } from "@/modules/doctors/services";
 
 const PortfolioPictureSchema = AddPictureSchema.extend({
   centerServiceId: z.number().nullable(),
+  centerDoctorId: z.number().nullable(),
 });
 
 type PortfolioPictureFormValues = z.infer<typeof PortfolioPictureSchema>;
@@ -38,6 +39,7 @@ const DEFAULT_VALUES: PortfolioPictureFormValues = {
   picture: "",
   pictureType: null,
   centerServiceId: null,
+  centerDoctorId: null,
 };
 
 export const AddPortfolioPictureModal = ({
@@ -177,11 +179,16 @@ export const AddPortfolioPictureModal = ({
         return;
       }
 
+      if (!values.centerDoctorId) {
+        toast.error("لطفاً پزشک را انتخاب کنید");
+        return;
+      }
+
       try {
         const result = await onAdd({
           title: values.title,
           centerServiceSelectedId: values.centerServiceId,
-          doctorId: 4530,
+          doctorId: values.centerDoctorId,
           picture: pictureBase64,
           pictureExtension,
           pictureType: values.pictureType,
@@ -192,14 +199,14 @@ export const AddPortfolioPictureModal = ({
           return;
         }
 
-        toast.success(result.message || "تصویر با موفقیت افزوده شد");
+        toast.success(result.message || "نمونه کار با موفقیت افزوده شد");
 
         reset(DEFAULT_VALUES);
         onSuccess?.();
         onClose();
       } catch (error) {
         console.error("ERROR_IN_ADDING_CENTER_PICTURE", error);
-        toast.error("خطا در افزودن تصویر");
+        toast.error("خطا در افزودن نمونه کار");
       }
     },
     [
@@ -295,15 +302,20 @@ export const AddPortfolioPictureModal = ({
                 fullWidth
                 required
                 selectOption={doctorOptions}
-                value={doctorOptions.find((o) => o.value) || null}
+                value={
+                  doctorOptions.find(
+                    (o) => o.value === watch("centerDoctorId"),
+                  ) || null
+                }
                 onChange={(option) => {
-                  setValue("centerServiceId", option?.value ?? null);
+                  setValue("centerDoctorId", option?.value ?? null);
                   setIsServiceError(false);
                 }}
+                onLoadMore={loadDoctorOptions}
               />
               {isServiceError && (
                 <p className="text-rose-500 text-sm mr-1.5">
-                  لطفاً خدمت را انتخاب کنید
+                  لطفاً پزشک را انتخاب کنید
                 </p>
               )}
             </div>

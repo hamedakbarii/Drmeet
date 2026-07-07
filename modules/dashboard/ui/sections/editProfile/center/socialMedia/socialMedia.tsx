@@ -7,7 +7,11 @@ import { ICONS } from "@/constants/icons";
 import { cn } from "@/lib/cn";
 import { useEffect, useState } from "react";
 import AddSocialMediaModal from "./components/AddSocialMediaModal";
-import { getCenterSocialMedia, RemoveSocialMedia } from "./service";
+import {
+  getAllSocialMedia,
+  getCenterSocialMedia,
+  RemoveSocialMedia,
+} from "./service";
 import MuiTable from "@/common/ui/table/muiTable";
 import toast from "react-hot-toast";
 import {
@@ -47,7 +51,7 @@ const SocialMedia = () => {
 
     setIsLoading(true);
     try {
-      const res = await getCenterSocialMedia(workPlace?.centerId);
+      const res = await getAllSocialMedia();
       setSocials(res?.data || []);
     } catch (err) {
       console.log(err);

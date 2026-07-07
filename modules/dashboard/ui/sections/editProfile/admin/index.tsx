@@ -13,6 +13,7 @@ import {
   IAdminProfileLabel,
 } from "@/constants/enums";
 import { ICONS } from "@/constants/icons";
+import AdminSocialMedial from "./adminSocialMedia/adminSocialMedia";
 
 export const EditAdminProfileView = () => {
   const {
@@ -49,7 +50,7 @@ export const EditAdminProfileView = () => {
         setAdminInfo(data);
       },
       (error) => console.log("ERROR_IN_LOADING_ADMIN_INFOS", error),
-      setIsLoading
+      setIsLoading,
     );
 
   const renderContent = () => {
@@ -76,11 +77,10 @@ export const EditAdminProfileView = () => {
 
       case CenterProfile.Picture:
         return (
-          <AdminPictureForm
-            userId={adminInfo.id}
-            getUserInfo={loadUserInfos}
-          />
+          <AdminPictureForm userId={adminInfo.id} getUserInfo={loadUserInfos} />
         );
+      case CenterProfile.SocialMedia:
+        return <AdminSocialMedial />;
 
       default:
         return (
@@ -95,20 +95,25 @@ export const EditAdminProfileView = () => {
     loadUserInfos();
   }, []);
 
-  const tabs: ITabChildren<IAdminProfileLabel, AdminProfile>[] = [
+  const tabs: ITabChildren<IAdminProfileLabel, CenterProfile>[] = [
     {
       label: AdminProfileLabel[AdminProfile.GeneralInfo],
-      value: AdminProfile.GeneralInfo,
+      value: CenterProfile.GeneralInfo,
       disabled: isLoading,
     },
     {
       label: AdminProfileLabel[AdminProfile.Password],
-      value: AdminProfile.Password,
+      value: CenterProfile.Password,
       disabled: isLoading,
     },
     {
       label: AdminProfileLabel[AdminProfile.Picture],
-      value: AdminProfile.Picture,
+      value: CenterProfile.Picture,
+      disabled: isLoading,
+    },
+    {
+      label: AdminProfileLabel[AdminProfile.socialMedia],
+      value: CenterProfile.SocialMedia,
       disabled: isLoading,
     },
   ];
