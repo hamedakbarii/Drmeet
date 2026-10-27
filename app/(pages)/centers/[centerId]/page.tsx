@@ -15,7 +15,7 @@ interface CenterPageProps {
 
 export async function generateMetadata(
   { params }: CenterPageProps,
-  parent: ResolvingMetadata
+  parent: ResolvingMetadata,
 ): Promise<Metadata | ResolvedMetadata> {
   const { centerId } = await params;
 
@@ -66,6 +66,7 @@ const CenterPage = async ({ params, searchParams }: CenterPageProps) => {
   const { doctorId } = await searchParams;
 
   const data = await getCenterById(+centerId);
+  console.log("Center data for ID", centerId, ":", data);
 
   if (!data)
     return (

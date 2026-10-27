@@ -7,7 +7,7 @@ import { Skeleton } from "@mui/material";
 import { PopoverCol } from "@/common/ui/popoverCol";
 
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
-import { useEffect } from "react";
+// import { useEffect } from "react";
 import { ICONS } from "@/constants/icons";
 
 interface CenterItemProps {
@@ -18,6 +18,8 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const CenterItem = ({ center }: CenterItemProps) => {
+  console.log("--center", center);
+
   const url = center.defaultDoctorId
     ? `/centers/${center.id}?doctorId=${center.defaultDoctorId}`
     : `/centers/${center.id}`;
