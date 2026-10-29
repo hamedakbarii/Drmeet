@@ -115,7 +115,7 @@ export const CenterStage = ({
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `http://api.drmeet.ir/api/Appointment/GetDepartment?CenterId=${centerId}`,
+          `https://api.drmeet.ir/api/Appointment/GetDepartment?CenterId=${centerId}`,
         ).then((i) => i.json());
         setDepartments(response.data);
       } catch (err) {}

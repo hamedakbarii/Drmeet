@@ -1,18 +1,22 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   images: {
     remotePatterns: [
       {
-        protocol: "http",
-        hostname: "devapi.drmeet.ir",
+        protocol: "https",
+        hostname: "api.drmeet.ir", // دامنه پروداکشن بک‌اند
       },
       {
-        protocol: "https",
-        hostname: "example.com",
+        protocol: "http",
+        hostname: "devapi.drmeet.ir", // دامنه دولوپ بک‌اند
       },
     ],
+  },
+  experimental: {
+    serverActions: {
+      allowedOrigins: ["drmeet.ir", "www.drmeet.ir"],
+    },
   },
 };
 
