@@ -34,7 +34,7 @@ export const AvailableServices = () => {
     async ({ reset }: { reset?: boolean }, { signal }) => {
       if (!userInfo || !userInfo.userRoles.includes(User.Center)) {
         console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)",
         );
         return;
       }
@@ -52,7 +52,7 @@ export const AvailableServices = () => {
         },
         {
           signal,
-        }
+        },
       );
       if (!data) return;
 
@@ -61,7 +61,7 @@ export const AvailableServices = () => {
     (services) => {
       setAvailableServices(services);
     },
-    (error) => console.log("ERROR_IN_GETTING_CENTER_SERVICES", error)
+    (error) => console.log("ERROR_IN_GETTING_CENTER_SERVICES", error),
   );
 
   useEffect(() => {
@@ -70,8 +70,9 @@ export const AvailableServices = () => {
 
   const selectedAll = useMemo(() => {
     if (selectedServices.length === 0 || !availableServices) return false;
-
-    return availableServices.list.every((s) => selectedServices.includes(s.id));
+    return availableServices.list.every((s) =>
+      selectedServices.includes(s.serviceId),
+    );
   }, [availableServices, selectedServices]);
 
   const columns: IColumn<IGetAvailableServicesResponse["list"][number]>[] = [
@@ -119,31 +120,22 @@ export const AvailableServices = () => {
     },
   ];
 
-  const handleSelect = (id: number, checked: boolean) => {
+  const handleSelect = (serviceId: number, checked: boolean) => {
     if (checked) {
-      const newList = [...selectedServices, id];
-
-      return setSelectedServices(newList);
+      return setSelectedServices([...selectedServices, serviceId]);
     }
-
-    const newList = selectedServices.filter((s) => s !== id);
-
-    return setSelectedServices(newList);
+    return setSelectedServices(selectedServices.filter((s) => s !== serviceId));
   };
 
   const handleSelectAll = (checked: boolean) => {
     if (!availableServices) return;
-
-    const currentListIds = availableServices.list.map((item) => item.id);
+    const currentListIds = availableServices.list.map((item) => item.serviceId); // ⬅️ serviceId
 
     if (checked) {
       const newList = [...new Set([...selectedServices, ...currentListIds])];
-
       return setSelectedServices(newList);
     }
-
     const newList = selectedServices.filter((s) => !currentListIds.includes(s));
-
     return setSelectedServices(newList);
   };
 
@@ -179,7 +171,7 @@ export const AvailableServices = () => {
           <ICONS.Refresh
             className={cn(
               "size-5",
-              isPending ? "animate-spin" : "text-sky-600 "
+              isPending ? "animate-spin" : "text-sky-600 ",
             )}
           />
         </ButtonUI>

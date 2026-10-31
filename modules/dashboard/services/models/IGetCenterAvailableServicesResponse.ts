@@ -12,6 +12,7 @@ export interface IGetCenterAvailableServicesResponse {
 }
 
 type IList = {
+  serviceId: any;
   id: number;
   name: string;
 };

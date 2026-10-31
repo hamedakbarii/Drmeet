@@ -56,7 +56,7 @@ const AvailableServicesProvider = ({
         !userInfo.userRoles.some((r) => [User.Admin, User.Center].includes(r))
       )
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin/Center.)",
         );
 
       const { userType } = workPlace;
@@ -73,10 +73,10 @@ const AvailableServicesProvider = ({
         Status: reset
           ? true
           : userType === User.Center
-          ? true
-          : status !== null
-          ? !!status
-          : undefined,
+            ? true
+            : status !== null
+              ? !!status
+              : undefined,
         PageNumber: pageNumber,
         PageSize: 10,
       });
@@ -99,7 +99,7 @@ const AvailableServicesProvider = ({
         !userInfo.userRoles.includes(User.Center)
       )
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)",
         );
 
       const { centerId } = workPlace;
@@ -121,8 +121,15 @@ const AvailableServicesProvider = ({
       if (!data) return;
 
       const services = data.user.servicesAvailable;
+      console.log("services", services);
+
       setCenterServicesList(services);
-      setSelectedServices(services.list.map((s) => s.id));
+
+      const xx = services.list.map((s) => s.id);
+      console.log("xx", xx);
+
+      // setSelectedServices(services.list.map((s) => s.id));
+      setSelectedServices(services.list.map((s) => s.serviceId));
     } catch (error) {
       console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
     } finally {
@@ -134,7 +141,7 @@ const AvailableServicesProvider = ({
     try {
       if (!workPlace || !userInfo || !userInfo.userRoles.includes(User.Admin))
         return console.error(
-          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)",
         );
 
       if (!selectedAvailableService)

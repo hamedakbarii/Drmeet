@@ -18,6 +18,7 @@ import { ICONS } from "@/constants/icons";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 import { FromType, initTariff } from ".";
 import { DoctorServiceType } from "@/constants/enums";
+import { customAxios } from "@/config/interceptor";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;

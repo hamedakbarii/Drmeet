@@ -65,10 +65,6 @@ const SocialMedia = () => {
     fetchAll();
   }, [workPlace?.centerId]);
 
-  // useEffect(() => {
-  //   console.log("--socials:", socials);
-  // }, [socials]);
-
   const columns = [
     {
       key: "picture",
@@ -154,7 +150,6 @@ const SocialMedia = () => {
     setIsDeleting(true);
     try {
       await RemoveSocialMedia(deleteTargetId);
-      // toast.success("شبکه اجتماعی با موفقیت حذف شد");
       await fetchAll();
     } catch (err) {
       console.log(err);
