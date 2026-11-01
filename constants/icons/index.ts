@@ -114,6 +114,28 @@ import {
   Pencil,
 } from "lucide-react";
 
+export const SOCIAL_ICONS: Record<string, string> = {
+  facebook: "/images/socials/facebook.png",
+  instagram: "/images/socials/instagram.png",
+  telegram: "/images/socials/telegram.png",
+  twitter: "/images/socials/twitter.png",
+  linkedin: "/images/socials/Linkedin.webp",
+  whatsapp: "/images/socials/whatsapp.png",
+  youtube: "/images/socials/youtube.webp",
+  tiktok: "/images/socials/tiktok.png",
+  bale: "/images/socials/Bale.png",
+  ita: "/images/socials/ita.webp",
+  rubika: "/images/socials/rubika.png",
+  sorosh: "/images/socials/sorosh.webp",
+};
+
+export const getSocialIcon = (name?: string | null): string => {
+  if (!name) return "/images/socials/default.png";
+
+  const key = name.toLowerCase().trim();
+  return SOCIAL_ICONS[key] ?? "/images/socials/default.png";
+};
+
 export const ICONS = {
   Pencil,
   Trash: Trash2,

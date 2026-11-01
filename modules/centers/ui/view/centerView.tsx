@@ -340,6 +340,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
               گالری تصاویر
             </h2>
           </div>
+          {/* {console.log("test", centerData)} */}
           <div className="bg-white rounded-3xl py-20 border border-slate-100">
             <PictureGallery
               pictures={centerData.picture.map((p) => ({

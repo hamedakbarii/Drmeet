@@ -3,13 +3,13 @@
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
-import { ICONS } from "@/constants/icons";
+import { getSocialIcon, ICONS } from "@/constants/icons";
 import { cn } from "@/lib/cn";
 import { useEffect, useState } from "react";
 import AddSocialMediaModal from "./components/AddSocialMediaModal";
 import {
   getAllSocialMedia,
-  getCenterSocialMedia,
+  // getCenterSocialMedia,
   RemoveSocialMedia,
 } from "./service";
 import MuiTable from "@/common/ui/table/muiTable";
@@ -25,11 +25,17 @@ import {
 
 interface SocialMediaType {
   id: string | number;
+  platformIndex: number;
   centerId: number;
   name: string;
   address: string;
   picture: string;
 }
+
+// interface ISocial {
+//   name: string;
+//   platformIndex: number;
+// }
 
 const SocialMedia = () => {
   const workPlace = useAppCookieStore((s) => s.workPlace);
@@ -37,7 +43,7 @@ const SocialMedia = () => {
   const [isOpenAddSocialModal, setOpenAddSocialModal] = useState(false);
   const [socials, setSocials] = useState<SocialMediaType[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedRow, setSelectedRow] = useState<string | number | null>(null);
+  // const [selectedRow, setSelectedRow] = useState<string | number | null>(null);
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteTargetId, setDeleteTargetId] = useState<number | null>(null);
@@ -72,16 +78,22 @@ const SocialMedia = () => {
       title: "تصویر",
       field: "picture",
       width: 200,
-      render: (r: any, params: any) =>
-        params ? (
+      render: (_: any, row: SocialMediaType) => {
+        const iconSrc = getSocialIcon(row.name);
+        return (
           <div className="flex justify-center items-center">
             <img
-              src={params}
-              alt="social"
-              className="w-10 h-10 object-cover rounded-full "
+              src={iconSrc}
+              alt={row.name}
+              className="w-8 h-8 object-contain rounded-full"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src =
+                  "/images/socials/facebook.png";
+              }}
             />
           </div>
-        ) : null,
+        );
+      },
     },
     {
       key: "name",
@@ -90,23 +102,23 @@ const SocialMedia = () => {
       field: "name",
       width: 200,
     },
-    {
-      key: "address",
-      dataIndex: "address",
-      title: "آدرس",
-      field: "address",
-      width: 300,
-      render: (params: any) => (
-        <a
-          href={params?.value}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-600 hover:underline truncate block max-w-[250px]"
-        >
-          {params}
-        </a>
-      ),
-    },
+    // {
+    //   key: "address",
+    //   dataIndex: "address",
+    //   title: "آدرس",
+    //   field: "address",
+    //   width: 300,
+    //   render: (params: any) => (
+    //     <a
+    //       href={params?.value}
+    //       target="_blank"
+    //       rel="noopener noreferrer"
+    //       className="text-blue-600 hover:underline truncate block max-w-[250px]"
+    //     >
+    //       {params}
+    //     </a>
+    //   ),
+    // },
     {
       key: "actions",
       title: "عملیات",
@@ -114,20 +126,20 @@ const SocialMedia = () => {
       width: 150,
       render: (r: any, params: any) => (
         <div className="flex items-center justify-center gap-2">
-          <TooltipUI title="ویرایش" placement="top">
+          {/* <TooltipUI title="ویرایش" placement="top">
             <button
               onClick={() => handleEdit(params.row)}
               className="p-1 hover:bg-gray-100 rounded-full transition-colors"
             >
               <ICONS.Edit className="size-5 text-blue-600" />
             </button>
-          </TooltipUI>
+          </TooltipUI> */}
           <TooltipUI title="حذف" placement="top">
             <button
               onClick={() => handleDeleteClick(params.id)}
               className="p-1 hover:bg-gray-100 rounded-full transition-colors"
             >
-              <ICONS.Remove className="size-5 text-red-600" />
+              <ICONS.Remove className="size-4 text-red-600" />
             </button>
           </TooltipUI>
         </div>
@@ -135,9 +147,9 @@ const SocialMedia = () => {
     },
   ];
 
-  const handleEdit = (row: SocialMediaType) => {
-    console.log("Edit:", row);
-  };
+  // const handleEdit = (row: SocialMediaType) => {
+  //   console.log("Edit:", row);
+  // };
 
   const handleDeleteClick = (id: number) => {
     setDeleteTargetId(id);
@@ -182,7 +194,7 @@ const SocialMedia = () => {
 
         <div className="w-full h-full bg-white rounded-xl shadow-sm border border-gray-200 p-4">
           <MuiTable
-            rowKey="id"
+            rowKey="platformIndex"
             columns={columns}
             loading={isLoading}
             data={socials}
