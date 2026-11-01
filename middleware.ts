@@ -17,7 +17,7 @@ export async function middleware(request: NextRequest) {
 
   const redirectTo = (url: string | URL) =>
     NextResponse.redirect(
-      typeof url === "string" ? new URL(url, request.url) : url
+      typeof url === "string" ? new URL(url, request.url) : url,
     );
 
   const redirectBackOrHome = () =>
@@ -73,6 +73,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next(?:/static|/image)|favicon\\.ico|api|images|ckeditor|.*\\.(?:svg|jpg|jpeg|png|webp|gif|ico|js|css)).*)",
+    "/((?!_next(?:/static|/image)|favicon\\.ico|robots\\.txt|sitemap\\.xml|api|images|ckeditor|.*\\.(?:svg|jpg|jpeg|png|webp|gif|ico|js|css|txt|xml)).*)",
   ],
 };
