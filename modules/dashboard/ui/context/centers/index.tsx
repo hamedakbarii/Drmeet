@@ -13,7 +13,7 @@ const CentersCtx = createContext<ICtxValue | null>(null);
 
 const CentersProvider = ({ children }: { children: React.ReactNode }) => {
   const [centersList, setCentersList] = useState<IGetCenterResponse | null>(
-    null
+    null,
   );
   const [title, setTitle] = useState("");
   const [doctor, setDoctor] = useState<ICustomAutoCompleteOptions<
@@ -75,7 +75,7 @@ const CentersProvider = ({ children }: { children: React.ReactNode }) => {
           },
           {
             signal,
-          }
+          },
         );
 
         return data;
@@ -84,7 +84,7 @@ const CentersProvider = ({ children }: { children: React.ReactNode }) => {
         if (!data) return null;
 
         setCentersList(data);
-      }
+      },
     );
 
   const value: ICtxValue = {

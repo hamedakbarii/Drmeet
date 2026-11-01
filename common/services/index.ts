@@ -53,12 +53,13 @@ import { IGetCenterSelectListParams } from "./models/IGetCenterSelectListParams"
 import { IGetCenterSelectListResponse } from "./models/IGetCenterSelectListResponse";
 import { ISendSmsVerficationByUserNameBody } from "./models/ISendSmsVerficationByUserNameBody";
 import { IRequestConsultationBody } from "./models/IRequestConsultationBody";
+import { getLoggedInUser } from "@/lib/getLoggedInUser";
 
 const getIranProvinces = async (config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetIranProvinceResponse[]>>(
       "Iran/province",
-      config
+      config,
     );
 
     return res.data;
@@ -71,7 +72,7 @@ const getExpertises = async (config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetExpertisesResponse[]>>(
       "Expertises/SelectList",
-      config
+      config,
     );
 
     return res.data;
@@ -82,17 +83,22 @@ const getExpertises = async (config?: AxiosRequestConfig<any>) => {
 
 const getCenters = async (
   params: IGetCenterParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
+  const token = await getLoggedInUser();
+
   try {
     const res = await customAxios.get<IResBase<IGetCenterResponse>>("Center", {
       ...config,
       params,
+      headers: {
+        Authorization: `Bearer ${token?.token}`,
+      },
     });
     if (!res || !res.data) return;
 
     const { data } = res.data;
-    console.log("centers data" , data)
+    console.log("centers data", data);
     return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_CENTERS", error);
@@ -101,7 +107,7 @@ const getCenters = async (
 
 const getUserDetail = async (
   params: IGetUserDetailParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetUserDetailResponse>>(
@@ -113,7 +119,7 @@ const getUserDetail = async (
           ...config?.headers,
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -130,7 +136,7 @@ const getDoctorBlogs = async (params: IGetDoctorBlogsParams) => {
       "blogs/GetBlogByDoctorId",
       {
         params,
-      }
+      },
     );
 
     if (!res || !res.data) return;
@@ -149,7 +155,7 @@ const getCenterBlogs = async (params: IGetCenterBlogsParams) => {
       "blogs/GetBlogByCenterId",
       {
         params,
-      }
+      },
     );
 
     if (!res || !res.data) return;
@@ -168,7 +174,7 @@ const getDoctorSliders = async (params: IGetDoctorSlidersParams) => {
       "Sliders/GetSlidersByDoctorId",
       {
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -182,12 +188,12 @@ const getDoctorSliders = async (params: IGetDoctorSlidersParams) => {
 
 const getCenterTypes = async (
   params: IGetCenterTypeParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterTypesResponse>>(
       "CenterTypes/GetCenterTypes",
-      { ...config, params }
+      { ...config, params },
     );
     if (!res || !res.data) return;
 
@@ -203,7 +209,7 @@ const getAppSettings = async (config?: AxiosRequestConfig<any>) => {
   try {
     const res = await customAxios.get<IResBase<IGetAppSettingsResponse>>(
       "SiteSetting",
-      config
+      config,
     );
 
     if (!res || !res.data) return;
@@ -218,7 +224,7 @@ const getAppSettings = async (config?: AxiosRequestConfig<any>) => {
 
 const getAvailableServicesSelectList = async (
   params: IGetAvailableServicesSelectListParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<
@@ -239,12 +245,12 @@ const getAvailableServicesSelectList = async (
 
 const getCenterDoctors = async (
   params: IGetCenterDoctorsParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterDoctorsResponse>>(
       `Center/GetCenterDoctor`,
-      { ...config, params }
+      { ...config, params },
     );
     if (!res || !res.data) return;
 
@@ -258,7 +264,7 @@ const getCenterDoctors = async (
 
 const getPatientSelectList = async (
   params: IGetPatientSelectListParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetPatientSelectListResponse>>(
@@ -266,7 +272,7 @@ const getPatientSelectList = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -280,7 +286,7 @@ const getPatientSelectList = async (
 
 const getBlogComments = async (
   params: IGetBlogCommentsParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetBlogCommentsResponse>>(
@@ -288,7 +294,7 @@ const getBlogComments = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -302,7 +308,7 @@ const getBlogComments = async (
 
 const createBlogComment = async (
   body: ICreateBlogCommentBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -313,7 +319,7 @@ const createBlogComment = async (
         headers: {
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -325,7 +331,7 @@ const createBlogComment = async (
 
 const editBlogComment = async (
   body: IEditBlogCommentBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -336,7 +342,7 @@ const editBlogComment = async (
         headers: {
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -348,7 +354,7 @@ const editBlogComment = async (
 
 const deleteBlogComment = async (
   body: IDeleteBlogCommentBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -359,7 +365,7 @@ const deleteBlogComment = async (
         headers: {
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -371,7 +377,7 @@ const deleteBlogComment = async (
 
 const getDoctorComments = async (
   params: IGetDoctorCommentsParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorCommentsResponse>>(
@@ -379,7 +385,7 @@ const getDoctorComments = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -393,7 +399,7 @@ const getDoctorComments = async (
 
 const createDoctorComment = async (
   body: ICreateDoctorCommentBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -404,7 +410,7 @@ const createDoctorComment = async (
         headers: {
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -416,7 +422,7 @@ const createDoctorComment = async (
 
 const editDoctorComment = async (
   body: IEditDoctorCommentBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -427,7 +433,7 @@ const editDoctorComment = async (
         headers: {
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -439,7 +445,7 @@ const editDoctorComment = async (
 
 const deleteDoctorComment = async (
   body: IDeleteDoctorCommentBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -450,7 +456,7 @@ const deleteDoctorComment = async (
         headers: {
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -462,7 +468,7 @@ const deleteDoctorComment = async (
 
 const getCenterComments = async (
   params: IGetCenterCommentsParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterCommentsResponse>>(
@@ -470,7 +476,7 @@ const getCenterComments = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -483,7 +489,7 @@ const getCenterComments = async (
 
 const createCenterComment = async (
   body: ICreateCenterCommentBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -494,7 +500,7 @@ const createCenterComment = async (
         headers: {
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -506,7 +512,7 @@ const createCenterComment = async (
 
 const getInsurnacesSelectList = async (
   params: IGetInsurnacesSelectListParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<
@@ -527,7 +533,7 @@ const getInsurnacesSelectList = async (
 
 const editPassword = async (
   body: IEditPasswordBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -539,7 +545,7 @@ const editPassword = async (
           ...config?.headers,
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res) return;
 
@@ -551,7 +557,7 @@ const editPassword = async (
 
 const getCenterDoctorsSelectList = async (
   params: IGetCenterDoctorsSelectListParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<
@@ -576,7 +582,7 @@ const getCenterDoctorsSelectList = async (
 
 const getCenterSliders = async (
   params: IGetCenterSlidersParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterSlidersResponse>>(
@@ -584,7 +590,7 @@ const getCenterSliders = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -597,7 +603,7 @@ const getCenterSliders = async (
 
 const getBanksSelectList = async (
   params: IGetBanksSelectListParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetBanksSelectListResponse>>(
@@ -605,7 +611,7 @@ const getBanksSelectList = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -618,7 +624,7 @@ const getBanksSelectList = async (
 
 const getPaymentUrl = async (
   params: IGetPaymentUrlParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetPaymentUrlResponse>>(
@@ -630,7 +636,7 @@ const getPaymentUrl = async (
           ...config?.headers,
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res) return;
 
@@ -642,7 +648,7 @@ const getPaymentUrl = async (
 
 const checkRegistration = async (
   params: ICheckRegistrationParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<boolean>>(
@@ -650,7 +656,7 @@ const checkRegistration = async (
       {
         ...config,
         params,
-      }
+      },
     );
     if (!res || !res.data) return;
 
@@ -663,13 +669,13 @@ const checkRegistration = async (
 
 const createPatientByOtp = async (
   body: ICreatePatientByOtpBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<IAuthResponse>>(
       "patient/CreatePatientByOTP",
       body,
-      config
+      config,
     );
     if (!res || !res.data) return;
 
@@ -682,13 +688,13 @@ const createPatientByOtp = async (
 
 const sendSmsVerficationByPhoneNumber = async (
   body: ISendSmsVerficationByPhoneNumberBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "OTP/SendOTPCodeByMobile",
       body,
-      config
+      config,
     );
     if (!res) return;
 
@@ -700,13 +706,13 @@ const sendSmsVerficationByPhoneNumber = async (
 
 const sendSmsVerficationByUserName = async (
   body: ISendSmsVerficationByUserNameBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
       "OTP/SendOTPCodeByUserName",
       body,
-      config
+      config,
     );
     if (!res) return;
 
@@ -718,12 +724,12 @@ const sendSmsVerficationByUserName = async (
 
 const getCenterSelectList = async (
   params: IGetCenterSelectListParams,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetCenterSelectListResponse>>(
       "Center/SelectList",
-      { ...config, params }
+      { ...config, params },
     );
     if (!res || !res.data) return;
 
@@ -736,7 +742,7 @@ const getCenterSelectList = async (
 
 const requestConsultation = async (
   body: IRequestConsultationBody,
-  config?: AxiosRequestConfig<any>
+  config?: AxiosRequestConfig<any>,
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
@@ -748,7 +754,7 @@ const requestConsultation = async (
           ...config?.headers,
           requiresAuth: true,
         },
-      }
+      },
     );
     if (!res) return;
 

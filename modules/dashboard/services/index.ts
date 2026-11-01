@@ -152,6 +152,7 @@ import {
 } from "./models/IBankAcountCenter";
 import { IUpdateQABody } from "./models/IUpdateQABody";
 import { getLoggedInUser } from "@/lib/getLoggedInUser";
+import { IAddCenter } from "./models/IAddCenter";
 
 // TODO: Spread default config?.headers
 const getPatientReceptionRecord = async (
@@ -3108,6 +3109,16 @@ const updateCenterBankStatus = async (
   }
 };
 
+const addCenter = async (params: IAddCenter) => {
+  try {
+    const res = await customAxios.post("/Center/CreateCenter", params);
+    return res?.data;
+  } catch (err) {
+    console.log(err);
+    throw err;
+  }
+};
+
 export {
   updateCenterBankStatus,
   createBankAccount,
@@ -3242,4 +3253,5 @@ export {
   getCenterUsers,
   changeCenterPassword,
   getCenterBanks,
+  addCenter,
 };
