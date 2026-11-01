@@ -95,12 +95,8 @@ export default function CenterWelcome() {
   ];
 
   return (
-    <div
-      className="min-h-screen p-6"
-      dir="rtl"
-    >
+    <div className="min-h-screen p-6" dir="rtl">
       <div className="max-w-8xl mx-auto">
-        {/* هدر خوش‌آمدگویی */}
         <div className="mb-8">
           <div className="bg-gradient-to-l from-sky-700 to-sky-800 rounded-2xl shadow-lg p-6 text-white">
             <div className="flex justify-between items-center">
@@ -118,14 +114,12 @@ export default function CenterWelcome() {
                 <div className="text-sm">پزشک آنلاین</div>
               </div>
             </div>
-            {/* پیام روزانه */}
             <div className="mt-4 pt-4 border-t border-teal-600 text-teal-100 text-sm">
               امروز: - نوبت پیش‌بینی شده | بخش قلب و عروق شلوغ‌ترین بخش است
             </div>
           </div>
         </div>
 
-        {/* کارت‌های آماری */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {stats.map((stat, index) => (
             <div
@@ -133,17 +127,13 @@ export default function CenterWelcome() {
               className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow"
             >
               <div className="text-gray-500 text-sm mb-2">{stat.label}</div>
-              <div className={`text-3xl font-bold ${stat.color} mb-2`}>
-                {/* {stat.value} */}-
-              </div>
+              <div className={`text-3xl font-bold ${stat.color} mb-2`}>-</div>
               <div className="text-xs text-gray-400">{stat.change}</div>
             </div>
           ))}
         </div>
 
-        {/* دو بخش اصلی: نوبت‌ها و فعالیت‌ها */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* لیست نوبت‌های امروز (بخش اصلی) */}
           <div className="lg:col-span-2 bg-white rounded-xl shadow-md overflow-hidden">
             <div className="bg-gray-50 px-6 py-4 border-b">
               <div className="flex justify-between items-center">
@@ -166,38 +156,8 @@ export default function CenterWelcome() {
                     <th className="px-6 py-3">وضعیت</th>
                   </tr>
                 </thead>
-                {/* <tbody>
-                  {todayAppointments.map((apt, index) => (
-                    <tr
-                      key={index}
-                      className="border-b hover:bg-gray-50 transition-colors"
-                    >
-                      <td className="px-6 py-3 text-sm font-medium">
-                        {apt.time}
-                      </td>
-                      <td className="px-6 py-3 text-sm">{apt.doctor}</td>
-                      <td className="px-6 py-3 text-sm text-gray-600">
-                        {apt.department}
-                      </td>
-                      <td className="px-6 py-3 text-sm">{apt.patient}</td>
-                      <td className="px-6 py-3">
-                        <span
-                          className={`px-2 py-1 rounded-full text-xs font-medium
-                          ${apt.status === "در انتظار" && "bg-yellow-100 text-yellow-800"}
-                          ${apt.status === "در حال ویزیت" && "bg-blue-100 text-blue-800"}
-                          ${apt.status === "انجام شد" && "bg-green-100 text-green-800"}
-                          ${apt.status === "لغو شده" && "bg-red-100 text-red-800"}
-                        `}
-                        >
-                          {apt.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody> */}
               </table>
             </div>
-            {/* دکمه اقدام سریع */}
             <div className="p-4 bg-gray-50 border-t">
               <button className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition-colors font-medium">
                 + ثبت نوبت جدید
@@ -205,9 +165,7 @@ export default function CenterWelcome() {
             </div>
           </div>
 
-          {/* بخش وضعیت مرکز و آخرین فعالیت‌ها */}
           <div className="space-y-6">
-            {/* وضعیت لحظه‌ای مرکز */}
             <div className="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-5 border border-teal-100">
               <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
                 🏥 <span>وضعیت لحظه‌ای مرکز</span>

@@ -107,7 +107,7 @@ export const ServiceItem = ({
           },
           {
             signal,
-          }
+          },
         );
         if (!res) return null;
 
@@ -128,7 +128,7 @@ export const ServiceItem = ({
         setShowPayModal(false);
         await confirm({
           description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
-            "fa-IR"
+            "fa-IR",
           )} باید پرداخت شود. ادامه میدهید؟`,
           submitLabel: "بله",
           cancelLabel: "خیر",
@@ -136,7 +136,7 @@ export const ServiceItem = ({
         })
           .then(() => router.replace(returnUrl))
           .catch(() => router.replace(callBackUrl));
-      }
+      },
     );
 
   const {
@@ -155,7 +155,7 @@ export const ServiceItem = ({
         },
         {
           signal,
-        }
+        },
       );
       if (!res) return null;
 
@@ -165,7 +165,7 @@ export const ServiceItem = ({
       if (message) toast.success(message);
 
       setShowConsultationModal(false);
-    }
+    },
   );
 
   const handleReserve = async () => {
@@ -194,7 +194,7 @@ export const ServiceItem = ({
 
   const userFriendlyAppointmentDate = appointmentDate
     ? `${appointmentDate.dayName} ${(+appointmentDate.day).toLocaleString(
-        "fa-IR"
+        "fa-IR",
       )} ${appointmentDate.monthName} ${appointmentDate.year} - ${
         appointmentDate.hour
       }:${appointmentDate.minute}`
@@ -211,9 +211,10 @@ export const ServiceItem = ({
               <strong>{service.name}</strong>
             </div>
 
-            <h1 className="text-lg font-semibold">
+            <p className="text-lg font-semibold">
               {userFriendlyAppointmentDate}
-            </h1>
+            </p>
+
             {service.price && (
               <p className="text-sm text-gray-700">
                 {`مبلغ خدمت: ${service.price?.toLocaleString("fa-IR")} ريال`}
@@ -231,9 +232,10 @@ export const ServiceItem = ({
               <strong>{service.name}</strong>
             </div>
 
-            <h1 className="text-lg font-semibold">
+            <p className="text-lg font-semibold">
               {userFriendlyAppointmentDate}
-            </h1>
+            </p>
+
             {service.price && (
               <p className="text-sm text-gray-700">
                 مبلغ خدمت:
@@ -348,7 +350,7 @@ export const ServiceItem = ({
     <div
       className={cn(
         "rounded-xl text-center flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-2 py-3 px-6",
-        backgroundColor
+        backgroundColor,
       )}
     >
       {isAvailabe ? (

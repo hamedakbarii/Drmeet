@@ -17,8 +17,6 @@ import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { useState, useEffect } from "react";
 import { ISelectListParams } from "@/constants/types";
-// import { useStoreStaticData } from "@/hooks/useStoreStaticData";
-// import { useCentersCtx } from "../../context/centers";
 import { getCenterTypes } from "@/common/services";
 import { useCentersCtx } from "../../context/centers";
 
@@ -33,8 +31,6 @@ const AddCenterSchema = z.object({
 });
 
 const AddCenterModal = ({ onClose }: { onClose: () => void }) => {
-  //   const { getCitiesList, getProvincesList, getCenterTypeList } =
-  //     useStoreStaticData();
   const {
     handlers: { getCentersList },
   } = useCentersCtx();

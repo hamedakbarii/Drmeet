@@ -63,15 +63,15 @@ export const Header = () => {
 
       <Grid className="w-full lg:w-3/5 lg:pl-16 !h-full">
         <Box className="bg-[#019CE3] pt-10 lg:pt-48 px-10 mx-3 lg:px-24 pb-10 lg:pb-14 rounded-[3rem] lg:!rounded-b-[3rem] lg:!rounded-t-[0rem] text-center h-96 lg:h-11/12 flex flex-col justify-evenly">
-          <h1 className="flex justify-center items-center gap-3 flex-col text-white rounded-lg text-[1rem] lg:text-[1.5rem] mb-10 text-justify">
+          <h1 className="text-white text-[1rem] lg:text-[1.5rem] mb-4 font-bold">
             در هر زمان و هر مکان، خدمات پزشکی در دسترس شماست
-            <span className="text-full max-w-xl text-justify">
-              بدون نیاز به مراجعه حضوری، با پزشک موردنظر خود تماس ویدیویی یا
-              صوتی برقرار کنید.
-            </span>
-            مشاوره‌ای ایمن، خصوصی و در دسترس را به‌سادگی از خانه تجربه نمایید.
-            <br />
           </h1>
+
+          <p className="text-white text-sm lg:text-base mb-4 max-w-xl text-justify">
+            بدون نیاز به مراجعه حضوری، با پزشک موردنظر خود تماس ویدیویی یا صوتی
+            برقرار کنید. مشاوره‌ای ایمن، خصوصی و در دسترس را به‌سادگی از خانه
+            تجربه نمایید.
+          </p>
           <Suspense
             fallback={<Skeleton className="!p-2 !rounded-xl !w-full" />}
           >
