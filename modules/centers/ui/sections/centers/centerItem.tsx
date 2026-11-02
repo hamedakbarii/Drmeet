@@ -3,11 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@mui/material";
-
 import { PopoverCol } from "@/common/ui/popoverCol";
-
 import { IGetCenterResponse } from "@/common/services/models/IGetCenterResponse";
-// import { useEffect } from "react";
 import { ICONS } from "@/constants/icons";
 
 interface CenterItemProps {
@@ -18,8 +15,6 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const CenterItem = ({ center }: CenterItemProps) => {
-  console.log("--center", center);
-
   const url = center.defaultDoctorId
     ? `/centers/${center.id}?doctorId=${center.defaultDoctorId}`
     : `/centers/${center.id}`;
@@ -54,13 +49,6 @@ export const CenterItem = ({ center }: CenterItemProps) => {
           />
         </div>
       </div>
-      {/* <hr className="text-gray-300 mt-2" /> */}
-
-      {/* <div className="flex items-center justify-end p-2">
-        <Link href={`/centers/${center.id}`}>
-          <ButtonUI color="primary">مشاهده مرکز</ButtonUI>
-        </Link>
-      </div> */}
     </Link>
   );
 };

@@ -32,7 +32,6 @@ import About from "../sections/center/about";
 import { useEffect, useState } from "react";
 import IcenterSetting from "@/modules/dashboard/ui/components/settings/service/types";
 import toast from "react-hot-toast";
-// import Portfolio from "../sections/center/portfolio";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -53,7 +52,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       try {
         const data = await GetCenterHomePageSetting({ centerId });
         setSettings(data);
-        // console.log("--settings:", data);
       } catch (error) {
         console.error("Error fetching settings:", error);
         toast.error("خطا در دریافت تنظیمات");
@@ -366,7 +364,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </div>
             <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-100">
               <p className="text-slate-600 leading-relaxed text-base md:text-lg text-justify">
-                {center.description || "توضیحاتی برای این مرکز ثبت نشده است."}
+                {center.bio || "توضیحاتی برای این مرکز ثبت نشده است."}
               </p>
             </div>
           </div>

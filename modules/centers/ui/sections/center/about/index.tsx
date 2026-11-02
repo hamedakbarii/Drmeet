@@ -1,6 +1,8 @@
-import React from "react";
+interface Center {
+  description: string | null;
+}
 
-const About = ({ center }: any) => {
+const About = ({ center }: { center: Center }) => {
   return (
     <section className="container mx-auto px-4 py-16">
       <div className="flex flex-col-reverse lg:flex-row items-center">
