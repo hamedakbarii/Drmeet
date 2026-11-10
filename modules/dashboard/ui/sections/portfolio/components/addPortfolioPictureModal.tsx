@@ -26,10 +26,12 @@ import { AddPictureModalProps } from "../../editProfile/center/components/types/
 import { useAvailableServicesCtx } from "../../../context/availableServices";
 import { ISelectListParams } from "@/constants/types";
 import { getDoctorsSelectList } from "@/modules/doctors/services";
+import { getCenterDepartments } from "@/modules/dashboard/services";
 
 const PortfolioPictureSchema = AddPictureSchema.extend({
   centerServiceId: z.number().nullable(),
   centerDoctorId: z.number().nullable(),
+  centerDepartmentId: z.number().nullable(),
 });
 
 type PortfolioPictureFormValues = z.infer<typeof PortfolioPictureSchema>;
@@ -40,12 +42,14 @@ const DEFAULT_VALUES: PortfolioPictureFormValues = {
   pictureType: null,
   centerServiceId: null,
   centerDoctorId: null,
+  centerDepartmentId: null,
 };
 
 export const AddPortfolioPictureModal = ({
   onClose,
   onSuccess,
   onAdd,
+  centerId,
 }: AddPictureModalProps) => {
   // __ context _________________________________________________
   const {
@@ -60,8 +64,12 @@ export const AddPortfolioPictureModal = ({
   // ── State ───────────────────────────────────────────────────────────────────
 
   const [isServiceError, setIsServiceError] = useState(false);
+  const [isDepartmentError, setIsDepartmentError] = useState(false);
   const [doctorOptions, setDoctorOptions] = useState<
     ICustomAutoCompleteOptions<string, number, never, string | null>[]
+  >([]);
+  const [departmentListOptions, setDepartmentListOptions] = useState<
+    ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
   // ── Form ────────────────────────────────────────────────────────────────────
@@ -150,10 +158,17 @@ export const AddPortfolioPictureModal = ({
   const handleAddPicture = useCallback(
     async (values: PortfolioPictureFormValues) => {
       setIsServiceError(false);
+      setIsDepartmentError(false);
 
       if (!values.centerServiceId) {
         setIsServiceError(true);
         toast.error("لطفاً خدمت را انتخاب کنید");
+        return;
+      }
+
+      if (!values.centerDepartmentId) {
+        setIsDepartmentError(true);
+        toast.error("لطفاً بخش را انتخاب کنید");
         return;
       }
 
@@ -185,7 +200,8 @@ export const AddPortfolioPictureModal = ({
       }
 
       try {
-        const result = await onAdd({
+        await onAdd({
+          centerDepartmentId: values.centerDepartmentId,
           title: values.title,
           centerServiceSelectedId: values.centerServiceId,
           doctorId: values.centerDoctorId,
@@ -194,19 +210,11 @@ export const AddPortfolioPictureModal = ({
           pictureType: values.pictureType,
         });
 
-        if (!result) {
-          toast.error("خطا در افزودن تصویر");
-          return;
-        }
-
-        toast.success(result.message || "نمونه کار با موفقیت افزوده شد");
-
         reset(DEFAULT_VALUES);
         onSuccess?.();
         onClose();
       } catch (error) {
         console.error("ERROR_IN_ADDING_CENTER_PICTURE", error);
-        toast.error("خطا در افزودن نمونه کار");
       }
     },
     [
@@ -230,8 +238,40 @@ export const AddPortfolioPictureModal = ({
   const handleClose = useCallback(() => {
     reset(DEFAULT_VALUES);
     setIsServiceError(false);
+    setIsDepartmentError(false);
     onClose();
   }, [reset, onClose]);
+
+  const getDepartments = async (
+    params: ISelectListParams,
+    signal?: AbortSignal,
+  ) => {
+    try {
+      const data = await getCenterDepartments(
+        {
+          CenterId: centerId ?? workPlace?.centerId ?? 0,
+          Title: params.searchedValue,
+          PageNumber: params.PageNumber,
+          PageSize: params.PageSize,
+        },
+        {
+          signal,
+        },
+      );
+      if (!data) return;
+
+      const options = data.list.map((d) => ({
+        label: d.name,
+        value: d.id,
+      }));
+      setDepartmentListOptions((prev) =>
+        params.PageNumber === 1 ? options : [...prev, ...options],
+      );
+      return data;
+    } catch (error) {
+      console.log("ERROR_IN_GETTING_CENTER_DEPARTMENTS", error);
+    }
+  };
 
   return (
     <DialogUI
@@ -294,7 +334,7 @@ export const AddPortfolioPictureModal = ({
               )}
             </div>
 
-            <div className="col-span-2 space-y-2 w-full">
+            <div className="space-y-2 w-full">
               <AutocompleteCustom
                 size="small"
                 className="!w-full"
@@ -316,6 +356,32 @@ export const AddPortfolioPictureModal = ({
               {isServiceError && (
                 <p className="text-rose-500 text-sm mr-1.5">
                   لطفاً پزشک را انتخاب کنید
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-2 w-full">
+              <AutocompleteCustom
+                size="small"
+                className="!w-full"
+                label="بخش"
+                fullWidth
+                required
+                selectOption={departmentListOptions}
+                value={
+                  departmentListOptions.find(
+                    (o) => o.value === watch("centerDepartmentId"),
+                  ) || null
+                }
+                onChange={(option) => {
+                  setValue("centerDepartmentId", option?.value ?? null);
+                  setIsDepartmentError(false);
+                }}
+                onLoadMore={getDepartments}
+              />
+              {isDepartmentError && (
+                <p className="text-rose-500 text-sm mr-1.5">
+                  لطفاً بخش را انتخاب کنید
                 </p>
               )}
             </div>

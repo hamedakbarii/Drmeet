@@ -16,7 +16,7 @@ import { User } from "@/constants/enums";
 import {
   GetAllByPortfolio,
   AddCenterPortfolio,
-  DeleteCenterPortfolio,
+  // DeleteCenterPortfolio,
 } from "../service";
 import AddPortfolioPictureModal from "./addPortfolioPictureModal";
 import MuiTable from "@/common/ui/table/muiTable";
@@ -220,6 +220,7 @@ export const CenterPortfolio = () => {
       pictureType: number;
       title?: string;
       centerServiceSelectedId?: number | null;
+      centerDepartmentId: number | null;
     }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
@@ -237,6 +238,7 @@ export const CenterPortfolio = () => {
         pictureExtension: values.pictureExtension,
         title: values.title || "",
         centerServiceSelectedId: values.centerServiceSelectedId ?? 0,
+        centerDepartmentId: values.centerDepartmentId ?? 0,
       });
 
       setIsShowAddPictureModal(false);
@@ -296,6 +298,7 @@ export const CenterPortfolio = () => {
     pictureType: number;
     title?: string;
     centerServiceSelectedId?: number | null;
+    centerDepartmentId: number | null;
   }) => {
     addPortfolio(values);
   };
@@ -351,6 +354,7 @@ export const CenterPortfolio = () => {
             <AddPortfolioPictureModal
               onClose={() => setIsShowAddPictureModal(false)}
               onAdd={handleAddPicture}
+              centerId={centerId}
             />
           </AvailableServicesProvider>
         </DialogUI>

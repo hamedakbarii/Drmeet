@@ -7,7 +7,7 @@ import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
 import { editCenterSettings } from "@/modules/dashboard/services";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Checkbox, FormControlLabel } from "@mui/material";
+// import { Checkbox, FormControlLabel } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { z } from "zod";
@@ -16,7 +16,7 @@ interface IProps {
   doctorsListOptions: any[];
   loadCenterDoctors: any;
   centerSettings: any;
-  onClose: any;
+  onClose: () => void;
 }
 
 type IForm = z.infer<typeof CenterSettingsSchema>;
@@ -66,6 +66,8 @@ const DoctorSettingsTab = ({
           appointmentType: values.appointmentType,
           defaultDoctorFullName: values.defaultDoctor?.label ?? undefined,
           defaultDoctorId: values.defaultDoctor?.value ?? undefined,
+          isCloud: true,
+          ipAddress: "string",
         },
         {
           signal,

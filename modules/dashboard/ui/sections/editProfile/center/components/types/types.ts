@@ -49,4 +49,5 @@ export interface AddPictureModalProps {
   onClose: () => void;
   onSuccess?: () => void;
   onAdd?: any;
+  centerId?: number | null;
 }

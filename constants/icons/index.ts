@@ -112,6 +112,7 @@ import {
   Headset,
   Trash2,
   Pencil,
+  RotateCcwSquare,
 } from "lucide-react";
 
 export const SOCIAL_ICONS: Record<string, string> = {
@@ -250,4 +251,5 @@ export const ICONS = {
   ChangeStatus: Repeat,
   License: Copyright,
   OnlineConsultation: Headset,
+  RotateCcwSquare,
 };

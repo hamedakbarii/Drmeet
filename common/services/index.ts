@@ -262,6 +262,25 @@ const getCenterDoctors = async (
   }
 };
 
+const syncDoctorsWithParsizTeb = async () => {
+  const token = await getLoggedInUser();
+
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "doctor/SyncWithParsizTeb",
+      {
+        headers: {
+          Authorization: `Bearer ${token?.token}`,
+        },
+      },
+    );
+    return res.data;
+  } catch (err) {
+    console.log("ERROR_IN_SYNCING_DOCTORS_WITH_PARSIZTEB", err);
+    throw err;
+  }
+};
+
 const getPatientSelectList = async (
   params: IGetPatientSelectListParams,
   config?: AxiosRequestConfig<any>,
@@ -799,4 +818,5 @@ export {
   sendSmsVerficationByUserName,
   getCenterSelectList,
   requestConsultation,
+  syncDoctorsWithParsizTeb,
 };

@@ -10,6 +10,7 @@ import { AddDoctorToCenter } from "./addDoctorToCenter";
 import { AddDoctorToDepartment } from "./addDoctorToDepartment";
 
 import { ICONS } from "@/constants/icons";
+import { syncDoctorsWithParsizTeb } from "@/common/services";
 
 export const Actions = () => {
   const {
@@ -37,6 +38,16 @@ export const Actions = () => {
       onClick: () => getCenterDoctorsList(true),
       disabled: isLoading,
     },
+    // {
+    //   label: "همگام سازی",
+    //   icon: (
+    //     <ICONS.RotateCcwSquare
+    //       className={cn("size-5", isLoading ? "animate-spin" : "text-sky-600 ")}
+    //     />
+    //   ),
+    //   onClick: () => syncDoctorsWithParsizTeb(),
+    //   disabled: isLoading,
+    // },
   ];
 
   return (

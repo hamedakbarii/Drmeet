@@ -36,13 +36,11 @@ const AddCenterPortfolio = async (centerId: number, data: ICreatePortfolio) => {
       },
     );
 
-    toast.success(res?.data?.message || "نمونه کار با موفقیت اضافه شد");
+    toast.success(res?.data?.message);
     return res.data;
   } catch (err: any) {
-    const message =
-      err?.response?.data?.message || err?.message || "خطا در افزودن نمونه کار";
-
-    toast.error(message);
+    console.log(err);
+    throw err;
   }
 };
 
