@@ -16,6 +16,7 @@ import { User } from "@/constants/enums";
 import {
   GetAllByPortfolio,
   AddCenterPortfolio,
+  DeleteCenterPortfolio,
   // DeleteCenterPortfolio,
 } from "../service";
 import AddPortfolioPictureModal from "./addPortfolioPictureModal";
@@ -30,6 +31,7 @@ export const CenterPortfolio = () => {
   // States
   const [portfolios, setPortfolios] = useState<any[]>([]);
   const [isShowAddPictureModal, setIsShowAddPictureModal] = useState(false);
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
@@ -79,7 +81,15 @@ export const CenterPortfolio = () => {
     [BASE_URL],
   );
 
-  const PortfolioImage = ({ src, alt }: { src: string; alt: string }) => {
+  const PortfolioImage = ({
+    src,
+    alt,
+    onClick,
+  }: {
+    src: string;
+    alt: string;
+    onClick: () => void;
+  }) => {
     const [imgError, setImgError] = useState(false);
 
     if (!src || imgError) {
@@ -91,13 +101,24 @@ export const CenterPortfolio = () => {
     }
 
     return (
-      <img
-        src={getFullImageUrl(src)}
-        alt={alt}
-        className="w-12 h-12 object-cover rounded-lg border border-gray-200"
-        onError={() => setImgError(true)}
-        loading="lazy"
-      />
+      <button
+        type="button"
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          onClick();
+        }}
+        aria-label={`پیش‌نمایش ${alt}`}
+        className="cursor-zoom-in rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+      >
+        <img
+          src={getFullImageUrl(src)}
+          alt={alt}
+          className="w-12 h-12 object-cover rounded-lg border border-gray-200"
+          onError={() => setImgError(true)}
+          loading="lazy"
+        />
+      </button>
     );
   };
 
@@ -105,11 +126,12 @@ export const CenterPortfolio = () => {
     {
       key: "picture",
       title: "تصویر",
-      render: (row: any) => (
+      render: (_: unknown, row: any) => (
         <div className="flex justify-center items-center">
           <PortfolioImage
             src={row?.picture}
             alt={`تصویر ${row?.title || row?.id || "نمونه کار"}`}
+            onClick={() => setPreviewImage(getFullImageUrl(row?.picture))}
           />
         </div>
       ),
@@ -144,32 +166,32 @@ export const CenterPortfolio = () => {
       ),
       width: "150px",
     },
-    {
-      key: "actions",
-      title: "عملیات",
-      render: (row: any) => (
-        <div className="flex justify-center items-center gap-2">
-          <TooltipUI title="حذف نمونه کار" placement="bottom">
-            <button
-              onClick={() =>
-                handleDelete(row?.centerServiceSelectedId || row?.id)
-              }
-              disabled={
-                deletingId === (row?.centerServiceSelectedId || row?.id)
-              }
-              className="p-1 bg-red-500 rounded-full hover:bg-red-600 transition-colors text-white disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {deletingId === (row?.centerServiceSelectedId || row?.id) ? (
-                <ICONS.Loader className="size-4 animate-spin" />
-              ) : (
-                <ICONS.Remove className="size-4" />
-              )}
-            </button>
-          </TooltipUI>
-        </div>
-      ),
-      width: "100px",
-    },
+    // {
+    //   key: "actions",
+    //   title: "عملیات",
+    //   render: (row: any) => (
+    //     <div className="flex justify-center items-center gap-2">
+    //       <TooltipUI title="حذف نمونه کار" placement="bottom">
+    //         <button
+    //           onClick={() =>
+    //             handleDelete(row?.centerServiceSelectedId || row?.id)
+    //           }
+    //           disabled={
+    //             deletingId === (row?.centerServiceSelectedId || row?.id)
+    //           }
+    //           className="p-1 bg-red-500 rounded-full hover:bg-red-600 transition-colors text-white disabled:opacity-50 disabled:cursor-not-allowed"
+    //         >
+    //           {deletingId === (row?.centerServiceSelectedId || row?.id) ? (
+    //             <ICONS.Loader className="size-4 animate-spin" />
+    //           ) : (
+    //             <ICONS.Remove className="size-4" />
+    //           )}
+    //         </button>
+    //       </TooltipUI>
+    //     </div>
+    //   ),
+    //   width: "100px",
+    // },
   ];
 
   const { onSubmit: fetchData, isPending: isLoadingPictures } =
@@ -342,6 +364,23 @@ export const CenterPortfolio = () => {
           onPaginationLoad={(pn) => setPageNumber(pn)}
         />
       </div>
+
+      {previewImage && (
+        <DialogUI
+          open
+          title="پیش‌نمایش تصویر"
+          onClose={() => setPreviewImage(null)}
+          maxWidth="md"
+        >
+          <div className="flex items-center justify-center">
+            <img
+              src={previewImage}
+              alt="پیش‌نمایش تصویر نمونه کار"
+              className="max-h-[80vh] max-w-full object-contain"
+            />
+          </div>
+        </DialogUI>
+      )}
 
       {isShowAddPictureModal && (
         <DialogUI
