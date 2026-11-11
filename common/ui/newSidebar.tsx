@@ -33,7 +33,7 @@ export const NewSidebar = ({
   return (
     <aside
       className={cn(
-        "sidebar bg-gray-200 shadow-sm border-l border-l-gray-300 rounded-l-lg hidden lg:block",
+        "sidebar shadow-sm border-l border-l-gray-300 rounded-l-lg hidden lg:block",
         isCollapsed && "collapsed",
       )}
     >

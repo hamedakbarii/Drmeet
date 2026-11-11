@@ -47,6 +47,8 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
   const [settings, setSettings] = useState<IcenterSetting | null>(null);
 
+  console.log("centerData", centerData);
+
   useEffect(() => {
     const fetchSettings = async () => {
       try {
@@ -467,8 +469,12 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {settings?.articlesIsActive && <Blogs centerId={center.id} />}
 
+      {/* <div>
+
+      </div> */}
+
       {/* Comments */}
-      {settings?.commentsIsActive && (
+      {/* {settings?.commentsIsActive && (
         <section className="container mx-auto px-4 py-16">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
@@ -482,7 +488,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             headerSubtitle="کیفیت درمان، مدت زمان درمان، داروهای مصرفی و نحوه برخورد کارکنان"
           />
         </section>
-      )}
+      )} */}
 
       {/* Socials */}
       {settings?.socialIsActive && (

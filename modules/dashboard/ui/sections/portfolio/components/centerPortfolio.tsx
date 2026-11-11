@@ -6,19 +6,13 @@ import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
-import { useConfirm } from "@/common/ui/confirmUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ICONS } from "@/constants/icons";
 import { cn } from "@/lib/cn";
 import { User } from "@/constants/enums";
-import {
-  GetAllByPortfolio,
-  AddCenterPortfolio,
-  DeleteCenterPortfolio,
-  // DeleteCenterPortfolio,
-} from "../service";
+import { GetAllByPortfolio, AddCenterPortfolio } from "../service";
 import AddPortfolioPictureModal from "./addPortfolioPictureModal";
 import MuiTable from "@/common/ui/table/muiTable";
 import { AvailableServicesProvider } from "../../../context/availableServices";
@@ -26,17 +20,14 @@ import { AvailableServicesProvider } from "../../../context/availableServices";
 export const CenterPortfolio = () => {
   const { userInfo } = useAppLocalStorageStore((s) => s);
   const workPlace = useAppCookieStore((s) => s.workPlace);
-  const confirm = useConfirm();
 
   // States
   const [portfolios, setPortfolios] = useState<any[]>([]);
   const [isShowAddPictureModal, setIsShowAddPictureModal] = useState(false);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
-  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   const centerId = workPlace?.centerId;
   const BASE_URL =
@@ -166,32 +157,6 @@ export const CenterPortfolio = () => {
       ),
       width: "150px",
     },
-    // {
-    //   key: "actions",
-    //   title: "عملیات",
-    //   render: (row: any) => (
-    //     <div className="flex justify-center items-center gap-2">
-    //       <TooltipUI title="حذف نمونه کار" placement="bottom">
-    //         <button
-    //           onClick={() =>
-    //             handleDelete(row?.centerServiceSelectedId || row?.id)
-    //           }
-    //           disabled={
-    //             deletingId === (row?.centerServiceSelectedId || row?.id)
-    //           }
-    //           className="p-1 bg-red-500 rounded-full hover:bg-red-600 transition-colors text-white disabled:opacity-50 disabled:cursor-not-allowed"
-    //         >
-    //           {deletingId === (row?.centerServiceSelectedId || row?.id) ? (
-    //             <ICONS.Loader className="size-4 animate-spin" />
-    //           ) : (
-    //             <ICONS.Remove className="size-4" />
-    //           )}
-    //         </button>
-    //       </TooltipUI>
-    //     </div>
-    //   ),
-    //   width: "100px",
-    // },
   ];
 
   const { onSubmit: fetchData, isPending: isLoadingPictures } =
@@ -232,7 +197,6 @@ export const CenterPortfolio = () => {
         console.error("ERROR_IN_FETCHING_PORTFOLIO", error);
         toast.error("خطا در دریافت نمونه کارها");
       },
-      setLoading,
     );
 
   const { onSubmit: addPortfolio, isPending: isAdding } = useAbortableCall(
@@ -275,45 +239,6 @@ export const CenterPortfolio = () => {
     },
   );
 
-  const handleDelete = async (id: number) => {
-    if (!id) {
-      toast.error("شناسه نمونه کار نامعتبر است");
-      return;
-    }
-
-    const confirmed = await confirm({
-      // title: "حذف نمونه کار",
-      description: "آیا از حذف این نمونه کار اطمینان دارید؟",
-      // confirmText: "حذف",
-      // cancelText: "انصراف",
-    });
-
-    // if (!confirmed) return;
-
-    setDeletingId(id);
-    try {
-      const { hasAccess, message } = AccessControl(
-        [User.Center],
-        userInfo?.userRoles,
-      );
-      if (!hasAccess) {
-        console.error(message);
-        toast.error("شما دسترسی لازم را ندارید");
-        return;
-      }
-
-      // فراخوانی سرویس حذف
-      // await DeleteCenterPortfolio(id);
-      toast.success("نمونه کار با موفقیت حذف شد");
-      fetchData();
-    } catch (error) {
-      console.error("ERROR_IN_DELETING_PORTFOLIO", error);
-      toast.error("خطا در حذف نمونه کار");
-    } finally {
-      setDeletingId(null);
-    }
-  };
-
   const handleAddPicture = (values: {
     picture: string;
     pictureExtension: string;
@@ -332,8 +257,8 @@ export const CenterPortfolio = () => {
   }, [centerId, pageNumber]);
 
   return (
-    <div className="p-2 h-full relative">
-      <div className="w-full flex flex-col items-start gap-2">
+    <div className="p-2 min-h-screen flex flex-col relative">
+      <div className="w-full flex flex-col items-start gap-2 shrink-0">
         <h2 className="text-lg font-semibold">نمونه کارها</h2>
         <ButtonUI
           className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm"
@@ -351,7 +276,7 @@ export const CenterPortfolio = () => {
         </ButtonUI>
       </div>
 
-      <div className="mt-4 h-full">
+      <div className="mt-4 h-[calc(100vh-240px)]">
         <MuiTable
           rowKey="centerServiceSelectedId"
           loading={isLoadingPictures}
