@@ -8,7 +8,7 @@ const GetAllByPortfolio = async (params: IGetAllPortfolio) => {
 
   try {
     const res = await customAxios.get<IResBase<any>>(
-      "CenterPortfolio/GetAllByCenterAndDoctorPortfolio",
+      "CenterPortfolio/GetAllByCenterPortfolio",
       {
         params: params,
         headers: {
@@ -18,7 +18,10 @@ const GetAllByPortfolio = async (params: IGetAllPortfolio) => {
     );
 
     return res.data;
-  } catch {}
+  } catch (err) {
+    console.log(err);
+    throw err;
+  }
 };
 
 const AddCenterPortfolio = async (centerId: number, data: ICreatePortfolio) => {
@@ -44,14 +47,16 @@ const AddCenterPortfolio = async (centerId: number, data: ICreatePortfolio) => {
   }
 };
 
-const DeleteCenterPortfolio = async (params: IGetAllPortfolio) => {
+const DeleteCenterPortfolio = async (centerId: number, portfolioId: number) => {
   const token = await getLoggedInUser();
 
   try {
-    const res = await customAxios.post<IResBase<ICreatePortfolio>>(
-      "/api/CenterPortfolio/",
+    const res = await customAxios.delete(
+      `CenterPortfolio/RemoveCenterPortfolio/${centerId}`,
       {
-        params: params,
+        params: {
+          portfolioId,
+        },
         headers: {
           Authorization: `Bearer ${token?.token}`,
         },
@@ -59,7 +64,10 @@ const DeleteCenterPortfolio = async (params: IGetAllPortfolio) => {
     );
 
     return res.data;
-  } catch {}
+  } catch (error) {
+    console.error("ERROR_IN_DELETING_CENTER_PORTFOLIO:", error);
+    throw error;
+  }
 };
 
 export { GetAllByPortfolio, AddCenterPortfolio, DeleteCenterPortfolio };

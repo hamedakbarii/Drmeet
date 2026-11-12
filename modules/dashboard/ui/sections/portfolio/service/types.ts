@@ -1,8 +1,8 @@
 interface IGetAllPortfolio {
-  centerId: any;
-  doctorId: number;
-  pageNumber: number;
-  pageSize: number;
+  centerId?: number | null;
+  doctorId?: number;
+  pageNumber?: number;
+  pageSize?: number;
 }
 
 interface ICreatePortfolio {

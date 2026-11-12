@@ -1,5 +1,5 @@
 // modules/centers/ui/sections/center/blogs.tsx
-"use client"; // ✅ اضافه کردن
+"use client";
 
 import { useState, useEffect } from "react";
 import { getCenterBlogs } from "@/common/services";

@@ -12,7 +12,11 @@ import { DialogUI } from "@/common/ui/dialogUI";
 import { ICONS } from "@/constants/icons";
 import { cn } from "@/lib/cn";
 import { User } from "@/constants/enums";
-import { GetAllByPortfolio, AddCenterPortfolio } from "../service";
+import {
+  GetAllByPortfolio,
+  AddCenterPortfolio,
+  DeleteCenterPortfolio,
+} from "../service";
 import AddPortfolioPictureModal from "./addPortfolioPictureModal";
 import MuiTable from "@/common/ui/table/muiTable";
 import { AvailableServicesProvider } from "../../../context/availableServices";
@@ -113,6 +117,19 @@ export const CenterPortfolio = () => {
     );
   };
 
+  const deleteHandler = async (centerId: number, portfolioId: number) => {
+    try {
+      await DeleteCenterPortfolio(centerId, portfolioId);
+
+      toast.success("نمونه کار با موفقیت حذف شد");
+
+      fetchData();
+    } catch (error) {
+      console.error("ERROR_IN_DELETING_PORTFOLIO:", error);
+      toast.error("خطا در حذف نمونه کار");
+    }
+  };
+
   const columns: any = [
     {
       key: "picture",
@@ -157,6 +174,25 @@ export const CenterPortfolio = () => {
       ),
       width: "150px",
     },
+    {
+      key: "",
+      title: "عملیات",
+      dataIndex: "doctorName",
+      render: (v: any, r: any) => (
+        <div
+          className="flex justify-center items-center
+         text-red-500"
+          onClick={() => {
+            deleteHandler(r.centerId, r.id);
+          }}
+        >
+          <TooltipUI title="حذف">
+            <ICONS.Remove size={18} />
+          </TooltipUI>
+        </div>
+      ),
+      width: "150px",
+    },
   ];
 
   const { onSubmit: fetchData, isPending: isLoadingPictures } =
@@ -174,7 +210,6 @@ export const CenterPortfolio = () => {
         const data = await GetAllByPortfolio(
           {
             centerId,
-            doctorId: 4530,
             pageNumber,
             pageSize: 10,
           },
@@ -228,7 +263,6 @@ export const CenterPortfolio = () => {
       });
 
       setIsShowAddPictureModal(false);
-      toast.success("تصویر با موفقیت اضافه شد");
       fetchData();
       return res;
     },

@@ -48,7 +48,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
   const [settings, setSettings] = useState<IcenterSetting | null>(null);
 
-  console.log("centerData", centerData);
+  // console.log("centerData", centerData);
 
   useEffect(() => {
     const fetchSettings = async () => {
@@ -486,7 +486,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* Portfolio */}
       <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
-        <div className="w-full lg:w-[40%] ml-5">
+        <div className="w-full ml-5">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
             <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
@@ -494,7 +494,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             </h2>
           </div>
 
-          <Portfolio />
+          <Portfolio centerId={center.id} />
         </div>
       </section>
 
