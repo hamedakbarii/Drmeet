@@ -194,10 +194,10 @@ export const AddPortfolioPictureModal = ({
         return;
       }
 
-      if (!values.centerDoctorId) {
-        toast.error("لطفاً پزشک را انتخاب کنید");
-        return;
-      }
+      // if (!values.centerDoctorId) {
+      //   toast.error("لطفاً پزشک را انتخاب کنید");
+      //   return;
+      // }
 
       try {
         await onAdd({
@@ -314,6 +314,32 @@ export const AddPortfolioPictureModal = ({
               <AutocompleteCustom
                 size="small"
                 className="!w-full"
+                label="بخش"
+                fullWidth
+                required
+                selectOption={departmentListOptions}
+                value={
+                  departmentListOptions.find(
+                    (o) => o.value === watch("centerDepartmentId"),
+                  ) || null
+                }
+                onChange={(option) => {
+                  setValue("centerDepartmentId", option?.value ?? null);
+                  setIsDepartmentError(false);
+                }}
+                onLoadMore={getDepartments}
+              />
+              {isDepartmentError && (
+                <p className="text-rose-500 text-sm mr-1.5">
+                  لطفاً بخش را انتخاب کنید
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-2 w-full">
+              <AutocompleteCustom
+                size="small"
+                className="!w-full"
                 label="خدمت"
                 fullWidth
                 required
@@ -353,37 +379,11 @@ export const AddPortfolioPictureModal = ({
                 }}
                 onLoadMore={loadDoctorOptions}
               />
-              {isServiceError && (
+              {/* {isServiceError && (
                 <p className="text-rose-500 text-sm mr-1.5">
                   لطفاً پزشک را انتخاب کنید
                 </p>
-              )}
-            </div>
-
-            <div className="space-y-2 w-full">
-              <AutocompleteCustom
-                size="small"
-                className="!w-full"
-                label="بخش"
-                fullWidth
-                required
-                selectOption={departmentListOptions}
-                value={
-                  departmentListOptions.find(
-                    (o) => o.value === watch("centerDepartmentId"),
-                  ) || null
-                }
-                onChange={(option) => {
-                  setValue("centerDepartmentId", option?.value ?? null);
-                  setIsDepartmentError(false);
-                }}
-                onLoadMore={getDepartments}
-              />
-              {isDepartmentError && (
-                <p className="text-rose-500 text-sm mr-1.5">
-                  لطفاً بخش را انتخاب کنید
-                </p>
-              )}
+              )} */}
             </div>
           </div>
 

@@ -8,7 +8,7 @@ const GetAllByPortfolio = async (params: IGetAllPortfolio) => {
 
   try {
     const res = await customAxios.get<IResBase<any>>(
-      "CenterPortfolio/GetCenterPortfolio",
+      "CenterPortfolio/GetAllByCenterAndDoctorPortfolio",
       {
         params: params,
         headers: {

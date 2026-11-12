@@ -257,7 +257,7 @@ export const CenterPortfolio = () => {
   }, [centerId, pageNumber]);
 
   return (
-    <div className="p-2 min-h-screen flex flex-col relative">
+    <div className="p-2  flex flex-col relative">
       <div className="w-full flex flex-col items-start gap-2 shrink-0">
         <h2 className="text-lg font-semibold">نمونه کارها</h2>
         <ButtonUI
