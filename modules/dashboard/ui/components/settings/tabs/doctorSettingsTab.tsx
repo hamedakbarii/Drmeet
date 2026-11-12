@@ -1,13 +1,19 @@
+import { useEffect } from "react";
+
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
-import { AppointmentType, User } from "@/constants/enums";
+import { User } from "@/constants/enums";
 import { CenterSettingsSchema } from "@/constants/schemas";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
-import { editCenterSettings } from "@/modules/dashboard/services";
+
+import {
+  getCenterDefaultDoctor,
+  setCenterDefaultDoctor,
+} from "@/modules/dashboard/services";
+
 import { zodResolver } from "@hookform/resolvers/zod";
-// import { Checkbox, FormControlLabel } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { z } from "zod";
@@ -29,10 +35,9 @@ const DoctorSettingsTab = ({
   const { userInfo, centerSettings, revalidateCenterSettings } =
     useAppLocalStorageStore((s) => s);
 
-  const { control, handleSubmit } = useForm<IForm>({
+  const { control, handleSubmit, setValue } = useForm<IForm>({
     defaultValues: {
-      appointmentType:
-        centerSettings?.appointmentType || AppointmentType.DrMeet,
+      appointmentType: centerSettings?.appointmentType,
       defaultDoctor:
         centerSettings?.defaultDoctorFullName && centerSettings?.defaultDoctorId
           ? {
@@ -44,10 +49,55 @@ const DoctorSettingsTab = ({
     resolver: zodResolver(CenterSettingsSchema),
   });
 
+  // دریافت پزشک پیش‌فرض از سرور
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchDefaultDoctor = async () => {
+      try {
+        const res = await getCenterDefaultDoctor();
+
+        if (!isMounted) return;
+
+        const doctor = res?.data?.value;
+
+        if (
+          res?.data?.isSuccess &&
+          doctor?.doctorId != null &&
+          doctor?.doctorName
+        ) {
+          setValue(
+            "defaultDoctor",
+            {
+              label: doctor.doctorName,
+              value: doctor.doctorId,
+            },
+            {
+              shouldDirty: false,
+            },
+          );
+        } else {
+          setValue("defaultDoctor", null, {
+            shouldDirty: false,
+          });
+        }
+      } catch (error) {
+        console.error("ERROR_IN_GETTING_DEFAULT_DOCTOR:", error);
+      }
+    };
+
+    fetchDefaultDoctor();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [setValue]);
+
   const handleClose = () => {
     onClose();
   };
 
+  // ثبت پزشک پیش‌فرض
   const { isPending, onSubmit } = useAbortableCall(
     async (values: IForm, { signal }) => {
       const { hasAccess, message } = AccessControl(
@@ -56,69 +106,55 @@ const DoctorSettingsTab = ({
       );
 
       if (!hasAccess) {
-        console.error(message);
+        toast.error(message || "شما دسترسی لازم را ندارید.");
         return null;
       }
 
-      const res = await editCenterSettings(
-        {
-          centerId: userInfo!.user.personalInfo.customId,
-          appointmentType: values.appointmentType,
-          defaultDoctorFullName: values.defaultDoctor?.label ?? undefined,
-          defaultDoctorId: values.defaultDoctor?.value ?? undefined,
-          isCloud: true,
-          ipAddress: "string",
-        },
+      if (values.defaultDoctor?.value == null) {
+        toast.error("لطفاً پزشک پیش‌فرض را انتخاب کنید.");
+        return null;
+      }
+
+      const res = await setCenterDefaultDoctor(
+        Number(values.defaultDoctor.value),
         {
           signal,
         },
       );
-      if (!res) return null;
 
-      return res.message;
+      if (!res?.data?.isSuccess) {
+        toast.error(res?.data?.messages?.[0] || "ثبت پزشک پیش‌فرض ناموفق بود.");
+        return null;
+      }
+
+      return res.data.messages?.[0] || "پزشک پیش‌فرض با موفقیت ثبت شد.";
     },
+
     async (message) => {
       if (!userInfo) return null;
 
       await revalidateCenterSettings(userInfo.user.personalInfo.customId);
+
       toast.success(message);
       handleClose();
     },
-    (error) => console.error("ERROR_IN_UPDATING_CENTER_SETTINGS", error),
+
+    (error) => {
+      console.error("ERROR_IN_UPDATING_CENTER_SETTINGS:", error);
+      toast.error("خطا در ثبت پزشک پیش‌فرض.");
+    },
   );
 
   return (
     <div className="space-y-6">
       <form onSubmit={handleSubmit(onSubmit)}>
-        {/* <Controller
-          control={control}
-          name="appointmentType"
-          render={({ field }) => (
-            <FormControlLabel
-              disabled={isPending}
-              label="استفاده از نوبت دهی پارسیزطب"
-              control={
-                <Checkbox
-                  checked={field.value === AppointmentType.ParsizTeb}
-                  onChange={(e, checked) =>
-                    field.onChange(
-                      checked
-                        ? AppointmentType.ParsizTeb
-                        : AppointmentType.DrMeet,
-                    )
-                  }
-                />
-              }
-            />
-          )}
-        /> */}
         <Controller
           control={control}
           name="defaultDoctor"
           render={({ field }) => (
             <AutocompleteCustom
               {...field}
-              label="پزشک پیش فرض"
+              label="پزشک پیش‌فرض"
               selectOption={doctorsListOptions}
               onLoadMore={loadCenterDoctors}
             />
@@ -128,13 +164,14 @@ const DoctorSettingsTab = ({
         <div className="absolute bottom-2 right-1/2 translate-x-1/2 bg-white flex items-center justify-center gap-2 py-2 pt-5 w-full border-t border-gray-100">
           <ButtonUI
             loading={isPending}
+            disabled={isPending}
             type="submit"
             color="primary"
             className="!text-base !px-7 !py-1 bg-primary!"
-            onClick={handleSubmit(onSubmit)}
           >
             ثبت
           </ButtonUI>
+
           <ButtonUI
             disabled={isPending}
             color="error"

@@ -2562,6 +2562,37 @@ const editCenterSettings = async (
   }
 };
 
+const setCenterDefaultDoctor = async (
+  doctorId: number,
+  config?: AxiosRequestConfig<any>,
+) => {
+  const res = await customAxios.put("Center/Setting/SetDefaultDoctor", null, {
+    ...config,
+    params: {
+      ...config?.params,
+      doctorId,
+    },
+    headers: {
+      ...config?.headers,
+      requiresAuth: true,
+    },
+  });
+
+  return res?.data;
+};
+
+const getCenterDefaultDoctor = async (config?: AxiosRequestConfig<any>) => {
+  const res = await customAxios.get("Center/Setting/GetDefaultDoctor", {
+    ...config,
+    headers: {
+      ...config?.headers,
+      requiresAuth: true,
+    },
+  });
+
+  return res?.data;
+};
+
 const editAppSetting = async (
   body: IEditAppSettingBody,
   config?: AxiosRequestConfig<any>,
@@ -3254,4 +3285,6 @@ export {
   changeCenterPassword,
   getCenterBanks,
   addCenter,
+  setCenterDefaultDoctor,
+  getCenterDefaultDoctor,
 };
