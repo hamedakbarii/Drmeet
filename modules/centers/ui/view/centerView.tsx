@@ -32,6 +32,7 @@ import About from "../sections/center/about";
 import { useEffect, useState } from "react";
 import IcenterSetting from "@/modules/dashboard/ui/components/settings/service/types";
 import toast from "react-hot-toast";
+import Portfolio from "../sections/center/portfolio";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -340,7 +341,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
               گالری تصاویر
             </h2>
           </div>
-          {/* {console.log("test", centerData)} */}
           <div className="bg-white rounded-3xl py-20 border border-slate-100">
             <PictureGallery
               pictures={centerData.picture.map((p) => ({
@@ -351,8 +351,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
         </section>
       )}
-
-      {/* <Portfolio /> */}
 
       {/* Biography */}
       {settings?.biographyIsActive && (
@@ -469,10 +467,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {settings?.articlesIsActive && <Blogs centerId={center.id} />}
 
-      {/* <div>
-
-      </div> */}
-
       {/* Comments */}
       {/* {settings?.commentsIsActive && (
         <section className="container mx-auto px-4 py-16">
@@ -489,6 +483,20 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           />
         </section>
       )} */}
+
+      {/* Portfolio */}
+      <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
+        <div className="w-full lg:w-[40%] ml-5">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+              نمونه کار
+            </h2>
+          </div>
+
+          <Portfolio />
+        </div>
+      </section>
 
       {/* Socials */}
       {settings?.socialIsActive && (

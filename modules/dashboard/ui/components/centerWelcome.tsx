@@ -1,249 +1,247 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { getCenterDashboardInfo } from "./centerDashboard/service";
+
+interface DashboardData {
+  numberOfAppointmentsToday: number;
+  numberOfBookedAppointments: number;
+  numberOfPatients: number;
+  numberOfActiveDoctors: number;
+  numberOfCenterDoctors: number;
+  numberOfRegisteredArticles: number;
+  numberOfInsurance: number;
+  numberOfSupplementaryInsurance: number;
+  numberOfDepartments: number;
+  numberOfFrequentlyAskedQuestions: number;
+  numberOfRegisteredComments: number;
+  numberOfRegisteredImages: number;
+  numberOfBankAccounts: number;
+}
+
 export default function CenterWelcome() {
-  // آمارهای نمونه
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        setError(false);
+
+        const response = await getCenterDashboardInfo();
+
+        // در صورت وجود ساختار data در پاسخ API
+        setData(response?.data);
+      } catch (err) {
+        console.error("Error fetching dashboard data:", err);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   const stats = [
     {
       label: "نوبت‌های امروز",
-      value: 24,
-      change: "+3 نسبت به دیروز",
+      value: data?.numberOfAppointmentsToday,
       color: "text-blue-600",
-    },
-    {
-      label: "پزشکان آنلاین",
-      value: 8,
-      change: "از ۱۲ پزشک",
-      color: "text-green-600",
-    },
-    {
-      label: "بیماران جدید (هفته)",
-      value: 156,
-      change: "+۱۲٪",
-      color: "text-purple-600",
-    },
-    {
-      label: "رضایت بیماران",
-      value: "۴.۸",
-      change: "از ۵",
-      color: "text-amber-600",
-    },
-  ];
-
-  // نوبت‌های امروز
-  const todayAppointments = [
-    {
-      time: "۰۹:۰۰",
-      doctor: "دکتر رضایی",
-      department: "قلب و عروق",
-      patient: "علی محمدی",
-      status: "در انتظار",
-    },
-    {
-      time: "۱۰:۳۰",
-      doctor: "دکتر کریمی",
-      department: "داخلی",
-      patient: "سارا احمدی",
-      status: "در حال ویزیت",
-    },
-    {
-      time: "۱۱:۰۰",
-      doctor: "دکتر نوروزی",
-      department: "اطفال",
-      patient: "مهدی رضایی",
-      status: "انجام شد",
-    },
-    {
-      time: "۱۳:۱۵",
-      doctor: "دکتر صادقی",
-      department: "ارتوپدی",
-      patient: "نرگس حسینی",
-      status: "در انتظار",
-    },
-    {
-      time: "۱۵:۰۰",
-      doctor: "دکتر فرهادی",
-      department: "پوست و مو",
-      patient: "امیر کاظمی",
-      status: "لغو شده",
-    },
-  ];
-
-  // آخرین فعالیت‌ها
-  const recentActivities = [
-    {
-      action: "نوبت جدید",
-      description: "دکتر رضایی - علی محمدی",
-      time: "۱۰ دقیقه پیش",
+      bg: "bg-blue-50",
       icon: "📅",
     },
     {
-      action: "نظر ثبت شد",
-      description: "امتیاز ۵ ستاره برای دکتر کریمی",
-      time: "۲۵ دقیقه پیش",
-      icon: "⭐",
+      label: "نوبت‌های ثبت‌شده",
+      value: data?.numberOfBookedAppointments,
+      color: "text-green-600",
+      bg: "bg-green-50",
+      icon: "🗓️",
     },
     {
-      action: "ویرایش بیمه",
-      description: "بیمه تأمین اجتماعی به‌روز شد",
-      time: "۱ ساعت پیش",
+      label: "تعداد بیماران",
+      value: data?.numberOfPatients,
+      color: "text-purple-600",
+      bg: "bg-purple-50",
+      icon: "👥",
+    },
+    {
+      label: "پزشکان فعال",
+      value: data?.numberOfActiveDoctors,
+      color: "text-emerald-600",
+      bg: "bg-emerald-50",
+      icon: "👨‍⚕️",
+      description: `از ${data?.numberOfCenterDoctors ?? 0} پزشک مرکز`,
+    },
+    {
+      label: "پزشکان مرکز",
+      value: data?.numberOfCenterDoctors,
+      color: "text-cyan-600",
+      bg: "bg-cyan-50",
+      icon: "🩺",
+    },
+    {
+      label: "مقالات ثبت‌شده",
+      value: data?.numberOfRegisteredArticles,
+      color: "text-indigo-600",
+      bg: "bg-indigo-50",
+      icon: "📚",
+    },
+    {
+      label: "بیمه‌ها",
+      value: data?.numberOfInsurance,
+      color: "text-amber-600",
+      bg: "bg-amber-50",
+      icon: "🏥",
+    },
+    {
+      label: "بیمه‌های تکمیلی",
+      value: data?.numberOfSupplementaryInsurance,
+      color: "text-orange-600",
+      bg: "bg-orange-50",
       icon: "📋",
     },
     {
-      action: "بیمار جدید",
-      description: "نرگس حسینی ثبت‌نام کرد",
-      time: "۳ ساعت پیش",
-      icon: "👤",
+      label: "بخش‌های مرکز",
+      value: data?.numberOfDepartments,
+      color: "text-teal-600",
+      bg: "bg-teal-50",
+      icon: "🏢",
+    },
+    {
+      label: "سؤالات متداول",
+      value: data?.numberOfFrequentlyAskedQuestions,
+      color: "text-pink-600",
+      bg: "bg-pink-50",
+      icon: "❓",
+    },
+    {
+      label: "نظرات ثبت‌شده",
+      value: data?.numberOfRegisteredComments,
+      color: "text-rose-600",
+      bg: "bg-rose-50",
+      icon: "💬",
+    },
+    {
+      label: "تصاویر ثبت‌شده",
+      value: data?.numberOfRegisteredImages,
+      color: "text-violet-600",
+      bg: "bg-violet-50",
+      icon: "🖼️",
+    },
+    {
+      label: "حساب‌های بانکی",
+      value: data?.numberOfBankAccounts,
+      color: "text-slate-600",
+      bg: "bg-slate-50",
+      icon: "🏦",
     },
   ];
 
   return (
-    <div className="min-h-screen p-6" dir="rtl">
+    <div className="min-h-screen p-6 bg-gray-50" dir="rtl">
       <div className="max-w-8xl mx-auto">
+
+        {/* Header */}
         <div className="mb-8">
           <div className="bg-gradient-to-l from-sky-700 to-sky-800 rounded-2xl shadow-lg p-6 text-white">
             <div className="flex justify-between items-center">
               <div>
-                <h1 className="text-3xl font-bold mb-2">
+                <h1 className="text-2xl md:text-3xl font-bold mb-2">
                   خوش آمدید به پنل مرکز
                 </h1>
-                <p className="text-teal-100 text-lg">
+
+                <p className="text-sky-100 text-base md:text-lg">
                   کلینیک جامع تسکین | امروز:{" "}
                   {new Date().toLocaleDateString("fa-IR")}
                 </p>
               </div>
-              <div className="bg-white/20 backdrop-blur rounded-xl p-3 text-center">
-                <div className="text-2xl font-bold">-</div>
-                <div className="text-sm">پزشک آنلاین</div>
+
+              <div className="bg-white/20 backdrop-blur rounded-xl p-4 text-center">
+                <div className="text-3xl font-bold">
+                  {loading
+                    ? "..."
+                    : data?.numberOfActiveDoctors ?? "-"}
+                </div>
+                <div className="text-sm mt-1">پزشک فعال</div>
               </div>
             </div>
-            <div className="mt-4 pt-4 border-t border-teal-600 text-teal-100 text-sm">
-              امروز: - نوبت پیش‌بینی شده | بخش قلب و عروق شلوغ‌ترین بخش است
+
+            <div className="mt-5 pt-4 border-t border-white/20 text-sky-100 text-sm">
+              اطلاعات آماری مرکز بر اساس آخرین داده‌های دریافتی از سرور
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow"
+        {/* Loading */}
+        {loading && (
+          <div className="bg-white rounded-xl p-10 text-center shadow-sm">
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-sky-600 mx-auto mb-4" />
+            <p className="text-gray-500">
+              در حال دریافت اطلاعات داشبورد...
+            </p>
+          </div>
+        )}
+
+        {/* Error */}
+        {error && !loading && (
+          <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
+            <p className="text-red-600 font-medium">
+              دریافت اطلاعات داشبورد با خطا مواجه شد.
+            </p>
+            <button
+              onClick={() => window.location.reload()}
+              className="mt-3 text-sm text-red-700 hover:underline"
             >
-              <div className="text-gray-500 text-sm mb-2">{stat.label}</div>
-              <div className={`text-3xl font-bold ${stat.color} mb-2`}>-</div>
-              <div className="text-xs text-gray-400">{stat.change}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-white rounded-xl shadow-md overflow-hidden">
-            <div className="bg-gray-50 px-6 py-4 border-b">
-              <div className="flex justify-between items-center">
-                <h2 className="text-xl font-semibold text-gray-800">
-                  📋 نوبت‌های امروز
-                </h2>
-                <button className="text-teal-600 text-sm hover:text-teal-700 transition-colors">
-                  مشاهده همه ←
-                </button>
-              </div>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-gray-50 border-b">
-                  <tr className="text-right text-sm text-gray-600">
-                    <th className="px-6 py-3">ساعت</th>
-                    <th className="px-6 py-3">پزشک</th>
-                    <th className="px-6 py-3">بخش</th>
-                    <th className="px-6 py-3">بیمار</th>
-                    <th className="px-6 py-3">وضعیت</th>
-                  </tr>
-                </thead>
-              </table>
-            </div>
-            <div className="p-4 bg-gray-50 border-t">
-              <button className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition-colors font-medium">
-                + ثبت نوبت جدید
-              </button>
-            </div>
+              تلاش مجدد
+            </button>
           </div>
+        )}
 
-          <div className="space-y-6">
-            <div className="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-5 border border-teal-100">
-              <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
-                🏥 <span>وضعیت لحظه‌ای مرکز</span>
-              </h3>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600">صندلی انتظار:</span>
-                  {/* <span className="font-bold text-amber-600">۱۲ نفر</span> */}
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600">میانگین انتظار:</span>
-                  {/* <span className="font-bold text-blue-600">۱۸ دقیقه</span> */}
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600">شیفت فعلی:</span>
-                  {/* <span className="font-bold text-green-600">صبح (تا ۱۴)</span> */}
-                </div>
-                <div className="mt-3 pt-3 border-t border-teal-200 text-xs text-teal-700">
-                  ⚠️ بخش اورژانس: - بیمار جدید
-                </div>
-              </div>
-            </div>
+        {/* Dashboard Stats */}
+        {!loading && !error && data && (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {stats.map((stat, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow"
+                >
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <p className="text-gray-500 text-sm mb-3">
+                        {stat.label}
+                      </p>
 
-            {/* آخرین فعالیت‌ها */}
-            <div className="bg-white rounded-xl shadow-md p-5">
-              <h3 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                🔔 <span>آخرین فعالیت‌ها</span>
-              </h3>
-              <div className="space-y-3">
-                {recentActivities.map((activity, index) => (
-                  <div
-                    key={index}
-                    className="flex items-start gap-3 pb-3 border-b last:border-0"
-                  >
-                    <div className="text-2xl">{activity.icon}</div>
-                    <div className="flex-1">
-                      <div className="flex justify-between items-start">
-                        <div>
-                          <span className="font-medium text-sm text-gray-800">
-                            {activity.action}
-                          </span>
-                          <p className="text-xs text-gray-500 mt-0.5">
-                            {/* {activity.description} */}-
-                          </p>
-                        </div>
-                        <span className="text-xs text-gray-400 whitespace-nowrap mr-2">
-                          {/* {activity.time} */} -
-                        </span>
-                      </div>
+                      <p className={`text-3xl font-bold ${stat.color}`}>
+                        {stat.value?.toLocaleString("fa-IR") ?? 0}
+                      </p>
+
+                      {stat.description && (
+                        <p className="text-xs text-gray-400 mt-2">
+                          {stat.description}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className={`${stat.bg} rounded-xl p-3 text-2xl`}>
+                      {stat.icon}
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* لینک سریع به بخش نظرسنجی */}
-            <div className="bg-amber-50 rounded-xl p-4 border border-amber-200">
-              <div className="flex justify-between items-center">
-                <div>
-                  <p className="text-sm font-medium text-amber-800">
-                    📊 نظرسنجی امروز
-                  </p>
-                  <p className="text-xs text-amber-600 mt-1">
-                    - رضایت کامل از خدمات
-                  </p>
                 </div>
-                <button className="bg-amber-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-amber-600 transition-colors">
-                  شرکت
-                </button>
-              </div>
+              ))}
             </div>
-          </div>
+          </>
+        )}
+
+        {/* Footer */}
+        <div className="mt-8 pt-6 border-t border-gray-200 text-center text-sm text-gray-400">
+          کلینیک جامع تسکین | پنل مدیریت مرکزی
         </div>
 
-        {/* فوتر */}
-        <div className="mt-8 pt-6 border-t border-gray-200 text-center text-sm text-gray-400">
-          کلینیک جامع تسکین | پنل مدیریت مرکزی | آخرین بروزرسانی: امروز
-        </div>
       </div>
     </div>
   );

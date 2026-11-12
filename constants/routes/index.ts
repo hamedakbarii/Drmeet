@@ -206,7 +206,7 @@ class Authorization implements IAuthorization {
           {
             href: "/dashboard/portfolio",
             label: "نمونه کار",
-            icon: ICONS.User,
+            icon: ICONS.BarChart,
           },
         ];
 
