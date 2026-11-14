@@ -48,7 +48,7 @@ export const Table = () => {
   const handleToggle = async (doctorId: number, signal: AbortSignal) => {
     const { hasAccess, message } = AccessControl(
       [User.Center],
-      userInfo?.userRoles
+      userInfo?.userRoles,
     );
     if (!hasAccess) {
       console.error(message);
@@ -64,7 +64,7 @@ export const Table = () => {
         centerId,
         doctorId,
       },
-      { signal }
+      { signal },
     );
     if (!res) return;
 
@@ -73,7 +73,7 @@ export const Table = () => {
   };
 
   const handleAddDepartment = (
-    selectedDoctor: IGetCenterDoctorsResponse["list"][number]
+    selectedDoctor: IGetCenterDoctorsResponse["list"][number],
   ) => {
     setSelectedDoctor(selectedDoctor);
     setActions((prev) => ({ ...prev, edit: true }));
@@ -83,7 +83,7 @@ export const Table = () => {
     useAbortableCall(
       async (
         values: { departmanId: number; centerId: number; doctorId: number },
-        { signal }
+        { signal },
       ) => {
         const res = await deleteCenterDoctorFromDepartment(
           {
@@ -91,7 +91,7 @@ export const Table = () => {
             DepartmanId: values.departmanId,
             DoctorId: values.doctorId,
           },
-          { signal }
+          { signal },
         );
         if (!res) return;
 
@@ -103,7 +103,7 @@ export const Table = () => {
         setSelectedDoctor(null);
         await getCenterDoctorsList();
       },
-      (error) => console.log("ERROR_IN_DELETING_DOCTOR_FROM_DEPARTMENT", error)
+      (error) => console.log("ERROR_IN_DELETING_DOCTOR_FROM_DEPARTMENT", error),
     );
 
   const { isPending: isDeletingShift, onSubmit: onDeleteShift } =
@@ -120,19 +120,19 @@ export const Table = () => {
         setSelectedDoctor(null);
         await getCenterDoctorsList();
       },
-      (error) => console.log("ERROR_IN_DELETING_DOCTOR_FROM_DEPARTMENT", error)
+      (error) => console.log("ERROR_IN_DELETING_DOCTOR_FROM_DEPARTMENT", error),
     );
 
   const handleRemoveDepartment = async (
     departmanId: number,
-    doctorId: number
+    doctorId: number,
   ) => {
     await confirm({
       description: "آیا از حذف پزشک از این بخش مطمئنید؟",
     }).then(async () => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (hasAccess) {
         console.error(message);
@@ -157,7 +157,7 @@ export const Table = () => {
     }).then(async () => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (hasAccess) {
         console.error(message);

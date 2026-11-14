@@ -33,6 +33,18 @@ body,
   height: 100%;
 }
 
+/* A dashboard page can opt into filling the content area's remaining height
+   by rendering a `<main className="dashboard-fill ...">` element. */
+.dashboard-content:has(> main.dashboard-fill) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.dashboard-content:has(> main.dashboard-fill) > .dashboard-header {
+  flex: none;
+}
+
 .leaflet-bottom {
   display: none !important;
 }

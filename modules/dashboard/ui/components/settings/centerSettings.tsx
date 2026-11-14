@@ -107,6 +107,7 @@ export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
 
       <div className="min-h-[250px]">
         {activeTab === 0 && (
+          
           <DoctorSettingsTab
             onClose={onClose}
             centerSettings={centerSettings}

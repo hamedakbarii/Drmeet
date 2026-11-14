@@ -127,7 +127,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
     const revCol = [...columns];
 
     const result = _(revCol.splice(0, index).filter((x) => x.sticky)).sumBy(
-      (x) => x.width ?? 50
+      (x) => x.width ?? 50,
     );
 
     return result;
@@ -154,7 +154,9 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
       if (!dataIndex || !value) return;
 
       setSearchedData(
-        data.filter((x) => x[dataIndex as keyof T]?.toString()?.includes(value))
+        data.filter((x) =>
+          x[dataIndex as keyof T]?.toString()?.includes(value),
+        ),
       );
     } catch (error) {}
   };
@@ -316,7 +318,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
                 >
                   {columns.map((cell) => (
                     <TableCell
-                      className={"!p-2.5 !border-0"}
+                      className={"!px-2 !border-0"}
                       key={cell.key}
                       variant="body"
                       width={cell.width}
@@ -335,7 +337,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
                         ? cell.render(
                             row[cell.dataIndex ?? ""],
                             row,
-                            searchedData?.indexOf(row)
+                            searchedData?.indexOf(row),
                           )
                         : row[cell.dataIndex ?? ""]}
                     </TableCell>
@@ -395,7 +397,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
         <div className="absolute bottom-1 z-10 bg-gray-50 border-t border-t-gray-200 pt-1 w-full flex flex-col sm:flex-row justify-between items-center sm:px-4 gap-2 sm:gap-0">
           <p className="text-sm text-gray-700">
             {`نمایش ${calculateRenderedRows()} از ${toPersianDigits(
-              totalCount.toLocaleString("fa-IR")
+              totalCount.toLocaleString("fa-IR"),
             )} نتیجه`}
           </p>
 

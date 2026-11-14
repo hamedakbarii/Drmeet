@@ -116,7 +116,7 @@ export const Table = () => {
               showBankAccountsModal: true,
             }));
           }}
-          className="text-blue-600 hover:text-blue-800 hover:underline font-medium text-right w-full"
+          className="text-blue-600 hover:text-blue-800 hover:underline font-medium text-right w-full flex justify-center items-center"
         >
           {v}
         </button>

@@ -66,7 +66,7 @@ export const DashboardHeader = () => {
   // console.log("--workPlace:", workPlace?.userType);
 
   return (
-    <div className="flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
+    <div className="dashboard-header flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
       <div className="space-y-1 hidden lg:block">
         <div className="flex items-center gap-2">
           <span className="font-semibold text-slate-700">{fullName}</span>

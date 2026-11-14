@@ -6,4 +6,5 @@ export interface IGetCenterSettingsResponse {
   defaultDoctorId?: number;
   isCloud?: boolean;
   ipAddress?: string;
+  secretKey: string;
 }

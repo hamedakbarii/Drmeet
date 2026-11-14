@@ -9,7 +9,7 @@ export const DashboardLayout = ({ children }: ProfileLayoutProps) => {
   return (
     <div className="w-full min-h-full flex bg-gray-50 gap-2">
       <SidebarDesktop />
-      <div className="w-full h-full px-5 py-2 space-y-1">
+      <div className="dashboard-content w-full px-5 py-2 space-y-1">
         <DashboardHeader />
         {children}
       </div>

@@ -24,7 +24,7 @@ export const CentersSection = () => {
 
   return (
     <>
-      <section className="h-full py-2 space-y-1">
+      <section className="h-full py-2 space-y-1 min-h-0 flex-1">
         <div className="flex gap-2">
           {actionButtons.map((a) => (
             <ButtonUI

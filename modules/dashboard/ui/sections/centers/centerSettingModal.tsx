@@ -27,16 +27,19 @@ interface IFormInputs {
   appointmentType: AppointmentType;
   isCloud: boolean;
   ipAddress: string;
+  secretKey: string;
 }
 
 const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
+  const [loadingSettings, setLoadingSettings] = useState(true);
 
   const { handleSubmit, control, reset, watch } = useForm<IFormInputs>({
     defaultValues: {
       appointmentType: AppointmentType.DrMeet,
       isCloud: false,
       ipAddress: "",
+      secretKey: "",
     },
   });
 
@@ -44,22 +47,28 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
   const isCloudValue = watch("isCloud");
 
   const onSubmit = async (data: IFormInputs) => {
-    setLoading(true);
-
-    const token = await getLoggedInUser();
-
     try {
-      const payload: any = {
-        centerId: centerId,
+      setLoading(true);
+
+      const token = await getLoggedInUser();
+
+      const payload: {
+        centerId: number;
+        appointmentType: AppointmentType;
+        isCloud?: boolean;
+        ipAddress?: string;
+        secretKey?: string;
+      } = {
+        centerId,
         appointmentType: data.appointmentType,
       };
 
       if (data.appointmentType === AppointmentType.ParsizTeb) {
-        if (data.isCloud) {
-          payload.isCloud = data.isCloud;
-        } else if (!data.isCloud) {
-          payload.isCloud = data.isCloud;
-          payload.ipAddress = data.ipAddress;
+        payload.isCloud = data.isCloud;
+
+        if (!data.isCloud) {
+          payload.ipAddress = data.ipAddress.trim();
+          payload.secretKey = data.secretKey.trim();
         }
       }
 
@@ -73,10 +82,11 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
         },
       );
 
+      toast.success(res.data.message || "تنظیمات با موفقیت ذخیره شد");
       onClose();
-      toast.success(res.data.message);
     } catch (err: any) {
       console.error("Error updating center settings:", err);
+
       toast.error(err?.response?.data?.message || "خطا در ذخیره تنظیمات");
     } finally {
       setLoading(false);
@@ -85,17 +95,33 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
 
   useEffect(() => {
     const loadCenterSettings = async () => {
-      const centerSettings = await getCenterSettings({ CenterId: centerId });
-      if (centerSettings) {
-        reset({
-          appointmentType: centerSettings.appointmentType || AppointmentType.DrMeet,
-          isCloud: centerSettings.isCloud || false,
-          ipAddress: centerSettings.ipAddress ?? "",
+      try {
+        setLoadingSettings(true);
+
+        const centerSettings = await getCenterSettings({
+          CenterId: centerId,
         });
+
+        if (centerSettings) {
+          reset({
+            appointmentType:
+              centerSettings.appointmentType ?? AppointmentType.DrMeet,
+            isCloud: centerSettings.isCloud ?? false,
+            ipAddress: centerSettings.ipAddress ?? "",
+            secretKey: centerSettings.secretKey ?? "",
+          });
+        }
+      } catch (error) {
+        console.error("Error loading center settings:", error);
+        toast.error("خطا در دریافت تنظیمات مرکز");
+      } finally {
+        setLoadingSettings(false);
       }
     };
 
-    loadCenterSettings();
+    if (centerId) {
+      loadCenterSettings();
+    }
   }, [centerId, reset]);
 
   return (
@@ -108,7 +134,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
     >
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="w-full flex flex-col gap-6 p-2 relative h-[350px]"
+        className="w-full flex flex-col p-2 relative min-h-[350px]"
       >
         <Controller
           control={control}
@@ -119,12 +145,15 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
                 value={field.value}
                 onChange={(e) => {
                   const value = Number(e.target.value) as AppointmentType;
+
                   field.onChange(value);
+
                   if (value === AppointmentType.DrMeet) {
                     reset({
                       appointmentType: value,
                       isCloud: false,
                       ipAddress: "",
+                      secretKey: "",
                     });
                   }
                 }}
@@ -132,14 +161,15 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
                 <FormControlLabel
                   value={AppointmentType.DrMeet}
                   control={<Radio />}
-                  label="استفاده از نوبت دهی دکترمیت"
-                  disabled={loading}
+                  label="استفاده از نوبت‌دهی دکترمیت"
+                  disabled={loading || loadingSettings}
                 />
+
                 <FormControlLabel
                   value={AppointmentType.ParsizTeb}
                   control={<Radio />}
-                  label="استفاده از نوبت دهی پارسیزطب"
-                  disabled={loading}
+                  label="استفاده از نوبت‌دهی پارسیزطب"
+                  disabled={loading || loadingSettings}
                 />
               </RadioGroup>
             </FormGroup>
@@ -147,55 +177,84 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
         />
 
         {appointmentType === AppointmentType.ParsizTeb && (
-          <FormGroup>
-            <Controller
-              control={control}
-              name="isCloud"
-              render={({ field }) => (
-                <FormControlLabel
-                  label="ابری"
-                  control={
-                    <Checkbox
-                      {...field}
-                      size="medium"
-                      color="primary"
-                      checked={field.value}
-                      onChange={(_, checked) => field.onChange(checked)}
-                      disabled={loading}
-                    />
-                  }
-                />
-              )}
-            />
-          </FormGroup>
+          <>
+            <FormGroup>
+              <Controller
+                control={control}
+                name="isCloud"
+                render={({ field }) => (
+                  <FormControlLabel
+                    label="ابری"
+                    control={
+                      <Checkbox
+                        checked={field.value}
+                        onChange={(_, checked) => field.onChange(checked)}
+                        disabled={loading || loadingSettings}
+                        size="medium"
+                        color="primary"
+                      />
+                    }
+                  />
+                )}
+              />
+            </FormGroup>
+
+            {!isCloudValue && (
+              <>
+                <div className="flex flex-col gap-1">
+                  <label className="text-sm font-medium text-gray-700">
+                    آدرس IP
+                  </label>
+
+                  <Controller
+                    control={control}
+                    name="ipAddress"
+                    render={({ field }) => (
+                      <TextFieldUI
+                        {...field}
+                        size="small"
+                        placeholder="مثال: 192.168.1.1"
+                        disabled={loading || loadingSettings}
+                        fullWidth
+                        helperText=""
+                      />
+                    )}
+                  />
+                </div>
+
+                <div className="mt-3 flex flex-col gap-1">
+                  <label className="text-sm font-medium text-gray-700">
+                    Secret Key
+                  </label>
+
+                  <Controller
+                    control={control}
+                    name="secretKey"
+                    render={({ field }) => (
+                      <TextFieldUI
+                        {...field}
+                        size="small"
+                        placeholder="Secret Key را وارد کنید"
+                        disabled={loading || loadingSettings}
+                        fullWidth
+                        helperText=""
+                      />
+                    )}
+                  />
+                </div>
+              </>
+            )}
+          </>
         )}
 
-        {/* فیلد IP - فقط در حالت پارسیزطب و غیرابری نمایش داده میشود */}
-        {appointmentType === AppointmentType.ParsizTeb && !isCloudValue && (
-          <div className="flex flex-col gap-1">
-            <label className="text-sm font-medium text-gray-700">آدرس IP</label>
-            <Controller
-              control={control}
-              name="ipAddress"
-              render={({ field }) => (
-                <TextFieldUI
-                  {...field}
-                  size="small"
-                  placeholder="مثال: 192.168.1.1"
-                  disabled={loading}
-                  fullWidth
-                  helperText="آدرس IP مرکز را وارد کنید"
-                />
-              )}
-            />
-          </div>
-        )}
-
-        <div className="flex justify-center items-center gap-3 mt-4 absolute bottom-0 left-1/2 -translate-x-1/2">
-          <SubmitButtons onCancel={onClose} disabled={loading} />
+        <div className="flex justify-center items-center gap-3 mt-auto pt-6">
+          <SubmitButtons
+            onCancel={onClose}
+            disabled={loading || loadingSettings}
+          />
         </div>
 
-        {loading && (
+        {(loading || loadingSettings) && (
           <div className="absolute inset-0 bg-white/50 flex items-center justify-center rounded-lg">
             <CircularProgress size={40} />
           </div>

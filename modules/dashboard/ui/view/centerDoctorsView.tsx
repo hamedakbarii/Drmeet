@@ -3,7 +3,7 @@ import { CenterDoctorsSection } from "../sections/centerDoctors";
 
 export const CenterDoctorsView = () => {
   return (
-    <main className="h-5/6">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0">
       <CenterDoctorsProvider>
         <CenterDoctorsSection />
       </CenterDoctorsProvider>
