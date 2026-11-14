@@ -318,7 +318,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
                 >
                   {columns.map((cell) => (
                     <TableCell
-                      className={"!px-2 !border-0"}
+                      className={"!border-0"}
                       key={cell.key}
                       variant="body"
                       width={cell.width}

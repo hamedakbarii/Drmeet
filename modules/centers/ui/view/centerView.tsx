@@ -371,6 +371,20 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </section>
       )}
 
+      {/* Portfolio */}
+      <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
+        <div className="w-full ml-5">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+              نمونه کار
+            </h2>
+          </div>
+
+          <Portfolio centerId={center.id} />
+        </div>
+      </section>
+
       {/* Q&A */}
       {settings?.frequentlyQuestionIsActive && (
         <section className="container mx-auto px-4 py-20">
@@ -465,6 +479,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </section>
       )}
 
+      {/* blogs */}
       {settings?.articlesIsActive && <Blogs centerId={center.id} />}
 
       {/* Comments */}
@@ -483,20 +498,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           />
         </section>
       )} */}
-
-      {/* Portfolio */}
-      <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
-        <div className="w-full ml-5">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-              نمونه کار
-            </h2>
-          </div>
-
-          <Portfolio centerId={center.id} />
-        </div>
-      </section>
 
       {/* Socials */}
       {settings?.socialIsActive && (

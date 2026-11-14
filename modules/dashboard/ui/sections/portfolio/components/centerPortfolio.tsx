@@ -109,7 +109,7 @@ export const CenterPortfolio = () => {
         <img
           src={getFullImageUrl(src)}
           alt={alt}
-          className="w-12 h-12 object-cover rounded-lg border border-gray-200"
+          className="w-8 h-8 object-cover rounded-lg border border-gray-200"
           onError={() => setImgError(true)}
           loading="lazy"
         />
@@ -153,6 +153,15 @@ export const CenterPortfolio = () => {
         <div className="text-center text-sm truncate">
           {value || "بدون عنوان"}
         </div>
+      ),
+      width: "150px",
+    },
+    {
+      key: "centerDepartmentSelectedName",
+      title: "بخش",
+      dataIndex: "centerDepartmentSelectedName",
+      render: (value: string) => (
+        <div className="text-center text-sm truncate">{value || "-"}</div>
       ),
       width: "150px",
     },
@@ -312,7 +321,7 @@ export const CenterPortfolio = () => {
 
       <div className="mt-4 h-[calc(100vh-240px)]">
         <MuiTable
-          rowKey="centerServiceSelectedId"
+          rowKey="id"
           loading={isLoadingPictures}
           columns={columns}
           data={portfolios}

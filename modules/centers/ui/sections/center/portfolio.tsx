@@ -67,13 +67,13 @@ export default function Portfolio({ centerId }: { centerId: number }) {
   return (
     <>
       {/* Portfolio Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="w-[90%] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {visiblePortfolios.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setSelectedPortfolio(item)}
-            className="group text-right bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300"
+            className="group w-[400px] text-right bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300"
           >
             <div className="relative h-64 overflow-hidden">
               <img
@@ -93,7 +93,7 @@ export default function Portfolio({ centerId }: { centerId: number }) {
               <h3 className="font-bold text-slate-800">{item.title}</h3>
 
               <p className="text-sm text-slate-500 mt-2">
-                {item.centerDepartmentSelectedName}
+                بخش {item.centerDepartmentSelectedName}
               </p>
             </div>
           </button>

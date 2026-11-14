@@ -66,7 +66,7 @@ const CenterPage = async ({ params, searchParams }: CenterPageProps) => {
   const { doctorId } = await searchParams;
 
   const data = await getCenterById(+centerId);
-  console.log("Center data for ID", centerId, ":", data);
+  // console.log("Center data for ID", centerId, ":", data);
 
   if (!data)
     return (
