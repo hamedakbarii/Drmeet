@@ -8,30 +8,22 @@ import {
 } from "./service";
 import { useEffect, useState } from "react";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
-import { Checkbox, Button } from "@mui/material";
+import { Checkbox } from "@mui/material";
 import { Plus, Trash2, ChevronDown, ChevronUp } from "lucide-react";
+import { IFormData, IProps } from "./types";
 
-interface IWorkingHour {
-  centerId: number;
-  dayOfWeek: number;
-  title: string;
-  startTime: string;
-  endTime: string;
-  isClosed: boolean;
-  description: string;
-}
-
-interface IFormData {
-  workingHours: IWorkingHour[];
-}
-
-interface IProps {
-  centerId: number;
-  onClose: () => void;
-}
+const DAYS_OF_WEEK = [
+  { value: 0, label: "شنبه" },
+  { value: 1, label: "یکشنبه" },
+  { value: 2, label: "دوشنبه" },
+  { value: 3, label: "سه‌شنبه" },
+  { value: 4, label: "چهارشنبه" },
+  { value: 5, label: "پنجشنبه" },
+  { value: 6, label: "جمعه" },
+];
 
 const WorkingHour = ({ centerId, onClose }: IProps) => {
-  const { handleSubmit, control, setValue, watch } = useForm<IFormData>({
+  const { handleSubmit, control, setValue } = useForm<IFormData>({
     defaultValues: {
       workingHours: [],
     },
@@ -42,32 +34,75 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
     name: "workingHours",
   });
 
-  //   -- states --
   const [loading, setLoading] = useState(false);
   const [expandedDays, setExpandedDays] = useState<number[]>([]);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isUnset, setIsUnset] = useState(false); // چک‌باکس کلی تنظیم نشده
+  const [isUnset, setIsUnset] = useState(false);
 
-  const DAYS_OF_WEEK = [
-    { value: 0, label: "شنبه" },
-    { value: 1, label: "یکشنبه" },
-    { value: 2, label: "دوشنبه" },
-    { value: 3, label: "سه‌شنبه" },
-    { value: 4, label: "چهارشنبه" },
-    { value: 5, label: "پنجشنبه" },
-    { value: 6, label: "جمعه" },
-  ];
+  // --- توابع کمکی برای نرمال‌سازی داده‌های دریافتی از سرور ---
 
+  // تبدیل نام روز به عدد
+  const getDayValueFromName = (dayName: string): number => {
+    const dayMap: Record<string, number> = {
+      شنبه: 0,
+      یکشنبه: 1,
+      دوشنبه: 2,
+      سه‌شنبه: 3,
+      چهارشنبه: 4,
+      پنجشنبه: 5,
+      جمعه: 6,
+    };
+    return dayMap[dayName] ?? 0;
+  };
+
+  // تبدیل زمان 12 ساعته (AM/PM) به 24 ساعته (HH:mm)
+  const convertTo24Hour = (time12h: string) => {
+    if (!time12h) return "09:00";
+    if (!time12h.includes("AM") && !time12h.includes("PM")) {
+      return time12h.substring(0, 5);
+    }
+
+    const [time, modifier] = time12h.split(" ");
+    let [hours, minutes] = time.split(":");
+
+    let hoursNum = parseInt(hours, 10);
+    if (modifier === "PM" && hoursNum < 12) {
+      hoursNum += 12;
+    }
+    if (modifier === "AM" && hoursNum === 12) {
+      hoursNum = 0;
+    }
+
+    return `${hoursNum.toString().padStart(2, "0")}:${minutes}`;
+  };
+
+  // --- دریافت داده‌ها ---
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
         const res = await GetCenterWorkingHoursByCenter(centerId);
-        console.log("--res:", res);
 
         if (res?.data && Array.isArray(res.data) && res.data.length > 0) {
-          setValue("workingHours", res.data);
+          const formattedData = res.data.map((item: any) => ({
+            centerId: item.centerId || item.CenterId,
+            // اگر سرور نام روز فرستاده بود، به عدد تبدیل می‌کنیم
+            dayOfWeek:
+              typeof item.dayOfWeek === "string"
+                ? getDayValueFromName(item.dayOfWeek)
+                : item.dayOfWeek,
+            title: item.title || item.Title || "",
+            startTime: convertTo24Hour(item.startTime || item.StartTime),
+            endTime: convertTo24Hour(item.endTime || item.EndTime),
+            isClosed: item.isClosed ?? item.IsClosed ?? false,
+            description: item.description || item.Description || "",
+          }));
+
+          setValue("workingHours", formattedData);
           setIsUnset(false);
+
+          // باز کردن خودکار روزهایی که شیفت دارند
+          const daysWithShifts = formattedData.map((d: any) => d.dayOfWeek);
+          setExpandedDays(Array.from(new Set(daysWithShifts)) as number[]);
         } else {
           setIsUnset(true);
         }
@@ -94,8 +129,8 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
       centerId: centerId,
       dayOfWeek: dayValue,
       title: "",
-      startTime: "09:00:00.000Z",
-      endTime: "17:00:00.000Z",
+      startTime: "09:00",
+      endTime: "17:00",
       isClosed: false,
       description: "",
     });
@@ -118,41 +153,52 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
     return "09:00";
   };
 
+  // فرمت زمان برای ارسال به سرور
   const formatTimeForAPI = (time: string) => {
-    if (!time) return "09:00:00.000Z";
-    return `${time}:00.000Z`;
+    if (!time) return "09:00:00.000";
+    const shortTime = time.substring(0, 5);
+    return `${shortTime}:00.000`;
   };
 
   const onSubmit = async (data: IFormData) => {
     try {
-      setIsSubmitting(true);
-
-      // اگر تنظیم نشده بود، هیچ داده‌ای ارسال نکن
       if (isUnset) {
-        console.log("تنظیم نشده، داده‌ای ارسال نمی‌شود");
         onClose();
         return;
       }
 
-      const payload = data.workingHours.map((item) => ({
-        ...item,
-        centerId: centerId,
-        startTime: formatTimeForAPI(item.startTime),
-        endTime: formatTimeForAPI(item.endTime),
-      }));
+      // نام روزها برای ارسال به سرور (اگر سرور کلمه بخواهد)
+      const dayNames = [
+        "شنبه",
+        "یکشنبه",
+        "دوشنبه",
+        "سه‌شنبه",
+        "چهارشنبه",
+        "پنجشنبه",
+        "جمعه",
+      ];
 
-      console.log("Payload:", payload);
+      for (const item of data.workingHours) {
+        // ساختاردهی دقیقاً مطابق Swagger (PascalCase)
+        const payload: any = {
+          CenterId: centerId,
+          // اگر سرور برای POST هم کلمه (مثل "شنبه") می‌خواهد، خط زیر را از کامنت خارج کنید:
+          // DayOfWeek: dayNames[item.dayOfWeek],
+          DayOfWeek: item.dayOfWeek, // اگر سرور عدد می‌خواهد، این خط فعال باشد
+          Title: item.title,
+          StartTime: formatTimeForAPI(item.startTime),
+          EndTime: formatTimeForAPI(item.endTime),
+          IsClosed: item.isClosed,
+          Description: item.description,
+        };
 
-      if (payload.length > 0) {
-        // const response = await AddCenterWorkingHours(payload);
-        // console.log("Response:", response);
+        console.log("Sending Payload:", payload);
+        await AddCenterWorkingHours(payload);
       }
 
       onClose();
     } catch (error) {
       console.error("Error submitting:", error);
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -169,7 +215,7 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-gray-50">
+    <div className="w-full h-full flex flex-col bg-gray-50 relative">
       <div className="bg-white p-4 border-b border-gray-200">
         <div className="flex items-center gap-3">
           <Checkbox
@@ -198,7 +244,7 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
 
       <form
         onSubmit={handleSubmit(onSubmit, onerror)}
-        className="flex-1 overflow-y-auto p-4"
+        className="flex-1 overflow-y-auto p-4 pb-24"
       >
         {loading ? (
           <div className="flex justify-center items-center h-64">
@@ -215,7 +261,7 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
             </div>
           </div>
         ) : (
-          <div className="space-y-3 h-[300px] overflow-auto">
+          <div className="space-y-3">
             {DAYS_OF_WEEK.map((day) => {
               const dayHours = getWorkingHoursForDay(day.value);
               const isExpanded = expandedDays.includes(day.value);
@@ -332,9 +378,7 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
                                         type="time"
                                         value={formatTimeForInput(field.value)}
                                         onChange={(e) => {
-                                          field.onChange(
-                                            formatTimeForAPI(e.target.value),
-                                          );
+                                          field.onChange(e.target.value);
                                         }}
                                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
                                       />
@@ -355,9 +399,7 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
                                         type="time"
                                         value={formatTimeForInput(field.value)}
                                         onChange={(e) => {
-                                          field.onChange(
-                                            formatTimeForAPI(e.target.value),
-                                          );
+                                          field.onChange(e.target.value);
                                         }}
                                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
                                       />
@@ -372,8 +414,10 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
                                     render={({ field }) => (
                                       <label className="flex items-center gap-2 cursor-pointer">
                                         <Checkbox
-                                          {...field}
                                           checked={field.value}
+                                          onChange={(e) =>
+                                            field.onChange(e.target.checked)
+                                          }
                                           size="small"
                                         />
                                         <span className="text-sm text-gray-700">
@@ -406,7 +450,7 @@ const WorkingHour = ({ centerId, onClose }: IProps) => {
         )}
       </form>
 
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2">
+      <div className="sticky bottom-0 left-0 right-0 bg-white p-3 border-t border-gray-200 mt-auto flex justify-center z-10">
         <SubmitButtons
           onCancel={onClose}
           onSubmit={handleSubmit(onSubmit, onerror)}

@@ -15,6 +15,8 @@ import { UserSettings } from "./settings";
 
 import { ICONS } from "@/constants/icons";
 import { useRouter } from "next/navigation";
+import { ButtonUI } from "@/common/ui/buttonUI";
+import Link from "next/link";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
@@ -65,17 +67,26 @@ export const DashboardHeader = () => {
   // console.log("userInfo", userInfo);
   // console.log("--workPlace:", workPlace?.userType);
 
+  const centerId = userInfo?.user?.centersInfo?.[0]?.id;
+
   return (
     <div className="dashboard-header flex flex-1 items-center justify-between border-b-2 border-b-gray-200 px-10 py-4 bg-white rounded-sm">
-      <div className="space-y-1 hidden lg:block">
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-700">{fullName}</span>
-          <span className="text-gray-400 text-xs lg:text-sm">خوش آمدی</span>
+      <div className="flex items-center gap-2">
+        <div className="space-y-1 hidden lg:block">
+          <div className="flex items-center gap-2">
+            <span className="font-semibold text-slate-700">{fullName}</span>
+            <span className="text-gray-400 text-xs lg:text-sm">خوش آمدی</span>
+          </div>
         </div>
-      </div>
+        <div className="lg:hidden">
+          <NavbarMobile />
+        </div>
 
-      <div className="lg:hidden">
-        <NavbarMobile />
+        {workPlace?.userType === 3 && (
+          <Link href={`/centers/${centerId}`}>
+            <ButtonUI variant="contained">برو به صفحه مرکز</ButtonUI>
+          </Link>
+        )}
       </div>
 
       <div className="relative" ref={menuRef}>

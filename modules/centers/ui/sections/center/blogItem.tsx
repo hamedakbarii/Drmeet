@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ToShamsiDate } from "@/lib/dateTimeHelper";
+// import { ToShamsiDate } from "@/lib/dateTimeHelper";
 
 import { IGetCenterBlogsResponse } from "@/common/services/models/IGetCenterBlogsResponse";
 import { ICONS } from "@/constants/icons";

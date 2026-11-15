@@ -4,12 +4,19 @@ import { getLoggedInUser } from "@/lib/getLoggedInUser";
 
 const AddCenterWorkingHours = async (params: IAddWorkingHour) => {
   try {
-    const res = await customAxios.post("/Center/AddCenterWorkingHours", {
+    const res = await customAxios.post(
+      "/Center/AddCenterWorkingHours",
       params,
-    });
+      {
+        headers: {
+          requiresAuth: true,
+        },
+      },
+    );
     return res.data;
   } catch (err) {
     console.log("err", err);
+    throw err;
   }
 };
 
