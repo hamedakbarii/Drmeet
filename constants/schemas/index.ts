@@ -604,7 +604,9 @@ const EditSliderSchema = z.object({
 });
 
 const ParsizTebReceiveTurnSchema = z.object({
-  centerDoctorShiftRangeId: z.number().min(1),
+  // The nearest-shift flow has no shift-range id (the endpoint only returns a
+  // shift id), and the API accepts this parameter as optional.
+  centerDoctorShiftRangeId: z.number().min(1).nullish(),
   centerId: z.number().min(1),
   requestTimes: z.array(z.string()).min(1),
   requestDate: z.string().min(1),

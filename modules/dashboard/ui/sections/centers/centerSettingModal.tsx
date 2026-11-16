@@ -221,29 +221,28 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
                     )}
                   />
                 </div>
-
-                <div className="mt-3 flex flex-col gap-1">
-                  <label className="text-sm font-medium text-gray-700">
-                    Secret Key
-                  </label>
-
-                  <Controller
-                    control={control}
-                    name="secretKey"
-                    render={({ field }) => (
-                      <TextFieldUI
-                        {...field}
-                        size="small"
-                        placeholder="Secret Key را وارد کنید"
-                        disabled={loading || loadingSettings}
-                        fullWidth
-                        helperText=""
-                      />
-                    )}
-                  />
-                </div>
               </>
             )}
+            <div className="mt-3 flex flex-col gap-1">
+              <label className="text-sm font-medium text-gray-700">
+                Secret Key
+              </label>
+
+              <Controller
+                control={control}
+                name="secretKey"
+                render={({ field }) => (
+                  <TextFieldUI
+                    {...field}
+                    size="small"
+                    placeholder="Secret Key را وارد کنید"
+                    disabled={loading || loadingSettings}
+                    fullWidth
+                    helperText=""
+                  />
+                )}
+              />
+            </div>
           </>
         )}
 

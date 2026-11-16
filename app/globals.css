@@ -38,6 +38,7 @@ body,
 .dashboard-content:has(> main.dashboard-fill) {
   display: flex;
   flex-direction: column;
+  height: auto;
   min-height: 100%;
 }
 

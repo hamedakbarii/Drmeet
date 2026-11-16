@@ -66,8 +66,10 @@ export const DateTimeStage = ({
       },
       (data) => {
         if (data!) {
+          console.log("test data ", data);
+
           setNearestShift(data);
-          // setValue("centerDoctorShiftRangeId", data.centerDoctorShiftRangeId);
+          setValue("centerDoctorShiftRangeId", data.centerDoctorShiftRangeId);
           setValue("requestDate", data?.date);
           setValue("requestTimes", [data?.time]);
         }
@@ -221,7 +223,7 @@ export const DateTimeStage = ({
           checked={dateTimePickKind === DateTimePickKind.Closest}
           onChange={() => {
             setValue("requestTimes", []);
-            setValue("centerDoctorShiftRangeId", 0);
+            setValue("centerDoctorShiftRangeId", null);
             setValue("requestDate", "");
             setParsizTebShifts(null);
             setSelectedDay(null);
@@ -264,7 +266,7 @@ export const DateTimeStage = ({
           checked={dateTimePickKind === DateTimePickKind.Custom}
           onChange={() => {
             setValue("requestTimes", []);
-            setValue("centerDoctorShiftRangeId", 0);
+            setValue("centerDoctorShiftRangeId", null);
             setValue("requestDate", "");
             setNearestShift(null);
             setDateTimePickKind(DateTimePickKind.Custom);

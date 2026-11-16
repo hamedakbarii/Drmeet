@@ -1,5 +1,5 @@
 export interface ICreateReserveTimeBasedOnParsizTebShiftTimesBody {
-  centerDoctorShiftRangeId: number;
+  centerDoctorShiftRangeId: number | null;
   departmentId?: number;
   doctorId: number;
   patientId: number;

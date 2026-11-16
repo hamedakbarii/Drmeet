@@ -3,4 +3,5 @@ export interface nearestShiftDate {
   time: string;
   date: string;
   reservedBefore: boolean;
+  centerDoctorShiftRangeId: number;
 }
