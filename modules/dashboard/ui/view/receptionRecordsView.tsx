@@ -3,7 +3,7 @@ import { ReceptionRecordsProvider } from "../context/receptionRecord";
 
 export const ReceptionRecordsView = () => {
   return (
-    <main className="h-5/6 space-y-1 py-2">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0">
       <ReceptionRecordsProvider>
         <ReceptionRecordsSection />
       </ReceptionRecordsProvider>

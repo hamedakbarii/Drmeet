@@ -365,6 +365,7 @@ export const ServiceItem = ({
       <ReserveTime
         disabled={!isAvailabe || loading}
         doctorId={doctorId}
+        centerId={centerId}
         color={color}
         onReserveTime={handleReserve}
         otherAppointment={

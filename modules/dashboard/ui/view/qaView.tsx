@@ -3,7 +3,7 @@ import { QASection } from "../sections/qa";
 
 export const QAView = () => {
   return (
-    <main className="h-5/6">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0">
       <QAProvider>
         <QASection />
       </QAProvider>

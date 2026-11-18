@@ -51,7 +51,7 @@ export const DateTimeStage = ({
   const { isPending: isGetNearestShiftLoading, onSubmit: getNearestShift } =
     useAbortableCall(
       async ({ signal }) => {
-        const data = await getParsizTebDoctorNearestShift(
+        const nearest = await getParsizTebDoctorNearestShift(
           {
             CenterId: centerId,
             DoctorId: doctorId,
@@ -62,17 +62,41 @@ export const DateTimeStage = ({
           },
         );
 
-        return data;
+        if (!nearest) return null;
+
+        // GetDoctorFirstShiftTimes doesn't return centerDoctorShiftRangeId,
+        // but CreateReserveTime needs it. Resolve it from the shifts of that
+        // date by matching the shift id (the same source the calendar flow uses).
+        const shifts = await getParsizTebDoctorShiftTimes(
+          {
+            CenterId: centerId,
+            DoctorId: doctorId,
+            Date: nearest.date,
+            DepartmentId: departmentId,
+          },
+          { signal },
+        );
+
+        const shiftRange =
+          shifts?.find((shift) =>
+            shift.freeTimes.some((time) => time.shiftId === nearest.shiftId),
+          ) ??
+          shifts?.[0] ??
+          null;
+
+        return { nearest, shiftRange };
       },
       (data) => {
-        if (data!) {
-          console.log("test data ", data);
+        if (!data) return;
 
-          setNearestShift(data);
-          setValue("centerDoctorShiftRangeId", data.centerDoctorShiftRangeId);
-          setValue("requestDate", data?.date);
-          setValue("requestTimes", [data?.time]);
-        }
+        const { nearest, shiftRange } = data;
+        setNearestShift(nearest);
+        setValue(
+          "centerDoctorShiftRangeId",
+          shiftRange?.centerDoctorShiftRangeId ?? null,
+        );
+        setValue("requestDate", shiftRange?.date ?? nearest.date);
+        setValue("requestTimes", [nearest.time]);
       },
       (error) => console.log("ERROR_IN_GETTING_NEAREST_SHIFT", error),
     );

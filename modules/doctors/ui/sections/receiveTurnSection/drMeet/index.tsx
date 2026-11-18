@@ -43,7 +43,7 @@ const defaultValues = {
   shiftId: 0,
   timeId: 0,
   centerId: 0,
-  service: initTariff,
+  tariff: initTariff,
   departmentId: 0,
   bankId: 0,
   date: "",

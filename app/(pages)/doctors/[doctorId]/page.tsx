@@ -14,12 +14,13 @@ interface DoctorPageProps {
 }
 
 export async function generateMetadata(
-  { params }: DoctorPageProps,
+  { params, searchParams }: DoctorPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata | ResolvedMetadata> {
   const { doctorId } = await params;
+  const { centerId } = await searchParams;
 
-  const data = await getDoctorById(+doctorId);
+  const data = await getDoctorById(+doctorId, centerId ? +centerId : undefined);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
@@ -59,7 +60,7 @@ const DoctorPage = async ({ params, searchParams }: DoctorPageProps) => {
   const { doctorId } = await params;
   const { centerId } = await searchParams;
 
-  const data = await getDoctorById(+doctorId);
+  const data = await getDoctorById(+doctorId, centerId ? +centerId : undefined);
 
   if (!data)
     return (

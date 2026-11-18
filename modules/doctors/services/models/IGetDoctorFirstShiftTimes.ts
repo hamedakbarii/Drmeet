@@ -1,7 +1,6 @@
 export interface nearestShiftDate {
-  shiftId: number;
+  shiftId: string;
   time: string;
   date: string;
   reservedBefore: boolean;
-  centerDoctorShiftRangeId: number;
 }

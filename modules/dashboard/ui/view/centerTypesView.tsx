@@ -3,7 +3,7 @@ import { CenterTypesSection } from "../sections/centerType";
 
 export const CenterTypesView = () => {
   return (
-    <main className="h-5/6">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0">
       <CenterTypesProvider>
         <CenterTypesSection />
       </CenterTypesProvider>

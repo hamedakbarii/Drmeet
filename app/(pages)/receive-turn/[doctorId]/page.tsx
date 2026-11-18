@@ -8,15 +8,19 @@ interface ReceiveTurnPageProps {
   params: Promise<{
     doctorId: string;
   }>;
+  searchParams: Promise<{
+    centerId?: string;
+  }>;
 }
 
 export async function generateMetadata(
-  { params }: ReceiveTurnPageProps,
+  { params, searchParams }: ReceiveTurnPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata | ResolvedMetadata> {
   const { doctorId } = await params;
+  const { centerId } = await searchParams;
 
-  const data = await getDoctorById(+doctorId);
+  const data = await getDoctorById(+doctorId, centerId ? +centerId : undefined);
 
   const previousImages = (await parent).openGraph?.images || [];
   const appName = (await parent).applicationName;
@@ -52,10 +56,11 @@ export async function generateMetadata(
   };
 }
 
-const ReceiveTurnPage = async ({ params }: ReceiveTurnPageProps) => {
+const ReceiveTurnPage = async ({ params, searchParams }: ReceiveTurnPageProps) => {
   const { doctorId } = await params;
+  const { centerId } = await searchParams;
 
-  const data = await getDoctorById(+doctorId);
+  const data = await getDoctorById(+doctorId, centerId ? +centerId : undefined);
 
   if (!data) return null;
 

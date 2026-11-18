@@ -35,7 +35,7 @@ export function ReserveTime({ doctor, doctorId }: ReserveTimeProps) {
 
   useEffect(() => {
     (async () => {
-      const res = await getDoctorById(+doctorId);
+      const res = await getDoctorById(+doctorId, doctor.centers[0]?.id);
       setData(res!);
     })();
   }, []);

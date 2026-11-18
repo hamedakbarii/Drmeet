@@ -45,7 +45,7 @@ const defaultValues = {
   centerId: 0,
   requestTimes: [],
   requestDate: "",
-  service: initTariff,
+  tariff: initTariff,
   bankId: 0,
   comment: "",
 };
@@ -127,7 +127,9 @@ export const ParsizTebReceiveTurn = ({
           centerId: values.centerId,
           doctorId,
           patientId: userInfo.user.personalInfo.customId,
-          centerDoctorShiftRangeId: values.centerDoctorShiftRangeId ?? null,
+          ...(values.centerDoctorShiftRangeId != null
+            ? { centerDoctorShiftRangeId: values.centerDoctorShiftRangeId }
+            : {}),
           requestDate: values.requestDate!,
           requestTimes: values.requestTimes!,
           doctorServiceType: values.tariff.doctorServiceType,

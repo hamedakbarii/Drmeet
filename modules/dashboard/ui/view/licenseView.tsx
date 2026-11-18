@@ -3,7 +3,7 @@ import { LicenseSection } from "../sections/license";
 
 export const LicenseView = () => {
   return (
-    <main className="h-5/6">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0">
       <LicenseProvider>
         <LicenseSection />
       </LicenseProvider>

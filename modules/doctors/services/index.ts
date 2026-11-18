@@ -83,11 +83,24 @@ const getDoctorsSelectList = async (
   }
 };
 
-const getDoctorById = async (id: number, config?: AxiosRequestConfig<any>) => {
+const getDoctorById = async (
+  id: number,
+  centerId?: number,
+  config?: AxiosRequestConfig<any>,
+) => {
   try {
     const res = await customAxios.get<IResBase<IGetDoctorByIdResponse>>(
       `doctor/${id}/Profile`,
-      config,
+      {
+        ...config,
+        params: {
+          ...config?.params,
+          // The API requires centerId. 0 means "any center": it still returns
+          // the doctor with all of their centers, so direct links without a
+          // centerId query param keep working.
+          centerId: centerId ?? 0,
+        },
+      },
     );
     if (!res || !res.data) return;
 

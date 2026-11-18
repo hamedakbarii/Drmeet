@@ -3,7 +3,7 @@ import { ProvincesSection } from "../sections/provinces";
 
 export const ProvincesView = () => {
   return (
-    <main className="h-5/6">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0">
       <ProvincesProvider>
         <ProvincesSection />
       </ProvincesProvider>

@@ -2,7 +2,7 @@ import { ShiftsSection } from "../sections/shifts";
 
 export const ShiftsView = async () => {
   return (
-    <main className="flex items-center justify-center h-11/12 space-y-5">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0">
       <ShiftsSection />
     </main>
   );

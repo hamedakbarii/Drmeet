@@ -46,6 +46,23 @@ body,
   flex: none;
 }
 
+/* Table pages: stretch the section and let its last child (the table area)
+   take the remaining height, while actions/filters keep their natural size. */
+.dashboard-content:has(> main.dashboard-fill) main > section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dashboard-content:has(> main.dashboard-fill) main > section > :first-child {
+  flex: none;
+}
+
+.dashboard-content:has(> main.dashboard-fill) main > section > :last-child {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
 .leaflet-bottom {
   display: none !important;
 }

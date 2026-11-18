@@ -10,6 +10,7 @@ import { ButtonUI } from "@/common/ui/buttonUI";
 interface ReserveTimeProps {
   disabled: boolean;
   doctorId: number;
+  centerId?: number;
   color?: "primary" | "secondary" | "success" | "error" | "warning";
   otherAppointment?: boolean;
   reserveAppoitmentLabel?: string;
@@ -19,6 +20,7 @@ interface ReserveTimeProps {
 export const ReserveTime = ({
   disabled,
   doctorId,
+  centerId,
   color = "success",
   otherAppointment,
   reserveAppoitmentLabel = "دریافت نوبت",
@@ -48,7 +50,7 @@ export const ReserveTime = ({
 
       {otherAppointment && (
         <Link
-          href={`/receive-turn/${doctorId}`}
+          href={`/receive-turn/${doctorId}${centerId ? `?centerId=${centerId}` : ""}`}
           className="text-sm hover:text-sky-600 hover:underline"
         >
           نوبت‌های دیگر

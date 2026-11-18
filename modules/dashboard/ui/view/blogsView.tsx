@@ -3,7 +3,7 @@ import { BlogsSection } from "../sections/blogs";
 
 export const BlogsView = () => {
   return (
-    <main className="flex items-center justify-center h-5/6 space-y-5">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0">
       <BlogsProvider>
         <BlogsSection />
       </BlogsProvider>

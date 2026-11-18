@@ -87,7 +87,7 @@ export const GeneralInfoForm = ({
     async (values: z.infer<typeof CenterGeneralInfoSchema>, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
       if (!hasAccess) {
         console.error(message);
@@ -114,7 +114,7 @@ export const GeneralInfoForm = ({
 
         dateOfEstablishment = moment(
           `${year}/${month}/${day}`,
-          "jYYYY/jM/jD"
+          "jYYYY/jM/jD",
         ).format("YYYY-MM-DD");
       }
 
@@ -137,7 +137,7 @@ export const GeneralInfoForm = ({
             ? values.adminDisplayName
             : undefined,
         },
-        { signal }
+        { signal },
       );
       if (!res) return null;
 
@@ -160,7 +160,7 @@ export const GeneralInfoForm = ({
     (error) => {
       console.log("ERROR_IN_SUBMITTING_CENTER_GENERAL_INFO_UPDATE", error);
     },
-    (isPending) => setIsLoading(isPending)
+    (isPending) => setIsLoading(isPending),
   );
 
   useEffect(() => {
@@ -335,7 +335,7 @@ export const GeneralInfoForm = ({
           />
         </div>
       </div>
-      <div className="sticky bottom-0 mt-4 py-2 lg:absolute lg:bottom-5 lg:right-1/2 lg:translate-1/2 flex justify-center items-center gap-2">
+      <div className="sticky bottom-0 mt-4 py-2 lg:absolute lg:bottom-0 lg:right-1/2 lg:translate-1/2 flex justify-center items-center gap-2">
         <ButtonUI
           loading={isLoading}
           type="submit"
