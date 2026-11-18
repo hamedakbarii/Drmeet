@@ -73,7 +73,7 @@ export const ConfirmationStage = ({
     // setBankOptions((prev) =>
     //   params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
     // );
-    setValue("bankId", newOptions[0].value);
+    if (newOptions.length > 0) setValue("bankId", newOptions[0].value);
 
     return data;
   };

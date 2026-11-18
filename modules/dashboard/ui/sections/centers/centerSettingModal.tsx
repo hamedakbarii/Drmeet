@@ -1,7 +1,10 @@
+"use client";
+
 import { DialogUI } from "@/common/ui/dialogUI";
 import { SubmitButtons } from "@/common/ui/submitButtons";
 import { TextFieldUI } from "@/common/ui/textFieldUI";
 import { customAxios, IResBase } from "@/config/interceptor";
+
 import {
   Checkbox,
   FormControlLabel,
@@ -10,10 +13,13 @@ import {
   Radio,
   RadioGroup,
 } from "@mui/material";
+
 import { Controller, useForm } from "react-hook-form";
 import { useState, useEffect } from "react";
+
 import { getLoggedInUser } from "@/lib/getLoggedInUser";
 import toast from "react-hot-toast";
+
 import { AppointmentType } from "@/constants/enums";
 import { getCenterSettings } from "@/modules/dashboard/services";
 
@@ -46,6 +52,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
   const appointmentType = watch("appointmentType");
   const isCloudValue = watch("isCloud");
 
+  // ثبت تنظیمات
   const onSubmit = async (data: IFormInputs) => {
     try {
       setLoading(true);
@@ -66,11 +73,18 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
       if (data.appointmentType === AppointmentType.ParsizTeb) {
         payload.isCloud = data.isCloud;
 
+        // ارسال SecretKey در هر دو حالت ابری و غیرابری
+        payload.secretKey = data.secretKey?.trim() ?? "";
+
+        // IP فقط در حالت غیرابری ارسال می‌شود
         if (!data.isCloud) {
-          payload.ipAddress = data.ipAddress.trim();
-          payload.secretKey = data.secretKey.trim();
+          payload.ipAddress = data.ipAddress?.trim() ?? "";
         }
       }
+
+      // بررسی اطلاعات فرم
+      console.log("Form Data:", data);
+      console.log("Request Payload:", payload);
 
       const res = await customAxios.post<IResBase<any>>(
         "Center/Update/UpdateSetting",
@@ -83,6 +97,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
       );
 
       toast.success(res.data.message || "تنظیمات با موفقیت ذخیره شد");
+
       onClose();
     } catch (err: any) {
       console.error("Error updating center settings:", err);
@@ -93,6 +108,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
     }
   };
 
+  // دریافت تنظیمات مرکز
   useEffect(() => {
     const loadCenterSettings = async () => {
       try {
@@ -106,13 +122,18 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
           reset({
             appointmentType:
               centerSettings.appointmentType ?? AppointmentType.DrMeet,
+
             isCloud: centerSettings.isCloud ?? false,
+
             ipAddress: centerSettings.ipAddress ?? "",
+
+            // دریافت SecretKey در صورت وجود
             secretKey: centerSettings.secretKey ?? "",
           });
         }
       } catch (error) {
         console.error("Error loading center settings:", error);
+
         toast.error("خطا در دریافت تنظیمات مرکز");
       } finally {
         setLoadingSettings(false);
@@ -133,9 +154,12 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
       fullWidth
     >
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, (errors) => {
+          console.log("Validation Errors:", errors);
+        })}
         className="w-full flex flex-col p-2 relative min-h-[350px]"
       >
+        {/* نوع نوبت دهی */}
         <Controller
           control={control}
           name="appointmentType"
@@ -176,8 +200,10 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
           )}
         />
 
+        {/* تنظیمات پارسیزطب */}
         {appointmentType === AppointmentType.ParsizTeb && (
           <>
+            {/* وضعیت ابری */}
             <FormGroup>
               <Controller
                 control={control}
@@ -199,30 +225,33 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
               />
             </FormGroup>
 
+            {/* آدرس IP */}
             {!isCloudValue && (
-              <>
-                <div className="flex flex-col gap-1">
-                  <label className="text-sm font-medium text-gray-700">
-                    آدرس IP
-                  </label>
+              <div className="flex flex-col gap-1">
+                <label className="text-sm font-medium text-gray-700">
+                  آدرس IP
+                </label>
 
-                  <Controller
-                    control={control}
-                    name="ipAddress"
-                    render={({ field }) => (
-                      <TextFieldUI
-                        {...field}
-                        size="small"
-                        placeholder="مثال: 192.168.1.1"
-                        disabled={loading || loadingSettings}
-                        fullWidth
-                        helperText=""
-                      />
-                    )}
-                  />
-                </div>
-              </>
+                <Controller
+                  control={control}
+                  name="ipAddress"
+                  render={({ field }) => (
+                    <TextFieldUI
+                      {...field}
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      size="small"
+                      placeholder="مثال: 192.168.1.1"
+                      disabled={loading || loadingSettings}
+                      fullWidth
+                      helperText=""
+                    />
+                  )}
+                />
+              </div>
             )}
+
+            {/* Secret Key */}
             <div className="mt-3 flex flex-col gap-1">
               <label className="text-sm font-medium text-gray-700">
                 Secret Key
@@ -233,7 +262,11 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
                 name="secretKey"
                 render={({ field }) => (
                   <TextFieldUI
-                    {...field}
+                    name={field.name}
+                    value={field.value ?? ""}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    inputRef={field.ref}
                     size="small"
                     placeholder="Secret Key را وارد کنید"
                     disabled={loading || loadingSettings}
@@ -246,6 +279,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
           </>
         )}
 
+        {/* دکمه ها */}
         <div className="flex justify-center items-center gap-3 mt-auto pt-6">
           <SubmitButtons
             onCancel={onClose}
@@ -253,6 +287,7 @@ const CenterSettingModal = ({ centerId, onClose, selectedCenter }: IProps) => {
           />
         </div>
 
+        {/* لودینگ */}
         {(loading || loadingSettings) && (
           <div className="absolute inset-0 bg-white/50 flex items-center justify-center rounded-lg">
             <CircularProgress size={40} />

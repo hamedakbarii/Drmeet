@@ -144,29 +144,19 @@ export const ParsizTebReceiveTurn = ({
       if (!res) return null;
       // console.log("loading", isLoading);
 
-      return { response: res.data, payAble: values.tariff.payAble };
+      return { response: res.data };
     },
     async (result) => {
       if (!result) return;
 
-      const { response, payAble } = result;
+      const { response } = result;
 
       // console.log("--response:", response);
 
       if (!response) return;
 
       onComplete();
-
-      await confirm({
-        description: ` برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
-          "fa-IR",
-        )} ريال به درگاه پرداخت هدایت میشوید. ادامه می دهید؟`,
-        submitLabel: "بله",
-        cancelLabel: "خیر",
-        canRollBack: true,
-      })
-        .then(() => router.replace(response[0]))
-        .catch(() => router.replace(callBackUrl));
+      router.replace(response[0] || callBackUrl);
     },
     (error) =>
       console.log(
@@ -179,10 +169,27 @@ export const ParsizTebReceiveTurn = ({
     form.setValue("centerId", preservedCenterId);
   }, [preservedCenterId]);
 
+  const submitWithConfirmation = form.handleSubmit(async (values) => {
+    try {
+      await confirm({
+        description: ` برای ثبت نهائی رزرو مبلغ ${values.tariff.payAble.toLocaleString(
+          "fa-IR",
+        )} ريال به درگاه پرداخت هدایت میشوید. ادامه می دهید؟`,
+        submitLabel: "بله",
+        cancelLabel: "خیر",
+        canRollBack: true,
+      });
+    } catch {
+      return;
+    }
+
+    await onSubmit(values);
+  });
+
   return (
     <>
       <FormProvider {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="h-full">
+        <form onSubmit={submitWithConfirmation} className="h-full">
           {renderStep()}
         </form>
       </FormProvider>

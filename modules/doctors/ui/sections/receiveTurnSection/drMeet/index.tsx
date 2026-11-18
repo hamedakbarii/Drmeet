@@ -140,29 +140,17 @@ export const DrMeetReceiveTurn = ({
       if (!res) return;
 
       setIsLoading(false);
-      return { response: res.data, payAble: values.tariff.payAble };
+      return { response: res.data };
     },
     async (result) => {
       if (!result) return;
 
-      const { response, payAble } = result;
+      const { response } = result;
 
       if (!response) return;
 
-      const { returnUrl } = response;
-
       onComplete();
-
-      await confirm({
-        description: `برای ثبت نهائی رزرو مبلغ ${payAble.toLocaleString(
-          "fa-IR",
-        )} باید پرداخت شود. ادامه میدهید؟`,
-        submitLabel: "بله",
-        cancelLabel: "خیر",
-        canRollBack: true,
-      })
-        .then(() => router.replace(returnUrl))
-        .catch(() => router.replace(callBackUrl));
+      router.replace(response.returnUrl || callBackUrl);
     },
     (error) =>
       console.log(
@@ -175,9 +163,26 @@ export const DrMeetReceiveTurn = ({
     form.setValue("centerId", preservedCenterId);
   }, [preservedCenterId]);
 
+  const submitWithConfirmation = form.handleSubmit(async (values) => {
+    try {
+      await confirm({
+        description: `برای ثبت نهائی رزرو مبلغ ${values.tariff.payAble.toLocaleString(
+          "fa-IR",
+        )} باید پرداخت شود. ادامه میدهید؟`,
+        submitLabel: "بله",
+        cancelLabel: "خیر",
+        canRollBack: true,
+      });
+    } catch {
+      return;
+    }
+
+    await onSubmit(values);
+  });
+
   return (
     <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="h-full">
+      <form onSubmit={submitWithConfirmation} className="h-full">
         {renderStep()}
       </form>
     </FormProvider>

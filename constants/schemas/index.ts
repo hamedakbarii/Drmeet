@@ -638,7 +638,8 @@ const DrMeetReceiveTurnSchema = z.object({
     id: z.number().min(1),
     name: z.string().min(1),
     price: z.number().min(1),
-    payAble: z.number().min(1),
+    // Some services are fully covered, so payAble can legitimately be 0.
+    payAble: z.number().min(0),
   }),
   bankId: z
     .number({
