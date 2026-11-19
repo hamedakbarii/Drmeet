@@ -25,7 +25,7 @@ export const Filter = () => {
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
-  // اضافه کردن هوک برای تنظیم مرکز پیش‌فرض
+  
   useEffect(() => {
     const setDefaultCenter = async () => {
       if (!userInfo || centerId !== null) {
@@ -39,7 +39,7 @@ export const Filter = () => {
             Q: "",
             PatientId: userInfo.user.personalInfo.customId,
             PageNumber: 1,
-            PageSize: 1, // فقط اولین مرکز رو بگیر
+            PageSize: 1, 
           },
           { signal: new AbortController().signal },
         );
@@ -48,7 +48,6 @@ export const Filter = () => {
           const firstCenter = data.list[0];
           setCenterId(firstCenter.id);
           
-          // آپشن‌ها رو هم تنظیم کن
           setCenterOptions([{
             label: firstCenter.name,
             value: firstCenter.id,

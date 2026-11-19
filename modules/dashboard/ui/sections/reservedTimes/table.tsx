@@ -30,7 +30,7 @@ export const Table = () => {
   const router = useRouter();
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
-    states: { isLoading, reservedTimes, pageNumber },
+    states: { isLoading, reservedTimes, pageNumber, center },
     actions: { setPageNumber },
     handlers: { getReservedTimes },
   } = useReservedTimesCtx();
@@ -93,8 +93,11 @@ export const Table = () => {
   };
 
   useEffect(() => {
+    if (center === null) {
+      return;
+    }
     getReservedTimes();
-  }, [pageNumber]);
+  }, [pageNumber, center]);
 
   const columns: IColumn<ItemType>[] = [
     {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { getCenterSelectList } from "@/common/services";
 
@@ -25,6 +25,9 @@ export const Filter = () => {
   const [centerOptions, setCenterOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
+
+  // انتخاب خودکار اولین مرکز فقط در بارگذاری اولیه
+  const hasSelectedDefaultCenter = useRef(false);
 
   const loadCenterOptions = async (
     params: ISelectListParams,
@@ -51,6 +54,16 @@ export const Filter = () => {
     setCenterOptions((prev) =>
       params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
     );
+
+    // به صورت پیش فرض اولین مرکز انتخاب شود تا جدول بر اساس آن جستجو کند
+    if (
+      params.PageNumber === 1 &&
+      !hasSelectedDefaultCenter.current &&
+      newOptions.length > 0
+    ) {
+      hasSelectedDefaultCenter.current = true;
+      setCenter(newOptions[0]);
+    }
 
     return data;
   };

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -76,13 +75,13 @@ export default function CenterWelcome() {
       icon: "👨‍⚕️",
       description: `از ${data?.numberOfCenterDoctors ?? 0} پزشک مرکز`,
     },
-    {
-      label: "پزشکان مرکز",
-      value: data?.numberOfCenterDoctors,
-      color: "text-cyan-600",
-      bg: "bg-cyan-50",
-      icon: "🩺",
-    },
+    // {
+    //   label: "پزشکان مرکز",
+    //   value: data?.numberOfCenterDoctors,
+    //   color: "text-cyan-600",
+    //   bg: "bg-cyan-50",
+    //   icon: "🩺",
+    // },
     {
       label: "مقالات ثبت‌شده",
       value: data?.numberOfRegisteredArticles,
@@ -144,7 +143,6 @@ export default function CenterWelcome() {
   return (
     <div className="min-h-screen p-6 bg-gray-50" dir="rtl">
       <div className="max-w-8xl mx-auto">
-
         {/* Header */}
         <div className="mb-8">
           <div className="bg-gradient-to-l from-sky-700 to-sky-800 rounded-2xl shadow-lg p-6 text-white">
@@ -162,9 +160,7 @@ export default function CenterWelcome() {
 
               <div className="bg-white/20 backdrop-blur rounded-xl p-4 text-center">
                 <div className="text-3xl font-bold">
-                  {loading
-                    ? "..."
-                    : data?.numberOfActiveDoctors ?? "-"}
+                  {loading ? "..." : (data?.numberOfActiveDoctors ?? "-")}
                 </div>
                 <div className="text-sm mt-1">پزشک فعال</div>
               </div>
@@ -180,9 +176,7 @@ export default function CenterWelcome() {
         {loading && (
           <div className="bg-white rounded-xl p-10 text-center shadow-sm">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-sky-600 mx-auto mb-4" />
-            <p className="text-gray-500">
-              در حال دریافت اطلاعات داشبورد...
-            </p>
+            <p className="text-gray-500">در حال دریافت اطلاعات داشبورد...</p>
           </div>
         )}
 
@@ -212,9 +206,7 @@ export default function CenterWelcome() {
                 >
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-gray-500 text-sm mb-3">
-                        {stat.label}
-                      </p>
+                      <p className="text-gray-500 text-sm mb-3">{stat.label}</p>
 
                       <p className={`text-3xl font-bold ${stat.color}`}>
                         {stat.value?.toLocaleString("fa-IR") ?? 0}
@@ -241,7 +233,6 @@ export default function CenterWelcome() {
         <div className="mt-8 pt-6 border-t border-gray-200 text-center text-sm text-gray-400">
           کلینیک جامع تسکین | پنل مدیریت مرکزی
         </div>
-
       </div>
     </div>
   );

@@ -18,14 +18,16 @@ import { FileExtention } from "@/constants/enums";
 
 export const Table = () => {
   const {
-    states: { isLoading, medicalFiles, pageNumber, selectedRecord },
+    states: { isLoading, medicalFiles, pageNumber, selectedRecord, center },
     actions: { setPageNumber, setSelectedRecord, setPreview },
     handlers: { getMedicalFiles },
   } = useMedicalFilesCtx();
 
   useEffect(() => {
+    if (!center) return;
+
     getMedicalFiles();
-  }, [pageNumber]);
+  }, [pageNumber, center]);
 
   const columns: IColumn<IGetPatientMedicalFilesResponse["list"][number]>[] = [
     {

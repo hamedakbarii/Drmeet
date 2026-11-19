@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { getCenters, getCenterSelectList } from "@/common/services";
 import { getDoctorsSelectList } from "@/modules/doctors/services";
@@ -32,9 +32,12 @@ export const Filter = () => {
     ICustomAutoCompleteOptions<string, number, never, string | null>[]
   >([]);
 
+  // انتخاب خودکار اولین مرکز فقط در بارگذاری اولیه
+  const hasSelectedDefaultCenter = useRef(false);
+
   const loadCenterOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     if (!userInfo) return;
 
@@ -45,7 +48,7 @@ export const Filter = () => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -55,15 +58,25 @@ export const Filter = () => {
     }));
 
     setCenterOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
+
+    // به صورت پیش فرض اولین مرکز انتخاب شود تا جدول بر اساس آن جستجو کند
+    if (
+      params.PageNumber === 1 &&
+      !hasSelectedDefaultCenter.current &&
+      newOptions.length > 0
+    ) {
+      hasSelectedDefaultCenter.current = true;
+      setCenter(newOptions[0].value);
+    }
 
     return data;
   };
 
   const loadDoctorOptions = async (
     params: ISelectListParams,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => {
     if (!userInfo) return;
 
@@ -74,7 +87,7 @@ export const Filter = () => {
         PageNumber: params.PageNumber,
         PageSize: params.PageSize,
       },
-      { signal }
+      { signal },
     );
     if (!data) return;
 
@@ -85,7 +98,7 @@ export const Filter = () => {
     }));
 
     setDoctorOptions((prev) =>
-      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions]
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
     return data;
