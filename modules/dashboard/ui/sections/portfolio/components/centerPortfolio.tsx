@@ -192,6 +192,8 @@ export const CenterPortfolio = () => {
           className="flex justify-center items-center
          text-red-500"
           onClick={() => {
+            console.log(r);
+
             deleteHandler(r.centerId, r.id);
           }}
         >

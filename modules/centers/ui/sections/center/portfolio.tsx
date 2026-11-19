@@ -14,6 +14,7 @@ interface IPortfolio {
   doctorId: number;
   doctorName: string;
   picture: string;
+  centerServiceName: string;
 }
 
 export default function Portfolio({ centerId }: { centerId: number }) {
@@ -89,12 +90,20 @@ export default function Portfolio({ centerId }: { centerId: number }) {
               </div>
             </div>
 
-            <div className="p-4">
-              <h3 className="font-bold text-slate-800">{item.title}</h3>
-
-              <p className="text-sm text-slate-500 mt-2">
-                بخش {item.centerDepartmentSelectedName}
-              </p>
+            <div className="flex justify-between items-start p-4">
+              <div>
+                <h3 className="font-bold text-slate-800">{item.title}</h3>
+                {item?.centerDepartmentSelectedName ? (
+                  <p className="text-sm text-slate-500">
+                    بخش {item.centerDepartmentSelectedName}
+                  </p>
+                ) : (
+                  "-"
+                )}
+              </div>
+              <div className="text-slate-500">
+                خدمت {item.centerServiceName}
+              </div>
             </div>
           </button>
         ))}
