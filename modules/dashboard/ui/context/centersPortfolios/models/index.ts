@@ -3,19 +3,29 @@ import { IPagination } from "@/constants/types";
 
 export interface ICenterPortfolioItem {
   id: number;
-  title: string;
-  centerId: number;
+  title?: string | null;
+  centerId?: number;
   centerName?: string | null;
-  centerDepartmentSelectedId?: number | null;
+  centerServiceName?: string | null;
+  centerDepartmentName?: string | null;
   centerDepartmentSelectedName?: string | null;
-  doctorId?: number | null;
   doctorName?: string | null;
   picture?: string | null;
-  centerServiceName?: string | null;
+}
+
+export interface ICenterPortfolioGroup {
+  centerId: number;
+  centerName?: string | null;
+  items: ICenterPortfolioItem[];
+}
+
+export interface IPortfolioWithCenter extends ICenterPortfolioItem {
+  centerId: number;
+  centerName?: string | null;
 }
 
 interface ICentersPortfoliosPayload {
-  list: ICenterPortfolioItem[];
+  list: ICenterPortfolioGroup[];
   pagination: IPagination;
 }
 

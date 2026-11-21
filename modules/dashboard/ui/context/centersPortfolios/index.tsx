@@ -14,7 +14,7 @@ import {
 import { IPagination } from "@/constants/types";
 import {
   getAllCentersPortfolios,
-  ICenterPortfolioItem,
+  ICenterPortfolioGroup,
   IGetAllCentersPortfoliosParams,
 } from "./models";
 
@@ -27,13 +27,13 @@ const defaultPagination: IPagination = {
 
 interface ICtxValue {
   states: {
-    portfolios: ICenterPortfolioItem[];
+    portfolios: ICenterPortfolioGroup[];
     pagination: IPagination;
     loading: boolean;
     error: string | null;
   };
   actions: {
-    setPortfolios: Dispatch<SetStateAction<ICenterPortfolioItem[]>>;
+    setPortfolios: Dispatch<SetStateAction<ICenterPortfolioGroup[]>>;
   };
   handlers: {
     fetchAllCentersPortfolios: (
@@ -49,7 +49,7 @@ const CentersPortfoliosProvider = ({
 }: {
   children: ReactNode;
 }) => {
-  const [portfolios, setPortfolios] = useState<ICenterPortfolioItem[]>([]);
+  const [portfolios, setPortfolios] = useState<ICenterPortfolioGroup[]>([]);
   const [pagination, setPagination] = useState<IPagination>(defaultPagination);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

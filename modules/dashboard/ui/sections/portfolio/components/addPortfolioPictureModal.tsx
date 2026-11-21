@@ -203,7 +203,7 @@ export const AddPortfolioPictureModal = ({
         await onAdd({
           centerDepartmentId: values.centerDepartmentId,
           title: values.title,
-          centerServiceSelectedId: values.centerServiceId,
+          centerServiceId: values.centerServiceId,
           doctorId: values.centerDoctorId,
           picture: pictureBase64,
           pictureExtension,

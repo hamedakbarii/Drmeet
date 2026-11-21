@@ -17,7 +17,7 @@ import { IPagiationUISkeleton, IPaginationUI } from "@/common/ui/IPaginationUI";
 import { ICONS } from "@/constants/icons";
 import { useGetAllSearchParams } from "@/hooks/useGetAllSearchParams";
 import { useCentersPortfolios } from "@/modules/dashboard/ui/context/centersPortfolios";
-import { ICenterPortfolioItem } from "@/modules/dashboard/ui/context/centersPortfolios/models";
+import { IPortfolioWithCenter } from "@/modules/dashboard/ui/context/centersPortfolios/models";
 
 import Filters from "./filters";
 
@@ -49,7 +49,7 @@ const CentersPortfoliosSection = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [resetKey, setResetKey] = useState(0);
-  const [selected, setSelected] = useState<ICenterPortfolioItem | null>(null);
+  const [selected, setSelected] = useState<IPortfolioWithCenter | null>(null);
 
   const fetchData = useCallback(() => {
     fetchAllCentersPortfolios({
@@ -103,11 +103,26 @@ const CentersPortfoliosSection = () => {
   const normalizedCenter = center.trim().toLowerCase();
   const normalizedDoctor = doctor.trim().toLowerCase();
 
+  const allPortfolios = useMemo<IPortfolioWithCenter[]>(() => {
+    return portfolios.flatMap((group) => {
+      if (Array.isArray(group.items)) {
+        return group.items.map((item) => ({
+          ...item,
+          centerId: item.centerId ?? group.centerId,
+          centerName: item.centerName ?? group.centerName,
+        }));
+      }
+
+      const flatItem = group as unknown as IPortfolioWithCenter;
+      return flatItem.id ? [flatItem] : [];
+    });
+  }, [portfolios]);
+
   const visiblePortfolios = useMemo(() => {
-    return portfolios.filter((item) => {
+    return allPortfolios.filter((item) => {
       const titleValues = [
         item.title,
-        item.centerDepartmentSelectedName,
+        item.centerDepartmentName ?? item.centerDepartmentSelectedName,
         item.centerServiceName,
       ]
         .map((value) => String(value ?? "").toLowerCase())
@@ -121,12 +136,9 @@ const CentersPortfoliosSection = () => {
         (!normalizedDoctor || doctorValue.includes(normalizedDoctor))
       );
     });
-  }, [portfolios, normalizedTitle, normalizedCenter, normalizedDoctor]);
+  }, [allPortfolios, normalizedTitle, normalizedCenter, normalizedDoctor]);
 
-  const centersCount = useMemo(
-    () => new Set(portfolios.map((item) => item.centerId).filter(Boolean)).size,
-    [portfolios],
-  );
+  const centersCount = portfolios.length;
 
   const filtersProps = {
     loading,
@@ -164,10 +176,7 @@ const CentersPortfoliosSection = () => {
 
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-semibold text-gray-600 shadow-sm">
-                {(pagination.totalCount || portfolios.length).toLocaleString(
-                  "fa-IR",
-                )}{" "}
-                نمونه کار
+                {allPortfolios.length.toLocaleString("fa-IR")} نمونه کار
               </span>
               <span className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700">
                 {centersCount.toLocaleString("fa-IR")} مرکز
@@ -242,7 +251,7 @@ const CentersPortfoliosSection = () => {
                   <div className="relative h-48 overflow-hidden bg-gray-100">
                     <img
                       src={getPictureUrl(item.picture)}
-                      alt={item.title}
+                      alt={item.title ?? "نمونه کار"}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
 
@@ -268,12 +277,17 @@ const CentersPortfoliosSection = () => {
 
                   <div className="flex flex-1 flex-col p-4">
                     <h3 className="line-clamp-1 text-base font-bold text-gray-900 transition-colors group-hover:text-blue-600">
-                      {item.title}
+                      {item.title ?? "بدون عنوان"}
                     </h3>
 
                     <div className="mt-3 space-y-1.5 text-sm text-gray-500">
-                      {item.centerDepartmentSelectedName && (
-                        <p>بخش: {item.centerDepartmentSelectedName}</p>
+                      {(item.centerDepartmentName ||
+                        item.centerDepartmentSelectedName) && (
+                        <p>
+                          بخش:{" "}
+                          {item.centerDepartmentName ??
+                            item.centerDepartmentSelectedName}
+                        </p>
                       )}
                       {item.centerServiceName && (
                         <p>خدمت: {item.centerServiceName}</p>
@@ -339,7 +353,7 @@ const CentersPortfoliosSection = () => {
             <div className="flex items-center justify-center bg-gray-950">
               <img
                 src={getPictureUrl(selected.picture)}
-                alt={selected.title}
+                alt={selected.title ?? "نمونه کار"}
                 className="max-h-[68vh] w-full object-contain"
               />
             </div>
@@ -348,7 +362,7 @@ const CentersPortfoliosSection = () => {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-bold text-gray-900">
-                    {selected.title}
+                    {selected.title ?? "بدون عنوان"}
                   </h2>
                   <div className="mt-2 flex flex-wrap gap-2 text-xs text-gray-500">
                     {selected.centerName && (
@@ -377,11 +391,13 @@ const CentersPortfoliosSection = () => {
               </div>
 
               <div className="mt-4 grid gap-2 border-t border-gray-100 pt-4 text-sm text-gray-600 sm:grid-cols-2">
-                {selected.centerDepartmentSelectedName && (
+                {(selected.centerDepartmentName ||
+                  selected.centerDepartmentSelectedName) && (
                   <p>
                     بخش:{" "}
                     <span className="font-semibold text-gray-900">
-                      {selected.centerDepartmentSelectedName}
+                      {selected.centerDepartmentName ??
+                        selected.centerDepartmentSelectedName}
                     </span>
                   </p>
                 )}

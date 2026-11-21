@@ -8,6 +8,7 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
+import { useConfirm } from "@/common/ui/confirmUI";
 import { DialogUI } from "@/common/ui/dialogUI";
 import { ICONS } from "@/constants/icons";
 import { cn } from "@/lib/cn";
@@ -18,12 +19,13 @@ import {
   DeleteCenterPortfolio,
 } from "../service";
 import AddPortfolioPictureModal from "./addPortfolioPictureModal";
-import MuiTable from "@/common/ui/table/muiTable";
+import MuiTable, { IColumn } from "@/common/ui/table/muiTable";
 import { AvailableServicesProvider } from "../../../context/availableServices";
 
 export const CenterPortfolio = () => {
   const { userInfo } = useAppLocalStorageStore((s) => s);
   const workPlace = useAppCookieStore((s) => s.workPlace);
+  const confirm = useConfirm();
 
   // States
   const [portfolios, setPortfolios] = useState<any[]>([]);
@@ -117,7 +119,20 @@ export const CenterPortfolio = () => {
     );
   };
 
-  const deleteHandler = async (centerId: number, portfolioId: number) => {
+  const deleteHandler = async (portfolioId: number, title?: string) => {
+    if (!centerId) {
+      toast.error("مرکز یافت نشد");
+      return;
+    }
+
+    try {
+      await confirm({
+        description: `آیا از حذف نمونه کار${title ? ` «${title}»` : ""} مطمئنید؟`,
+      });
+    } catch {
+      return;
+    }
+
     try {
       await DeleteCenterPortfolio(centerId, portfolioId);
 
@@ -166,9 +181,9 @@ export const CenterPortfolio = () => {
       width: "150px",
     },
     {
-      key: "serviceName",
+      key: "centerServiceName",
       title: "خدمت",
-      dataIndex: "serviceName",
+      dataIndex: "centerServiceName",
       render: (value: string) => (
         <div className="text-center text-sm truncate">{value || "-"}</div>
       ),
@@ -194,7 +209,7 @@ export const CenterPortfolio = () => {
           onClick={() => {
             console.log(r);
 
-            deleteHandler(r.centerId, r.id);
+            deleteHandler(r.id, r.title);
           }}
         >
           <TooltipUI title="حذف">
@@ -247,12 +262,15 @@ export const CenterPortfolio = () => {
 
   const { onSubmit: addPortfolio, isPending: isAdding } = useAbortableCall(
     async (values: {
+      centerServiceId: any;
       picture: string;
       pictureExtension: string;
       pictureType: number;
       title?: string;
       centerServiceSelectedId?: number | null;
       centerDepartmentId: number | null;
+      centerDoctorId: number;
+      centerId: number;
     }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
@@ -264,13 +282,13 @@ export const CenterPortfolio = () => {
         return null;
       }
 
-      const res = await AddCenterPortfolio(4285, {
-        doctorId: 4530,
+      const res = await AddCenterPortfolio(centerId, {
+        doctorId: values.centerDoctorId,
         picture: values.picture,
         pictureExtension: values.pictureExtension,
         title: values.title || "",
-        centerServiceSelectedId: values.centerServiceSelectedId ?? 0,
-        centerDepartmentId: values.centerDepartmentId ?? 0,
+        centerServiceId: values.centerServiceId,
+        centerDepartmentId: values.centerDepartmentId,
       });
 
       setIsShowAddPictureModal(false);
