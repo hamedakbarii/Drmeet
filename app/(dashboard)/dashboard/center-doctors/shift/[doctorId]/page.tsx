@@ -25,9 +25,11 @@ export const metadata: Metadata = {
   },
 };
 
-const CenterDoctorShiftPage = async ({
-  params,
-}: CenterDoctorShiftPageProps) => {
+const CenterDoctorShiftPage = async (
+  {
+    // params,
+  }: CenterDoctorShiftPageProps,
+) => {
   const userType = await getUserType();
 
   if (!userType) {

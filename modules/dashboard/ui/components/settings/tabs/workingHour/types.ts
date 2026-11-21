@@ -1,25 +1,41 @@
-interface IAddWorkingHour {
-  CenterId: number;
-  DayOfWeek: number;
-  Title: string;
-  StartTime: string;
-  EndTime: string;
-  IsClosed: boolean;
-  Description: string;
-}
-
 interface IWorkingHour {
-  centerId: number;
+  id?: number;
+  centerId?: number;
   dayOfWeek: number;
-  title: string;
   startTime: string;
   endTime: string;
   isClosed: boolean;
-  description: string;
+  isOpen24Hours: boolean;
 }
 
 interface IFormData {
   workingHours: IWorkingHour[];
+}
+
+interface IAddWorkingHourItem {
+  dayOfWeek: number;
+  startTime: string | null;
+  endTime: string | null;
+  isClosed: boolean;
+  isOpen24Hours: boolean;
+}
+
+interface IAddWorkingHour {
+  centerId: number;
+  items: IAddWorkingHourItem[];
+}
+
+interface IUpdateWorkingHourItem {
+  id: number;
+  startTime: string | null;
+  endTime: string | null;
+  isClosed: boolean;
+  isOpen24Hours: boolean;
+}
+
+interface IUpdateWorkingHour {
+  centerId: number;
+  items: IUpdateWorkingHourItem[];
 }
 
 interface IProps {
@@ -27,4 +43,12 @@ interface IProps {
   onClose: () => void;
 }
 
-export type { IAddWorkingHour, IFormData, IProps };
+export type {
+  IAddWorkingHour,
+  IAddWorkingHourItem,
+  IFormData,
+  IProps,
+  IUpdateWorkingHour,
+  IUpdateWorkingHourItem,
+  IWorkingHour,
+};

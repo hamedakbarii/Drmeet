@@ -1,40 +1,54 @@
 import { customAxios } from "@/config/interceptor";
-import { IAddWorkingHour } from "../types";
-import { getLoggedInUser } from "@/lib/getLoggedInUser";
+import { IAddWorkingHour, IUpdateWorkingHour } from "../types";
+
+const authConfig = {
+  headers: {
+    requiresAuth: true,
+  },
+};
 
 const AddCenterWorkingHours = async (params: IAddWorkingHour) => {
-  try {
-    const res = await customAxios.post(
-      "/Center/AddCenterWorkingHours",
-      params,
-      {
-        headers: {
-          requiresAuth: true,
-        },
-      },
-    );
-    return res.data;
-  } catch (err) {
-    console.log("err", err);
-    throw err;
-  }
+  const res = await customAxios.post(
+    "/Center/AddCenterWorkingHours",
+    params,
+    authConfig,
+  );
+  return res.data;
+};
+
+const UpdateCenterWorkingHours = async (params: IUpdateWorkingHour) => {
+  const res = await customAxios.put(
+    "/Center/UpdateCenterWorkingHours",
+    params,
+    authConfig,
+  );
+  return res.data;
 };
 
 const GetCenterWorkingHoursByCenter = async (centerId: number) => {
-  const token = await getLoggedInUser();
-  try {
-    const res = await customAxios.get("/Center/GetCenterWorkingHoursByCenter", {
-      params: {
-        centerId: centerId,
-      },
-      headers: {
-        Authorization: `Bearer ${token?.token}`,
-      },
-    });
-    return res.data;
-  } catch (err) {
-    console.log("err", err);
-    throw err;
-  }
+  const res = await customAxios.get("/Center/GetCenterWorkingHoursByCenter", {
+    params: {
+      centerId,
+    },
+    ...authConfig,
+  });
+  return res.data;
 };
-export { AddCenterWorkingHours, GetCenterWorkingHoursByCenter };
+
+const RemoveCenterWorkingHours = async (centerId: number, id: number) => {
+  const res = await customAxios.delete("/Center/RemoveCenterWorkingHours", {
+    params: {
+      centerId,
+      id,
+    },
+    ...authConfig,
+  });
+  return res.data;
+};
+
+export {
+  AddCenterWorkingHours,
+  GetCenterWorkingHoursByCenter,
+  RemoveCenterWorkingHours,
+  UpdateCenterWorkingHours,
+};

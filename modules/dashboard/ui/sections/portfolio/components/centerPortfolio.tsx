@@ -22,6 +22,16 @@ import AddPortfolioPictureModal from "./addPortfolioPictureModal";
 import MuiTable, { IColumn } from "@/common/ui/table/muiTable";
 import { AvailableServicesProvider } from "../../../context/availableServices";
 
+interface IAddPortfolioValues {
+  title?: string;
+  centerServiceId: number;
+  doctorId?: number | null;
+  centerDepartmentId?: number | null;
+  picture: string;
+  pictureExtension: string;
+  pictureType?: number | null;
+}
+
 export const CenterPortfolio = () => {
   const { userInfo } = useAppLocalStorageStore((s) => s);
   const workPlace = useAppCookieStore((s) => s.workPlace);
@@ -261,17 +271,7 @@ export const CenterPortfolio = () => {
     );
 
   const { onSubmit: addPortfolio, isPending: isAdding } = useAbortableCall(
-    async (values: {
-      centerServiceId: any;
-      picture: string;
-      pictureExtension: string;
-      pictureType: number;
-      title?: string;
-      centerServiceSelectedId?: number | null;
-      centerDepartmentId: number | null;
-      centerDoctorId: number;
-      centerId: number;
-    }) => {
+    async (values: IAddPortfolioValues) => {
       const { hasAccess, message } = AccessControl(
         [User.Center],
         userInfo?.userRoles,
@@ -282,13 +282,17 @@ export const CenterPortfolio = () => {
         return null;
       }
 
+      if (centerId == null) {
+        toast.error("مرکز یافت نشد");
+        return null;
+      }
+
       const res = await AddCenterPortfolio(centerId, {
-        doctorId: values.centerDoctorId,
-        picture: values.picture,
-        pictureExtension: values.pictureExtension,
         title: values.title || "",
         centerServiceId: values.centerServiceId,
-        centerDepartmentId: values.centerDepartmentId,
+        doctorId: values.doctorId ?? null,
+        picture: values.picture,
+        pictureExtension: values.pictureExtension,
       });
 
       setIsShowAddPictureModal(false);
@@ -302,14 +306,7 @@ export const CenterPortfolio = () => {
     },
   );
 
-  const handleAddPicture = (values: {
-    picture: string;
-    pictureExtension: string;
-    pictureType: number;
-    title?: string;
-    centerServiceSelectedId?: number | null;
-    centerDepartmentId: number | null;
-  }) => {
+  const handleAddPicture = (values: IAddPortfolioValues) => {
     addPortfolio(values);
   };
 

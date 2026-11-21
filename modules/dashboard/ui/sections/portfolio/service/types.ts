@@ -7,9 +7,8 @@ interface IGetAllPortfolio {
 
 interface ICreatePortfolio {
   title: string;
-  centerServiceSelectedId: number;
-  centerDepartmentId: number;
-  doctorId: number;
+  centerServiceId: number;
+  doctorId?: number | null;
   picture: string;
   pictureExtension: string;
 }

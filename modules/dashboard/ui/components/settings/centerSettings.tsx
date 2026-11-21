@@ -48,7 +48,7 @@ const Tabs = ({
 export const CenterSettings = ({ onClose }: CenterSettingsProps) => {
   const { userInfo, centerSettings } = useAppLocalStorageStore((s) => s);
 
-  console.log("userInfo", userInfo);
+  // console.log("userInfo", userInfo);
 
   const [activeTab, setActiveTab] = useState(0);
   const tabs = ["پزشک پیش فرض", "تنظیمات چیدمان", "تنظیمات ساعت کاری"];

@@ -33,6 +33,7 @@ import { useEffect, useState } from "react";
 import IcenterSetting from "@/modules/dashboard/ui/components/settings/service/types";
 import toast from "react-hot-toast";
 import Portfolio from "../sections/center/portfolio";
+import { WorkingHours } from "../sections/center/workingHours";
 import { ICONS } from "@/constants/icons";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 
@@ -574,6 +575,9 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
         </section>
       )}
+
+      {/* Working Hours */}
+      <WorkingHours centerId={centerId} />
 
       {/* Footer */}
       <footer className="relative mt-5 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
