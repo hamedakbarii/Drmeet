@@ -4,11 +4,11 @@ import CentersPortfoliosSection from "../sections/centersPortfolios";
 
 const CentersPortfoliosView = () => {
   return (
-    <main>
+    <div className="min-h-[calc(100vh-85px)] w-full">
       <CentersPortfoliosProvider>
         <CentersPortfoliosSection />
       </CentersPortfoliosProvider>
-    </main>
+    </div>
   );
 };
 

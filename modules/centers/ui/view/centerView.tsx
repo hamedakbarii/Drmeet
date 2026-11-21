@@ -16,7 +16,7 @@ import {
   Shield,
 } from "lucide-react";
 import Image from "next/image";
-import { Commnets } from "../sections/center/commnets";
+// import { Commnets } from "../sections/center/commnets";
 import { MapUI } from "@/common/ui/map";
 import { PictureTypesLabel } from "@/constants/enums";
 import { PictureGallery } from "@/common/ui/pictureGallery";
@@ -33,6 +33,8 @@ import { useEffect, useState } from "react";
 import IcenterSetting from "@/modules/dashboard/ui/components/settings/service/types";
 import toast from "react-hot-toast";
 import Portfolio from "../sections/center/portfolio";
+import { ICONS } from "@/constants/icons";
+import { TooltipUI } from "@/common/ui/tooltipUI";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -379,6 +381,12 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
             <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
               نمونه کار
             </h2>
+
+            <Link href={"/centers-portfolios"}>
+              <TooltipUI title="نمایش همه نمونه کارها">
+                <ICONS.ChevronLeft className="cursor-pointer text-gray-500" />
+              </TooltipUI>
+            </Link>
           </div>
 
           <Portfolio centerId={center.id} />

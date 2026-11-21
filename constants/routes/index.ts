@@ -24,6 +24,7 @@ class Authorization implements IAuthorization {
     "/blogs/*",
     "/centers/*",
     "/receive-turn/*",
+    "/centers-portfolios",
   ];
 
   public get authRoutes(): string[] {

@@ -58,7 +58,7 @@ const Blogs = ({ centerId }: blogsProps) => {
           مقالات
         </h2>
         <Link href={"/blogs"}>
-          <ICONS.ArrowLeft className="text-gray-500 transition-all duration-300 hover:opacity-70 cursor-pointer" />
+          <ICONS.ChevronLeft className="text-gray-500 transition-all duration-300 hover:opacity-70 cursor-pointer" />
         </Link>
       </div>
       <div className="w-full grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 place-items-center">

@@ -1,3 +1,4 @@
+import CentersPortfoliosView from "@/modules/dashboard/ui/view/centersPortfoliosView";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const CentersPortfoliosPage = () => {
-  return <div>page</div>;
+  return <CentersPortfoliosView />;
 };
 
 export default CentersPortfoliosPage;
