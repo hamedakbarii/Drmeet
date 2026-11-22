@@ -20,6 +20,7 @@ import { useCentersPortfolios } from "@/modules/dashboard/ui/context/centersPort
 import { IPortfolioWithCenter } from "@/modules/dashboard/ui/context/centersPortfolios/models";
 
 import Filters from "./filters";
+import Image from "next/image";
 
 const PAGE_SIZE = 50;
 
@@ -246,27 +247,23 @@ const CentersPortfoliosSection = () => {
                       setSelected(item);
                     }
                   }}
-                  className="group flex h-[400px] cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-100 bg-white text-right shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="group flex h-[300px] cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-100 bg-white text-right shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
+                  <div className="inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
+                    {item.centerName && (
+                      <span className="max-w-[70%] truncate rounded-full py-1 text-[11px] font-semibold text-gray-700">
+                        {item.centerName}
+                      </span>
+                    )}
+                  </div>
                   <div className="relative h-48 overflow-hidden bg-gray-100">
-                    <img
+                    <Image
                       src={getPictureUrl(item.picture)}
                       alt={item.title ?? "نمونه کار"}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1536px) 33vw, 25vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
                     />
-
-                    <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
-                      {item.centerName && (
-                        <span className="max-w-[70%] truncate rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-gray-700 shadow-sm">
-                          {item.centerName}
-                        </span>
-                      )}
-                      {item.doctorName && (
-                        <span className="max-w-[45%] truncate rounded-full bg-blue-600/90 px-3 py-1 text-[11px] font-semibold text-white shadow-sm">
-                          {item.doctorName}
-                        </span>
-                      )}
-                    </div>
 
                     <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-300 group-hover:bg-black/30">
                       <span className="rounded-full bg-white/90 p-3 opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100">
@@ -276,11 +273,14 @@ const CentersPortfoliosSection = () => {
                   </div>
 
                   <div className="flex flex-1 flex-col p-4">
-                    <h3 className="line-clamp-1 text-base font-bold text-gray-900 transition-colors group-hover:text-blue-600">
+                    {/* <h3 className="line-clamp-1 text-base font-bold text-gray-900 transition-colors group-hover:text-blue-600">
                       {item.title ?? "بدون عنوان"}
-                    </h3>
+                    </h3> */}
 
                     <div className="mt-3 space-y-1.5 text-sm text-gray-500">
+                      {item.centerServiceName && (
+                        <p>خدمت: {item.centerServiceName}</p>
+                      )}
                       {(item.centerDepartmentName ||
                         item.centerDepartmentSelectedName) && (
                         <p>
@@ -288,9 +288,6 @@ const CentersPortfoliosSection = () => {
                           {item.centerDepartmentName ??
                             item.centerDepartmentSelectedName}
                         </p>
-                      )}
-                      {item.centerServiceName && (
-                        <p>خدمت: {item.centerServiceName}</p>
                       )}
                     </div>
 

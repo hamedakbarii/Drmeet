@@ -8,11 +8,17 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "api.drmeet.ir", // دامنه پروداکشن بک‌اند
+        hostname: "api.drmeet.ir",
       },
       {
         protocol: "http",
-        hostname: "devapi.drmeet.ir", // دامنه دولوپ بک‌اند
+        hostname: "devapi.drmeet.ir",
+      },
+      {
+        protocol: "http",
+        hostname: "192.168.10.16",
+        port: "2021",
+        pathname: "/Uploads/**",
       },
     ],
   },
