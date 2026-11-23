@@ -18,18 +18,21 @@ import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDo
 interface ReceiveTurnSectionProps {
   doctor: IGetDoctorByIdResponse;
   isModal?: boolean;
+  appointmentType?: AppointmentType;
 }
 
 export const ReceiveTurnSection = ({
   doctor,
   isModal,
+  appointmentType,
 }: ReceiveTurnSectionProps) => {
   const { centerSettings } = useAppLocalStorageStore((s) => s);
-  const useParsizTebShifts = useMemo(
-    () =>
-      centerSettings?.appointmentType === AppointmentType.ParsizTeb || false,
-    [centerSettings],
-  );
+  const useParsizTebShifts = useMemo(() => {
+    if (appointmentType !== undefined)
+      return appointmentType === AppointmentType.ParsizTeb;
+
+    return centerSettings?.appointmentType === AppointmentType.ParsizTeb;
+  }, [appointmentType, centerSettings]);
   const [preservedCenterId, setPreservedCenterId] = useState(0);
   const [stage, setStage] = useState<ReceiveTurnStage>(
     ReceiveTurnStage.Center_Stage,

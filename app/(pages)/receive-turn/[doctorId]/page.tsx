@@ -1,6 +1,9 @@
 import { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
-import { getDoctorById } from "@/modules/doctors/services";
+import {
+  getAppointmentSetting,
+  getDoctorById,
+} from "@/modules/doctors/services";
 
 import { ReceiveTurnView } from "@/modules/doctors/ui/view/receiveTurnView";
 
@@ -64,7 +67,17 @@ const ReceiveTurnPage = async ({ params, searchParams }: ReceiveTurnPageProps) =
 
   if (!data) return null;
 
-  return <ReceiveTurnView doctor={data} />;
+  const selectedCenterId = centerId ? +centerId : data.centers[0]?.id;
+  const appointmentSetting = selectedCenterId
+    ? await getAppointmentSetting(selectedCenterId)
+    : null;
+
+  return (
+    <ReceiveTurnView
+      doctor={data}
+      appointmentType={appointmentSetting?.appointmentType}
+    />
+  );
 };
 
 export default ReceiveTurnPage;

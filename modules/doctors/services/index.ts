@@ -25,6 +25,7 @@ import { ICreateReserveTimeBasedOnParsizTebShiftTimesResponse } from "./models/I
 import { IGetDoctorAvaialbleShiftsParams } from "./models/IGetDoctorAvaialbleShiftsParams";
 import { IGetParsizTebDoctorAvailableShiftsParams } from "./models/IGetParsizTebDoctorAvailableShiftsParams";
 import { nearestShiftDate } from "./models/IGetDoctorFirstShiftTimes";
+import { IGetAppointmentSettingResponse } from "./models/IGetAppointmentSettingResponse";
 
 const getDoctors = async (
   params: IGetDoctorsParams,
@@ -109,6 +110,31 @@ const getDoctorById = async (
     return data;
   } catch (error) {
     console.log("ERROR_IN_FETCHING_DOCTOR_BY_ID", error);
+  }
+};
+
+// Public endpoint: returns the booking system used by a center (DrMeet / ParsizTeb).
+// Called from the server so sensitive fields in the response are never sent to the client.
+const getAppointmentSetting = async (
+  centerId: number,
+  config?: AxiosRequestConfig<any>,
+) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetAppointmentSettingResponse>>(
+      "Appointment/GetSetting",
+      {
+        ...config,
+        params: {
+          ...config?.params,
+          CenterId: centerId,
+        },
+      },
+    );
+    if (!res || !res.data) return;
+
+    return res.data.data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_APPOINTMENT_SETTING", error);
   }
 };
 
@@ -379,6 +405,7 @@ export {
   getDoctorFilters,
   getDoctorsSelectList,
   getDoctorById,
+  getAppointmentSetting,
   getDoctorAvailableAppointments,
   reserveAppointment,
   getPatienAppointment,
