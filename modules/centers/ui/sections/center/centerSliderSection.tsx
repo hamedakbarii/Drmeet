@@ -45,7 +45,7 @@ export const CenterSliderSection = ({
   }
 
   const centerSliders = sliders.map((item, index) => ({
-    id: index,
+    id: index, 
     src: `${BASE_URL}${item.imagePath}`,
     alt: item.title || `اسلاید ${index + 1}`,
   }));
@@ -66,6 +66,8 @@ export const CenterSliderSection = ({
         swipeable
         className="rounded-xl z-0"
         showDots
+        infinite
+        arrows
       >
         <Paper className="relative w-full h-80 sm:h-[400px] !shadow-none !drop-shadow-none !border-none">
           <CenterBanner name={name} picture={mainPicture} />

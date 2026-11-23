@@ -431,7 +431,14 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       {settings?.locationIsActive && (
         <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
           <div className="flex flex-col-reverse lg:flex-row items-center justify-around">
-            <img src="/images/location.png" alt="location" width={500} />
+            {/* <img src="/images/location.png" alt="location" width={500} /> */}
+            <Image
+              src="/images/location.png"
+              alt="موقعیت مکانی"
+              width={500}
+              height={400}
+              className="object-contain"
+            />
 
             <div className="w-full lg:w-[40%] ml-5">
               <div className="flex items-center gap-3 mb-8">
@@ -524,50 +531,58 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
               <div className="flex justify-center items-center gap-3">
                 <Link
-                  href={"/"}
+                  href="/"
+                  aria-label="Facebook"
                   className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
                 >
-                  <img
+                  <Image
                     src="/images/socials/facebook.png"
-                    alt="facebook"
+                    alt="Facebook"
                     width={30}
                     height={30}
+                    className="object-contain"
                   />
                 </Link>
 
                 <Link
-                  href={"/"}
+                  href="/"
+                  aria-label="Instagram"
                   className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-pink-50 border border-gray-200 hover:border-pink-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
                 >
-                  <img
+                  <Image
                     src="/images/socials/instagram.png"
-                    alt="instagram"
+                    alt="Instagram"
                     width={30}
                     height={30}
+                    className="object-contain"
                   />
                 </Link>
 
                 <Link
-                  href={"/"}
+                  href="/"
+                  aria-label="WhatsApp"
                   className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-green-50 border border-gray-200 hover:border-green-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
                 >
-                  <img
+                  <Image
                     src="/images/socials/whatsapp.png"
-                    alt="whatsapp"
+                    alt="WhatsApp"
                     width={30}
                     height={30}
+                    className="object-contain"
                   />
                 </Link>
 
                 <Link
-                  href={"/"}
+                  href="/"
+                  aria-label="Telegram"
                   className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
                 >
-                  <img
+                  <Image
                     src="/images/socials/telegram.png"
-                    alt="telegram"
+                    alt="Telegram"
                     width={30}
                     height={30}
+                    className="object-contain"
                   />
                 </Link>
               </div>
