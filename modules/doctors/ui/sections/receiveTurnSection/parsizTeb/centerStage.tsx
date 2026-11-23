@@ -159,11 +159,11 @@ export const CenterStage = ({
   }, [centerId]);
 
   return (
-    <div className="w-full flex flex-col md:flex-row justify-between items-center md:items-start lg:items-center gap-6 md:gap-4 min-h-[715px] pb-16 pt-4">
+    <div className="w-full flex flex-col items-center md:flex-row md:justify-center gap-20 min-h-[715px] pb-16 pt-4">
       {/* Doctor Info Section */}
-      <div className="w-full md:w-[35%] lg:w-[30%]">
-        <div className="flex flex-row md:flex-col items-center justify-center md:justify-start gap-4 md:gap-6 md:sticky md:top-10">
-          <div className="relative size-24 md:size-32 rounded-full overflow-hidden shrink-0">
+      <div className="w-full">
+        <div className="flex items-center justify-center">
+          <div className="relative size-16 md:size-28 rounded-full overflow-hidden shrink-0">
             <Image
               src={
                 doctor.picture
@@ -177,7 +177,7 @@ export const CenterStage = ({
             />
           </div>
 
-          <div className="space-y-3 md:space-y-4 text-right md:text-center md:w-full">
+          <div className="space-y-3 md:space-y-4 text-right md:text-center">
             <div className="!space-y-1">
               <h3 className="text-lg md:text-xl font-semibold">
                 {doctor.fullName}
@@ -207,7 +207,7 @@ export const CenterStage = ({
             <p>مراکز پزشک</p>
           </Divider>
 
-          <div className="space-y-2 h-36 overflow-y-auto p-2">
+          <div className="space-y-2 md:h-32 overflow-y-auto p-2">
             {doctor.centers.length > 0 ? (
               doctor.centers.map((c) => (
                 <button
@@ -234,7 +234,7 @@ export const CenterStage = ({
             <p>خدمت</p>
           </Divider>
 
-          <div className="space-y-2 h-44 overflow-y-auto p-2">
+          <div className="space-y-2 md:h-32 overflow-y-auto p-2">
             {services ? (
               services.length > 0 ? (
                 services.map((s) => (
