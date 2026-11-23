@@ -32,7 +32,6 @@ interface AddMedicalFileProps {
   onClose: () => void;
 }
 
-// تعریف تایپ برای فایل
 interface IFileItem {
   preview: string;
   base64: string;
@@ -53,7 +52,7 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
   } = useForm<z.infer<typeof AddMedicalFileSchema>>({
     defaultValues: {
       galleyImageType: 0,
-      files: [], // تغییر از file به files و مقدار پیش‌فرض آرایه خالی
+      files: [],
     },
     resolver: zodResolver(AddMedicalFileSchema),
   });
@@ -66,7 +65,6 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
 
-  // تماشای تغییرات فایل‌ها
   const files = watch("files");
 
   const handleClose = () => {
@@ -90,7 +88,6 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
       },
     );
 
-  // تابع حذف فایل
   const handleRemoveFile = (indexToRemove: number) => {
     const newFiles = files.filter((_, index) => index !== indexToRemove);
     setValue("files", newFiles, { shouldValidate: true });
@@ -105,7 +102,6 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
         return null;
       }
 
-      // آپلود تمام فایل‌ها به صورت همزمان
       const uploadPromises = values.files.map(async (file) => {
         const extension =
           `.${file.path.split(".").pop()?.toLocaleLowerCase()}` || ".png";
@@ -118,7 +114,6 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
 
       const results = await Promise.all(uploadPromises);
 
-      // بررسی نتایج آپلود
       const successfulUploads = results.filter((res) => res !== null);
       const failedCount = results.length - successfulUploads.length;
 
@@ -198,7 +193,6 @@ const AddMedicalFile = ({ onClose }: AddMedicalFileProps) => {
           />
         </div>
 
-        {/* نمایش لیست فایل‌های انتخاب شده */}
         {files.length > 0 && (
           <div className="space-y-2 max-h-60 overflow-y-auto">
             <p className="font-medium text-gray-700">

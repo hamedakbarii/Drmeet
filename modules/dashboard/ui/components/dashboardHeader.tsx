@@ -83,7 +83,11 @@ export const DashboardHeader = () => {
         </div>
 
         {workPlace?.userType === 3 && (
-          <Link href={`/centers/${centerId}`}>
+          <Link
+            href={`/centers/${centerId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <ButtonUI variant="contained">برو به صفحه مرکز</ButtonUI>
           </Link>
         )}

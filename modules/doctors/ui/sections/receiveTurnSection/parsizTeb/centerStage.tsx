@@ -18,7 +18,7 @@ import { ICONS } from "@/constants/icons";
 import { IGetDoctorVisitInfoResponse } from "@/modules/dashboard/services/models/IGetDoctorVisitInfoResponse";
 import { FromType, initTariff } from ".";
 import { DoctorServiceType } from "@/constants/enums";
-import { customAxios } from "@/config/interceptor";
+// import { customAxios } from "@/config/interceptor";
 
 interface CenterStageProps {
   doctor: IGetDoctorByIdResponse;
@@ -159,11 +159,11 @@ export const CenterStage = ({
   }, [centerId]);
 
   return (
-    <div className="w-full flex justify-between items-center h-[715px]">
+    <div className="w-full flex flex-col md:flex-row justify-between items-center md:items-start lg:items-center gap-6 md:gap-4 min-h-[715px] pb-16 pt-4">
       {/* Doctor Info Section */}
-      <div className="w-full">
-        <div className="flex justify-center items-start gap-2">
-          <div className="relative size-24 rounded-full overflow-hidden">
+      <div className="w-full md:w-[35%] lg:w-[30%]">
+        <div className="flex flex-row md:flex-col items-center justify-center md:justify-start gap-4 md:gap-6 md:sticky md:top-10">
+          <div className="relative size-24 md:size-32 rounded-full overflow-hidden shrink-0">
             <Image
               src={
                 doctor.picture
@@ -177,11 +177,13 @@ export const CenterStage = ({
             />
           </div>
 
-          <div className="space-y-4 text-center">
+          <div className="space-y-3 md:space-y-4 text-right md:text-center md:w-full">
             <div className="!space-y-1">
-              <h3 className="text-xl font-semibold">{doctor.fullName}</h3>
+              <h3 className="text-lg md:text-xl font-semibold">
+                {doctor.fullName}
+              </h3>
               {doctor.expertiseName && (
-                <small className="text-sm text-gray-400 block">
+                <small className="text-xs md:text-sm text-gray-400 block">
                   {doctor.expertiseName}
                 </small>
               )}
@@ -190,7 +192,7 @@ export const CenterStage = ({
               onClick={() => router.back()}
               color="error"
               endIcon={<ICONS.Undo className="size-5" />}
-              className="!text-center !text-sm !py-1.5 !px-4"
+              className="!text-center !text-xs md:!text-sm !py-1.5 !px-4 !w-full md:!w-auto"
             >
               بازگشت
             </ButtonUI>
@@ -199,8 +201,8 @@ export const CenterStage = ({
       </div>
 
       {/* select Doctor Center */}
-      <div className="w-full">
-        <div className="w-full max-w-lg space-y-5">
+      <div className="w-full md:w-[65%] lg:w-[70%]">
+        <div className="w-full max-w-lg mx-auto md:mx-0 space-y-5">
           <Divider className="text-gray-600">
             <p>مراکز پزشک</p>
           </Divider>
@@ -212,7 +214,7 @@ export const CenterStage = ({
                   key={c.id}
                   type="button"
                   className={cn(
-                    "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
+                    "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300 text-sm md:text-base",
                     centerId === c.id &&
                       "bg-primary hover:bg-primary text-gray-50",
                   )}
@@ -222,7 +224,7 @@ export const CenterStage = ({
                 </button>
               ))
             ) : (
-              <p className="w-full text-center p-2 text-gray-600">
+              <p className="w-full text-center p-2 text-gray-600 text-sm">
                 پزشک مرکزی ندارد
               </p>
             )}
@@ -240,7 +242,7 @@ export const CenterStage = ({
                     key={s.id}
                     type="button"
                     className={cn(
-                      "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300",
+                      "w-full p-2 rounded-sm cursor-pointer bg-gray-100 border border-gray-200 hover:bg-primary/20 transition-colors duration-300 text-sm md:text-base",
                       tariff?.id === s.id &&
                         "bg-primary hover:bg-primary text-gray-50",
                     )}
@@ -252,19 +254,21 @@ export const CenterStage = ({
                   </button>
                 ))
               ) : (
-                <p className="w-full text-center p-2 text-gray-600">
+                <p className="w-full text-center p-2 text-gray-600 text-sm">
                   پزشک خدمتی ندارد
                 </p>
               )
             ) : (
-              <p className="w-full text-center p-2 text-gray-600">
+              <p className="w-full text-center p-2 text-gray-600 text-sm">
                 ابتدا مرکز را انتخاب کنید
               </p>
             )}
           </div>
 
-          <div className="w-full flex items-center gap-2 px-3">
-            <span className="text-sm font-medium !w-[100px]">انتخاب بخش:</span>
+          <div className="w-full flex flex-col sm:flex-row items-start sm:items-center gap-2 px-3">
+            <span className="text-sm font-medium !w-auto sm:!w-[100px] shrink-0">
+              انتخاب بخش:
+            </span>
             <Controller
               control={control}
               name="departmentId"
@@ -277,7 +281,7 @@ export const CenterStage = ({
                     setDepartmentId(e.target.value);
                     field.onChange(e.target.value);
                   }}
-                  className="!w-[500px] h-[40px]"
+                  className="!w-full sm:!w-[300px] lg:!w-[500px] h-[40px]"
                   displayEmpty
                   MenuProps={{
                     PaperProps: {
@@ -303,14 +307,16 @@ export const CenterStage = ({
         </div>
       </div>
 
-      <ButtonUI
-        disabled={isDisabled}
-        className="!py-1 !absolute !bottom-0 !left-1/2 !w-28 !-translate-x-1/2 !bg-primary"
-        color="primary"
-        onClick={handleNext}
-      >
-        بعدی
-      </ButtonUI>
+      <div className="w-full fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 md:static md:p-0 md:bg-transparent md:border-none md:w-auto">
+        <ButtonUI
+          disabled={isDisabled}
+          className="!py-2 md:!py-1 !w-full md:!w-28 !bg-primary md:!absolute md:!bottom-0 md:!left-1/2 md:!-translate-x-1/2"
+          color="primary"
+          onClick={handleNext}
+        >
+          بعدی
+        </ButtonUI>
+      </div>
     </div>
   );
 };

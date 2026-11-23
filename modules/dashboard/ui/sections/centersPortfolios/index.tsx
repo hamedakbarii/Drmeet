@@ -6,6 +6,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { Drawer } from "@mui/material";
 import {
   Building2,
+  ChevronLeft,
+  ChevronRight,
   ImageOff,
   RefreshCw,
   Stethoscope,
@@ -50,7 +52,7 @@ const CentersPortfoliosSection = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [resetKey, setResetKey] = useState(0);
-  const [selected, setSelected] = useState<IPortfolioWithCenter | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const fetchData = useCallback(() => {
     fetchAllCentersPortfolios({
@@ -65,17 +67,6 @@ const CentersPortfoliosSection = () => {
   useEffect(() => {
     fetchData();
   }, [fetchData]);
-
-  useEffect(() => {
-    if (!selected) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selected]);
 
   const toggleDrawer = (newOpen: boolean) => () => {
     setDrawerOpen(newOpen);
@@ -140,6 +131,42 @@ const CentersPortfoliosSection = () => {
   }, [allPortfolios, normalizedTitle, normalizedCenter, normalizedDoctor]);
 
   const centersCount = portfolios.length;
+
+  const selected: IPortfolioWithCenter | null =
+    selectedIndex === null ? null : (visiblePortfolios[selectedIndex] ?? null);
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (!visiblePortfolios.length) return;
+      setSelectedIndex(
+        (index + visiblePortfolios.length) % visiblePortfolios.length,
+      );
+    },
+    [visiblePortfolios.length],
+  );
+
+  const showNext = useCallback(
+    () => goTo((selectedIndex ?? -1) + 1),
+    [goTo, selectedIndex],
+  );
+
+  const showPrev = useCallback(
+    () => goTo((selectedIndex ?? 1) - 1),
+    [goTo, selectedIndex],
+  );
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedIndex(null);
+      if (event.key === "ArrowLeft") showNext();
+      if (event.key === "ArrowRight") showPrev();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedIndex, showNext, showPrev]);
 
   const filtersProps = {
     loading,
@@ -235,23 +262,23 @@ const CentersPortfoliosSection = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-              {visiblePortfolios.map((item) => (
+              {visiblePortfolios.map((item, index) => (
                 <article
                   key={item.id}
                   role="button"
                   tabIndex={0}
-                  onClick={() => setSelected(item)}
+                  onClick={() => setSelectedIndex(index)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
-                      setSelected(item);
+                      setSelectedIndex(index);
                     }
                   }}
                   className="group flex h-[300px] cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-100 bg-white text-right shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <div className="inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
+                  <div className="inset-x-0 top-0 flex items-start justify-between gap-2 p-2">
                     {item.centerName && (
-                      <span className="max-w-[70%] truncate rounded-full py-1 text-[11px] font-semibold text-gray-700">
+                      <span className="max-w-[70%] truncate rounded-full text-[11px] font-semibold text-gray-400">
                         {item.centerName}
                       </span>
                     )}
@@ -273,10 +300,6 @@ const CentersPortfoliosSection = () => {
                   </div>
 
                   <div className="flex flex-1 flex-col p-4">
-                    {/* <h3 className="line-clamp-1 text-base font-bold text-gray-900 transition-colors group-hover:text-blue-600">
-                      {item.title ?? "بدون عنوان"}
-                    </h3> */}
-
                     <div className="mt-3 space-y-1.5 text-sm text-gray-500">
                       {item.centerServiceName && (
                         <p>خدمت: {item.centerServiceName}</p>
@@ -332,28 +355,79 @@ const CentersPortfoliosSection = () => {
       {selected && (
         <div
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setSelected(null)}
+          onClick={() => setSelectedIndex(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
-              onClick={() => setSelected(null)}
-              className="absolute right-4 top-4 z-10 rounded-full bg-black/60 p-2 text-white transition hover:bg-black/80"
+              onClick={() => setSelectedIndex(null)}
+              className="absolute right-4 top-4 z-20 rounded-full bg-black/60 p-2 text-white transition hover:bg-black/80"
               aria-label="بستن پیش نمایش"
             >
               <X size={22} />
             </button>
 
-            <div className="flex items-center justify-center bg-gray-950">
+            <div className="relative flex h-[52vh] min-h-[260px] items-center justify-center bg-gray-950">
               <img
+                key={selected.id}
                 src={getPictureUrl(selected.picture)}
                 alt={selected.title ?? "نمونه کار"}
-                className="max-h-[68vh] w-full object-contain"
+                className="max-h-full w-full object-contain"
               />
+
+              {visiblePortfolios.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={showPrev}
+                    className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/50 p-2.5 text-white transition hover:bg-black/80"
+                    aria-label="نمونه کار قبلی"
+                  >
+                    <ChevronRight size={24} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/50 p-2.5 text-white transition hover:bg-black/80"
+                    aria-label="نمونه کار بعدی"
+                  >
+                    <ChevronLeft size={24} />
+                  </button>
+
+                  <span className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">
+                    {(selectedIndex! + 1).toLocaleString("fa-IR")} /{" "}
+                    {visiblePortfolios.length.toLocaleString("fa-IR")}
+                  </span>
+                </>
+              )}
             </div>
+
+            {visiblePortfolios.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto bg-gray-900 p-3">
+                {visiblePortfolios.map((item, index) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedIndex(index)}
+                    aria-label={`نمایش نمونه کار ${index + 1}`}
+                    className={`relative h-14 w-20 flex-shrink-0 overflow-hidden rounded-md border-2 transition ${
+                      index === selectedIndex
+                        ? "border-blue-500 opacity-100"
+                        : "border-transparent opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <img
+                      src={getPictureUrl(item.picture)}
+                      alt={item.title ?? "نمونه کار"}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className="p-5">
               <div className="flex flex-wrap items-start justify-between gap-4">
