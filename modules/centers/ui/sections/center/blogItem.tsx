@@ -41,7 +41,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
         <p className="w-32 text-base line-clamp-1 text-[#08509E] group-hover:text-blue-600 transition-colors">
           {blog.title}
         </p>
-        <p className="text-sm leading-6 w-48 line-clamp-3 text-justify pb-5 group-hover:text-gray-700 transition-colors">
+        <p className="text-sm leading-6 w-[95%] line-clamp-3 text-justify pb-5 group-hover:text-gray-700 transition-colors">
           {blog.summaryText}
         </p>
         <span className="absolute bottom-2 right-2 transition-all duration-300 group-hover:translate-x-1 group-hover:scale-110">
