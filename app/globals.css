@@ -63,6 +63,27 @@ body,
   min-height: 0;
 }
 
+/* CKEditor article tables rely on the old border/cellpadding attributes,
+   which Tailwind's preflight resets. Restore them for rendered articles. */
+.article-content table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.article-content th,
+.article-content td {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+}
+
+.article-content th {
+  background-color: #f8fafc;
+  font-weight: 600;
+}
+
 .leaflet-bottom {
   display: none !important;
 }

@@ -47,8 +47,6 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
         .filter(Boolean)
     : [];
 
-  console.log("blog", blog);
-
   return (
     <article className="space-y-3">
       <h1 className="text-xl lg:text-3xl">{blog?.title ?? "-"}</h1>
@@ -110,7 +108,7 @@ export const ArticleSection = ({ blog }: ArticleSectionProps) => {
         dangerouslySetInnerHTML={{
           __html: blog?.text ?? "",
         }}
-        className="text-justify text-lg my-7"
+        className="article-content text-justify text-lg my-7 overflow-x-auto"
       />
 
       <div
