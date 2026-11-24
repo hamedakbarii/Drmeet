@@ -52,15 +52,23 @@ const Blogs = ({ centerId }: blogsProps) => {
 
   return (
     <section className="container mx-auto px-4 py-16">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-        <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-          مقالات
-        </h2>
-        <Link href={"/blogs"}>
-          <ICONS.ChevronLeft className="text-gray-500 transition-all duration-300 hover:opacity-70 cursor-pointer" />
+      <div className="flex items-center justify-between gap-3 mb-8">
+        <div className="flex gap-3">
+          <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+          <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+            مقالات
+          </h2>
+        </div>
+
+        <Link href="/blogs" aria-label="نمایش همه مقالات" className="mr-auto">
+          <div className="flex items-center gap-1 text-gray-400 text-sm transition-all duration-200 hover:text-blue-600">
+            <span>نمایش همه</span>
+
+            <ICONS.ChevronLeft size={16} />
+          </div>
         </Link>
       </div>
+
       <div className="w-full grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 place-items-center">
         {centerBlogs?.list?.map((blog: any) => (
           <BlogItem key={blog.id} blog={blog} />

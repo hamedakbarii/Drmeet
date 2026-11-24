@@ -210,7 +210,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </div>
       </section>
 
-      {/* slider */}
       {settings?.sliderIsActive && (
         <section className="w-[100%] mx-auto px-4 py-16">
           <CenterSliderSection
@@ -324,7 +323,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </div>
       </section>
 
-      {/* Services */}
       {settings?.servicesIsActive && (
         <ServicesPage
           servicesAvailable={servicesAvailable}
@@ -332,7 +330,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         />
       )}
 
-      {/* Gallery */}
       {settings?.imageGalleryIsActive && (
         <PictureGallery
           pictures={centerData.picture.map((p) => ({
@@ -342,10 +339,8 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         />
       )}
 
-      {/* Biography */}
       {settings?.biographyIsActive && <Biography center={center} />}
 
-      {/* Portfolio */}
       <Portfolio centerId={center.id} />
 
       {/* Q&A */}
