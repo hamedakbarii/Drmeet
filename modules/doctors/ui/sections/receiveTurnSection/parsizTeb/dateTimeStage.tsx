@@ -240,7 +240,7 @@ export const DateTimeStage = ({
   }, [parsizTebShifts]);
 
   return (
-    <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-start gap-10 justify-start w-full">
+    <div className="relative h-full min-h-[715px] pb-24 pt-10 md:pb-0 flex flex-col items-start gap-10 justify-start w-full">
       <div className="flex items-center gap-2 w-full lg:w-11/12">
         <Radio
           color="primary"
@@ -309,7 +309,7 @@ export const DateTimeStage = ({
           <p className="text-sm text-gray-500">انتخاب زمان:</p>
 
           <div className="flex flex-col lg:flex-row justify-center items-start gap-2 py-3">
-            <div className="h-full mx-auto lg:w-2/5 2xl:w-1/3">
+            <div className="w-full max-w-full h-full mx-auto lg:w-2/5 2xl:w-1/3">
               <CalendarUI
                 minimumDate={today}
                 selectorStartingYear={startYear}
@@ -380,11 +380,11 @@ export const DateTimeStage = ({
         />
       )}
 
-      <div className="flex gap-2 absolute bottom-0 left-1/2 -translate-x-1/2">
+      <div className="z-10 flex gap-2 w-full fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 md:absolute md:bottom-0 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-auto md:p-0 md:bg-transparent md:border-none">
         <ButtonUI
           color="primary"
           type="button"
-          className="!py-1 !w-28 !bg-primary"
+          className="!py-2 md:!py-1 !w-full md:!w-28 !bg-primary"
           onClick={onPrevious}
         >
           برگشت
@@ -393,7 +393,7 @@ export const DateTimeStage = ({
           color="primary"
           type="button"
           disabled={isDisabled}
-          className="!py-1 !w-28 !bg-primary"
+          className="!py-2 md:!py-1 !w-full md:!w-28 !bg-primary"
           onClick={handleNext}
         >
           بعدی

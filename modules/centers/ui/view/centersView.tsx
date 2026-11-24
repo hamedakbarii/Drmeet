@@ -17,7 +17,7 @@ export const CentersView = ({ searchParams }: CentersViewProps) => {
 
       <section className="w-full space-y-2">
         <Filter />
-        <CentersList searchParams={searchParams} />
+        <CentersList searchParams={searchParams} />/
       </section>
     </div>
   );

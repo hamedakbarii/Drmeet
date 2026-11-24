@@ -87,7 +87,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
   const isDisalbed = !Boolean(bankId);
 
   return (
-    <div className="relative h-full min-h-[715px] pt-10 flex flex-col items-center gap-10 justify-start w-full">
+    <div className="relative h-full min-h-[715px] pb-24 pt-10 md:pb-0 flex flex-col items-center gap-10 justify-start w-full">
       <div className="space-y-20 w-full lg:w-4/6 py-5 px-3">
         {/* <div className="space-y-5 px-3">
           <h2 className="text-lg font-semibold">نحوه پرداخت</h2>
@@ -234,10 +234,10 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         </p>
       </div>
 
-      <div className="flex gap-2 absolute bottom-0 left-1/2 -translate-x-1/2">
+      <div className="flex gap-2 w-full fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 md:absolute md:bottom-0 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-auto md:p-0 md:bg-transparent md:border-none">
         <ButtonUI
           type="button"
-          className="!py-1 !w-28 !bg-primary"
+          className="!py-2 md:!py-1 !w-full md:!w-28 !bg-primary"
           color="primary"
           onClick={onPrevious}
         >
@@ -246,7 +246,7 @@ export const ConfirmationStage = ({ onPrevious }: ConfirmationStageProps) => {
         <ButtonUI
           type="submit"
           disabled={isDisalbed}
-          className="!py-1 !w-28 !bg-primary"
+          className="!py-2 md:!py-1 !w-full md:!w-28 !bg-primary"
           // color="secondary"
         >
           ثبت نوبت

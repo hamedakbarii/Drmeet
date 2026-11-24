@@ -1,3 +1,28 @@
+.wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: auto !important;
+  font-size: 9px !important;
+}
+
 .wrapper :global(.Calendar__monthArrowWrapper) {
-    display: none !important;
+  display: none !important;
+}
+
+.wrapper :global(.Calendar__section),
+.wrapper :global(.Calendar__weekDays) {
+  padding-left: 1.2em;
+  padding-right: 1.2em;
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    font-size: 8.5px !important;
   }
+
+  .wrapper :global(.Calendar__section),
+  .wrapper :global(.Calendar__weekDays) {
+    padding-left: 0.7em;
+    padding-right: 0.7em;
+  }
+}

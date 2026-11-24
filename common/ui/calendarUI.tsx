@@ -70,9 +70,11 @@ export const CalendarUI = ({ highLightedDays, ...props }: CalendarUIProps) => {
       onChange={handleChange}
       shouldHighlightWeekends
       customDaysClassName={customDaysClassName}
-      calendarClassName={
-        (cn(styles["wrapper"], props.calendarClassName), "!shadow-none")
-      }
+      calendarClassName={cn(
+        styles["wrapper"],
+        props.calendarClassName,
+        "!shadow-none",
+      )}
       locale={locale}
       colorPrimary="#5b61fa"
       colorPrimaryLight="#e7f3ff"
