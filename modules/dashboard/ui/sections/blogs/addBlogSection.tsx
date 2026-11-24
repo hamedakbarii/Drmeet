@@ -142,28 +142,7 @@ export const AddBlogSection = () => {
                 )}
               />
             </div>
-            <div className="space-y-2 w-full">
-              <Controller
-                control={control}
-                name="tags"
-                render={({ field }) => (
-                  <TagInputUI
-                    {...field}
-                    disabled={isPending}
-                    label="برچسب"
-                    required
-                    limitTags={4}
-                  />
-                )}
-              />
-              <ErrorMessage
-                errors={errors}
-                name="tags"
-                render={({ message }) => (
-                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
-                )}
-              />
-            </div>
+
             <div className="space-y-2 w-full">
               <Controller
                 control={control}
@@ -190,7 +169,7 @@ export const AddBlogSection = () => {
         </div>
 
         {/* Editor */}
-        <div className="space-y-2 w-full h-4/6">
+        <div className="space-y-2 w-full h-[450px]">
           <Controller
             control={control}
             name="text"
@@ -201,6 +180,29 @@ export const AddBlogSection = () => {
           <ErrorMessage
             errors={errors}
             name="text"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+            )}
+          />
+        </div>
+
+        <div className="space-y-2 w-full">
+          <Controller
+            control={control}
+            name="tags"
+            render={({ field }) => (
+              <TagInputUI
+                {...field}
+                disabled={isPending}
+                label="برچسب"
+                required
+                limitTags={4}
+              />
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="tags"
             render={({ message }) => (
               <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
