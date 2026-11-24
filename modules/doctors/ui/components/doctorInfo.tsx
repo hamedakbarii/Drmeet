@@ -139,7 +139,7 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
         </div>
       </div>
 
-      <div className="space-y-4">
+      {/* <div className="space-y-4">
         <h2 className="text-lg text-slate-700 font-semibold text-center">
           خدمات قابل ارائه
         </h2>
@@ -163,9 +163,9 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
         <div className="rounded-xl bg-gray-100 text-gray-600 text-justify px-7 py-5">
           {doctor.bio || "اطلاعاتی ثبت نشده است"}
         </div>
-      </div>
+      </div> */}
 
-      <div className="border border-gray-200 rounded-xl p-5 space-y-4">
+      {/* <div className="border border-gray-200 rounded-xl p-5 space-y-4">
         <h2 className="font-semibold text-slate-700">{`نظرات در مورد دکتر ${doctor.fullName}`}</h2>
 
         {survey.map((s, index) => (
@@ -177,12 +177,13 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
             <Bar value={s.score} variant="success" />
           </div>
         ))}
-      </div>
-      <Commnets
+      </div> */}
+
+      {/* <Commnets
         doctorId={doctor.id}
         headerTitle="لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:"
         headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک"
-      />
+      /> */}
     </section>
   );
 };

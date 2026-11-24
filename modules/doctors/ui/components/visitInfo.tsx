@@ -75,11 +75,11 @@ export const VisitInfo = async ({ doctor, centerId }: VisitInfoProps) => {
         )) ||
         null}
 
-      <AuthCheck>
+      {/* <AuthCheck>
         <SuggestDoctor />
-      </AuthCheck>
+      </AuthCheck> */}
 
-      <DoctorResumeSection doctor={doctor} />
+      {/* <DoctorResumeSection doctor={doctor} /> */}
     </section>
   );
 };
