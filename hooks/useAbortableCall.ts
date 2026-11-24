@@ -92,5 +92,13 @@ export function useAbortableCall<TValues, TResult>(
 
 // ─── Helpers ────────────────────────────────────────────────
 function isAbortError(err: unknown) {
-  return err instanceof DOMException && err.name === "AbortError";
+  if (err instanceof DOMException && err.name === "AbortError") return true;
+
+  const e = err as { code?: string; name?: string; message?: string } | null;
+
+  return (
+    e?.code === "ERR_CANCELED" ||
+    e?.name === "CanceledError" ||
+    e?.message === "canceled"
+  );
 }

@@ -38,11 +38,9 @@ export const PatientDashboardView = async ({
 
   const doctors = data;
 
-  console.log("data", data);
-
   return (
-    <main className="h-full lg:h-5/6 space-y-5">
-      <div className="w-full flex items-center justify-center gap-2">
+    <main className="h-full lg:h-5/6 min-h-0 flex flex-col space-y-3 sm:space-y-5">
+      <div className="w-full flex items-center justify-center gap-2 shrink-0">
         <div className="w-full md:max-w-xl">
           <Suspense fallback={<p>Loading....</p>}>
             <SearchField
@@ -60,17 +58,17 @@ export const PatientDashboardView = async ({
         </Link>
       </div>
       {doctors.list.length === 0 ? (
-        <div className="flex items-center justify-center h-full">
+        <div className="flex items-center justify-center h-full flex-1">
           پزشکی یافت نشد
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 h-[90%] overflow-y-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 min-h-0 flex-1 overflow-y-auto auto-rows-min">
             {doctors.list.map((d) => (
               <DoctorItem key={d.id} doctor={d} />
             ))}
           </div>
-          <div className="flex items-center justify-center">
+          <div className="flex items-center justify-center shrink-0">
             <PaginationUI pagination={doctors.pagination} />
           </div>
         </>

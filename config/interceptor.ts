@@ -16,25 +16,71 @@ const customAxios = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
 });
 
+const statusMessages: Record<number, string> = {
+  400: "درخواست نامعتبر است",
+  401: "ابتدا وارد حساب خود شوید",
+  403: "شما دسترسی لازم را ندارید",
+  404: "آدرس API نادرست است",
+  500: "خطایی در سرور رخ داده است",
+  503: "این سرویس موقتاً در دسترس نمی باشد",
+};
+
+const isPersian = (value: string) => /[\u0600-\u06FF]/.test(value);
+
+const isCanceled = (error: unknown) => {
+  const e = error as {
+    code?: string;
+    name?: string;
+    message?: string;
+  } | null;
+
+  return (
+    e?.code === "ERR_CANCELED" ||
+    e?.name === "CanceledError" ||
+    e?.message === "canceled"
+  );
+};
+
+const getErrorMessage = (error: unknown) => {
+  const e = error as {
+    response?: {
+      status?: number;
+      data?: {
+        message?: string;
+        errors?: string[];
+        warnings?: string[];
+      };
+    };
+  } | null;
+
+  const status = e?.response?.status;
+  const data = e?.response?.data;
+
+  const messages = [
+    ...(Array.isArray(data?.errors) ? data.errors : []),
+    ...(Array.isArray(data?.warnings) ? data.warnings : []),
+    typeof data?.message === "string" ? data.message : "",
+  ].filter((message): message is string => Boolean(message) && isPersian(message));
+
+  // Never expose raw Axios/English errors (e.g. "UnAuthorized") to the user.
+  return (
+    messages[0] ??
+    (status ? statusMessages[status] : undefined) ??
+    "مشکلی پیش آمده، دوباره تلاش کنید"
+  );
+};
+
 customAxios.interceptors.request.use(
   async (opt) => {
     const isClient = typeof window !== "undefined";
     const requiresAuth = !!opt.headers.requiresAuth; // custom flag
 
-    if (isClient && requiresAuth) {
-      const token = await getLoggedInUser();
+    if (requiresAuth) {
+      const token = isClient
+        ? await getLoggedInUser()
+        : await getLoggedInUserServer();
 
-      if (!token) return opt;
-
-      opt.headers.Authorization = "Bearer " + token.token;
-    }
-
-    if (!isClient && requiresAuth) {
-      const token = await getLoggedInUserServer();
-
-      if (!token) return opt;
-
-      opt.headers.Authorization = "Bearer " + token.token;
+      if (token) opt.headers.Authorization = "Bearer " + token.token;
     }
 
     return opt;
@@ -49,26 +95,10 @@ customAxios.interceptors.response.use(
     return response;
   },
   (error) => {
-    try {
-      const { status, data, request, statusText } = error?.response;
-      console.log("API ERROR: ", error);
-
-      const err = (data?.errors ?? ([] as string[])).join(",");
-      const warnings = (data?.warnings ?? ([] as string[])).join(",");
-
-      if (warnings.length) toast.error(warnings);
-
-      if (err.length) toast.error(err);
-
-      if (err.status === 404) toast.error("آدرس API نادرست است");
-
-      if (err.status === 401) toast.error("ابتدا وارد حساب خود شوید");
-
-      if (status === 500) toast.error("خطایی در سرور رخ داده است");
-
-      if (status === 503) toast.error("این سرویس موقتا در دسترس نمی باشد");
-    } catch (error) {
-      console.log("Axios Error :", error);
+    // Canceled requests are expected on navigation/unmount; they are not user
+    // facing errors and must not produce a toast.
+    if (!isCanceled(error)) {
+      toast.error(getErrorMessage(error), { id: "api-error" });
     }
 
     return Promise.reject(error);
