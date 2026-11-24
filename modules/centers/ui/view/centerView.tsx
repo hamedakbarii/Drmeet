@@ -16,7 +16,6 @@ import {
   Shield,
 } from "lucide-react";
 import Image from "next/image";
-// import { Commnets } from "../sections/center/commnets";
 import { MapUI } from "@/common/ui/map";
 import { PictureTypesLabel } from "@/constants/enums";
 import { PictureGallery } from "@/common/ui/pictureGallery";
@@ -27,15 +26,14 @@ import Doctors from "../sections/center/doctors/doctors";
 import moment from "jalali-moment";
 import ServicesPage from "../sections/center/services";
 import { GetCenterHomePageSetting } from "@/modules/dashboard/ui/components/settings/service";
-
 import About from "../sections/center/about";
 import { useEffect, useState } from "react";
 import IcenterSetting from "@/modules/dashboard/ui/components/settings/service/types";
 import toast from "react-hot-toast";
 import Portfolio from "../sections/center/portfolio";
 import { WorkingHours } from "../sections/center/workingHours";
-import { ICONS } from "@/constants/icons";
-import { TooltipUI } from "@/common/ui/tooltipUI";
+import Biography from "@/common/ui/biography";
+import Socials from "../sections/center/socials";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -50,8 +48,6 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
   const centerId = center.id;
 
   const [settings, setSettings] = useState<IcenterSetting | null>(null);
-
-  // console.log("centerData", centerData);
 
   useEffect(() => {
     const fetchSettings = async () => {
@@ -328,6 +324,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         </div>
       </section>
 
+      {/* Services */}
       {settings?.servicesIsActive && (
         <ServicesPage
           servicesAvailable={servicesAvailable}
@@ -337,101 +334,29 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
       {/* Gallery */}
       {settings?.imageGalleryIsActive && (
-        <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-slate-50/50 to-white">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-              گالری تصاویر
-            </h2>
-          </div>
-          <div className="bg-white rounded-3xl py-20 border border-slate-100">
-            <PictureGallery
-              pictures={centerData.picture.map((p) => ({
-                picture: p.picture,
-                caption: PictureTypesLabel[p.pictureType],
-              }))}
-            />
-          </div>
-        </section>
+        <PictureGallery
+          pictures={centerData.picture.map((p) => ({
+            picture: p.picture,
+            caption: PictureTypesLabel[p.pictureType],
+          }))}
+        />
       )}
 
       {/* Biography */}
-      {settings?.biographyIsActive && (
-        <section className="container mx-auto px-4 py-16">
-          <div className="space-y-2 p-6 rounded-lg">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-                بیوگرافی
-              </h2>
-            </div>
-            <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-100">
-              <p className="text-slate-600 leading-relaxed text-base md:text-lg text-justify">
-                {center.bio || "توضیحاتی برای این مرکز ثبت نشده است."}
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
+      {settings?.biographyIsActive && <Biography center={center} />}
 
       {/* Portfolio */}
-      <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
-        <div className="w-full ml-5">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-              نمونه کار
-            </h2>
-
-            <Link href={"/centers-portfolios"}>
-              <TooltipUI title="نمایش همه نمونه کارها">
-                <ICONS.ChevronLeft className="cursor-pointer text-gray-500" />
-              </TooltipUI>
-            </Link>
-          </div>
-
-          <Portfolio centerId={center.id} />
-        </div>
-      </section>
+      <Portfolio centerId={center.id} />
 
       {/* Q&A */}
       {settings?.frequentlyQuestionIsActive && (
-        <section className="container mx-auto px-4 py-20">
-          <div className="flex flex-col-reverse lg:flex-row justify-between items-center gap-8 lg:gap-12">
-            {/* Content */}
-            <div className="w-full lg:w-3/5 xl:w-[60%]">
-              <div className="flex items-center gap-3 mb-6 md:mb-8">
-                <div className="w-1 h-6 md:h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800">
-                  سوالات متداول
-                </h2>
-              </div>
-
-              <div className="bg-white rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 border border-slate-100 shadow-lg">
-                <CenterQA centerId={center.id} />
-              </div>
-            </div>
-
-            {/* Image */}
-            <div className="w-full lg:w-2/5 xl:w-[35%] flex justify-center lg:justify-end">
-              <div className="relative w-48 sm:w-56 md:w-72 lg:w-full max-w-[400px] aspect-square">
-                <img
-                  src="/images/2121.png"
-                  alt="سوالات متداول"
-                  className="w-full h-full object-contain"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        <CenterQA centerId={center.id} />
       )}
 
       {/* Location */}
       {settings?.locationIsActive && (
         <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
           <div className="flex flex-col-reverse lg:flex-row items-center justify-around">
-            {/* <img src="/images/location.png" alt="location" width={500} /> */}
             <Image
               src="/images/location.png"
               alt="موقعیت مکانی"
@@ -516,80 +441,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
       )} */}
 
       {/* Socials */}
-      {settings?.socialIsActive && (
-        <section className="container mx-auto px-4 py-8">
-          <div className="bg-white rounded-3xl shadow-lg border border-gray-100 p-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <div className="text-center md:text-right">
-                <h3 className="text-xl font-bold text-gray-800">
-                  ما را در شبکه‌های اجتماعی دنبال کنید
-                </h3>
-                <p className="text-sm text-gray-400 mt-1">
-                  با ما همراه باشید و از آخرین اخبار مطلع شوید
-                </p>
-              </div>
-
-              <div className="flex justify-center items-center gap-3">
-                <Link
-                  href="/"
-                  aria-label="Facebook"
-                  className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
-                >
-                  <Image
-                    src="/images/socials/facebook.png"
-                    alt="Facebook"
-                    width={30}
-                    height={30}
-                    className="object-contain"
-                  />
-                </Link>
-
-                <Link
-                  href="/"
-                  aria-label="Instagram"
-                  className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-pink-50 border border-gray-200 hover:border-pink-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
-                >
-                  <Image
-                    src="/images/socials/instagram.png"
-                    alt="Instagram"
-                    width={30}
-                    height={30}
-                    className="object-contain"
-                  />
-                </Link>
-
-                <Link
-                  href="/"
-                  aria-label="WhatsApp"
-                  className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-green-50 border border-gray-200 hover:border-green-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
-                >
-                  <Image
-                    src="/images/socials/whatsapp.png"
-                    alt="WhatsApp"
-                    width={30}
-                    height={30}
-                    className="object-contain"
-                  />
-                </Link>
-
-                <Link
-                  href="/"
-                  aria-label="Telegram"
-                  className="group relative w-14 h-14 rounded-full bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
-                >
-                  <Image
-                    src="/images/socials/telegram.png"
-                    alt="Telegram"
-                    width={30}
-                    height={30}
-                    className="object-contain"
-                  />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      {settings?.socialIsActive && <Socials />}
 
       {/* Working Hours */}
       <WorkingHours centerId={centerId} />

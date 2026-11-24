@@ -61,7 +61,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
     async (values: z.infer<typeof EditBlogSchema>, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Center, User.Doctor],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
 
       if (!hasAccess) {
@@ -94,7 +94,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
         },
         {
           signal,
-        }
+        },
       );
       if (!res) return;
 
@@ -105,7 +105,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
 
       handleClose();
     },
-    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG", error)
+    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG", error),
   );
 
   return (
@@ -193,7 +193,7 @@ const EditBlogSection = ({ blog }: EditBlogSectionProps) => {
           </div>
         </div>
 
-        <div className="space-y-2 w-full h-4/6">
+        <div className="space-y-2 w-full h-[450px]">
           <Controller
             control={control}
             name="text"

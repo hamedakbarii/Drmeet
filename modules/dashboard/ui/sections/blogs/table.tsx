@@ -37,7 +37,7 @@ export const Table = () => {
       title: "تصویر",
       key: "imagePath",
       dataIndex: "imagePath",
-      width: 70,
+      width: 40,
       render: (v: string | null, row) => (
         <div className="flex justify-center">
           {v ? (
@@ -54,8 +54,8 @@ export const Table = () => {
       title: "عنوان",
       key: "title",
       dataIndex: "title",
-      width: 100,
-      render: (v: string) => <PopoverCol title={v} maxLengthValue={30} />,
+      width: 300,
+      render: (v: string) => <PopoverCol title={v} maxLengthValue={100} />,
     },
     {
       title: "نویسنده",
@@ -65,7 +65,7 @@ export const Table = () => {
       render: (v: IBlog["author"]) => (
         <div className="flex items-center justify-center gap-2">
           {v ? (
-            <div className="relative size-10 rounded-full overflow-hidden">
+            <div className="relative size-8 rounded-full overflow-hidden">
               <Image
                 fill
                 src={BASE_URL + v.imagePath}
@@ -76,7 +76,7 @@ export const Table = () => {
           ) : (
             <ICONS.NoImage className="text-gray-500" />
           )}
-          <p className="text-base ">{v.name}</p>
+          <p className="text-sm">{v.name}</p>
         </div>
       ),
     },
@@ -84,7 +84,7 @@ export const Table = () => {
       title: "برچسب‌ها",
       key: "tags",
       dataIndex: "tags",
-      width: 100,
+      width: 80,
       render: (v: string) => {
         const tags = v.split(",");
 
@@ -102,7 +102,7 @@ export const Table = () => {
       title: "تاریخ ایجاد",
       key: "createDate",
       dataIndex: "createDate",
-      width: 100,
+      width: 80,
       render: (v: string) => ToShamsiDate(v),
     },
   ];
