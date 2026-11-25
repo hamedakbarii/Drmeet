@@ -1,6 +1,7 @@
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { AppointmentType, IAppointmentTypeLabel } from "@/constants/enums";
 import { IGetCenterAppointmentsResponse } from "@/modules/dashboard/services/models/IGetCenterAppointmentsResponse";
+import { ICancelCenterAppointmentParams } from "@/modules/dashboard/services/models/ICancelCenterAppointmentParams";
 import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 
 export type ICtxValue = {
@@ -53,5 +54,8 @@ export type ICtxValue = {
   };
   handlers: {
     getAppointments: (values: { isReset?: boolean }) => void;
+    cancelAppointment: (
+      params: ICancelCenterAppointmentParams,
+    ) => Promise<void>;
   };
 };

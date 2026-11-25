@@ -5,7 +5,10 @@ import { createContext, useContext, useState } from "react";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
-import { getCenterAppointments } from "@/modules/dashboard/services";
+import {
+  cancelCenterAppointment,
+  getCenterAppointments,
+} from "@/modules/dashboard/services";
 
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
@@ -13,6 +16,7 @@ import { ICtxValue } from "./models";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
 import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
 import { IGetCenterAppointmentsResponse } from "@/modules/dashboard/services/models/IGetCenterAppointmentsResponse";
+import { ICancelCenterAppointmentParams } from "@/modules/dashboard/services/models/ICancelCenterAppointmentParams";
 import {
   AppointmentType,
   AppointmentTypeLabel,
@@ -114,6 +118,25 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
     },
   );
 
+  const { onSubmit: cancelAppointment } = useAbortableCall(
+    async (params: ICancelCenterAppointmentParams, { signal }) => {
+      const { hasAccess, message } = AccessControl(
+        [User.Center],
+        userInfo?.userRoles,
+      );
+
+      if (!hasAccess) {
+        console.error(message);
+        return;
+      }
+
+      return cancelCenterAppointment(params, { signal });
+    },
+    () => {
+      getAppointments({});
+    },
+  );
+
   const value: ICtxValue = {
     states: {
       isLoading,
@@ -133,6 +156,7 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
     },
     handlers: {
       getAppointments,
+      cancelAppointment,
     },
   };
 

@@ -119,6 +119,7 @@ import { IEditCenterSettingsBody } from "./models/IEditCenterSettingsBody";
 import { IEditAppSettingBody } from "./models/IEditAppSettingBody";
 import { IGetCenterAppointmentsParams } from "./models/IGetCenterAppointmentsParams";
 import { IGetCenterAppointmentsResponse } from "./models/IGetCenterAppointmentsResponse";
+import { ICancelCenterAppointmentParams } from "./models/ICancelCenterAppointmentParams";
 import { IGetFeedBackParams } from "./models/IGetFeedBackParams";
 import { IGetFeedBackResponse } from "./models/IGetFeedBackResponse";
 import { IDeleteQABody } from "./models/IDeleteQABody";
@@ -2642,6 +2643,31 @@ const getCenterAppointments = async (
   }
 };
 
+const cancelCenterAppointment = async (
+  params: ICancelCenterAppointmentParams,
+  config?: AxiosRequestConfig<any>,
+) => {
+  try {
+    const res = await customAxios.delete(
+      `DoctorReserveTimes/DeleteDoctorReserveTime/${params.DoctorReserveTimeId}`,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      },
+    );
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+    return data;
+  } catch (err) {
+    console.log(err);
+    throw err;
+  }
+};
+
 const toggleCenterStatus = async (
   body: IGetToggleCenterStatusBody,
   config?: AxiosRequestConfig<any>,
@@ -2998,7 +3024,6 @@ const getCenterUsers = async (
   }
 };
 
-// تغییر پسورد کاربر
 const changeCenterPassword = async (
   params: {
     userId: number;
@@ -3287,4 +3312,5 @@ export {
   addCenter,
   setCenterDefaultDoctor,
   getCenterDefaultDoctor,
+  cancelCenterAppointment,
 };

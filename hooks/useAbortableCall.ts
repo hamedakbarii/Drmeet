@@ -26,14 +26,14 @@ export function useAbortableCall<TValues, TResult>(
   onSuccess?: OnSuccess<TResult>,
   onError?: (err: unknown) => void,
   onLoad?: (isPending: boolean) => void,
-): CommonReturn<(values: TValues) => void>;
+): CommonReturn<(values: TValues) => Promise<void>>;
 
 export function useAbortableCall<TResult>(
   asyncFn: SignalOnly<TResult>,
   onSuccess?: OnSuccess<TResult>,
   onError?: (err: unknown) => void,
   onLoad?: (isPending: boolean) => void,
-): CommonReturn<() => void>;
+): CommonReturn<() => Promise<void>>;
 
 // ─── Implementation ────────────────────────────────────────
 export function useAbortableCall<TValues, TResult>(

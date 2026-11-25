@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toPersianTimes, ToShamsiDate } from "@/lib/dateTimeHelper";
 
 import MuiTable from "@/common/ui/table/muiTable";
 import { BadgeUI } from "@/common/ui/badgeUI";
+import { useConfirm } from "@/common/ui/confirmUI";
 
 import { useAppointmentsCtx } from "../../context/appointments";
 
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetCenterAppointmentsResponse } from "@/modules/dashboard/services/models/IGetCenterAppointmentsResponse";
+import { ButtonUI } from "@/common/ui/buttonUI";
 
 type ItemType = IGetCenterAppointmentsResponse["list"][number];
 
@@ -17,12 +19,34 @@ export const Table = () => {
   const {
     states: { isLoading, appointmentsList, pageNumber },
     actions: { setPageNumber },
-    handlers: { getAppointments },
+    handlers: { getAppointments, cancelAppointment },
   } = useAppointmentsCtx();
+
+  const confirm = useConfirm();
+  const [cancellingId, setCancellingId] = useState<number | null>(null);
 
   useEffect(() => {
     getAppointments({});
   }, [pageNumber]);
+
+  const cancelAppointmentHandler = async (appointmentId: number) => {
+    try {
+      await confirm({
+        description: "آیا از لغو این نوبت اطمینان دارید؟",
+        submitLabel: "لغو نوبت",
+        cancelLabel: "انصراف",
+      });
+    } catch {
+      return;
+    }
+
+    setCancellingId(appointmentId);
+    try {
+      await cancelAppointment({ DoctorReserveTimeId: appointmentId });
+    } finally {
+      setCancellingId(null);
+    }
+  };
 
   const columns: IColumn<ItemType>[] = [
     {
@@ -80,7 +104,26 @@ export const Table = () => {
         </div>
       ),
     },
+    {
+      title: "عملیات",
+      key: "",
+      dataIndex: "",
+      width: 60,
+      render: (_, r) => (
+        <div className="flex justify-center items-center">
+          <ButtonUI
+            className="!bg-red-500"
+            loading={cancellingId === r.appointmentId}
+            disabled={cancellingId !== null}
+            onClick={() => cancelAppointmentHandler(r.appointmentId)}
+          >
+            لغو نوبت
+          </ButtonUI>
+        </div>
+      ),
+    },
   ];
+
   return (
     <MuiTable
       rowKey="appointmentId"
