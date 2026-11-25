@@ -73,9 +73,9 @@ const DoctorsList = ({ searchParams }: DoctorsListProps) => {
     getDoctorsData();
   }, [searchParams]);
 
-  useEffect(() => {
-    console.log("doctors", doctors);
-  }, [doctors]);
+  // useEffect(() => {
+  //   console.log("doctors", doctors);
+  // }, [doctors]);
 
   if (isPending) return <DoctorsListSkeleton />;
 

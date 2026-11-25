@@ -1,16 +1,9 @@
 import Image from "next/image";
 
 import { toPersianDigits } from "@/lib/dateTimeHelper";
-
-import { TooltipUI } from "@/common/ui/tooltipUI";
-import { Services } from "@/common/ui/services";
 import { Stars } from "@/common/ui/stars";
-
-import { DoctorBlogsSlider } from "./doctorBlogsSlider";
-import { Bar } from "../../../../common/ui/bar";
-import { Commnets } from "./commnets";
-
 import { ICONS } from "@/constants/icons";
+
 import { IGetDoctorByIdResponse } from "@/modules/doctors/services/models/IGetDoctorByIdResponse";
 
 interface DoctorInfoProps {
@@ -31,159 +24,133 @@ export const DoctorInfo = ({ doctor }: DoctorInfoProps) => {
       icon: ICONS.IdCard,
     },
     {
-      id: 3,
+      id: 2,
       label: "تخصص",
-      // value: doctor.degree || "ثبت نشده",
       value: doctor.expertiseName || "ثبت نشده",
       icon: ICONS.Knowledge,
     },
     {
-      id: 4,
+      id: 3,
       label: "مراکز درمانی",
-      value: doctor.centers.map((c) => c.name).join("، "),
+      value: doctor.centers?.map((c) => c.name).join("، ") || "ثبت نشده",
       icon: ICONS.Hospital,
     },
     {
-      id: 6,
-      label: "منطقه",
+      id: 4,
+      label: "منطقه فعالیت",
       value:
-        doctor.address &&
-        doctor.address.province &&
-        doctor.address.city &&
-        doctor.address.addressLine
+        doctor.address?.province &&
+        doctor.address?.city &&
+        doctor.address?.addressLine
           ? `${doctor.address.province}، ${doctor.address.city}، ${doctor.address.addressLine}`
           : "ثبت نشده",
       icon: ICONS.Location,
     },
     {
       id: 5,
-      label: "تعداد نظرات ثبت شده",
-      value:
-        toPersianDigits(doctor.commentCount) || (300).toLocaleString("fa-IR"),
+      label: "تعداد نظرات",
+      value: toPersianDigits(doctor.commentCount),
       icon: ICONS.Chat,
     },
     {
-      id: 2,
+      id: 6,
       label: "سابقه طبابت",
-      value:
-        doctor.experienceYears.toLocaleString("fa-IR") ||
-        (4).toLocaleString("fa-IR"),
+      value: doctor.experienceYears
+        ? `${toPersianDigits(doctor.experienceYears)} سال`
+        : "ثبت نشده",
       icon: ICONS.Clock,
     },
   ];
 
-  const survey = [
-    {
-      title: "برخورد مناسب",
-      score: doctor.score?.behaviorScoreAverage ?? 0,
-    },
-    {
-      title: "کیفیت درمان",
-      score: doctor.score?.treatmentQualityScoreAverage ?? 0,
-    },
-    {
-      title: "صرفه اقتصادی",
-      score: doctor.score?.economicEfficiencyScoreAverage ?? 0,
-    },
-    {
-      title: "بهبودی بیمار",
-      score: doctor.score?.recoveryScoreAverage ?? 0,
-    },
-  ];
-
   return (
-    <section className="col-span-1 lg:col-span-2 h-full max-h-fit space-y-10 lg:space-y-20">
-      <div className="bg-gray-100 rounded-xl p-2 space-y-3">
-        <div className="flex justify-between items-center sm:justify-start sm:px-0 sm:gap-5 px-10">
-          <div className="!space-y-2 w-fit">
-            <div className="relative">
+    <section dir="rtl" className="h-fit w-full lg:col-span-2">
+      <div className="w-full bg-white border border-gray-100 rounded-2xl shadow-sm p-5 md:p-7 space-y-7">
+        {/* Doctor Header */}
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+          <div className="relative shrink-0">
+            <div className="size-24 md:size-28 rounded-full overflow-hidden ring-4 ring-blue-50 border border-blue-100">
               <Image
                 src={
                   doctor.picture
                     ? BASE_URL + doctor.picture
                     : "/images/doctorAvatar/men.png"
                 }
-                alt="doctor-img"
-                width={100}
-                height={100}
+                alt={doctor.fullName}
+                width={112}
+                height={112}
                 unoptimized
+                className="w-full h-full object-cover"
               />
             </div>
-            <div className="flex items-center justify-center">
-              <Stars readOnly={true} value={doctor.score?.average ?? 0} />
-            </div>
-          </div>
-          <div className="space-y-2">
-            <p className="font-semibold">{doctor.fullName}</p>
-            <p className="text-gray-500">{doctor.expertiseName}</p>
-            <TooltipUI title="تعداد ویزیت ماه" className="size-fit">
-              <span className="flex items-center justify-start gap-1">
-                <ICONS.User className="size-5" />
-                <p className="text-lg">
-                  {toPersianDigits(doctor.monthlyVisitCount || 10)}
-                </p>
-              </span>
-            </TooltipUI>
-          </div>
-        </div>
 
-        <div className="space-y-1 ">
-          {doctorInfos.map(({ id, label, value, icon: Icon }) => (
-            <div key={id}>
-              <span className="text-gray-600 text-center">
-                <Icon className="md:inline-block size-6 text-center mx-auto md:ml-2" />
-                <p className="md:inline-block text-[17px]">{`${label} : ${value}`}</p>
+            <span className="absolute bottom-1 left-1 size-4 bg-green-500 border-[3px] border-white rounded-full" />
+          </div>
+
+          <div className="flex-1 min-w-0 text-center sm:text-right space-y-3">
+            <div className="space-y-1">
+              <h2 className="text-lg md:text-xl font-bold text-gray-800">
+                {doctor.fullName}
+              </h2>
+
+              <p className="text-sm text-gray-500">
+                {doctor.expertiseName || "تخصص ثبت نشده"}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-center sm:justify-start gap-2">
+              <Stars readOnly value={doctor.score?.average ?? 0} />
+
+              <span className="text-xs text-gray-400">
+                ({toPersianDigits(doctor.commentCount)} نظر)
               </span>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* <div className="space-y-4">
-        <h2 className="text-lg text-slate-700 font-semibold text-center">
-          خدمات قابل ارائه
-        </h2>
-        <Services
-          services={doctor.availableServices?.map((s) => s.name) || []}
-        />
-      </div>
+            <div className="flex flex-wrap justify-center sm:justify-start gap-2">
+              <span className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-xs font-medium px-3 py-2 rounded-lg">
+                <ICONS.User className="size-4" />
+                {toPersianDigits(doctor.monthlyVisitCount || 0)}
+                <span>ویزیت ماهانه</span>
+              </span>
 
-      <div className="space-y-4">
-        <h2 className="text-lg text-slate-700 font-semibold text-center">
-          مقالات
-        </h2>
-
-        <DoctorBlogsSlider doctorId={doctor.id} />
-      </div>
-
-      <div className="space-y-4">
-        <h2 className="text-lg text-slate-700 font-semibold text-center">
-          بیوگرافی
-        </h2>
-        <div className="rounded-xl bg-gray-100 text-gray-600 text-justify px-7 py-5">
-          {doctor.bio || "اطلاعاتی ثبت نشده است"}
-        </div>
-      </div> */}
-
-      {/* <div className="border border-gray-200 rounded-xl p-5 space-y-4">
-        <h2 className="font-semibold text-slate-700">{`نظرات در مورد دکتر ${doctor.fullName}`}</h2>
-
-        {survey.map((s, index) => (
-          <div key={index}>
-            <div className="flex items-center justify-between text-base px-2 space-y-1">
-              <p>{s.title}</p>
-              <p>{s.score.toLocaleString("fa-IR")}%</p>
+              <span className="inline-flex items-center gap-1.5 bg-green-50 text-green-700 text-xs font-medium px-3 py-2 rounded-lg">
+                <span className="size-2 rounded-full bg-green-500" />
+                پزشک فعال
+              </span>
             </div>
-            <Bar value={s.score} variant="success" />
           </div>
-        ))}
-      </div> */}
+        </div>
 
-      {/* <Commnets
-        doctorId={doctor.id}
-        headerTitle="لطفا تجربه درمان خود را از ویزیت پزشک بنویسید:"
-        headerSubtitle="کیفیت درمان، مدت زمان درمان، دارو های مصرفی و نحوه برخورد پزشک"
-      /> */}
+        {/* Divider */}
+        <div className="border-t border-gray-100" />
+
+        {/* Doctor Information */}
+        <div className="space-y-4">
+          <h3 className="text-sm font-bold text-gray-700">اطلاعات پزشک</h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {doctorInfos.map(({ id, label, value, icon: Icon }) => (
+              <div
+                key={id}
+                className={`flex items-start gap-3 p-3.5 bg-gray-50 hover:bg-blue-50/60 rounded-xl transition-colors ${
+                  id === 3 || id === 4 ? "sm:col-span-2" : ""
+                }`}
+              >
+                <div className="size-10 shrink-0 flex items-center justify-center rounded-lg bg-white border border-gray-100 text-blue-600">
+                  <Icon className="size-5" />
+                </div>
+
+                <div className="flex-1 min-w-0 space-y-1">
+                  <p className="text-xs text-gray-400">{label}</p>
+
+                  <p className="text-sm font-medium text-gray-700 leading-6 break-words">
+                    {value}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

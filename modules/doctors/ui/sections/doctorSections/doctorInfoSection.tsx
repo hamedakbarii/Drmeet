@@ -15,7 +15,7 @@ export const DoctorInfoSection = ({
   centerId,
 }: DoctorInfoSectionProps) => {
   return (
-    <Grid className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <Grid className="grid lg:grid-cols-3 gap-5">
       <DoctorInfo doctor={doctor} />
       <VisitInfo doctor={doctor} centerId={centerId} />
     </Grid>
