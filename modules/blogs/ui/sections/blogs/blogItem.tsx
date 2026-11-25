@@ -12,14 +12,22 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const BlogItem = ({ blog }: BlogItemProps) => {
+  const truncate = (text: string, maxLength: number = 100) => {
+    if (!text) return "";
+
+    if (text.length <= maxLength) return text;
+
+    return text.slice(0, maxLength).trim() + "...";
+  };
+
   return (
     <Link
       href={`/blogs/${blog.id}`}
       className="group bg-white rounded-xl overflow-hidden shadow-sm transition-all duration-300 border border-gray-100/80 h-[400px] flex flex-col"
     >
       <div className="flex flex-col">
-        <div className="flex items-center gap-2.5 mb-3 p-2">
-          <div className="relative size-8 rounded-full overflow-hidden ring-2 ring-white shadow-sm flex-shrink-0">
+        <div className="flex items-center gap-1 p-2">
+          <div className="relative size-6 rounded-full overflow-hidden ring-2 ring-white shadow-sm flex-shrink-0">
             <Image
               fill
               src={
@@ -32,7 +40,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
               unoptimized
             />
           </div>
-          <p className="text-sm font-medium text-gray-700 truncate">
+          <p className="text-sm font-medium text-gray-400 truncate">
             {blog.author.name}
           </p>
         </div>
@@ -56,8 +64,8 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           {blog.title}
         </h3>
 
-        <p className="text-sm text-gray-500 line-clamp-2 flex-1 leading-relaxed">
-          {blog.summaryText}
+        <p className="text-sm text-gray-500 line-clamp-2 flex-1 leading-relaxed text-justify">
+          {truncate(blog.summaryText, 50)}
         </p>
 
         <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">

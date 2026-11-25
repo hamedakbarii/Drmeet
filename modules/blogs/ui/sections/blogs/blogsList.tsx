@@ -46,9 +46,9 @@ export const BlogsList = () => {
     allSearchParams?.pageSize,
   ]);
 
-  useEffect(() => {
-    console.log("--blogs:", blogs);
-  }, [blogs]);
+  // useEffect(() => {
+  //   console.log("--blogs:", blogs);
+  // }, [blogs]);
 
   if (isLoading)
     return (
@@ -62,7 +62,7 @@ export const BlogsList = () => {
       </div>
     );
 
-  if (!blogs) return <div>مشکلی پیش آمده بعداً تلاش کنید</div>
+  if (!blogs) return <div>مشکلی پیش آمده بعداً تلاش کنید</div>;
 
   return (
     <div className="relative h-full grid grid-rows-[1fr_auto] p-4">

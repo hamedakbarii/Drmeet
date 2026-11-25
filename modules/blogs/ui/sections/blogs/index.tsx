@@ -15,7 +15,7 @@ export const BlogsSection = () => {
   };
 
   return (
-    <section className="w-full h-full flex items-start gap-6">
+    <section className="w-full h-full flex items-start justify-start gap-3 z-10 px-4">
       <Sidebar />
 
       <div className="flex flex-col items-end">
