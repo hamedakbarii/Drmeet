@@ -48,4 +48,5 @@ type IHandlers = {
   getServicesByAdmin: (reset?: boolean) => Promise<void>;
   getServicesByCenter: (reset?: boolean) => Promise<void>;
   getServiceById: () => Promise<void>;
+  deleteService: (servicesAvailableId: number) => Promise<void>;
 };

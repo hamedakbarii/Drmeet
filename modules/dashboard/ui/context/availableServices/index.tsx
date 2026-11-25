@@ -1,8 +1,10 @@
 "use client";
 
 import { createContext, useContext, useState } from "react";
+import toast from "react-hot-toast";
 
 import {
+  deleteService as deleteServiceRequest,
   getAvailableServiceById,
   getAvailableServices,
   getCenterAvailableServices,
@@ -160,6 +162,35 @@ const AvailableServicesProvider = ({
     }
   };
 
+  const deleteService = async (servicesAvailableId: number) => {
+    if (
+      !workPlace ||
+      !workPlace.centerId ||
+      !userInfo ||
+      !userInfo.userRoles.includes(User.Center)
+    )
+      return console.error(
+        "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)",
+      );
+
+    try {
+      setIsLoading(true);
+
+      const res = await deleteServiceRequest({
+        centerId: workPlace.centerId,
+        servicesAvailableId,
+      });
+      if (!res) return;
+
+      toast.success(res.message ?? "خدمت با موفقیت حذف شد.");
+      await getServicesByCenter();
+    } catch (error) {
+      console.log("ERROR_IN_DELETING_SERVICE_IN_CONTEXT", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const value: ICtxValue = {
     states: {
       isLoading,
@@ -186,6 +217,7 @@ const AvailableServicesProvider = ({
       getServicesByAdmin,
       getServicesByCenter,
       getServiceById,
+      deleteService,
     },
   };
 

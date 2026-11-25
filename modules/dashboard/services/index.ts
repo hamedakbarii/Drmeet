@@ -598,6 +598,31 @@ const deleteAvailableService = async (
   }
 };
 
+const deleteService = async (
+  body: IToggleAvailableServiceBody,
+  config?: AxiosRequestConfig<any>,
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      "Center/Update/DeleteServicesAvailable",
+      body,
+      {
+        ...config,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      },
+    );
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (err) {
+    console.log(err);
+    throw err;
+  }
+};
+
 const editCenterGeneralInfo = async (
   body: IEditCenterGeneralInfoBody,
   config?: AxiosRequestConfig<any>,
@@ -3313,4 +3338,5 @@ export {
   setCenterDefaultDoctor,
   getCenterDefaultDoctor,
   cancelCenterAppointment,
+  deleteService,
 };

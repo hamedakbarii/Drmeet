@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 
 import { toggleAvailabeService } from "@/modules/dashboard/services";
 import { ToggleButton } from "@/common/ui/toggleButton";
+import { useConfirm } from "@/common/ui/confirmUI";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 import MuiTable from "@/common/ui/table/muiTable";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
@@ -14,10 +15,12 @@ import { useAvailableServicesCtx } from "../../context/availableServices";
 import { IGetCenterAvailableService } from "../../context/availableServices";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { User } from "@/constants/enums";
+import { ICONS } from "@/constants/icons";
 
 export const CenterTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
+  const confirm = useConfirm();
   const {
     states: {
       isLoading,
@@ -26,12 +29,12 @@ export const CenterTable = () => {
       selectedAvailableService,
     },
     actions: { setSelectedAvailableService, setPageNumber },
-    handlers: { getServicesByCenter },
+    handlers: { getServicesByCenter, deleteService },
   } = useAvailableServicesCtx();
 
   const handleToggle = async (
     servicesAvailableId: number,
-    signal: AbortSignal
+    signal: AbortSignal,
   ) => {
     if (
       !workPlace ||
@@ -40,7 +43,7 @@ export const CenterTable = () => {
       !userInfo.userRoles.includes(User.Center)
     )
       return console.error(
-        "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)",
       );
 
     const { centerId } = workPlace;
@@ -50,7 +53,7 @@ export const CenterTable = () => {
         centerId,
         servicesAvailableId,
       },
-      { signal }
+      { signal },
     );
     if (!res) return;
 
@@ -58,6 +61,20 @@ export const CenterTable = () => {
 
     toast.success(message);
     getServicesByCenter();
+  };
+
+  const deleteHandler = async (id: number, name?: string) => {
+    try {
+      await confirm({
+        description: `آیا از حذف خدمت «${name ?? "انتخاب شده"}» اطمینان دارید؟`,
+        submitLabel: "حذف",
+        cancelLabel: "انصراف",
+      });
+    } catch {
+      return;
+    }
+
+    await deleteService(id);
   };
 
   const columns: IColumn<IGetCenterAvailableService["list"][number]>[] = [
@@ -75,6 +92,20 @@ export const CenterTable = () => {
           <ToggleButton
             currentStatus={v}
             onToggle={(_, signal) => handleToggle(r.id, signal)}
+          />
+        </div>
+      ),
+    },
+    {
+      key: "عملیات",
+      dataIndex: "",
+      title: "عملیات",
+      render: (v, r) => (
+        <div className="flex justify-center">
+          <ICONS.Remove
+            className="text-red-500"
+            size={18}
+            onClick={() => deleteHandler(r.serviceId, r.name)}
           />
         </div>
       ),
