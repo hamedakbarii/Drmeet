@@ -60,7 +60,7 @@ export const Actions = () => {
       !userInfo.userRoles.includes(User.Center)
     )
       return console.error(
-        "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)"
+        "UnAuthorized! (You're either NOT LoggedIn or recognized as Center.)",
       );
 
     if (!selectedAvailableService || !centerServicesList) return;
@@ -114,37 +114,37 @@ export const Actions = () => {
     },
   ];
 
-  if (userInfo && userInfo.userRoles.includes(User.Center))
-    actionButtons.splice(1, 0, {
-      label: "حذف",
-      icon: (
-        <ICONS.Remove
-          className={cn(
-            "size-5",
-            selectedAvailableService && !isLoading && "text-rose-600 "
-          )}
-        />
-      ),
-      onClick: handleRemove,
-      disabled: !selectedAvailableService || isLoading,
-    });
-  if (userInfo && userInfo.userRoles.includes(User.Admin))
-    actionButtons.splice(1, 0, {
-      label: "ویرایش",
-      icon: (
-        <ICONS.Edit
-          className={cn(
-            "size-5",
-            selectedAvailableService && !isLoading && "text-sky-600"
-          )}
-        />
-      ),
-      onClick: () => {
-        setActions((prev) => ({ ...prev, edit: true }));
-        getServiceById();
-      },
-      disabled: !selectedAvailableService || isLoading,
-    });
+  // if (userInfo && userInfo.userRoles.includes(User.Center))
+  //   actionButtons.splice(1, 0, {
+  //     label: "حذف",
+  //     icon: (
+  //       <ICONS.Remove
+  //         className={cn(
+  //           "size-5",
+  //           selectedAvailableService && !isLoading && "text-rose-600 "
+  //         )}
+  //       />
+  //     ),
+  //     onClick: handleRemove,
+  //     disabled: !selectedAvailableService || isLoading,
+  //   });
+  // if (userInfo && userInfo.userRoles.includes(User.Admin))
+  //   actionButtons.splice(1, 0, {
+  //     label: "ویرایش",
+  //     icon: (
+  //       <ICONS.Edit
+  //         className={cn(
+  //           "size-5",
+  //           selectedAvailableService && !isLoading && "text-sky-600"
+  //         )}
+  //       />
+  //     ),
+  //     onClick: () => {
+  //       setActions((prev) => ({ ...prev, edit: true }));
+  //       getServiceById();
+  //     },
+  //     disabled: !selectedAvailableService || isLoading,
+  //   });
 
   return (
     <div className="flex items-center gap-2">

@@ -16,6 +16,7 @@ import { IGetCenterAvailableService } from "../../context/availableServices";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { User } from "@/constants/enums";
 import { ICONS } from "@/constants/icons";
+import { TooltipUI } from "@/common/ui/tooltipUI";
 
 export const CenterTable = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -102,11 +103,13 @@ export const CenterTable = () => {
       title: "عملیات",
       render: (v, r) => (
         <div className="flex justify-center">
-          <ICONS.Remove
-            className="text-red-500"
-            size={18}
-            onClick={() => deleteHandler(r.serviceId, r.name)}
-          />
+          <TooltipUI title="حذف">
+            <ICONS.Remove
+              className="text-red-500"
+              size={18}
+              onClick={() => deleteHandler(r.serviceId, r.name)}
+            />
+          </TooltipUI>
         </div>
       ),
     },

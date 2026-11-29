@@ -7,6 +7,7 @@ import { useStoreStaticData } from "@/hooks/useStoreStaticData";
 import useDebounce from "@/hooks/useDebounce";
 
 import { AutocompleteCustom } from "@/common/ui/autoCompleteUI";
+import { getAvailableServicesSelectList } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { SearchResultModal } from "./searchResultModal";
@@ -81,6 +82,9 @@ const SearchInput = () => {
   const [cityOptions, setCityOptions] = useState<
     ICustomAutoCompleteOptions<string, number>[]
   >([]);
+  const [serviceOptions, setServiceOptions] = useState<
+    ICustomAutoCompleteOptions<string, string>[]
+  >([]);
 
   const router = useRouter();
 
@@ -139,6 +143,33 @@ const SearchInput = () => {
     }));
 
     setCityOptions((prev) =>
+      params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
+    );
+
+    return data;
+  };
+
+  const loadServiceOptions = async (
+    params: ISelectListParams,
+    signal?: AbortSignal,
+  ) => {
+    const data = await getAvailableServicesSelectList(
+      {
+        Q: params.searchedValue,
+        PageNumber: params.PageNumber,
+        PageSize: params.PageSize,
+      },
+      { signal },
+    );
+
+    if (!data) return;
+
+    const newOptions = data.list.map((d) => ({
+      label: d.name,
+      value: d.id.toString(),
+    }));
+
+    setServiceOptions((prev) =>
       params.PageNumber === 1 ? [...newOptions] : [...prev, ...newOptions],
     );
 
@@ -259,6 +290,25 @@ const SearchInput = () => {
             className="!w-full !rounded-md !pr-[130px] !m-0 !p-0 !text-base !font-medium !bg-white !border-2 !border-gray-200 !text-gray-100 focus:!outline-none placeholder:!text-base"
           />
         );
+      case "serviceName":
+        return (
+          <AutocompleteCustom
+            key={state.categoryType}
+            aria-label="service-select"
+            selectOption={serviceOptions}
+            value={
+              serviceOptions.find((o) => o.label === state.inputValue) ?? null
+            }
+            onChange={(o) => {
+              dispatchFunc({
+                type: ActionKind.InputValue,
+                payload: o ? o.label : "",
+              });
+            }}
+            className="!w-full !rounded-md !pr-[130px] !m-0 !p-0 !text-base !font-medium !bg-white !border-2 !border-gray-200 !text-gray-100 focus:!outline-none placeholder:!text-base"
+            onLoadMore={loadServiceOptions}
+          />
+        );
       default:
         return (
           <input
@@ -296,6 +346,10 @@ const SearchInput = () => {
       case "centerId":
         return {
           centerId: debouncedValue,
+        };
+      case "serviceName":
+        return {
+          q: debouncedValue,
         };
 
       default:
