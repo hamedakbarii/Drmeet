@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import moment from "jalali-moment";
 import Box from "@mui/material/Box";
 import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
 import { TreeItem } from "@mui/x-tree-view/TreeItem";
@@ -19,6 +20,7 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { ToggleButton } from "@/common/ui/toggleButton";
 
 import { useFeedbackCtx } from "../../context/feedback";
+import { getFeedbackSender } from "./sender";
 
 import { ICONS } from "@/constants/icons";
 import { IGetFeedBackResponse } from "@/modules/dashboard/services/models/IGetFeedBackResponse";
@@ -57,6 +59,11 @@ const TreeItemRender = ({
     handlers: { getFeedbackList },
   } = useFeedbackCtx();
   const confirm = useConfirm();
+
+  const sender = getFeedbackSender(item);
+  const createDate = item.createDate
+    ? moment(item.createDate).format("jYYYY/jMM/jDD - HH:mm")
+    : undefined;
 
   const { isPending: IsDeletingQuestion, onSubmit: onDeleteQuestion } =
     useAbortableCall(
@@ -139,10 +146,52 @@ const TreeItemRender = ({
       key={item.id}
       itemId={item.text + item.id}
       label={
-        <div className="flex items-center justify-between">
-          <p className="text-gray-600">{item.text}</p>
+        <div className="flex items-center justify-between gap-3 py-1">
+          <div className="min-w-0 flex-1">
+            <p className="text-gray-600">{item.text}</p>
 
-          <div className="flex items-center gap-2">
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500">
+              <span className="inline-flex items-center gap-1">
+                <ICONS.User className="size-3.5" />
+                {sender.name ?? "کاربر مهمان"}
+              </span>
+
+              {sender.mobile && (
+                <span
+                  dir="ltr"
+                  className="inline-flex items-center gap-1"
+                >
+                  <ICONS.Call className="size-3.5" />
+                  {sender.mobile}
+                </span>
+              )}
+
+              {sender.nationalCode && (
+                <span
+                  dir="ltr"
+                  className="inline-flex items-center gap-1"
+                >
+                  <ICONS.IdCard className="size-3.5" />
+                  {sender.nationalCode}
+                </span>
+              )}
+
+              {createDate && (
+                <span className="inline-flex items-center gap-1">
+                  <ICONS.Clock className="size-3.5" />
+                  {createDate}
+                </span>
+              )}
+
+              {item.type && (
+                <span className="rounded-full bg-blue-50 px-2 py-0.5 text-blue-600">
+                  {item.type}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
             <TooltipUI title="افزودن">
               <ButtonUI
                 disabled={IsDeletingQuestion}

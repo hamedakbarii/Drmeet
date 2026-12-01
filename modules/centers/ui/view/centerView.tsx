@@ -38,6 +38,7 @@ import Portfolio from "../sections/center/portfolio";
 import { WorkingHours } from "../sections/center/workingHours";
 import Biography from "@/common/ui/biography";
 import Socials from "../sections/center/socials";
+import { CenterFeedback } from "../sections/center/centerFeedback";
 
 interface CenterViewProps {
   centerData: IGetCenterByIdResponse;
@@ -421,6 +422,9 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
         ),
       )}
 
+      {/* Contact / Feedback */}
+      <CenterFeedback centerId={centerId} />
+
       {/* Working Hours */}
       <WorkingHours centerId={centerId} />
 
@@ -522,7 +526,7 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
                   بیمه‌ها
                 </a>
                 <a
-                  href="#"
+                  href="#feedback"
                   className="block text-slate-300 hover:text-white transition-colors text-sm"
                 >
                   تماس با ما

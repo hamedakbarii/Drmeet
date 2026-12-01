@@ -2096,10 +2096,14 @@ const getFeedBack = async (
 ) => {
   try {
     const res = await customAxios.get<IResBase<IGetFeedBackResponse>>(
-      "Center/Feedback/GetFeedback",
+      "Center/Feedback",
       {
         ...config,
         params,
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
       },
     );
     if (!res || !res.data) return;
@@ -2118,11 +2122,12 @@ const createFeedback = async (
 ) => {
   try {
     const res = await customAxios.post<IResBase<null>>(
-      "Center/Feedback/CreateFeedbackCenter",
+      "Center/Feedback",
       body,
       {
         ...config,
         headers: {
+          ...config?.headers,
           requiresAuth: true,
         },
       },
@@ -2140,12 +2145,13 @@ const toggleFeedbackStatus = async (
   config?: AxiosRequestConfig<any>,
 ) => {
   try {
-    const res = await customAxios.post<IResBase<null>>(
-      "Center/Feedback/UpdateStatusFeedback",
+    const res = await customAxios.put<IResBase<null>>(
+      "Center/Feedback",
       body,
       {
         ...config,
         headers: {
+          ...config?.headers,
           requiresAuth: true,
         },
       },
@@ -2163,16 +2169,14 @@ const deleteFeedback = async (
   config?: AxiosRequestConfig<any>,
 ) => {
   try {
-    const res = await customAxios.post<IResBase<null>>(
-      "Center/Feedback/DeleteFeedback",
-      body,
-      {
-        ...config,
-        headers: {
-          requiresAuth: true,
-        },
+    const res = await customAxios.delete<IResBase<null>>("Center/Feedback", {
+      ...config,
+      data: body,
+      headers: {
+        ...config?.headers,
+        requiresAuth: true,
       },
-    );
+    });
     if (!res || !res.data) return;
 
     return res.data;
