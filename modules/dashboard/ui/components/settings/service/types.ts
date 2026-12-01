@@ -14,6 +14,14 @@ interface IcenterSetting {
   articlesIsActive: boolean;
   commentsIsActive: boolean;
   socialIsActive: boolean;
+  portfolioIsActive: boolean;
+}
+
+export interface ICenterHomePageSetting {
+  id: number;
+  name: string;
+  isActive: boolean;
+  displayOrder: number;
 }
 
 export default IcenterSetting;

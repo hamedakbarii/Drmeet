@@ -26,9 +26,13 @@ import Doctors from "../sections/center/doctors/doctors";
 import moment from "jalali-moment";
 import ServicesPage from "../sections/center/services";
 import { GetCenterHomePageSetting } from "@/modules/dashboard/ui/components/settings/service";
+import {
+  buildCenterHomePageBlocks,
+  CenterHomePageSettingKey,
+} from "@/modules/dashboard/ui/components/settings/service/homePageSettings";
 import About from "../sections/center/about";
-import { useEffect, useState } from "react";
-import IcenterSetting from "@/modules/dashboard/ui/components/settings/service/types";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { ICenterHomePageSetting } from "@/modules/dashboard/ui/components/settings/service/types";
 import toast from "react-hot-toast";
 import Portfolio from "../sections/center/portfolio";
 import { WorkingHours } from "../sections/center/workingHours";
@@ -47,90 +51,115 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
 
   const centerId = center.id;
 
-  const [settings, setSettings] = useState<IcenterSetting | null>(null);
+  const [settings, setSettings] = useState<ICenterHomePageSetting[] | null>(
+    null,
+  );
 
   useEffect(() => {
     const fetchSettings = async () => {
       try {
         const data = await GetCenterHomePageSetting({ centerId });
-        setSettings(data);
+        setSettings(data ?? []);
       } catch (error) {
         console.error("Error fetching settings:", error);
         toast.error("خطا در دریافت تنظیمات");
-      } finally {
       }
     };
 
     fetchSettings();
   }, [centerId]);
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white relative flex flex-col justify-between">
-      {settings?.articlesIsActive === false &&
-        settings?.biographyIsActive === false &&
-        settings?.centerInfoIsActive === false &&
-        settings?.centerStatisticsIsActive === false &&
-        settings?.commentsIsActive === false &&
-        settings?.departmentIsActive === false &&
-        settings?.doctorsIsActive === false &&
-        settings?.frequentlyQuestionIsActive === false &&
-        settings?.imageGalleryIsActive === false &&
-        settings?.insuranceIsActive === false &&
-        settings?.locationIsActive === false &&
-        settings?.supplementaryIsActive === false && (
-          <div className="flex flex-col gap-2 justify-center items-center p-6 border border-slate-100 rounded-xl shadow-xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ">
-            <p className="text-justify">
-              هیچ اطلاعاتی برای نمایش وجود ندارد. در صورتی که مدیر مرکز هستید،
-              با مراجعه به پنل مرکز نسبت به تنظیم چیدمان جهت نمایش اقدام نمایید.
-            </p>
+  const blocks = useMemo(() => buildCenterHomePageBlocks(settings), [settings]);
 
-            <Link
-              href={"/login"}
-              className="bg-primary px-4 py-2 text-white rounded-xl text-sm"
-            >
-              ورود به پنل مرکز
-            </Link>
+  const cards: Partial<Record<CenterHomePageSettingKey, ReactNode>> = {
+    departmentIsActive: (
+      <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+            <Stethoscope className="text-blue-600" size={22} />
           </div>
-        )}
-
-      {/* Hero Section*/}
-      <section className="relative">
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent" />
-        <div className="h-[200px]"></div>
-
-        {/* Overlay Content */}
-        <div className="absolute bottom-0 left-0 right-0 z-0 p-6 md:p-12 text-white">
-          <div className="container mx-auto">
-            <div className="flex flex-col md:flex-row justify-center items-center md:items-end md:justify-between gap-4">
-              <div className="mr-10 md:mr-20">
-                <h1 className="text-xl text-blue-700 md:text-4xl font-bold mb-2 drop-shadow-lg">
-                  {centerData.center.name}
-                </h1>
-                <p className="text-white/90 text-sm md:text-xl flex items-center gap-2">
-                  <MapPin size={20} />
-                  {centerData.center.address || "آدرس ثبت نشده"}
-                </p>
-              </div>
-
-              <div className="flex gap-3 flex-wrap ml-4">
-                <div className="bg-white/20 backdrop-blur-md rounded-xl px-6 py-3 border border-white/30">
-                  <p className="text-sm opacity-80 py-1">تاریخ تاسیس</p>
-                  <p className="text-lg font-bold flex gap-2">
-                    {centerData.center.dateOfEstablishment
-                      ? moment(centerData.center.dateOfEstablishment).format(
-                          "jYYYY/jM/jD",
-                        )
-                      : "ثبت نشده"}
-                    <Calendar size={24} />
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <h3 className="text-xl font-bold text-slate-800">بخش‌ها</h3>
         </div>
-      </section>
+        <div className="grid grid-cols-2 gap-2">
+          {centerData.centerDepartment?.map((d) => (
+            <span
+              key={d.departmentId}
+              className="bg-blue-50 text-blue-700 px-4 py-2 rounded-xl text-sm font-medium"
+            >
+              {d.departmentName}
+            </span>
+          )) || <span className="text-slate-400">بخشی ثبت نشده</span>}
+        </div>
+      </div>
+    ),
 
-      {/* Quick Stats */}
+    insuranceIsActive: (
+      <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+            <Shield className="text-green-600" size={22} />
+          </div>
+          <h3 className="text-xl font-bold text-slate-800">بیمه‌های پایه</h3>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {centerData.contractedBasicInsurances?.map((c) => (
+            <div
+              key={c.id}
+              className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-xl"
+            >
+              <div className="relative size-8 rounded-full overflow-hidden border-2 border-white shadow-sm">
+                <Image
+                  fill
+                  src={BASE_URL + c.picture}
+                  alt={c.name}
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+              <span className="text-sm font-medium text-green-700">
+                {c.name}
+              </span>
+            </div>
+          )) || <span className="text-slate-400">بیمه‌ای ثبت نشده</span>}
+        </div>
+      </div>
+    ),
+
+    supplementaryIsActive: (
+      <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+            <Award className="text-purple-600" size={22} />
+          </div>
+          <h3 className="text-xl font-bold text-slate-800">بیمه‌های تکمیلی</h3>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {centerData.contractedSupplementalInsurances?.map((c) => (
+            <div
+              key={c.id}
+              className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-xl"
+            >
+              <div className="relative size-8 rounded-full overflow-hidden border-2 border-white shadow-sm">
+                <Image
+                  fill
+                  src={BASE_URL + c.picture}
+                  alt={c.name}
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+              <span className="text-sm font-medium text-purple-700">
+                {c.name}
+              </span>
+            </div>
+          )) || <span className="text-slate-400">بیمه‌ای ثبت نشده</span>}
+        </div>
+      </div>
+    ),
+  };
+
+  const sections: Partial<Record<CenterHomePageSettingKey, ReactNode>> = {
+    centerStatisticsIsActive: (
       <section className="container mx-auto px-4 -mt-4 md:-mt-8 relative z-10">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
           {/* Department */}
@@ -209,234 +238,188 @@ export const CenterView = ({ centerData, doctorId }: CenterViewProps) => {
           </div>
         </div>
       </section>
+    ),
 
-      {settings?.sliderIsActive && (
-        <section className="w-[100%] mx-auto px-4 py-16">
-          <CenterSliderSection
-            name={centerData.center.name}
-            mainPicture={centerData.center.mainPicture}
-            sliders={centerData.centerSliders}
+    sliderIsActive: (
+      <section className="w-[100%] mx-auto px-4 py-16">
+        <CenterSliderSection
+          name={centerData.center.name}
+          mainPicture={centerData.center.mainPicture}
+          sliders={centerData.centerSliders}
+        />
+      </section>
+    ),
+
+    centerInfoIsActive: <About center={center} />,
+
+    doctorsIsActive: (
+      <Doctors centerData={centerData} doctorId={doctorId} />
+    ),
+
+    servicesIsActive: (
+      <ServicesPage
+        servicesAvailable={servicesAvailable}
+        centerData={centerData}
+      />
+    ),
+
+    imageGalleryIsActive: (
+      <PictureGallery
+        pictures={centerData.picture.map((p) => ({
+          picture: p.picture,
+          caption: PictureTypesLabel[p.pictureType],
+        }))}
+      />
+    ),
+
+    biographyIsActive: <Biography center={center} />,
+
+    portfolioIsActive: <Portfolio centerId={center.id} />,
+
+    frequentlyQuestionIsActive: <CenterQA centerId={center.id} />,
+
+    locationIsActive: (
+      <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-around">
+          <Image
+            src="/images/location.png"
+            alt="موقعیت مکانی"
+            width={500}
+            height={400}
+            className="object-contain"
           />
-        </section>
+
+          <div className="w-full lg:w-[40%] ml-5">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
+                موقعیت مکانی
+              </h2>
+            </div>
+
+            <div className="bg-white rounded-3xl overflow-hidden border border-slate-100">
+              <div className="h-[400px]">
+                {centerData.center.location?.latitude &&
+                centerData.center.location?.longitude &&
+                centerData.center.location.latitude !== 0 &&
+                centerData.center.location.longitude !== 0 ? (
+                  <MapUI
+                    coordination={{
+                      lat: centerData.center.location.latitude,
+                      lng: centerData.center.location.longitude,
+                    }}
+                  />
+                ) : (
+                  <div className="flex items-center justify-center h-full bg-gradient-to-br from-blue-50 to-indigo-50 flex-col gap-4 p-8">
+                    <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center">
+                      <MapPin size={48} className="text-blue-400" />
+                    </div>
+                    <p className="text-lg font-medium text-slate-600">
+                      موقعیت مکانی ثبت نشده
+                    </p>
+                    {centerData.center.address && (
+                      <>
+                        <p className="text-sm text-slate-400 text-center max-w-md">
+                          {centerData.center.address}
+                        </p>
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                            centerData.center.address,
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/30"
+                        >
+                          <MapPin size={18} />
+                          مشاهده در نقشه
+                        </a>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    ),
+
+    articlesIsActive: <Blogs centerId={center.id} />,
+
+    commentsIsActive: null,
+
+    socialIsActive: <Socials />,
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white relative flex flex-col justify-between">
+      {settings !== null && blocks.length === 0 && (
+        <div className="flex flex-col gap-2 justify-center items-center p-6 border border-slate-100 rounded-xl shadow-xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ">
+          <p className="text-justify">
+            هیچ اطلاعاتی برای نمایش وجود ندارد. در صورتی که مدیر مرکز هستید، با
+            مراجعه به پنل مرکز نسبت به تنظیم چیدمان جهت نمایش اقدام نمایید.
+          </p>
+
+          <Link
+            href={"/login"}
+            className="bg-primary px-4 py-2 text-white rounded-xl text-sm"
+          >
+            ورود به پنل مرکز
+          </Link>
+        </div>
       )}
 
-      {settings?.centerInfoIsActive && <About center={center} />}
+      {/* Hero Section*/}
+      <section className="relative">
+        <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent" />
+        <div className="h-[200px]"></div>
 
-      {settings?.doctorsIsActive && (
-        <Doctors centerData={centerData} doctorId={doctorId} />
-      )}
-
-      {/* Departments & Insurances */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Departments */}
-          {settings?.departmentIsActive && (
-            <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
-                  <Stethoscope className="text-blue-600" size={22} />
-                </div>
-                <h3 className="text-xl font-bold text-slate-800">بخش‌ها</h3>
+        {/* Overlay Content */}
+        <div className="absolute bottom-0 left-0 right-0 z-0 p-6 md:p-12 text-white">
+          <div className="container mx-auto">
+            <div className="flex flex-col md:flex-row justify-center items-center md:items-end md:justify-between gap-4">
+              <div className="mr-10 md:mr-20">
+                <h1 className="text-xl text-blue-700 md:text-4xl font-bold mb-2 drop-shadow-lg">
+                  {centerData.center.name}
+                </h1>
+                <p className="text-white/90 text-sm md:text-xl flex items-center gap-2">
+                  <MapPin size={20} />
+                  {centerData.center.address || "آدرس ثبت نشده"}
+                </p>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                {centerData.centerDepartment?.map((d) => (
-                  <span
-                    key={d.departmentId}
-                    className="bg-blue-50 text-blue-700 px-4 py-2 rounded-xl text-sm font-medium"
-                  >
-                    {d.departmentName}
-                  </span>
-                )) || <span className="text-slate-400">بخشی ثبت نشده</span>}
+
+              <div className="flex gap-3 flex-wrap ml-4">
+                <div className="bg-white/20 backdrop-blur-md rounded-xl px-6 py-3 border border-white/30">
+                  <p className="text-sm opacity-80 py-1">تاریخ تاسیس</p>
+                  <p className="text-lg font-bold flex gap-2">
+                    {centerData.center.dateOfEstablishment
+                      ? moment(centerData.center.dateOfEstablishment).format(
+                          "jYYYY/jM/jD",
+                        )
+                      : "ثبت نشده"}
+                    <Calendar size={24} />
+                  </p>
+                </div>
               </div>
             </div>
-          )}
-
-          {/* Basic Insurances */}
-          {settings?.insuranceIsActive && (
-            <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
-                  <Shield className="text-green-600" size={22} />
-                </div>
-                <h3 className="text-xl font-bold text-slate-800">
-                  بیمه‌های پایه
-                </h3>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {centerData.contractedBasicInsurances?.map((c) => (
-                  <div
-                    key={c.id}
-                    className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-xl"
-                  >
-                    <div className="relative size-8 rounded-full overflow-hidden border-2 border-white shadow-sm">
-                      <Image
-                        fill
-                        src={BASE_URL + c.picture}
-                        alt={c.name}
-                        className="object-cover"
-                        unoptimized
-                      />
-                    </div>
-                    <span className="text-sm font-medium text-green-700">
-                      {c.name}
-                    </span>
-                  </div>
-                )) || <span className="text-slate-400">بیمه‌ای ثبت نشده</span>}
-              </div>
-            </div>
-          )}
-
-          {/* Supplemental Insurances */}
-          {settings?.supplementaryIsActive && (
-            <div className="bg-white rounded-3xl p-8 border border-slate-100 h-auto min-h-[300px]">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
-                  <Award className="text-purple-600" size={22} />
-                </div>
-                <h3 className="text-xl font-bold text-slate-800">
-                  بیمه‌های تکمیلی
-                </h3>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {centerData.contractedSupplementalInsurances?.map((c) => (
-                  <div
-                    key={c.id}
-                    className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-xl"
-                  >
-                    <div className="relative size-8 rounded-full overflow-hidden border-2 border-white shadow-sm">
-                      <Image
-                        fill
-                        src={BASE_URL + c.picture}
-                        alt={c.name}
-                        className="object-cover"
-                        unoptimized
-                      />
-                    </div>
-                    <span className="text-sm font-medium text-purple-700">
-                      {c.name}
-                    </span>
-                  </div>
-                )) || <span className="text-slate-400">بیمه‌ای ثبت نشده</span>}
-              </div>
-            </div>
-          )}
+          </div>
         </div>
       </section>
 
-      {settings?.servicesIsActive && (
-        <ServicesPage
-          servicesAvailable={servicesAvailable}
-          centerData={centerData}
-        />
-      )}
-
-      {settings?.imageGalleryIsActive && (
-        <PictureGallery
-          pictures={centerData.picture.map((p) => ({
-            picture: p.picture,
-            caption: PictureTypesLabel[p.pictureType],
-          }))}
-        />
-      )}
-
-      {settings?.biographyIsActive && <Biography center={center} />}
-
-      <Portfolio centerId={center.id} />
-
-      {/* Q&A */}
-      {settings?.frequentlyQuestionIsActive && (
-        <CenterQA centerId={center.id} />
-      )}
-
-      {/* Location */}
-      {settings?.locationIsActive && (
-        <section className="container mx-auto px-4 py-16 bg-gradient-to-b from-white to-slate-50/50">
-          <div className="flex flex-col-reverse lg:flex-row items-center justify-around">
-            <Image
-              src="/images/location.png"
-              alt="موقعیت مکانی"
-              width={500}
-              height={400}
-              className="object-contain"
-            />
-
-            <div className="w-full lg:w-[40%] ml-5">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-                <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-                  موقعیت مکانی
-                </h2>
-              </div>
-
-              <div className="bg-white rounded-3xl overflow-hidden border border-slate-100">
-                <div className="h-[400px]">
-                  {centerData.center.location?.latitude &&
-                  centerData.center.location?.longitude &&
-                  centerData.center.location.latitude !== 0 &&
-                  centerData.center.location.longitude !== 0 ? (
-                    <MapUI
-                      coordination={{
-                        lat: centerData.center.location.latitude,
-                        lng: centerData.center.location.longitude,
-                      }}
-                    />
-                  ) : (
-                    <div className="flex items-center justify-center h-full bg-gradient-to-br from-blue-50 to-indigo-50 flex-col gap-4 p-8">
-                      <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center">
-                        <MapPin size={48} className="text-blue-400" />
-                      </div>
-                      <p className="text-lg font-medium text-slate-600">
-                        موقعیت مکانی ثبت نشده
-                      </p>
-                      {centerData.center.address && (
-                        <>
-                          <p className="text-sm text-slate-400 text-center max-w-md">
-                            {centerData.center.address}
-                          </p>
-                          <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                              centerData.center.address,
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/30"
-                          >
-                            <MapPin size={18} />
-                            مشاهده در نقشه
-                          </a>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
+      {/* Sections ordered by center home page settings */}
+      {blocks.map((block) =>
+        block.type === "cards" ? (
+          <section key="cards" className="container mx-auto px-4 py-16">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {block.keys.map((key) => (
+                <Fragment key={key}>{cards[key]}</Fragment>
+              ))}
             </div>
-          </div>
-        </section>
+          </section>
+        ) : (
+          <Fragment key={block.key}>{sections[block.key]}</Fragment>
+        ),
       )}
-
-      {/* blogs */}
-      {settings?.articlesIsActive && <Blogs centerId={center.id} />}
-
-      {/* Comments */}
-      {/* {settings?.commentsIsActive && (
-        <section className="container mx-auto px-4 py-16">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-800">
-              نظرات
-            </h2>
-          </div>
-          <Commnets
-            centerId={centerData.center.id}
-            headerTitle="تجربه خود را با ما به اشتراک بگذارید"
-            headerSubtitle="کیفیت درمان، مدت زمان درمان، داروهای مصرفی و نحوه برخورد کارکنان"
-          />
-        </section>
-      )} */}
-
-      {/* Socials */}
-      {settings?.socialIsActive && <Socials />}
 
       {/* Working Hours */}
       <WorkingHours centerId={centerId} />
