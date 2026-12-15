@@ -1,5 +1,5 @@
 import { Services } from "@/common/ui/services";
-import React from "react";
+import React, { useEffect } from "react";
 import ServiceDepartment from "./components/serviceDepartment";
 
 interface Iprops {
@@ -8,6 +8,12 @@ interface Iprops {
 }
 
 const ServicesPage = ({ servicesAvailable, centerData }: Iprops) => {
+
+    useEffect(() => {
+    console.log('servicesAvailable',servicesAvailable);
+    
+  }, [servicesAvailable]);
+
   return (
     <section className="container mx-auto px-4 py-16">
       <div className="w-full flex flex-col sm:flex-row sm:gap-5 mb-5">

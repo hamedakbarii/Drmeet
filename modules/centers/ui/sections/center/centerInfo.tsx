@@ -1,7 +1,3 @@
-import Image from "next/image";
-
-import { ToShamsiDate } from "@/lib/dateTimeHelper";
-
 import { Services } from "@/common/ui/services";
 import { PictureGallery } from "@/common/ui/pictureGallery";
 
@@ -16,9 +12,6 @@ import { PictureTypesLabel } from "@/constants/enums";
 interface CenterInfoProps {
   centerData: IGetCenterByIdResponse;
 }
-
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const CenterInfo = ({ centerData }: CenterInfoProps) => {
   const { center, servicesAvailable } = centerData;

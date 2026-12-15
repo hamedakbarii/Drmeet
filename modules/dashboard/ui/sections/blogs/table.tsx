@@ -76,7 +76,7 @@ export const Table = () => {
           ) : (
             <ICONS.NoImage className="text-gray-500" />
           )}
-          <p className="text-sm">{v.name}</p>
+          <p className="text-sm w-32">{v.name}</p>
         </div>
       ),
     },

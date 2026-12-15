@@ -3,7 +3,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
@@ -20,7 +19,6 @@ import { User } from "@/constants/enums";
 
 export const PasswordManagement = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
-  const router = useRouter();
   const {
     states: { isLoading },
     actions: { setIsLoading },
@@ -41,7 +39,7 @@ export const PasswordManagement = () => {
     async (values: z.infer<typeof PasswordManagementSchema>, { signal }) => {
       const { hasAccess, message } = AccessControl(
         [User.Patient],
-        userInfo?.userRoles
+        userInfo?.userRoles,
       );
 
       if (!hasAccess) {
@@ -56,7 +54,7 @@ export const PasswordManagement = () => {
         },
         {
           signal,
-        }
+        },
       );
       if (!res) return null;
 
@@ -66,13 +64,13 @@ export const PasswordManagement = () => {
       toast.success(message);
     },
     (error) => console.log("ERROR_IN_UPDATING_CENTER_PASSWORD", error),
-    (isPending) => setIsLoading(isPending)
+    (isPending) => setIsLoading(isPending),
   );
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="relative h-full space-y-2"
+      className="flex h-full flex-col space-y-2"
     >
       <div className="flex items-center gap-3">
         <div className="!space-y-1">
@@ -109,23 +107,14 @@ export const PasswordManagement = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
+      <div className="mt-auto flex justify-center pb-5">
         <ButtonUI
           loading={isLoading}
           type="submit"
           color="primary"
           className="!text-base !px-7 !py-1"
-          onClick={handleSubmit(onSubmit)}
         >
           ثبت
-        </ButtonUI>
-        <ButtonUI
-          disabled={isLoading}
-          color="error"
-          onClick={() => router.back()}
-          className="!text-base !px-5 !py-1"
-        >
-          برگشت
         </ButtonUI>
       </div>
     </form>

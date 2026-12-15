@@ -3,7 +3,7 @@ import { EditProfileSection } from "../sections/editProfile";
 
 export const EditProfileView = () => {
   return (
-    <main className="flex items-center justify-center h-5/6 space-y-5">
+    <main className="dashboard-fill flex flex-1 flex-col min-h-0 space-y-5">
       <EditProfileProvider>
         <EditProfileSection />
       </EditProfileProvider>

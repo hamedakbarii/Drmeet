@@ -20,7 +20,7 @@ export const CategorySection = () => {
             را تجربه خواهید کرد.
           </p>
           <Link
-            rel="canonical"
+            // rel="canonical"
             href="/doctors"
             className="inline-block text-sm p-2 px-4 rounded-xl bg-white hover:bg-white/90 transition-colors duration-200 ease-in-out"
           >

@@ -320,20 +320,37 @@ export const CenterPortfolio = () => {
     <div className="p-2 flex flex-col relative">
       <div className="w-full flex flex-col items-start gap-2 shrink-0">
         <h2 className="text-lg font-semibold">نمونه کارها</h2>
-        <ButtonUI
-          className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm"
-          onClick={() => setIsShowAddPictureModal(true)}
-          disabled={isLoadingPictures || isAdding}
-        >
-          <TooltipUI title="افزودن تصویر" placement="bottom">
-            <ICONS.Add
-              className={cn(
-                "size-5",
-                !isLoadingPictures && !isAdding && "text-green-600",
-              )}
-            />
-          </TooltipUI>
-        </ButtonUI>
+        <div className="flex items-center gap-2">
+          <ButtonUI
+            className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm"
+            onClick={() => setIsShowAddPictureModal(true)}
+            disabled={isLoadingPictures || isAdding}
+          >
+            <TooltipUI title="افزودن تصویر" placement="bottom">
+              <ICONS.Add
+                className={cn(
+                  "size-5",
+                  !isLoadingPictures && !isAdding && "text-green-600",
+                )}
+              />
+            </TooltipUI>
+          </ButtonUI>
+
+          <ButtonUI
+            className="!min-w-fit !p-1.5 !bg-transparent disabled:!bg-gray-300/50 opacity-60 hover:opacity-100 !border !border-gray-300 !shadow-sm"
+            onClick={() => fetchData()}
+            disabled={isLoadingPictures || isAdding}
+          >
+            <TooltipUI title="بازنشانی" placement="bottom">
+              <ICONS.Refresh
+                className={cn(
+                  "size-5",
+                  isLoadingPictures ? "animate-spin" : "text-sky-600",
+                )}
+              />
+            </TooltipUI>
+          </ButtonUI>
+        </div>
       </div>
 
       <div className="mt-4 h-[calc(100vh-240px)]">

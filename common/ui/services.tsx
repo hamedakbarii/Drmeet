@@ -1,6 +1,6 @@
 "use client";
 
-// import { cn } from "@/lib/cn";
+import { useEffect } from "react";
 import { PopoverCol } from "./popoverCol";
 
 interface CenterServicesProps {
@@ -13,6 +13,8 @@ export const Services = ({ services }: CenterServicesProps) => {
   if (!services || services.length === 0) {
     return <p className="text-slate-500 text-sm">خدماتی ثبت نشده است</p>;
   }
+
+
 
   return (
     <div className="max-h-[300px] overflow-y-auto p-2">

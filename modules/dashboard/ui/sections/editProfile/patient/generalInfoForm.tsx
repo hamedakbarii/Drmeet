@@ -5,7 +5,6 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import moment from "jalali-moment";
-import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import _ from "lodash";
 
@@ -76,7 +75,6 @@ export const GeneralInfoForm = ({
     },
     resolver: zodResolver(EditPatientProfileSchema),
   });
-  const router = useRouter();
 
   console.log({ errors });
   const [insuranceOptions, setInsuranceOptions] = useState<
@@ -241,7 +239,10 @@ export const GeneralInfoForm = ({
   }, []);
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="relative h-full pb-10">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex h-full flex-col pb-10"
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <div className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4">
           <div className="!space-y-1">
@@ -482,23 +483,14 @@ export const GeneralInfoForm = ({
           />
         </div>
       </div>
-      <div className="absolute bottom-5 right-1/2 translate-1/2 flex justify-center items-center gap-2">
+      <div className="mt-auto flex justify-center pt-4">
         <ButtonUI
           loading={isLoading}
           type="submit"
           color="primary"
           className="!text-base !px-7 !py-1"
-          onClick={handleSubmit(onSubmit)}
         >
           ثبت
-        </ButtonUI>
-        <ButtonUI
-          disabled={isLoading}
-          color="error"
-          onClick={() => router.back()}
-          className="!text-base !px-5 !py-1"
-        >
-          برگشت
         </ButtonUI>
       </div>
     </form>
