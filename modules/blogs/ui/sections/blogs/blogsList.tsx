@@ -64,6 +64,13 @@ export const BlogsList = () => {
 
   if (!blogs) return <div>مشکلی پیش آمده بعداً تلاش کنید</div>;
 
+  if (!blogs.list.length)
+    return (
+      <div className="w-full py-16 text-center text-gray-500">
+        مقاله‌ای برای نمایش وجود ندارد
+      </div>
+    );
+
   return (
     <div className="relative h-full grid grid-rows-[1fr_auto] p-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-3">

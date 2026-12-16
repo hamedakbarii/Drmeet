@@ -2,14 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 import { ToShamsiDate } from "@/lib/dateTimeHelper";
+import { editSlider } from "@/modules/dashboard/services";
 
 import MuiTable from "@/common/ui/table/muiTable";
 import { PopoverCol } from "@/common/ui/popoverCol";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { DialogUI } from "@/common/ui/dialogUI";
+import { BadgeUI } from "@/common/ui/badgeUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useCenterSlidersCtx } from "../../../context/sliders";
 
@@ -21,6 +25,7 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const Table = () => {
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const {
     states: { isLoading, pageNumber, centerSlidersList, selectedCenterSlider },
     actions: { setPageNumber, setSelectedCenterSlider },
@@ -28,6 +33,34 @@ export const Table = () => {
   } = useCenterSlidersCtx();
 
   const [openPreview, setOpenPreview] = useState(false);
+  const [togglingId, setTogglingId] = useState<number | null>(null);
+
+  const handleToggleStatus = async (
+    row: IGetCenterSlidersResponse["list"][number],
+  ) => {
+    if (togglingId) return;
+    try {
+      setTogglingId(row.id);
+      const pictureExtension =
+        row.imagePath?.substring(row.imagePath.lastIndexOf(".")) || ".png";
+      const res = await editSlider({
+        id: row.id,
+        title: row.title,
+        picture: row.imagePath,
+        pictureExtension,
+        centerId: userInfo?.user.personalInfo.customId,
+        expireDate: row.expireDate ?? undefined,
+        status: !row.status,
+      });
+      if (!res) return;
+      toast.success(res.message || "وضعیت با موفقیت تغییر کرد");
+      await getSliders();
+    } catch (error) {
+      console.log("ERROR_IN_TOGGLING_SLIDER_STATUS", error);
+    } finally {
+      setTogglingId(null);
+    }
+  };
 
   useEffect(() => {
     getSliders();
@@ -40,6 +73,32 @@ export const Table = () => {
       dataIndex: "title",
       width: 100,
       render: (v: string) => <PopoverCol title={v} maxLengthValue={30} />,
+    },
+    {
+      key: "status",
+      dataIndex: "status",
+      title: "وضعیت",
+      width: 100,
+      render: (v: boolean, row) => (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            disabled={togglingId === row.id}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              handleToggleStatus(row);
+            }}
+            className="disabled:opacity-60"
+          >
+            <BadgeUI
+              label={v ? "فعال" : "غیرفعال"}
+              varriant={v ? "success" : "error"}
+              className="cursor-pointer"
+            />
+          </button>
+        </div>
+      ),
     },
     {
       title: "تاریخ انقضا",

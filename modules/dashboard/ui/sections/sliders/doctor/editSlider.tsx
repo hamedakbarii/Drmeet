@@ -101,6 +101,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
           picture,
           pictureExtension,
           expireDate: expireDate ?? undefined,
+          status: selectedDoctorSlider.status,
         },
         { signal }
       );

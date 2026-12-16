@@ -50,6 +50,8 @@ const Blogs = ({ centerId }: blogsProps) => {
     );
   }
 
+  const hasBlogs = !!centerBlogs?.list?.length;
+
   return (
     <section className="container mx-auto px-4 py-16">
       <div className="flex items-center justify-between gap-3 mb-8">
@@ -60,20 +62,28 @@ const Blogs = ({ centerId }: blogsProps) => {
           </h2>
         </div>
 
-        <Link href="/blogs" aria-label="نمایش همه مقالات" className="mr-auto">
-          <div className="flex items-center gap-1 text-gray-400 text-sm transition-all duration-200 hover:text-blue-600">
-            <span>نمایش همه</span>
+        {hasBlogs && (
+          <Link href="/blogs" aria-label="نمایش همه مقالات" className="mr-auto">
+            <div className="flex items-center gap-1 text-gray-400 text-sm transition-all duration-200 hover:text-blue-600">
+              <span>نمایش همه</span>
 
-            <ICONS.ChevronLeft size={16} />
-          </div>
-        </Link>
+              <ICONS.ChevronLeft size={16} />
+            </div>
+          </Link>
+        )}
       </div>
 
-      <div className="w-full grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 place-items-center">
-        {centerBlogs?.list?.map((blog: any) => (
-          <BlogItem key={blog.id} blog={blog} />
-        ))}
-      </div>
+      {hasBlogs ? (
+        <div className="w-full grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 place-items-center">
+          {centerBlogs.list.map((blog: any) => (
+            <BlogItem key={blog.id} blog={blog} />
+          ))}
+        </div>
+      ) : (
+        <div className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-10 text-center text-gray-500">
+          مقاله‌ای برای نمایش وجود ندارد
+        </div>
+      )}
     </section>
   );
 };

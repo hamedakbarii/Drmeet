@@ -5,4 +5,5 @@ export interface IEditSliderBody {
   pictureExtension: string;
   centerId?: number;
   expireDate?: string;
+  status?: boolean;
 }

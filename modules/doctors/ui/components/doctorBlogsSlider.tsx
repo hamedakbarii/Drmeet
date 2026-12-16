@@ -35,10 +35,10 @@ export const DoctorBlogsSlider = async ({
     PageSize: 10,
   });
 
-  if (!doctorBlogs)
+  if (!doctorBlogs || doctorBlogs.list.length === 0)
     return (
-      <div className="border border-gray-300 rounded-sm flex items-center justify-center">
-        مقالات پزشک
+      <div className="border border-gray-200 rounded-sm p-6 flex items-center justify-center">
+        <p className="text-gray-500 text-sm">مقاله‌ای برای نمایش وجود ندارد</p>
       </div>
     );
 

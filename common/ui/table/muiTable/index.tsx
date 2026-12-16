@@ -346,8 +346,8 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
               ))
             ) : (
               <TableRow key="No_Data">
-                <TableCell colSpan={columns.length} align="center">
-                  موردی جهت نمایش وجود ندارد
+                <TableCell colSpan={columns.length} align="center" className="!py-8 !text-gray-500">
+                  داده‌ای برای نمایش وجود ندارد
                 </TableCell>
               </TableRow>
             )}

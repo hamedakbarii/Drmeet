@@ -102,6 +102,7 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
           pictureExtension,
           centerId: userInfo!.user.personalInfo.customId,
           expireDate: expireDate ?? undefined,
+          status: selectedCenterSlider.status,
         },
         { signal }
       );

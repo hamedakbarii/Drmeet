@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import toast from "react-hot-toast";
 
@@ -11,6 +12,7 @@ import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
 
 import { useBlogsCtx } from "../../context/blogs";
+import { AddCategory } from "./addCategory";
 
 import { ICONS } from "@/constants/icons";
 
@@ -23,6 +25,7 @@ export const Actions = () => {
     handlers: { getBlogs },
   } = useBlogsCtx();
 
+  const [openAddCategory, setOpenAddCategory] = useState(false);
   const confirm = useConfirm();
 
   const handleRemove = async () => {
@@ -43,11 +46,19 @@ export const Actions = () => {
 
   const actionButtons = [
     {
-      label: "افزودن",
+      label: "افزودن مقاله",
       icon: (
         <ICONS.Add className={cn("size-5", !isLoading && "text-green-600")} />
       ),
       onClick: () => router.push(`${pathname}/new`),
+      disabled: isLoading,
+    },
+    {
+      label: "افزودن دسته‌بندی",
+      icon: (
+        <ICONS.Plus className={cn("size-5", !isLoading && "text-teal-600")} />
+      ),
+      onClick: () => setOpenAddCategory(true),
       disabled: isLoading,
     },
     {
@@ -107,29 +118,7 @@ export const Actions = () => {
         </ButtonUI>
       ))}
 
-      {/* {actions.add && (
-        <AddBlog
-          onClose={() => {
-            setActions((prev) => ({
-              ...prev,
-              add: false,
-            }));
-            setSelectedDoctorBlog(null);
-          }}
-        />
-      )}
-
-      {actions.edit && selectedDoctorBlog && (
-        <EditBlog
-          onClose={() => {
-            setActions((prev) => ({
-              ...prev,
-              edit: false,
-            }));
-            setSelectedDoctorBlog(null);
-          }}
-        />
-      )} */}
+      {openAddCategory && <AddCategory onClose={() => setOpenAddCategory(false)} />}
     </div>
   );
 };

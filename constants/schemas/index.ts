@@ -489,6 +489,7 @@ const AddShiftSchema = z.object({
 });
 
 const AddBlogSchema = z.object({
+  blogCategoryId: z.number({ message: "دسته‌بندی الزامیست" }).min(1, "دسته‌بندی الزامیست"),
   title: z
     .string({
       message: "عنوان الزامیسیت",
@@ -509,13 +510,15 @@ const AddBlogSchema = z.object({
       message: "برچسب الزامیست",
     })
     .min(1, "برچسب الزامیست"),
-  picture: z.instanceof(File).and(
-    z.object({
-      preview: z.string(),
-      base64: z.string(),
-      path: z.string(),
-    }),
-  ),
+  picture: z
+    .instanceof(File, { message: "تصویر الزامیست" })
+    .and(
+      z.object({
+        preview: z.string(),
+        base64: z.string(),
+        path: z.string(),
+      }),
+    ),
 });
 
 const EditBlogSchema = z.object({

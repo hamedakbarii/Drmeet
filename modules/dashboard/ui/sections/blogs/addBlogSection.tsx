@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { Controller, useForm } from "react-hook-form";
@@ -7,10 +8,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorMessage } from "@hookform/error-message";
 import toast from "react-hot-toast";
 import dynamic from "next/dynamic";
+import { MenuItem } from "@mui/material";
 
 import { AccessControl } from "@/lib/accessControl";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
-import { createBlog } from "../../../services";
+import { createBlog, getBlogCategories } from "../../../services";
 
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
@@ -32,7 +34,8 @@ import { ICONS } from "@/constants/icons";
 
 type IForm = z.infer<typeof AddBlogSchema>;
 
-const defaultValues = {
+const defaultValues: Partial<IForm> = {
+  blogCategoryId: undefined,
   title: "",
   text: "",
   summaryText: "",
@@ -45,6 +48,15 @@ export const AddBlogSection = () => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
   const workPlace = useAppCookieStore((s) => s.workPlace);
+  const [categories, setCategories] = useState<{ id: number; name: string }[]>(
+    [],
+  );
+
+  useEffect(() => {
+    getBlogCategories().then((data) => {
+      if (data) setCategories(data);
+    });
+  }, []);
   const {
     control,
     formState: { errors },
@@ -68,11 +80,14 @@ export const AddBlogSection = () => {
       );
 
       if (!hasAccess) {
-        console.error(message);
+        toast.error(message || "دسترسی غیرمجاز");
         return null;
       }
 
-      if (!workPlace || !workPlace.centerId) return null;
+      if (!workPlace || !workPlace.centerId) {
+        toast.error("مرکز فعال یافت نشد.");
+        return null;
+      }
 
       const { centerId } = workPlace;
 
@@ -84,6 +99,7 @@ export const AddBlogSection = () => {
       const res = await createBlog(
         {
           centerId,
+          blogCategoryId: values.blogCategoryId,
           title: values.title,
           summaryText: values.summaryText,
           text: values.text,
@@ -104,7 +120,9 @@ export const AddBlogSection = () => {
 
       handleClose();
     },
-    (error) => console.log("ERROR_IN_SUBMITTING_ADD_BLOG", error),
+    (error) => {
+      console.log("ERROR_IN_SUBMITTING_ADD_BLOG", error);
+    },
   );
 
   const onerror = (err: any) => {
@@ -160,6 +178,38 @@ export const AddBlogSection = () => {
               <ErrorMessage
                 errors={errors}
                 name="summaryText"
+                render={({ message }) => (
+                  <p className="text-rose-500 text-sm mr-1.5">{message}</p>
+                )}
+              />
+            </div>
+
+            <div className="space-y-2 w-full">
+              <Controller
+                control={control}
+                name="blogCategoryId"
+                render={({ field }) => (
+                  <TextFieldUI
+                    {...field}
+                    value={field.value ?? ""}
+                    onChange={(value) => field.onChange(Number(value))}
+                    disabled={isPending}
+                    fullWidth
+                    select
+                    label="دسته‌بندی"
+                    required
+                  >
+                    {categories.map((c) => (
+                      <MenuItem key={c.id} value={c.id}>
+                        {c.name}
+                      </MenuItem>
+                    ))}
+                  </TextFieldUI>
+                )}
+              />
+              <ErrorMessage
+                errors={errors}
+                name="blogCategoryId"
                 render={({ message }) => (
                   <p className="text-rose-500 text-sm mr-1.5">{message}</p>
                 )}
@@ -278,6 +328,13 @@ export const AddBlogSection = () => {
                   </div>
                 )}
               </>
+            )}
+          />
+          <ErrorMessage
+            errors={errors}
+            name="picture"
+            render={({ message }) => (
+              <p className="text-rose-500 text-sm mr-1.5">{message}</p>
             )}
           />
         </div>

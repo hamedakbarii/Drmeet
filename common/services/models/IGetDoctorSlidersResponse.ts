@@ -10,4 +10,5 @@ type IList = {
   title: string;
   imagePath: string;
   expireDate: string | null;
+  status: boolean;
 };

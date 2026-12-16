@@ -377,7 +377,8 @@ const createBlog = async (
 
     return res.data;
   } catch (error) {
-    console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
+    console.log("ERROR_IN_CREATING_BLOG", error);
+    throw error;
   }
 };
 
@@ -398,6 +399,61 @@ const editBlog = async (
     return res.data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_BLOG_BY_ID", error);
+  }
+};
+
+const createBlogCategory = async (
+  name: string,
+  config?: AxiosRequestConfig<any>,
+) => {
+  try {
+    const res = await customAxios.post<IResBase<null>>(
+      `blogs/category/${encodeURIComponent(name)}`,
+      undefined,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      },
+    );
+
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CREATING_BLOG_CATEGORY", error);
+    throw error;
+  }
+};
+
+const getBlogCategories = async (config?: AxiosRequestConfig<any>) => {
+  try {
+    const res = await customAxios.get<IResBase<any>>("blogs/category", {
+      ...config,
+      headers: {
+        requiresAuth: true,
+      },
+    });
+    if (!res || !res.data) return;
+
+    const payload = res.data?.data ?? res.data;
+    const raw = Array.isArray(payload)
+      ? payload
+      : Array.isArray(payload?.list)
+        ? payload.list
+        : Array.isArray(payload?.items)
+          ? payload.items
+          : [];
+
+    return raw
+      .map((item: any) => ({
+        id: Number(item?.id ?? item?.value ?? 0),
+        name: String(item?.name ?? item?.title ?? item?.label ?? ""),
+      }))
+      .filter((item: { id: number; name: string }) => item.id && item.name);
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BLOG_CATEGORIES", error);
   }
 };
 
@@ -3222,6 +3278,8 @@ export {
   createBlog,
   editBlog,
   deleteBlog,
+  createBlogCategory,
+  getBlogCategories,
   createSlider,
   editSlider,
   deleteSlider,
