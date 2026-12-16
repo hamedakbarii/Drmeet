@@ -29,6 +29,8 @@ export const PatientDashboardView = async ({
     PageSize: 15,
   });
 
+  console.log("test", data);
+
   if (!data)
     return (
       <main className="space-y-5 h-5/6 flex items-center justify-center">
@@ -76,16 +78,3 @@ export const PatientDashboardView = async ({
     </main>
   );
 };
-/* Info Cards section */
-/* <section className="w-full">
-    <Suspense fallback={<p>Loading....</p>}>
-      <ErrorBoundary fallback={<p>Error...</p>}>
-        <Summary />
-      </ErrorBoundary>
-    </Suspense>
-  </section>
-  <section className="w-full h-[450px]">
-    <ReceptionRecordsProvider>
-      <ReceptionRecords />
-    </ReceptionRecordsProvider>
-  </section> */

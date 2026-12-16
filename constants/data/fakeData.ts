@@ -1632,7 +1632,7 @@ const categoriesList = [
   {
     id: 12,
     title: "سایر دسته‌ها",
-    imageSrc: "/images/categoriesIcon/medical-kit.png",
+    imageSrc: "/images/categoriesIcon/medicalKit.png",
     alt: "others",
   },
 ];

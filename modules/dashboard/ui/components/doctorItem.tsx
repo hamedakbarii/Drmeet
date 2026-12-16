@@ -55,22 +55,39 @@ export const DoctorItem = ({ doctor }: DoctorItemProps) => {
               className="text-xs text-gray-500"
               maxLengthValue={20}
             />
-            {/* <span className="text-xs text-gray-500">
-              {doctor.address.addressLine}
-            </span> */}
           </div>
         </div>
       </div>
       <hr className="text-gray-300" />
 
       <div className="py-2 px-2 flex items-stretch justify-center gap-2">
-        <Link href={`/receive-turn/${doctor.id}`} className="flex-1 min-w-0 sm:flex-none">
-          <ButtonUI className="w-full whitespace-nowrap !bg-green-700 hover:!bg-green-600 !text-sm !px-2 sm:!px-5 !py-1.5">
-            نوبت حضوری
-          </ButtonUI>
-        </Link>
-        <Link href={`/consultation/${doctor.id}`} className="flex-1 min-w-0 sm:flex-none">
-          <ButtonUI className="w-full whitespace-nowrap !bg-primary hover:!bg-primary/80 !text-sm !px-2 sm:!px-5 !py-1.5">
+        {doctor.appointment ? (
+          <Link
+            href={`/receive-turn/${doctor.id}`}
+            className="flex-1 min-w-0 sm:flex-none"
+          >
+            <ButtonUI className="w-full whitespace-nowrap !bg-green-700 hover:!bg-green-600 !text-sm !px-2 sm:!px-5 !py-1.5">
+              نوبت حضوری
+            </ButtonUI>
+          </Link>
+        ) : (
+          <div className="flex-1 min-w-0 sm:flex-none">
+            <ButtonUI
+              className="w-full whitespace-nowrap !bg-green-700 hover:!bg-green-600 !text-sm !px-2 sm:!px-5 !py-1.5"
+              disabled
+            >
+              نوبت حضوری
+            </ButtonUI>
+          </div>
+        )}
+        <Link
+          href={`/consultation/${doctor.id}`}
+          className="flex-1 min-w-0 sm:flex-none"
+        >
+          <ButtonUI
+            className="w-full whitespace-nowrap !bg-primary hover:!bg-primary/80 !text-sm !px-2 sm:!px-5 !py-1.5"
+            // disabled={!doctor.onlineVisit}
+          >
             مشاوره آنلاین
           </ButtonUI>
         </Link>
