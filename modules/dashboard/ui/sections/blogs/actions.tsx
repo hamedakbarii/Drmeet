@@ -10,11 +10,13 @@ import { cn } from "@/lib/cn";
 import { ButtonUI } from "@/common/ui/buttonUI";
 import { TooltipUI } from "@/common/ui/tooltipUI";
 import { useConfirm } from "@/common/ui/confirmUI";
+import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { useBlogsCtx } from "../../context/blogs";
 import { AddCategory } from "./addCategory";
 
 import { ICONS } from "@/constants/icons";
+import { User } from "@/constants/enums";
 
 export const Actions = () => {
   const router = useRouter();
@@ -24,6 +26,9 @@ export const Actions = () => {
     actions: { setSelectedDoctorBlog },
     handlers: { getBlogs },
   } = useBlogsCtx();
+
+  const userInfo = useAppLocalStorageStore((s) => s.userInfo);
+  const isAdmin = !!userInfo?.userRoles.includes(User.Admin);
 
   const [openAddCategory, setOpenAddCategory] = useState(false);
   const confirm = useConfirm();
@@ -45,52 +50,60 @@ export const Actions = () => {
   };
 
   const actionButtons = [
-    {
-      label: "افزودن مقاله",
-      icon: (
-        <ICONS.Add className={cn("size-5", !isLoading && "text-green-600")} />
-      ),
-      onClick: () => router.push(`${pathname}/new`),
-      disabled: isLoading,
-    },
-    {
-      label: "افزودن دسته‌بندی",
-      icon: (
-        <ICONS.Plus className={cn("size-5", !isLoading && "text-teal-600")} />
-      ),
-      onClick: () => setOpenAddCategory(true),
-      disabled: isLoading,
-    },
-    {
-      label: "ویرایش",
-      icon: (
-        <ICONS.Edit
-          className={cn(
-            "size-5",
-            selectedDoctorBlog && !isLoading && "text-sky-600"
-          )}
-        />
-      ),
-      onClick: () => {
-        if (!selectedDoctorBlog) return;
+    ...(isAdmin
+      ? []
+      : [
+          {
+            label: "افزودن مقاله",
+            icon: (
+              <ICONS.Add
+                className={cn("size-5", !isLoading && "text-green-600")}
+              />
+            ),
+            onClick: () => router.push(`${pathname}/new`),
+            disabled: isLoading,
+          },
+          {
+            label: "افزودن دسته‌بندی",
+            icon: (
+              <ICONS.Plus
+                className={cn("size-5", !isLoading && "text-teal-600")}
+              />
+            ),
+            onClick: () => setOpenAddCategory(true),
+            disabled: isLoading,
+          },
+          {
+            label: "ویرایش",
+            icon: (
+              <ICONS.Edit
+                className={cn(
+                  "size-5",
+                  selectedDoctorBlog && !isLoading && "text-sky-600"
+                )}
+              />
+            ),
+            onClick: () => {
+              if (!selectedDoctorBlog) return;
 
-        return router.push(`${pathname}/${selectedDoctorBlog.id}`);
-      },
-      disabled: !selectedDoctorBlog || isLoading,
-    },
-    {
-      label: "حذف",
-      icon: (
-        <ICONS.Remove
-          className={cn(
-            "size-5",
-            selectedDoctorBlog && !isLoading && "text-rose-600 "
-          )}
-        />
-      ),
-      onClick: handleRemove,
-      disabled: !selectedDoctorBlog || isLoading,
-    },
+              return router.push(`${pathname}/${selectedDoctorBlog.id}`);
+            },
+            disabled: !selectedDoctorBlog || isLoading,
+          },
+          {
+            label: "حذف",
+            icon: (
+              <ICONS.Remove
+                className={cn(
+                  "size-5",
+                  selectedDoctorBlog && !isLoading && "text-rose-600 "
+                )}
+              />
+            ),
+            onClick: handleRemove,
+            disabled: !selectedDoctorBlog || isLoading,
+          },
+        ]),
     {
       label: "بازنشانی",
       icon: (

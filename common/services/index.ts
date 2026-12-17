@@ -18,6 +18,8 @@ import { IGetCenterDoctorsResponse } from "./models/IGetCenterDoctorsResponse";
 import { IGetAvailableServicesSelectListParams } from "./models/IGetAvailableServicesSelectListParams";
 import { IGetCenterBlogsParams } from "./models/IGetCenterBlogsParams";
 import { IGetCenterBlogsResponse } from "./models/IGetCenterBlogsResponse";
+import { IGetAdminBlogsParams } from "./models/IGetAdminBlogsParams";
+import { IGetAdminBlogsResponse } from "./models/IGetAdminBlogsResponse";
 import { IGetPatientSelectListParams } from "./models/IGetPatientSelectListParams";
 import { IGetPatientSelectListResponse } from "./models/IGetPatientSelectListResponse";
 import { ICreateBlogCommentBody } from "./models/ICreateBlogCommentBody";
@@ -165,6 +167,28 @@ const getCenterBlogs = async (params: IGetCenterBlogsParams) => {
     return data;
   } catch (error) {
     console.log("ERROR_IN_GETTING_INDIVIDUAL_DOCTOR_BLOG");
+  }
+};
+
+const getAdminBlogs = async (params: IGetAdminBlogsParams) => {
+  try {
+    const res = await customAxios.get<IResBase<IGetAdminBlogsResponse>>(
+      "blogs/admin",
+      {
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      },
+    );
+
+    if (!res || !res.data) return;
+
+    const { data } = res.data;
+
+    return data;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_ADMIN_BLOGS", error);
   }
 };
 
@@ -790,6 +814,7 @@ export {
   getUserDetail,
   getDoctorBlogs,
   getCenterBlogs,
+  getAdminBlogs,
   getDoctorSliders,
   getCenterSliders,
   getCenterTypes,

@@ -29,7 +29,7 @@ export const PatientDashboardView = async ({
     PageSize: 15,
   });
 
-  console.log("test", data);
+  // console.log("test", data);
 
   if (!data)
     return (

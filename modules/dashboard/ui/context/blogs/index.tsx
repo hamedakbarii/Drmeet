@@ -2,11 +2,10 @@
 
 import { createContext, useContext, useState } from "react";
 
-import { getDoctorBlogs, getCenterBlogs } from "@/common/services";
+import { getAdminBlogs, getCenterBlogs, getDoctorBlogs } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
-import { ICtxValue } from "./models";
-import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
+import { IBlogListItem, IBlogsListResponse, ICtxValue } from "./models";
 import { User } from "@/constants/enums";
 import { useAppCookieStore } from "@/common/providers/cookieStoreProvider";
 
@@ -18,10 +17,9 @@ const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
 
   const [isLoading, setIsLoading] = useState(false);
   const [doctorBlogsList, setDoctorBlogsList] =
-    useState<IGetDoctorBlogsResponse | null>(null);
-  const [selectedDoctorBlog, setSelectedDoctorBlog] = useState<
-    IGetDoctorBlogsResponse["list"][number] | null
-  >(null);
+    useState<IBlogsListResponse | null>(null);
+  const [selectedDoctorBlog, setSelectedDoctorBlog] =
+    useState<IBlogListItem | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
 
   const getBlogsByDoctor = async () => {
@@ -81,12 +79,38 @@ const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  const getBlogsByAdmin = async () => {
+    try {
+      if (!userInfo || !userInfo.userRoles.includes(User.Admin))
+        return console.error(
+          "UnAuthorized! (You're either NOT LoggedIn or recognized as Admin.)"
+        );
+
+      setIsLoading(true);
+      setSelectedDoctorBlog(null);
+
+      const data = await getAdminBlogs({
+        PageNumber: pageNumber,
+        PageSize: 10,
+      });
+      if (!data) return;
+
+      setDoctorBlogsList(data);
+    } catch (error) {
+      console.log("ERROR_IN_GETTING_ADMIN_BLOGS_IN_CONTEXT", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const getBlogs = async () => {
     if (!workPlace || !workPlace.userType) return;
 
     const { userType } = workPlace;
 
     switch (userType) {
+      case User.Admin:
+        return await getBlogsByAdmin();
       case User.Center:
         return await getBlogsByCenter();
       case User.Doctor:

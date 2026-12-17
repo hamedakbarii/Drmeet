@@ -1,5 +1,9 @@
+import { IGetAdminBlogsResponse } from "@/common/services/models/IGetAdminBlogsResponse";
 import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
 import { Dispatch, SetStateAction } from "react";
+
+export type IBlogsListResponse = IGetDoctorBlogsResponse | IGetAdminBlogsResponse;
+export type IBlogListItem = IBlogsListResponse["list"][number];
 
 export interface ICtxValue {
   states: IStates;
@@ -10,14 +14,12 @@ export interface ICtxValue {
 type IStates = {
   isLoading: boolean;
   pageNumber: number;
-  doctorBlogsList: IGetDoctorBlogsResponse | null;
-  selectedDoctorBlog: IGetDoctorBlogsResponse["list"][number] | null;
+  doctorBlogsList: IBlogsListResponse | null;
+  selectedDoctorBlog: IBlogListItem | null;
 };
 type IActions = {
   setPageNumber: Dispatch<SetStateAction<number>>;
-  setSelectedDoctorBlog: Dispatch<
-    SetStateAction<IGetDoctorBlogsResponse["list"][number] | null>
-  >;
+  setSelectedDoctorBlog: Dispatch<SetStateAction<IBlogListItem | null>>;
 };
 type IHandlers = {
   getBlogs: () => Promise<void>;

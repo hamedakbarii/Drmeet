@@ -457,6 +457,33 @@ const getBlogCategories = async (config?: AxiosRequestConfig<any>) => {
   }
 };
 
+const changeAdminBlogStatus = async (
+  blogId: number,
+  status: string | number,
+  config?: AxiosRequestConfig<any>,
+) => {
+  try {
+    const res = await customAxios.put<IResBase<null>>(
+      `blogs/admin/change_status/${blogId}`,
+      { blogStatus: status, status },
+      {
+        ...config,
+        params: { ...config?.params, status, blogStatus: status },
+        headers: {
+          ...config?.headers,
+          requiresAuth: true,
+        },
+      },
+    );
+
+    if (!res || !res.data) return;
+
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_CHANGING_ADMIN_BLOG_STATUS", error);
+  }
+};
+
 const deleteBlog = async (id: number) => {
   try {
     const res = await customAxios.delete<IResBase<null>>(
@@ -3280,6 +3307,7 @@ export {
   deleteBlog,
   createBlogCategory,
   getBlogCategories,
+  changeAdminBlogStatus,
   createSlider,
   editSlider,
   deleteSlider,

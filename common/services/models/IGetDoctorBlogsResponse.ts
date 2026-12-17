@@ -13,6 +13,7 @@ interface IList {
   imagePath: string;
   author: IAuthor;
   tags: string;
+  blogStatus?: string | number | null;
   createDate: string;
 }
 

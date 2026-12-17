@@ -96,6 +96,11 @@ class Authorization implements IAuthorization {
             icon: ICONS.License,
           },
           {
+            href: "/dashboard/blogs",
+            label: "مقالات",
+            icon: ICONS.Blog,
+          },
+          {
             href: "/dashboard/edit-profile",
             label: "پروفایل",
             icon: ICONS.User,
@@ -281,6 +286,7 @@ class Authorization implements IAuthorization {
           "/dashboard/customization/*",
           "/dashboard/centers/*",
           "/dashboard/license/*",
+          "/dashboard/blogs/*",
           "/dashboard/edit-profile/*",
         ];
         privateRoutes.push(...adminRoutes);
