@@ -38,9 +38,6 @@ interface FileUploadUIProps {
   multiple?: boolean;
 }
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
-
 export const FileUploadUI = ({
   value,
   onChange,
@@ -246,7 +243,9 @@ export const FileUploadUI = ({
   const isValueFile = typeof value !== "string" && !Array.isArray(value);
   const isPdf = isValueFile && value?.type === "application/pdf";
   const url =
-    !isValueFile && typeof value === "string" ? BASE_URL + value : null;
+    !isValueFile && typeof value === "string"
+      ? fileHelper().getImageUrl(value)
+      : null;
 
   if (value && !Array.isArray(value)) {
     return (

@@ -5,6 +5,7 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 
 import { ToShamsiDate } from "@/lib/dateTimeHelper";
+import fileHelper from "@/lib/fileHelper";
 import { editSlider } from "@/modules/dashboard/services";
 
 import MuiTable from "@/common/ui/table/muiTable";
@@ -20,9 +21,6 @@ import { useCenterSlidersCtx } from "../../../context/sliders";
 import { ICONS } from "@/constants/icons";
 import { IColumn } from "@/common/ui/table/muiTable";
 import { IGetCenterSlidersResponse } from "@/common/services/models/IGetCenterSlidersResponse";
-
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/?$/, "") ?? "";
 
 export const Table = () => {
   const userInfo = useAppLocalStorageStore((s) => s.userInfo);
@@ -41,12 +39,21 @@ export const Table = () => {
     if (togglingId) return;
     try {
       setTogglingId(row.id);
-      const pictureExtension =
-        row.imagePath?.substring(row.imagePath.lastIndexOf(".")) || ".png";
+      let picture: string;
+      let pictureExtension: string;
+      try {
+        pictureExtension = fileHelper().getPictureExtension(row.imagePath);
+        picture = await fileHelper().toBase64FromPath(row.imagePath);
+      } catch (error) {
+        console.log("ERROR_IN_CONVERTING_SLIDER_IMAGE", error);
+        toast.error("بارگذاری تصویر اسلایدر با مشکل مواجه شد");
+        return;
+      }
+
       const res = await editSlider({
         id: row.id,
         title: row.title,
-        picture: row.imagePath,
+        picture,
         pictureExtension,
         centerId: userInfo?.user.personalInfo.customId,
         expireDate: row.expireDate ?? undefined,
@@ -159,7 +166,7 @@ export const Table = () => {
         >
           <div className="relative w-full min-h-[400px] h-full">
             <Image
-              src={BASE_URL + selectedCenterSlider.imagePath}
+              src={fileHelper().getImageUrl(selectedCenterSlider.imagePath)}
               alt={selectedCenterSlider.title}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"

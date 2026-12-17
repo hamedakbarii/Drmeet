@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import moment from "jalali-moment";
 
 import { AccessControl } from "@/lib/accessControl";
+import fileHelper from "@/lib/fileHelper";
 import { editSlider } from "../../../../services";
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { isoToJalali } from "@/lib/dateTimeHelper";
@@ -82,16 +83,20 @@ export const EditSlider = ({ onClose }: AddSliderProps) => {
 
       let picture: string = "";
       let pictureExtension: string = "";
-      if (typeof values.picture === "string") {
-        picture = values.picture;
-        pictureExtension = values.picture.substring(
-          values.picture.lastIndexOf(".")
-        );
-      } else {
-        picture = values.picture.base64;
-        pictureExtension =
-          `.${values.picture.path.split(".").pop()?.toLocaleLowerCase()}` ||
-          ".png";
+      try {
+        if (typeof values.picture === "string") {
+          pictureExtension = fileHelper().getPictureExtension(values.picture);
+          picture = await fileHelper().toBase64FromPath(values.picture);
+        } else {
+          picture = fileHelper().stripBase64Prefix(values.picture.base64);
+          pictureExtension = fileHelper().getPictureExtension(
+            values.picture.path
+          );
+        }
+      } catch (error) {
+        console.log("ERROR_IN_CONVERTING_SLIDER_IMAGE", error);
+        toast.error("بارگذاری تصویر اسلایدر با مشکل مواجه شد");
+        return;
       }
 
       const res = await editSlider(
