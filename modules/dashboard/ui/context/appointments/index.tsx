@@ -15,7 +15,10 @@ import { useAppLocalStorageStore } from "@/common/providers/localStorageStorePro
 
 import { ICtxValue } from "./models";
 import { ICustomAutoCompleteOptions } from "@/common/ui/autoCompleteUI";
-import { DayRange } from "@hassanmojab/react-modern-calendar-datepicker";
+import {
+  DayRange,
+  DayValue,
+} from "@hassanmojab/react-modern-calendar-datepicker";
 import { IGetCenterAppointmentsResponse } from "@/modules/dashboard/services/models/IGetCenterAppointmentsResponse";
 import { ICancelCenterAppointmentParams } from "@/modules/dashboard/services/models/ICancelCenterAppointmentParams";
 import {
@@ -54,6 +57,10 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
     from: null,
     to: null,
   });
+  const [createdDate, setCreatedDate] = useState<DayValue>(null);
+  const [appointmentDate, setAppointmentDate] = useState<DayValue>(null);
+  const [isPaid, setIsPaid] =
+    useState<ICustomAutoCompleteOptions<string, boolean> | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
 
   const { isPending: isLoading, onSubmit: getAppointments } = useAbortableCall(
@@ -78,6 +85,9 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
           from: null,
           to: null,
         });
+        setCreatedDate(null);
+        setAppointmentDate(null);
+        setIsPaid(null);
       }
       const { from, to } = date;
       const From = from
@@ -86,6 +96,13 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
             "jYYYY/jMM/jDD",
           ).format("YYYY-M-D")
         : null;
+      const formatSingleDate = (day: DayValue) =>
+          day
+            ? moment(
+                `${day.year}/${day.month}/${day.day}`,
+                "jYYYY/jMM/jDD",
+              ).format("YYYY-M-D")
+            : null;
       const UpTo = to
         ? moment(`${to.year}/${to.month}/${to.day}`, "jYYYY/jMM/jDD").format(
             "YYYY-M-D",
@@ -104,6 +121,13 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
             : undefined,
           From: !isReset ? (From ?? undefined) : undefined,
           UpTo: !isReset ? (UpTo ?? undefined) : undefined,
+          CreatedDate: !isReset
+            ? (formatSingleDate(createdDate) ?? undefined)
+            : undefined,
+          AppointmentDate: !isReset
+            ? (formatSingleDate(appointmentDate) ?? undefined)
+            : undefined,
+          IsPaid: !isReset ? (isPaid ? isPaid.value : undefined) : undefined,
           PageNumber: !isReset ? pageNumber : 1,
           PageSize: 10,
         },
@@ -148,10 +172,16 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
       doctor,
       pageNumber,
       patient,
+      createdDate,
+      appointmentDate,
+      isPaid,
     },
     actions: {
       setAppointmentType,
       setDate,
+      setCreatedDate,
+      setAppointmentDate,
+      setIsPaid,
       setDoctor,
       setPageNumber,
       setPatient,

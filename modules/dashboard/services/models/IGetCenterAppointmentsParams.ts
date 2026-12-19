@@ -7,6 +7,9 @@ export interface IGetCenterAppointmentsParams {
   PatientId?: number;
   From?: string;
   UpTo?: string;
+  CreatedDate?: string;
+  AppointmentDate?: string;
+  IsPaid?: boolean;
   PageNumber?: number;
   PageSize?: number;
 }
