@@ -91,6 +91,11 @@ class Authorization implements IAuthorization {
             icon: ICONS.Type,
           },
           {
+            href: "/dashboard/blogs",
+            label: "??????",
+            icon: ICONS.Blog,
+          },
+          {
             href: "/dashboard/license",
             label: "لایسنس",
             icon: ICONS.License,

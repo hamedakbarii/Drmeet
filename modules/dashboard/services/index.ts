@@ -2760,7 +2760,7 @@ const cancelCenterAppointment = async (
   config?: AxiosRequestConfig<any>,
 ) => {
   try {
-    const res = await customAxios.delete(
+    const res = await customAxios.delete<IResBase<null>>(
       `DoctorReserveTimes/DeleteDoctorReserveTime/${params.DoctorReserveTimeId}`,
       {
         ...config,
@@ -2772,8 +2772,7 @@ const cancelCenterAppointment = async (
     );
     if (!res || !res.data) return;
 
-    const { data } = res.data;
-    return data;
+    return res.data;
   } catch (err) {
     console.log(err);
     throw err;

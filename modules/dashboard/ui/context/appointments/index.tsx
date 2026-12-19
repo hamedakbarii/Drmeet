@@ -2,6 +2,7 @@
 
 import moment from "jalali-moment";
 import { createContext, useContext, useState } from "react";
+import toast from "react-hot-toast";
 
 import { useAbortableCall } from "@/hooks/useAbortableCall";
 import { AccessControl } from "@/lib/accessControl";
@@ -132,7 +133,8 @@ const AppointmentsProvider = ({ children }: { children: React.ReactNode }) => {
 
       return cancelCenterAppointment(params, { signal });
     },
-    () => {
+    (res) => {
+      toast.success(res?.message || "نوبت با موفقیت لغو شد");
       getAppointments({});
     },
   );
