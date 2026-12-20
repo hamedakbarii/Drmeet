@@ -81,7 +81,7 @@ export const BlogItem = ({ blog }: BlogItemProps) => {
           <span>{blog.createDate ? ToShamsiDate(blog.createDate) : "-"}</span>
           <span className="flex items-center gap-1">
             <ICONS.Eye size={14} />
-            {toPersianDigits(blog.viewCount)}
+            {toPersianDigits(blog.viewCount ?? 0)}
           </span>
         </div>
 
