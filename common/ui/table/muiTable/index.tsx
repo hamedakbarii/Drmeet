@@ -42,6 +42,32 @@ export interface IColumn<T> {
   handleOrder?: (a: T, b: T) => number;
 }
 
+const renderTableValue = (value: unknown): ReactNode => {
+  if (value == null) return "";
+
+  if (
+    typeof value === "string" ||
+    typeof value === "number" ||
+    typeof value === "boolean"
+  ) {
+    return String(value);
+  }
+
+  if (typeof value === "object") {
+    const objectValue = value as Record<string, unknown>;
+    if (typeof objectValue.title === "string") return objectValue.title;
+    if (typeof objectValue.name === "string") return objectValue.name;
+
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return "";
+    }
+  }
+
+  return String(value);
+};
+
 interface Iprops<T> {
   columns: IColumn<T>[];
   data: T[];
@@ -339,7 +365,7 @@ const MuiTable = <T,>(props: Iprops<T>): JSX.Element => {
                             row,
                             searchedData?.indexOf(row),
                           )
-                        : row[cell.dataIndex ?? ""]}
+                        : renderTableValue(row[cell.dataIndex ?? ""])}
                     </TableCell>
                   ))}
                 </TableRow>

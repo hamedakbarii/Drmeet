@@ -1,8 +1,12 @@
 import { IGetAdminBlogsResponse } from "@/common/services/models/IGetAdminBlogsResponse";
 import { IGetDoctorBlogsResponse } from "@/common/services/models/IGetDoctorBlogsResponse";
+import { IGetBlogsByCenterResponse } from "@/common/services/models/IGetBlogsByCenterResponse";
 import { Dispatch, SetStateAction } from "react";
 
-export type IBlogsListResponse = IGetDoctorBlogsResponse | IGetAdminBlogsResponse;
+export type IBlogsListResponse =
+  | IGetDoctorBlogsResponse
+  | IGetAdminBlogsResponse
+  | IGetBlogsByCenterResponse;
 export type IBlogListItem = IBlogsListResponse["list"][number];
 
 export interface ICtxValue {

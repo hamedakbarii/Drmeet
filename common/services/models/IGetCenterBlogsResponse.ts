@@ -6,15 +6,19 @@ export interface IGetCenterBlogsResponse {
 }
 
 type IList = {
-  id:number;
+  id: number;
   title: string;
-  summaryText: string;
-  text: string;
-  imagePath: string;
-  author: IAuthor;
-  tags: string;
+  summaryText?: string;
+  text?: string;
+  imagePath: string | null;
+  author?: IAuthor;
+  tags?: string;
   blogStatus?: string | number | null;
+  blogCategory?: { id: number; title: string } | string | null;
+  viewCount?: number;
+  status?: boolean;
   createDate: string;
+  updateDate?: string;
 };
 
 type IAuthor = {

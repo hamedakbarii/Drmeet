@@ -15,7 +15,7 @@ export interface IAdminBlog {
   imagePath: string | null;
   author: IAuthor;
   tags: string;
-  blogCategory: string | null;
+  blogCategory: string | { id: number; title: string } | null;
   blogStatus: string | number | null;
   createDate: string;
 }

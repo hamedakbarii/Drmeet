@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState } from "react";
 
-import { getAdminBlogs, getCenterBlogs, getDoctorBlogs } from "@/common/services";
+import { getAdminBlogs, getBlogsByCenterId, getDoctorBlogs } from "@/common/services";
 import { useAppLocalStorageStore } from "@/common/providers/localStorageStoreProvider";
 
 import { IBlogListItem, IBlogsListResponse, ICtxValue } from "./models";
@@ -64,16 +64,15 @@ const BlogsProvider = ({ children }: { children: React.ReactNode }) => {
       setIsLoading(true);
       setSelectedDoctorBlog(null);
 
-      const data = await getCenterBlogs({
-        CenterId: centerId,
+      const data = await getBlogsByCenterId(centerId, {
         PageNumber: pageNumber,
         PageSize: 10,
       });
       if (!data) return;
 
-      setDoctorBlogsList(data);
+      setDoctorBlogsList(data as any);
     } catch (error) {
-      console.log("ERROR_IN_GETTING_DOCTOR_BLOGS_IN_CONTEXT", error);
+      console.log("ERROR_IN_GETTING_CENTER_BLOGS_IN_CONTEXT", error);
     } finally {
       setIsLoading(false);
     }

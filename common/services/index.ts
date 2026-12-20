@@ -20,6 +20,8 @@ import { IGetCenterBlogsParams } from "./models/IGetCenterBlogsParams";
 import { IGetCenterBlogsResponse } from "./models/IGetCenterBlogsResponse";
 import { IGetAdminBlogsParams } from "./models/IGetAdminBlogsParams";
 import { IGetAdminBlogsResponse } from "./models/IGetAdminBlogsResponse";
+import { IGetBlogsByCenterParams } from "./models/IGetBlogsByCenterParams";
+import { IGetBlogsByCenterResponse } from "./models/IGetBlogsByCenterResponse";
 import { IGetPatientSelectListParams } from "./models/IGetPatientSelectListParams";
 import { IGetPatientSelectListResponse } from "./models/IGetPatientSelectListResponse";
 import { ICreateBlogCommentBody } from "./models/ICreateBlogCommentBody";
@@ -153,10 +155,11 @@ const getDoctorBlogs = async (params: IGetDoctorBlogsParams) => {
 
 const getCenterBlogs = async (params: IGetCenterBlogsParams) => {
   try {
+    const { CenterId, ...rest } = params;
     const res = await customAxios.get<IResBase<IGetCenterBlogsResponse>>(
-      "blogs/GetBlogByCenterId",
+      `blogs/list/${CenterId}`,
       {
-        params,
+        params: rest,
       },
     );
 
@@ -166,7 +169,40 @@ const getCenterBlogs = async (params: IGetCenterBlogsParams) => {
 
     return data;
   } catch (error) {
-    console.log("ERROR_IN_GETTING_INDIVIDUAL_DOCTOR_BLOG");
+    console.log("ERROR_IN_GETTING_CENTER_BLOGS", error);
+  }
+};
+
+
+const getBlogsByCenterId = async (
+  centerId: number,
+  params: IGetBlogsByCenterParams,
+) => {
+  try {
+    const res = await customAxios.get<any>(
+      `blogs/by_center/${centerId}`,
+      {
+        params,
+        headers: {
+          requiresAuth: true,
+        },
+      },
+    );
+
+    if (!res || !res.data) return;
+
+    const payload = res.data?.value ?? res.data?.data ?? res.data;
+    const list = Array.isArray(payload?.list) ? payload.list : [];
+    const pagination = payload?.pagination ?? {
+      totalCount: list.length,
+      totalPages: 1,
+      pageNumber: params.PageNumber ?? 1,
+      pageSize: params.PageSize ?? 10,
+    };
+
+    return { list, pagination } as IGetBlogsByCenterResponse;
+  } catch (error) {
+    console.log("ERROR_IN_GETTING_BLOGS_BY_CENTER_ID", error);
   }
 };
 
@@ -814,6 +850,7 @@ export {
   getUserDetail,
   getDoctorBlogs,
   getCenterBlogs,
+  getBlogsByCenterId,
   getAdminBlogs,
   getDoctorSliders,
   getCenterSliders,

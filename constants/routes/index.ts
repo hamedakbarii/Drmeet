@@ -92,18 +92,13 @@ class Authorization implements IAuthorization {
           },
           {
             href: "/dashboard/blogs",
-            label: "??????",
+            label: "مقالات",
             icon: ICONS.Blog,
           },
           {
             href: "/dashboard/license",
             label: "لایسنس",
             icon: ICONS.License,
-          },
-          {
-            href: "/dashboard/blogs",
-            label: "مقالات",
-            icon: ICONS.Blog,
           },
           {
             href: "/dashboard/edit-profile",
