@@ -457,6 +457,30 @@ const getBlogCategories = async (config?: AxiosRequestConfig<any>) => {
   }
 };
 
+
+const deleteBlogCategory = async (
+  id: number,
+  config?: AxiosRequestConfig<any>,
+) => {
+  try {
+    const res = await customAxios.delete<IResBase<null>>(
+      `blogs/category/${id}`,
+      {
+        ...config,
+        headers: {
+          requiresAuth: true,
+        },
+      },
+    );
+
+    if (!res || !res.data) return;
+    return res.data;
+  } catch (error) {
+    console.log("ERROR_IN_DELETING_BLOG_CATEGORY", error);
+    throw error;
+  }
+};
+
 const changeAdminBlogStatus = async (
   blogId: number,
   status: string | number,
@@ -3306,6 +3330,7 @@ export {
   deleteBlog,
   createBlogCategory,
   getBlogCategories,
+  deleteBlogCategory,
   changeAdminBlogStatus,
   createSlider,
   editSlider,
